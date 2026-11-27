@@ -78,8 +78,6 @@ public class View : MonoBehaviour
         { DeckName.TheGate, "TheGate" }
     };
 
-    private readonly int targetFrameRate = 60;
-
 
 
     void OnEnable()
@@ -129,8 +127,8 @@ public class View : MonoBehaviour
             Destroy(this);
         }
 
-        //QualitySettings.vSyncCount = 0;
-        Application.targetFrameRate = targetFrameRate;
+        // VSync and the frame limit are player settings (GameSettings, Options screen).
+        GameSettings.ApplyFrameRate();
 
 
         CardViewPrefab = Resources.Load<GameObject>("Prefabs/Cards/CardView");

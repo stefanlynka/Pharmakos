@@ -10,10 +10,12 @@ using static ProgressionHandler;
 /// <summary>
 /// Every source plays through GameMixer (Resources/Content/Audio): Master > Music > Tracks, and Master > SFX > Board /
 /// Cues / Rituals / Offerings / Ambience. The settings sliders drive the exposed MusicVolume / SFXVolume faders; each group's own
-/// fader is the bus level, and the per-sound fields below are trims within a bus.
+/// fader is the bus level, and the per-sound fields below are trims within a bus. The Master slider scales the
+/// final output (AudioListener.volume) and drops to silence while the window is unfocused if the player asked for it.
 /// </summary>
 public class AudioHandler : MonoBehaviour
 {
+    public Slider MasterSlider;
     public Slider MusicSlider;
     public Slider SoundEffectSlider;
 
@@ -112,6 +114,10 @@ public class AudioHandler : MonoBehaviour
     public const float DefaultUserVolume = 0.8f;
     private float userMusicVolume = DefaultUserVolume;
     private float userSoundEffectVolume = DefaultUserVolume;
+    // Master starts at full: the 0.8 bus defaults above are what the mix was levelled at.
+    public const float DefaultMasterVolume = 1f;
+    private float userMasterVolume = DefaultMasterVolume;
+    private bool appFocused = true;
 
     private float currentMusicMultiplier = 1.0f;
 
@@ -173,6 +179,24 @@ public class AudioHandler : MonoBehaviour
             menuMusicClip = MusicSource.clip;
     }
 
+    void OnEnable()
+    {
+        Application.focusChanged += OnFocusChanged;
+        GameSettings.AudioSettingsChanged += ApplyMasterVolume;
+    }
+
+    void OnDisable()
+    {
+        Application.focusChanged -= OnFocusChanged;
+        GameSettings.AudioSettingsChanged -= ApplyMasterVolume;
+    }
+
+    void OnFocusChanged(bool focused)
+    {
+        appFocused = focused;
+        ApplyMasterVolume();
+    }
+
     // Start is called before the first frame update
     void Start()
     {
@@ -208,6 +232,10 @@ public class AudioHandler : MonoBehaviour
         MusicSlider.value = userMusicVolume;
         userSoundEffectVolume = PlayerPrefs.GetFloat("UserSoundEffectVolume", DefaultUserVolume);
         SoundEffectSlider.value = userSoundEffectVolume;
+        userMasterVolume = PlayerPrefs.GetFloat("UserMasterVolume", DefaultMasterVolume);
+        if (MasterSlider != null)
+            MasterSlider.value = userMasterVolume;
+        ApplyMasterVolume();
 
         OtherAudioByName[OtherSoundType.Rumble] = Resources.Load<AudioClip>("Audio/Other/Rumble");
 
@@ -749,6 +777,20 @@ public class AudioHandler : MonoBehaviour
 
         PlayOneShot(heartstringStrumClip);
         return heartstringStrumClip != null ? heartstringStrumClip.length : 0f;
+    }
+
+    public void SetMasterVolume(float volume)
+    {
+        userMasterVolume = volume;
+        PlayerPrefs.SetFloat("UserMasterVolume", userMasterVolume);
+        ApplyMasterVolume();
+    }
+
+    /// <summary>Master slider on the same curve as the bus sliders (squared amplitude), times the unfocused mute.</summary>
+    void ApplyMasterVolume()
+    {
+        bool muted = !appFocused && GameSettings.MuteWhenUnfocused;
+        AudioListener.volume = muted ? 0f : DecibelsToGain(SliderToDecibels(userMasterVolume));
     }
 
     public void SetMusicVolume(float volume)

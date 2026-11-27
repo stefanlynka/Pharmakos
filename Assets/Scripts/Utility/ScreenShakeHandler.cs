@@ -55,6 +55,11 @@ public class ScreenShakeHandler : MonoBehaviour
 
     private void StartShake(Camera camera, float intensity, float duration)
     {
+        // The player's Screen Shake option (Options screen): Reduced scales it down, Off skips it.
+        intensity *= GameSettings.ScreenShakeScale;
+        if (intensity <= 0f)
+            return;
+
         if (currentShakeCoroutine != null)
         {
             StopCoroutine(currentShakeCoroutine);

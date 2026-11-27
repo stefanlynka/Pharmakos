@@ -2,6 +2,8 @@
 
 Track: a recessed Kiln Black groove with a Fired Clay rim. Fill: fired clay deepening toward terracotta.
 Handle: a terracotta disc with a Kiln Black ring (terracotta is touchable). Default mark: a bone tick.
+Selector arrows (Images/UI/Selector): the handle's disc with a Kiln Black chevron in place of the pip, for the
+options screen's < value > rows.
 Drawn at 4x and downsampled for clean edges. Run: python Tools/Icons/slider_parts.py
 """
 import os
@@ -91,6 +93,40 @@ def handle():
     finish(img, s, s, "SliderHandle.png")
 
 
+def arrow(direction, name):
+    s = 96
+    img = canvas(s, s)
+    d = ImageDraw.Draw(img)
+    S = s * SS
+    d.ellipse([0, 0, S - 1, S - 1], fill=KILN_BLACK + (255,))
+    ring = 7 * SS
+    face = Image.new("RGBA", img.size)
+    fd = ImageDraw.Draw(face)
+    for y in range(S):
+        t = y / (S - 1)
+        fd.line([(0, y), (S, y)], fill=lerp((232, 140, 88), (190, 92, 47), t) + (255,))
+    mask = Image.new("L", img.size, 0)
+    ImageDraw.Draw(mask).ellipse([ring, ring, S - 1 - ring, S - 1 - ring], fill=255)
+    img.paste(face, (0, 0), mask)
+    # a kiln-black chevron, nudged toward its point so it sits optically centred
+    c = S / 2
+    half = 18 * SS
+    depth = 15 * SS
+    nudge = -3 * SS if direction > 0 else 3 * SS
+    tip = (c + direction * depth / 2 + nudge * -1 * 0 + (2 * SS * direction), c)
+    tail_x = c - direction * depth / 2 + (2 * SS * direction)
+    pts = [(tail_x, c - half), tip, (tail_x, c + half)]
+    d.line(pts, fill=KILN_BLACK + (255,), width=9 * SS, joint="curve")
+    for x, y in (pts[0], pts[2]):
+        r = 4.5 * SS
+        d.ellipse([x - r, y - r, x + r, y + r], fill=KILN_BLACK + (255,))
+    out = os.path.join(ROOT, "Assets", "Resources", "Images", "UI", "Selector")
+    os.makedirs(out, exist_ok=True)
+    img = img.resize((s, s), Image.LANCZOS)
+    img.save(os.path.join(out, name))
+    print("wrote", name, s, s)
+
+
 def default_mark():
     w, h = 12, 48
     img = canvas(w, h)
@@ -104,3 +140,5 @@ if __name__ == "__main__":
     fill()
     handle()
     default_mark()
+    arrow(-1, "SelectorArrowLeft.png")
+    arrow(1, "SelectorArrowRight.png")

@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.UI;
@@ -22,6 +21,10 @@ public class VolumeSettings : MonoBehaviour
         {
             View.Instance.AudioHandler.SetMusicVolume(volume);
         }
+        else if (Type == AudioType.Master)
+        {
+            View.Instance.AudioHandler.SetMasterVolume(volume);
+        }
         else
         {
             View.Instance.AudioHandler.SetSoundEffectVolume(volume);
@@ -33,6 +36,7 @@ public class VolumeSettings : MonoBehaviour
     public enum AudioType
     {
         Music,
-        SoundEffects
+        SoundEffects,
+        Master
     }
 }

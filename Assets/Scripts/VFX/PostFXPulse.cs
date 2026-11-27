@@ -7,6 +7,7 @@ using UnityEngine.Rendering.Universal;
 /// lens fringing, a saturation dip and an exposure kick that swell in and fade out over the main look. Plays on its own
 /// runtime global Volume at high priority, so the scene's Global Post Processing Volume (the authored look) is never
 /// touched. Tune the pulses in Resources/Content/PostFXPulseSettings; untick Enabled there to turn them all off.
+/// The player's Screen Flashes option (GameSettings.ScreenFlashScale) scales every pulse's strength on top.
 /// Call PostFXPulse.Play(...) from view code only (never from game logic / AI simulation).
 /// </summary>
 public class PostFXPulse : MonoBehaviour
@@ -103,6 +104,11 @@ public class PostFXPulse : MonoBehaviour
     {
         PostFXPulseSettings s = LoadSettings();
         if (s == null || !s.Enabled || pulse == null || pulse.Duration <= 0f || !Application.isPlaying)
+            return;
+
+        // The player's Screen Flashes option (Options screen) scales every pulse; Off skips them.
+        strength *= GameSettings.ScreenFlashScale;
+        if (strength <= 0f)
             return;
 
         if (instance == null)
