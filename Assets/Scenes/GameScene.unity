@@ -38673,6 +38673,7 @@ MonoBehaviour:
   CuesGroup: {fileID: 5742045241307400617, guid: e8e7093a8b5fc3c45a3763e56eb247fd, type: 2}
   RitualsGroup: {fileID: 2604220720034590670, guid: e8e7093a8b5fc3c45a3763e56eb247fd, type: 2}
   OfferingsGroup: {fileID: 2690800493311546971, guid: e8e7093a8b5fc3c45a3763e56eb247fd, type: 2}
+  AmbienceGroup: {fileID: -6140680459740207552, guid: e8e7093a8b5fc3c45a3763e56eb247fd, type: 2}
   MusicSource: {fileID: 1293055346}
   SoundEffectSource: {fileID: 1293055348}
   OtherSource: {fileID: 1293055349}
@@ -38684,22 +38685,42 @@ MonoBehaviour:
   ScrollBaseSemitones: 0
   SemitonesPerOffering: 2
   GoldBaseVolume: 1
-  BloodBaseVolume: 1.5
-  BoneBaseVolume: 2
+  BloodBaseVolume: 1.85
+  BoneBaseVolume: 0.45
   CropBaseVolume: 1
-  ScrollBaseVolume: 1.5
+  ScrollBaseVolume: 1
   MinOfferingCollectInterval: 0.12
+  MenuMusicDecibels: 0
+  CombatMusicLevels:
+  - Track: 4
+    Decibels: -9
+  - Track: 5
+    Decibels: -17
+  - Track: 6
+    Decibels: -9.2
+  - Track: 7
+    Decibels: -10.8
+  - Track: 8
+    Decibels: -10.2
+  - Track: 9
+    Decibels: -15.9
+  - Track: 10
+    Decibels: -16.3
+  - Track: 11
+    Decibels: -6.6
+  - Track: 12
+    Decibels: -5
   FlameOngoingDelay: 2
-  RumbleVolume: 1.3
+  RumbleVolume: 1
   RefusalRumbleVolume: 1
   RumbleFadeOutDuration: 0.15
   RumbleFadeInDuration: 0.08
   RumbleStartTime: 5
-  RitualInvocationVolume: 0.04
+  RitualInvocationVolume: 1
   MinorRitualVolumeScale: 0.8
   DeathStrikeVolume: 0.6
-  CueVolume: 0.04
-  SpellCastVolume: 0.04
+  CueVolume: 1
+  SpellCastVolume: 1
   MusicFadeDuration: 1.5
   MusicFadedVolume: 0.5
   CombatMusicFadeOutDuration: 2.5
@@ -38809,7 +38830,7 @@ AudioSource:
   m_GameObject: {fileID: 1293055344}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 2604220720034590670, guid: e8e7093a8b5fc3c45a3763e56eb247fd, type: 2}
+  OutputAudioMixerGroup: {fileID: -6140680459740207552, guid: e8e7093a8b5fc3c45a3763e56eb247fd, type: 2}
   m_audioClip: {fileID: 8300000, guid: 14a0ed044513af94897e173684505ffe, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.4

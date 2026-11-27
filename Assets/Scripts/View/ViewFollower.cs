@@ -69,7 +69,7 @@ public class ViewFollower : ViewCard
     const string PowerUpSoundPath = "Audio/SFX/PowerUp";
     const string PowerDownSoundPath = "Audio/SFX/PowerDown";
     const float StatChangeSoundOverlapWindow = 0.25f;
-    const float StatChangeSoundVolume = 2.8f;
+    const float StatChangeSoundVolume = 0.109f; // the clips are mastered at the shared one-shot level; these sit ~19 dB under it
 
     static readonly Dictionary<string, AudioClip> statChangeClips = new Dictionary<string, AudioClip>();
     static float nextPowerUpSoundTime;

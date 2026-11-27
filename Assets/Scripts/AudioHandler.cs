@@ -9,7 +9,7 @@ using static ProgressionHandler;
 
 /// <summary>
 /// Every source plays through GameMixer (Resources/Content/Audio): Master > Music > Tracks, and Master > SFX > Board /
-/// Cues / Rituals / Offerings. The settings sliders drive the exposed MusicVolume / SFXVolume faders; each group's own
+/// Cues / Rituals / Offerings / Ambience. The settings sliders drive the exposed MusicVolume / SFXVolume faders; each group's own
 /// fader is the bus level, and the per-sound fields below are trims within a bus.
 /// </summary>
 public class AudioHandler : MonoBehaviour
@@ -25,10 +25,12 @@ public class AudioHandler : MonoBehaviour
     public AudioMixerGroup BoardGroup;
     [Tooltip("Trigger cues and spell cast sounds (CuePlayer).")]
     public AudioMixerGroup CuesGroup;
-    [Tooltip("Ritual invocations, the ritual flame bed and the rumble.")]
+    [Tooltip("Ritual invocations.")]
     public AudioMixerGroup RitualsGroup;
     [Tooltip("Offering collect notes.")]
     public AudioMixerGroup OfferingsGroup;
+    [Tooltip("Looping beds: the ritual flame bed and the rumble.")]
+    public AudioMixerGroup AmbienceGroup;
 
     const string MusicVolumeParam = "MusicVolume";
     const string SfxVolumeParam = "SFXVolume";
@@ -62,15 +64,27 @@ public class AudioHandler : MonoBehaviour
     public Dictionary<SoundEffectType, AudioClip> SoundEffectsByName = new Dictionary<SoundEffectType, AudioClip>();
     public Dictionary<OtherSoundType, AudioClip> OtherAudioByName = new Dictionary<OtherSoundType, AudioClip>();
 
-    public Dictionary<DeckName, float> MusicMultipliers = new Dictionary<DeckName, float>();
+    [Serializable]
+    public class MusicTrackLevel
+    {
+        public DeckName Track;
+        [Tooltip("Trim for this track. At most 0: the music source can't go above full volume.")]
+        [Range(-40f, 0f)] public float Decibels;
+    }
+
+    [Header("Music Levels")]
+    [Tooltip("Trim for the menu track (dB, at most 0). The Tracks mixer group sets the music bus level.")]
+    [Range(-40f, 0f)] public float MenuMusicDecibels = 0f;
+    [Tooltip("Per-track trims (dB) that even out the combat tracks' loudness. Tracks not listed play at 0 dB.")]
+    public List<MusicTrackLevel> CombatMusicLevels = new List<MusicTrackLevel>();
 
     [Header("Ritual Flames")]
     [Tooltip("Seconds after a ritual flare begins before the looping flame bed starts.")]
     public float FlameOngoingDelay = 2f;
-    [Tooltip("Volume of the rumble that plays while a ritual is selected. Still scaled by the SFX slider.")]
-    [Range(0f, 2f)] public float RumbleVolume = 0.8f;
-    [Tooltip("Volume of the refusal rumble (e.g. Archiereus refusing). Still scaled by the SFX slider.")]
-    [Range(0f, 2f)] public float RefusalRumbleVolume = 1f;
+    [Tooltip("Volume of the rumble that plays while a ritual is selected (Ambience group). At most 1: it's a looping source.")]
+    [Range(0f, 1f)] public float RumbleVolume = 0.8f;
+    [Tooltip("Volume of the refusal rumble (e.g. Archiereus refusing). At most 1: it's a looping source.")]
+    [Range(0f, 1f)] public float RefusalRumbleVolume = 1f;
     [Tooltip("Seconds to fade the rumble out once the screen has fully faded to black.")]
     public float RumbleFadeOutDuration = 0.15f;
     [Tooltip("Seconds to bring a refusal rumble up to full volume.")]
@@ -188,19 +202,6 @@ public class AudioHandler : MonoBehaviour
             }
         }
 
-        MusicMultipliers[DeckName.Labyrinth] = 0.3f;
-        MusicMultipliers[DeckName.Bacchanalia] = 0.3f;
-        MusicMultipliers[DeckName.Cyclops] = 0.3f;
-        MusicMultipliers[DeckName.SeasideCliffs] = 0.3f;
-        MusicMultipliers[DeckName.Troy] = 0.25f;
-        MusicMultipliers[DeckName.Hunt] = 0.3f;
-        MusicMultipliers[DeckName.Trials] = 0.2f;
-        MusicMultipliers[DeckName.Caves] = 0.2f;
-        MusicMultipliers[DeckName.Delphi] = 0.4f;
-        MusicMultipliers[DeckName.Throne] = 0.25f;
-        MusicMultipliers[DeckName.Fates] = 0.25f;
-        MusicMultipliers[DeckName.TheGate] = 0.25f;
-
         userMusicVolume = PlayerPrefs.GetFloat("UserMusicVolume", 0.5f);
         MusicSlider.value = userMusicVolume;
         userSoundEffectVolume = PlayerPrefs.GetFloat("UserSoundEffectVolume", 0.5f);
@@ -213,12 +214,14 @@ public class AudioHandler : MonoBehaviour
 
         Route(MusicSource, MusicGroup);
         Route(SoundEffectSource, BoardGroup);
-        Route(OtherSource, RitualsGroup);
+        Route(OtherSource, AmbienceGroup);
         Route(offeringCollectSource, OfferingsGroup);
-        Route(flameOngoingSource, RitualsGroup);
+        Route(flameOngoingSource, AmbienceGroup);
 
         // Exposed mixer params can't be set in Awake (the mixer isn't ready), so the slider levels go in here.
         ApplyUserVolumes();
+        if (MusicSource != null && MusicSource.clip == menuMusicClip)
+            currentMusicMultiplier = DecibelsToGain(MenuMusicDecibels);
         ApplyMusicVolume();
     }
 
@@ -424,7 +427,7 @@ public class AudioHandler : MonoBehaviour
                 return;
 
             // Silent: swap to the menu track at zero and bring it up.
-            currentMusicMultiplier = 1f;
+            currentMusicMultiplier = DecibelsToGain(MenuMusicDecibels);
             musicFadeMultiplier = 1f;
             musicFadeTarget = 1f;
             MusicSource.clip = menuMusicClip;
@@ -440,6 +443,19 @@ public class AudioHandler : MonoBehaviour
         ApplyMusicVolume();
         if (handoverMultiplier >= 1f)
             musicHandover = MusicHandover.None;
+    }
+
+    float GetTrackDecibels(DeckName track)
+    {
+        for (int i = 0; i < CombatMusicLevels.Count; i++)
+            if (CombatMusicLevels[i].Track == track)
+                return CombatMusicLevels[i].Decibels;
+        return 0f;
+    }
+
+    static float DecibelsToGain(float decibels)
+    {
+        return Mathf.Clamp01(Mathf.Pow(10f, decibels / 20f));
     }
 
     private void ApplyMusicVolume()
@@ -523,7 +539,7 @@ public class AudioHandler : MonoBehaviour
             return;
 
         CancelMusicHandover();
-        currentMusicMultiplier = 1f;
+        currentMusicMultiplier = DecibelsToGain(MenuMusicDecibels);
         musicFadeMultiplier = 1f;
         musicFadeTarget = 1f;
         MusicSource.clip = menuMusicClip;
@@ -544,10 +560,7 @@ public class AudioHandler : MonoBehaviour
                 CancelMusicHandover();
                 MusicSource.clip = audioClip;
 
-                if (MusicMultipliers.ContainsKey(name))
-                {
-                    currentMusicMultiplier = MusicMultipliers[name];
-                }
+                currentMusicMultiplier = DecibelsToGain(GetTrackDecibels(name));
 
                 ApplyMusicVolume();
 
