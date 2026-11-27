@@ -31,13 +31,17 @@ public class DeckPileScreenHandler : MonoBehaviour
     [Header("Text")]
     public string PlayerTitle = "Your Deck";
     [Tooltip("{0} is the number of cards left to draw.")]
-    public string DrawPileSubtitle = "{0} cards left to draw, in no particular order. When out of cards, your full deck is shuffled back into your draw pile";
+    [TextArea(2, 4)]
+    public string DrawPileSubtitle = "{0} cards left to draw, in no particular order.\nWhen out of cards, your full deck is shuffled back into your draw pile.";
     public string DrawPileSingularSubtitle = "1 card left to draw";
+    [TextArea(2, 4)]
     public string DrawPileEmptySubtitle = "No cards left to draw. Your next draw reshuffles your whole deck.";
     [Tooltip("{0} is the number of cards in the deck.")]
+    [TextArea(2, 4)]
     public string FullDeckSubtitle = "{0} cards in your deck";
     public string EnemyTitle = "Enemy's Deck";
     [Tooltip("{0} is the number of cards in the enemy's deck.")]
+    [TextArea(2, 4)]
     public string EnemySubtitle = "{0} cards they might draw";
 
     [Header("Tab Colors")]
