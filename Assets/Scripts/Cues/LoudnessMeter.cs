@@ -68,8 +68,9 @@ public class LoudnessMeter : MonoBehaviour
         if (instance == null)
             return "LoudnessMeter is off (F11)";
         instance.Read(out double m, out double s, out double i, out float seconds, out float peak3, out float peakAll);
-        return string.Format("M {0} S {1} I {2} LUFS over {3:F0} s, peak {4} (max {5}) dBFS",
-            Fmt(m), Fmt(s), Fmt(i), seconds, Fmt(peak3), Fmt(peakAll));
+        return string.Format("M {0} S {1} I {2} LUFS over {3:F0} s, peak {4} (max {5}) dBFS, limiter {6} (max {7}) dB",
+            Fmt(m), Fmt(s), Fmt(i), seconds, Fmt(peak3), Fmt(peakAll),
+            Fmt(MasterLimiter.CurrentReductionDb), Fmt(MasterLimiter.WorstReductionDb));
     }
 
     static AudioListener FindListener()
@@ -103,6 +104,7 @@ public class LoudnessMeter : MonoBehaviour
 
         framesPerSubBlock = Mathf.Max(1, (int)(fs / 10));
         shownAt = Time.unscaledTime;
+        MasterLimiter.ResetStats();
     }
 
     void OnDestroy()
@@ -233,7 +235,11 @@ public class LoudnessMeter : MonoBehaviour
         Read(out double m, out double s, out double i, out float seconds, out float peak3, out float peakAll);
         string integratedColour = double.IsNegativeInfinity(i) ? "white"
             : Math.Abs(i - TargetLufs) <= 2 ? "#8fd18f" : "#e8c070";
-        string peakColour = peakAll > -1f ? "#ff7070" : "white";
+        // The limiter holds peaks at its ceiling (-1 dBFS), so red means something got past it.
+        string peakColour = peakAll > -0.9f ? "#ff7070" : "white";
+        string limiter = MasterLimiter.IsActive
+            ? "limiter " + Fmt(MasterLimiter.CurrentReductionDb) + " dB   max " + Fmt(MasterLimiter.WorstReductionDb)
+            : "limiter off";
 
         AudioHandler audio = View.Instance != null ? View.Instance.AudioHandler : null;
         string sliders = audio != null
@@ -246,10 +252,11 @@ public class LoudnessMeter : MonoBehaviour
             "short-term " + Fmt(s) + "\n" +
             "<color=" + integratedColour + ">integrated " + Fmt(i) + "</color>   over " + FormatTime(seconds) + "\n" +
             "<color=" + peakColour + ">peak " + Fmt(peak3) + " dBFS   max " + Fmt(peakAll) + "</color>\n" +
+            limiter + "\n" +
             sliders + "\n" +
             "<size=12>F11 twice restarts the reading</size>";
 
-        GUI.Box(new Rect(UnityEngine.Screen.width - 330, 10, 320, 170), text, style);
+        GUI.Box(new Rect(UnityEngine.Screen.width - 330, 10, 320, 190), text, style);
     }
 
     static string FormatTime(float seconds)
