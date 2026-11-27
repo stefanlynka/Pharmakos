@@ -144,7 +144,18 @@ AudioMixerController:
     name: MusicVolume
   - guid: 04deffe67d462c8429586c692d674e43
     name: SFXVolume
-  m_AudioMixerGroupViews: []
+  m_AudioMixerGroupViews:
+  - guids:
+    - 518064a5a805ea54ba87bd482274a010
+    - 1f8b672893df46044af6f83e96086178
+    - bba1673212788c54b96c672bffae1919
+    - 06df05ce31afca046a17ea9d95b45350
+    - 0116c53df279afa47af1787139f87253
+    - c66fd9b566cda0642b142827dabf712a
+    - 09a2967eeaec0854d9d85db08e404f20
+    - dbaf28c30e3d5a043bc8a8665f226277
+    - de18e6d85ab553f4b94d49c1975696f7
+    name: View
   m_CurrentViewIndex: 0
   m_TargetSnapshot: {fileID: 24500006}
 --- !u!243 &24300002
@@ -195,7 +206,7 @@ AudioMixerSnapshotController:
   m_FloatValues:
     3b3b9c30e66709c48b6c3496a448d229: -7.2
     79d34e600c7693b4fb576cbc35078de0: -8
-    11088f213683daa4f9915daed3256160: 0
+    11088f213683daa4f9915daed3256160: 5.545087
     e5c9afe2561259a4382787bbe796677c: -15.96
     e9680e1493a9ea04d82064ad12024bad: -3
     5fb9b776e179c034b97c981e2cfb807c: 2
