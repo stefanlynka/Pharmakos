@@ -13,8 +13,11 @@ using UnityEngine.EventSystems;
 /// <see cref="PreviewCount"/>. It is built from layers of a few cards, each nudged and turned a little (seeded, so it
 /// never changes between frames) so it reads as a hand-stacked pile rather than a box.
 ///
-/// The count shown lags the model on purpose: it drops as each draw animation leaves the pile
-/// (<see cref="NotifyCardLeft"/>) and resyncs with the model whenever no animation is playing.
+/// The count shown lags the model on purpose: a draw empties the model's deck at once, but the card should only
+/// leave the pile when its animation plays. So queued draw animations are counted (<see cref="ExpectCardLeaving"/>,
+/// from MoveCardAnimation's constructor) and added back until each one plays (<see cref="NotifyCardLeft"/>).
+/// Never snap to the model while animations are pending: the pile would shrink early and grow back, and every
+/// change of count changes which (twisted) layer is on top, so it reads as the pile tilting.
 /// </summary>
 [ExecuteAlways]
 public class DeckPile : MonoBehaviour
@@ -84,7 +87,7 @@ public class DeckPile : MonoBehaviour
     MaterialPropertyBlock block, labelBlock;
     Color sideBaseColor = Color.white, backBaseColor = Color.white;
     float hover;
-    int shownCount = -1;
+    int pendingLeaves;
     ViewPlayer viewPlayer;
     BoxCollider hitBox;
     bool popupShown;
@@ -98,9 +101,20 @@ public class DeckPile : MonoBehaviour
     public static void NotifyCardLeft(Player owner)
     {
         DeckPile pile = For(owner);
-        if (pile != null && pile.shownCount > 0)
-            pile.shownCount--;
+        if (pile != null && pile.pendingLeaves > 0)
+            pile.pendingLeaves--;
     }
+
+    /// <summary>A draw animation for <paramref name="owner"/>'s pile was queued: keep showing that card until it plays.</summary>
+    public static void ExpectCardLeaving(Player owner)
+    {
+        DeckPile pile = For(owner);
+        if (pile != null)
+            pile.pendingLeaves++;
+    }
+
+    // What the pile shows: the model's deck plus the cards whose draw animation hasn't played yet.
+    int ShownCount => Player != null && Player.Deck != null ? Player.Deck.Count + pendingLeaves : 0;
 
     /// <summary>The pile shown for <paramref name="owner"/>, or null.</summary>
     public static DeckPile For(Player owner)
@@ -119,7 +133,40 @@ public class DeckPile : MonoBehaviour
     public float WorldCardWidth => CardWidth * transform.lossyScale.x;
 
     /// <summary>World position of the top card's centre: where drawn cards leave from.</summary>
-    public Vector3 TopPosition => BoardMatrix().MultiplyPoint3x4(new Vector3(0f, 0f, -StackHeight(Mathf.Max(0, shownCount)) - HoverLift * hover));
+    public Vector3 TopPosition
+    {
+        get
+        {
+            int count = ShownCount;
+            Vector2 offset = Vector2.zero;
+            if (count > 0)
+                LayerPose(TopLayer(count), out offset, out _);
+            return BoardMatrix().MultiplyPoint3x4(new Vector3(offset.x, offset.y, -StackHeight(count) - HoverLift * hover));
+        }
+    }
+
+    /// <summary>Turn (degrees, in the board plane) of the top card, so a drawn card leaves at the angle it lay at.</summary>
+    public float TopTwist
+    {
+        get
+        {
+            int count = ShownCount;
+            if (count <= 0)
+                return PileTwist;
+            LayerPose(TopLayer(count), out _, out float twist);
+            return twist;
+        }
+    }
+
+    int TopLayer(int count) => (count - 1) / Mathf.Max(1, CardsPerLayer);
+
+    // Seeded per layer (counted from the bottom), so a layer keeps its place as the pile shrinks.
+    void LayerPose(int layer, out Vector2 offset, out float twist)
+    {
+        var random = new System.Random(layer * 7919 + 17);
+        offset = new Vector2((float)random.NextDouble() * 2f - 1f, (float)random.NextDouble() * 2f - 1f) * LayerJitter;
+        twist = PileTwist + ((float)random.NextDouble() * 2f - 1f) * LayerTwist;
+    }
 
     void OnEnable()
     {
@@ -179,10 +226,11 @@ public class DeckPile : MonoBehaviour
         if (player == null || player.Deck == null)
             return 0;
 
-        int modelCount = player.Deck.Count;
-        if (shownCount < 0 || !AnimationHandler.IsAnimating)
-            shownCount = modelCount;
-        return shownCount;
+        // Nothing playing or queued: any pending draws were dropped (e.g. the fight was cleared), so forget them.
+        if (pendingLeaves > 0 && AnimationHandler.ActiveAnimationCount <= 0
+            && (View.Instance == null || View.Instance.AnimationHandler.AnimationActionQueue.Count == 0))
+            pendingLeaves = 0;
+        return ShownCount;
     }
 
     float StackHeight(int count) => Mathf.Min(MaxHeight, count * CardThickness);
@@ -417,10 +465,7 @@ public class DeckPile : MonoBehaviour
             float z0 = -cardsBelow * perCard;
             float z1 = -(cardsBelow + cards) * perCard;
 
-            // Seeded per layer, so a layer keeps its place as the pile shrinks.
-            var random = new System.Random(layer * 7919 + 17);
-            Vector2 offset = new Vector2((float)random.NextDouble() * 2f - 1f, (float)random.NextDouble() * 2f - 1f) * LayerJitter;
-            float twist = PileTwist + ((float)random.NextDouble() * 2f - 1f) * LayerTwist;
+            LayerPose(layer, out Vector2 offset, out float twist);
             Quaternion rotation = Quaternion.Euler(0f, 0f, twist);
 
             // Sides: one quad per outline segment, V counting cards so every card shows its own edge.

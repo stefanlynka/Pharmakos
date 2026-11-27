@@ -52,6 +52,11 @@ public class MoveCardAnimation : AnimationAction
         this.newZone = newZone;
         this.duration = duration;
         this.newIndex = newIndex;
+
+        // Built when the draw is queued (view only, never in AI simulation): the pile keeps showing this card
+        // until the animation plays. A steal copies a card rather than taking one off the pile.
+        if (previousZone == GameZone.Deck && previousOwner == newOwner)
+            DeckPile.ExpectCardLeaving(previousOwner);
     }
 
     public override void Play(Action onFinish = null)
@@ -89,7 +94,9 @@ public class MoveCardAnimation : AnimationAction
                     break;
                 case GameZone.Deck when DeckPile.For(previousOwner) != null:
                     sourcePile = DeckPile.For(previousOwner);
+                    // Read the top card's place before the pile lets it go.
                     viewCard.transform.position = sourcePile.TopPosition;
+                    flipFromTwist = sourcePile.TopTwist;
                     // A steal copies a card rather than taking one off the pile.
                     if (previousOwner == newOwner)
                         DeckPile.NotifyCardLeft(previousOwner);
@@ -209,7 +216,6 @@ public class MoveCardAnimation : AnimationAction
         restRotation = viewCard.transform.rotation;
         float width = viewCard.CardCollider != null ? viewCard.CardCollider.size.x : 5.4f;
         startScale = sourcePile.WorldCardWidth / Mathf.Max(0.01f, width);
-        flipFromTwist = sourcePile.PileTwist;
         endsFaceDown = !newOwner.IsHuman;
         tweenRotation = false;
         CardBackFace.Attach(viewCard, sourcePile.BackMaterial);
