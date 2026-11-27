@@ -223,6 +223,10 @@ public class Controller : MonoBehaviour
             Debug.Log("Dev hotkey: starting test chamber");
             StartTestChamber();
         }
+
+        // Ctrl+Shift+M anywhere: show / hide the loudness meter (LUFS of the final mix). Showing it restarts the reading.
+        if (Input.GetKeyDown(KeyCode.M))
+            LoudnessMeter.Toggle();
     }
 
     private void LoadCueTestSetup(int step)
