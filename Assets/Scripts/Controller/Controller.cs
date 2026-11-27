@@ -316,6 +316,13 @@ public class Controller : MonoBehaviour
 
     private void HandleEscapeKey()
     {
+        // A confirm dialog (e.g. the pause menu's Quit) closes first.
+        if (ConfirmDialog.Open != null)
+        {
+            ConfirmDialog.Open.Close();
+            return;
+        }
+
         if (ContentScrollView.IsActive)
         {
             if (CurrentScreen == ScreenName.Status)
@@ -849,6 +856,9 @@ public class Controller : MonoBehaviour
     // Options opens from the pause menu or the start menu; Back returns to whichever it came from.
     bool optionsOpenedFromStart;
 
+    /// <summary>True on the overworld map, where the run has just been saved (the pause menu's leave prompts use it).</summary>
+    public bool IsOnMap => CurrentScreen == ScreenName.Overworld;
+
     public void GoToOptions()
     {
         optionsOpenedFromStart = ScreenHandler.Instance.CurrentScreen != null
@@ -1059,6 +1069,8 @@ public class Controller : MonoBehaviour
         if (!GamePaused)
             return;
 
+        if (ConfirmDialog.Open != null)
+            ConfirmDialog.Open.Close();
         GamePaused = false;
         ScreenHandler.Instance.HideScreen(ScreenName.Pause, true);
         ScreenHandler.Instance.HideScreen(ScreenName.Options, true);
