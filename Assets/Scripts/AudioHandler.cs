@@ -672,6 +672,32 @@ public class AudioHandler : MonoBehaviour
             SoundEffectSource.PlayOneShot(clip, volumeScale);
     }
 
+    AudioSource hoverSource;
+
+    /// <summary>
+    /// UI hover ticks (the legal-target Bump) on a voice of their own: a new one restarts it instead of stacking,
+    /// so sweeping the cursor across a row of targets can't pile copies up and clip (four in phase = +12 dB).
+    /// </summary>
+    public void PlayHover(AudioClip clip, float volumeScale = 1f)
+    {
+        if (clip == null)
+            return;
+
+        if (hoverSource == null)
+        {
+            hoverSource = gameObject.AddComponent<AudioSource>();
+            hoverSource.playOnAwake = false;
+            hoverSource.spatialBlend = 0f;
+            hoverSource.loop = false;
+            hoverSource.outputAudioMixerGroup = BoardGroup;
+        }
+
+        hoverSource.Stop();
+        hoverSource.clip = clip;
+        hoverSource.volume = Mathf.Clamp01(volumeScale);
+        hoverSource.Play();
+    }
+
     /// <summary>
     /// Plays a ritual's invocation, timed to RitualInvocationVfx (its notes fall on the VFX beats). Falls back to the
     /// old whoosh if the ritual has no clip yet. Rendered by Tools/Audio/build_ritual_sounds.py.

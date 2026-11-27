@@ -573,6 +573,6 @@ public class SelectionHandler
         if (legalTargetHoverClip == null)
             legalTargetHoverClip = Resources.Load<AudioClip>(LegalTargetHoverSoundPath);
 
-        View.Instance.AudioHandler.PlayOneShot(legalTargetHoverClip);
+        View.Instance.AudioHandler.PlayHover(legalTargetHoverClip);
     }
 }
