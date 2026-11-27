@@ -108,8 +108,10 @@ public class AudioHandler : MonoBehaviour
     [Tooltip("Spell cast sounds (CuePlayer.PlayCast). Still scaled by the SFX slider. In the test chamber, [ and ] step both cue volumes.")]
     [Range(0f, 2f)] public float SpellCastVolume = 0.45f;
 
-    private float userMusicVolume = 0.5f;
-    private float userSoundEffectVolume = 0.5f;
+    // New players start at 0.8 (-3.9 dB). Full slider (0 dB) is where the mix peaks just under -3 dBFS.
+    const float DefaultUserVolume = 0.8f;
+    private float userMusicVolume = DefaultUserVolume;
+    private float userSoundEffectVolume = DefaultUserVolume;
 
     private float currentMusicMultiplier = 1.0f;
 
@@ -202,9 +204,9 @@ public class AudioHandler : MonoBehaviour
             }
         }
 
-        userMusicVolume = PlayerPrefs.GetFloat("UserMusicVolume", 0.5f);
+        userMusicVolume = PlayerPrefs.GetFloat("UserMusicVolume", DefaultUserVolume);
         MusicSlider.value = userMusicVolume;
-        userSoundEffectVolume = PlayerPrefs.GetFloat("UserSoundEffectVolume", 0.5f);
+        userSoundEffectVolume = PlayerPrefs.GetFloat("UserSoundEffectVolume", DefaultUserVolume);
         SoundEffectSlider.value = userSoundEffectVolume;
 
         OtherAudioByName[OtherSoundType.Rumble] = Resources.Load<AudioClip>("Audio/Other/Rumble");
@@ -244,7 +246,7 @@ public class AudioHandler : MonoBehaviour
 
     /// <summary>
     /// Slider position to fader dB. Squared amplitude (40·log10) so each step of the slider sounds like a similar
-    /// change; the Master fader's +6 dB makes the default 0.5 land where the old linear sliders did (0.5 = -6 dB).
+    /// change: 1 = 0 dB, 0.8 = -3.9 dB, 0.5 = -12 dB, 0.1 = -40 dB.
     /// </summary>
     public static float SliderToDecibels(float slider)
     {

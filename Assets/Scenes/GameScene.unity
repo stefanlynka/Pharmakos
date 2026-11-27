@@ -38693,26 +38693,26 @@ MonoBehaviour:
   MenuMusicDecibels: 0
   CombatMusicLevels:
   - Track: 4
-    Decibels: -9
+    Decibels: -10.6
   - Track: 5
-    Decibels: -17
+    Decibels: -16.8
   - Track: 6
     Decibels: -9.2
   - Track: 7
-    Decibels: -10.8
+    Decibels: -10.1
   - Track: 8
-    Decibels: -10.2
+    Decibels: -9
   - Track: 9
-    Decibels: -15.9
+    Decibels: -13.2
   - Track: 10
-    Decibels: -16.3
+    Decibels: -17.3
   - Track: 11
-    Decibels: -6.6
+    Decibels: -7.9
   - Track: 12
-    Decibels: -5
+    Decibels: -6
   FlameOngoingDelay: 2
-  RumbleVolume: 1
-  RefusalRumbleVolume: 1
+  RumbleVolume: 0.5
+  RefusalRumbleVolume: 0.5
   RumbleFadeOutDuration: 0.15
   RumbleFadeInDuration: 0.08
   RumbleStartTime: 5
