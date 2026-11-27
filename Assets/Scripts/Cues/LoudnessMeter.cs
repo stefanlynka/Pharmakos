@@ -6,7 +6,7 @@ using UnityEngine;
 /// <summary>
 /// Dev-only loudness meter for the game's final output (after the mixer), per ITU-R BS.1770 / EBU R128:
 /// K-weighted momentary (400 ms), short-term (3 s) and gated integrated loudness in LUFS, plus sample peak.
-/// Ctrl+Shift+M toggles it (Controller.HandleDevHotkeys); every time it's shown the integrated reading restarts.
+/// F11 toggles it (Controller.HandleDevHotkeys); every time it's shown the integrated reading restarts.
 /// It sits on the active AudioListener and reads the mix in OnAudioFilterRead, so it measures exactly what the
 /// player hears at the current sliders. Compiled out of release builds.
 /// </summary>
@@ -66,7 +66,7 @@ public class LoudnessMeter : MonoBehaviour
     public static string Snapshot()
     {
         if (instance == null)
-            return "LoudnessMeter is off (Ctrl+Shift+M)";
+            return "LoudnessMeter is off (F11)";
         instance.Read(out double m, out double s, out double i, out float seconds, out float peak3, out float peakAll);
         return string.Format("M {0} S {1} I {2} LUFS over {3:F0} s, peak {4} (max {5}) dBFS",
             Fmt(m), Fmt(s), Fmt(i), seconds, Fmt(peak3), Fmt(peakAll));
@@ -247,7 +247,7 @@ public class LoudnessMeter : MonoBehaviour
             "<color=" + integratedColour + ">integrated " + Fmt(i) + "</color>   over " + FormatTime(seconds) + "\n" +
             "<color=" + peakColour + ">peak " + Fmt(peak3) + " dBFS   max " + Fmt(peakAll) + "</color>\n" +
             sliders + "\n" +
-            "<size=12>Ctrl+Shift+M twice restarts the reading</size>";
+            "<size=12>F11 twice restarts the reading</size>";
 
         GUI.Box(new Rect(UnityEngine.Screen.width - 330, 10, 320, 170), text, style);
     }

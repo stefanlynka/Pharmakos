@@ -213,6 +213,11 @@ public class Controller : MonoBehaviour
                 CueTestSetups.StepVolume(volumeStep);
         }
 
+        // F11 anywhere: show / hide the loudness meter (LUFS of the final mix). Showing it restarts the reading.
+        // (F9 is the Profiler's record key in the editor.)
+        if (Input.GetKeyDown(KeyCode.F11))
+            LoudnessMeter.Toggle();
+
         bool ctrl = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);
         bool shift = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
         if (!ctrl || !shift) return;
@@ -223,10 +228,6 @@ public class Controller : MonoBehaviour
             Debug.Log("Dev hotkey: starting test chamber");
             StartTestChamber();
         }
-
-        // Ctrl+Shift+M anywhere: show / hide the loudness meter (LUFS of the final mix). Showing it restarts the reading.
-        if (Input.GetKeyDown(KeyCode.M))
-            LoudnessMeter.Toggle();
     }
 
     private void LoadCueTestSetup(int step)
