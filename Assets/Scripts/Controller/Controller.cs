@@ -348,14 +348,15 @@ public class Controller : MonoBehaviour
             }
         }
 
+        if (ScreenHandler.Instance.CurrentScreen != null
+            && ScreenHandler.Instance.CurrentScreen.Name == ScreenName.Options)
+        {
+            LeaveOptions();
+            return;
+        }
+
         if (GamePaused)
         {
-            if (ScreenHandler.Instance.CurrentScreen != null
-                && ScreenHandler.Instance.CurrentScreen.Name == ScreenName.Options)
-            {
-                GoToPause();
-                return;
-            }
 
             UnPauseGame();
             return;
@@ -845,9 +846,28 @@ public class Controller : MonoBehaviour
         View.ClearPools();
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
+    // Options opens from the pause menu or the start menu; Back returns to whichever it came from.
+    bool optionsOpenedFromStart;
+
     public void GoToOptions()
     {
+        optionsOpenedFromStart = ScreenHandler.Instance.CurrentScreen != null
+            && ScreenHandler.Instance.CurrentScreen.Name == ScreenName.Start;
         ScreenHandler.Instance.ShowScreen(ScreenName.Options, true);
+    }
+
+    /// <summary>The Options screen's Back button (and Escape there).</summary>
+    public void LeaveOptions()
+    {
+        if (!optionsOpenedFromStart)
+        {
+            GoToPause();
+            return;
+        }
+
+        ScreenHandler.Instance.HideScreen(ScreenName.Options, true);
+        ScreenHandler.Instance.ShowScreen(ScreenName.Start, true);
+        RefreshStartMenu();
     }
     public void GoToPause()
     {

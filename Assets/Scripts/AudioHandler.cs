@@ -109,7 +109,7 @@ public class AudioHandler : MonoBehaviour
     [Range(0f, 2f)] public float SpellCastVolume = 0.45f;
 
     // New players start at 0.8 (-3.9 dB). Full slider (0 dB) is where the mix peaks just under -3 dBFS.
-    const float DefaultUserVolume = 0.8f;
+    public const float DefaultUserVolume = 0.8f;
     private float userMusicVolume = DefaultUserVolume;
     private float userSoundEffectVolume = DefaultUserVolume;
 
