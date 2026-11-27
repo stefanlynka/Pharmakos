@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0b759222ec710442aae58b2573ffdd5, type: 3}
+  m_Name: MusicLevels
+  m_EditorClassIdentifier: 
+  MenuMusicDecibels: 0
+  CombatMusicLevels:
+  - Track: 4
+    Decibels: -10.6
+  - Track: 5
+    Decibels: -16.8
+  - Track: 6
+    Decibels: -9.2
+  - Track: 7
+    Decibels: -10.1
+  - Track: 8
+    Decibels: -9
+  - Track: 9
+    Decibels: -13.2
+  - Track: 10
+    Decibels: -17.3
+  - Track: 11
+    Decibels: -7.9
+  - Track: 12
+    Decibels: -6

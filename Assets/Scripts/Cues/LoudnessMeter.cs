@@ -61,6 +61,35 @@ public class LoudnessMeter : MonoBehaviour
 
     public static bool IsShown => instance != null;
 
+    /// <summary>Starts the readings over (integrated, peaks, limiter max) without hiding the meter.</summary>
+    public static void Restart()
+    {
+        if (instance == null)
+            return;
+        lock (instance.gate)
+        {
+            instance.subBlocks.Clear();
+            instance.subPeaks.Clear();
+            instance.gatingBlocks.Clear();
+            instance.sessionPeak = 0;
+            instance.cachedIntegrated = double.NegativeInfinity;
+            instance.nextIntegrate = 0;
+        }
+        instance.shownAt = Time.unscaledTime;
+        MasterLimiter.ResetStats();
+    }
+
+    /// <summary>The integrated reading, if the meter is open and has measured at least minSeconds.</summary>
+    public static bool TryGetIntegrated(out double lufs, float minSeconds)
+    {
+        lufs = double.NegativeInfinity;
+        if (instance == null)
+            return false;
+        instance.Read(out _, out _, out double integrated, out float seconds, out _, out _);
+        lufs = integrated;
+        return seconds >= minSeconds && !double.IsNegativeInfinity(integrated);
+    }
+
     /// <summary>Current readings, for checking from code (MCP execute_code): momentary, short-term, integrated LUFS,
     /// seconds measured, peak over the last 3 s and over the session (dBFS).</summary>
     public static string Snapshot()
@@ -255,8 +284,12 @@ public class LoudnessMeter : MonoBehaviour
             limiter + "\n" +
             sliders + "\n" +
             "<size=12>F11 twice restarts the reading</size>";
+        if (audio != null)
+            text += "\n\n" + audio.DevTuningLabel();
 
-        GUI.Box(new Rect(UnityEngine.Screen.width - 330, 10, 320, 190), text, style);
+        float width = 320;
+        float height = style.CalcHeight(new GUIContent(text), width);
+        GUI.Box(new Rect(UnityEngine.Screen.width - width - 10, 10, width, height), text, style);
     }
 
     static string FormatTime(float seconds)

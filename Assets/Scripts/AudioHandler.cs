@@ -66,19 +66,10 @@ public class AudioHandler : MonoBehaviour
     public Dictionary<SoundEffectType, AudioClip> SoundEffectsByName = new Dictionary<SoundEffectType, AudioClip>();
     public Dictionary<OtherSoundType, AudioClip> OtherAudioByName = new Dictionary<OtherSoundType, AudioClip>();
 
-    [Serializable]
-    public class MusicTrackLevel
-    {
-        public DeckName Track;
-        [Tooltip("Trim for this track. At most 0: the music source can't go above full volume.")]
-        [Range(-40f, 0f)] public float Decibels;
-    }
-
     [Header("Music Levels")]
-    [Tooltip("Trim for the menu track (dB, at most 0). The Tracks mixer group sets the music bus level.")]
-    [Range(-40f, 0f)] public float MenuMusicDecibels = 0f;
-    [Tooltip("Per-track trims (dB) that even out the combat tracks' loudness. Tracks not listed play at 0 dB.")]
-    public List<MusicTrackLevel> CombatMusicLevels = new List<MusicTrackLevel>();
+    [Tooltip("Per-track trims (Resources/Content/Audio/MusicLevels). Read every frame, so edits are heard at once, and "
+        + "as an asset they survive leaving play mode.")]
+    public MusicLevels MusicLevels;
 
     [Header("Ritual Flames")]
     [Tooltip("Seconds after a ritual flare begins before the looping flame bed starts.")]
@@ -119,7 +110,9 @@ public class AudioHandler : MonoBehaviour
     private float userMasterVolume = DefaultMasterVolume;
     private bool appFocused = true;
 
-    private float currentMusicMultiplier = 1.0f;
+    // What the music source is playing, for its trim: the menu track, or a combat track by deck name.
+    private bool playingMenuTrack = true;
+    private DeckName currentTrack = DeckName.None;
 
     [Header("Music Fade")]
     [Tooltip("Seconds for the music to fade down or back up (e.g. while a ritual is selected).")]
@@ -250,8 +243,7 @@ public class AudioHandler : MonoBehaviour
 
         // Exposed mixer params can't be set in Awake (the mixer isn't ready), so the slider levels go in here.
         ApplyUserVolumes();
-        if (MusicSource != null && MusicSource.clip == menuMusicClip)
-            currentMusicMultiplier = DecibelsToGain(MenuMusicDecibels);
+        playingMenuTrack = MusicSource != null && MusicSource.clip == menuMusicClip;
         ApplyMusicVolume();
     }
 
@@ -457,7 +449,7 @@ public class AudioHandler : MonoBehaviour
                 return;
 
             // Silent: swap to the menu track at zero and bring it up.
-            currentMusicMultiplier = DecibelsToGain(MenuMusicDecibels);
+            playingMenuTrack = true;
             musicFadeMultiplier = 1f;
             musicFadeTarget = 1f;
             MusicSource.clip = menuMusicClip;
@@ -475,12 +467,12 @@ public class AudioHandler : MonoBehaviour
             musicHandover = MusicHandover.None;
     }
 
-    float GetTrackDecibels(DeckName track)
+    /// <summary>The trim (dB) of whatever the music source is playing.</summary>
+    float CurrentTrackDecibels()
     {
-        for (int i = 0; i < CombatMusicLevels.Count; i++)
-            if (CombatMusicLevels[i].Track == track)
-                return CombatMusicLevels[i].Decibels;
-        return 0f;
+        if (MusicLevels == null)
+            return 0f;
+        return playingMenuTrack ? MusicLevels.MenuMusicDecibels : MusicLevels.GetDecibels(currentTrack);
     }
 
     static float DecibelsToGain(float decibels)
@@ -491,11 +483,13 @@ public class AudioHandler : MonoBehaviour
     private void ApplyMusicVolume()
     {
         if (MusicSource != null)
-            MusicSource.volume = currentMusicMultiplier * musicFadeMultiplier * handoverMultiplier;
+            MusicSource.volume = DecibelsToGain(CurrentTrackDecibels()) * musicFadeMultiplier * handoverMultiplier;
     }
 
     private void LateUpdate()
     {
+        // Every frame, so a trim changed in MusicLevels (inspector or the F11 tuning keys) is heard at once.
+        ApplyMusicVolume();
         UpdateMusicFade();
         UpdateMusicHandover();
         UpdateRumbleFade();
@@ -569,7 +563,7 @@ public class AudioHandler : MonoBehaviour
             return;
 
         CancelMusicHandover();
-        currentMusicMultiplier = DecibelsToGain(MenuMusicDecibels);
+        playingMenuTrack = true;
         musicFadeMultiplier = 1f;
         musicFadeTarget = 1f;
         MusicSource.clip = menuMusicClip;
@@ -577,6 +571,94 @@ public class AudioHandler : MonoBehaviour
         ApplyMusicVolume();
         MusicSource.Play();
     }
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+    // Music tuning bench, used while the F11 loudness meter is open (Controller.HandleDevHotkeys):
+    // , / . play the previous / next track (menu first, then every combat track), - / = nudge the playing track's
+    // trim by 0.5 dB. Each switch or nudge restarts the meter so its integrated reading is that track alone, and the
+    // last reading of every track heard is kept so they can be matched.
+    public const float TuningStepDecibels = 0.5f;
+    readonly Dictionary<string, double> tuningReadings = new Dictionary<string, double>();
+
+    List<DeckName> TuningTracks()
+    {
+        var tracks = new List<DeckName>(MusicByName.Keys);
+        tracks.Sort();
+        return tracks;
+    }
+
+    string CurrentTrackLabel() => playingMenuTrack ? "Menu" : currentTrack.ToString();
+
+    public void DevCycleTrack(int step)
+    {
+        if (MusicSource == null)
+            return;
+        RecordTuningReading();
+
+        List<DeckName> tracks = TuningTracks();
+        // Index 0 is the menu track, 1.. the combat tracks.
+        int count = tracks.Count + 1;
+        int index = playingMenuTrack ? 0 : tracks.IndexOf(currentTrack) + 1;
+        index = ((index + step) % count + count) % count;
+
+        CancelMusicHandover();
+        musicFadeMultiplier = 1f;
+        musicFadeTarget = 1f;
+        playingMenuTrack = index == 0;
+        if (!playingMenuTrack)
+            currentTrack = tracks[index - 1];
+        MusicSource.clip = playingMenuTrack ? menuMusicClip : MusicByName[currentTrack];
+        MusicSource.loop = true;
+        ApplyMusicVolume();
+        MusicSource.Play();
+        LoudnessMeter.Restart();
+    }
+
+    public void DevNudgeTrim(int step)
+    {
+        if (MusicLevels == null)
+            return;
+        float decibels = CurrentTrackDecibels() + step * TuningStepDecibels;
+        if (playingMenuTrack)
+            MusicLevels.MenuMusicDecibels = Mathf.Clamp(decibels, MusicLevels.MinDecibels, 0f);
+        else
+            MusicLevels.SetDecibels(currentTrack, decibels);
+#if UNITY_EDITOR
+        UnityEditor.EditorUtility.SetDirty(MusicLevels);
+#endif
+        ApplyMusicVolume();
+        LoudnessMeter.Restart();
+    }
+
+    void RecordTuningReading()
+    {
+        if (LoudnessMeter.TryGetIntegrated(out double lufs, minSeconds: 5f))
+            tuningReadings[CurrentTrackLabel()] = lufs;
+    }
+
+    /// <summary>Lines for the loudness meter: the playing track and its trim, the keys, and earlier readings.</summary>
+    public string DevTuningLabel()
+    {
+        RecordTuningReading();
+        var text = new System.Text.StringBuilder();
+        text.Append("<b>music</b>  ").Append(CurrentTrackLabel())
+            .Append("   trim ").Append(CurrentTrackDecibels().ToString("F1")).Append(" dB\n");
+        text.Append("<size=12>, . track    - = trim ").Append(TuningStepDecibels.ToString("0.#")).Append(" dB</size>");
+        if (tuningReadings.Count > 0)
+        {
+            text.Append("\n<size=12>");
+            int i = 0;
+            foreach (KeyValuePair<string, double> reading in tuningReadings)
+            {
+                text.Append(i % 2 == 0 ? (i > 0 ? "\n" : "") : "    ");
+                text.Append(reading.Key).Append(" ").Append(reading.Value.ToString("F1"));
+                i++;
+            }
+            text.Append("</size>");
+        }
+        return text.ToString();
+    }
+#endif
 
     public void PlayMusic(DeckName name)
     {
@@ -590,7 +672,8 @@ public class AudioHandler : MonoBehaviour
                 CancelMusicHandover();
                 MusicSource.clip = audioClip;
 
-                currentMusicMultiplier = DecibelsToGain(GetTrackDecibels(name));
+                playingMenuTrack = false;
+                currentTrack = name;
 
                 ApplyMusicVolume();
 

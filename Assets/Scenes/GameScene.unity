@@ -39152,26 +39152,7 @@ MonoBehaviour:
   CropBaseVolume: 1
   ScrollBaseVolume: 1
   MinOfferingCollectInterval: 0.12
-  MenuMusicDecibels: 0
-  CombatMusicLevels:
-  - Track: 4
-    Decibels: -10.6
-  - Track: 5
-    Decibels: -16.8
-  - Track: 6
-    Decibels: -9.2
-  - Track: 7
-    Decibels: -10.1
-  - Track: 8
-    Decibels: -9
-  - Track: 9
-    Decibels: -13.2
-  - Track: 10
-    Decibels: -17.3
-  - Track: 11
-    Decibels: -7.9
-  - Track: 12
-    Decibels: -6
+  MusicLevels: {fileID: 11400000, guid: 5acedfb0c9f1aed46bd8d234691907b9, type: 2}
   FlameOngoingDelay: 2
   RumbleVolume: 0.5
   RefusalRumbleVolume: 0.5

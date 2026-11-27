@@ -218,6 +218,19 @@ public class Controller : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.F11))
             LoudnessMeter.Toggle();
 
+        // While the meter is open: , / . play the previous / next music track, - / = trim it down / up 0.5 dB
+        // (saved to MusicLevels). Best done on the main menu, where only the music is playing.
+        if (LoudnessMeter.IsShown && View.Instance != null && View.Instance.AudioHandler != null)
+        {
+            AudioHandler audio = View.Instance.AudioHandler;
+            int trackStep = Input.GetKeyDown(KeyCode.Period) ? 1 : Input.GetKeyDown(KeyCode.Comma) ? -1 : 0;
+            if (trackStep != 0)
+                audio.DevCycleTrack(trackStep);
+            int trimStep = Input.GetKeyDown(KeyCode.Equals) ? 1 : Input.GetKeyDown(KeyCode.Minus) ? -1 : 0;
+            if (trimStep != 0)
+                audio.DevNudgeTrim(trimStep);
+        }
+
         bool ctrl = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);
         bool shift = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
         if (!ctrl || !shift) return;
