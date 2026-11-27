@@ -22,6 +22,25 @@ public class ViewHandHandler : MonoBehaviour
 
     public static Vector3 HighlightScaleVector = new Vector3(2,2,2);
 
+    [Header("Face-down fan (the enemy's hand)")]
+    [Tooltip("Show this hand as card backs fanned out from the top of the screen. Cards turn face up as they're played.")]
+    public bool FaceDown = false;
+    [Tooltip("Card back for this hand. Falls back to the owner's DeckPile back.")]
+    public Material BackMaterial;
+    public float FanScale = 1f;
+    [Tooltip("Furthest the outer cards' centres may be apart (local units); cards bunch up to fit.")]
+    public float FanWidth = 17f;
+    [Tooltip("Centre-to-centre spacing while there's room.")]
+    public float FanMaxStep = 3.4f;
+    public float FanDegreesPerCard = 2.5f;
+    public float FanMaxDegrees = 10f;
+    [Tooltip("How far the outermost cards rise (local units), so the fan curves like a held hand.")]
+    public float FanArcLift = 0.6f;
+    [Tooltip("Each card sits this much nearer the camera than the one to its left.")]
+    public float FanDepthStep = 0.05f;
+    [Tooltip("How quickly cards settle into their place in the fan (higher is snappier).")]
+    public float FanSmoothing = 14f;
+
     ViewCard raisedKeywordCard;
 
     public void UpdateHand()
@@ -57,6 +76,20 @@ public class ViewHandHandler : MonoBehaviour
         {
             return;
         }
+        if (FaceDown)
+        {
+            // Keep its place on screen and glide into the fan from there.
+            viewCard.transform.SetParent(transform, true);
+            ViewCards.Add(viewCard);
+            // Replaces the deck pile's back a drawn card arrives with: up here, away from the board's lights, the
+            // hand uses its own (unlit) back so it reads like the cards' faces do.
+            CardBackFace.Attach(viewCard, GetBackMaterial(viewCard.Card.Owner));
+            viewCard.SetHighlight(false);
+            viewCard.SetDescriptiveMode(false);
+            RefreshPositions();
+            return;
+        }
+
         viewCard.transform.SetParent(transform, false);
         ViewCards.Add(viewCard);
         if (viewCard.Card.Owner.IsHuman)
@@ -91,6 +124,12 @@ public class ViewHandHandler : MonoBehaviour
 
         int cardCount = ViewCards.Count;
         if (cardCount == 0) return;
+
+        if (FaceDown)
+        {
+            RefreshFan();
+            return;
+        }
 
         float spacing = Mathf.Min(MaxSpacing, (HandWidth - CardWidth * cardCount) / cardCount);
 
@@ -140,6 +179,12 @@ public class ViewHandHandler : MonoBehaviour
     {
         if (index == -1) index = ViewCards.Count;
 
+        if (FaceDown)
+        {
+            GetFanPose(index, Mathf.Max(ViewCards.Count + 1, index + 1), out Vector3 fanPosition, out _);
+            return transform.TransformPoint(fanPosition);
+        }
+
         int cardCount = ViewCards.Count + 1;
         if (index >= cardCount)
         {
@@ -150,6 +195,52 @@ public class ViewHandHandler : MonoBehaviour
 
         Vector3 newPos = transform.position + new Vector3(CardWidth / 2 + CardWidth * index + spacing * index, CardY, CardZ - CardZOffset * index);
         return newPos;
+    }
+
+    // The enemy's hand: card backs hanging from the top of the screen, fanned like a held hand seen from across the
+    // table. Cards ease into place, so one arriving (or leaving) slides the rest over.
+    void RefreshFan()
+    {
+        float blend = 1f - Mathf.Exp(-FanSmoothing * Time.deltaTime);
+        Vector3 scale = Vector3.one * FanScale;
+        for (int i = 0; i < ViewCards.Count; i++)
+        {
+            ViewCard viewCard = ViewCards[i];
+            GetFanPose(i, ViewCards.Count, out Vector3 position, out Quaternion rotation);
+            Transform card = viewCard.transform;
+            card.localPosition = Vector3.Lerp(card.localPosition, position, blend);
+            card.localRotation = Quaternion.Slerp(card.localRotation, rotation, blend);
+            card.localScale = Vector3.Lerp(card.localScale, scale, blend);
+            viewCard.SetHighlight(false);
+        }
+    }
+
+    /// <summary>Card <paramref name="index"/>'s resting place in a fan of <paramref name="count"/> (hand-local).</summary>
+    public void GetFanPose(int index, int count, out Vector3 position, out Quaternion rotation)
+    {
+        float middle = (count - 1) * 0.5f;
+        float step = count > 1 ? Mathf.Min(FanMaxStep, FanWidth / (count - 1)) : 0f;
+        float offset = index - middle;
+        // Held from above: cards right of centre lean their bottoms right (anticlockwise as we see them).
+        float angle = Mathf.Clamp(offset * FanDegreesPerCard, -FanMaxDegrees, FanMaxDegrees);
+        float lift = FanMaxDegrees > 0f ? FanArcLift * Mathf.Pow(angle / FanMaxDegrees, 2f) : 0f;
+        position = new Vector3(offset * step, lift, -FanDepthStep * index);
+        // Turned over (the back faces the camera), then leaned.
+        rotation = Quaternion.Euler(0f, 0f, angle) * Quaternion.Euler(0f, 180f, 0f);
+    }
+
+    /// <summary>How far a face-down card's lean is from upright (degrees), from its hand-local rotation.</summary>
+    public static float FanLean(Quaternion localRotation)
+    {
+        return Mathf.DeltaAngle(0f, (localRotation * Quaternion.Euler(0f, 180f, 0f)).eulerAngles.z);
+    }
+
+    Material GetBackMaterial(Player owner)
+    {
+        if (BackMaterial != null)
+            return BackMaterial;
+        DeckPile pile = DeckPile.For(owner);
+        return pile != null ? pile.BackMaterial : null;
     }
 
     public ViewCard GetViewCardByITargetID(int targetID)

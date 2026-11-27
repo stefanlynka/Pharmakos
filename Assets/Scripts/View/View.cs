@@ -522,6 +522,10 @@ public class View : MonoBehaviour
         if (cardObject.TryGetComponent(out CardViewRaycastTarget raycastTarget))
             raycastTarget.Clear();
 
+        // A card leaving the enemy's face-down hand, or dropped mid-draw, may still carry a card back.
+        if (cardObject.TryGetComponent(out ViewCard pooledCard))
+            CardBackFace.Detach(pooledCard);
+
         cardObject.SetActive(false);
     }
 

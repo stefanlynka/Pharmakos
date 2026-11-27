@@ -9,6 +9,7 @@ using UnityEngine;
 public static class CardBackFace
 {
     const string ObjectName = "CardBackFace";
+    const float BackDepth = 0.16f;
     static Mesh quad;
 
     public static GameObject Attach(ViewCard viewCard, Material material)
@@ -28,8 +29,9 @@ public static class CardBackFace
         var back = new GameObject(ObjectName);
         back.layer = viewCard.gameObject.layer;
         back.transform.SetParent(parent, false);
-        // Just behind everything on the card, facing out of its back (the built-in quad faces -Z).
-        back.transform.localPosition = centre + new Vector3(0f, 0f, size.z * 0.5f + 0.02f);
+        // Just behind the card's body (its slab reaches local z ~0.13), facing out of its back (the built-in quad
+        // faces -Z). Any further back and, seen at an angle, the card's own edge peeks out past the back.
+        back.transform.localPosition = centre + new Vector3(0f, 0f, BackDepth);
         back.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
         // A touch larger than the collider: the card frame reaches slightly past it.
         back.transform.localScale = new Vector3(size.x * 1.04f, size.y * 1.03f, 1f);
@@ -40,13 +42,27 @@ public static class CardBackFace
         return back;
     }
 
+    public static bool Has(ViewCard viewCard)
+    {
+        return Find(viewCard) != null;
+    }
+
     public static void Detach(ViewCard viewCard)
     {
-        if (viewCard == null)
+        Transform back = Find(viewCard);
+        if (back == null)
             return;
+        // Destroy waits for the end of the frame: rename it now so a re-attach in the same frame isn't mistaken for it.
+        back.name = ObjectName + " (removed)";
+        back.gameObject.SetActive(false);
+        Object.Destroy(back.gameObject);
+    }
+
+    static Transform Find(ViewCard viewCard)
+    {
+        if (viewCard == null)
+            return null;
         Transform parent = viewCard.CardCollider != null ? viewCard.CardCollider.transform : viewCard.transform;
-        Transform back = parent.Find(ObjectName);
-        if (back != null)
-            Object.Destroy(back.gameObject);
+        return parent.Find(ObjectName);
     }
 }

@@ -43,6 +43,12 @@ public class MoveCardAnimation : AnimationAction
     private bool endsFaceDown;
     private const float PileArcHeight = 2.5f;
 
+    // Leaving the enemy's face-down hand: played cards turn face up on the way to the board / play zone; anything
+    // else (a discard) stays face-down. The back comes off when the move ends.
+    private bool leftFaceDownHand;
+    private bool revealFromHand;
+    private float revealFromLean;
+
     public MoveCardAnimation(GameAction gameAction, Card card, Player previousOwner, GameZone previousZone, Player newOwner, GameZone newZone, float duration = 0.5f, int newIndex = -1) : base(gameAction)
     {
         this.card = card;
@@ -142,7 +148,14 @@ public class MoveCardAnimation : AnimationAction
                     }
                     else
                     {
-                        View.Instance.Player2.HandHandler.RemoveCard(viewCard);
+                        ViewHandHandler enemyHand = View.Instance.Player2.HandHandler;
+                        if (enemyHand.FaceDown && CardBackFace.Has(viewCard))
+                        {
+                            leftFaceDownHand = true;
+                            revealFromHand = newZone == GameZone.BattleRow || newZone == GameZone.PlayZone;
+                            revealFromLean = ViewHandHandler.FanLean(viewCard.transform.localRotation);
+                        }
+                        enemyHand.RemoveCard(viewCard);
                     }
                     break;
             }
@@ -184,8 +197,14 @@ public class MoveCardAnimation : AnimationAction
                 break;
         }
 
+        ViewHandHandler targetHand = newZone == GameZone.Hand ? View.Instance.GetViewPlayer(newOwner).HandHandler : null;
+        if (targetHand != null && targetHand.FaceDown)
+            endScale = targetHand.FanScale * targetHand.transform.lossyScale.x;
+
         if (sourcePile != null)
             SetupDrawFromPile();
+        if (revealFromHand)
+            SetupRevealFromHand();
 
         if (forceDescriptive) viewCard.SetDescriptiveMode(true);
 
@@ -221,6 +240,25 @@ public class MoveCardAnimation : AnimationAction
         CardBackFace.Attach(viewCard, sourcePile.BackMaterial);
         ApplyPileFlip(0f);
         viewCard.transform.localScale = Vector3.one * startScale;
+    }
+
+    // The card is shown face down at the start (its lean in the fan included) and turns over as it travels.
+    void SetupRevealFromHand()
+    {
+        if (useQuaternionRotation)
+            startRotationQuat = endRotationQuat; // the turn itself is added on top in ApplyHandReveal
+        else
+            useCurrentRotation = false;
+        ApplyHandReveal(0f);
+    }
+
+    void ApplyHandReveal(float progress)
+    {
+        Quaternion baseRotation = useQuaternionRotation ? endRotationQuat
+            : tweenRotation ? Quaternion.Euler(startRotation + (endRotation - startRotation) * progress)
+            : Quaternion.identity;
+        float turn = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0f, 0.8f, progress));
+        viewCard.transform.rotation = baseRotation * Quaternion.Euler(0f, 180f * (1f - turn), revealFromLean * (1f - progress));
     }
 
     // Turned over (180° about the card's vertical axis) at the start; the turn happens mostly mid-flight.
@@ -285,15 +323,22 @@ public class MoveCardAnimation : AnimationAction
                 viewCard.transform.eulerAngles = startRotation + (endRotation - startRotation) * progress;
             }
         }
+
+        if (revealFromHand)
+            ApplyHandReveal(progress);
     }
 
     private void Complete()
     {
-        if (sourcePile != null && viewCard != null)
+        ViewHandHandler targetHand = newZone == GameZone.Hand && viewCard != null ? View.Instance.GetViewPlayer(newOwner).HandHandler : null;
+        bool intoFaceDownHand = targetHand != null && targetHand.FaceDown;
+        if (sourcePile != null && viewCard != null && !intoFaceDownHand)
         {
             CardBackFace.Detach(viewCard);
             viewCard.transform.rotation = restRotation;
         }
+        if (leftFaceDownHand && viewCard != null)
+            CardBackFace.Detach(viewCard);
 
         // The fight may already have cleared this card once the screen went black.
         if (!View.Instance.TryGetViewCard(card, out ViewCard current) || current != viewCard)
@@ -321,7 +366,8 @@ public class MoveCardAnimation : AnimationAction
                 {
                     View.Instance.Player2.HandHandler.MoveCardToHand(viewCard);
                 }
-                View.ApplyCombatCardScale(viewCard.transform);
+                if (!intoFaceDownHand)
+                    View.ApplyCombatCardScale(viewCard.transform);
                 TutorialCombatScript.OnCardEnteredHand(newOwner);
                 break;
             case GameZone.Discard:
