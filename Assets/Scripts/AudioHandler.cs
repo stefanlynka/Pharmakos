@@ -74,6 +74,12 @@ public class AudioHandler : MonoBehaviour
     [Header("Ritual Flames")]
     [Tooltip("Seconds after a ritual flare begins before the looping flame bed starts.")]
     public float FlameOngoingDelay = 2f;
+    [Tooltip("Volume of the flare when a ritual becomes ready (Board group). Clip: Audio/SFX/Rituals/FlameStart.")]
+    [Range(0f, 2f)] public float FlameStartVolume = 1f;
+    [Tooltip("Volume of the flame bed loop while a ritual is ready (Ambience group). At most 1: it's a looping source. Clip: Audio/SFX/Rituals/FlameOngoing.")]
+    [Range(0f, 1f)] public float FlameOngoingVolume = 1f;
+    [Tooltip("Seconds to fade the flame bed out once no ritual is ready (a dead stop pops).")]
+    public float FlameFadeOutDuration = 0.25f;
     [Tooltip("Volume of the rumble that plays while a ritual is selected (Ambience group). At most 1: it's a looping source.")]
     [Range(0f, 1f)] public float RumbleVolume = 0.8f;
     [Tooltip("Volume of the refusal rumble (e.g. Archiereus refusing). At most 1: it's a looping source.")]
@@ -162,6 +168,9 @@ public class AudioHandler : MonoBehaviour
     AudioSource flameOngoingSource;
     readonly HashSet<ViewRitual> readyRituals = new HashSet<ViewRitual>();
     float flameOngoingStartTime = -1f;
+    // 1 while the flame bed plays, falling to 0 over FlameFadeOutDuration once no ritual is ready.
+    float flameLevel = 1f;
+    bool flameFadingOut;
 
     private struct OfferingCollectNote
     {
@@ -370,10 +379,15 @@ public class AudioHandler : MonoBehaviour
             return;
 
         if (flameStartClip != null && SoundEffectSource != null)
-            SoundEffectSource.PlayOneShot(flameStartClip);
+            SoundEffectSource.PlayOneShot(flameStartClip, FlameStartVolume);
 
         if (flameOngoingSource != null && flameOngoingSource.isPlaying)
+        {
+            // Ready again while the bed was fading out: keep it going.
+            flameFadingOut = false;
+            flameLevel = 1f;
             return;
+        }
 
         if (flameOngoingStartTime < 0f)
             flameOngoingStartTime = Time.time + Mathf.Max(0f, FlameOngoingDelay);
@@ -389,7 +403,7 @@ public class AudioHandler : MonoBehaviour
 
         flameOngoingStartTime = -1f;
         if (flameOngoingSource != null && flameOngoingSource.isPlaying)
-            flameOngoingSource.Stop();
+            flameFadingOut = true;
     }
 
     public void FadeMusicOut()
@@ -525,6 +539,23 @@ public class AudioHandler : MonoBehaviour
 
     private void UpdateRitualFlame()
     {
+        if (flameOngoingSource != null && flameOngoingSource.isPlaying)
+        {
+            if (flameFadingOut)
+            {
+                float step = FlameFadeOutDuration > 0f ? Time.unscaledDeltaTime / FlameFadeOutDuration : 1f;
+                flameLevel = Mathf.MoveTowards(flameLevel, 0f, step);
+                if (flameLevel <= 0f)
+                {
+                    flameOngoingSource.Stop();
+                    flameFadingOut = false;
+                    flameLevel = 1f;
+                }
+            }
+            // Every frame, so the trim can be tuned while the bed plays.
+            flameOngoingSource.volume = FlameOngoingVolume * flameLevel;
+        }
+
         if (flameOngoingStartTime < 0f || Time.time < flameOngoingStartTime)
             return;
 
@@ -534,7 +565,9 @@ public class AudioHandler : MonoBehaviour
 
         flameOngoingSource.clip = flameOngoingClip;
         flameOngoingSource.loop = true;
-        flameOngoingSource.volume = 1f;
+        flameFadingOut = false;
+        flameLevel = 1f;
+        flameOngoingSource.volume = FlameOngoingVolume;
         flameOngoingSource.Play();
     }
 
