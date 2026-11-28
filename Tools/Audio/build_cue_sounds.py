@@ -50,13 +50,16 @@ TUBE_C4 = "Percussion/TB_hit_C4_v4_rr1.wav"
 THUNDER = os.path.join(rs.ROOT, "Assets", "Resources", "Audio", "SFX", "Thunder.wav")
 
 # Loudness of each sound's loudest 0.1 s (dBFS RMS). Trigger cues sit under the cast sounds; repeats get quieter in game.
+# The Price Of... casts are levelled by K-weighted loudness instead (PRICE_LUFS, loudest 0.4 s): most of their energy
+# is low, and raw RMS counted the heartbeat for more than it is heard.
+PRICE_LUFS = -12.5
 TRIGGER_DB = -19.0
 IMPACT_DB = -21.0
 CAST_DB = -16.5
 LEVELS = {
-    "Chime": -22.0, "Boon": -21.0, "Siphon": -21.5, "Draw": -20.5, "Empower": -20.0, "Weaken": -20.0,
+    "Chime": -22.0, "Boon": -21.0, "Siphon": -21.5, "Draw": -21.8, "Empower": -20.0, "Weaken": -20.0,
     "Doom": -17.5, "Maelstrom": -18.0, "CastFate": -15.0, "CastRoar": -15.0, "CastTitans": -15.5,
-    "CastSpell": -19.0, "CastScry": -18.5, "CastHerald": -18.0,
+    "CastSpell": -19.0, "CastScry": -18.5, "CastBless": -14.5, "CastHerald": -18.0,
 }
 
 
@@ -166,15 +169,60 @@ def whoosh(rng, seconds, peak, f_lo, f_hi, up=True):
     return x * swell(seconds, peak, seconds - peak)
 
 
+rng_beat = np.random.default_rng(5)
+
+
 def heartbeat(L, m, at, strength=1.0):
-    """One lub-dub: a deep felt thump and a softer second one, as HeartbeatVfx pulses the card."""
-    for k, (dt, g) in enumerate(((0.0, 1.0), (0.17, 0.62))):
-        m.add(ds.sub(0.35, 78, 42, 0.07), at + dt, gain=0.9 * g * strength, align=False)
-        m.add(ds.lowpass(L.file(HAND_SOFT, -9), 380), at + dt, gain=0.55 * g * strength, dur=0.2, release=0.1)
+    """One lub-dub, as HeartbeatVfx pulses the card: a thump and a tighter second one. The sub sweep is saturated so
+    its harmonics (150-400 Hz) carry the beat on laptop speakers and headphones, and a pitched-down hand drum gives
+    it a skin-like knock; a pure sub under 80 Hz alone was barely heard."""
+    for dt, g, f0, tau in ((0.0, 1.0, 100, 0.07), (0.17, 0.72, 115, 0.05)):
+        thump = np.tanh(ds.sub(0.3, f0, 50, tau) * 2.5) / math.tanh(2.5)
+        m.add(thump, at + dt, gain=0.8 * g * strength, align=False)
+        m.add(ds.lowpass(L.file(HAND, -7), 1100), at + dt, gain=0.75 * g * strength, dur=0.14, release=0.08)
+        skin = ds.bandpass(noise(rng_beat, 0.04), 250, 1300) * decay(0.04, 0.008, attack=0.001)
+        place(m, skin, at + dt, gain=0.5 * g * strength)
 
 
 def place(m, x, at, gain=1.0, pan=0.0):
     m.add(x, at, gain=gain, pan=pan, align=False, norm=False)
+
+
+def peak_norm(x):
+    p = np.abs(x).max()
+    return x / p if p > 0 else x
+
+
+def paper(rng, seconds, attack, tau, lo=900, hi=7000, grit=0.4):
+    """A page or card moving: a swish of band-passed noise (rise `attack`, decay `tau`) with crinkle in it (sparse
+    bright grains), peak 1. Draw, Scry and the Price Of Knowledge / Inspiration codas are built from these."""
+    n = int(seconds * SR)
+    t = secs(n)
+    env = (np.minimum(t / attack, 1) ** 2 * np.exp(-np.maximum(t - attack, 0) / tau))[:, None]
+    body = peak_norm(ds.bandpass(noise(rng, seconds), lo, hi) * env)
+    grains = peak_norm(crackle(rng, seconds, 1400, attack + tau, 2500, 10000)) * env
+    return peak_norm(body + grains * grit)
+
+
+def page_settle(rng):
+    """A page or card laid down: a soft, short low-mid pat."""
+    x = ds.bandpass(noise(rng, 0.05), 180, 1600) * decay(0.05, 0.009, attack=0.001)
+    return peak_norm(x)
+
+
+def riffle(m, rng, at, count, gap0, gap1, gain=0.5):
+    """Pages flipping past under a thumb: `count` flaps whose spacing goes from gap0 to gap1, alternating sides.
+    Returns the time of the last flap."""
+    t = at
+    for k in range(count):
+        a = k / max(1, count - 1)
+        flap = paper(rng, 0.06, rng.uniform(0.002, 0.005), rng.uniform(0.01, 0.018), rng.uniform(700, 1100),
+                     rng.uniform(5500, 8000), grit=0.6)
+        place(m, flap, t, gain=gain * rng.uniform(0.75, 1.0) * (0.8 + 0.2 * math.sin(math.pi * a)),
+              pan=(0.25 if k % 2 else -0.25) * rng.uniform(0.5, 1.0))
+        if k < count - 1:
+            t += gap0 * (gap1 / gap0) ** a
+    return t
 
 
 # Trigger cues fade out after this long (hold, fade) so combos stay crisp; rare ones may ring longer.
@@ -213,12 +261,32 @@ def finish(dry, name, wet=0.14, room=1.2):
         target = CAST_DB
     else:
         target = TRIGGER_DB
+    if name.startswith("CastPrice"):
+        gain = min(10 ** ((PRICE_LUFS - k_loudness(out)) / 20), rs.PEAK_CEILING / np.abs(out).max())
+        return out * gain
     win = max(1, min(int(0.1 * SR), len(out) - 1))
     mono = out.mean(axis=1)
     c = np.cumsum(mono ** 2)
     rms = math.sqrt(max((c[win:] - c[:-win]).max() / win, 1e-12))
     gain = min(10 ** (target / 20) / rms, rs.PEAK_CEILING / np.abs(out).max())
     return out * gain
+
+
+def k_loudness(x):
+    """Loudest 400 ms of x in LUFS (BS.1770 K-weighting applied as a magnitude response; fine offline)."""
+    n = len(x)
+    size = 1 << (n + SR).bit_length()
+    f = np.fft.rfftfreq(size, 1 / SR)
+    z = np.exp(-2j * np.pi * f / SR)
+
+    def biquad(b, a):
+        return np.abs((b[0] + b[1] * z + b[2] * z * z) / (a[0] + a[1] * z + a[2] * z * z))
+    k = biquad((1.53512485958697, -2.69169618940638, 1.19839281085285), (1, -1.69065929318241, 0.73248077421585)) \
+        * biquad((1, -2, 1), (1, -1.99004745483398, 0.99007225036621))
+    y = np.fft.irfft(np.fft.rfft(x, size, axis=0) * k[:, None], size, axis=0)[:n]
+    e = np.concatenate([[0.0], np.cumsum((y ** 2).sum(axis=1))])
+    w = min(int(0.4 * SR), n)
+    return -0.691 + 10 * math.log10(max((e[w:] - e[:-w]).max() / int(0.4 * SR), 1e-12))
 
 
 # ------------------------------------------------------------------------------------ trigger cues ---
@@ -281,10 +349,11 @@ def t_summon(L, rng):
 
 
 def t_draw(L, rng):
-    m = rs.Mix(0.6)
-    flick = ds.bandpass(noise(rng, 0.06), 2500, 8000) * decay(0.06, 0.012)
-    place(m, flick, 0.0, gain=0.25)
-    m.add(L.note("Harp", 76, 65), 0.025, gain=0.55, dur=0.18, release=0.25)
+    """A card slid off the deck and flicked over: paper only, no pitch (a chime read as an arcade coin)."""
+    m = rs.Mix(0.4)
+    place(m, paper(rng, 0.12, 0.03, 0.03, 1300, 8500, grit=0.3), 0.0, gain=0.45, pan=-0.1)
+    place(m, paper(rng, 0.05, 0.002, 0.008, 1100, 7500, grit=0.8), 0.05, gain=0.55, pan=0.15)
+    place(m, page_settle(rng), 0.075, gain=0.3)
     return m.buf
 
 
@@ -608,11 +677,11 @@ def c_gnaw(L, rng):
 
 
 def c_bless(L, rng):
-    m = rs.Mix(1.2)
-    for i, n in enumerate((62, 66, 69, 74, 78)):
-        m.add(L.note("Harp", n, 65), 0.04 * i, gain=0.45, pan=(i - 2) * 0.2, dur=0.35, release=0.4)
-    m.add(L.note("Glockenspiel", 90, 50), 0.2, gain=0.25, dur=0.2, release=0.4)
-    m.add(L.file(TRIANGLE, 3), 0.2, gain=0.2, dur=0.4, release=0.4)
+    m = rs.Mix(0.8)
+    for i, n in enumerate((62, 66, 69, 74)):
+        m.add(L.note("Harp", n, 65), 0.035 * i, gain=0.45, pan=(i - 1.5) * 0.25, dur=0.16, release=0.18)
+    m.add(L.note("Glockenspiel", 86, 50), 0.12, gain=0.22, dur=0.08, release=0.16)
+    m.add(L.file(TRIANGLE, 3), 0.12, gain=0.16, dur=0.1, release=0.15)
     return m.buf
 
 
@@ -733,10 +802,13 @@ def c_panic(L, rng):
 
 
 def c_scry(L, rng):
+    """Thumbing through the pages of the future: a riffle that speeds up, then one page laid open."""
     m = rs.Mix(1.0)
-    for i, n in enumerate((84, 88, 91, 96)):
-        m.add(L.note("Glockenspiel", n, 45), 0.06 * i, gain=0.3, pan=(i - 1.5) * 0.3, dur=0.2, release=0.35)
-    place(m, whoosh(rng, 0.35, 0.25, 1500, 9000), 0.0, gain=0.12)
+    place(m, whoosh(rng, 0.35, 0.18, 700, 6000), 0.0, gain=0.08)
+    last = riffle(m, rng, 0.02, 9, 0.04, 0.02, gain=0.5)
+    end = last + 0.07
+    place(m, paper(rng, 0.12, 0.012, 0.03, 800, 6500, grit=0.4), end, gain=0.55)
+    place(m, page_settle(rng), end + 0.035, gain=0.45)
     return m.buf
 
 
@@ -779,7 +851,7 @@ def c_harvest(L, rng):
 # The Price Of... casts: one heartbeat bed, a different coda on PRICE_CODA.
 def price(L, rng, coda):
     m = rs.Mix(2.0)
-    m.add(L.note("CelloEnsSusVib", 40, 80), 0.0, gain=0.25, dur=0.9, release=0.4)
+    m.add(L.note("CelloEnsSusVib", 40, 80), 0.0, gain=0.14, dur=0.9, release=0.4)
     heartbeat(L, m, HEARTBEATS[0])
     heartbeat(L, m, HEARTBEATS[2], 1.1)
     coda(L, m, rng, PRICE_CODA)
@@ -792,13 +864,15 @@ def coda_profit(L, m, rng, at):
 
 
 def coda_knowledge(L, m, rng, at):
-    for i, n in enumerate((72, 76)):
-        m.add(L.note("Harp", n, 70), at + 0.06 * i, gain=0.5, dur=0.3, release=0.35)
+    # Two cards drawn: two pages turned
+    for i in range(2):
+        place(m, paper(rng, 0.1, 0.01, 0.025, 900, 7000, grit=0.5), at + 0.11 * i, gain=0.45, pan=0.2 - 0.4 * i)
+    place(m, page_settle(rng), at + 0.15, gain=0.3)
 
 
 def coda_inspiration(L, m, rng, at):
-    for i, n in enumerate((67, 71, 74, 79, 83)):
-        m.add(L.note("Harp", n, 65), at + 0.035 * i, gain=0.4, pan=(i - 2) * 0.2, dur=0.3, release=0.35)
+    # Many cards drawn: a riffle
+    riffle(m, rng, at, 7, 0.035, 0.025, gain=0.42)
 
 
 def coda_wealth(L, m, rng, at):
@@ -881,7 +955,7 @@ SOUNDS = {
 
 # Small rooms for the quick ones, a bigger hall for the grand casts.
 ROOMS = {"CastFate": (0.3, 2.5), "CastTitans": (0.3, 2.5), "CastRoar": (0.22, 2.0), "Doom": (0.22, 1.8),
-         "CastStyx": (0.25, 2.0), "CastRites": (0.25, 2.0)}
+         "CastStyx": (0.25, 2.0), "CastRites": (0.25, 2.0), "CastBless": (0.08, 0.8)}
 
 
 def render(L, name, seed):
