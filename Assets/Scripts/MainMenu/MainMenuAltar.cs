@@ -476,23 +476,29 @@ public class MainMenuAltar : MonoBehaviour
     static readonly Color SootColor = new Color(0.10f, 0.09f, 0.08f, 0.85f);
     static readonly Color SootEndColor = new Color(0.05f, 0.04f, 0.04f, 0f);
 
+    // Just above the altar's top face (this area's local -Z is up out of the stone).
+    static readonly Vector3 AshesOffset = new Vector3(0f, 0f, -0.6f);
+
     static void PlayAshes(VfxContext context)
     {
         new ParticleBurstVfx
         {
-            Count = 45,
+            Count = 60,
             LifetimeMin = 0.6f,
             LifetimeMax = 1.5f,
             SpeedMin = 1f,
             SpeedMax = 3.5f,
-            SizeMin = 0.05f,
-            SizeMax = 0.14f,
+            SizeMin = 0.12f,
+            SizeMax = 0.3f,
             StartColor = EmberColor,
             EndColor = EmberEndColor,
             EmitRadius = 2.6f,
             Drag = 1.5f,
             Gravity = -0.5f,
             QueueHold = 0f,
+            // VfxEffect lifts toward Camera.main (the board camera, far below this area): lift off the stone instead.
+            LiftTowardCamera = 0f,
+            Offset = AshesOffset,
         }.Play(context, null);
         new ParticleBurstVfx
         {
@@ -501,14 +507,17 @@ public class MainMenuAltar : MonoBehaviour
             LifetimeMax = 1.6f,
             SpeedMin = 1f,
             SpeedMax = 3f,
-            SizeMin = 0.2f,
-            SizeMax = 0.45f,
+            SizeMin = 0.5f,
+            SizeMax = 1.1f,
             StartColor = SootColor,
             EndColor = SootEndColor,
             EmitRadius = 2.2f,
             Drag = 2.5f,
             Gravity = -0.3f,
             QueueHold = 0f,
+            // VfxEffect lifts toward Camera.main (the board camera, far below this area): lift off the stone instead.
+            LiftTowardCamera = 0f,
+            Offset = AshesOffset,
         }.Play(context, null);
     }
 
