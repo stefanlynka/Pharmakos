@@ -95,6 +95,10 @@ public class AudioHandler : MonoBehaviour
     [Tooltip("A follower dying: the skull landing as the card is crushed into ash. Clip: Audio/SFX/Death/DeathStrike (Tools/Audio/build_death_sounds.py).")]
     [Range(0f, 2f)] public float DeathStrikeVolume = 0.7f;
 
+    [Header("Lightning")]
+    [Tooltip("Thunder on every lightning strike (Lightning spell, Zeus's invocation; LightningStrikes). Board group. Clip: Audio/SFX/Thunder.")]
+    [Range(0f, 2f)] public float ThunderVolume = 0.3f;
+
     [Header("Cues")]
     [Tooltip("Triggered abilities, trinkets and ritual buffs (CuePlayer). Still scaled by the SFX slider. Clips: Audio/SFX/Cues, rendered by Tools/Audio/build_cue_sounds.py.")]
     [Range(0f, 2f)] public float CueVolume = 0.4f;
