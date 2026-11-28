@@ -287,23 +287,29 @@ def highpass(x, hz=32.0):
     return x - np.stack([np.convolve(x[:, c], k)[:len(x)] for c in range(2)], axis=1)
 
 
-def master(dry, ir, wet=0.32, weight=None):
+def master(dry, ir, wet=0.32, weight=None, tame=None):
     """Reverb, high-pass, tail trim and level. `weight` (the sub layer, see WEIGHT) is added after the level is set from
     the rest of the mix, so the instruments stay exactly as loud as before and the bass is purely added; a soft limiter
-    keeps the sum under the peak ceiling."""
+    keeps the sum under the peak ceiling. `tame` = (time, amount) pulls the instruments' highs down from that time,
+    applied after levelling so it never raises the rest."""
     rev = convolve(dry, ir)
     out = np.zeros_like(rev)
     out[:len(dry)] += dry
     out += rev * wet * 2.2
     out = highpass(out)
     sub = None
-    if weight is not None:
-        # The sub gets only a touch of the hall: reverb on deep bass turns to mud.
+    if weight:
+        # weight = [(buffer, ratio, t0, t1)]: each part is levelled to `ratio` times the reverberant mix's level over
+        # t0..t1, so the ratio means what you hear (the hall adds a lot of energy under the final note).
         sub = np.zeros_like(out)
-        n = min(len(weight), len(out))
-        sub[:n] = weight[:n]
-        sub += convolve(weight, ir)[:len(out)] * 0.08
-        sub = highpass(sub, 24.0)
+        for buf, ratio, t0, t1 in weight:
+            part = np.zeros_like(out)
+            n = min(len(buf), len(out))
+            part[:n] = buf[:n]
+            # Only a touch of the hall: reverb on deep bass turns to mud.
+            part += convolve(buf, ir)[:len(out)] * 0.08
+            part = highpass(part, 24.0)
+            sub += part * (ratio * window_rms(out, t0, t1) / window_rms(part, t0, t1))
     # trim the tail once it is inaudible
     env = np.abs(out).max(axis=1)
     last = len(env) - 1 - int(np.argmax(env[::-1] > env.max() * 0.003))
@@ -318,6 +324,8 @@ def master(dry, ir, wet=0.32, weight=None):
     gain = 10 ** (TARGET_RMS_DB / 20) / rms
     gain = min(gain, PEAK_CEILING / np.abs(out).max())
     out = out * gain
+    if tame is not None:
+        out = tame_highs(out, *tame)
     if sub is not None:
         sub = sub[:end] * gain
         sub[-fade:] *= np.linspace(1, 0, fade)[:, None] ** 2
@@ -357,36 +365,76 @@ def temple_bed(L, m, climax, grand):
         m.add(L.file("VSCO 1 Percussion/drums/bass/bdrum3_fff_1.wav"), climax, gain=0.9, dur=1.5, release=0.6)
 
 
-def weight_layer(beats, pace, boom=1.0, pedal=0.6, root_hz=36.71):
-    """Felt weight under a ritual, all on the motifs' root D (D1 = 36.7 Hz):
-    - a pedal that swells from the first note into the climax (the ground starting to shake), and
-    - a boom on the climax: a sine dropping from about 140 Hz onto D1 (the drop is the punch small speakers hear) and ringing out.
-    Both carry the octave above (D2) so small speakers, which can't play D1, still hear the weight."""
-    length = 6.0
-    t = np.arange(int(length * SR)) / SR
+# The heavy hit borrows the follower death's recipe (build_death_sounds.strike): drums pitched down and muffled, and a
+# sub that drops through 90 -> 45 Hz, so the weight sits at 45-160 Hz where it is heard, not under 45 Hz where it isn't.
+HEAVY_HAND = "VSCO 1 Percussion/drums/other/ethnic/giant/hand/EthnicLargeHand_hit_ff_1.wav"
+HEAVY_BASS_DRUM = "VSCO 1 Percussion/drums/bass/bdrum3_fff_1.wav"
+HEAVY_TENOR = "VSCO 1 Percussion/drums/tenor/tenor_lower/tenor_fff_2.wav"
+
+
+def lowpass(x, hz):
+    """Low-pass with a soft shoulder, in the frequency domain (offline, so cost doesn't matter)."""
+    n = len(x)
+    size = 1 << (n - 1).bit_length()
+    f = np.fft.rfftfreq(size, 1 / SR)
+    mask = 1 / (1 + (f / hz) ** 4)
+    return np.stack([np.fft.irfft(np.fft.rfft(x[:, c], size) * mask, size)[:n] for c in range(x.shape[1])], axis=1)
+
+
+def sub_sweep(seconds, f0, f1, tau, sweep=0.12, attack=0.003):
+    """A sine falling from f0 to f1 Hz (time constant `sweep`) with an exponential decay `tau`: the felt part of a hit."""
+    t = np.arange(int(seconds * SR)) / SR
+    freq = f1 + (f0 - f1) * np.exp(-t / sweep)
+    phase = 2 * math.pi * np.cumsum(freq) / SR
+    env = np.minimum(t / attack, 1) * np.exp(-t / tau)
+    tone = np.sin(phase)
+    return np.stack([tone, tone], axis=1) * env[:, None]
+
+
+def pedal_tone(climax, hz=73.42):
+    """A low D2 drone that swells from the first note and cuts off on the climax, where the heavy hit takes over."""
+    t = np.arange(int((climax + 0.2) * SR)) / SR
+    swell = np.clip(t / max(climax, 0.05), 0, 1) ** 2.0
+    cut = np.where(t < climax, 1.0, np.exp(-(t - climax) / 0.05))
+    phase = 2 * math.pi * hz * t
+    tone = (np.sin(phase) + 0.3 * np.sin(2 * phase + 0.6)) * swell * cut
+    return np.stack([tone, tone], axis=1)
+
+
+def window_rms(buf, t0, t1):
+    seg = buf[int(t0 * SR):int(t1 * SR)].mean(axis=1)
+    return math.sqrt(max(float(np.mean(seg ** 2)), 1e-12)) if len(seg) else 1e-6
+
+
+def weight_layer(L, beats, pace, last_note, hit=1.0, pedal=0.5):
+    """The weight under a ritual as parts for master(weight=...), which adds them after levelling the instruments:
+    the heavy hit on the climax and the pedal swelling into it. hit=1 makes the hit's first 0.35 s as loud as the
+    instruments (with their reverb) over the same time; pedal=1 does the same for the last 0.25 s before the climax."""
     climax = beats[-1]
-    out = np.zeros(len(t))
-
+    parts = []
+    if hit > 0:
+        h = Mix(6.0, pace, last_note, climax)
+        h.add(L.file(HEAVY_HAND, -5), climax, gain=1.0)
+        h.add(lowpass(L.file(HEAVY_BASS_DRUM, -4), 800), climax, gain=0.7)
+        h.add(lowpass(L.file(HEAVY_TENOR, -9), 1100), climax, gain=0.3)
+        h.add(sub_sweep(1.2, 90, 45, 0.3 * pace), climax, gain=1.0, align=False)
+        parts.append((h.buf, hit, climax, climax + 0.35))
     if pedal > 0:
-        swell = np.clip(t / max(climax, 0.05), 0, 1) ** 2.2
-        cut = np.where(t < climax, 1.0, np.exp(-(t - climax) / 0.06))
-        phase = 2 * math.pi * root_hz * t
-        tone = np.sin(phase) + 0.35 * np.sin(2 * phase + 0.6)
-        out += pedal * 0.35 * tone * swell * cut
+        p = Mix(6.0, pace, last_note, climax)
+        p.add(pedal_tone(climax), 0.0, gain=1.0, align=False, norm=False)
+        parts.append((p.buf, pedal, max(0.0, climax - 0.25), climax))
+    return parts
 
-    if boom > 0:
-        tb = t - climax
-        on = tb >= 0
-        tb = np.where(on, tb, 0)
-        freq = root_hz + (140 - root_hz) * np.exp(-tb / 0.07)
-        phase = 2 * math.pi * np.cumsum(freq) / SR
-        phase -= phase[np.argmax(on)]  # start the boom at zero crossing on the beat
-        decay = np.exp(-tb / (0.55 * pace))
-        attack = np.minimum(tb / 0.004, 1)
-        tone = np.sin(phase) + 0.45 * np.sin(2 * phase) + 0.15 * np.sin(3 * phase)
-        out += boom * tone * attack * decay * on
 
-    return np.stack([out, out], axis=1)
+def tame_highs(buf, at, amount, hz=1200.0, fade=0.03):
+    """Pulls the instruments' highs (above ~hz) down by `amount` (0..1) from `at` onward, so the low end leads the
+    final note instead of the bright brass."""
+    if amount <= 0:
+        return buf
+    highs = buf - lowpass(buf, hz)
+    t = np.arange(len(buf)) / SR
+    ramp = np.clip((t - at + fade) / fade, 0, 1)
+    return buf - highs * (amount * ramp)[:, None]
 
 
 def chord(L, m, inst, notes, at, vel, gain, dur, release=0.6, roll=0.0, pan_spread=0.5):
@@ -662,10 +710,11 @@ SCORES = {
 DEFAULT_TEMPO = (0.75, 0.6)
 TEMPO = {}
 
-# Sub-bass weight (weight_layer) per ritual: boom on the climax and the pedal swelling into it, as levels relative to the
-# rest of the mix (which keeps its loudness). Rituals not listed have none.
+# Weight per ritual (weight_layer): hit = the heavy drum + sub hit on the climax, pedal = the low D swelling into it
+# (levels relative to one score note), tame = how far the instruments' highs are pulled down from the climax so the low
+# end leads (0..1). The instruments keep their loudness; rituals not listed have none.
 WEIGHT = {
-    "ZeusMajor": dict(boom=0.55, pedal=0.4),
+    "ZeusMajor": dict(hit=1.5, pedal=0.6, tame=0.5),
 }
 
 # Rituals whose bed is the grand one (bass drum under the timpani, louder swell) even though they are Minor.
@@ -693,9 +742,11 @@ def render(L, name):
     SCORES[name](L, m, beats)
     weight = None
     if name in WEIGHT:
-        # Level the weight against the mix it sits under (the same 0.12-per-note scale the scores use).
-        weight = weight_layer(beats, pace, **WEIGHT[name]) * 1.0
-    return master(m.buf, ir, weight=weight)
+        w = dict(WEIGHT[name])
+        tame = (beats[-1], w.pop("tame", 0.0))
+        weight = weight_layer(L, beats, pace, last_note, **w)
+        return master(m.buf, ir, weight=weight, tame=tame)
+    return master(m.buf, ir)
 
 
 # --------------------------------------------------------------- preview ---

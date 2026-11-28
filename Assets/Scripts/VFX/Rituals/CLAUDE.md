@@ -25,10 +25,14 @@ What plays when a ritual is used. Entry point: `Ritual.GetPlayVfx` → `VfxLibra
   the scores use, trimmed by `extract_samples.py`, and renders byte-identical clips. A score needing other notes or
   instruments needs the full VSCO 2 CE set (`--samples`); re-run `extract_samples.py --full <set>` afterwards. The full
   set dropped into `Assets/Resources/Audio/Instruments` is git-ignored. A new ritual needs a score function there (and an entry in `SCORES`).
-- **Weight (sub-bass):** `WEIGHT` in `build_ritual_sounds.py` adds `weight_layer` to a ritual: a low D pedal swelling into
-  the climax and a boom on it (sine dropping 140 Hz → D1, octave on top for small speakers). `master` sets the level from
-  the mix *without* it and then adds it under a soft limiter, so the instruments keep their exact loudness. ZeusMajor is
-  the trial (boom 0.55, pedal 0.4); rituals not listed render unchanged.
+- **Weight:** `WEIGHT` in `build_ritual_sounds.py` gives a ritual the follower death's depth: a heavy hit on the climax
+  (pitched-down, low-passed hand/bass/tenor drums + a sub falling 90 → 45 Hz), a low D2 pedal swelling into it, and
+  `tame` pulling the instruments' highs down from the climax. Keep the weight at 45-160 Hz: sub-45 Hz energy is
+  inaudible (the first try lived there and nobody could hear it). `master` levels the instruments without the weight,
+  then levels each weight part against the *reverberant* mix (the hall adds a lot under the final note; levelling
+  against the dry mix left the hit ~8 dB too quiet) and adds it under a soft limiter. Measure with
+  `Claude/RitualFX/Weight/measure.py` (band shares vs `DeathStrike.wav`). ZeusMajor is the trial (hit 1.5, pedal 0.6,
+  tame 0.5); rituals not listed render unchanged.
 - **Textures:** `Resources/Images/RitualFX` (sigils + particle sprites), built by `Tools/RitualFX/build_ritual_textures.py`.
   Sigils reuse the altar corner emblems from `Tools/Blender/altar_textures.py` (`CORNERS`), so a god's sigil matches its
   altar. Shader `Pharmakos/RitualGlow`; materials `Resources/VFX/Materials/RitualGlowAdd` / `RitualGlowAlpha`.
