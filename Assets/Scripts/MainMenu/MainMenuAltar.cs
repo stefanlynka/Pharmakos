@@ -93,7 +93,7 @@ public class MainMenuAltar : MonoBehaviour
     Vector3 lastDragPosition;
     Vector3 dragVelocity;
     bool busy;
-    bool wasShown;
+    bool wasStartActive;
 
     void Awake()
     {
@@ -185,7 +185,12 @@ public class MainMenuAltar : MonoBehaviour
         bool shown = IsShown();
         if (AltarCamera != null && AltarCamera.enabled != shown) AltarCamera.enabled = shown;
 
-        if (shown && !wasShown)
+        // Keyed on the Start screen itself, not on the altar being shown: the altar stays shown behind Options, so
+        // coming back from Options must still unlock the hand.
+        bool startActive = StartScreen != null && StartScreen.IsActive;
+        bool entered = startActive && !wasStartActive;
+        wasStartActive = startActive;
+        if (entered)
         {
             // (Re-)entering the menu: everything not burning comes back to hand.
             busy = false;
@@ -196,7 +201,6 @@ public class MainMenuAltar : MonoBehaviour
                 if (slot.State == CardState.Committed) slot.State = CardState.Hidden;
             Refresh();
         }
-        wasShown = shown;
         if (!shown) return;
 
         UpdateInput();
