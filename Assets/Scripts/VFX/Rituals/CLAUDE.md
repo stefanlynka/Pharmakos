@@ -31,8 +31,9 @@ What plays when a ritual is used. Entry point: `Ritual.GetPlayVfx` → `VfxLibra
   inaudible (the first try lived there and nobody could hear it). `master` levels the instruments without the weight,
   then levels each weight part against the *reverberant* mix (the hall adds a lot under the final note; levelling
   against the dry mix left the hit ~8 dB too quiet) and adds it under a soft limiter. Measure with
-  `Claude/RitualFX/Weight/measure.py` (band shares vs `DeathStrike.wav`). ZeusMajor is the trial (hit 1.5, pedal 0.6,
-  tame 0.5); rituals not listed render unchanged.
+  `Claude/RitualFX/Weight/measure_all.py`. Every ritual has it: `MAJOR_WEIGHT` (hit 1.5, pedal 0.6, tame 0.5; also
+  Old Ones) and a slightly lighter `MINOR_WEIGHT` (1.3, 0.5, 0.45); `WEIGHT` overrides one ritual (None = none). Result:
+  final notes +4-5 dB, mostly 45-160 Hz, build-ups at most +1.2 dB, tails unchanged.
 - **Textures:** `Resources/Images/RitualFX` (sigils + particle sprites), built by `Tools/RitualFX/build_ritual_textures.py`.
   Sigils reuse the altar corner emblems from `Tools/Blender/altar_textures.py` (`CORNERS`), so a god's sigil matches its
   altar. Shader `Pharmakos/RitualGlow`; materials `Resources/VFX/Materials/RitualGlowAdd` / `RitualGlowAlpha`.

@@ -712,10 +712,19 @@ TEMPO = {}
 
 # Weight per ritual (weight_layer): hit = the heavy drum + sub hit on the climax, pedal = the low D swelling into it
 # (levels relative to one score note), tame = how far the instruments' highs are pulled down from the climax so the low
-# end leads (0..1). The instruments keep their loudness; rituals not listed have none.
-WEIGHT = {
-    "ZeusMajor": dict(hit=1.5, pedal=0.6, tame=0.5),
-}
+# end leads (0..1). The instruments keep their loudness. Every ritual gets the default for its size; WEIGHT overrides
+# one ritual (None = no weight).
+MAJOR_WEIGHT = dict(hit=1.5, pedal=0.6, tame=0.5)
+MINOR_WEIGHT = dict(hit=1.3, pedal=0.5, tame=0.45)  # a little lighter, so Majors land harder
+WEIGHT = {}
+
+
+def weight_for(name):
+    if name in WEIGHT:
+        return WEIGHT[name]
+    grand = name.endswith("Major") or name in GRAND_MINORS
+    return MAJOR_WEIGHT if grand else MINOR_WEIGHT
+
 
 # Rituals whose bed is the grand one (bass drum under the timpani, louder swell) even though they are Minor.
 GRAND_MINORS = {"OldOnesMinor"}
@@ -740,9 +749,9 @@ def render(L, name):
     m = Mix(6.0, pace, last_note, beats[-1])
     temple_bed(L, m, beats[-1], major or name in GRAND_MINORS)
     SCORES[name](L, m, beats)
-    weight = None
-    if name in WEIGHT:
-        w = dict(WEIGHT[name])
+    w = weight_for(name)
+    if w:
+        w = dict(w)
         tame = (beats[-1], w.pop("tame", 0.0))
         weight = weight_layer(L, beats, pace, last_note, **w)
         return master(m.buf, ir, weight=weight, tame=tame)
