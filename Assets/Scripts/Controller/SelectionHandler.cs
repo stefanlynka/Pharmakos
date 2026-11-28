@@ -366,7 +366,8 @@ public class SelectionHandler
         {
             Controller.Instance.LightingHandler.RestoreLights();
         }
-        View.Instance.AudioHandler.StopOther();
+        // Fade rather than Stop: cutting the loud, low rumble mid-waveform pops.
+        View.Instance.AudioHandler.FadeOutRumble();
         View.Instance.AudioHandler.FadeMusicIn();
 
         SelectedRitual = null;
