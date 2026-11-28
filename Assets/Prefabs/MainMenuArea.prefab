@@ -9871,12 +9871,12 @@ Transform:
   m_LocalScale: {x: 0.72, y: 0.72, z: 0.72}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 887889789615062196}
+  - {fileID: 8638716984948699266}
   - {fileID: 6764899325909792783}
-  - {fileID: 4880915307952594484}
+  - {fileID: 887889789615062196}
   - {fileID: 323610254813700792}
   - {fileID: 6429028698962284176}
-  - {fileID: 8638716984948699266}
+  - {fileID: 4880915307952594484}
   m_Father: {fileID: 6757203241635296446}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4151191924006323367
@@ -20888,7 +20888,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1328481218968824865, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: m_text
-      value: Learn the rites from the Oracle.
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1328481218968824865, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: m_fontSize
@@ -20994,7 +20994,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1328481218968824865, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: m_text
-      value: Light the first flame of a new offering.
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1328481218968824865, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: m_fontSize
@@ -21100,7 +21100,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1328481218968824865, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: m_text
-      value: Pay the ferryman and leave.
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1328481218968824865, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: m_fontSize
@@ -21206,7 +21206,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1328481218968824865, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: m_text
-      value: Give the unfinished rite to the fire.
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1328481218968824865, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: m_fontSize
@@ -21312,7 +21312,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1328481218968824865, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: m_text
-      value: Set the temple in order.
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1328481218968824865, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: m_fontSize
@@ -21418,7 +21418,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1328481218968824865, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: m_text
-      value: Take up the road where you left it.
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1328481218968824865, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: m_fontSize
