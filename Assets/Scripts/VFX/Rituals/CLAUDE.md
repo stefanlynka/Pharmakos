@@ -25,6 +25,10 @@ What plays when a ritual is used. Entry point: `Ritual.GetPlayVfx` → `VfxLibra
   the scores use, trimmed by `extract_samples.py`, and renders byte-identical clips. A score needing other notes or
   instruments needs the full VSCO 2 CE set (`--samples`); re-run `extract_samples.py --full <set>` afterwards. The full
   set dropped into `Assets/Resources/Audio/Instruments` is git-ignored. A new ritual needs a score function there (and an entry in `SCORES`).
+- **Weight (sub-bass):** `WEIGHT` in `build_ritual_sounds.py` adds `weight_layer` to a ritual: a low D pedal swelling into
+  the climax and a boom on it (sine dropping 140 Hz → D1, octave on top for small speakers). `master` sets the level from
+  the mix *without* it and then adds it under a soft limiter, so the instruments keep their exact loudness. ZeusMajor is
+  the trial (boom 0.55, pedal 0.4); rituals not listed render unchanged.
 - **Textures:** `Resources/Images/RitualFX` (sigils + particle sprites), built by `Tools/RitualFX/build_ritual_textures.py`.
   Sigils reuse the altar corner emblems from `Tools/Blender/altar_textures.py` (`CORNERS`), so a god's sigil matches its
   altar. Shader `Pharmakos/RitualGlow`; materials `Resources/VFX/Materials/RitualGlowAdd` / `RitualGlowAlpha`.
