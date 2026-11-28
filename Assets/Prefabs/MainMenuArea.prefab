@@ -15614,6 +15614,7 @@ MonoBehaviour:
   FanArc: 0.22
   FanDepthStep: 0.06
   HoverLift: 2
+  HandDip: 3
   HoverScale: 1.1
   MoveSmoothing: 12
   DealDrop: 10
@@ -20911,7 +20912,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3319936077550225983, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: Flavour
-      value: Learn the rites from the Oracle.
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 3406904069515183255, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: m_Name
@@ -21017,7 +21018,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3319936077550225983, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: Flavour
-      value: Light the first flame of a new offering.
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 3406904069515183255, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: m_Name
@@ -21123,7 +21124,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3319936077550225983, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: Flavour
-      value: Pay the ferryman and leave.
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 3406904069515183255, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: m_Name
@@ -21229,7 +21230,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3319936077550225983, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: Flavour
-      value: Give the unfinished rite to the fire.
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 3406904069515183255, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: m_Name
@@ -21335,7 +21336,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3319936077550225983, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: Flavour
-      value: Set the temple in order.
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 3406904069515183255, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: m_Name
@@ -21437,7 +21438,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3319936077550225983, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: Flavour
-      value: Take up the road where you left it.
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 3406904069515183255, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: m_Name

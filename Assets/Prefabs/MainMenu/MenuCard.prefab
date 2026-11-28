@@ -1960,6 +1960,8 @@ MonoBehaviour:
   Title: Title
   Flavour: 
   Art: {fileID: 0}
+  ArtLayout: {fileID: 11400000, guid: d02c692c261479d44ba4c926df3ba267, type: 2}
+  ArtLayoutWithText: {fileID: 11400000, guid: 1a22a77c18de5ea42b35c81c57ea6c8b, type: 2}
   FlavourText: {fileID: 1328481218968824865}
 --- !u!1 &3614892885537318961
 GameObject:

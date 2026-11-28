@@ -13,7 +13,7 @@ public enum MenuCardAction
 
 /// <summary>
 /// One option on the main-menu altar: a real card frame (a copy of CardView without the gameplay scripts) showing a
-/// title, an art piece and a line of flavour text. Title, flavour and art are edited here in the inspector; the
+/// title over its art (optionally a line of flavour text under it). Title, flavour and art are edited here in the inspector; the
 /// card's own text objects are filled from them when it wakes (and in the editor when they change).
 /// <see cref="MainMenuAltar"/> lays the cards out, moves them and runs <see cref="Action"/>.
 /// </summary>
@@ -21,8 +21,13 @@ public class MenuCard : ViewCard
 {
     public MenuCardAction Action;
     public string Title = "Title";
+    [Tooltip("Optional line of text under the art. Left empty, the text box is hidden and the art fills the card.")]
     [TextArea(2, 4)] public string Flavour = "";
     public Sprite Art;
+    [Tooltip("How much of the art shows without flavour text (FollowerLayouts/Full: everything below the title).")]
+    public CardArtLayoutAsset ArtLayout;
+    [Tooltip("How much of the art shows above flavour text (FollowerLayouts/Descriptive).")]
+    public CardArtLayoutAsset ArtLayoutWithText;
 
     [Tooltip("The flavour text object (the spell text box of the card frame).")]
     public TMPro.TextMeshPro FlavourText;
@@ -60,9 +65,18 @@ public class MenuCard : ViewCard
             NameTextWithoutCost.gameObject.SetActive(true);
         if (ViewOfferingCost != null && ViewOfferingCost.gameObject.activeSelf)
             ViewOfferingCost.gameObject.SetActive(false);
-        if (FlavourText != null && FlavourText.text != Flavour)
-            FlavourText.text = Flavour;
+        bool hasFlavour = !string.IsNullOrEmpty(Flavour);
+        if (FlavourText != null)
+        {
+            if (FlavourText.text != Flavour)
+                FlavourText.text = Flavour;
+            if (FlavourText.gameObject.activeSelf != hasFlavour)
+                FlavourText.gameObject.SetActive(hasFlavour);
+        }
         if (ArtRenderer != null && ArtRenderer.sprite != Art)
             ArtRenderer.sprite = Art;
+        ApplyArtLayout(hasFlavour);
     }
+
+    protected override CardArtLayoutAsset GetArtLayoutAsset(bool withFlavour) => withFlavour ? ArtLayoutWithText : ArtLayout;
 }
