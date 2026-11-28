@@ -869,6 +869,12 @@ public class Controller : MonoBehaviour
     // Options opens from the pause menu or the start menu; Back returns to whichever it came from.
     bool optionsOpenedFromStart;
 
+    /// <summary>True while the Options screen is open over the main menu (the altar stays shown behind it).</summary>
+    public bool OptionsOpenFromStart => optionsOpenedFromStart
+        && ScreenHandler.Instance != null
+        && ScreenHandler.Instance.TryGetScreen(ScreenName.Options, out Screen options)
+        && options.IsActive;
+
     /// <summary>True on the overworld map, where the run has just been saved (the pause menu's leave prompts use it).</summary>
     public bool IsOnMap => CurrentScreen == ScreenName.Overworld;
 
@@ -903,7 +909,8 @@ public class Controller : MonoBehaviour
         HideStatusButton();
 
         ScreenHandler.Instance.HideScreen(ScreenName.Blank, true);
-        ScreenHandler.Instance.ShowScreen(ScreenName.Start, true);
+        // Hide the rest instantly: the altar menu is 3D under the UI, so a fading screen (e.g. combat's) would show over it.
+        ScreenHandler.Instance.ShowScreen(ScreenName.Start, true, true, true);
         RefreshStartMenu();
         if (View.Instance != null && View.Instance.AudioHandler != null)
             View.Instance.AudioHandler.PlayMenuMusic();

@@ -7,6 +7,8 @@ public class StartMenuHandler : MonoBehaviour
     public GameObject ContinueButton;
     public GameObject AbandonButton;
     public GameObject ConfirmPanel;
+    [Tooltip("The altar main menu (3DAreas/MainMenuArea); refreshed with this menu.")]
+    public MainMenuAltar Altar;
 
     void Awake()
     {
@@ -51,6 +53,8 @@ public class StartMenuHandler : MonoBehaviour
             AbandonButton.SetActive(hasSave);
         if (ConfirmPanel != null)
             ConfirmPanel.SetActive(false);
+        if (Altar != null && Application.isPlaying)
+            Altar.Refresh();
     }
 
     public void OnNewRun()
@@ -82,5 +86,7 @@ public class StartMenuHandler : MonoBehaviour
     {
         if (ConfirmPanel != null)
             ConfirmPanel.SetActive(false);
+        if (Altar != null && Application.isPlaying)
+            Altar.Refresh();
     }
 }
