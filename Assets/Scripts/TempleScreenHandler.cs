@@ -8,9 +8,9 @@ public class TempleScreenHandler : MonoBehaviour
     public TextMeshProUGUI InstructionText;
     public List<string> Instructions = new List<string>()
     {
-        "The Gods Demand A Sacrifice",
-        "The Gods Demand Another Sacrifice",
-        "The Gods Demand A Final Sacrifice",
+        "The Gods Demand Tribute",
+        "The Gods Demand More Tribute",
+        "The Gods Demand A Final Tribute",
     };
 
     [Tooltip("Optional — wired at runtime if left empty.")]

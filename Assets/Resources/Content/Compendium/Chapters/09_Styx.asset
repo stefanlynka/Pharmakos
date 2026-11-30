@@ -23,9 +23,9 @@ MonoBehaviour:
       Caption: The Styx tab of the Status screen shows what waits for you.
       ImageHeight: 420
     - Type: 0
-      Text: 'Everything you <b>sacrifice</b> during a run drifts down the River Styx:
-        cards given up at <link=node-temple>temples</link> or to events, <link=rituals>rituals</link>
-        you replace, and trinkets you give away. <link=styx-sacrifices>Sacrifices</link>
+      Text: 'Everything you give in <b>tribute</b> during a run drifts down the River
+        Styx: cards given up at <link=node-temple>temples</link> or to events, <link=rituals>rituals</link>
+        you replace, and trinkets you give away. <link=styx-tribute>Tribute</link>
         lists them all.'
       Image: {fileID: 0}
       Caption: 
@@ -51,8 +51,8 @@ MonoBehaviour:
     - Type: 0
       Text: 'Every path passes the river after the bosses. When you cross, you must
         <b>leave behind everything you carry</b>: your deck, your rituals and your
-        trinkets. You take up the Styx deck and every trinket you sacrificed, and
-        choose up to <b>two</b> of your lost rituals to take with you.'
+        trinkets. You take up the Styx deck and every trinket you gave in tribute,
+        and choose up to <b>two</b> of your lost rituals to take with you.'
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
@@ -61,19 +61,19 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
-  - Id: styx-sacrifices
-    Title: Sacrifices
+  - Id: styx-tribute
+    Title: Tribute
     Blocks:
     - Type: 0
-      Text: In Hecatomb, to <b>sacrifice</b> something is to give it up for the rest
-        of the run. Every sacrifice leaves your deck, your altars or your trinkets
+      Text: In Hecatomb, <b>tribute</b> is anything you give up to the gods for the
+        rest of the run. Each tribute leaves your deck, your altars or your trinkets
         and drifts down the <link=styx>River Styx</link>, where it waits for the
         crossing.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 1
-      Text: Sacrifices
+      Text: What counts
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
@@ -85,7 +85,7 @@ MonoBehaviour:
       ImageHeight: 0
     - Type: 5
       Text: <b>Replaced rituals:</b> when you <link=rituals-gaining>take a new ritual</link>,
-        the one it replaces is sacrificed.
+        the one it replaces is given in tribute.
       Image: {fileID: 21300000, guid: 065c7f65bb594bb40945640d792694e1, type: 3}
       Caption: 
       ImageHeight: 0
@@ -98,23 +98,23 @@ MonoBehaviour:
       ImageHeight: 0
     - Type: 5
       Text: <b>Strings of Fate:</b> the first card you discard in each combat is
-        sacrificed. (A <link=styx-unlocks>Gift of the Styx</link>.)
+        given in tribute. (A <link=styx-unlocks>Gift of the Styx</link>.)
       Image: {fileID: 21300000, guid: c6d336019aea62741a87d5d049f4d6fc, type: 3}
       Caption: 
       ImageHeight: 0
     - Type: 5
-      Text: <b>Gates Beyond:</b> on the <b>Status</b> screen you can sacrifice a
-        ritual or trinket for a heartstring. (A <link=styx-unlocks>Gift of the Styx</link>.)
+      Text: <b>Gates Beyond:</b> on the <b>Status</b> screen you can tribute a ritual
+        or trinket for a heartstring. (A <link=styx-unlocks>Gift of the Styx</link>.)
       Image: {fileID: 21300000, guid: 0434aed4243dfa04cbc27b3a99c1d598, type: 3}
       Caption: 
       ImageHeight: 0
     - Type: 1
-      Text: Not sacrifices
+      Text: What doesn't
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
-      Text: Cards you discard, followers that die in combat, and followers you <link=triggers>slay</link>
+      Text: Cards you discard, followers that die in combat, and followers you <link=triggers>sacrifice</link>
         with cards like the Price Of spells all stay in your deck. None of them reach
         the Styx.
       Image: {fileID: 0}
@@ -130,8 +130,8 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
-      Text: 'Every sacrifice does two things: it thins the deck you''re using now
-        and builds the deck you''ll use at the end. A strong card given up at a temple
+      Text: 'Every tribute does two things: it thins the deck you''re using now and
+        builds the deck you''ll use at the end. A strong card given up at a temple
         is a strong card waiting at the river. Give up only weak cards and the Styx
         deck will stay mostly Shades and Haunts.'
       Image: {fileID: 0}
@@ -167,7 +167,7 @@ MonoBehaviour:
       ImageHeight: 0
     - Type: 0
       Text: '<b>Gates Beyond</b> (the Hammer), earned by beating the Gate: open the
-        <b>Status</b> screen to sacrifice a ritual or trinket for a heartstring.'
+        <b>Status</b> screen to tribute a ritual or trinket for a heartstring.'
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0

@@ -54,8 +54,8 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 5
-      Text: '<link=node-temple><b>Temple</b></link>: sacrifice cards, then receive
-        rituals.'
+      Text: '<link=node-temple><b>Temple</b></link>: give cards in tribute, then
+        receive rituals.'
       Image: {fileID: 21300000, guid: 89a6720518aa3444bb7d4bbbafb61ec5, type: 3}
       Caption: 
       ImageHeight: 0
@@ -134,14 +134,14 @@ MonoBehaviour:
     Title: Temple
     Blocks:
     - Type: 4
-      Text: At a temple the gods demand a sacrifice. Three times, you're shown three
-        cards from your deck and must give one up. The card is <b>removed from your
-        deck</b> and drifts down the <link=styx>River Styx</link>.
+      Text: At a temple the gods demand <b>tribute</b>. Three times, you're shown
+        three cards from your deck and must give one up. The card is <b>removed from
+        your deck</b> and drifts down the <link=styx>River Styx</link>.
       Image: {fileID: 21300000, guid: 89a6720518aa3444bb7d4bbbafb61ec5, type: 3}
       Caption: 
       ImageHeight: 150
     - Type: 0
-      Text: Once you've made all three sacrifices, the gods answer with <link=rituals-gaining>new
+      Text: Once you've paid all three tributes, the gods answer with <link=rituals-gaining>new
         rituals</link> to choose from.
       Image: {fileID: 0}
       Caption: 
@@ -149,7 +149,7 @@ MonoBehaviour:
     - Type: 2
       Text: 
       Image: {fileID: 21300000, guid: bc40e4d6d4f309f49820537181954607, type: 3}
-      Caption: The gods demand a sacrifice.
+      Caption: The gods demand tribute.
       ImageHeight: 0
     - Type: 1
       Text: Refusing the gods
@@ -160,7 +160,7 @@ MonoBehaviour:
       Text: You may refuse. The temple's high priest, <b>Archiereus</b>, will fight
         you for your defiance. Beat him and you win a <link=heartstrings>heartstring</link>,
         a choice of one of three <link=trinkets>trinkets</link>, and the rituals
-        as well. Cards you sacrificed before refusing stay gone.
+        as well. Cards you gave in tribute before refusing stay gone.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0

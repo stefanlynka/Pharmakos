@@ -73594,10 +73594,10 @@ PrefabInstance:
       propertyPath: m_text
       value: 'Sacrificial Maul:
 
-        Sacrifice a Ritual or Trinket to gain a
-        Heartstring
+        Tribute a Ritual or Trinket to gain a Heartstring
 
-        (Click a Ritual/Trinket then click Sacrifice)'
+        (Click
+        a Ritual/Trinket then click Tribute)'
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

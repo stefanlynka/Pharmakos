@@ -38,7 +38,7 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
-      Text: You won't get there unchanged. Temples demand sacrifices, and everything
+      Text: You won't get there unchanged. Temples demand tribute, and everything
         you give up drifts down the <link=styx>River Styx</link>, where it waits
         for you before the final fight.
       Image: {fileID: 0}

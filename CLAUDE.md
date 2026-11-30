@@ -58,7 +58,7 @@ All gameplay code is in `Assets/Scripts` (default `Assembly-CSharp`, no asmdefs,
 - **Trinket:** `Trinket<TEffectDef>` + `TrinketPlayerEffect` pair in `EffectSystem/TrinketList.cs`.
 - **Event:** `EventDefinition` asset under `Assets/Resources/Content/Events`.
 
-**Terminology (player-facing text):** "sacrifice" only means giving something up to the Styx (temples, replaced rituals, Strings of Fate, Gates Beyond...); killing your own follower in combat is "slay". Gold is not an offering (the four offerings are Blood, Bone, Crop and Scroll; Gold pays for cards). Don't refer to a player's "Major"/"Minor" ritual or altar: the names only hint at a ritual's size.
+**Terminology (player-facing text):** giving something up to the Styx is **tribute** (noun and verb: "The Gods Demand Tribute", "Tribute a ritual or trinket", "cards given in tribute"): temples, replaced rituals, Strings of Fate, Gates Beyond... Killing your own follower in combat is **sacrifice** (the Price Of cards). Gold is not an offering (the four offerings are Blood, Bone, Crop and Scroll; Gold pays for cards). Don't refer to a player's "Major"/"Minor" ritual or altar: the names only hint at a ritual's size. Code names (`AcceptSacrifice`, `SacrificedFollowers`, `SacrificeButton`) still say "sacrifice" for the Styx sense; leave them (renames risk scene references).
 
 ## Saves — don't break them
 
