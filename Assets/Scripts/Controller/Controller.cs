@@ -164,7 +164,7 @@ public class Controller : MonoBehaviour
     {
         // The map view and the compendium freeze whatever is underneath them (combat turns, queued animations,
         // screen transitions) so nothing can happen out of sight.
-        bool frozenByOverlay = OverworldMapView.IsOpen || CompendiumScreen.IsOpen;
+        bool frozenByOverlay = OverworldMapView.IsOpen || CompendiumScreen.IsOpen || LibraryScreen.IsOpen;
 
         if (Player1 != null && Player2 != null && GameRunning && !frozenByOverlay)
         {
@@ -188,6 +188,8 @@ public class Controller : MonoBehaviour
     // Dev-only shortcuts. Compiled out of release (non-development) player builds.
     private void HandleDevHotkeys()
     {
+        HandleLibraryDevHotkeys();
+
         // P in the test chamber: swap your two rituals for the next god's (see TestChamberRitualPairs).
         if (Input.GetKeyDown(KeyCode.P) && IsTestChamber && GameRunning && !GamePaused)
             CycleTestChamberRituals();
@@ -318,6 +320,20 @@ public class Controller : MonoBehaviour
         return (Ritual)System.Activator.CreateInstance(type);
     }
 
+    // Ctrl+Shift+F9 / Ctrl+Shift+F10: mark every Library entry discovered / forget them all (refreshes an open Library).
+    private void HandleLibraryDevHotkeys()
+    {
+        bool chord = (Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl))
+            && (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift));
+        if (!chord) return;
+        bool reveal = Input.GetKeyDown(KeyCode.F9), forget = Input.GetKeyDown(KeyCode.F10);
+        if (!reveal && !forget) return;
+
+        LibraryRecord.SetAll(reveal);
+        Debug.Log(reveal ? "Library: everything discovered." : "Library: discoveries cleared.");
+        if (LibraryScreen.IsOpen) LibraryScreen.Instance.Refresh();
+    }
+
     private bool CanStartTestChamberFromHotkey()
     {
         if (GameRunning || GamePaused) return false;
@@ -339,6 +355,12 @@ public class Controller : MonoBehaviour
         if (CompendiumScreen.IsOpen)
         {
             CompendiumScreen.Instance.Close();
+            return;
+        }
+
+        if (LibraryScreen.IsOpen)
+        {
+            LibraryScreen.Instance.Close();
             return;
         }
 
@@ -948,6 +970,24 @@ public class Controller : MonoBehaviour
             ScreenHandler.Instance.ShowScreen(ScreenName.Start, true);
             RefreshStartMenu();
         });
+    }
+
+    /// <summary>
+    /// Opens the Library (the pause menu's Library button). From the compendium use
+    /// <see cref="CompendiumScreen.OpenLibrary"/>, which comes back to the book when the Library closes.
+    /// </summary>
+    public void OpenLibrary() => OpenLibrary(null);
+
+    public void OpenLibrary(System.Action closed)
+    {
+        if (LibraryScreen.Instance == null)
+        {
+            Debug.LogWarning("No LibraryScreen in the scene.");
+            closed?.Invoke();
+            return;
+        }
+        if (LibraryScreen.IsOpen) return;
+        LibraryScreen.Instance.Open(closed);
     }
 
     public void GoToPause()

@@ -212,6 +212,47 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+  - Id: library
+    Title: The Library
+    Blocks:
+    - Type: 0
+      Text: The <b>Library</b> keeps a record of every card, ritual and trinket you've
+        come across, across all your runs. Open it with the <b>Library</b> button
+        below this book, or from the pause menu.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      Text: Discovering
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: 'Anything you see face-up joins the Library: cards in your hand and on
+        either side of the battlefield, the spells your enemies cast, and every card,
+        ritual and trinket you''re offered, whether you take it or not.
+
+        What
+        you haven''t found yet lies face-down in its place. The count under the title
+        shows how much of each you''ve discovered.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      Text: Filters
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: 'Browse <b>Cards</b>, <b>Rituals</b> and <b>Trinkets</b> with the tabs,
+        and narrow the list with the filters above it: a card''s type, cost or <link=keywords>keyword</link>,
+        a ritual''s god or altar, and whether something is yours to find or only
+        used by your enemies.
+
+        Hover over a follower to see its keyword reminders.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
   - Id: saving
     Title: Saving and Continuing
     Blocks:

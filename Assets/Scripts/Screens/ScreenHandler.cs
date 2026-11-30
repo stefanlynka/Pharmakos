@@ -184,5 +184,6 @@ public enum ScreenName
     SelectableDeckViewerScreen,
     MapButton,
     DeckPileScreen,
+    Library,
 }
 

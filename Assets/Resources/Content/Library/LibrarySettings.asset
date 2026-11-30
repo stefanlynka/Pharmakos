@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd22f5e355ff42f47ab8a35857e5ddd2, type: 3}
+  m_Name: LibrarySettings
+  m_EditorClassIdentifier: 
+  ExcludedCards:
+  - DevKill
+  EnemyCards:
+  - Contraption
+  - WallOfTroy
+  - StymphalianBird
+  - Amazon
+  - Erinyes
+  - Keres
+  - Cerberus
+  - EyesInTheDark
+  - Gnaw
+  - Roar
+  - TwistOfFate
+  ExcludedRituals:
+  - MuseMinor
+  EnemyRituals: []
+  ExcludedTrinkets: []
+  EnemyTrinkets:
+  - AresMinorTrinket
+  - AresMajorTrinket
+  - TwistingCorridorsTrinket
+  - EverDeeperTrinket
+  - TheEndlessWallTrinket
+  - TheGreatHuntTrinket
+  - GrowingBountiesTrinket
+  - CallOfTheSeaTrinket
+  - TheLostReturnTrinket
+  - CreakingOpenTrinket

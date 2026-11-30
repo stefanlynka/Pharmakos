@@ -31,6 +31,8 @@ public class CompendiumScreen : MonoBehaviour
     public CanvasGroup Group;
     public float FadeDuration = 0.15f;
     public Button BackButton;
+    [Tooltip("Opens the Library; closing the Library comes back to the book.")]
+    public Button LibraryButton;
 
     [Header("Contents")]
     public RectTransform ContentsRoot;
@@ -84,6 +86,7 @@ public class CompendiumScreen : MonoBehaviour
         if (PageEntryTemplate != null) PageEntryTemplate.gameObject.SetActive(false);
 
         if (BackButton != null) BackButton.onClick.AddListener(Close);
+        if (LibraryButton != null) LibraryButton.onClick.AddListener(OpenLibrary);
         if (PreviousButton != null) PreviousButton.onClick.AddListener(() => Step(-1));
         if (NextButton != null) NextButton.onClick.AddListener(() => Step(1));
 
@@ -138,6 +141,27 @@ public class CompendiumScreen : MonoBehaviour
         System.Action closed = onClosed;
         onClosed = null;
         closed?.Invoke();
+    }
+
+    /// <summary>
+    /// Swaps the book for the Library. The book's close callback is held back (so, over the main menu, the menu
+    /// doesn't come back underneath), and the book reopens at the same page when the Library closes.
+    /// </summary>
+    public void OpenLibrary()
+    {
+        if (!open || Controller.Instance == null) return;
+        if (LibraryScreen.IsOpen)
+        {
+            // Opened from the Library's ?: the Library is already underneath.
+            Close();
+            return;
+        }
+        System.Action closed = onClosed;
+        string page = lastPageId;
+        onClosed = null;
+        open = false;
+        SetShown(false, instant: true);
+        Controller.Instance.OpenLibrary(() => Open(page, closed));
     }
 
     public void ShowPage(string pageId)

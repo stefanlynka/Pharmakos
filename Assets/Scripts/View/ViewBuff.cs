@@ -33,6 +33,7 @@ public class ViewBuff : MonoBehaviour
     public void SetBuffData(StaticPlayerEffect playerEffect, PlayerEffectDescriptionData descriptionData)
     {
         PlayerEffect = playerEffect;
+        LibraryRecord.NoteEffect(playerEffect);
         Icon.sprite = descriptionData.Icon;
         summaryDescription = descriptionData.Description;
         hoverCard = descriptionData.HoverCard;

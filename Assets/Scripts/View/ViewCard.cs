@@ -32,11 +32,22 @@ public class ViewCard : ViewTarget
     public bool IsInDescriptiveMode => inDescriptiveMode;
     public bool IsCostShown => isCostShown;
 
+    // Every card shown face-up counts as seen for the Library, except an enemy's card drawn into its face-down hand
+    // (MoveCardAnimation notes it when it's revealed).
+    static void NoteSeenInLibrary(Card card)
+    {
+        if (card == null) return;
+        Player owner = card.Owner;
+        if (owner != null && !owner.IsHuman && owner.Hand != null && owner.Hand.Contains(card)) return;
+        LibraryRecord.NoteCard(card);
+    }
+
     public virtual void Load(Card cardData, Action<ViewTarget> onClick = null)
     {
         EnsureCardHighlight();
         CleanupNameText();
         Card = cardData;
+        NoteSeenInLibrary(cardData);
         ViewOfferingCost.Load(Card.GetCosts());
 
         SetCostShown(true);

@@ -1,0 +1,356 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.RegularExpressions;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+/// <summary>
+/// The Library: every card, ritual and trinket, face-up if the player has seen it (<see cref="LibraryRecord"/>) and
+/// face-down / veiled if not, with filters. Laid out in <c>Prefabs/LibraryScreen.prefab</c> (instanced under the UI
+/// canvas, after the pause screen so it covers it); ContentScrollView renders the grids into its RawImages.
+///
+/// Opened from the compendium (its Library button) and the pause menu, always through <see cref="Controller.OpenLibrary"/>.
+/// It doesn't change the current screen: closing it hands back to whoever opened it. While it's open Controller
+/// freezes combat, and Escape closes it.
+/// </summary>
+public class LibraryScreen : MonoBehaviour
+{
+    const string RenderTexturePath = "RenderTextures/DeckViewer";
+
+    public static LibraryScreen Instance { get; private set; }
+    public static bool IsOpen => Instance != null && Instance.open;
+
+    enum Tab { Cards, Rituals, Trinkets }
+
+    [Header("References")]
+    public Button CardsTab;
+    public Button RitualsTab;
+    public Button TrinketsTab;
+    public Button BackButton;
+    public TextMeshProUGUI TitleText;
+    public TextMeshProUGUI SubtitleText;
+    [Tooltip("Shown over the grid when the filters match nothing.")]
+    public TextMeshProUGUI EmptyText;
+    [Tooltip("The card grid (the deck viewer's render texture).")]
+    public RawImage CardContent;
+    [Tooltip("The ritual and trinket grids (a render texture made to fit).")]
+    public RawImage SectionContent;
+
+    [Header("Filters")]
+    public GameObject CardFilters;
+    public OptionSelector TypeFilter;
+    public OptionSelector CostFilter;
+    public OptionSelector KeywordFilter;
+    public OptionSelector CardSideFilter;
+    public GameObject RitualFilters;
+    public OptionSelector GodFilter;
+    public OptionSelector AltarFilter;
+    public GameObject TrinketFilters;
+    public OptionSelector TrinketSideFilter;
+
+    [Header("Look")]
+    [Tooltip("The back an undiscovered card shows.")]
+    public Material CardBack;
+    public ContentScrollSectionLayout RitualLayout = new ContentScrollSectionLayout
+    {
+        ItemScale = 0.55f, Columns = 6, ItemMargin = 1.5f, ViewPaddingX = 1.5f, ViewPaddingY = 1.5f,
+    };
+    [Tooltip("UI pixels per world unit in the ritual grid. 0 zooms so the layout's columns fill the grid.")]
+    public float RitualPixelsPerUnit = 0f;
+    public ContentScrollSectionLayout TrinketLayout = new ContentScrollSectionLayout
+    {
+        ItemScale = 2.5f, Columns = 5, ItemMargin = 2f, ViewPaddingX = 2f, ViewPaddingY = 2f,
+    };
+    [Tooltip("UI pixels per world unit in the trinket grid. 0 zooms so the layout's columns fill the grid.")]
+    public float TrinketPixelsPerUnit = 0f;
+
+    [Header("Text")]
+    [Tooltip("{0} = discovered, {1} = total.")]
+    public string CardsSubtitle = "{0} of {1} cards discovered";
+    public string RitualsSubtitle = "{0} of {1} rituals discovered";
+    public string TrinketsSubtitle = "{0} of {1} trinkets discovered";
+    public string NoMatches = "Nothing you've found matches these filters.";
+    public string UndiscoveredText = "Undiscovered";
+    public string AllOption = "All";
+    public string AnyOption = "Any";
+    public List<string> TypeOptions = new List<string> { "Followers", "Spells" };
+    public List<string> CostOptions = new List<string> { "0", "1", "2", "3", "4", "5+" };
+    public List<string> SideOptions = new List<string> { "Yours", "Enemy" };
+    public List<string> AltarOptions = new List<string> { "Major", "Minor" };
+
+    [Header("Tab Colors")]
+    public Color TabColor = new Color(0.55f, 0.55f, 0.55f, 1f);
+    public Color TabSelectedColor = Color.white;
+
+    bool open;
+    Tab tab;
+    Action onClosed;
+    List<string> keywordNames;
+    List<string> godNames;
+    readonly Dictionary<Card, HashSet<string>> keywordsByCard = new Dictionary<Card, HashSet<string>>();
+
+    static readonly Regex BoldTitle = new Regex(@"<b>(.*?)</b>");
+
+    void Awake()
+    {
+        Instance = this;
+        if (CardsTab != null) CardsTab.onClick.AddListener(() => ShowTab(Tab.Cards));
+        if (RitualsTab != null) RitualsTab.onClick.AddListener(() => ShowTab(Tab.Rituals));
+        if (TrinketsTab != null) TrinketsTab.onClick.AddListener(() => ShowTab(Tab.Trinkets));
+        if (BackButton != null) BackButton.onClick.AddListener(Close);
+
+        if (CardContent != null)
+        {
+            RenderTexture texture = Resources.Load<RenderTexture>(RenderTexturePath);
+            if (texture != null) CardContent.texture = texture;
+        }
+
+        foreach (OptionSelector filter in AllFilters())
+            if (filter != null) filter.Changed += _ => Rebuild();
+
+        Screen screen = GetComponent<Screen>();
+        if (screen != null)
+        {
+            screen.InstantEnter = true;
+            screen.InstantExit = true;
+        }
+    }
+
+    void OnDestroy()
+    {
+        if (Instance == this) Instance = null;
+    }
+
+    void Update()
+    {
+        // Something else closed the grid under us (another screen took the viewer).
+        if (open && !ContentScrollView.IsActive) Close();
+    }
+
+    /// <summary>Opens the Library; <paramref name="closed"/> runs once when it closes. Use <see cref="Controller.OpenLibrary"/>.</summary>
+    public void Open(Action closed = null)
+    {
+        onClosed = closed;
+        SetupFilterOptions();
+        open = true;
+        // ShowScreen makes it the current screen; the Library sits over whatever was current, so put that back.
+        Screen current = ScreenHandler.Instance.CurrentScreen;
+        ScreenHandler.Instance.ShowScreen(ScreenName.Library, true, false);
+        ScreenHandler.Instance.CurrentScreen = current;
+        transform.SetAsLastSibling();
+        ShowTab(tab);
+    }
+
+    public void Close()
+    {
+        if (!open) return;
+        open = false;
+        ScreenHandler.Instance.HideScreen(ScreenName.Library, true);
+        if (ContentScrollView.IsActive) ContentScrollView.Hide();
+
+        Action closed = onClosed;
+        onClosed = null;
+        closed?.Invoke();
+    }
+
+    /// <summary>Redraws the open tab (after discoveries change).</summary>
+    public void Refresh() => Rebuild();
+
+    void ShowTab(Tab value)
+    {
+        tab = value;
+        Rebuild();
+    }
+
+    void SetupFilterOptions()
+    {
+        if (keywordNames == null)
+        {
+            keywordNames = CompendiumKeywords.Entries().Select(e => e.Name).ToList();
+            godNames = LibraryCatalog.Rituals.Select(r => r.God).Distinct().OrderBy(g => g, StringComparer.Ordinal).ToList();
+
+            SetOptions(TypeFilter, AllOption, TypeOptions);
+            SetOptions(CostFilter, AllOption, CostOptions);
+            SetOptions(KeywordFilter, AnyOption, keywordNames);
+            SetOptions(CardSideFilter, AllOption, SideOptions);
+            SetOptions(GodFilter, AllOption, godNames.Select(SplitWords));
+            SetOptions(AltarFilter, AllOption, AltarOptions);
+            SetOptions(TrinketSideFilter, AllOption, SideOptions);
+        }
+    }
+
+    static void SetOptions(OptionSelector selector, string first, IEnumerable<string> rest)
+    {
+        if (selector == null) return;
+        var options = new List<string> { first };
+        options.AddRange(rest);
+        selector.SetOptions(options, Mathf.Clamp(selector.Index, 0, options.Count - 1));
+    }
+
+    static string SplitWords(string name) => Regex.Replace(name, "(?<=[a-z])(?=[A-Z])", " ");
+
+    IEnumerable<OptionSelector> AllFilters()
+    {
+        yield return TypeFilter;
+        yield return CostFilter;
+        yield return KeywordFilter;
+        yield return CardSideFilter;
+        yield return GodFilter;
+        yield return AltarFilter;
+        yield return TrinketSideFilter;
+    }
+
+    void Rebuild()
+    {
+        if (!open) return;
+
+        SetTabColor(CardsTab, tab == Tab.Cards);
+        SetTabColor(RitualsTab, tab == Tab.Rituals);
+        SetTabColor(TrinketsTab, tab == Tab.Trinkets);
+        if (CardFilters != null) CardFilters.SetActive(tab == Tab.Cards);
+        if (RitualFilters != null) RitualFilters.SetActive(tab == Tab.Rituals);
+        if (TrinketFilters != null) TrinketFilters.SetActive(tab == Tab.Trinkets);
+        if (CardContent != null) CardContent.gameObject.SetActive(tab == Tab.Cards);
+        if (SectionContent != null) SectionContent.gameObject.SetActive(tab != Tab.Cards);
+
+        LibraryRecord.Kind kind = tab == Tab.Cards ? LibraryRecord.Kind.Card
+            : tab == Tab.Rituals ? LibraryRecord.Kind.Ritual : LibraryRecord.Kind.Trinket;
+        if (SubtitleText != null)
+        {
+            string format = tab == Tab.Cards ? CardsSubtitle : tab == Tab.Rituals ? RitualsSubtitle : TrinketsSubtitle;
+            SubtitleText.text = string.Format(format, LibraryCatalog.SeenCount(kind), LibraryCatalog.Count(kind));
+        }
+
+        int shown;
+        // Drawing the Library mustn't count as seeing what it shows.
+        using (LibraryRecord.Suppress())
+        {
+            RectTransform cardRegion = CardContent != null ? CardContent.rectTransform : null;
+            switch (tab)
+            {
+                case Tab.Cards:
+                {
+                    List<Card> cards = LibraryCatalog.Cards.Where(CardMatches).ToList();
+                    ContentScrollView.ShowLibraryCards(cards, c => !Seen(c), CardBack, cardRegion);
+                    shown = cards.Count;
+                    break;
+                }
+                case Tab.Rituals:
+                {
+                    List<Ritual> rituals = LibraryCatalog.Rituals.Where(RitualMatches).ToList();
+                    ContentScrollView.ShowCards(new List<Card>(), cardRegion);
+                    ContentScrollView.ShowLibraryRituals(rituals, SectionContent, RitualLayout, RitualPixelsPerUnit,
+                        r => !LibraryRecord.IsSeen(LibraryRecord.Kind.Ritual, r.GetType().Name), UndiscoveredText);
+                    shown = rituals.Count;
+                    break;
+                }
+                default:
+                {
+                    List<Trinket> trinkets = LibraryCatalog.Trinkets.Where(TrinketMatches).ToList();
+                    ContentScrollView.ShowCards(new List<Card>(), cardRegion);
+                    ContentScrollView.ShowLibraryTrinkets(trinkets, SectionContent, TrinketLayout, TrinketPixelsPerUnit,
+                        t => !LibraryRecord.IsSeen(LibraryRecord.Kind.Trinket, t.GetType().Name), UndiscoveredText);
+                    shown = trinkets.Count;
+                    break;
+                }
+            }
+        }
+
+        if (EmptyText != null)
+        {
+            EmptyText.text = NoMatches;
+            EmptyText.gameObject.SetActive(shown == 0);
+        }
+    }
+
+    void SetTabColor(Button button, bool selected)
+    {
+        if (button != null && button.targetGraphic != null)
+            button.targetGraphic.color = selected ? TabSelectedColor : TabColor;
+    }
+
+    static bool Seen(Card card) => LibraryRecord.IsSeen(LibraryRecord.Kind.Card, card.GetType().Name);
+
+    static int FilterIndex(OptionSelector selector) => selector != null ? selector.Index : 0;
+
+    bool CardMatches(Card card)
+    {
+        LibrarySettings settings = LibrarySettings.Instance;
+        int type = FilterIndex(TypeFilter);
+        if (type == 1 && !(card is Follower)) return false;
+        if (type == 2 && !(card is Spell)) return false;
+
+        int cost = FilterIndex(CostFilter);
+        if (cost > 0)
+        {
+            int gold = LibraryCatalog.Cost(card);
+            int wanted = cost - 1;
+            bool last = cost == CostOptions.Count;
+            if (last ? gold < wanted : gold != wanted) return false;
+        }
+
+        int side = FilterIndex(CardSideFilter);
+        bool enemy = settings.IsEnemy(LibraryRecord.Kind.Card, card.GetType().Name);
+        if (side == 1 && enemy) return false;
+        if (side == 2 && !enemy) return false;
+
+        // A keyword filter lists only cards the player has found: an undiscovered card's keywords stay secret.
+        int keyword = FilterIndex(KeywordFilter);
+        if (keyword > 0)
+        {
+            if (!Seen(card)) return false;
+            if (!KeywordsOf(card).Contains(keywordNames[keyword - 1])) return false;
+        }
+        return true;
+    }
+
+    HashSet<string> KeywordsOf(Card card)
+    {
+        if (keywordsByCard.TryGetValue(card, out HashSet<string> keywords)) return keywords;
+        keywords = new HashSet<string>();
+        var reminders = new List<string>();
+        try
+        {
+            StaticEffectReminders.CollectFromText(card.Text, reminders);
+            foreach (string reminder in reminders) AddKeyword(keywords, reminder);
+            if (card is Follower follower)
+            {
+                StaticEffectReminders.Collect(follower, reminders);
+                foreach (string reminder in reminders) AddKeyword(keywords, reminder);
+            }
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning("Library: keywords of " + card.GetType().Name + ": " + e.Message);
+        }
+        keywordsByCard[card] = keywords;
+        return keywords;
+    }
+
+    static void AddKeyword(HashSet<string> keywords, string reminder)
+    {
+        Match match = BoldTitle.Match(reminder ?? "");
+        if (match.Success) keywords.Add(match.Groups[1].Value);
+    }
+
+    bool RitualMatches(Ritual ritual)
+    {
+        int god = FilterIndex(GodFilter);
+        if (god > 0 && ritual.God != godNames[god - 1]) return false;
+        int altar = FilterIndex(AltarFilter);
+        if (altar == 1 && !LibraryCatalog.IsMajor(ritual)) return false;
+        if (altar == 2 && LibraryCatalog.IsMajor(ritual)) return false;
+        return true;
+    }
+
+    bool TrinketMatches(Trinket trinket)
+    {
+        int side = FilterIndex(TrinketSideFilter);
+        bool enemy = LibrarySettings.Instance.IsEnemy(LibraryRecord.Kind.Trinket, trinket.GetType().Name);
+        if (side == 1 && enemy) return false;
+        if (side == 2 && !enemy) return false;
+        return true;
+    }
+}

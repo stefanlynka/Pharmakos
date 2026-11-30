@@ -192,6 +192,7 @@ public class ViewRitual : ViewTarget
             return;
         }
 
+        LibraryRecord.NoteRitual(Ritual);
         Title.text = Ritual.Name;
         Description.text = Ritual.Description;
         ApplyAltarStyle();

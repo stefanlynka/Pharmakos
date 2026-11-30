@@ -204,7 +204,10 @@ public class MoveCardAnimation : AnimationAction
         if (sourcePile != null)
             SetupDrawFromPile();
         if (revealFromHand)
+        {
             SetupRevealFromHand();
+            LibraryRecord.NoteCard(viewCard.Card);
+        }
 
         if (forceDescriptive) viewCard.SetDescriptiveMode(true);
 

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -149,6 +150,7 @@ public class ContentScrollView : MonoBehaviour
     Section _trinketSection;
 
     readonly List<ViewCard> _viewCards = new List<ViewCard>();
+    readonly HashSet<int> _hiddenCardIndices = new HashSet<int>();
     readonly List<ViewPlayHistoryItemNew> _playHistoryItems = new List<ViewPlayHistoryItemNew>();
     readonly List<ViewRitual> _ritualViews = new List<ViewRitual>();
     readonly List<ViewBuff> _trinketViews = new List<ViewBuff>();
@@ -271,6 +273,25 @@ public class ContentScrollView : MonoBehaviour
 
     public static void Hide() => Instance?.HideInternal();
 
+    // ---- Library: undiscovered entries are shown face-down / veiled, and never hover ----
+
+    /// <summary>
+    /// The Library's card grid: like <see cref="ShowCards"/>, but cards matching <paramref name="hidden"/> lie face-down
+    /// (<paramref name="backMaterial"/>) and show no hover popups.
+    /// </summary>
+    public static void ShowLibraryCards(List<Card> cards, Predicate<Card> hidden, Material backMaterial, RectTransform scrollRegion) =>
+        Instance?.ShowCardsInternal(cards, scrollRegion, hidden, backMaterial);
+
+    /// <summary>The Library's ritual grid: a side section laid out with <paramref name="layout"/>; hidden rituals are veiled.</summary>
+    public static void ShowLibraryRituals(List<Ritual> rituals, RawImage target, ContentScrollSectionLayout layout,
+        float pixelsPerUnit, Predicate<Ritual> hidden, string hiddenText) =>
+        Instance?.ShowRitualsInternal(rituals, target, layout, pixelsPerUnit, hidden, hiddenText);
+
+    /// <summary>The Library's trinket grid, like <see cref="ShowLibraryRituals"/>; hidden trinkets show a blank base.</summary>
+    public static void ShowLibraryTrinkets(List<Trinket> trinkets, RawImage target, ContentScrollSectionLayout layout,
+        float pixelsPerUnit, Predicate<Trinket> hidden, string hiddenText) =>
+        Instance?.ShowTrinketsInternal(trinkets, target, layout, pixelsPerUnit, hidden, hiddenText);
+
     /// <summary>
     /// Tints the Carpets backdrop (main view and side sections) until the next Show or Hide clears it.
     /// Call after showing the content.
@@ -279,7 +300,7 @@ public class ContentScrollView : MonoBehaviour
 
     public static void Clear() => Instance?.ClearInternal();
 
-    void ShowCardsInternal(List<Card> cards, RectTransform scrollRegion)
+    void ShowCardsInternal(List<Card> cards, RectTransform scrollRegion, Predicate<Card> hidden = null, Material backMaterial = null)
     {
         RestorePopupLayer();
         ClearInternal();
@@ -287,7 +308,7 @@ public class ContentScrollView : MonoBehaviour
         _mainSection.ScrollRegion = scrollRegion;
         RaisePopupsAbove(scrollRegion);
         SetCaptureActive(true);
-        CreateCardViews(cards ?? new List<Card>());
+        CreateCardViews(cards ?? new List<Card>(), hidden, backMaterial);
         ResetScroll(_mainSection);
         LayoutContent();
     }
@@ -304,8 +325,11 @@ public class ContentScrollView : MonoBehaviour
         LayoutContent();
     }
 
-    void ShowRitualsInternal(List<Ritual> rituals, RawImage target)
+    void ShowRitualsInternal(List<Ritual> rituals, RawImage target, ContentScrollSectionLayout layout = null,
+        float pixelsPerUnit = -1f, Predicate<Ritual> hidden = null, string hiddenText = null)
     {
+        layout ??= RitualLayout;
+        if (pixelsPerUnit < 0f) pixelsPerUnit = RitualPixelsPerUnit;
         ClearRitualViews();
         Section section = BeginSideSection(ref _ritualSection, "RitualSection", 1, target);
         if (section == null)
@@ -322,20 +346,34 @@ public class ContentScrollView : MonoBehaviour
                 GameObject ritualObject = Instantiate(prefab, section.Container, false);
                 ritualObject.name = "Ritual_" + ritual.Name;
                 ViewRitual view = ritualObject.GetComponent<ViewRitual>();
-                view.SetDisplayScale(Vector3.one * RitualLayout.ItemScale);
+                view.SetDisplayScale(Vector3.one * layout.ItemScale);
                 view.Init(ritual, false);
                 view.SetHighlight(false);
+                if (hidden != null && hidden(ritual))
+                    VeilRitual(view, hiddenText);
 
                 _ritualViews.Add(view);
                 AddSideItem(section, ritualObject.transform);
             }
         }
 
-        FinishSideSection(section, RitualLayout, RitualPixelsPerUnit);
+        FinishSideSection(section, layout, pixelsPerUnit);
     }
 
-    void ShowTrinketsInternal(List<Trinket> trinkets, RawImage target)
+    // An undiscovered ritual: its god's altar, with the rules and costs replaced.
+    static void VeilRitual(ViewRitual view, string text)
     {
+        if (view.Title != null) view.Title.text = "";
+        if (view.Description != null) view.Description.text = text ?? "";
+        foreach (TextMeshPro cost in new[] { view.BloodText, view.BonesText, view.CropsText, view.ScrollsText })
+            if (cost != null) cost.text = "?";
+    }
+
+    void ShowTrinketsInternal(List<Trinket> trinkets, RawImage target, ContentScrollSectionLayout layout = null,
+        float pixelsPerUnit = -1f, Predicate<Trinket> hidden = null, string hiddenText = null)
+    {
+        layout ??= TrinketLayout;
+        if (pixelsPerUnit < 0f) pixelsPerUnit = TrinketPixelsPerUnit;
         ClearTrinketViews();
         Section section = BeginSideSection(ref _trinketSection, "TrinketSection", 2, target);
         if (section == null)
@@ -360,8 +398,10 @@ public class ContentScrollView : MonoBehaviour
 
                 GameObject trinketObject = Instantiate(prefab, section.Container, false);
                 trinketObject.name = "Trinket_" + trinket.Name;
-                trinketObject.transform.localScale = Vector3.one * (TrinketLayout.ItemScale * TrinketIconScale);
+                trinketObject.transform.localScale = Vector3.one * (layout.ItemScale * TrinketIconScale);
                 ViewBuff view = trinketObject.GetComponent<ViewBuff>();
+                if (hidden != null && hidden(trinket))
+                    descriptionData = new PlayerEffectDescriptionData { Description = hiddenText ?? "", Icon = null };
                 view.SetBuffData(trinket.MyEffect, descriptionData);
                 view.SetVisible(true);
                 // Hover popups can't reach into a render texture, so the description is always shown, like the cards
@@ -374,7 +414,7 @@ public class ContentScrollView : MonoBehaviour
             }
         }
 
-        FinishSideSection(section, TrinketLayout, TrinketPixelsPerUnit);
+        FinishSideSection(section, layout, pixelsPerUnit);
     }
 
     // Moves the summary from above the icon to its right, scaled back down so its text keeps the layout's Item Scale
@@ -504,8 +544,9 @@ public class ContentScrollView : MonoBehaviour
         handler?.BindRenderTexture();
     }
 
-    void CreateCardViews(List<Card> cards)
+    void CreateCardViews(List<Card> cards, Predicate<Card> hidden = null, Material backMaterial = null)
     {
+        _hiddenCardIndices.Clear();
         if (ContentContainer == null || View.Instance == null)
             return;
 
@@ -521,6 +562,13 @@ public class ContentScrollView : MonoBehaviour
             viewCard.SetDescriptiveMode(true);
             if (viewCard.CardCollider != null)
                 viewCard.CardCollider.enabled = false;
+            if (hidden != null && backMaterial != null && hidden(card))
+            {
+                // Face-down: turned over about its long axis, so the back quad faces the camera and covers the face.
+                CardBackFace.Attach(viewCard, backMaterial);
+                viewCard.transform.localRotation = FlatRotation * Quaternion.Euler(0f, 180f, 0f);
+                _hiddenCardIndices.Add(_viewCards.Count);
+            }
 
             SetLayerRecursively(viewCard.gameObject, _contentLayer);
             _viewCards.Add(viewCard);
@@ -603,9 +651,14 @@ public class ContentScrollView : MonoBehaviour
         }
 
         foreach (ViewCard viewCard in _viewCards)
+        {
+            if (viewCard != null && CardBackFace.Has(viewCard))
+                CardBackFace.Detach(viewCard);
             View.Instance.ReleaseCard(viewCard);
+        }
 
         _viewCards.Clear();
+        _hiddenCardIndices.Clear();
     }
 
     // ---- Play history: hover popups and scroll bar ----
@@ -793,7 +846,8 @@ public class ContentScrollView : MonoBehaviour
         Follower follower = null;
         Bounds bounds = default;
         int index = IsPointerOverButton() ? -1 : GetItemIndexUnderMouse(_mainSection);
-        if (index >= 0 && index < _viewCards.Count && index < _mainSection.Items.Count && _viewCards[index] != null)
+        if (index >= 0 && index < _viewCards.Count && index < _mainSection.Items.Count && _viewCards[index] != null
+            && !_hiddenCardIndices.Contains(index))
         {
             follower = _viewCards[index].Card as Follower;
             if (follower != null)
