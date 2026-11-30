@@ -1,9 +1,10 @@
 """Renders the save indicator: a Greek wax tablet (deltos) being written on with a stylus, as an animation.
 
-A Fired Clay wooden frame around dark wax; the writing is Bone scratches in the wax (illegible squiggles with
-word gaps, since the icon shows at ~64 px). A bone stylus with a pointed tip and a flat spatula end (the end used
-to smooth the wax) writes the third line, lifts back to the margin and writes the fourth. Lines one and two are
-already written when the icon appears.
+A Fired Clay wooden frame around dark wax; the writing is Bone capitals scratched into the wax, letter by letter
+with no word spaces, as Greek was written (the Iliad's opening line; it can't be read at ~64 px, only seen as
+separate letters). A bone stylus with a pointed tip and a flat spatula end (the end used to smooth the wax) writes
+the third line, lifts back to the margin and writes the fourth. Lines one and two are already written when the
+icon appears.
 
 Frames go to Assets/Resources/Images/Misc/SaveTablet/SaveTablet_NN.png; SaveIcon plays them in order (its Frames
 list and Frames Per Second are set in the StatusButtonScreen prefab). A preview strip and an enlarged GIF go to
@@ -11,7 +12,6 @@ Claude/SaveIcon. Drawn at 4x and downsampled. Run: python Tools/Icons/save_table
 """
 import math
 import os
-import random
 from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -42,8 +42,11 @@ FRAME = 14                  # wood border width
 WAX_BOX = (TAB[0] + FRAME, TAB[1] + FRAME, TAB[2] - FRAME, TAB[3] - FRAME)
 LINE_X0 = WAX_BOX[0] + 9
 LINE_X1 = WAX_BOX[2] - 9
-LINES_Y = [WAX_BOX[1] + 16 + i * 20 for i in range(4)]
-TEXT_W = 5.0                # stroke width of the writing
+LINES_Y = [WAX_BOX[1] + 16 + i * 20 for i in range(4)]   # centre of each line of letters
+TEXT_W = 2.8                # stroke width of the letters
+GLYPH_H = 11.5
+GLYPH_W = 6.6
+GLYPH_GAP = 5.2
 
 # Stylus: tip at the write head, shaft up and to the right
 STYLUS_DIR = (0.47, -0.883)
@@ -55,72 +58,102 @@ def P(x, y):
     return (x * U, y * U)
 
 
-def make_line(seed, x0, x1):
-    """Words as (start, end) runs along x with gaps between them."""
-    rnd = random.Random(seed)
-    words = []
-    x = x0
-    while x < x1 - 6:
-        w = rnd.uniform(14, 32)
-        end = min(x + w, x1)
-        words.append((x, end))
-        x = end + rnd.uniform(6, 9)
-    return words
+def _ring(cx, cy, rx, ry, a0=0, a1=360, n=24):
+    return [(cx + rx * math.cos(math.radians(a0 + (a1 - a0) * k / n)),
+             cy + ry * math.sin(math.radians(a0 + (a1 - a0) * k / n))) for k in range(n + 1)]
 
 
-def squiggle_y(x, base, seed):
-    # a loose cursive: two sines plus a slower drift, ~2.6 units of swing
-    return (base
-            + 1.9 * math.sin(x * 0.62 + seed)
-            + 0.9 * math.sin(x * 1.37 + seed * 2.1)
-            + 0.5 * math.sin(x * 0.17 + seed * 0.7))
+# Greek capitals as strokes in a unit box (x right, y down); (width factor, strokes)
+GLYPHS = {
+    "Α": (1.0, [[(0, 1), (0.5, 0), (1, 1)], [(0.24, 0.6), (0.76, 0.6)]]),
+    "Δ": (1.0, [[(0, 1), (0.5, 0), (1, 1), (0, 1)]]),
+    "Ε": (0.85, [[(1, 0), (0, 0), (0, 1), (1, 1)], [(0, 0.5), (0.75, 0.5)]]),
+    "Η": (1.0, [[(0, 0), (0, 1)], [(1, 0), (1, 1)], [(0, 0.5), (1, 0.5)]]),
+    "Θ": (1.0, [_ring(0.5, 0.5, 0.5, 0.5), [(0.3, 0.5), (0.7, 0.5)]]),
+    "Ι": (0.2, [[(0.5, 0), (0.5, 1)]]),
+    "Λ": (1.0, [[(0, 1), (0.5, 0), (1, 1)]]),
+    "Μ": (1.2, [[(0, 1), (0, 0), (0.5, 0.65), (1, 0), (1, 1)]]),
+    "Ν": (1.0, [[(0, 1), (0, 0), (1, 1), (1, 0)]]),
+    "Ο": (1.0, [_ring(0.5, 0.5, 0.5, 0.5)]),
+    "Π": (1.0, [[(0, 1), (0, 0), (1, 0), (1, 1)]]),
+    "Σ": (0.9, [[(1, 0), (0, 0), (0.55, 0.5), (0, 1), (1, 1)]]),
+    "Υ": (1.0, [[(0, 0), (0.5, 0.5), (1, 0)], [(0.5, 0.5), (0.5, 1)]]),
+    "Χ": (1.0, [[(0, 0), (1, 1)], [(1, 0), (0, 1)]]),
+    "Ω": (1.1, [[(0, 1), (0.3, 1)] + _ring(0.5, 0.48, 0.42, 0.48, 120, 420, 20) + [(0.7, 1), (1, 1)]]),
+}
+
+# Iliad 1.1, run on without word spaces
+TEXT = ["ΜΗΝΙΝΑΕΙΔΕ", "ΘΕΑΠΗΛΗΙΑ", "ΔΕΩΑΧΙΛΗΟΣ", "ΟΥΛΟΜΕΝΗΝ"]
 
 
-LINES = [(LINES_Y[i], make_line(11 + i * 7, LINE_X0, LINE_X1 - (18 if i == 3 else 0)), i * 1.7) for i in range(4)]
+def make_line(text, base):
+    """Letters as (x0, x1, strokes in units), squeezed if the line would run past the margin."""
+    widths = [GLYPHS[c][0] * GLYPH_W for c in text]
+    total = sum(widths) + GLYPH_GAP * (len(text) - 1)
+    k = min(1.0, (LINE_X1 - LINE_X0) / total)
+    top = base - GLYPH_H / 2
+    letters = []
+    x = LINE_X0
+    for c, w in zip(text, widths):
+        w *= k
+        strokes = [[(x + px * w, top + py * GLYPH_H) for px, py in st] for st in GLYPHS[c][1]]
+        letters.append((x, x + w, strokes))
+        x += w + GLYPH_GAP * k
+    return letters
 
 
-def line_points(line, upto):
-    """Polyline segments for a written line, up to x = upto."""
-    base, words, seed = line
-    segs = []
-    for (a, b) in words:
-        if a >= upto:
-            break
-        end = min(b, upto)
-        pts = []
-        x = a
-        while x < end:
-            pts.append((x, squiggle_y(x, base, seed)))
-            x += 0.8
-        pts.append((end, squiggle_y(end, base, seed)))
-        if len(pts) > 1:
-            segs.append(pts)
-    return segs
+LINES = [make_line(t, y) for t, y in zip(TEXT, LINES_Y)]
 
 
-def in_word(line, x):
-    return any(a <= x <= b for (a, b) in line[1])
+def line_end(line):
+    return line[-1][1]
+
+
+def clip_stroke(pts, upto):
+    """The part of a polyline left of x = upto (letters are cut into the wax as the stylus passes)."""
+    out = []
+    for a, b in zip(pts, pts[1:]):
+        if a[0] <= upto and b[0] <= upto:
+            out.append([a, b])
+        elif a[0] <= upto or b[0] <= upto:
+            t = (upto - a[0]) / (b[0] - a[0])
+            m = (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+            out.append([a, m] if a[0] <= upto else [m, b])
+    return out
+
+
+def tip_y(line_index, x):
+    """The stylus point rides up and down through the letter it is cutting, and sits mid-line between letters."""
+    base = LINES_Y[line_index]
+    for (a, b, _) in LINES[line_index]:
+        if a <= x <= b:
+            u = (x - a) / max(b - a, 1e-3)
+            return base - GLYPH_H * 0.45 * math.cos(u * math.pi * 2)
+    return base
+
+
+def between_letters(line_index, x):
+    return not any(a <= x <= b for (a, b, _) in LINES[line_index])
 
 
 def head_at(t):
     """For time t in [0, 1): (lines fully written, x reached on the next line, tip x, tip y, lift 0..1)."""
     # 0.00-0.42 write line 3, 0.42-0.52 lift and travel back, 0.52-0.92 write line 4, then rest lifted
-    l3, l4 = LINES[2], LINES[3]
-    l4_end = l4[1][-1][1]
+    l3_end, l4_end = line_end(LINES[2]), line_end(LINES[3])
     if t < 0.42:
-        x = LINE_X0 + (LINE_X1 - LINE_X0) * (t / 0.42)
-        return 2, x, x, squiggle_y(x, l3[0], l3[2]), 0.0 if in_word(l3, x) else 0.5
+        x = LINE_X0 + (l3_end - LINE_X0) * (t / 0.42)
+        return 2, x, x, tip_y(2, x), 0.25 if between_letters(2, x) else 0.0
     if t < 0.52:
         u = (t - 0.42) / 0.10
         s = u * u * (3 - 2 * u)
-        x = LINE_X1 + (LINE_X0 - LINE_X1) * s
+        x = l3_end + (LINE_X0 - l3_end) * s
         y = LINES_Y[2] + (LINES_Y[3] - LINES_Y[2]) * s
         return 3, LINE_X0, x, y, 0.5 + 0.5 * math.sin(u * math.pi)
     if t < 0.92:
         x = LINE_X0 + (l4_end - LINE_X0) * ((t - 0.52) / 0.40)
-        return 3, x, x, squiggle_y(x, l4[0], l4[2]), 0.0 if in_word(l4, x) else 0.5
+        return 3, x, x, tip_y(3, x), 0.25 if between_letters(3, x) else 0.0
     u = min(1.0, (t - 0.92) / 0.05)
-    return 4, 0, l4_end, squiggle_y(l4_end, l4[0], l4[2]), u
+    return 4, 0, l4_end, LINES_Y[3], u
 
 
 def thick_line(d, pts, width, color):
@@ -143,9 +176,6 @@ def draw_tablet(img):
     d.line([P(x0 + o / 2 + 2.2, y0 + 6), P(x0 + o / 2 + 2.2, y1 - 6)], fill=TERRACOTTA, width=int(2.4 * U))
     d.line([P(x0 + 6, y1 - o / 2 - 2), P(x1 - 6, y1 - o / 2 - 2)], fill=CLAY_DARK, width=int(3 * U))
     d.line([P(x1 - o / 2 - 2, y0 + 6), P(x1 - o / 2 - 2, y1 - 6)], fill=CLAY_DARK, width=int(2.4 * U))
-    # the cord hole on the left rail (tablets were bound in pairs)
-    hx, hy = x0 + FRAME / 2 + 0.5, (y0 + y1) / 2
-    d.ellipse([*P(hx - 2.6, hy - 2.6), *P(hx + 2.6, hy + 2.6)], fill=KILN_BLACK)
     # recessed wax: dark rim, shadow along the top edge
     wx0, wy0, wx1, wy1 = WAX_BOX
     d.rectangle([*P(wx0 - 2.5, wy0 - 2.5), *P(wx1 + 2.5, wy1 + 2.5)], fill=KILN_BLACK)
@@ -157,16 +187,16 @@ def draw_tablet(img):
 def draw_writing(img, upto_line, upto_x):
     d = ImageDraw.Draw(img)
     for i, line in enumerate(LINES):
-        if i < upto_line:
-            segs = line_points(line, 1e9)
-        elif i == upto_line:
-            segs = line_points(line, upto_x)
-        else:
-            continue
-        for pts in segs:
-            # a dark groove just under each stroke so it reads as cut into the wax
-            thick_line(d, [(x + 0.4, y + 1.1) for x, y in pts], TEXT_W, WAX_SHADE)
-            thick_line(d, pts, TEXT_W, BONE)
+        if i > upto_line:
+            break
+        limit = 1e9 if i < upto_line else upto_x
+        for (_, _, strokes) in line:
+            for st in strokes:
+                for seg in (clip_stroke(st, limit) if limit < 1e8 else [st]):
+                    # a dark groove just under each stroke so it reads as cut into the wax
+                    thick_line(d, [(x + 0.3, y + 0.9) for x, y in seg], TEXT_W, WAX_SHADE)
+                for seg in (clip_stroke(st, limit) if limit < 1e8 else [st]):
+                    thick_line(d, seg, TEXT_W, BONE)
 
 
 def stylus_polys(tx, ty):
