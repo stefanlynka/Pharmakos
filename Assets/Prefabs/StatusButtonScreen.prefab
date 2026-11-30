@@ -215,6 +215,7 @@ GameObject:
   - component: {fileID: 8200000000000000002}
   - component: {fileID: 8200000000000000003}
   - component: {fileID: 8200000000000000004}
+  - component: {fileID: 6499237774404056892}
   m_Layer: 5
   m_Name: SaveIcon
   m_TagString: Untagged
@@ -269,7 +270,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 7b42fc236e26c7e44b13a2969594390c, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7254600bdad698c499b321a35f156c24, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -291,6 +292,62 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f1b4d5e203c619d1e0f9a8b7c6d5043, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  frames:
+  - {fileID: 21300000, guid: 7254600bdad698c499b321a35f156c24, type: 3}
+  - {fileID: 21300000, guid: 51a5bdc221bf8cb47bded18ded8009b4, type: 3}
+  - {fileID: 21300000, guid: 8e2f901352cc59944b85f6823971a567, type: 3}
+  - {fileID: 21300000, guid: 2453d7e7b09414f4fa942e35e14562b4, type: 3}
+  - {fileID: 21300000, guid: 716527c3b86197142beb5c8289256e59, type: 3}
+  - {fileID: 21300000, guid: da73666a3575d0f429a418eb737cf1d2, type: 3}
+  - {fileID: 21300000, guid: 1e4ae60e6db3a3b42abcdcb1860778bf, type: 3}
+  - {fileID: 21300000, guid: 9477842315a235b4a9195caa1ceecc7f, type: 3}
+  - {fileID: 21300000, guid: f5157f6bcfd399b47a35649db274fea3, type: 3}
+  - {fileID: 21300000, guid: 5d590cec647cd424c942d6f891f7ab91, type: 3}
+  - {fileID: 21300000, guid: 1bf1bb8d2da7dfd4589342646a73ade6, type: 3}
+  - {fileID: 21300000, guid: 7ad38cb6978be5f409095aff5114dd78, type: 3}
+  - {fileID: 21300000, guid: 3f23e79371e99e84c8f2924ac4fa75ba, type: 3}
+  - {fileID: 21300000, guid: 948e52e51ef056440a889912b6292ab9, type: 3}
+  - {fileID: 21300000, guid: ff912e7e46a60e845b211846625fe898, type: 3}
+  - {fileID: 21300000, guid: 79e47d180dbf4b24ebc3a974290d0236, type: 3}
+  - {fileID: 21300000, guid: 1ce78e49eb3d0c1488e4b8903a1f1119, type: 3}
+  - {fileID: 21300000, guid: 6e81a273aa3097f47ab5824f3502e638, type: 3}
+  - {fileID: 21300000, guid: 3d2765f7784849345a35f2d7f010dfae, type: 3}
+  - {fileID: 21300000, guid: c3d46b0c1f660e3498999f8c2fe3c8d6, type: 3}
+  - {fileID: 21300000, guid: 26410217aeb608845a5ebcc2dba565cf, type: 3}
+  - {fileID: 21300000, guid: 1457e8f4cb08d97419b302b75806a50e, type: 3}
+  - {fileID: 21300000, guid: 756312ae9f73a5640853b8b7dba8bad3, type: 3}
+  - {fileID: 21300000, guid: 0bb1cc9d4b699424a9885f986d9c21f3, type: 3}
+  - {fileID: 21300000, guid: 56da678a7ad1d524da0dd56100eedbb9, type: 3}
+  - {fileID: 21300000, guid: 78a91658e3ea66c4d85825e301e65430, type: 3}
+  - {fileID: 21300000, guid: e7d8758c33ae9bf4d8ed50360e91fcc7, type: 3}
+  - {fileID: 21300000, guid: 5ce2b2a8999fb334eb8da66d85fac5c0, type: 3}
+  - {fileID: 21300000, guid: bd15a1287e3ea984ca9df9bf6d927e7f, type: 3}
+  - {fileID: 21300000, guid: d55184cc68294fa47aaee80874ec45cd, type: 3}
+  - {fileID: 21300000, guid: a3ca28bee485b1a4e92f1cf0db2b8922, type: 3}
+  - {fileID: 21300000, guid: 18c76e51f7aab25459b69aacf8f2388f, type: 3}
+  - {fileID: 21300000, guid: d0d55873d76ca504290fa6797ca86a9c, type: 3}
+  - {fileID: 21300000, guid: 955cf5790525d3b4998d6e41cead988c, type: 3}
+  - {fileID: 21300000, guid: d3413bbd2a5dbe54290b6dfb7b6536ce, type: 3}
+  - {fileID: 21300000, guid: e48920426f3f38548b23ab73c7baa182, type: 3}
+  - {fileID: 21300000, guid: a4a2963e60f38b64cbc4332d0b35d00e, type: 3}
+  - {fileID: 21300000, guid: 445ef2ed982235749acab4d423b63422, type: 3}
+  - {fileID: 21300000, guid: bbecb841d71109040afe892c5e9f0e08, type: 3}
+  - {fileID: 21300000, guid: 1ac420425bedf914e8316e5ea2bb5103, type: 3}
+  framesPerSecond: 20
+  visibleSeconds: 2
+  fadeSeconds: 0.2
+--- !u!225 &6499237774404056892
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8200000000000000000}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &8673648204943607173
 GameObject:
   m_ObjectHideFlags: 0
