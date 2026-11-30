@@ -58,6 +58,8 @@ All gameplay code is in `Assets/Scripts` (default `Assembly-CSharp`, no asmdefs,
 - **Trinket:** `Trinket<TEffectDef>` + `TrinketPlayerEffect` pair in `EffectSystem/TrinketList.cs`.
 - **Event:** `EventDefinition` asset under `Assets/Resources/Content/Events`.
 
+**Terminology (player-facing text):** "sacrifice" only means giving something up to the Styx (temples, replaced rituals, Strings of Fate, Gates Beyond...); killing your own follower in combat is "slay". Gold is not an offering (the four offerings are Blood, Bone, Crop and Scroll; Gold pays for cards). Don't refer to a player's "Major"/"Minor" ritual or altar: the names only hint at a ritual's size.
+
 ## Saves — don't break them
 
 Run saves (`Save/RunSave.cs`, JSON in `Application.persistentDataPath/run-save.json`) store cards, rituals and trinkets **by class name** and are rebuilt by reflection in `RunContent`. Renaming or removing one of those classes breaks existing saves. Adding a field to `RunSaveData` is safe (older saves load it as its default), so don't bump `RunSaveData.CurrentVersion` for that: `RunSave.TryLoad` rejects any version mismatch, so a bump makes every existing save un-continuable. Bump only for changes old data can't survive (renamed/retyped fields, changed meaning), ideally with a migration; see `Assets/Scripts/Save/CLAUDE.md`. Permanent unlocks live in `PlayerPrefs` (`StyxUnlocks`). Tutorial runs must stay save-compatible.

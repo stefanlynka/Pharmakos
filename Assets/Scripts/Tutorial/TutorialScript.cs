@@ -135,7 +135,7 @@ public static class TutorialScript
             Arg = 0,
             Delay = 0.55f,
             Duration = -1f,
-            Text = "You played a Follower!\nThe number in the bottom left is it's attack.\nThe number in the bottom right is it's health.\nFollowers can't attack the turn they're played.",
+            Text = "You played a Follower!\nThe number in the bottom left is its attack.\nThe number in the bottom right is its health.\nFollowers can't attack the turn they're played.",
             BlockInput = true,
             TextAnchor = new Vector2(0.5f, 0.88f),
             Focus = TutorialFocus.PlayerFollowers,
