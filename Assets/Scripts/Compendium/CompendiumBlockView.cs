@@ -20,6 +20,8 @@ public class CompendiumBlockView : MonoBehaviour
     public float DefaultImageHeight = 360f;
     [Tooltip("Pictures never get wider than this (reference pixels); taller sprites are scaled down to fit.")]
     public float MaxImageWidth = 1200f;
+    [Tooltip("Icon rows: every picture gets this width (fit inside it), so the text beside them lines up. 0 = sized by the sprite.")]
+    public float FixedImageWidth = 0f;
 
     public void Set(CompendiumBlock block)
     {
@@ -53,6 +55,12 @@ public class CompendiumBlockView : MonoBehaviour
         if (sprite == null || PictureLayout == null) return;
 
         float aspect = sprite.rect.width / Mathf.Max(1f, sprite.rect.height);
+        if (FixedImageWidth > 0f)
+        {
+            PictureLayout.preferredWidth = PictureLayout.minWidth = FixedImageWidth;
+            PictureLayout.preferredHeight = PictureLayout.minHeight = Mathf.Min(height, FixedImageWidth / aspect);
+            return;
+        }
         float width = height * aspect;
         if (width > MaxImageWidth)
         {

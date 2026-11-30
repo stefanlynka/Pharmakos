@@ -18,9 +18,9 @@ MonoBehaviour:
     Title: Altars and Rituals
     Blocks:
     - Type: 3
-      Text: 'You have two altars at the left of the board, each holding a <b>ritual</b>:
-        a <b>Major</b> ritual on the upper altar and a <b>Minor</b> ritual on the
-        lower one. Major rituals are usually stronger and cost more.'
+      Text: You have two altars at the left of the board, each holding a <b>ritual</b>.
+        A ritual's name hints at its weight (a <b>Minor</b> ritual is usually smaller
+        and cheaper than a <b>Major</b> one), but either kind can sit on either altar.
       Image: {fileID: 21300000, guid: 40bc46db90b6f1e4f92a3cbd7e3be5ce, type: 3}
       Caption: 
       ImageHeight: 380
@@ -59,7 +59,7 @@ MonoBehaviour:
     Blocks:
     - Type: 0
       Text: Your first ritual comes from your <link=devotions>starting devotion</link>,
-        which leaves your Major altar empty.
+        which leaves your other altar empty.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0

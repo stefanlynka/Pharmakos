@@ -23,9 +23,10 @@ MonoBehaviour:
       Caption: The Styx tab of the Status screen shows what waits for you.
       ImageHeight: 420
     - Type: 0
-      Text: 'Everything you give up during a run drifts down the River Styx: cards
-        you sacrifice at <link=node-temple>temples</link> or lose to events, <link=rituals>rituals</link>
-        you replace, and trinkets you sacrifice.'
+      Text: 'Everything you <b>sacrifice</b> during a run drifts down the River Styx:
+        cards given up at <link=node-temple>temples</link> or to events, <link=rituals>rituals</link>
+        you replace, and trinkets you give away. <link=styx-sacrifices>Sacrifices</link>
+        lists them all.'
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
@@ -50,14 +51,72 @@ MonoBehaviour:
     - Type: 0
       Text: 'Every path passes the river after the bosses. When you cross, you must
         <b>leave behind everything you carry</b>: your deck, your rituals and your
-        trinkets. You take up the Styx deck and every trinket you gave away, and
-        choose up to <b>two</b> of your lost rituals (the first you pick becomes
-        your Major ritual).'
+        trinkets. You take up the Styx deck and every trinket you sacrificed, and
+        choose up to <b>two</b> of your lost rituals to take with you.'
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
       Text: What you bring across is what you'll face the <b>Throne</b> with.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: styx-sacrifices
+    Title: Sacrifices
+    Blocks:
+    - Type: 0
+      Text: In Hecatomb, to <b>sacrifice</b> something is to give it up for the rest
+        of the run. Every sacrifice leaves your deck, your altars or your trinkets
+        and drifts down the <link=styx>River Styx</link>, where it waits for the
+        crossing.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      Text: Sacrifices
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 5
+      Text: <b>Temples:</b> each <link=node-temple>temple</link> takes three cards
+        from your deck, one at a time.
+      Image: {fileID: 21300000, guid: 89a6720518aa3444bb7d4bbbafb61ec5, type: 3}
+      Caption: 
+      ImageHeight: 0
+    - Type: 5
+      Text: <b>Replaced rituals:</b> when you <link=rituals-gaining>take a new ritual</link>,
+        the one it replaces is sacrificed.
+      Image: {fileID: 21300000, guid: 065c7f65bb594bb40945640d792694e1, type: 3}
+      Caption: 
+      ImageHeight: 0
+    - Type: 5
+      Text: <b>Some events:</b> Medusa turns every follower that costs 0 or 1 to
+        stone, and Pygmalion trades your whole deck and both rituals for your last
+        opponent's. Everything you lose goes to the Styx.
+      Image: {fileID: 21300000, guid: 6514a827206c27f458993efdbc164c27, type: 3}
+      Caption: 
+      ImageHeight: 0
+    - Type: 5
+      Text: <b>Strings of Fate:</b> the first card you discard in each combat is
+        sacrificed. (A <link=styx-unlocks>Gift of the Styx</link>.)
+      Image: {fileID: 21300000, guid: c6d336019aea62741a87d5d049f4d6fc, type: 3}
+      Caption: 
+      ImageHeight: 0
+    - Type: 5
+      Text: <b>Gates Beyond:</b> on the <b>Status</b> screen you can sacrifice a
+        ritual or trinket for a heartstring. (A <link=styx-unlocks>Gift of the Styx</link>.)
+      Image: {fileID: 21300000, guid: 0434aed4243dfa04cbc27b3a99c1d598, type: 3}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      Text: Not sacrifices
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: Cards you discard, followers that die in combat, and followers you <link=triggers>slay</link>
+        with cards like the Price Of spells all stay in your deck. None of them reach
+        the Styx.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0

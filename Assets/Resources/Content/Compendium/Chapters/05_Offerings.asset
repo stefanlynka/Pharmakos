@@ -15,17 +15,13 @@ MonoBehaviour:
   Title: Offerings
   Pages:
   - Id: offerings
-    Title: The Five Offerings
+    Title: The Four Offerings
     Blocks:
     - Type: 0
-      Text: Everything you do in combat is an offering to the gods. Offerings collect
-        in the corner of the board as you make them, and pay for your <link=rituals>rituals</link>.
+      Text: Everything you do in combat is an offering to the gods. There are four,
+        <b>Blood, Bone, Crop and Scroll</b>; they collect in the corner of the board
+        as you make them, and pay for your <link=rituals>rituals</link>.
       Image: {fileID: 0}
-      Caption: 
-      ImageHeight: 0
-    - Type: 5
-      Text: <b>Gold</b> pays for cards. You have 4 to spend each turn.
-      Image: {fileID: 21300000, guid: b2f43d8c15e1fde489f367808f65804e, type: 3}
       Caption: 
       ImageHeight: 0
     - Type: 5
@@ -52,7 +48,11 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
-      Text: Hover over an offering on the board for a reminder.
+      Text: '<b>Gold</b> isn''t an offering: it''s what you spend on cards, 4 each
+        turn (see <link=turns>Turns</link>). It sits beside your offerings on the
+        board.
+
+        Hover over an offering on the board for a reminder.'
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
@@ -62,19 +62,20 @@ MonoBehaviour:
     - Type: 2
       Text: 
       Image: {fileID: 21300000, guid: a26b5db3ba141e947a0e6e307a767e3b, type: 3}
-      Caption: Blood, Bone, Crop and Scroll, your Gold, and your deck.
+      Caption: Your offerings (Blood, Bone, Crop, Scroll) beside your Gold and your
+        deck.
       ImageHeight: 230
     - Type: 0
-      Text: <b>Gold</b> is for cards; <b>Blood, Bone, Crop and Scroll</b> are for
-        rituals. Each ritual's cost is carved on its altar.
+      Text: 'Offerings pay for <b>rituals</b>: each ritual''s cost is carved on its
+        altar. Cards are paid for with Gold instead.'
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
-      Text: 'All offerings <b>vanish at the end of your turn</b>, and unspent Gold
-        is lost. A costly ritual takes a turn built for it: a follower that dies
-        when it enters makes Crop and Bone, an attack on the enemy makes Blood, a
-        cheap spell makes Scroll.'
+      Text: 'Offerings <b>vanish at the end of your turn</b>, just as unspent Gold
+        does. A costly ritual takes a turn built for it: a follower that dies when
+        it enters makes Crop and Bone, an attack on the enemy makes Blood, a cheap
+        spell makes Scroll.'
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0

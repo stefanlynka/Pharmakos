@@ -2159,6 +2159,7 @@ MonoBehaviour:
   Caption: {fileID: 0}
   DefaultImageHeight: 300
   MaxImageWidth: 560
+  FixedImageWidth: 0
 --- !u!1 &3835935327055609706
 GameObject:
   m_ObjectHideFlags: 0
@@ -2334,6 +2335,7 @@ MonoBehaviour:
   Caption: {fileID: 7023968766860110901}
   DefaultImageHeight: 380
   MaxImageWidth: 1150
+  FixedImageWidth: 0
 --- !u!1 &4562790737999816928
 GameObject:
   m_ObjectHideFlags: 0
@@ -2488,6 +2490,7 @@ MonoBehaviour:
   Caption: {fileID: 0}
   DefaultImageHeight: 360
   MaxImageWidth: 1200
+  FixedImageWidth: 0
 --- !u!1 &4687175068981039606
 GameObject:
   m_ObjectHideFlags: 0
@@ -2798,6 +2801,7 @@ MonoBehaviour:
   Caption: {fileID: 0}
   DefaultImageHeight: 76
   MaxImageWidth: 140
+  FixedImageWidth: 86
 --- !u!1 &5045392576920453154
 GameObject:
   m_ObjectHideFlags: 0
@@ -4229,6 +4233,7 @@ MonoBehaviour:
   Caption: {fileID: 0}
   DefaultImageHeight: 300
   MaxImageWidth: 560
+  FixedImageWidth: 0
 --- !u!1 &8073917144067563930
 GameObject:
   m_ObjectHideFlags: 0
@@ -4495,6 +4500,7 @@ MonoBehaviour:
   Caption: {fileID: 0}
   DefaultImageHeight: 360
   MaxImageWidth: 1200
+  FixedImageWidth: 0
 --- !u!1 &8219688363285220108
 GameObject:
   m_ObjectHideFlags: 0
@@ -4579,6 +4585,7 @@ MonoBehaviour:
   Caption: {fileID: 0}
   DefaultImageHeight: 360
   MaxImageWidth: 1200
+  FixedImageWidth: 0
 --- !u!1 &8257508754776917727
 GameObject:
   m_ObjectHideFlags: 0

@@ -2490,7 +2490,7 @@ MonoBehaviour:
   CardSideFilter: {fileID: 4283316150753641821}
   RitualFilters: {fileID: 3424985356028879549}
   GodFilter: {fileID: 6527840759087120526}
-  AltarFilter: {fileID: 2090792763266228807}
+  AltarFilter: {fileID: 0}
   TrinketFilters: {fileID: 880593299280443061}
   TrinketSideFilter: {fileID: 5611889359147442085}
   CardBack: {fileID: 2100000, guid: 24f8d5317ac067a4bb4bde7317f6d838, type: 2}
@@ -2625,7 +2625,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7252946043148044981
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4866,7 +4866,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -225, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 450, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!225 &6747181716513133746

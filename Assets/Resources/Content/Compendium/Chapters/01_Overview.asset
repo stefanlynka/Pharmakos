@@ -120,7 +120,7 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
-      Text: The ritual goes on your Minor altar; your Major altar starts empty until
+      Text: The ritual goes on one of your two altars; the other starts empty until
         a <link=node-temple>temple</link> or an <link=node-event>event</link> offers
         you more.
       Image: {fileID: 0}
@@ -246,8 +246,8 @@ MonoBehaviour:
     - Type: 0
       Text: 'Browse <b>Cards</b>, <b>Rituals</b> and <b>Trinkets</b> with the tabs,
         and narrow the list with the filters above it: a card''s type, cost or <link=keywords>keyword</link>,
-        a ritual''s god or altar, and whether something is yours to find or only
-        used by your enemies.
+        a ritual''s god, and whether something is yours to find or only used by your
+        enemies.
 
         Hover over a follower to see its keyword reminders.'
       Image: {fileID: 0}

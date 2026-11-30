@@ -46,6 +46,11 @@ MonoBehaviour:
   - Id: turns
     Title: Turns
     Blocks:
+    - Type: 2
+      Text: 
+      Image: {fileID: 21300000, guid: a26b5db3ba141e947a0e6e307a767e3b, type: 3}
+      Caption: Your offerings, your Gold and your deck, in the corner of the board.
+      ImageHeight: 230
     - Type: 1
       Text: Gold
       Image: {fileID: 0}
