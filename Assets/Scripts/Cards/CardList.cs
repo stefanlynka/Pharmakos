@@ -4395,7 +4395,7 @@ public class PriceOfProfit : Spell
         };
 
         OverrideName = "Price Of Profit";
-        Text = "Sacrifice a Follower to Gain 1 Gold";
+        Text = "Slay a Follower to Gain 1 Gold";
         HasTargets = true;
     }
 
@@ -4445,7 +4445,7 @@ public class PriceOfKnowledge : Spell
         };
 
         OverrideName = "Price of Knowledge";
-        Text = "Sacrifice a Follower to Draw 2 Cards";
+        Text = "Slay a Follower to Draw 2 Cards";
         HasTargets = true;
     }
 
@@ -4494,7 +4494,7 @@ public class PriceOfInspiration : Spell
         };
 
         OverrideName = "Price of Inspiration";
-        Text = "Sacrifice a Follower and lose life equal to its health to Draw that many Cards";
+        Text = "Slay a Follower and lose life equal to its health to Draw that many Cards";
         HasTargets = true;
     }
 
@@ -4547,7 +4547,7 @@ public class PriceOfWealth : Spell
         };
 
         OverrideName = "Price of Wealth";
-        Text = "Sacrifice a Follower and lose life equal to its attack to Gain that much Gold";
+        Text = "Slay a Follower and lose life equal to its attack to Gain that much Gold";
         HasTargets = true;
     }
 
@@ -4601,7 +4601,7 @@ public class PriceOfReprisal : Spell
         };
 
         OverrideName = "Price of Reprisal";
-        Text = "Sacrifice a Follower and deal damage to your opponent equal to twice its attack";
+        Text = "Slay a Follower and deal damage to your opponent equal to twice its attack";
         HasTargets = true;
     }
 
@@ -4651,7 +4651,7 @@ public class PriceOfRenewal : Spell
         };
 
         OverrideName = "Price of Renewal";
-        Text = "Sacrifice a Follower and gain life equal to its attack and health";
+        Text = "Slay a Follower and gain life equal to its attack and health";
         HasTargets = true;
     }
 
@@ -4701,7 +4701,7 @@ public class PriceOfLegacy : Spell
         };
 
         OverrideName = "Price of Legacy";
-        Text = "Sacrifice a Follower and lose life equal to its attack to Summon that many 1/1 Peltasts";
+        Text = "Slay a Follower and lose life equal to its attack to Summon that many 1/1 Peltasts";
         HasTargets = true;
     }
 

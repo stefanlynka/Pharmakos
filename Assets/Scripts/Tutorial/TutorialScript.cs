@@ -259,7 +259,7 @@ public static class TutorialScript
             Encounter = EncounterType.TutorialCombat2,
             Duration = -1f,
             ShowCover = false,
-            Text = "Now that you have rituals, you just need something to sacrifice.",
+            Text = "Now that you have rituals, you just need Offerings to pay for them.",
             BlockInput = true,
             TextAnchor = new Vector2(0.5f, 0.58f),
         },

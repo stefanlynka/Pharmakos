@@ -1424,8 +1424,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Fate Cutters:\nThe first card you sacrifice each combat is removed from
-    your deck
+  m_text: 'Fate Cutters:
+
+    The first card you discard each combat is sacrificed
+    to the Styx'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ff3e69b4be619bf43817ab6cc61454ab, type: 2}
   m_sharedMaterial: {fileID: 2736570632344991359, guid: ff3e69b4be619bf43817ab6cc61454ab, type: 2}
@@ -1598,7 +1600,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Sacrificial Maul:
 
-    Sacrifice a Ritual or Trinket ot gain a Heartstring'
+    Sacrifice a Ritual or Trinket to gain a Heartstring'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ff3e69b4be619bf43817ab6cc61454ab, type: 2}
   m_sharedMaterial: {fileID: 2736570632344991359, guid: ff3e69b4be619bf43817ab6cc61454ab, type: 2}

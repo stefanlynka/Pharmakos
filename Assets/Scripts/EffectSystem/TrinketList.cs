@@ -901,7 +901,7 @@ public class TunicOfNessusTrinket : Trinket<TunicOfNessusTrinketEffectDef>
     public TunicOfNessusTrinket()
     {
         Name = "Tunic of Nessus";
-        Description = "When you sacrifice a follower, deal 2 damage to a random enemy";
+        Description = "When you slay one of your followers, deal 2 damage to a random enemy";
     }
 }
 public class TunicOfNessusTrinketEffectDef : TrinketPlayerEffect
@@ -950,7 +950,7 @@ public class TunicOfNessusTrinketEffectDef : TrinketPlayerEffect
 
     protected override string GetDescription()
     {
-        return "When you sacrifice a follower, deal 2 damage to a random enemy";
+        return "When you slay one of your followers, deal 2 damage to a random enemy";
     }
 }
 
@@ -960,7 +960,7 @@ public class MedeasPotionTrinket : Trinket<MedeasPotionTrinketEffectDef>
     public MedeasPotionTrinket()
     {
         Name = "Medea's Potion";
-        Description = "When you sacrifice a follower, add a copy of it to your hand";
+        Description = "When you slay one of your followers, add a copy of it to your hand";
     }
 }
 public class MedeasPotionTrinketEffectDef : TrinketPlayerEffect
@@ -1004,7 +1004,7 @@ public class MedeasPotionTrinketEffectDef : TrinketPlayerEffect
 
     protected override string GetDescription()
     {
-        return "When you sacrifice a follower, add a copy of it to your hand";
+        return "When you slay one of your followers, add a copy of it to your hand";
     }
 }
 

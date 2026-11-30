@@ -795,7 +795,7 @@ public class DionysusMinor : Ritual
     public DionysusMinor()
     {
         Name = "Dionysus\nMinor";
-        Description = "Sacrifice a Follower: Gain 1 Gold, Draw 2 Cards, Gain 3 Life";
+        Description = "Slay a Follower: Gain 1 Gold, Draw 2 Cards, Gain 3 Life";
         
         if (Controller.BlitzMode)
         {
@@ -1538,7 +1538,7 @@ public class OldOnesMinor : Ritual
     public PoseidonMajor()
     {
         Name = "Poseidon\nMajor";
-        Description = "Whenever you sacrifice a follower, gain a free Drown spell";
+        Description = "Whenever you slay one of your followers, gain a free Drown spell";
 
         if (Controller.BlitzMode)
         {
@@ -1633,7 +1633,7 @@ public class PoseidonMajorEffectDef : StaticPlayerEffect
 
     protected override string GetDescription()
     {
-        return "Whenever you sacrifice a follower, gain a free Drown spell";
+        return "Whenever you slay one of your followers, gain a free Drown spell";
     }
 }
 
