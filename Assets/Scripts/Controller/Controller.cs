@@ -164,7 +164,11 @@ public class Controller : MonoBehaviour
     {
         // The map view and the compendium freeze whatever is underneath them (combat turns, queued animations,
         // screen transitions) so nothing can happen out of sight.
-        bool frozenByOverlay = OverworldMapView.IsOpen || CompendiumScreen.IsOpen || LibraryScreen.IsOpen;
+        // (Over the main menu there's nothing to freeze, and its burn VFX run on the same sequence queue.)
+        bool readingOverMenu = ScreenHandler.Instance != null && ScreenHandler.Instance.CurrentScreen != null
+            && ScreenHandler.Instance.CurrentScreen.Name == ScreenName.Start;
+        bool frozenByOverlay = OverworldMapView.IsOpen
+            || ((CompendiumScreen.IsOpen || LibraryScreen.IsOpen) && !readingOverMenu);
 
         if (Player1 != null && Player2 != null && GameRunning && !frozenByOverlay)
         {
@@ -951,8 +955,11 @@ public class Controller : MonoBehaviour
             return;
         }
 
+        // Over the Library (its ? button) the book just sits on top of it, even if the Library is over the main menu:
+        // hiding/showing the Start screen here would hide the Library underneath (ShowScreen hides every screen).
         bool fromStart = ScreenHandler.Instance.CurrentScreen != null
-            && ScreenHandler.Instance.CurrentScreen.Name == ScreenName.Start;
+            && ScreenHandler.Instance.CurrentScreen.Name == ScreenName.Start
+            && !LibraryScreen.IsOpen;
         if (!fromStart)
         {
             compendium.Open(pageId);

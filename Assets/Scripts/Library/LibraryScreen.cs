@@ -85,6 +85,7 @@ public class LibraryScreen : MonoBehaviour
     public Color TabSelectedColor = Color.white;
 
     bool open;
+    Screen screen;
     Tab tab;
     Action onClosed;
     List<string> keywordNames;
@@ -110,7 +111,7 @@ public class LibraryScreen : MonoBehaviour
         foreach (OptionSelector filter in AllFilters())
             if (filter != null) filter.Changed += _ => Rebuild();
 
-        Screen screen = GetComponent<Screen>();
+        screen = GetComponent<Screen>();
         if (screen != null)
         {
             screen.InstantEnter = true;
@@ -125,8 +126,13 @@ public class LibraryScreen : MonoBehaviour
 
     void Update()
     {
-        // Something else closed the grid under us (another screen took the viewer).
-        if (open && !ContentScrollView.IsActive) Close();
+        // Something else closed the grid or hid this screen (a screen change). Close without handing back to whoever
+        // opened us: the game has moved on, so reopening the compendium there would be wrong.
+        if (open && (!ContentScrollView.IsActive || (screen != null && !screen.IsActive)))
+        {
+            onClosed = null;
+            Close();
+        }
     }
 
     /// <summary>Opens the Library; <paramref name="closed"/> runs once when it closes. Use <see cref="Controller.OpenLibrary"/>.</summary>
