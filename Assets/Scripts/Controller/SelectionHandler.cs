@@ -46,7 +46,7 @@ public class SelectionHandler
     public void UpdateSelections()
     {
         if (Controller.Instance.GamePaused) return;
-        if (ContentScrollView.BlocksGameInput || TutorialPresenter.BlocksGameInput) return;
+        if (ContentScrollView.BlocksGameInput || CompendiumScreen.BlocksGameInput || TutorialPresenter.BlocksGameInput) return;
         if (GetSelectionCamera() == null) return;
 
         UpdateTargetUnderMouse();
@@ -497,7 +497,7 @@ public class SelectionHandler
     {
         if (Controller.Instance == null || !Controller.Instance.GameRunning || Controller.Instance.GamePaused)
             return false;
-        if (ContentScrollView.BlocksGameInput || TutorialPresenter.BlocksGameInput)
+        if (ContentScrollView.BlocksGameInput || CompendiumScreen.BlocksGameInput || TutorialPresenter.BlocksGameInput)
             return false;
         if (View.Instance != null && View.Instance.MenuSelectionHandler != null && View.Instance.MenuSelectionHandler.IsActive)
             return false;

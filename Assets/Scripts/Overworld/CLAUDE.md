@@ -13,3 +13,4 @@
 ## Encounter layout
 
 - `OverworldMapNode.AssignEncountersByFloorRules` decides each floor's mix (shops on R=0/4/7, temples, events, the rest combat). Node encounters are saved per node in `RunSaveData.nodes`, so changing these rules doesn't alter existing saves.
+- The legend (`Resources/Prefabs/Overworld/OverworldLegend.prefab`) carries the map's compendium ? button, so its CanvasGroup is interactable, `3DAreas/OverworldScreen` has a GraphicRaycaster, and every other legend graphic has Raycast Target off. Map clicks are physics raycasts that ignore UI, so keep Raycast Target off on any new legend graphic.

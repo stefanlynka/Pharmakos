@@ -162,11 +162,11 @@ public class Controller : MonoBehaviour
 
     private void Update()
     {
-        // The map view freezes whatever is underneath it (combat turns, queued animations,
+        // The map view and the compendium freeze whatever is underneath them (combat turns, queued animations,
         // screen transitions) so nothing can happen out of sight.
-        bool frozenByMapView = OverworldMapView.IsOpen;
+        bool frozenByOverlay = OverworldMapView.IsOpen || CompendiumScreen.IsOpen;
 
-        if (Player1 != null && Player2 != null && GameRunning && !frozenByMapView)
+        if (Player1 != null && Player2 != null && GameRunning && !frozenByOverlay)
         {
             Player1.RunUpdate();
             Player2.RunUpdate();
@@ -180,7 +180,7 @@ public class Controller : MonoBehaviour
         HandleDevHotkeys();
 #endif
 
-        if (!frozenByMapView)
+        if (!frozenByOverlay)
             View.Instance.AnimationUpdate();
     }
 
@@ -333,6 +333,12 @@ public class Controller : MonoBehaviour
         if (ConfirmDialog.Open != null)
         {
             ConfirmDialog.Open.Close();
+            return;
+        }
+
+        if (CompendiumScreen.IsOpen)
+        {
+            CompendiumScreen.Instance.Close();
             return;
         }
 
@@ -898,6 +904,52 @@ public class Controller : MonoBehaviour
         ScreenHandler.Instance.ShowScreen(ScreenName.Start, true);
         RefreshStartMenu();
     }
+    // The compendium opens over whatever is showing. Over the main menu it hides the Start screen (as Options does)
+    // so the altar's hand unlocks when the Start screen comes back.
+    bool compendiumOpenedFromStart;
+
+    /// <summary>True while the compendium is open over the main menu (the altar stays shown behind it).</summary>
+    public bool CompendiumOpenFromStart => compendiumOpenedFromStart && CompendiumScreen.IsOpen;
+
+    /// <summary>
+    /// Opens the compendium at <paramref name="pageId"/> (null: the page last read). Used by the pause menu, the
+    /// main menu's Compendium card and every ? button (<see cref="CompendiumLink"/>).
+    /// </summary>
+    public void OpenCompendium(string pageId = null)
+    {
+        CompendiumScreen compendium = CompendiumScreen.Instance;
+        if (compendium == null)
+        {
+            Debug.LogWarning("No CompendiumScreen in the scene.");
+            return;
+        }
+        if (CompendiumScreen.IsOpen)
+        {
+            if (!string.IsNullOrEmpty(pageId)) compendium.ShowPage(pageId);
+            return;
+        }
+
+        bool fromStart = ScreenHandler.Instance.CurrentScreen != null
+            && ScreenHandler.Instance.CurrentScreen.Name == ScreenName.Start;
+        if (!fromStart)
+        {
+            compendium.Open(pageId);
+            return;
+        }
+
+        compendiumOpenedFromStart = true;
+        ScreenHandler.Instance.HideScreen(ScreenName.Start, true);
+        compendium.Open(pageId, () =>
+        {
+            compendiumOpenedFromStart = false;
+            // Only if nothing moved the game on meanwhile (e.g. a dev shortcut starting a combat).
+            if (ScreenHandler.Instance.CurrentScreen == null || ScreenHandler.Instance.CurrentScreen.Name != ScreenName.Start)
+                return;
+            ScreenHandler.Instance.ShowScreen(ScreenName.Start, true);
+            RefreshStartMenu();
+        });
+    }
+
     public void GoToPause()
     {
         ScreenHandler.Instance.HideScreen(ScreenName.Options, true);

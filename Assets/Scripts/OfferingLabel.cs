@@ -113,7 +113,7 @@ public class OfferingLabel : MonoBehaviour
 
     void OnMouseEnter()
     {
-        if (!hoverEnabled || ContentScrollView.BlocksGameInput || TutorialPresenter.BlocksGameInput
+        if (!hoverEnabled || ContentScrollView.BlocksGameInput || CompendiumScreen.BlocksGameInput || TutorialPresenter.BlocksGameInput
             || OverworldMapView.BlocksGameInput)
             return;
 
@@ -139,7 +139,7 @@ public class OfferingLabel : MonoBehaviour
 
     void ShowHoverSummary()
     {
-        if (!hoverEnabled || ContentScrollView.BlocksGameInput || TutorialPresenter.BlocksGameInput
+        if (!hoverEnabled || ContentScrollView.BlocksGameInput || CompendiumScreen.BlocksGameInput || TutorialPresenter.BlocksGameInput
             || OverworldMapView.BlocksGameInput)
             return;
 

@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95f79bb115343504ebfd54cf75da66b8, type: 3}
+  m_Name: 07_Heartstrings
+  m_EditorClassIdentifier: 
+  Title: Heartstrings
+  Pages:
+  - Id: heartstrings
+    Title: Heartstrings
+    Blocks:
+    - Type: 3
+      Text: Your heartstrings are your lives, and your currency. You start each run
+        with <b>three</b> and can hold up to <b>six</b>. On the map they are the
+        strings of your lyre.
+      Image: {fileID: 21300000, guid: 72e3ed9944e510344b0593756a195daa, type: 3}
+      Caption: 
+      ImageHeight: 300
+    - Type: 4
+      Text: In combat, your heartstrings are the golden strings across your portrait.
+      Image: {fileID: 21300000, guid: d35f9645f6c6a0b479d412143fc2bc75, type: 3}
+      Caption: 
+      ImageHeight: 170
+    - Type: 1
+      Text: Surviving a killing blow
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: When damage would bring your health to 0, a heartstring breaks instead.
+        <b>You take no damage at all</b>, and if it's the enemy's turn, their turn
+        ends at once. Each killing blow breaks another string. With none left, a
+        killing blow ends the run.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      Text: Spending heartstrings
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: The <link=node-market>Market</link> sells cards for one heartstring and
+        trinkets for two, and some <link=node-event>events</link> ask for one. Every
+        string you spend is a fall you can't survive.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      Text: Gaining heartstrings
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: Many events offer heartstrings. Beating the high priest Archiereus at
+        a <link=node-temple>temple</link> gives one, and some <link=trinkets>trinkets</link>
+        give them back.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0

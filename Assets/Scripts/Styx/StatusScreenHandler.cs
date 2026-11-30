@@ -61,6 +61,12 @@ public class StatusScreenHandler : MonoBehaviour
     [Tooltip("Height of the trinket section in SideContent; the ritual section gets the rest. Applied live while the screen is open.")]
     public float TrinketSectionHeight = 382f;
 
+    [Header("Help")]
+    [Tooltip("The ? beside the tabs: opens the compendium at the open tab's page.")]
+    public Button HelpButton;
+    [CompendiumPageId] public string PossessionsHelpPage = "status-screen";
+    [CompendiumPageId] public string StyxHelpPage = "styx";
+
     [Header("Tab Colors")]
     public Color TabColor = new Color(0.55f, 0.55f, 0.55f, 1f);
     public Color TabSelectedColor = Color.white;
@@ -80,6 +86,8 @@ public class StatusScreenHandler : MonoBehaviour
         ResolveBoonReferences();
         CurrentTabButton.onClick.AddListener(() => ShowTab(false));
         StyxTabButton.onClick.AddListener(() => ShowTab(true));
+        if (HelpButton != null)
+            HelpButton.onClick.AddListener(() => Controller.Instance.OpenCompendium(styxTabActive ? StyxHelpPage : PossessionsHelpPage));
         if (SacrificeButton != null)
             SacrificeButton.onClick.AddListener(SacrificeSelected);
 
@@ -98,7 +106,8 @@ public class StatusScreenHandler : MonoBehaviour
     // The screen stays active while hidden, so clicks only count while it's open
     void Update()
     {
-        if (!isOpen || !canSelectForSacrifice || !Input.GetMouseButtonDown(0) || TutorialPresenter.BlocksGameInput)
+        if (!isOpen || !canSelectForSacrifice || !Input.GetMouseButtonDown(0) || TutorialPresenter.BlocksGameInput
+            || CompendiumScreen.BlocksGameInput)
             return;
 
         Ritual ritual = ContentScrollView.GetRitualUnderMouse();

@@ -1,0 +1,237 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95f79bb115343504ebfd54cf75da66b8, type: 3}
+  m_Name: 01_Overview
+  m_EditorClassIdentifier: 
+  Title: Overview
+  Pages:
+  - Id: overview
+    Title: Welcome to Hecatomb
+    Blocks:
+    - Type: 2
+      Text: 
+      Image: {fileID: 21300000, guid: c091806930000f242b6633e1ea00e056, type: 3}
+      Caption: 'The overworld: every hex is an encounter on the road to the Throne.'
+      ImageHeight: 0
+    - Type: 0
+      Text: 'A <b>hecatomb</b> was the greatest sacrifice the Greeks could make:
+        a hundred offerings burned for the gods. Here, you make it one turn at a
+        time.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: Each run is a descent toward the <b>Throne</b> of the underworld. You
+        cross a map of encounters, fight with a deck of <b>Followers</b> and <b>Spells</b>,
+        call on the gods through <b>Rituals</b>, and gather <b>Trinkets</b> that
+        bend the rules in your favour. Beat the Throne to win the run.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: You won't get there unchanged. Temples demand sacrifices, and everything
+        you give up drifts down the <link=styx>River Styx</link>, where it waits
+        for you before the final fight.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: 'This compendium explains each part of the game. Pick a chapter on the
+        left, use the arrows below the page to read on, and look for the <b>?</b>
+        buttons around the game: each one opens the page about what you''re looking
+        at.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: run
+    Title: A Run at a Glance
+    Blocks:
+    - Type: 1
+      Text: Starting out
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: Every run begins with a choice of three <link=devotions>starting devotions</link>,
+        each a ritual, three cards and a trinket to add to your starting deck.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      Text: The descent
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: 'You then cross the <link=map>overworld</link> one row at a time, choosing
+        between the hexes ahead of you: <link=node-combat>combats</link>, <link=node-temple>temples</link>,
+        <link=node-market>markets</link> and <link=node-event>events</link>. Toward
+        the end of the road you face one of two <link=node-boss>bosses</link>, then
+        the <link=styx>River Styx</link>, then a last temple or market and the <b>Throne</b>.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      Text: Losing
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: Your health is full at the start of every combat. If a blow would kill
+        you, a <link=heartstrings>heartstring</link> breaks instead. If you take
+        a killing blow with no heartstrings left, the run is over.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      Text: What carries over
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: 'Runs are separate: you start each one with the same deck. The only lasting
+        rewards are the <link=styx-unlocks>gifts</link> you earn by beating each
+        boss for the first time.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: devotions
+    Title: Starting Devotions
+    Blocks:
+    - Type: 2
+      Text: 
+      Image: {fileID: 21300000, guid: a74a7bef0c01f154a8e6c1543c15b84b, type: 3}
+      Caption: Choose one devotion to begin your run.
+      ImageHeight: 0
+    - Type: 0
+      Text: 'Every run starts with the same fifteen-card deck. Before you set out,
+        you choose one of three <b>starting devotions</b> to add to it: a god''s
+        <link=rituals>ritual</link>, three cards that suit it, and a <link=trinkets>trinket</link>.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: The ritual goes on your Minor altar; your Major altar starts empty until
+        a <link=node-temple>temple</link> or an <link=node-event>event</link> offers
+        you more.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: Once you've beaten a boss, you'll also be offered the <link=styx-unlocks>Gifts
+        of the Styx</link> you've earned before the run begins.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: controls
+    Title: Controls
+    Blocks:
+    - Type: 1
+      Text: Mouse
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: '<b>Hover</b> over almost anything to read about it: cards, followers
+        on the board, altars, trinkets and offerings.
+
+        <b>Drag</b> a Follower
+        from your hand onto your Battle Row to play it. <b>Click</b> a Spell, then
+        click its target.
+
+        <b>Click</b> one of your glowing followers, then
+        click what it should attack (or drag from one to the other).
+
+        Click
+        an altar, then its target, to use a ritual.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      Text: Keyboard
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: '<b>Escape</b> opens the pause menu, and closes any viewer or menu that''s
+        open.
+
+        On the map, <b>W A S D</b>, the <b>arrow keys</b> or the screen
+        edges move the view, and the <b>mouse wheel</b> zooms.
+
+        In this compendium,
+        the <b>left</b> and <b>right arrow keys</b> turn the page.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      Text: Buttons in the corner
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: '<b>Status</b> shows your deck, rituals, trinkets and heartstrings, and
+        what waits at the Styx. <b>Map</b> shows the overworld during an encounter
+        so you can plan your route. Neither lets time pass: combat is frozen while
+        they''re open.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: status-screen
+    Title: The Status Screen
+    Blocks:
+    - Type: 2
+      Text: 
+      Image: {fileID: 21300000, guid: e1eac633e71e62e4386e45ba91090e9a, type: 3}
+      Caption: The Possessions tab.
+      ImageHeight: 0
+    - Type: 0
+      Text: The <b>Status</b> button opens a record of your run.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: <b>Possessions</b> lists every card in your deck, your two rituals, your
+        trinkets and your heartstrings.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: <b>The Styx</b> shows what you've given up so far and what you would
+        carry to the final fight if you crossed the river now. See <link=styx>The
+        River Styx</link>.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: saving
+    Title: Saving and Continuing
+    Blocks:
+    - Type: 0
+      Text: Your run is saved every time you return to the <b>map</b>. Quit whenever
+        you like and choose <b>Continue</b> on the main menu to carry on from the
+        map.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: Progress inside an encounter isn't saved. If you quit in the middle of
+        a combat, temple, market or event, you'll return to the map as you last left
+        it and play that encounter again.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: <b>Abandon Run</b> on the main menu ends your saved run for good, so
+        you can start a new one.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0

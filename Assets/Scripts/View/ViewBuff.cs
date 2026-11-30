@@ -79,7 +79,7 @@ public class ViewBuff : MonoBehaviour
     void OnMouseEnter()
     {
         // Full-screen viewers (status, deck) sit over the shop's trinkets; their popups would show through.
-        if (summaryForced || OverworldMapView.BlocksGameInput || ContentScrollView.BlocksGameInput)
+        if (summaryForced || OverworldMapView.BlocksGameInput || ContentScrollView.BlocksGameInput || CompendiumScreen.BlocksGameInput)
             return;
 
         ShowHoverSummary();
@@ -120,7 +120,7 @@ public class ViewBuff : MonoBehaviour
 
     private void OnMouseDown()
     {
-        if (OverworldMapView.BlocksGameInput || ContentScrollView.BlocksGameInput)
+        if (OverworldMapView.BlocksGameInput || ContentScrollView.BlocksGameInput || CompendiumScreen.BlocksGameInput)
             return;
 
         if (OnClick != null)

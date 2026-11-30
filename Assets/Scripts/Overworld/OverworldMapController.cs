@@ -445,7 +445,7 @@ public class OverworldMapController : MonoBehaviour
     {
         var cam = GetOverworldCamera();
         OverworldMapNode newHover = null;
-        if (cam != null && !ContentScrollView.BlocksGameInput && !TutorialPresenter.BlocksGameInput)
+        if (cam != null && !ContentScrollView.BlocksGameInput && !CompendiumScreen.BlocksGameInput && !TutorialPresenter.BlocksGameInput)
         {
             var ray = cam.ScreenPointToRay(Input.mousePosition);
             if (Physics.Raycast(ray, out var hit, 1000f))
@@ -539,7 +539,7 @@ public class OverworldMapController : MonoBehaviour
 
         UpdateAccessibleHexHover();
 
-        if (Input.GetMouseButtonDown(0) && !InputGuard.IsBlocked && !ContentScrollView.BlocksGameInput && !TutorialPresenter.BlocksGameInput)
+        if (Input.GetMouseButtonDown(0) && !InputGuard.IsBlocked && !ContentScrollView.BlocksGameInput && !CompendiumScreen.BlocksGameInput && !TutorialPresenter.BlocksGameInput)
         {
             var cam = GetOverworldCamera();
             if (cam == null) return;

@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95f79bb115343504ebfd54cf75da66b8, type: 3}
+  m_Name: 06_Rituals
+  m_EditorClassIdentifier: 
+  Title: Rituals
+  Pages:
+  - Id: rituals
+    Title: Altars and Rituals
+    Blocks:
+    - Type: 3
+      Text: 'You have two altars at the left of the board, each holding a <b>ritual</b>:
+        a <b>Major</b> ritual on the upper altar and a <b>Minor</b> ritual on the
+        lower one. Major rituals are usually stronger and cost more.'
+      Image: {fileID: 21300000, guid: 40bc46db90b6f1e4f92a3cbd7e3be5ce, type: 3}
+      Caption: 
+      ImageHeight: 380
+    - Type: 0
+      Text: A ritual's cost is carved below it in <link=offerings>Blood, Bone, Crop
+        and Scroll</link>. When you've made enough offerings on your turn, its altar
+        catches fire (see <link=gods>The Gods</link>).
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      Text: Using a ritual
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: Click a burning altar, then click its target (or drag from one to the
+        other). The offerings are spent and the god answers. Many rituals target
+        your own portrait.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: A ritual isn't used up. If you can pay for it again in the same turn,
+        you can use it again.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: Hover over an altar to read its ritual.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: rituals-gaining
+    Title: Gaining Rituals
+    Blocks:
+    - Type: 0
+      Text: Your first ritual comes from your <link=devotions>starting devotion</link>,
+        which leaves your Major altar empty.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: You're offered more after every <link=node-temple>temple</link>, from
+        some <link=node-event>events</link>, and after beating Archiereus.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 2
+      Text: 
+      Image: {fileID: 21300000, guid: 15413f01c9f57bc4ba7ba18c19d87f10, type: 3}
+      Caption: Drag rituals between the offers and your altars.
+      ImageHeight: 360
+    - Type: 0
+      Text: On the ritual screen, your two altars sit beside the two offered rituals.
+        <b>Drag</b> an offered ritual onto one of your altars to swap it in, in either
+        slot. Whatever is on your altars when you press Continue is yours.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: 'A ritual you replace isn''t lost forever: it drifts down the <link=styx>River
+        Styx</link>, where you can reclaim it before the final fight.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: gods
+    Title: The Gods
+    Blocks:
+    - Type: 2
+      Text: 
+      Image: {fileID: 21300000, guid: f340b62b57c9a0d48afef049eeb09fa6, type: 3}
+      Caption: Zeus and Poseidon, Hades and Aphrodite, Ares and Hermes, Demeter and
+        Apollo, each ready to use.
+      ImageHeight: 330
+    - Type: 0
+      Text: 'Every ritual belongs to a god, and each god''s altar is dressed in its
+        own stone so you can tell them apart at a glance: Zeus in storm slate and
+        gold, Poseidon in sea-green marble, Hades in bone, Aphrodite in rose.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: Each god has its own way of winning. Zeus strikes, Hades raises the dead,
+        Ares rewards killing, Hermes steals and deals in spells, Demeter thrives
+        on the cycle of life and death. Pair a ritual with cards that make its offerings,
+        and your deck will begin to fit together.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: The gods you can call on include Aphrodite, Apollo, Ares, Athena, Demeter,
+        Dionysus, Hades, Hephaestus, Hera, Hermes, Hestia, Poseidon and Zeus.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0

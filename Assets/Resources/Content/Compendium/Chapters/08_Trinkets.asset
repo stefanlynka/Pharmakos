@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95f79bb115343504ebfd54cf75da66b8, type: 3}
+  m_Name: 08_Trinkets
+  m_EditorClassIdentifier: 
+  Title: Trinkets
+  Pages:
+  - Id: trinkets
+    Title: Trinkets
+    Blocks:
+    - Type: 2
+      Text: 
+      Image: {fileID: 21300000, guid: 37ff2abfe7281cb4696281b9c5b09cfd, type: 3}
+      Caption: Trinkets for sale at a market.
+      ImageHeight: 200
+    - Type: 0
+      Text: Trinkets are lasting blessings. Each one works for the rest of the run,
+        in every combat, without you doing anything.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: Hover over a trinket to read it. In combat yours are beside your portrait;
+        the <b>Status</b> screen lists them all.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      Text: Getting trinkets
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: Your <link=devotions>starting devotion</link> includes one. The <link=node-market>Market</link>
+        sells them for two heartstrings, beating Archiereus at a <link=node-temple>temple</link>
+        offers a choice of three, and some <link=node-event>events</link> give them.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      Text: Enemies have them too
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: Many enemies carry trinkets of their own, and some receive more through
+        a <b>Twist of Fate</b> as the fight goes on. Hover over them to see what
+        you're up against.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0

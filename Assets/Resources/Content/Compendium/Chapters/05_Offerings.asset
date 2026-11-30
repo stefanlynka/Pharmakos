@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95f79bb115343504ebfd54cf75da66b8, type: 3}
+  m_Name: 05_Offerings
+  m_EditorClassIdentifier: 
+  Title: Offerings
+  Pages:
+  - Id: offerings
+    Title: The Five Offerings
+    Blocks:
+    - Type: 0
+      Text: Everything you do in combat is an offering to the gods. Offerings collect
+        in the corner of the board as you make them, and pay for your <link=rituals>rituals</link>.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 5
+      Text: <b>Gold</b> pays for cards. You have 4 to spend each turn.
+      Image: {fileID: 21300000, guid: b2f43d8c15e1fde489f367808f65804e, type: 3}
+      Caption: 
+      ImageHeight: 0
+    - Type: 5
+      Text: '<b>Blood</b>: when a player''s life changes on your turn, yours or the
+        enemy''s, you gain that much Blood. Healing counts as well as damage.'
+      Image: {fileID: 21300000, guid: ece3c1f1002605a49a46f99d30dc6ca6, type: 3}
+      Caption: 
+      ImageHeight: 0
+    - Type: 5
+      Text: '<b>Bone</b>: when a follower dies on your turn, yours or the enemy''s,
+        you gain one Bone.'
+      Image: {fileID: 21300000, guid: 06bcb989754e8ae47920e9a643361c77, type: 3}
+      Caption: 
+      ImageHeight: 0
+    - Type: 5
+      Text: '<b>Crop</b>: when a follower is summoned on your turn, on either side,
+        you gain one Crop.'
+      Image: {fileID: 21300000, guid: 3614ecf737125d24a8345f1de1a46e8a, type: 3}
+      Caption: 
+      ImageHeight: 0
+    - Type: 5
+      Text: '<b>Scroll</b>: when you play a spell, you gain one Scroll.'
+      Image: {fileID: 21300000, guid: e9282d29cf3be3244a8729268aad6f03, type: 3}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: Hover over an offering on the board for a reminder.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: offerings-use
+    Title: Using Offerings
+    Blocks:
+    - Type: 2
+      Text: 
+      Image: {fileID: 21300000, guid: a26b5db3ba141e947a0e6e307a767e3b, type: 3}
+      Caption: Blood, Bone, Crop and Scroll, your Gold, and your deck.
+      ImageHeight: 230
+    - Type: 0
+      Text: <b>Gold</b> is for cards; <b>Blood, Bone, Crop and Scroll</b> are for
+        rituals. Each ritual's cost is carved on its altar.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: 'All offerings <b>vanish at the end of your turn</b>, and unspent Gold
+        is lost. A costly ritual takes a turn built for it: a follower that dies
+        when it enters makes Crop and Bone, an attack on the enemy makes Blood, a
+        cheap spell makes Scroll.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: It doesn't matter whose follower dies or whose life changes, only that
+        it happens on your turn. A trade where both followers die makes two Bones.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: Some <link=trinkets>trinkets</link> make your rituals cost less, or give
+        you more Gold.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0

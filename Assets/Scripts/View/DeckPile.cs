@@ -259,7 +259,7 @@ public class DeckPile : MonoBehaviour
         View view = View.Instance;
         if (controller == null || view == null || Player == null || !controller.GameRunning || controller.GamePaused)
             return false;
-        if (ContentScrollView.BlocksGameInput || TutorialPresenter.BlocksGameInput || OverworldMapView.BlocksGameInput)
+        if (ContentScrollView.BlocksGameInput || CompendiumScreen.BlocksGameInput || TutorialPresenter.BlocksGameInput || OverworldMapView.BlocksGameInput)
             return false;
         // The Game screen is shown (not hidden under a viewer or the map). Not "current": overlays like the
         // play-history button become ScreenHandler's current screen while combat is on.

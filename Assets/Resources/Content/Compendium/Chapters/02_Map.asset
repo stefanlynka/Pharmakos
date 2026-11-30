@@ -1,0 +1,286 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95f79bb115343504ebfd54cf75da66b8, type: 3}
+  m_Name: 02_Map
+  m_EditorClassIdentifier: 
+  Title: The Map
+  Pages:
+  - Id: map
+    Title: The Overworld
+    Blocks:
+    - Type: 2
+      Text: 
+      Image: {fileID: 21300000, guid: c091806930000f242b6633e1ea00e056, type: 3}
+      Caption: Your lyre marks where you stand. Glowing hexes are the ones you can
+        reach.
+      ImageHeight: 0
+    - Type: 0
+      Text: 'The overworld is a map of hexes, each one an encounter. From where you
+        stand you can move to either of the <b>two hexes ahead of you</b>. You can''t
+        go sideways or back, so every step closes off part of the map: look ahead
+        before you choose.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: Your <b>lyre</b> marks where you are. Its strings are your <link=heartstrings>heartstrings</link>.
+        The legend in the corner names each kind of hex.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      Text: What's on the map
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 5
+      Text: '<link=node-combat><b>Combat</b></link>: fight an enemy, then choose
+        new cards.'
+      Image: {fileID: 21300000, guid: 8f871dac4e0b8b04ab300cce8aa1cd37, type: 3}
+      Caption: 
+      ImageHeight: 0
+    - Type: 5
+      Text: '<link=node-event><b>Event</b></link>: a story with a choice to make.'
+      Image: {fileID: 21300000, guid: 6514a827206c27f458993efdbc164c27, type: 3}
+      Caption: 
+      ImageHeight: 0
+    - Type: 5
+      Text: '<link=node-temple><b>Temple</b></link>: sacrifice cards, then receive
+        rituals.'
+      Image: {fileID: 21300000, guid: 89a6720518aa3444bb7d4bbbafb61ec5, type: 3}
+      Caption: 
+      ImageHeight: 0
+    - Type: 5
+      Text: '<link=node-market><b>Market</b></link>: buy cards and trinkets with
+        heartstrings.'
+      Image: {fileID: 21300000, guid: c8f37737c11ebef4b86b656d1b27b8f9, type: 3}
+      Caption: 
+      ImageHeight: 0
+    - Type: 5
+      Text: '<link=node-boss><b>Boss</b></link>: the Fates, the Gate, and the Throne
+        at the very end.'
+      Image: {fileID: 21300000, guid: 288618c04a973854f844989b78330565, type: 3}
+      Caption: 
+      ImageHeight: 0
+    - Type: 5
+      Text: '<link=node-styx><b>River Styx</b></link>: every path crosses it before
+        the Throne.'
+      Image: {fileID: 21300000, guid: 55939470a54b6f742a6b18eaa9e2f390, type: 3}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      Text: Planning a route
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: Markets appear in two bands across the map, and temples are scattered
+        through it. Every path leads through one of the two bosses, then the Styx,
+        then a last temple or market before the Throne. The <b>Map</b> button lets
+        you look at the map during any encounter.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: node-combat
+    Title: Combat
+    Blocks:
+    - Type: 4
+      Text: 'A red hex holds a fight. Your opponent is drawn from the places of Greek
+        myth: a Cyclops'' pasture, the Labyrinth, the walls of Troy, the Delphic
+        oracle and more. You won''t meet the same one twice until you''ve seen them
+        all.'
+      Image: {fileID: 21300000, guid: 8f871dac4e0b8b04ab300cce8aa1cd37, type: 3}
+      Caption: 
+      ImageHeight: 150
+    - Type: 0
+      Text: 'Enemies grow stronger the deeper you go, and so do you: your health
+        at the start of each fight rises as you descend.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      Text: Rewards
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 2
+      Text: 
+      Image: {fileID: 21300000, guid: fb80c4050c4b3ec4186c8e2fca8c40b8, type: 3}
+      Caption: Take one card from each row, or none.
+      ImageHeight: 0
+    - Type: 0
+      Text: Win and you're offered <b>two rows of three cards</b> from that enemy's
+        collection. You may take <b>one card from each row</b>, or skip either row.
+        A smaller deck draws its best cards more often, so you don't have to take
+        a card.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: How to fight is covered in the <link=combat>Combat</link> chapter.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: node-temple
+    Title: Temple
+    Blocks:
+    - Type: 4
+      Text: At a temple the gods demand a sacrifice. Three times, you're shown three
+        cards from your deck and must give one up. The card is <b>removed from your
+        deck</b> and drifts down the <link=styx>River Styx</link>.
+      Image: {fileID: 21300000, guid: 89a6720518aa3444bb7d4bbbafb61ec5, type: 3}
+      Caption: 
+      ImageHeight: 150
+    - Type: 0
+      Text: Once you've made all three sacrifices, the gods answer with <link=rituals-gaining>new
+        rituals</link> to choose from.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 2
+      Text: 
+      Image: {fileID: 21300000, guid: bc40e4d6d4f309f49820537181954607, type: 3}
+      Caption: The gods demand a sacrifice.
+      ImageHeight: 0
+    - Type: 1
+      Text: Refusing the gods
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: You may refuse. The temple's high priest, <b>Archiereus</b>, will fight
+        you for your defiance. Beat him and you win a <link=heartstrings>heartstring</link>,
+        a choice of one of three <link=trinkets>trinkets</link>, and the rituals
+        as well. Cards you sacrificed before refusing stay gone.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: Temples are a good way to thin your deck of weak cards, and a careful
+        way to stock the Styx with cards you'll want back for the final fight.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: node-market
+    Title: Market
+    Blocks:
+    - Type: 4
+      Text: 'The market sells <b>eight cards</b> and <b>three trinkets</b>, and the
+        price is your life: you pay in <link=heartstrings>heartstrings</link>.'
+      Image: {fileID: 21300000, guid: c8f37737c11ebef4b86b656d1b27b8f9, type: 3}
+      Caption: 
+      ImageHeight: 150
+    - Type: 0
+      Text: A card costs <b>one heartstring</b> and a trinket costs <b>two</b>. Hover
+        over something you can afford to see which strings of your lyre it would
+        take.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 2
+      Text: 
+      Image: {fileID: 21300000, guid: 428a0f8d36eacae43a38d12ceb8b4e37, type: 3}
+      Caption: Prices are paid in heartstrings.
+      ImageHeight: 0
+    - Type: 0
+      Text: Every heartstring you spend is one less fall you can survive in combat,
+        so buy only what changes your deck.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: node-event
+    Title: Event
+    Blocks:
+    - Type: 4
+      Text: 'Events are meetings with the figures of myth: Prometheus chained to
+        his rock, Pandora and her box, Narcissus at his pool, and others. Each tells
+        a short story and asks you to choose.'
+      Image: {fileID: 21300000, guid: 6514a827206c27f458993efdbc164c27, type: 3}
+      Caption: 
+      ImageHeight: 150
+    - Type: 0
+      Text: Choices can give you cards, trinkets, rituals or heartstrings, change
+        your deck, or start a fight. Some cost heartstrings, and are greyed out if
+        you can't pay.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 2
+      Text: 
+      Image: {fileID: 21300000, guid: a52392a8a7723a84f83ca950c994b52f, type: 3}
+      Caption: An event and its choices.
+      ImageHeight: 0
+    - Type: 0
+      Text: You meet each event at most once per run.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: node-boss
+    Title: Bosses
+    Blocks:
+    - Type: 4
+      Text: Toward the end of the map the road splits between two bosses. You must
+        beat one of them.
+      Image: {fileID: 21300000, guid: 288618c04a973854f844989b78330565, type: 3}
+      Caption: 
+      ImageHeight: 150
+    - Type: 0
+      Text: <b>The Fates</b> know your thread. They fight with a copy of your own
+        deck, rituals and trinkets, and every turn they twist fate further in their
+        favour.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: <b>The Gate</b> holds back what lies beneath. It fights with a horde
+        of monsters and grows richer every turn.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: Beating either one for the first time earns a lasting <link=styx-unlocks>gift</link>
+        for future runs. Bosses don't offer card rewards.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      Text: The Throne
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: The last hex of the map. Beat the Throne to win the run. You face it
+        with whatever you brought across the <link=styx>River Styx</link>.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: node-styx
+    Title: River Styx
+    Blocks:
+    - Type: 4
+      Text: Every path passes through the River Styx after the bosses. There's no
+        way around it.
+      Image: {fileID: 21300000, guid: 55939470a54b6f742a6b18eaa9e2f390, type: 3}
+      Caption: 
+      ImageHeight: 150
+    - Type: 0
+      Text: At the river you <b>leave behind everything you carry</b> (your deck,
+        rituals and trinkets) and take up what you gave away during the run instead.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: It's the most important crossing of the run. Read <link=styx>The River
+        Styx</link> to plan for it.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0

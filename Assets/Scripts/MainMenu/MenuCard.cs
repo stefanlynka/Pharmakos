@@ -9,6 +9,7 @@ public enum MenuCardAction
     Tutorial,
     Options,
     Quit,
+    Compendium,
 }
 
 /// <summary>

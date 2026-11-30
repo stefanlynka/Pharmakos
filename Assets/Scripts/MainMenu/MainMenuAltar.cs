@@ -116,8 +116,9 @@ public class MainMenuAltar : MonoBehaviour
     bool IsShown()
     {
         if (StartScreen != null && StartScreen.IsActive) return true;
-        // Options opened from the start menu stays over the altar.
-        return Controller.Instance != null && Controller.Instance.OptionsOpenFromStart;
+        // Options and the compendium opened from the start menu stay over the altar.
+        return Controller.Instance != null
+            && (Controller.Instance.OptionsOpenFromStart || Controller.Instance.CompendiumOpenFromStart);
     }
 
     /// <summary>Re-reads the run save and deals in any card that should now be in the hand.</summary>
@@ -543,6 +544,9 @@ public class MainMenuAltar : MonoBehaviour
                 break;
             case MenuCardAction.Options:
                 controller.GoToOptions();
+                break;
+            case MenuCardAction.Compendium:
+                controller.OpenCompendium();
                 break;
             case MenuCardAction.Quit:
                 controller.QuitGame();

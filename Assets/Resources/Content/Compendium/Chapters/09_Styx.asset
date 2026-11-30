@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95f79bb115343504ebfd54cf75da66b8, type: 3}
+  m_Name: 09_Styx
+  m_EditorClassIdentifier: 
+  Title: The Styx
+  Pages:
+  - Id: styx
+    Title: The River Styx
+    Blocks:
+    - Type: 2
+      Text: 
+      Image: {fileID: 21300000, guid: 500a36033275c1c4cbd4210521299eaa, type: 3}
+      Caption: The Styx tab of the Status screen shows what waits for you.
+      ImageHeight: 420
+    - Type: 0
+      Text: 'Everything you give up during a run drifts down the River Styx: cards
+        you sacrifice at <link=node-temple>temples</link> or lose to events, <link=rituals>rituals</link>
+        you replace, and trinkets you sacrifice.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      Text: The Styx deck
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: A deck of twenty cards waits at the river. It begins as ten <b>Shades</b>
+        and ten <b>Haunts</b>, weak cards of the dead. Every card you lose takes
+        the place of one of them, in the order you lost them; past twenty, they're
+        added on top.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      Text: Crossing
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: 'Every path passes the river after the bosses. When you cross, you must
+        <b>leave behind everything you carry</b>: your deck, your rituals and your
+        trinkets. You take up the Styx deck and every trinket you gave away, and
+        choose up to <b>two</b> of your lost rituals (the first you pick becomes
+        your Major ritual).'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: What you bring across is what you'll face the <b>Throne</b> with.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: styx-planning
+    Title: Planning the Crossing
+    Blocks:
+    - Type: 0
+      Text: Check the <b>Styx</b> tab of the Status screen as you go. It shows exactly
+        what you would carry if you crossed now.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: 'Every sacrifice does two things: it thins the deck you''re using now
+        and builds the deck you''ll use at the end. A strong card given up at a temple
+        is a strong card waiting at the river. Give up only weak cards and the Styx
+        deck will stay mostly Shades and Haunts.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: 'Rituals work the same way. A ritual you replace isn''t wasted: it''s
+        one more choice at the river.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: styx-unlocks
+    Title: Gifts of the Styx
+    Blocks:
+    - Type: 2
+      Text: 
+      Image: {fileID: 21300000, guid: f11ee4dd65d8cf94fa541bb0ca472404, type: 3}
+      Caption: The Shears and the Hammer.
+      ImageHeight: 340
+    - Type: 0
+      Text: Beating each boss for the first time earns a gift that lasts across every
+        future run. At the start of each run, after your starting devotion, you choose
+        whether to take each one.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: '<b>Strings of Fate</b> (the Shears), earned by beating the Fates: the
+        first card you discard in each combat is removed from your deck, and drifts
+        to the Styx.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: '<b>Gates Beyond</b> (the Hammer), earned by beating the Gate: open the
+        <b>Status</b> screen to sacrifice a ritual or trinket for a heartstring.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: They're also strong ways to send what you'd like to keep down the river.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0

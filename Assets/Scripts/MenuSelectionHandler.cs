@@ -68,7 +68,7 @@ public class MenuSelectionHandler : MonoBehaviour
     {
         if (!IsActive) return;
         if ((Controller.Instance != null && Controller.Instance.GamePaused)
-            || ContentScrollView.BlocksGameInput || TutorialPresenter.BlocksGameInput)
+            || ContentScrollView.BlocksGameInput || CompendiumScreen.BlocksGameInput || TutorialPresenter.BlocksGameInput)
         {
             HideCardPopups();
             return;

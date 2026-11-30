@@ -92,6 +92,17 @@ public static class StaticEffectReminders
             results.Add(Mentions[MentionIndex[i]].Reminder);
     }
 
+    /// <summary>Every keyword's reminder ("&lt;b&gt;Name&lt;/b&gt;\nBody"), in declaration order: the compendium's glossary.</summary>
+    public static IEnumerable<string> AllReminders()
+    {
+        for (int i = 0; i < AllEffects.Length; i++)
+        {
+            if (AllEffects[i] != StaticEffect.None)
+                yield return GetText(AllEffects[i]);
+        }
+        yield return LifeSiphonText;
+    }
+
     static Regex BuildPattern(StaticEffect effect)
     {
         string phrase = effect.ToString();

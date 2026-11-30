@@ -194,6 +194,7 @@ public class View : MonoBehaviour
     public void PlayerUpdate()
     {
         bool useCombatSelection = !ContentScrollView.BlocksGameInput
+            && !CompendiumScreen.BlocksGameInput
             && !TutorialPresenter.BlocksGameInput
             && (MenuSelectionHandler == null || !MenuSelectionHandler.IsActive);
         if (useCombatSelection)
@@ -213,6 +214,7 @@ public class View : MonoBehaviour
             return;
 
         bool combatInput = !ContentScrollView.BlocksGameInput
+            && !CompendiumScreen.BlocksGameInput
             && !TutorialPresenter.BlocksGameInput
             && (MenuSelectionHandler == null || !MenuSelectionHandler.IsActive);
         if (combatInput)

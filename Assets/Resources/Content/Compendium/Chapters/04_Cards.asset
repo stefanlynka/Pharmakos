@@ -1,0 +1,167 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95f79bb115343504ebfd54cf75da66b8, type: 3}
+  m_Name: 04_Cards
+  m_EditorClassIdentifier: 
+  Title: Cards
+  Pages:
+  - Id: card-anatomy
+    Title: Reading a Card
+    Blocks:
+    - Type: 3
+      Text: '<b>Top left:</b> the Gold cost to play it.
+
+        <b>Frame:</b> green
+        for a <b>Follower</b>, blue for a <b>Spell</b>. Followers produce Crop and
+        spells produce Scroll when played, and the colours match.
+
+        <b>Text:</b>
+        what the card does. Keywords are in bold.
+
+        <b>Bottom left and right</b>
+        (followers only): attack and health.'
+      Image: {fileID: 21300000, guid: be7902e6871664d42b4ee2b403500c2b, type: 3}
+      Caption: 
+      ImageHeight: 320
+    - Type: 0
+      Text: Hover over a card to see a reminder for each keyword it mentions, and
+        to read cards it creates.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 2
+      Text: 
+      Image: {fileID: 21300000, guid: 1ea61c6e8b3063a4a89f7d3b3384ee94, type: 3}
+      Caption: Hovering Atalanta shows the Archer reminder and the Smite she adds
+        to your hand.
+      ImageHeight: 330
+  - Id: keywords
+    Title: Keywords
+    Blocks:
+    - Type: 0
+      Text: Keywords are abilities common enough to have a name. Hover over a follower
+        or card with a keyword to see its reminder in the game.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 6
+      Text: 
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: triggers
+    Title: Triggers
+    Blocks:
+    - Type: 0
+      Text: 'Many abilities begin with a trigger: the moment they happen.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: '<b>On Enter</b>: when this follower is played or summoned.
+
+        <b>On
+        Death</b>: when this follower dies.
+
+        <b>On Attack</b>: when this
+        follower attacks, before damage is dealt.
+
+        <b>On Attacked</b>: when
+        this follower is attacked.
+
+        <b>On Damage</b>: when this follower
+        deals damage.
+
+        <b>On Damaged</b>: when this follower takes damage.
+
+        <b>On
+        Draw Blood</b>: when this follower damages the enemy player.
+
+        <b>On
+        Kill</b>: when this follower kills another follower.
+
+        <b>Start of
+        turn</b> and <b>End of turn</b>: at the start or end of your turn.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      Text: Sacrifice
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: 'Some spells and rituals <b>sacrifice</b> one of your followers: it dies,
+        its <b>On Death</b> abilities trigger, and the death produces a Bone like
+        any other.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      Text: Abilities that reach further
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: Some followers grant abilities to their <b>neighbours</b> or react when
+        an <b>adjacent</b> follower does something. Place them carefully.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: your-deck
+    Title: Your Deck
+    Blocks:
+    - Type: 0
+      Text: Your deck changes all through the run.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      Text: Adding cards
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: Combat rewards, the <link=node-market>Market</link>, and some <link=node-event>events</link>
+        add cards.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      Text: Removing cards
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: <link=node-temple>Temples</link> take three cards each visit, and some
+        events remove cards too. Every card you remove drifts down the <link=styx>River
+        Styx</link>.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      Text: Seeing your deck
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: The <b>Status</b> button shows your whole deck at any time. In combat,
+        click your draw pile.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: A lean deck draws its best cards more often. Take cards that make your
+        turns stronger, not just bigger.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
