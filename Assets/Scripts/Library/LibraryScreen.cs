@@ -37,6 +37,22 @@ public class LibraryScreen : MonoBehaviour
     public RawImage CardContent;
     [Tooltip("The ritual and trinket grids (a render texture made to fit).")]
     public RawImage SectionContent;
+    [Tooltip("Scroll bar beside the card grid.")]
+    public Scrollbar CardScrollbar;
+    [Tooltip("Scroll bar beside the ritual and trinket grids.")]
+    public Scrollbar SectionScrollbar;
+
+    [Header("Card Close-up")]
+    [Tooltip("The panel to the right of the card grid (shown on the Cards tab only).")]
+    public GameObject DetailPanel;
+    [Tooltip("The close-up of the hovered card (a render texture made to fit).")]
+    public RawImage DetailContent;
+    [Tooltip("Keyword reminders and notes under the close-up.")]
+    public TextMeshProUGUI DetailText;
+    public ContentScrollSectionLayout DetailLayout = new ContentScrollSectionLayout
+    {
+        ItemScale = 1f, Columns = 1, ItemMargin = 0f, ViewPaddingX = 0.4f, ViewPaddingY = 0.4f,
+    };
 
     [Header("Filters")]
     public GameObject CardFilters;
@@ -78,6 +94,11 @@ public class LibraryScreen : MonoBehaviour
     public List<string> TypeOptions = new List<string> { "Followers", "Spells" };
     public List<string> CostOptions = new List<string> { "0", "1", "2", "3", "4", "5+" };
     public List<string> SideOptions = new List<string> { "Yours", "Enemy" };
+    [TextArea(2, 4)] public string DetailHint = "Hover over a card to look at it closely.";
+    [TextArea(2, 4)] public string DetailUndiscovered = "You haven't come across this card yet.";
+    public string DetailEnemyNote = "Only your enemies use this card.";
+    [Tooltip("{0} = the names of cards this one creates or summons.")]
+    public string DetailSeeAlso = "<b>Creates:</b> {0}";
     public List<string> AltarOptions = new List<string> { "Major", "Minor" };
 
     [Header("Tab Colors")]
@@ -91,6 +112,8 @@ public class LibraryScreen : MonoBehaviour
     List<string> keywordNames;
     List<string> godNames;
     readonly Dictionary<Card, HashSet<string>> keywordsByCard = new Dictionary<Card, HashSet<string>>();
+    Card detailCard;
+    List<Card> shownCards = new List<Card>();
 
     static readonly Regex BoldTitle = new Regex(@"<b>(.*?)</b>");
 
@@ -132,8 +155,69 @@ public class LibraryScreen : MonoBehaviour
         {
             onClosed = null;
             Close();
+            return;
+        }
+
+        // The close-up follows the mouse and stays on the last card hovered.
+        if (open && tab == Tab.Cards && !CompendiumScreen.IsOpen)
+        {
+            Card hovered = ContentScrollView.GetLibraryCardUnderMouse();
+            if (hovered != null && hovered != detailCard)
+                ShowDetail(hovered);
         }
     }
+
+    void ShowDetail(Card card)
+    {
+        detailCard = card;
+        bool hidden = card != null && !Seen(card);
+        using (LibraryRecord.Suppress())
+            ContentScrollView.ShowLibraryDetail(card, hidden, CardBack, DetailContent, DetailLayout);
+        if (DetailText != null)
+            DetailText.text = card == null ? DetailHint : hidden ? DetailUndiscovered : DescribeCard(card);
+    }
+
+    // Keyword reminders (as the hover popups show them), cards it creates, and whether it's an enemy's.
+    string DescribeCard(Card card)
+    {
+        var lines = new List<string>();
+        var reminders = new List<string>();
+        var seenNames = new HashSet<string>();
+        try
+        {
+            StaticEffectReminders.CollectFromText(card.Text, reminders);
+            var all = new List<string>(reminders);
+            if (card is Follower follower)
+            {
+                StaticEffectReminders.Collect(follower, reminders);
+                all.AddRange(reminders);
+            }
+            foreach (string reminder in all)
+            {
+                Match match = Reminder.Match(reminder ?? "");
+                if (!match.Success || !seenNames.Add(match.Groups[1].Value)) continue;
+                lines.Add("<b>" + match.Groups[1].Value + ":</b> " + match.Groups[2].Value.Trim());
+            }
+
+            if (card is Follower f)
+            {
+                var referenced = new List<Card>();
+                f.CollectReferencedCards(referenced);
+                var names = referenced.Where(c => c != null).Select(c => c.GetName()).Distinct().ToList();
+                if (names.Count > 0) lines.Add(string.Format(DetailSeeAlso, string.Join(", ", names)));
+            }
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning("Library: describing " + card.GetType().Name + ": " + e.Message);
+        }
+
+        if (LibrarySettings.Instance.IsEnemy(LibraryRecord.Kind.Card, card.GetType().Name))
+            lines.Add("<i>" + DetailEnemyNote + "</i>");
+        return string.Join("\n", lines);
+    }
+
+    static readonly Regex Reminder = new Regex(@"^\s*<b>(.*?)</b>\s*(.*)$", RegexOptions.Singleline);
 
     /// <summary>Opens the Library; <paramref name="closed"/> runs once when it closes. Use <see cref="Controller.OpenLibrary"/>.</summary>
     public void Open(Action closed = null)
@@ -220,6 +304,9 @@ public class LibraryScreen : MonoBehaviour
         if (TrinketFilters != null) TrinketFilters.SetActive(tab == Tab.Trinkets);
         if (CardContent != null) CardContent.gameObject.SetActive(tab == Tab.Cards);
         if (SectionContent != null) SectionContent.gameObject.SetActive(tab != Tab.Cards);
+        if (DetailPanel != null) DetailPanel.SetActive(tab == Tab.Cards);
+        if (CardScrollbar != null && tab != Tab.Cards) CardScrollbar.gameObject.SetActive(false);
+        if (SectionScrollbar != null && tab == Tab.Cards) SectionScrollbar.gameObject.SetActive(false);
 
         LibraryRecord.Kind kind = tab == Tab.Cards ? LibraryRecord.Kind.Card
             : tab == Tab.Rituals ? LibraryRecord.Kind.Ritual : LibraryRecord.Kind.Trinket;
@@ -240,6 +327,8 @@ public class LibraryScreen : MonoBehaviour
                 {
                     List<Card> cards = LibraryCatalog.Cards.Where(CardMatches).ToList();
                     ContentScrollView.ShowLibraryCards(cards, c => !Seen(c), CardBack, cardRegion);
+                    ContentScrollView.BindScrollbar(CardScrollbar, false);
+                    shownCards = cards;
                     shown = cards.Count;
                     break;
                 }
@@ -249,6 +338,7 @@ public class LibraryScreen : MonoBehaviour
                     ContentScrollView.ShowCards(new List<Card>(), cardRegion);
                     ContentScrollView.ShowLibraryRituals(rituals, SectionContent, RitualLayout, RitualPixelsPerUnit,
                         r => !LibraryRecord.IsSeen(LibraryRecord.Kind.Ritual, r.GetType().Name), UndiscoveredText);
+                    ContentScrollView.BindScrollbar(SectionScrollbar, true);
                     shown = rituals.Count;
                     break;
                 }
@@ -258,6 +348,7 @@ public class LibraryScreen : MonoBehaviour
                     ContentScrollView.ShowCards(new List<Card>(), cardRegion);
                     ContentScrollView.ShowLibraryTrinkets(trinkets, SectionContent, TrinketLayout, TrinketPixelsPerUnit,
                         t => !LibraryRecord.IsSeen(LibraryRecord.Kind.Trinket, t.GetType().Name), UndiscoveredText);
+                    ContentScrollView.BindScrollbar(SectionScrollbar, true);
                     shown = trinkets.Count;
                     break;
                 }
@@ -268,6 +359,14 @@ public class LibraryScreen : MonoBehaviour
         {
             EmptyText.text = NoMatches;
             EmptyText.gameObject.SetActive(shown == 0);
+        }
+
+        // Keep the close-up if its card is still listed; otherwise show the first card found.
+        if (tab == Tab.Cards)
+        {
+            Card keep = detailCard != null && shownCards.Contains(detailCard) ? detailCard
+                : shownCards.FirstOrDefault(Seen) ?? shownCards.FirstOrDefault();
+            ShowDetail(keep);
         }
     }
 

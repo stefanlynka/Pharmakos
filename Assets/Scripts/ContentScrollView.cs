@@ -39,6 +39,16 @@ public class ContentScrollView : MonoBehaviour
         ItemMargin = 0.5f,
         ItemScale = 0.9f,
     };
+    [Tooltip("The Library's card grid: like Card Layout, but its view is narrower and has no carpet borders to clear.")]
+    public ContentScrollLayout LibraryCardLayout = new ContentScrollLayout
+    {
+        ItemWidth = 8.3f,
+        ItemDepth = 11.3f,
+        ItemMargin = 0.75f,
+        ItemScale = 1.5f,
+        ViewPaddingX = 1.5f,
+        ViewPaddingY = 1f,
+    };
     public ContentScrollLayout PlayHistoryLayout = new ContentScrollLayout
     {
         ItemWidth = 58f,
@@ -151,6 +161,16 @@ public class ContentScrollView : MonoBehaviour
 
     readonly List<ViewCard> _viewCards = new List<ViewCard>();
     readonly HashSet<int> _hiddenCardIndices = new HashSet<int>();
+
+    // Library: no hover popups on the card grid (the Library shows the hovered card in its own panel), an external
+    // scroll bar per view, and a one-card detail section.
+    bool _libraryMode;
+    int _libraryHoverIndex = -1;
+    Section _detailSection;
+    ViewCard _detailCard;
+    Scrollbar _boundScrollbar;
+    bool _boundScrollbarSide;
+    bool _syncingBoundScrollbar;
     readonly List<ViewPlayHistoryItemNew> _playHistoryItems = new List<ViewPlayHistoryItemNew>();
     readonly List<ViewRitual> _ritualViews = new List<ViewRitual>();
     readonly List<ViewBuff> _trinketViews = new List<ViewBuff>();
@@ -205,6 +225,7 @@ public class ContentScrollView : MonoBehaviour
 
         ReleaseTexture(_ritualSection);
         ReleaseTexture(_trinketSection);
+        ReleaseTexture(_detailSection);
     }
 
     void Update()
@@ -215,13 +236,14 @@ public class ContentScrollView : MonoBehaviour
         UpdateSection(_mainSection);
         UpdateSection(_ritualSection);
         UpdateSection(_trinketSection);
+        SyncBoundScrollbar();
 
         if (_activeLayout == PlayHistoryLayout)
         {
             SyncPlayHistoryScrollbar();
             UpdatePlayHistoryHover();
         }
-        else if (_activeLayout == CardLayout)
+        else if (_activeLayout == CardLayout || _activeLayout == LibraryCardLayout)
             UpdateCardHover();
 
         if (_selectionEnabled && Input.GetMouseButtonDown(0) && !IsPointerOverButton())
@@ -280,7 +302,29 @@ public class ContentScrollView : MonoBehaviour
     /// (<paramref name="backMaterial"/>) and show no hover popups.
     /// </summary>
     public static void ShowLibraryCards(List<Card> cards, Predicate<Card> hidden, Material backMaterial, RectTransform scrollRegion) =>
-        Instance?.ShowCardsInternal(cards, scrollRegion, hidden, backMaterial);
+        Instance?.ShowCardsInternal(cards, scrollRegion, hidden, backMaterial, library: true);
+
+    /// <summary>The Library card grid's card under the mouse (face-down ones included), or null.</summary>
+    public static Card GetLibraryCardUnderMouse()
+    {
+        ContentScrollView view = Instance;
+        if (view == null || !view._isActive || !view._libraryMode) return null;
+        int index = view._libraryHoverIndex;
+        return index >= 0 && index < view._viewCards.Count && view._viewCards[index] != null ? view._viewCards[index].Card : null;
+    }
+
+    /// <summary>
+    /// The Library's close-up: one card, big, rendered into <paramref name="target"/> (its own camera and texture, like
+    /// the ritual and trinket sections). Face-down if <paramref name="hidden"/>. Null clears it.
+    /// </summary>
+    public static void ShowLibraryDetail(Card card, bool hidden, Material backMaterial, RawImage target, ContentScrollSectionLayout layout) =>
+        Instance?.ShowDetailInternal(card, hidden, backMaterial, target, layout);
+
+    /// <summary>
+    /// Drives <paramref name="scrollbar"/> from the card grid (or, with <paramref name="sideSection"/>, the ritual or
+    /// trinket grid), and lets dragging it scroll. Null unbinds. Hiding the view unbinds it.
+    /// </summary>
+    public static void BindScrollbar(Scrollbar scrollbar, bool sideSection) => Instance?.BindScrollbarInternal(scrollbar, sideSection);
 
     /// <summary>The Library's ritual grid: a side section laid out with <paramref name="layout"/>; hidden rituals are veiled.</summary>
     public static void ShowLibraryRituals(List<Ritual> rituals, RawImage target, ContentScrollSectionLayout layout,
@@ -300,11 +344,23 @@ public class ContentScrollView : MonoBehaviour
 
     public static void Clear() => Instance?.ClearInternal();
 
-    void ShowCardsInternal(List<Card> cards, RectTransform scrollRegion, Predicate<Card> hidden = null, Material backMaterial = null)
+    void ShowCardsInternal(List<Card> cards, RectTransform scrollRegion, Predicate<Card> hidden = null, Material backMaterial = null,
+        bool library = false)
     {
         RestorePopupLayer();
         ClearInternal();
-        _activeLayout = CardLayout;
+        _libraryMode = library;
+        _libraryHoverIndex = -1;
+        // The Library's grid isn't 16:9: render the capture at the grid's aspect (the texture stretches back to it).
+        if (ScrollCamera != null)
+        {
+            Rect region = scrollRegion != null ? scrollRegion.rect : default;
+            if (library && region.height > 1f)
+                ScrollCamera.aspect = region.width / region.height;
+            else
+                ScrollCamera.ResetAspect();
+        }
+        _activeLayout = library ? LibraryCardLayout : CardLayout;
         _mainSection.ScrollRegion = scrollRegion;
         RaisePopupsAbove(scrollRegion);
         SetCaptureActive(true);
@@ -316,6 +372,8 @@ public class ContentScrollView : MonoBehaviour
     void ShowPlayHistoryInternal(List<PlayHistoryItem> items)
     {
         ClearInternal();
+        _libraryMode = false;
+        if (ScrollCamera != null) ScrollCamera.ResetAspect();
         _activeLayout = PlayHistoryLayout;
         _mainSection.ScrollRegion = null;
         RaisePopupsAbovePlayHistory();
@@ -441,6 +499,127 @@ public class ContentScrollView : MonoBehaviour
         RestorePopupLayer();
         SetCaptureActive(false);
         _isActive = false;
+        _libraryMode = false;
+        BindScrollbarInternal(null, false);
+        if (ScrollCamera != null) ScrollCamera.ResetAspect();
+    }
+
+    // ---- Library: close-up section and external scroll bars ----
+
+    void ShowDetailInternal(Card card, bool hidden, Material backMaterial, RawImage target, ContentScrollSectionLayout layout)
+    {
+        ClearDetailView();
+        if (card == null || target == null || View.Instance == null)
+        {
+            HideSideSection(_detailSection);
+            return;
+        }
+
+        Section section = BeginSideSection(ref _detailSection, "DetailSection", 3, target);
+        if (section == null)
+            return;
+
+        ViewCard viewCard = View.Instance.MakeNewViewCard(card, addToCardMap: false);
+        if (viewCard == null)
+            return;
+
+        viewCard.transform.SetParent(section.Container, false);
+        viewCard.SetHighlight(false);
+        viewCard.SetDescriptiveMode(true);
+        if (viewCard.CardCollider != null)
+            viewCard.CardCollider.enabled = false;
+        ApplyItemScale(viewCard.transform, layout != null ? layout.ItemScale : 1f);
+
+        // As AddSideItem, but leaves the pooled card's other colliders alone.
+        viewCard.transform.localPosition = Vector3.zero;
+        viewCard.transform.localRotation = FlatRotation;
+        if (hidden && backMaterial != null)
+        {
+            CardBackFace.Attach(viewCard, backMaterial);
+            viewCard.transform.localRotation = FlatRotation * Quaternion.Euler(0f, 180f, 0f);
+        }
+        SetLayerRecursively(viewCard.gameObject, _contentLayer);
+        Rect footprint = MeasureFootprint(viewCard.transform, section.Container);
+        section.Items.Add(viewCard.transform);
+        section.ItemOffsets.Add(new Vector3(footprint.center.x, 0f, footprint.center.y));
+        section.CellSize = Vector2.Max(section.CellSize, footprint.size);
+        _detailCard = viewCard;
+
+        FinishSideSection(section, layout ?? RitualLayout, 0f);
+        // One item: centre it in the view rather than pinning it to the top.
+        Vector3 position = viewCard.transform.localPosition;
+        position.z = section.ViewCenterZ - section.ItemOffsets[0].z;
+        viewCard.transform.localPosition = position;
+    }
+
+    void ClearDetailView()
+    {
+        if (_detailCard != null)
+        {
+            if (CardBackFace.Has(_detailCard))
+                CardBackFace.Detach(_detailCard);
+            if (View.Instance != null)
+                View.Instance.ReleaseCard(_detailCard);
+            _detailCard = null;
+        }
+        _detailSection?.ClearItems();
+    }
+
+    void BindScrollbarInternal(Scrollbar scrollbar, bool sideSection)
+    {
+        if (_boundScrollbar != null)
+            _boundScrollbar.onValueChanged.RemoveListener(OnBoundScrollbarChanged);
+        _boundScrollbar = scrollbar;
+        _boundScrollbarSide = sideSection;
+        if (_boundScrollbar != null)
+        {
+            _boundScrollbar.onValueChanged.AddListener(OnBoundScrollbarChanged);
+            SyncBoundScrollbar();
+        }
+    }
+
+    Section BoundSection()
+    {
+        if (!_boundScrollbarSide)
+            return _mainSection;
+        if (_ritualSection != null && _ritualSection.Shown)
+            return _ritualSection;
+        if (_trinketSection != null && _trinketSection.Shown)
+            return _trinketSection;
+        return null;
+    }
+
+    void SyncBoundScrollbar()
+    {
+        if (_boundScrollbar == null)
+            return;
+
+        Section section = BoundSection();
+        bool needed = section != null && section.MaxScrollOffset > 0.01f;
+        if (_boundScrollbar.gameObject.activeSelf != needed)
+            _boundScrollbar.gameObject.SetActive(needed);
+        if (!needed)
+            return;
+
+        _syncingBoundScrollbar = true;
+        _boundScrollbar.size = Mathf.Clamp01(section.ViewDepth / (section.ViewDepth + section.MaxScrollOffset));
+        _boundScrollbar.SetValueWithoutNotify(section.CurrentScrollOffset / section.MaxScrollOffset);
+        _syncingBoundScrollbar = false;
+    }
+
+    void OnBoundScrollbarChanged(float value)
+    {
+        if (_syncingBoundScrollbar)
+            return;
+
+        Section section = BoundSection();
+        if (section == null)
+            return;
+
+        // Dragging follows the hand directly, no easing.
+        section.DesiredScrollOffset = Mathf.Clamp01(value) * section.MaxScrollOffset;
+        section.CurrentScrollOffset = section.DesiredScrollOffset;
+        ApplyCameraScroll(section);
     }
 
     void ClearInternal()
@@ -846,6 +1025,11 @@ public class ContentScrollView : MonoBehaviour
         Follower follower = null;
         Bounds bounds = default;
         int index = IsPointerOverButton() ? -1 : GetItemIndexUnderMouse(_mainSection);
+        if (_libraryMode)
+        {
+            _libraryHoverIndex = index;
+            return;
+        }
         if (index >= 0 && index < _viewCards.Count && index < _mainSection.Items.Count && _viewCards[index] != null
             && !_hiddenCardIndices.Contains(index))
         {
@@ -978,8 +1162,10 @@ public class ContentScrollView : MonoBehaviour
     {
         ClearRitualViews();
         ClearTrinketViews();
+        ClearDetailView();
         HideSideSection(_ritualSection);
         HideSideSection(_trinketSection);
+        HideSideSection(_detailSection);
     }
 
     static void HideSideSection(Section section)
@@ -1206,7 +1392,8 @@ public class ContentScrollView : MonoBehaviour
         if (child == ContentContainer || child == CaptureCanvas)
             return false;
 
-        return !IsSectionRoot(_ritualSection, child) && !IsSectionRoot(_trinketSection, child);
+        return !IsSectionRoot(_ritualSection, child) && !IsSectionRoot(_trinketSection, child)
+            && !IsSectionRoot(_detailSection, child);
     }
 
     static bool IsSectionRoot(Section section, Transform child) =>
