@@ -133,7 +133,7 @@ public class ProgressionHandler
             },
             Trinkets = new Dictionary<int, List<Trinket>>
             {
-                [1] = new List<Trinket>() { }, // new TwistingCorridorsTrinket()
+                [1] = new List<Trinket>() {}, // new TwistingCorridorsTrinket() new TwistingCorridorsTrinket(), new AthenasQuillTrinket(), new HermesSandalsTrinket(), new PansFluteTrinket() 
             },
             TwistOfFateBuffs = new Dictionary<int, List<Trinket>>()
             {
@@ -147,9 +147,16 @@ public class ProgressionHandler
             {
                 [1] = new List<Card>
                 {
-                    new Hoplite(),
-                    new Hoplite(),
-                    new Hoplite(),
+                    // new Hoplite(),
+                    // new Hoplite(),
+                    // new Hoplite(),
+                    new Typhon(),
+                    new Typhon(),
+                    new Typhon(),
+                    new Typhon(),
+                    new Typhon(),
+                    new Typhon(),
+                    new Typhon(),
                     // new ThrowStone(),
                     // new ThrowStone(),
                     // new Helios(),
@@ -162,7 +169,13 @@ public class ProgressionHandler
             {
                 [1] = new List<Follower>
                 {
-                    new Rat(),
+                    new Typhon(),
+                    new Typhon(),
+                    new Typhon(),
+                    new Typhon(),
+                    new Typhon(),
+                    new Typhon(),
+                    new Typhon(),
                     //new Corridor(),
                     //new Peltast(),
                     //new Pytho(),

@@ -12,23 +12,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0b759222ec710442aae58b2573ffdd5, type: 3}
   m_Name: MusicLevels
   m_EditorClassIdentifier: 
-  MenuMusicDecibels: 0
+  MenuMusicDecibels: -7
   CombatMusicLevels:
   - Track: 4
-    Decibels: -10.6
+    Decibels: -14.1
   - Track: 5
-    Decibels: -16.8
+    Decibels: -18.8
   - Track: 6
-    Decibels: -9.2
+    Decibels: -11.2
   - Track: 7
-    Decibels: -10.1
+    Decibels: -13.1
   - Track: 8
-    Decibels: -9
+    Decibels: -12
   - Track: 9
-    Decibels: -13.2
+    Decibels: -17.2
   - Track: 10
-    Decibels: -17.3
+    Decibels: -19.8
   - Track: 11
-    Decibels: -7.9
+    Decibels: -10.9
   - Track: 12
-    Decibels: -6
+    Decibels: -8
