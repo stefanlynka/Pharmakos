@@ -27,6 +27,20 @@ public static class CueTestSetups
         public Func<Player, Player, PlayerEffect[]> HumanBuffs;
         /// <summary>Runs once the turn has started (e.g. the AI casting a spell).</summary>
         public Action<Player, Player> AfterStart;
+
+        // Optional, used by the showcase setups (ShowcaseSetups, N / M); cue benches leave them at their defaults.
+        /// <summary>Board to show (a value of View.backgroundNamesByDeckName, e.g. "TheGate"); null keeps the current one.</summary>
+        public string Board;
+        /// <summary>Ritual class names for the player's two altars; null keeps the current ones.</summary>
+        public string MinorRitual, MajorRitual;
+        /// <summary>Skip the Chariot the benches put in the middle of the player's row.</summary>
+        public bool NoChariot;
+        public int HumanHealth = Health, AiHealth = Health;
+        /// <summary>Enemy portrait (file name under Resources/Images/Portraits, e.g. "SeasideCliffs"); the chamber's is blank.</summary>
+        public string AiPortrait;
+        /// <summary>If 0 or more: Blood, Bone, Crop and Scroll set to this and Gold to each player's GoldPerTurn, so the
+        /// dials read like a real fight instead of the benches' 10 of everything.</summary>
+        public int OfferingAmount = -1;
     }
 
     const int Health = 60;
@@ -144,13 +158,22 @@ public static class CueTestSetups
 
     /// <summary>The setup the next test chamber fight loads instead of the deck's own start (-1: none yet).</summary>
     public static int Current = -1;
-    public static Setup Active => Current >= 0 && Current < Setups.Length ? Setups[Current] : null;
+    /// <summary>True when the showcase list (ShowcaseSetups, N / M) is the one being stepped through instead of the benches.</summary>
+    public static bool ShowcaseMode;
+    static Setup[] List => ShowcaseMode ? ShowcaseSetups.Setups : Setups;
+    public static Setup Active => Current >= 0 && Current < List.Length ? List[Current] : null;
 
-    public static void Step(int step)
+    public static void Step(int step, bool showcase = false)
     {
+        if (showcase != ShowcaseMode)
+        {
+            ShowcaseMode = showcase;
+            Current = -1;
+        }
+
         Current = Current < 0
-            ? (step > 0 ? 0 : Setups.Length - 1)
-            : ((Current + step) % Setups.Length + Setups.Length) % Setups.Length;
+            ? (step > 0 ? 0 : List.Length - 1)
+            : ((Current + step) % List.Length + List.Length) % List.Length;
     }
 
     /// <summary>Fills the rows, hands, trinkets and buffs. Called by Controller.LoadLevel before the turn starts.</summary>
@@ -160,14 +183,15 @@ public static class CueTestSetups
         if (setup == null)
             return;
 
-        foreach (Player player in new[] { human, ai })
-            player.Health = Health;
+        human.Health = setup.HumanHealth;
+        ai.Health = setup.AiHealth;
 
         var humanDelayed = new HashSet<DelayedGameAction>(human.StartOfTurnActions);
         var aiDelayed = new HashSet<DelayedGameAction>(ai.StartOfTurnActions);
 
         List<Type> row = new List<Type>(setup.HumanRow);
-        row.Insert(row.Count / 2, typeof(Chariot));
+        if (!setup.NoChariot)
+            row.Insert(row.Count / 2, typeof(Chariot));
         Summon(human, row);
         Summon(ai, new List<Type>(setup.AiRow));
 
@@ -197,18 +221,50 @@ public static class CueTestSetups
         foreach (Player player in new[] { human, ai })
         {
             foreach (OfferingType type in new[] { OfferingType.Gold, OfferingType.Blood, OfferingType.Bone, OfferingType.Crop, OfferingType.Scroll })
-                player.Offerings[type] = Offerings;
+                player.Offerings[type] = setup.OfferingAmount >= 0 ? setup.OfferingAmount : Offerings;
+            if (setup.OfferingAmount >= 0)
+                player.Offerings[OfferingType.Gold] = player.GoldPerTurn;
 
             ViewPlayer view = View.Instance.GetViewPlayer(player);
             if (view == null)
                 continue;
-            view.SetHealth(Health);
+            view.SetHealth(player == human ? setup.HumanHealth : setup.AiHealth);
             if (view.ViewResources != null)
                 view.ViewResources.SyncToPlayerState();
         }
 
+        LoadRitual(human, setup.MinorRitual, 0);
+        LoadRitual(human, setup.MajorRitual, 1);
+        if (!string.IsNullOrEmpty(setup.Board))
+            View.Instance.ShowBoard(setup.Board);
+        if (!string.IsNullOrEmpty(setup.AiPortrait))
+        {
+            ViewPlayerPortrait portrait = View.Instance.GetViewPlayer(ai)?.ViewPlayerPortrait;
+            Sprite sprite = Resources.Load<Sprite>("Images/Portraits/" + setup.AiPortrait);
+            if (portrait != null && portrait.PortraitRenderer != null && sprite != null)
+                portrait.PortraitRenderer.sprite = sprite;
+        }
+
         setup.AfterStart?.Invoke(human, ai);
-        Debug.Log("Cue setup " + (Current + 1) + "/" + Setups.Length + ": " + setup.Name + ". " + setup.Hint);
+        Debug.Log((ShowcaseMode ? "Showcase " : "Cue setup ") + (Current + 1) + "/" + List.Length + ": " + setup.Name + ". " + setup.Hint);
+    }
+
+    /// <summary>Puts a ritual on one of the player's altars (0 = Minor, 1 = Major), like the test chamber's P key.</summary>
+    static void LoadRitual(Player human, string className, int slot)
+    {
+        if (string.IsNullOrEmpty(className))
+            return;
+        Type type = typeof(Ritual).Assembly.GetType(className);
+        if (type == null)
+        {
+            Debug.LogError("Showcase: no ritual class " + className);
+            return;
+        }
+
+        human.LoadRitual((Ritual)Activator.CreateInstance(type), slot);
+        ViewPlayer view = View.Instance.Player1;
+        if (slot == 0) view.ViewMinorRitual.Init(human.MinorRitual);
+        else view.ViewMajorRitual.Init(human.MajorRitual);
     }
 
     static void Summon(Player owner, List<Type> types)
@@ -235,7 +291,7 @@ public static class CueTestSetups
         }
     }
 
-    static void CastTwistOfFate(Player human, Player ai)
+    public static void CastTwistOfFate(Player human, Player ai)
     {
         ai.TwistOfFateBuffs.Clear();
         ai.TwistOfFateBuffs.Add(new CyclopsEyeTrinket());
@@ -271,11 +327,11 @@ public static class CueTestSetups
         AudioHandler audio = View.Instance != null ? View.Instance.AudioHandler : null;
         Setup setup = Active;
         string title = setup != null
-            ? "Cue setup " + (Current + 1) + "/" + Setups.Length + ": " + setup.Name
-            : "Cue setups: press L (next) or K (previous)";
+            ? (ShowcaseMode ? "Showcase " : "Cue setup ") + (Current + 1) + "/" + List.Length + ": " + setup.Name
+            : "Cue setups: press L (next) or K (previous). Showcase moments: N / M";
         string text = title
             + (setup != null ? "\n" + setup.Hint : "")
-            + "\nL / K next / previous setup    [ / ] cue volume"
+            + "\nL / K cue setups    N / M showcase    F7 hide UI    F6 slow    F8 still    F5 push-in    [ / ] cue volume"
             + (audio != null ? "    cues " + audio.CueVolume.ToString("0.00") + ", casts " + audio.SpellCastVolume.ToString("0.00") : "");
 
         GUIStyle style = new GUIStyle(GUI.skin.label) { wordWrap = true, fontSize = 15 };

@@ -214,6 +214,11 @@ public class Controller : MonoBehaviour
             if (setupStep != 0)
                 LoadCueTestSetup(setupStep);
 
+            // N / M: the next / previous showcase moment for trailers and screenshots (ShowcaseSetups).
+            int showcaseStep = Input.GetKeyDown(KeyCode.N) ? 1 : Input.GetKeyDown(KeyCode.M) ? -1 : 0;
+            if (showcaseStep != 0)
+                LoadCueTestSetup(showcaseStep, showcase: true);
+
             int volumeStep = Input.GetKeyDown(KeyCode.RightBracket) ? 1 : Input.GetKeyDown(KeyCode.LeftBracket) ? -1 : 0;
             if (volumeStep != 0)
                 CueTestSetups.StepVolume(volumeStep);
@@ -223,6 +228,10 @@ public class Controller : MonoBehaviour
         // (F9 is the Profiler's record key in the editor.)
         if (Input.GetKeyDown(KeyCode.F11))
             LoudnessMeter.Toggle();
+
+        // F5-F8 anywhere: capture tools for trailers and store shots (CaptureMode): F7 hide UI, F6 slow time,
+        // F8 still (Shift: 4x), F5 camera push-in.
+        CaptureMode.HandleHotkeys();
 
         // While the meter is open: , / . play the previous / next music track, - / = trim it down / up 0.5 dB
         // (saved to MusicLevels). Best done on the main menu, where only the music is playing.
@@ -249,7 +258,7 @@ public class Controller : MonoBehaviour
         }
     }
 
-    private void LoadCueTestSetup(int step)
+    private void LoadCueTestSetup(int step, bool showcase = false)
     {
         // Rebuilding mid-animation or on the AI's turn would leave animations and planning pointing at the old fight.
         if (AnimationHandler.IsAnimating || View.Instance.AnimationHandler.AnimationActionQueue.Count > 0
@@ -260,7 +269,7 @@ public class Controller : MonoBehaviour
             return;
         }
 
-        CueTestSetups.Step(step);
+        CueTestSetups.Step(step, showcase);
         PlayHistoryHandler.Clear();
         ClearLevel();
         LoadLevel();
@@ -268,7 +277,7 @@ public class Controller : MonoBehaviour
 
     void OnGUI()
     {
-        if (IsTestChamber && GameRunning && CurrentScreen == ScreenName.Game)
+        if (IsTestChamber && GameRunning && CurrentScreen == ScreenName.Game && !CaptureMode.HideDevOverlays)
             CueTestSetups.DrawLabel();
     }
 

@@ -1,0 +1,40 @@
+# Dev tools (editor and dev builds only)
+
+Everything here is wrapped in `#if UNITY_EDITOR || DEVELOPMENT_BUILD`, so release builds don't contain it.
+
+## Soak bot (`SoakBot.cs`)
+
+- **Start:** in play mode on the main menu, either Tools → Soak Bot, or MCP `execute_code`: `SoakBot.Begin(runs, seed, timeScale, immortal)`.
+  - `SoakBot.Summary()` returns the live report; `SoakBot.End()` stops and writes it.
+  - The report is `Claude/Soak/soak_report.md`, rewritten every 30 s.
+- **What it does:** plays whole runs unattended.
+  - **Combat:** the human side picks random legal moves (followers at random positions, spells and rituals on random targets, attacks), sometimes discards its hand or ends early, and executes them through `Player.DoDecision`, the AI's own execution path.
+  - **Other screens:** driven through the same methods their buttons call: starter bundle, Styx trinket select, map (`OverworldMapController.TryEnterNode` on a random `CanMoveTo` node), card rewards, ritual rewards (keeps current rituals), trinket rewards, trinket unlock, temple (tribute or refuse, so Archiereus fights happen), shop (buys 0–2), events (random option; copy-card picks go through the deck picker's `Finish`), Styx (cross, keep nothing), Game Over / Success (`RestartGame`, a scene reload; the bot is `DontDestroyOnLoad`).
+- **What it records:**
+  - every Error/Exception/Assert log, deduped by message plus first stack line, with the screen and enemy it first happened on;
+  - stalls: no progress for 45 s real time, logged with the combat state, then the bot restarts the game;
+  - fights won/lost per enemy;
+  - AI planning times, timeouts and greedy fallbacks (parsed from the AI's own logs);
+  - screen visit counts.
+- **Immortal** (default on): once the human drops below 100 health, they're topped back up to 200 at the start of their turn, so random play reaches later floors and bosses. Win rates then measure coverage, not difficulty. Half the time an attack on the enemy player is taken when one exists, so fights end.
+
+## Capture mode (`CaptureMode.cs`, `CapturePushIn.cs`) and showcase boards (`ShowcaseSetups.cs`)
+
+- **Keys** (anywhere, via `Controller.HandleDevHotkeys`):
+  - **F7** cycles the UI: everything, then no buttons (every `ButtonFeedback` object hidden and re-hidden every 15 frames while the mode is on), then no screen-space canvases. 3D things (hand, dials, altars) always stay.
+  - **F6** cycles time: 1, 0.5, 0.25, 0. Card flares run on unscaled time and won't slow.
+  - **F8** saves a 2x still (**Shift+F8**: 4x) to `Claude/Captures` (builds: `persistentDataPath/Captures`).
+  - **F5** eases the Main Camera forward over 6 s (its children, including UICamera, come along); press again to ease back. The exact start position is restored.
+- **From code:** `CaptureMode.SetLevel(...)`, `CaptureMode.Capture(superSize)`, `CapturePushIn.Toggle()`.
+- **Showcase moments:** **N** / **M** in the test chamber step through `ShowcaseSetups.Setups`. They use the cue bench loader (`CueTestSetups`, L / K) with extra optional `Setup` fields:
+  - `Board`, `MinorRitual`/`MajorRitual` (class names);
+  - `HumanHealth`/`AiHealth`;
+  - `AiPortrait` (the chamber's enemy portrait is blank otherwise);
+  - `OfferingAmount` (Gold goes to `GoldPerTurn`, so the dials don't read "10/3");
+  - `NoChariot`.
+  - Each `Hint` says what to do for the shot.
+  - Loading waits for the player's turn with nothing animating, the same as L / K.
+  - Contact sheet of all eight: `Claude/Captures/showcase_contact_sheet.png`.
+- **Speed:** timeScale 8 is fine. AI planning runs on real time (5 s cap). The card flares run on unscaled time.
+- **Gaps (not exercised):** ritual swaps on the reward screen (drag and drop), choosing Styx rituals, Styx trinket picks at run start, the tutorial, pause/options, the Library/Compendium.
+- **First catch (2026-11-30):** `EverDeeperTrinketEffectDef.DeepCopy` cast to the wrong class. Every AI plan threw, so the Labyrinth enemy passed every turn once Ever Deeper was in play. Run `Assets/Scripts`-wide checks for `(OtherClass)MemberwiseClone()` when adding effects (a quick regex finds them).
