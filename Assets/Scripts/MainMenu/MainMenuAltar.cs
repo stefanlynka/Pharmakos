@@ -252,7 +252,7 @@ public class MainMenuAltar : MonoBehaviour
         if (held == null)
         {
             Slot previous = hovered;
-            hovered = overUI ? null : CardUnderPointer();
+            hovered = overUI ? null : StillHovering(previous) ? previous : CardUnderPointer();
             if (hovered != null && hovered != previous) PlayHoverSound();
             if (hovered != null && PointerDown)
             {
@@ -306,6 +306,26 @@ public class MainMenuAltar : MonoBehaviour
             }
         }
         return best;
+    }
+
+    /// <summary>
+    /// A hovered card stays hovered while the pointer is over it or over the space it rose out of. Otherwise a
+    /// pointer near its bottom edge loses it as it lifts, it drops back under the pointer, lifts again... and jitters.
+    /// </summary>
+    bool StillHovering(Slot slot)
+    {
+        if (slot == null || slot.State != CardState.InHand || AltarCamera == null) return false;
+        Ray ray = AltarCamera.ScreenPointToRay(PointerPosition);
+        // Moving the ray up by the lift is the same as testing the card moved back down to where it rests.
+        Vector3 drop = Hand.up * (slot.Card.Lift * HoverLift * Hand.lossyScale.y);
+        Ray rested = new Ray(ray.origin + drop, ray.direction);
+        float range = AltarCamera.farClipPlane;
+        foreach (Collider collider in slot.Card.GetComponentsInChildren<Collider>())
+        {
+            if (collider.Raycast(ray, out _, range) || collider.Raycast(rested, out _, range))
+                return true;
+        }
+        return false;
     }
 
     bool OverGroove(Slot slot)
