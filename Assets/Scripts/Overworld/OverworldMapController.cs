@@ -535,28 +535,57 @@ public class OverworldMapController : MonoBehaviour
 
         UpdateOverworldCamera();
 
-        if (IsViewOnly || _currentNode == null) return;
+        if (IsViewOnly)
+        {
+            UpdateViewOnlyClicks();
+            return;
+        }
+
+        if (_currentNode == null) return;
 
         UpdateAccessibleHexHover();
 
         if (Input.GetMouseButtonDown(0) && !InputGuard.IsBlocked && !ContentScrollView.BlocksGameInput && !CompendiumScreen.BlocksGameInput && !TutorialPresenter.BlocksGameInput)
         {
-            var cam = GetOverworldCamera();
-            if (cam == null) return;
-
-            var ray = cam.ScreenPointToRay(Input.mousePosition);
-            RaycastHit[] hits = Physics.RaycastAll(ray, 1000f);
-            OverworldMapNode node = null;
-            for (int i = 0; i < hits.Length; i++)
-            {
-                node = hits[i].collider.GetComponentInParent<OverworldMapNode>();
-                if (node != null)
-                    break;
-            }
-
+            OverworldMapNode node = GetNodeUnderMouse();
             if (node != null && CanMoveTo(node))
                 TryEnterNode(node);
         }
+    }
+
+    /// <summary>
+    /// In the map view nothing can be entered; a click on any node tells <see cref="OverworldMapView"/>,
+    /// which nudges the Return button in case the player forgot they're only looking.
+    /// </summary>
+    private void UpdateViewOnlyClicks()
+    {
+        if (!Input.GetMouseButtonDown(0) || InputGuard.IsBlocked || ContentScrollView.BlocksGameInput
+            || CompendiumScreen.BlocksGameInput || TutorialPresenter.BlocksGameInput)
+            return;
+
+        // Physics raycasts ignore UI, so a click on the Return/Status button would also hit the node behind it.
+        if (UnityEngine.EventSystems.EventSystem.current != null
+            && UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject())
+            return;
+
+        if (GetNodeUnderMouse() != null)
+            OverworldMapView.NotifyNodeClicked();
+    }
+
+    private OverworldMapNode GetNodeUnderMouse()
+    {
+        var cam = GetOverworldCamera();
+        if (cam == null) return null;
+
+        var ray = cam.ScreenPointToRay(Input.mousePosition);
+        RaycastHit[] hits = Physics.RaycastAll(ray, 1000f);
+        for (int i = 0; i < hits.Length; i++)
+        {
+            OverworldMapNode node = hits[i].collider.GetComponentInParent<OverworldMapNode>();
+            if (node != null)
+                return node;
+        }
+        return null;
     }
 
     private Camera GetOverworldCamera()

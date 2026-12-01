@@ -4,7 +4,8 @@ using UnityEngine;
 /// <summary>
 /// The Map button under the Status button. Shows itself wherever <see cref="Controller.ShouldShowMapButton"/>
 /// allows (combat, events, temple, shop, rewards) and flips its label while the map view is open.
-/// The button's onClick calls <see cref="Controller.ToggleMapView"/>.
+/// The button's onClick calls <see cref="Controller.ToggleMapView"/>. Clicking a node while the map view
+/// is open nudges the button (<see cref="ButtonFeedback.PlayNudge"/>) as a reminder that the map is view-only.
 /// </summary>
 [RequireComponent(typeof(Screen))]
 public class MapButtonScreen : MonoBehaviour
@@ -12,6 +13,8 @@ public class MapButtonScreen : MonoBehaviour
     public TMP_Text Label;
     public string OpenLabel = "Map";
     public string CloseLabel = "Return";
+    [Tooltip("The button's feedback component; pulsed when a node is clicked in the map view.")]
+    public ButtonFeedback Feedback;
 
     Screen _screen;
     bool _mapOpenShown;
@@ -19,6 +22,22 @@ public class MapButtonScreen : MonoBehaviour
     void Awake()
     {
         _screen = GetComponent<Screen>();
+    }
+
+    void OnEnable()
+    {
+        OverworldMapView.NodeClicked += HandleNodeClicked;
+    }
+
+    void OnDisable()
+    {
+        OverworldMapView.NodeClicked -= HandleNodeClicked;
+    }
+
+    void HandleNodeClicked()
+    {
+        if (Feedback != null)
+            Feedback.PlayNudge();
     }
 
     void Update()

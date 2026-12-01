@@ -34,6 +34,15 @@ public static class OverworldMapView
     /// <summary>True while the view is open; input that reads the mouse directly must ignore presses.</summary>
     public static bool BlocksGameInput => IsOpen;
 
+    /// <summary>Raised when the player clicks a node while the view is open (nothing can be entered from here).</summary>
+    public static event System.Action NodeClicked;
+
+    public static void NotifyNodeClicked()
+    {
+        if (IsOpen)
+            NodeClicked?.Invoke();
+    }
+
     [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetStatics()
     {

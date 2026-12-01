@@ -21,6 +21,14 @@ public class ButtonFeedback : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     public float PressedScale = 0.97f;
     public float Speed = 18f;
 
+    [Header("Nudge (PlayNudge)")]
+    [Tooltip("Peak scale of the attention pulse played by PlayNudge.")]
+    public float NudgeScale = 1.12f;
+    [Tooltip("Length of the whole nudge in seconds.")]
+    public float NudgeDuration = 0.7f;
+    [Tooltip("How many times the button pulses during the nudge.")]
+    public int NudgePulses = 2;
+
     Selectable selectable;
     TMP_Text[] labels;
     Color[] labelBaseColors;
@@ -28,6 +36,8 @@ public class ButtonFeedback : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     bool hovered;
     bool pressed;
     float hoverAmount;
+    float nudgeTime = -1f;
+    float nudgeAmount;
 
     void Awake()
     {
@@ -43,6 +53,7 @@ public class ButtonFeedback : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         pressed = false;
         holdingHoverThroughLock = false;
         hoverAmount = 0f;
+        StopNudge();
         Apply();
     }
 
@@ -52,7 +63,59 @@ public class ButtonFeedback : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         hovered = false;
         pressed = false;
         hoverAmount = 0f;
+        StopNudge();
         Apply();
+    }
+
+    /// <summary>
+    /// Draws the eye to the button: it pulses <see cref="NudgePulses"/> times, each pulse brightening the clay
+    /// to its hover tint, warming the label to <see cref="LabelHoverColor"/> and growing to <see cref="NudgeScale"/>.
+    /// Calling it again while it plays restarts it.
+    /// </summary>
+    public void PlayNudge()
+    {
+        if (!isActiveAndEnabled) return;
+        nudgeTime = 0f;
+    }
+
+    void StopNudge()
+    {
+        bool wasNudging = nudgeTime >= 0f;
+        nudgeTime = -1f;
+        nudgeAmount = 0f;
+        if (wasNudging)
+            ApplyClayTint(0f);
+    }
+
+    void UpdateNudge()
+    {
+        if (nudgeTime < 0f) return;
+
+        nudgeTime += Time.unscaledDeltaTime;
+        float duration = Mathf.Max(0.05f, NudgeDuration);
+        if (nudgeTime >= duration)
+        {
+            StopNudge();
+            Apply();
+            return;
+        }
+
+        // |sin| gives NudgePulses humps that start and end at rest.
+        float p = nudgeTime / duration;
+        nudgeAmount = Mathf.Abs(Mathf.Sin(p * Mathf.PI * Mathf.Max(1, NudgePulses)));
+        Apply();
+    }
+
+    /// <summary>Blends the Button's own tint between its resting state and highlighted while a nudge plays.</summary>
+    void ApplyClayTint(float amount)
+    {
+        if (selectable == null || selectable.targetGraphic == null || !Interactable) return;
+
+        ColorBlock c = selectable.colors;
+        bool showingHover = hovered || holdingHoverThroughLock;
+        Color rest = showingHover ? c.highlightedColor : c.normalColor;
+        Color tint = Color.Lerp(rest, c.highlightedColor, amount) * c.colorMultiplier;
+        selectable.targetGraphic.CrossFadeColor(tint, 0f, true, true);
     }
 
     /// <summary>Call if code changes a label's colour at runtime, so the new colour becomes the resting colour.</summary>
@@ -105,6 +168,8 @@ public class ButtonFeedback : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         if (holdingHoverThroughLock)
             UpdateHeldHover();
 
+        UpdateNudge();
+
         float target = hovered && Interactable ? 1f : 0f;
         bool showPressed = pressed && Interactable;
         if (Mathf.Approximately(hoverAmount, target) && showPressed == lastAppliedPressed) return;
@@ -120,6 +185,10 @@ public class ButtonFeedback : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         {
             ColorBlock c = selectable.colors;
             selectable.targetGraphic.CrossFadeColor(c.highlightedColor * c.colorMultiplier, 0f, true, true);
+        }
+        else if (nudgeTime >= 0f)
+        {
+            ApplyClayTint(nudgeAmount);
         }
     }
 
@@ -167,12 +236,14 @@ public class ButtonFeedback : MonoBehaviour, IPointerEnterHandler, IPointerExitH
             for (int i = 0; i < labels.Length; i++)
             {
                 if (labels[i] == null) continue;
-                labels[i].color = Color.Lerp(labelBaseColors[i], LabelHoverColor, hoverAmount);
+                labels[i].color = Color.Lerp(labelBaseColors[i], LabelHoverColor, Mathf.Max(hoverAmount, nudgeAmount));
             }
         }
 
         lastAppliedPressed = pressed && Interactable;
         float scale = lastAppliedPressed ? PressedScale : Mathf.Lerp(1f, HoverScale, hoverAmount);
+        if (!lastAppliedPressed && nudgeAmount > 0f)
+            scale = Mathf.Max(scale, Mathf.Lerp(1f, NudgeScale, nudgeAmount));
         transform.localScale = baseScale * scale;
     }
 }
