@@ -23,6 +23,9 @@ public class CompendiumPage
 
     public string Title;
 
+    [Tooltip("Enemy pages: the page (and its contents entry) only appears once the player has fought this enemy. A DeckName, e.g. Cyclops. Empty = always shown.")]
+    public string RequiresEncounter;
+
     public List<CompendiumBlock> Blocks = new List<CompendiumBlock>();
 }
 
@@ -42,6 +45,12 @@ public enum CompendiumBlockType
     IconText,
     /// <summary>Every keyword's reminder text, read from the game's keyword list so it never goes out of date.</summary>
     Keywords,
+    /// <summary>
+    /// An enemy's portrait, rituals, starting trinkets, Twist of Fate and deck, read from its definition in
+    /// ProgressionHandler. Text = the enemy's DeckName (e.g. Cyclops), optionally ":portrait" (portrait and Caption only)
+    /// or ":lists" (the lists only); Caption = the paragraph under the portrait.
+    /// </summary>
+    Encounter,
 }
 
 [Serializable]

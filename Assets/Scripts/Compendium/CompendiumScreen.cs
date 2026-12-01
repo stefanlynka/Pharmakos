@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -58,6 +59,25 @@ public class CompendiumScreen : MonoBehaviour
     public CompendiumBlockView ImageRightTemplate;
     public CompendiumBlockView IconTextTemplate;
     public CompendiumBlockView KeywordTemplate;
+    [Tooltip("Enemy pages: the deck as a grid of card tiles.")]
+    public CompendiumCardGridView CardGridTemplate;
+
+    [Header("Enemy Pages")]
+    public string RitualsHeading = "Rituals";
+    public string StartingTrinketsHeading = "Starts With";
+    public string TwistHeading = "Twist of Fate";
+    public string DeckHeading = "Deck";
+    [Tooltip("Shown after anything the enemy only has deeper in the descent.")]
+    public string LaterNote = "(deeper in the descent)";
+    public string LaterTileNote = "deeper";
+    [Tooltip("{0} = how often. Followed by the gifts.")]
+    public string TwistIntro = "{0}, the gods favour this foe with a free <b>Twist of Fate</b>, a spell that grants:";
+    public string TwistIntroChoice = "{0}, the gods favour this foe with a free <b>Twist of Fate</b>, a spell that grants one of:";
+    public string EveryTurn = "Every turn";
+    [Tooltip("{0} = turns.")]
+    public string EveryTurns = "Every {0} turns";
+    [Tooltip("Names for pools 1, 2 and 3 when the interval changes with depth.")]
+    public string[] PoolNames = { "early in the descent", "midway", "near the end" };
 
     [Header("Sound")]
     public AudioClip PageTurnSound;
@@ -84,6 +104,7 @@ public class CompendiumScreen : MonoBehaviour
             if (template != null) template.gameObject.SetActive(false);
         if (ChapterEntryTemplate != null) ChapterEntryTemplate.gameObject.SetActive(false);
         if (PageEntryTemplate != null) PageEntryTemplate.gameObject.SetActive(false);
+        HideCardGridTemplate();
 
         if (BackButton != null) BackButton.onClick.AddListener(Close);
         if (LibraryButton != null) LibraryButton.onClick.AddListener(OpenLibrary);
@@ -120,9 +141,10 @@ public class CompendiumScreen : MonoBehaviour
         }
 
         onClosed = closed;
-        if (!Book.TryFind(string.IsNullOrEmpty(pageId) ? lastPageId : pageId, out int c, out int p))
+        if (!TryFindVisible(string.IsNullOrEmpty(pageId) ? lastPageId : pageId, out int c, out int p))
         {
-            if (!string.IsNullOrEmpty(pageId)) Debug.LogWarning("Compendium: no page with id \"" + pageId + "\".");
+            if (!string.IsNullOrEmpty(pageId) && !Book.TryFind(pageId, out _, out _))
+                Debug.LogWarning("Compendium: no page with id \"" + pageId + "\".");
             c = 0;
             p = 0;
         }
@@ -166,10 +188,36 @@ public class CompendiumScreen : MonoBehaviour
 
     public void ShowPage(string pageId)
     {
-        if (Book != null && Book.TryFind(pageId, out int c, out int p))
+        if (Book != null && TryFindVisible(pageId, out int c, out int p))
             ShowPage(c, p, playSound: true);
         else
             Debug.LogWarning("Compendium: no page with id \"" + pageId + "\".");
+    }
+
+    // ---- hidden pages (enemies not met yet) ----
+
+    static bool IsVisible(CompendiumPage page) =>
+        page != null && (string.IsNullOrEmpty(page.RequiresEncounter) || EncounterRecord.IsSeen(page.RequiresEncounter));
+
+    List<int> VisiblePages(int chapter)
+    {
+        var result = new List<int>();
+        CompendiumChapter ch = chapter >= 0 && chapter < Book.Chapters.Count ? Book.Chapters[chapter] : null;
+        if (ch == null) return result;
+        for (int i = 0; i < ch.Pages.Count; i++)
+            if (IsVisible(ch.Pages[i])) result.Add(i);
+        return result;
+    }
+
+    // A hidden page resolves to the first visible page of its chapter.
+    bool TryFindVisible(string pageId, out int c, out int p)
+    {
+        if (!Book.TryFind(pageId, out c, out p)) return false;
+        if (IsVisible(Book.Chapters[c].Pages[p])) return true;
+        List<int> visible = VisiblePages(c);
+        if (visible.Count == 0) return false;
+        p = visible[0];
+        return true;
     }
 
     void Update()
@@ -200,21 +248,30 @@ public class CompendiumScreen : MonoBehaviour
     /// <summary>Moves through the book by <paramref name="direction"/> pages, crossing into the next or previous chapter.</summary>
     void Step(int direction)
     {
-        int c = chapterIndex;
-        int p = pageIndex + direction;
-        while (c >= 0 && c < Book.Chapters.Count)
+        if (TryStep(direction, out int c, out int p))
+            ShowPage(c, p, playSound: true);
+    }
+
+    bool TryStep(int direction, out int c, out int p)
+    {
+        List<int> visible = VisiblePages(chapterIndex);
+        int at = visible.IndexOf(pageIndex) + direction;
+        c = chapterIndex;
+        while (true)
         {
-            CompendiumChapter chapter = Book.Chapters[c];
-            int count = chapter != null ? chapter.Pages.Count : 0;
-            if (p >= 0 && p < count)
+            if (at >= 0 && at < visible.Count)
             {
-                ShowPage(c, p, playSound: true);
-                return;
+                p = visible[at];
+                return true;
             }
             c += direction;
-            if (c < 0 || c >= Book.Chapters.Count) return;
-            CompendiumChapter next = Book.Chapters[c];
-            p = direction > 0 ? 0 : (next != null ? next.Pages.Count - 1 : -1);
+            if (c < 0 || c >= Book.Chapters.Count)
+            {
+                p = -1;
+                return false;
+            }
+            visible = VisiblePages(c);
+            at = direction > 0 ? 0 : visible.Count - 1;
         }
     }
 
@@ -231,7 +288,8 @@ public class CompendiumScreen : MonoBehaviour
 
         if (ChapterLabel != null) ChapterLabel.text = chapter.Title;
         if (PageTitle != null) PageTitle.text = page.Title;
-        if (PageNumber != null) PageNumber.text = string.Format(PageNumberFormat, p + 1, chapter.Pages.Count);
+        List<int> visiblePages = VisiblePages(c);
+        if (PageNumber != null) PageNumber.text = string.Format(PageNumberFormat, visiblePages.IndexOf(p) + 1, visiblePages.Count);
         if (PreviousButton != null) PreviousButton.interactable = !IsFirstPage();
         if (NextButton != null) NextButton.interactable = !IsLastPage();
 
@@ -242,22 +300,9 @@ public class CompendiumScreen : MonoBehaviour
             View.Instance.AudioHandler.PlayOneShot(PageTurnSound, PageTurnVolume);
     }
 
-    bool IsFirstPage()
-    {
-        if (pageIndex > 0) return false;
-        for (int c = chapterIndex - 1; c >= 0; c--)
-            if (Book.Chapters[c] != null && Book.Chapters[c].Pages.Count > 0) return false;
-        return true;
-    }
+    bool IsFirstPage() => !TryStep(-1, out _, out _);
 
-    bool IsLastPage()
-    {
-        CompendiumChapter chapter = Book.Chapters[chapterIndex];
-        if (pageIndex < chapter.Pages.Count - 1) return false;
-        for (int c = chapterIndex + 1; c < Book.Chapters.Count; c++)
-            if (Book.Chapters[c] != null && Book.Chapters[c].Pages.Count > 0) return false;
-        return true;
-    }
+    bool IsLastPage() => !TryStep(1, out _, out _);
 
     void RebuildContents()
     {
@@ -268,18 +313,20 @@ public class CompendiumScreen : MonoBehaviour
         for (int c = 0; c < Book.Chapters.Count; c++)
         {
             CompendiumChapter chapter = Book.Chapters[c];
-            if (chapter == null || chapter.Pages.Count == 0) continue;
+            List<int> visible = VisiblePages(c);
+            if (chapter == null || visible.Count == 0) continue;
 
             int chapterCopy = c;
+            int firstPage = visible[0];
             bool currentChapter = c == chapterIndex;
             CompendiumContentsEntry chapterEntry = Instantiate(ChapterEntryTemplate, ContentsRoot);
             chapterEntry.gameObject.SetActive(true);
-            chapterEntry.Set(chapter.Title, currentChapter, () => ShowPage(chapterCopy, 0, playSound: true));
+            chapterEntry.Set(chapter.Title, currentChapter, () => ShowPage(chapterCopy, firstPage, playSound: true));
             contentsEntries.Add(chapterEntry.gameObject);
 
             // Only the open chapter lists its pages (a chapter with one page needs no sub-list).
-            if (!currentChapter || PageEntryTemplate == null || chapter.Pages.Count < 2) continue;
-            for (int p = 0; p < chapter.Pages.Count; p++)
+            if (!currentChapter || PageEntryTemplate == null || visible.Count < 2) continue;
+            foreach (int p in visible)
             {
                 int pageCopy = p;
                 CompendiumContentsEntry pageEntry = Instantiate(PageEntryTemplate, ContentsRoot);
@@ -303,6 +350,11 @@ public class CompendiumScreen : MonoBehaviour
                     AddBlock(KeywordTemplate, view => view.SetKeyword(keyword.Name, keyword.Description));
                 continue;
             }
+            if (block.Type == CompendiumBlockType.Encounter)
+            {
+                AddEncounter(block);
+                continue;
+            }
 
             CompendiumBlockView template = TemplateFor(block.Type);
             AddBlock(template, view => view.Set(block));
@@ -315,6 +367,91 @@ public class CompendiumScreen : MonoBehaviour
             PageScroll.velocity = Vector2.zero;
         }
     }
+
+    // An enemy's generated lists, using the ordinary block templates (and the card grid for its deck).
+    // Text is "Name" (portrait, then Caption as a paragraph, then the lists), "Name:portrait" or "Name:lists", so
+    // authored blocks (a boss's mechanics) can sit between the two halves.
+    void AddEncounter(CompendiumBlock block)
+    {
+        string[] parts = (block.Text ?? "").Trim().Split(':');
+        string part = parts.Length > 1 ? parts[1].Trim().ToLowerInvariant() : "";
+        if (!CompendiumEncounter.TryGet(parts[0].Trim(), out CompendiumEncounter.Info info)) return;
+
+        if (part != "lists")
+        {
+            if (info.Portrait != null)
+                AddBlock(ImageTemplate, view => view.Set(new CompendiumBlock
+                {
+                    Type = CompendiumBlockType.Image, Image = info.Portrait, ImageHeight = block.ImageHeight > 0f ? block.ImageHeight : 300f,
+                }));
+            if (!string.IsNullOrEmpty(block.Caption))
+                AddText(TextTemplate, block.Caption);
+        }
+        if (part == "portrait") return;
+
+        if (info.Rituals.Count > 0)
+        {
+            AddText(HeadingTemplate, RitualsHeading);
+            foreach (var entry in info.Rituals)
+                AddText(TextTemplate, "<b>" + entry.Item.Name.Replace("\n", " ") + ":</b> " + entry.Item.Description + Later(entry.LaterOnly));
+        }
+
+        if (info.StartingTrinkets.Count > 0)
+        {
+            AddText(HeadingTemplate, StartingTrinketsHeading);
+            foreach (var entry in info.StartingTrinkets) AddTrinket(entry.Item, entry.LaterOnly);
+        }
+
+        if (info.TwistGifts.Count > 0)
+        {
+            AddText(HeadingTemplate, TwistHeading);
+            AddText(TextTemplate, string.Format(info.TwistGifts.Count > 1 ? TwistIntroChoice : TwistIntro, DescribeIntervals(info.TwistIntervals)));
+            foreach (var entry in info.TwistGifts) AddTrinket(entry.Item, entry.LaterOnly);
+        }
+
+        if (info.Deck.Count > 0 && CardGridTemplate != null && PageContent != null)
+        {
+            AddText(HeadingTemplate, DeckHeading);
+            CompendiumCardGridView grid = Instantiate(CardGridTemplate, PageContent);
+            grid.gameObject.SetActive(true);
+            var later = new HashSet<Card>(info.Deck.Where(e => e.LaterOnly).Select(e => e.Item));
+            grid.Set(info.Deck.Select(e => e.Item), c => later.Contains(c) ? LaterTileNote : null);
+            blocks.Add(grid.gameObject);
+        }
+    }
+
+    string Later(bool laterOnly) => laterOnly ? " <i>" + LaterNote + "</i>" : "";
+
+    void AddText(CompendiumBlockView template, string text) =>
+        AddBlock(template, view => view.Set(new CompendiumBlock { Type = CompendiumBlockType.Text, Text = text }));
+
+    void AddTrinket(Trinket trinket, bool laterOnly)
+    {
+        PlayerEffectDescriptionData data = trinket.GetDescriptionData();
+        AddBlock(IconTextTemplate, view => view.Set(new CompendiumBlock
+        {
+            Type = CompendiumBlockType.IconText,
+            Image = data != null ? data.Icon : null,
+            Text = "<b>" + trinket.Name + ":</b> " + (data != null ? data.Description : "") + Later(laterOnly),
+        }));
+    }
+
+    string DescribeIntervals(SortedDictionary<int, int> intervals)
+    {
+        if (intervals.Count == 0) return EveryTurn;
+        if (intervals.Values.Distinct().Count() == 1) return Every(intervals.Values.First());
+        var parts = new List<string>();
+        foreach (var kv in intervals)
+        {
+            string when = kv.Key - 1 >= 0 && kv.Key - 1 < PoolNames.Length ? PoolNames[kv.Key - 1] : "";
+            string every = Every(kv.Value);
+            parts.Add(parts.Count == 0 ? every + " " + when : every.ToLowerInvariant() + " " + when);
+        }
+        return parts.Count == 1 ? parts[0]
+            : string.Join(", ", parts.Take(parts.Count - 1)) + " and " + parts[parts.Count - 1];
+    }
+
+    string Every(int turns) => turns <= 1 ? EveryTurn : string.Format(EveryTurns, turns);
 
     void AddBlock(CompendiumBlockView template, System.Action<CompendiumBlockView> fill)
     {
@@ -347,5 +484,10 @@ public class CompendiumScreen : MonoBehaviour
         yield return ImageRightTemplate;
         yield return IconTextTemplate;
         yield return KeywordTemplate;
+    }
+
+    void HideCardGridTemplate()
+    {
+        if (CardGridTemplate != null) CardGridTemplate.gameObject.SetActive(false);
     }
 }

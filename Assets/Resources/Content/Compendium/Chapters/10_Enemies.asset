@@ -1,0 +1,308 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95f79bb115343504ebfd54cf75da66b8, type: 3}
+  m_Name: 10_Enemies
+  m_EditorClassIdentifier: 
+  Title: Enemies
+  Pages:
+  - Id: enemy-index
+    Title: Enemies
+    RequiresEncounter: 
+    Blocks:
+    - Type: 0
+      Text: Every foe you meet on the road to the Throne is recorded here. An enemy's
+        page appears once you've fought them.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      Text: Reading an enemy's page
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: <b>Rituals</b> are the altars the enemy brings. <b>Starts With</b> lists
+        the trinkets they have from the first turn. <b>Twist of Fate</b> is the free
+        spell the gods hand them as the fight goes on, and what it grants. The <b>Deck</b>
+        shows each card they can draw, once.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: 'Enemies grow stronger the deeper you meet them: anything marked <i>deeper
+        in the descent</i> only appears in later fights. See <link=enemies>The Enemy</link>
+        for how they play.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: enemy-cyclops
+    Title: The Cyclops' Pasture
+    RequiresEncounter: Cyclops
+    Blocks:
+    - Type: 7
+      Text: Cyclops
+      Image: {fileID: 0}
+      Caption: On a sunlit island the one-eyed shepherds graze their flocks and crush
+        whoever wanders in. Odysseus only escaped this place with a blinded giant
+        behind him and his men clinging to the bellies of sheep. Expect huge bodies,
+        thrown stones, and a herd that is never short of Sheep.
+      ImageHeight: 0
+  - Id: enemy-bacchanalia
+    Title: Bacchanalia
+    RequiresEncounter: Bacchanalia
+    Blocks:
+    - Type: 7
+      Text: Bacchanalia
+      Image: {fileID: 0}
+      Caption: 'Dionysus'' revel has spilled into the hills: maenads, satyrs and
+        wild beasts, drunk on wine and frenzy. The celebrants heal one another, goad
+        each other into attacking, and make sacrifices for more.'
+      ImageHeight: 0
+  - Id: enemy-labyrinth
+    Title: The Labyrinth
+    RequiresEncounter: Labyrinth
+    Blocks:
+    - Type: 7
+      Text: Labyrinth
+      Image: {fileID: 0}
+      Caption: Daedalus built the maze beneath Knossos to hold the Minotaur, and
+        no one who enters finds the way out unchanged. Its corridors stand in your
+        way, its rats swarm, and something large waits at its heart.
+      ImageHeight: 0
+  - Id: enemy-troy
+    Title: Troy
+    RequiresEncounter: Troy
+    Blocks:
+    - Type: 7
+      Text: Troy
+      Image: {fileID: 0}
+      Caption: Ten years of siege, and the walls still stand. Hector, Paris and their
+        allies hold the city behind its great wall, with archers on the ramparts
+        and chariots behind the gate.
+      ImageHeight: 0
+  - Id: enemy-hunt
+    Title: The Hunt
+    RequiresEncounter: Hunt
+    Blocks:
+    - Type: 7
+      Text: Hunt
+      Image: {fileID: 0}
+      Caption: 'Heroes have gathered to hunt in the forests of Calydon: Atalanta,
+        Hippolyta and their companions, with horses, spears and prey released for
+        the chase. Here, you are the quarry.'
+      ImageHeight: 0
+  - Id: enemy-seasidecliffs
+    Title: The Seaside Cliffs
+    RequiresEncounter: SeasideCliffs
+    Blocks:
+    - Type: 7
+      Text: SeasideCliffs
+      Image: {fileID: 0}
+      Caption: The narrow strait between Scylla and Charybdis, where sirens sing
+        from the rocks and the sea itself pulls sailors under. Few ships come through
+        whole.
+      ImageHeight: 0
+  - Id: enemy-caves
+    Title: The Caves
+    RequiresEncounter: Caves
+    Blocks:
+    - Type: 7
+      Text: Caves
+      Image: {fileID: 0}
+      Caption: 'Deep under the earth lie the lairs of the monster-children of Typhon
+        and Echidna: the Chimera, the Sphinx, the Gorgon and their kin. Wake them
+        all, and their parents may answer.'
+      ImageHeight: 0
+  - Id: enemy-trials
+    Title: The Trials
+    RequiresEncounter: Trials
+    Blocks:
+    - Type: 7
+      Text: Trials
+      Image: {fileID: 0}
+      Caption: 'The labours of Heracles, met from the other side: the Nemean Lion,
+        the Hydra, the Stymphalian Birds, the man-eating mares and the Amazons. Every
+        beast he faced is waiting for you.'
+      ImageHeight: 0
+  - Id: enemy-delphi
+    Title: Delphi
+    RequiresEncounter: Delphi
+    Blocks:
+    - Type: 7
+      Text: Delphi
+      Image: {fileID: 0}
+      Caption: Apollo's oracle sits above the world's navel, and her priests already
+        know how this fight ends. Prophecy, sunlight and swift messengers make Delphi
+        hard to surprise.
+      ImageHeight: 0
+  - Id: enemy-archiereus
+    Title: Archiereus
+    RequiresEncounter: Archiereus
+    Blocks:
+    - Type: 7
+      Text: Archiereus:portrait
+      Image: {fileID: 0}
+      Caption: The high priest of the temples. Refuse the gods their tribute and
+        he comes to collect it himself, armed with the faith of the devout and two
+        rituals drawn from the gods' own devotions.
+      ImageHeight: 0
+    - Type: 1
+      Text: The fight
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: 'You meet Archiereus only by refusing a temple''s tribute. He has 5 Gold
+        each turn and two rituals chosen at random from the starting devotions''
+        rituals. Beat him and the gods relent: you win a heartstring, a choice of
+        one of three trinkets, and the temple''s rituals all the same.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 7
+      Text: Archiereus:lists
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: enemy-fates
+    Title: The Fates
+    RequiresEncounter: Fates
+    Blocks:
+    - Type: 7
+      Text: Fates:portrait
+      Image: {fileID: 0}
+      Caption: Clotho spins the thread of every life, Lachesis measures it, and Atropos
+        cuts it. They have watched your whole run, and they know exactly what you
+        are, because they are about to become you.
+      ImageHeight: 0
+    - Type: 1
+      Text: A reflection of you
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: 'The Fates fight with <b>a copy of everything you carry</b> when the
+        fight begins: your deck, your two rituals and your trinkets. Their battle
+        row starts with followers drawn from your own deck.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: Every turn they are handed a <b>Twist of Fate</b>, and each one grants
+        them a random trinket from every trinket in the game. The longer the fight
+        runs, the further their copy of you outgrows the original.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: They have 50 health. Whatever your deck does best, expect it done back
+        to you, so think about how your own strategy could be beaten before you choose
+        this road. Beating the Fates for the first time earns the <link=styx-unlocks>Strings
+        of Fate</link>.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 7
+      Text: Fates:lists
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: enemy-thegate
+    Title: The Gate
+    RequiresEncounter: TheGate
+    Blocks:
+    - Type: 7
+      Text: TheGate:portrait
+      Image: {fileID: 0}
+      Caption: Somewhere below the world there is a gate, and it has been holding
+        something back for a very long time. Now it is creaking open, and the horde
+        behind it has had all of eternity to grow.
+      ImageHeight: 0
+    - Type: 1
+      Text: An ever-growing horde
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: 'The Gate starts with a random line of monsters on its battle row and
+        a deck built almost entirely to make more: <b>Eyes in the Dark</b> summons
+        one or more monsters, <b>Gnaw</b> tears at a follower to heal itself, and
+        <b>Roar</b> weakens your whole row.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: 'Every turn its <b>Twist of Fate</b> grants <b>Creaking Open</b>: one
+        more Gold every turn, for the rest of the fight. Each turn it can afford
+        more monsters than the last, so a long fight belongs to the Gate. Break through
+        its line early and hit hard.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: It has 50 health. Beating the Gate for the first time earns <link=styx-unlocks>Gates
+        Beyond</link>.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 7
+      Text: TheGate:lists
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: enemy-throne
+    Title: The Throne
+    RequiresEncounter: Throne
+    Blocks:
+    - Type: 7
+      Text: Throne:portrait
+      Image: {fileID: 0}
+      Caption: 'At the bottom of everything stands the throne of the Underworld,
+        and it is empty. Its people guard it anyway: Keres and Erinyes, Charon and
+        Cerberus, the shades of the dead, who give themselves up gladly so that the
+        next to fall strikes harder.'
+      ImageHeight: 0
+    - Type: 1
+      Text: A willing sacrifice
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: 'The Throne begins with Cerberus between two Keres, and almost everything
+        it does feeds on death. Its deck rewards every follower that dies: Erinyes
+        burn you, Keres grow stronger, Charon collects Gold, and Vengeance gets cheaper.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: It doesn't wait for its followers to fall. Its <b>Dionysus</b> ritual
+        sacrifices them for Gold, cards and life, and its <b>Hades</b> ritual raises
+        the last one to die at the end of each of its turns. Every turn its <b>Twist
+        of Fate</b> adds Tunic of Nessus or Medea's Potion, so each sacrifice also
+        deals 2 damage to a random enemy or returns a copy to its hand. The more
+        it sacrifices, the worse each sacrifice gets.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: And it remembers you. <b>The Lost Return</b> summons, each turn, a follower
+        you gave in <link=styx-tribute>tribute</link> this run. The Throne has 60
+        health. What you carry across the <link=styx>River Styx</link> is all you
+        have against it; beat it and the run is won.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 7
+      Text: Throne:lists
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0

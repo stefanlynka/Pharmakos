@@ -334,6 +334,7 @@ public class Controller : MonoBehaviour
         if (!reveal && !forget) return;
 
         LibraryRecord.SetAll(reveal);
+        EncounterRecord.SetAll(reveal);
         Debug.Log(reveal ? "Library: everything discovered." : "Library: discoveries cleared.");
         if (LibraryScreen.IsOpen) LibraryScreen.Instance.Refresh();
     }
@@ -510,6 +511,8 @@ public class Controller : MonoBehaviour
 
         ProgressionHandler.LoadEnemy(Player2);
         ProgressionHandler.RecordLastFoughtEnemy();
+        if (!IsTestChamber)
+            EncounterRecord.Note(ProgressionHandler.CurrentEnemy);
         //Player2.LoadDeck(Player2.DeckBlueprint);
         Player2.Init(1);
 

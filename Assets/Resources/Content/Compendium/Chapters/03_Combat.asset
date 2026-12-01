@@ -16,6 +16,7 @@ MonoBehaviour:
   Pages:
   - Id: combat
     Title: The Battlefield
+    RequiresEncounter: 
     Blocks:
     - Type: 2
       Text: 
@@ -45,6 +46,7 @@ MonoBehaviour:
       ImageHeight: 0
   - Id: turns
     Title: Turns
+    RequiresEncounter: 
     Blocks:
     - Type: 2
       Text: 
@@ -100,6 +102,7 @@ MonoBehaviour:
       ImageHeight: 0
   - Id: playing-cards
     Title: Playing Cards
+    RequiresEncounter: 
     Blocks:
     - Type: 2
       Text: 
@@ -128,6 +131,7 @@ MonoBehaviour:
       ImageHeight: 0
   - Id: followers
     Title: Followers
+    RequiresEncounter: 
     Blocks:
     - Type: 3
       Text: The number at the bottom left of a follower is its <b>attack</b>; the
@@ -156,6 +160,7 @@ MonoBehaviour:
       ImageHeight: 0
   - Id: attacking
     Title: Attacking
+    RequiresEncounter: 
     Blocks:
     - Type: 2
       Text: 
@@ -231,6 +236,7 @@ MonoBehaviour:
       ImageHeight: 0
   - Id: discarding
     Title: Discarding
+    RequiresEncounter: 
     Blocks:
     - Type: 4
       Text: Don't want a card? During your turn, drag it into the <b>Discard</b>
@@ -253,6 +259,7 @@ MonoBehaviour:
       ImageHeight: 0
   - Id: deck-piles
     Title: Your Deck in Combat
+    RequiresEncounter: 
     Blocks:
     - Type: 3
       Text: Your <b>draw pile</b> sits beside your Gold dial and shows how many cards
@@ -286,6 +293,7 @@ MonoBehaviour:
       ImageHeight: 0
   - Id: enemies
     Title: The Enemy
+    RequiresEncounter: 
     Blocks:
     - Type: 2
       Text: 
@@ -296,7 +304,8 @@ MonoBehaviour:
     - Type: 0
       Text: 'The enemy plays by your rules: gold each turn, a hand drawn back up
         to six, offerings, and two altars of its own. Hover over its altars, trinkets
-        and followers to see what it can do.'
+        and followers to see what it can do. Each enemy you''ve fought has its own
+        page under <link=enemy-index>Enemies</link>.'
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
@@ -320,6 +329,7 @@ MonoBehaviour:
       ImageHeight: 0
   - Id: victory
     Title: Victory and Defeat
+    RequiresEncounter: 
     Blocks:
     - Type: 1
       Text: Winning

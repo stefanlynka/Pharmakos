@@ -1,0 +1,98 @@
+using System.Collections.Generic;
+using UnityEngine;
+using DeckName = ProgressionHandler.DeckName;
+
+/// <summary>
+/// Which enemies the player has ever fought, for the compendium's Enemies chapter (a page appears once its enemy has
+/// been met). Permanent, in PlayerPrefs like <see cref="LibraryRecord"/>; never the run save. Entries are DeckName
+/// names. Noted when a combat loads its enemy (<see cref="Controller"/>); tutorial fights count as their presented
+/// enemy.
+/// </summary>
+public static class EncounterRecord
+{
+    const string Key = "Library.Encounters";
+    const string VersionKey = "Library.Encounters.Version";
+    const int Version = 1;
+
+    static HashSet<string> seen;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetStatics() => seen = null;
+
+    /// <summary>Every enemy the compendium can describe, in the order its pages appear.</summary>
+    public static readonly DeckName[] Listed =
+    {
+        DeckName.Cyclops, DeckName.Bacchanalia, DeckName.Labyrinth, DeckName.Troy, DeckName.Hunt,
+        DeckName.SeasideCliffs, DeckName.Caves, DeckName.Trials, DeckName.Delphi, DeckName.Archiereus,
+        DeckName.Fates, DeckName.TheGate, DeckName.Throne,
+    };
+
+    public static bool IsSeen(string deckName)
+    {
+        EnsureLoaded();
+        return !string.IsNullOrEmpty(deckName) && seen.Contains(deckName);
+    }
+
+    public static void Note(DeckName deck)
+    {
+        if (deck == DeckName.TutorialCombat1) deck = DeckName.Cyclops;
+        else if (deck == DeckName.TutorialCombat2) deck = DeckName.Bacchanalia;
+        if (System.Array.IndexOf(Listed, deck) < 0) return;
+
+        EnsureLoaded();
+        if (seen.Add(deck.ToString())) Save();
+    }
+
+    /// <summary>Dev: every enemy met (true) or none (false).</summary>
+    public static void SetAll(bool met)
+    {
+        EnsureLoaded();
+        seen.Clear();
+        if (met)
+            foreach (DeckName deck in Listed) seen.Add(deck.ToString());
+        Save();
+    }
+
+    static void EnsureLoaded()
+    {
+        if (seen != null) return;
+        seen = new HashSet<string>();
+        foreach (string name in PlayerPrefs.GetString(Key, "").Split(','))
+            if (name.Length > 0) seen.Add(name);
+
+        if (PlayerPrefs.GetInt(VersionKey, 0) < Version)
+        {
+            Backfill();
+            PlayerPrefs.SetInt(VersionKey, Version);
+            Save();
+        }
+    }
+
+    // First launch with the chapter: what a returning player has certainly met already.
+    static void Backfill()
+    {
+        if (StyxUnlocks.StringsOfFateUnlocked) seen.Add(DeckName.Fates.ToString());
+        if (StyxUnlocks.GatesBeyondUnlocked) seen.Add(DeckName.TheGate.ToString());
+
+        if (!RunSave.TryLoad(out RunSaveData save) || save == null) return;
+        if (!string.IsNullOrEmpty(save.lastFoughtEnemy) && System.Enum.TryParse(save.lastFoughtEnemy, out DeckName last)
+            && System.Array.IndexOf(Listed, last) >= 0)
+            seen.Add(last.ToString());
+
+        // Regular enemies leave the run's pool as they're fought (until it refills), so any missing from a run
+        // that has fought at least once has been met.
+        if (save.enemyPool != null && save.currentFightNumber > 0 && save.enemyPool.Count > 0)
+        {
+            DeckName[] regulars = { DeckName.Cyclops, DeckName.Bacchanalia, DeckName.Labyrinth, DeckName.Troy, DeckName.Hunt,
+                DeckName.SeasideCliffs, DeckName.Caves, DeckName.Trials, DeckName.Delphi };
+            foreach (DeckName deck in regulars)
+                if (!save.enemyPool.Contains(deck.ToString())) seen.Add(deck.ToString());
+        }
+    }
+
+    static void Save()
+    {
+        PlayerPrefs.SetString(Key, string.Join(",", seen));
+        PlayerPrefs.Save();
+    }
+}
