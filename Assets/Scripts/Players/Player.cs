@@ -868,7 +868,7 @@ public class Player : ITarget
         else if (playSpellDecision != null)
         {
             if (!GameState.TargetsByID.TryGetValue(playSpellDecision.CardID, out ITarget cardToPlay)) return false;
-            Spell spell = (Spell)cardToPlay;
+            Spell spell = cardToPlay as Spell;
             if (spell == null) return false;
 
             ITarget target = null;
