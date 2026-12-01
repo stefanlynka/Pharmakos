@@ -1308,7 +1308,7 @@ public class EverDeeperTrinketEffectDef : TrinketPlayerEffect
 
     public override PlayerEffect DeepCopy(Player newOwner)
     {
-        TwistingCorridorsTrinketEffectDef copy = (TwistingCorridorsTrinketEffectDef)MemberwiseClone();
+        EverDeeperTrinketEffectDef copy = (EverDeeperTrinketEffectDef)MemberwiseClone();
         copy.Owner = newOwner.GameState.GetTargetByID<Player>(Owner.GetID());
         copy.TargetPlayer = newOwner.GameState.GetTargetByID<Player>(TargetPlayer.GetID());
         return copy;

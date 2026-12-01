@@ -1,8 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class SetStatsAction : GameAction
 {
@@ -25,7 +23,7 @@ public class SetStatsAction : GameAction
 
     public override GameAction DeepCopy(Player newOwner)
     {
-        ChangeStatsAction copy = (ChangeStatsAction)MemberwiseClone();
+        SetStatsAction copy = (SetStatsAction)MemberwiseClone();
         copy.Target = newOwner.GameState.GetTargetByID<ITarget>(Target.GetID());
 
         return copy;

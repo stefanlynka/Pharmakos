@@ -1,8 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
-using static UnityEngine.GraphicsBuffer;
 
 public class FollowerDeathAction : GameAction
 {
@@ -14,7 +12,7 @@ public class FollowerDeathAction : GameAction
 
     public override GameAction DeepCopy(Player newOwner)
     {
-        SummonFollowerAction copy = (SummonFollowerAction)MemberwiseClone();
+        FollowerDeathAction copy = (FollowerDeathAction)MemberwiseClone();
         copy.Follower = newOwner.GameState.GetTargetByID<Follower>(Follower.GetID());
 
         return copy;
