@@ -524,7 +524,10 @@ public class View : MonoBehaviour
 
         // A card leaving the enemy's face-down hand, or dropped mid-draw, may still carry a card back.
         if (cardObject.TryGetComponent(out ViewCard pooledCard))
+        {
             CardBackFace.Detach(pooledCard);
+            pooledCard.ClearHandLayering();
+        }
 
         cardObject.SetActive(false);
     }

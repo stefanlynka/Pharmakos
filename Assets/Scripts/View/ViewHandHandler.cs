@@ -22,6 +22,13 @@ public class ViewHandHandler : MonoBehaviour
 
     public static Vector3 HighlightScaleVector = new Vector3(2,2,2);
 
+    [Header("Layering (face-up hand)")]
+    [Tooltip("Sorting order of the leftmost card's SortingGroup; each card to its right is one higher. Below 0 so a " +
+             "held card (order 0) still draws over the hand.")]
+    public int RestingSortingOrder = -30;
+    [Tooltip("Sorting order of the hovered (raised) card, above everything else at the default order 0.")]
+    public int RaisedSortingOrder = 1;
+
     [Header("Face-down fan (the enemy's hand)")]
     [Tooltip("Show this hand as card backs fanned out from the top of the screen. Cards turn face up as they're played.")]
     public bool FaceDown = false;
@@ -56,6 +63,7 @@ public class ViewHandHandler : MonoBehaviour
         List<ViewCard> viewCardsCopy = new List<ViewCard>(ViewCards);
         foreach (ViewCard viewCard in viewCardsCopy)
         {
+            viewCard.ClearHandLayering();
             View.Instance.RemoveCard(viewCard.Card.ID);
         }
 
@@ -107,6 +115,7 @@ public class ViewHandHandler : MonoBehaviour
             if (card.Card.ID == viewCard.Card.ID)
             {
                 card.OnClick = null;
+                card.ClearHandLayering();
                 ViewCards.Remove(card);
                 RefreshPositions();
                 return;
@@ -173,6 +182,42 @@ public class ViewHandHandler : MonoBehaviour
             viewCard.UpdateCost();
             viewCard.UpdateText();
         }
+
+        UpdateLayering(selectingTarget);
+    }
+
+    // Overlapping cards draw strictly left to right (each card over the one before it, glow included), and each card
+    // shades the strip of its left neighbour just past its own left edge, where its halo lies over that card, so the
+    // neighbour's busy art doesn't show through the translucent glow. A raised (hovered) card draws over everything
+    // and casts no shadow, nor does its right neighbour onto it.
+    void UpdateLayering(bool selectingTarget)
+    {
+        for (int i = 0; i < ViewCards.Count; i++)
+        {
+            ViewCard viewCard = ViewCards[i];
+            viewCard.SetHandSortingOrder(IsRaised(viewCard, selectingTarget) ? RaisedSortingOrder : RestingSortingOrder + i);
+
+            CardOverlapShadow shadow = viewCard.OverlapShadow;
+            if (shadow == null)
+                continue;
+
+            ViewCard below = i > 0 ? ViewCards[i - 1] : null;
+            if (below == null || IsRaised(viewCard, selectingTarget) || IsRaised(below, selectingTarget))
+            {
+                shadow.Hide();
+                continue;
+            }
+
+            // Card-local units of this card (both cards share the hand's resting scale).
+            float scale = viewCard.transform.localScale.x;
+            float centreGap = (viewCard.transform.localPosition.x - below.transform.localPosition.x) / Mathf.Max(scale, 0.0001f);
+            shadow.Show(2f * shadow.CardHalfWidth - centreGap);
+        }
+    }
+
+    bool IsRaised(ViewCard viewCard, bool selectingTarget)
+    {
+        return !selectingTarget && View.Instance.SelectionHandler.IsHoveringOverThisCard(viewCard);
     }
 
     public Vector3 GetPotentialCardPosition(int index = -1)

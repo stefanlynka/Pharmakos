@@ -14,6 +14,45 @@ public class ViewCard : ViewTarget
     public SpriteRenderer Highlight;
     public CardHighlightEffect CardHighlightEffect;
     [SerializeField] MeshHighlightSettings highlightSettings;
+    [Tooltip("Shadow this card casts on the hand card it overlaps. Driven by ViewHandHandler; off everywhere else.")]
+    public CardOverlapShadow OverlapShadow;
+
+    UnityEngine.Rendering.SortingGroup sortingGroup;
+    int authoredSortingOrder;
+
+    /// <summary>
+    /// Sorting order for the whole card (its root SortingGroup) while it sits in the hand, where overlapping cards must
+    /// draw strictly left to right. Same-order groups sort by distance from the camera, which right of centre puts the
+    /// card underneath last, over the top card's glow.
+    /// </summary>
+    public void SetHandSortingOrder(int order)
+    {
+        if (!TryGetSortingGroup(out UnityEngine.Rendering.SortingGroup group))
+            return;
+        if (group.sortingOrder != order)
+            group.sortingOrder = order;
+    }
+
+    /// <summary>Undoes the hand's layering (sorting order, overlap shadow) when the card leaves the hand.</summary>
+    public void ClearHandLayering()
+    {
+        if (TryGetSortingGroup(out UnityEngine.Rendering.SortingGroup group))
+            group.sortingOrder = authoredSortingOrder;
+        if (OverlapShadow != null)
+            OverlapShadow.Hide();
+    }
+
+    bool TryGetSortingGroup(out UnityEngine.Rendering.SortingGroup group)
+    {
+        if (sortingGroup == null)
+        {
+            sortingGroup = GetComponent<UnityEngine.Rendering.SortingGroup>();
+            if (sortingGroup != null)
+                authoredSortingOrder = sortingGroup.sortingOrder;
+        }
+        group = sortingGroup;
+        return group != null;
+    }
 
     public GameObject CardHolder;
     public BoxCollider CardCollider;
