@@ -35,6 +35,14 @@ Everything here is wrapped in `#if UNITY_EDITOR || DEVELOPMENT_BUILD`, so releas
   - Each `Hint` says what to do for the shot.
   - Loading waits for the player's turn with nothing animating, the same as L / K.
   - Contact sheet of all eight: `Claude/Captures/showcase_contact_sheet.png`.
+- **Forced finish:** after 20 of the bot's turns in one fight, the enemy is set to 1 health and hit with a Dev Kill, retried every 3 turns. It goes through the normal victory path and is listed in the report with the enemy's health at the time. Random spells on enemy followers next to Asclepius can heal the enemy into the hundreds; that's a bot artefact.
+- **Stalls** record:
+  - the view's turn flags (`IsHumansTurn`, `TurnIsEnding`, `DoingEndOfTurnActions`, `WaitingForTurnBanner`) and both players' health, hand and row;
+  - the bot's last 8 actions and the last 20 console lines;
+  - a screenshot (`Claude/Soak/stall_N_time.png`).
+  - Then the bot restarts two frames later.
+- **Open lead (2026-11-30):** one stall in a Delphi fight. It was the human's turn with nothing queued, but `View.IsInteractible` was false. Suspect: the end-turn chain (`TryEndTurnAction` sets `DoingEndOfTurnActions`; `StartEndTurnAnimation` sets `TurnIsEnding`; the next turn banner clears both). If that animation is lost, the turn never passes. Not reproduced yet.
+- **Shortcut gotcha:** calling `StartGame` or encounter starters straight after `RestartGame` runs on a half-initialised controller (no `ProgressionHandler`), so the shop shows an empty sky. Go through `OnNewRun` → starter bundle `Continue` → Styx select `Continue` as the bot does.
 - **Speed:** timeScale 8 is fine. AI planning runs on real time (5 s cap). The card flares run on unscaled time.
 - **Gaps (not exercised):** ritual swaps on the reward screen (drag and drop), choosing Styx rituals, Styx trinket picks at run start, the tutorial, pause/options, the Library/Compendium.
 - **First catch (2026-11-30):** `EverDeeperTrinketEffectDef.DeepCopy` cast to the wrong class. Every AI plan threw, so the Labyrinth enemy passed every turn once Ever Deeper was in play. Run `Assets/Scripts`-wide checks for `(OtherClass)MemberwiseClone()` when adding effects (a quick regex finds them).
