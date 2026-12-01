@@ -154,6 +154,7 @@ public class GoldenHind : Follower
 {
     public GoldenHind() : base()
     {
+        OverrideName = "Golden Hind";
         Costs = new Dictionary<OfferingType, int>()
         {
             { OfferingType.Gold, 3},
@@ -196,6 +197,7 @@ public class NemeanLion : Follower
 {
     public NemeanLion() : base()
     {
+        OverrideName = "Nemean Lion";
         Costs = new Dictionary<OfferingType, int>()
         {
             { OfferingType.Gold, 3},
@@ -725,6 +727,7 @@ public class TrojanHorse : Follower
 {
     public TrojanHorse() : base()
     {
+        OverrideName = "Trojan Horse";
         Costs = new Dictionary<OfferingType, int>()
         {
             { OfferingType.Gold, 1},
@@ -1041,6 +1044,7 @@ public class OracleOfDelphi : Follower
 {
     public OracleOfDelphi() : base()
     {
+        OverrideName = "Oracle of Delphi";
         Costs = new Dictionary<OfferingType, int>()
         {
             { OfferingType.Gold, 2},
@@ -3134,6 +3138,7 @@ public class FirstFlame : Spell
 
     public FirstFlame()
     {
+        OverrideName = "First Flame";
         Costs = new Dictionary<OfferingType, int>()
         {
             { OfferingType.Gold, 0},
@@ -3743,6 +3748,7 @@ public class HarpeOfPerseus : Spell
 
     public HarpeOfPerseus()
     {
+        OverrideName = "Harpe of Perseus";
         Costs = new Dictionary<OfferingType, int>()
         {
             { OfferingType.Gold, 1},
@@ -3834,6 +3840,7 @@ public class StygianPact : Spell
 
     public StygianPact()
     {
+        OverrideName = "Stygian Pact";
         Costs = new Dictionary<OfferingType, int>()
         {
             { OfferingType.Gold, 1},
@@ -4068,6 +4075,7 @@ public class LastingGift : Spell
 
     public LastingGift()
     {
+        OverrideName = "Lasting Gift";
         Costs = new Dictionary<OfferingType, int>()
         {
             { OfferingType.Gold, 0},
@@ -4107,6 +4115,7 @@ public class RiverStyx : Spell
 {
     public RiverStyx()
     {
+        OverrideName = "River Styx";
         Costs = new Dictionary<OfferingType, int>()
         {
             { OfferingType.Gold, 2},
@@ -4394,7 +4403,7 @@ public class PriceOfProfit : Spell
             { OfferingType.Scroll, 0},
         };
 
-        OverrideName = "Price Of Profit";
+        OverrideName = "Price of Profit";
         Text = "Sacrifice a Follower to Gain 1 Gold";
         HasTargets = true;
     }

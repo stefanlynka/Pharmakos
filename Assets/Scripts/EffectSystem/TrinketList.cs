@@ -1281,7 +1281,7 @@ public class EverDeeperTrinket : Trinket<EverDeeperTrinketEffectDef>
 {
     public EverDeeperTrinket()
     {
-        Name = "Twisting Corridors Buff";
+        Name = "Ever Deeper";
         Description = "Your Corridors can summon larger monsters";
     }
 }
@@ -1427,8 +1427,8 @@ public class TheEndlessWallTrinket : Trinket<TheEndlessWallTrinketEffectDef>
 {
     public TheEndlessWallTrinket()
     {
-        Name = "Twisting Corridors";
-        Description = "At the end of your turn, summon a Corridor";
+        Name = "The Endless Wall";
+        Description = "At the end of your turn, summon a Wall of Troy";
     }
 }
 public class TheEndlessWallTrinketEffectDef : TrinketPlayerEffect
