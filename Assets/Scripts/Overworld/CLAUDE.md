@@ -10,6 +10,19 @@
 - While it's open, `Controller.Update` skips player updates and `AnimationUpdate`, so combat and queued transitions are frozen until it closes. Direct-mouse code (`MenuSelectionHandler`, `ViewBuff`, `OfferingLabel`) checks `OverworldMapView.BlocksGameInput`; new direct-mouse code on screens that show the Map button should too.
 - Escape closes it (after Status/deck viewers). If something enters/exits the overworld screen for real while it's open, `OverworldScreen` closes the view and calls `OverworldMapView.NotifyClosedExternally`.
 
+## Hex meshes
+
+- `Resources/Overworld/Hexes/Meshes/*.fbx` (one per node type, loaded by name in `OverworldMapNode.ApplyEncounter`) are low-poly versions of the Meshy hexes. They were ~380K triangles each (Event ~709K) and the map drew ~80M triangles a frame; now they're 15–68K and the map draws ~10M.
+- **Built by `Tools/Blender/hex_lowpoly.py`** (usage in its header), from the originals in git history before the commit that added it. How it works:
+  - It keeps one connected mesh (so no cracks) and preserves the emblem slots and the body under them.
+  - It collapses the rest of the body to ~15K triangles.
+  - It copies custom normals back from the original (`NEAREST_POLYNOR`; Event uses `POLYINTERP_NEAREST` with its eye thinned to 50%).
+- **Gotchas found the hard way:**
+  - Unity reads Blender's FBX mirrored on Z compared to Meshy's (the script mirrors the source first).
+  - The FBX must keep the original object names (`Combat`, `Temple`, `Market`, `Boss`, `None` for Styx and None, `EventHex`) so the sub-asset fileIDs, and the Node prefab's and scene's references, stay valid.
+  - Blender's collapse decimation keeps a vertex group's verts only when the group is **inverted**.
+  - Replace the `.fbx` in place and keep its `.meta`.
+
 ## Encounter layout
 
 - `OverworldMapNode.AssignEncountersByFloorRules` decides each floor's mix (shops on R=0/4/7, temples, events, the rest combat). Node encounters are saved per node in `RunSaveData.nodes`, so changing these rules doesn't alter existing saves.
