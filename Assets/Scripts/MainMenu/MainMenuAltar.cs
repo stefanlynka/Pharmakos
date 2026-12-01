@@ -49,6 +49,9 @@ public class MainMenuAltar : MonoBehaviour
     [Tooltip("Cards deal in from this far below their place, one after another.")]
     public float DealDrop = 10f;
     public float DealStagger = 0.08f;
+    [Tooltip("Played when the pointer moves onto a card (the same Bump combat plays on a legal target).")]
+    public AudioClip HoverSound;
+    [Range(0f, 1f)] public float HoverVolume = 1f;
 
     [Header("Dragging")]
     [Tooltip("Height above the altar's top face a dragged card travels at.")]
@@ -248,7 +251,9 @@ public class MainMenuAltar : MonoBehaviour
         bool overUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
         if (held == null)
         {
+            Slot previous = hovered;
             hovered = overUI ? null : CardUnderPointer();
+            if (hovered != null && hovered != previous) PlayHoverSound();
             if (hovered != null && PointerDown)
             {
                 held = hovered;
@@ -598,6 +603,12 @@ public class MainMenuAltar : MonoBehaviour
 
     static float EaseOutCubic(float x) { float r = 1f - x; return 1f - r * r * r; }
     static float EaseInQuad(float x) { return x * x; }
+
+    void PlayHoverSound()
+    {
+        if (HoverSound != null && View.Instance != null && View.Instance.AudioHandler != null)
+            View.Instance.AudioHandler.PlayHover(HoverSound, HoverVolume);
+    }
 
     static void PlaySound(AudioHandler.SoundEffectType type)
     {

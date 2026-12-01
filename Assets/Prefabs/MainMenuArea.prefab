@@ -15620,6 +15620,8 @@ MonoBehaviour:
   MoveSmoothing: 12
   DealDrop: 10
   DealStagger: 0.08
+  HoverSound: {fileID: 8300000, guid: 9d2dffff98b792e4ab3175c9e042b599, type: 3}
+  HoverVolume: 1
   DragHeight: 2.2
   DragThreshold: 10
   LayDownRange: {x: 0.2, y: 0.42}
