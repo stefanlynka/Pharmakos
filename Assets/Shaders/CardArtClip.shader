@@ -72,6 +72,28 @@ Shader "Pharmakos/CardArtClip"
                 float4 _CornerCutouts1;
             CBUFFER_END
 
+            // Art grade prototype (globals, all 0 unless set with Shader.SetGlobal*, so the art is untouched by default).
+            half _ArtGradeStrength;   // 0 = original art, 1 = fully graded
+            half _ArtGradeSaturation; // saturation multiplier at full strength (e.g. 0.7)
+            half4 _ArtGradeTint;      // warm multiply at full strength (rgb, linear)
+            half4 _ArtGradeShadow;    // colour the blacks lift toward (rgb, linear), e.g. Kiln Black
+            half _ArtGradeShoulder;   // highlight compression, darkens brights more than darks (0 = none)
+            half _ArtGradeVignette;   // edge darkening inside the art rect (0 = none)
+
+            half3 ApplyArtGrade(half3 rgb, float2 uv, float4 rect)
+            {
+                half3 g = rgb;
+                half lum = dot(g, half3(0.2126h, 0.7152h, 0.0722h));
+                g = lerp(lum.xxx, g, _ArtGradeSaturation);
+                g *= _ArtGradeTint.rgb;
+                g = g / (1.0h + _ArtGradeShoulder * g);
+                g = _ArtGradeShadow.rgb + g * (1.0h - _ArtGradeShadow.rgb);
+                float2 local = (uv - rect.xy) / max(rect.zw - rect.xy, 1e-5) - 0.5;
+                half edge = length(local * float2(1.0, 0.85)) * 1.414h;
+                g *= 1.0h - _ArtGradeVignette * smoothstep(0.45h, 1.05h, edge);
+                return lerp(rgb, g, saturate(_ArtGradeStrength));
+            }
+
             float RoundedBoxSDF(float2 p, float2 halfSize, half radius, float2 metricScale)
             {
                 float2 pScaled = p * metricScale;
@@ -163,6 +185,7 @@ Shader "Pharmakos/CardArtClip"
                 half4 texColor = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv) * input.color;
                 half clipMask = ArtClipMask(input.uv, _ArtClipRect, _CornerRadius, _CornerCutouts0, _CornerCutouts1);
                 clip(texColor.a * clipMask - 0.001);
+                texColor.rgb = ApplyArtGrade(texColor.rgb, input.uv, _ArtClipRect);
 
                 Light mainLight = GetMainLight();
                 half lightStrength = saturate(dot(mainLight.color, half3(0.299h, 0.587h, 0.114h)));
