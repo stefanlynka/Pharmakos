@@ -445,7 +445,8 @@ public class OverworldMapController : MonoBehaviour
     {
         var cam = GetOverworldCamera();
         OverworldMapNode newHover = null;
-        if (cam != null && !ContentScrollView.BlocksGameInput && !CompendiumScreen.BlocksGameInput && !TutorialPresenter.BlocksGameInput)
+        // HoverGate: nothing while the screen is changing, paused, under a full-screen view or under UI.
+        if (cam != null && HoverGate.CanHoverWorld)
         {
             var ray = cam.ScreenPointToRay(Input.mousePosition);
             if (Physics.Raycast(ray, out var hit, 1000f))
@@ -545,7 +546,8 @@ public class OverworldMapController : MonoBehaviour
 
         UpdateAccessibleHexHover();
 
-        if (Input.GetMouseButtonDown(0) && !InputGuard.IsBlocked && !ContentScrollView.BlocksGameInput && !CompendiumScreen.BlocksGameInput && !TutorialPresenter.BlocksGameInput)
+        // Clicks follow hover: a press on the pause menu or a button over a node must not enter it.
+        if (Input.GetMouseButtonDown(0) && !InputGuard.IsBlocked && HoverGate.CanHoverWorld)
         {
             OverworldMapNode node = GetNodeUnderMouse();
             if (node != null && CanMoveTo(node))
