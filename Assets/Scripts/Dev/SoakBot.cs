@@ -23,6 +23,7 @@ public class SoakBot : MonoBehaviour
     const float StallSeconds = 45f;     // real seconds without progress before a stall is logged
     const float ReportInterval = 30f;
 
+    const int MaxTurnsPerFight = 20;    // the bot's own turns before it ends a fight with a Dev Kill
     const int ImmortalFloor = 200;      // human health restored to this at the start of their turn once below half, when immortal
 
     int targetRuns;
@@ -38,6 +39,7 @@ public class SoakBot : MonoBehaviour
     readonly Dictionary<string, int> screenVisits = new Dictionary<string, int>();
     readonly Dictionary<string, ErrorEntry> errors = new Dictionary<string, ErrorEntry>();
     readonly List<string> stallLog = new List<string>();
+    readonly List<string> forcedLog = new List<string>();
     readonly List<float> aiTimes = new List<float>();
     int aiTimeouts, aiGreedyFallbacks;
     readonly object logLock = new object();
@@ -49,6 +51,8 @@ public class SoakBot : MonoBehaviour
     bool inFight;
     string fightEnemy = "";
     int discardsThisTurn;
+    int botTurnsThisFight, nextForceTurn, fightsForced;
+    bool devKillQueued;
     int lastTurnSeen = -1;
     bool finished;
 
@@ -250,6 +254,9 @@ public class SoakBot : MonoBehaviour
             // StartGame marks the screen Game for a moment on its way to the map; that isn't a fight.
             inFight = fightEnemy != "None";
             lastTurnSeen = -1;
+            botTurnsThisFight = 0;
+            nextForceTurn = 0;
+            devKillQueued = false;
         }
 
         if (to == "GameOver") runsLost++;
@@ -376,6 +383,7 @@ public class SoakBot : MonoBehaviour
         {
             lastTurnSeen = human.TurnNumber;
             discardsThisTurn = 0;
+            botTurnsThisFight++;
 
             // Random play loses early; immortal keeps the run going so later floors, bosses and screens get covered.
             if (immortal && human.Health < ImmortalFloor / 2)
@@ -384,6 +392,26 @@ public class SoakBot : MonoBehaviour
                 View.Instance.GetViewPlayer(human)?.SetHealth(human.Health);
                 healthTopUps++;
             }
+        }
+
+        // A fight still going after MaxTurnsPerFight of the bot's turns is ended with a Dev Kill on the enemy (a real
+        // spell, so the normal victory path runs). Immortal random play can otherwise stall a run for ever.
+        // The enemy is dropped to 1 health first so the kill can't fall short, and it's retried every 3 turns.
+        if (botTurnsThisFight >= MaxTurnsPerFight && c.Player2 != null && botTurnsThisFight >= nextForceTurn)
+        {
+            nextForceTurn = botTurnsThisFight + 3;
+            if (!devKillQueued) fightsForced++;
+            devKillQueued = true;
+            string note = $"{fightEnemy}: ended after {botTurnsThisFight} bot turns, enemy health was {c.Player2.Health}, enemy row {c.Player2.BattleRow.Followers.Count}";
+            forcedLog.Add(note);
+            Debug.Log("SoakBot: " + note);
+            c.Player2.Health = 1;
+            DevKill kill = new DevKill();
+            kill.Init(human);
+            human.Hand.Add(kill);
+            decisions++;
+            human.TryPlaySpell(kill, c.Player2);
+            return true;
         }
 
         List<PlayerDecision> options = HumanOptions(human, c.Player2, out List<PlayerDecision> faceAttacks);
@@ -580,7 +608,7 @@ public class SoakBot : MonoBehaviour
         sb.AppendLine();
         sb.AppendLine($"Started {startedAt:yyyy-MM-dd HH:mm}, ran {elapsed.TotalMinutes:F1} min at timeScale {timeScale}, seed {seed}.");
         sb.AppendLine($"Runs started {runsStarted}/{targetRuns}, won {runsWon}, lost {runsLost}, stalls {stalls}.");
-        sb.AppendLine($"Fights won {fightsWon}, lost {fightsLost}. Bot decisions {decisions} (failed {decisionFailures}).");
+        sb.AppendLine($"Fights won {fightsWon} ({fightsForced} ended by Dev Kill after {MaxTurnsPerFight} turns), lost {fightsLost}. Bot decisions {decisions} (failed {decisionFailures}).");
         sb.AppendLine(immortal ? $"Immortal: human topped up to {ImmortalFloor} health {healthTopUps} times (results show coverage, not difficulty)." : "Immortal off.");
 
         lock (logLock)
@@ -611,6 +639,10 @@ public class SoakBot : MonoBehaviour
         sb.AppendLine();
         sb.AppendLine($"## Stalls ({stallLog.Count})");
         foreach (string s in stallLog) sb.AppendLine("- " + s);
+
+        sb.AppendLine();
+        sb.AppendLine($"## Fights ended by Dev Kill ({forcedLog.Count})");
+        foreach (string s in forcedLog) sb.AppendLine("- " + s);
 
         sb.AppendLine();
         sb.AppendLine("## Fights by enemy (won / lost / avg enemy turns)");
