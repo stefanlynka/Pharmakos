@@ -105,6 +105,16 @@ public class AudioHandler : MonoBehaviour
     [Tooltip("Thunder on every lightning strike (Lightning spell, Zeus's invocation; LightningStrikes). Board group. Clip: Audio/SFX/Thunder.")]
     [Range(0f, 2f)] public float ThunderVolume = 0.3f;
 
+    [Header("Hover Tick")]
+    [Tooltip("The Bump on hovering a legal target or a main-menu card (PlayHover). Seconds a new tick must wait after the last; "
+        + "quicker ones are skipped, so sweeping across cards can't machine-gun it.")]
+    public float HoverMinInterval = 0.07f;
+    [Tooltip("A tick within this many seconds of the last one plays at HoverRepeatVolume.")]
+    public float HoverRepeatWindow = 0.25f;
+    [Range(0f, 1f)] public float HoverRepeatVolume = 0.55f;
+    [Tooltip("Seconds an older tick fades out over when its voice is reused (a hard stop mid-waveform pops).")]
+    public float HoverFadeOut = 0.03f;
+
     [Header("Cues")]
     [Tooltip("Triggered abilities, trinkets and ritual buffs (CuePlayer). Still scaled by the SFX slider. Clips: Audio/SFX/Cues, rendered by Tools/Audio/build_cue_sounds.py.")]
     [Range(0f, 2f)] public float CueVolume = 0.4f;
@@ -511,6 +521,7 @@ public class AudioHandler : MonoBehaviour
         UpdateMusicFade();
         UpdateMusicHandover();
         UpdateRumbleFade();
+        UpdateHoverFades();
         UpdateRitualFlame();
 
         if (offeringCollectQueue.Count == 0)
@@ -820,30 +831,72 @@ public class AudioHandler : MonoBehaviour
             SoundEffectSource.PlayOneShot(clip, volumeScale);
     }
 
-    AudioSource hoverSource;
+    const int HoverVoiceCount = 2;
+    readonly AudioSource[] hoverVoices = new AudioSource[HoverVoiceCount];
+    readonly float[] hoverFadeRate = new float[HoverVoiceCount];
+    int nextHoverVoice;
+    float lastHoverTime = -1f;
 
     /// <summary>
-    /// UI hover ticks (the legal-target Bump) on a voice of their own: a new one restarts it instead of stacking,
-    /// so sweeping the cursor across a row of targets can't pile copies up and clip (four in phase = +12 dB).
+    /// UI hover ticks (the legal-target Bump, main-menu cards) on two voices of their own. A new tick lets the last
+    /// one ring out (cutting it mid-waveform popped), ticks closer than HoverMinInterval are skipped and quick repeats
+    /// play quieter, so sweeping the cursor back and forth can't pile copies up into a loud clicking buzz.
     /// </summary>
     public void PlayHover(AudioClip clip, float volumeScale = 1f)
     {
         if (clip == null)
             return;
 
-        if (hoverSource == null)
+        float now = Time.unscaledTime;
+        float sinceLast = lastHoverTime < 0f ? float.MaxValue : now - lastHoverTime;
+        if (sinceLast < HoverMinInterval)
+            return;
+        lastHoverTime = now;
+
+        if (sinceLast < HoverRepeatWindow)
+            volumeScale *= HoverRepeatVolume;
+
+        int index = nextHoverVoice;
+        nextHoverVoice = (nextHoverVoice + 1) % HoverVoiceCount;
+        AudioSource voice = hoverVoices[index];
+        if (voice == null)
         {
-            hoverSource = gameObject.AddComponent<AudioSource>();
-            hoverSource.playOnAwake = false;
-            hoverSource.spatialBlend = 0f;
-            hoverSource.loop = false;
-            hoverSource.outputAudioMixerGroup = BoardGroup;
+            voice = gameObject.AddComponent<AudioSource>();
+            voice.playOnAwake = false;
+            voice.spatialBlend = 0f;
+            voice.loop = false;
+            voice.outputAudioMixerGroup = BoardGroup;
+            hoverVoices[index] = voice;
         }
 
-        hoverSource.Stop();
-        hoverSource.clip = clip;
-        hoverSource.volume = Mathf.Clamp01(volumeScale);
-        hoverSource.Play();
+        // The other voice (the previous tick) fades out under this one instead of stopping dead.
+        int other = (index + 1) % HoverVoiceCount;
+        if (hoverVoices[other] != null && hoverVoices[other].isPlaying)
+            hoverFadeRate[other] = hoverVoices[other].volume / Mathf.Max(0.001f, HoverFadeOut);
+
+        // This voice began fading when the last tick started (HoverFadeOut < HoverMinInterval), so it is silent by now.
+        voice.Stop();
+        hoverFadeRate[index] = 0f;
+        voice.clip = clip;
+        voice.volume = Mathf.Clamp01(volumeScale);
+        voice.Play();
+    }
+
+    void UpdateHoverFades()
+    {
+        float dt = Time.unscaledDeltaTime;
+        for (int i = 0; i < HoverVoiceCount; i++)
+        {
+            AudioSource voice = hoverVoices[i];
+            if (voice == null || hoverFadeRate[i] <= 0f)
+                continue;
+            voice.volume = Mathf.Max(0f, voice.volume - hoverFadeRate[i] * dt);
+            if (voice.volume <= 0f)
+            {
+                voice.Stop();
+                hoverFadeRate[i] = 0f;
+            }
+        }
     }
 
     /// <summary>
