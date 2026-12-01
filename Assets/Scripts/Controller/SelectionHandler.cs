@@ -45,11 +45,20 @@ public class SelectionHandler
 
     public void UpdateSelections()
     {
-        if (Controller.Instance.GamePaused) return;
-        if (ContentScrollView.BlocksGameInput || CompendiumScreen.BlocksGameInput || TutorialPresenter.BlocksGameInput) return;
+        // A full-screen view over the board freezes it: no hover (a stale one would keep its popup up) and no clicks.
+        if (Controller.Instance.GamePaused
+            || ContentScrollView.BlocksGameInput || CompendiumScreen.BlocksGameInput || TutorialPresenter.BlocksGameInput)
+        {
+            CurrentHover = null;
+            return;
+        }
         if (GetSelectionCamera() == null) return;
 
         UpdateTargetUnderMouse();
+        // Nothing under a cover (the fight-intro darkness, a screen change) or under UI is hovered, so a press
+        // there can't reach the card behind it either. Releases still go through, so a held card always resolves.
+        if (!HoverGate.CanHoverWorld)
+            CurrentHover = null;
         HandleMouseInputs();
     }
 

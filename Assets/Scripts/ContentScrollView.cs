@@ -676,10 +676,12 @@ public class ContentScrollView : MonoBehaviour
             DismissHoverPopups();
     }
 
-    static void DismissHoverPopups()
+    // Popups for whatever was hovered under this view go for good; they would otherwise block this view's own
+    // popups (PopupScreenHandler holds the popup layer back while any popup's target is covered).
+    void DismissHoverPopups()
     {
-        PopupScreenHandler.Instance?.HideTextPopup();
-        PopupHandler.ClearAll();
+        HidePlayHistoryPopups();
+        PopupScreenHandler.Instance?.HideAllPopups();
     }
 
     void AutoResolveReferences()
@@ -992,6 +994,7 @@ public class ContentScrollView : MonoBehaviour
             _popupAnchor.transform.SetParent(transform, false);
         }
         _popupAnchor.ScreenRect = BoundsToScreenRect(bounds, view);
+        _popupAnchor.Surface = view;
         Transform anchor = _popupAnchor.transform;
 
         switch (subject)
@@ -1052,6 +1055,7 @@ public class ContentScrollView : MonoBehaviour
             _popupAnchor.transform.SetParent(transform, false);
         }
         _popupAnchor.ScreenRect = BoundsToScreenRect(bounds, _mainSection.ScrollRegion);
+        _popupAnchor.Surface = _mainSection.ScrollRegion;
         Transform anchor = _popupAnchor.transform;
         PopupScreenHandler.Instance.ShowHandKeywordReminders(follower, anchor, PopupSlot.One);
         PopupScreenHandler.Instance.ShowFollowerReferencedCard(follower, anchor, PopupSlot.One);

@@ -23,15 +23,20 @@ public static class InputGuard
     static float transitionSafetyUntil;
     static GameObject blocker;
 
-    public static bool IsBlocked
+    public static bool IsBlocked => Time.unscaledTime < blockedUntil || IsTransitioning;
+
+    /// <summary>
+    /// True while a screen change holds the lock: from the moment it is requested until the new screen
+    /// is fully revealed. Hover popups and world hover also stay off for this whole time (see HoverGate).
+    /// </summary>
+    public static bool IsTransitioning
     {
         get
         {
-            float now = Time.unscaledTime;
-            if (transitionDepth > 0 && now >= transitionSafetyUntil)
+            if (transitionDepth > 0 && Time.unscaledTime >= transitionSafetyUntil)
                 transitionDepth = 0; // a transition never reported its end; release
 
-            return now < blockedUntil || transitionDepth > 0;
+            return transitionDepth > 0;
         }
     }
 
@@ -47,6 +52,16 @@ public static class InputGuard
         transitionDepth++;
         transitionSafetyUntil = Time.unscaledTime + TransitionSafetyCap;
         EnsureBlocker();
+    }
+
+    /// <summary>
+    /// Restarts the safety cap. A transition can wait in the animation queue before it plays, so it
+    /// refreshes the cap when it starts and at each phase rather than relying on the time it was requested.
+    /// </summary>
+    public static void RefreshTransition()
+    {
+        if (transitionDepth > 0)
+            transitionSafetyUntil = Time.unscaledTime + TransitionSafetyCap;
     }
 
     public static void EndTransition()

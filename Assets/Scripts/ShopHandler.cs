@@ -426,6 +426,9 @@ public class ShopHandler : MonoBehaviour
 
     ViewBuff GetHoveredTrinket()
     {
+        if (!HoverGate.CanHoverWorld)
+            return null;
+
         Camera camera = ShopCamera;
         if (camera == null && MenuSelectionHandler.Instance != null)
             camera = MenuSelectionHandler.Instance.GetSelectionCamera();

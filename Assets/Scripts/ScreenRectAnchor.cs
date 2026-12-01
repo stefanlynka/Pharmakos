@@ -8,4 +8,10 @@ using UnityEngine;
 public class ScreenRectAnchor : MonoBehaviour
 {
     public Rect ScreenRect;
+
+    /// <summary>
+    /// The UI the anchored item is drawn on (e.g. the RawImage view). The anchor itself may live outside any canvas,
+    /// so <see cref="HoverGate"/> uses this to tell which screen it belongs to and whether something covers it.
+    /// </summary>
+    public RectTransform Surface;
 }

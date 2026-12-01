@@ -24,27 +24,49 @@ public class Screen : MonoBehaviour
 
     /// <summary>True while the screen is entered but hidden under the map view.</summary>
     public bool IsSuppressed => suppressed;
-    public static float ScreenChangeDuration =>
-        screenChangeDurationOverride > 0f ? screenChangeDurationOverride : screenChangeDuration;
-    private const float screenChangeDuration = 0.6f;
-    static float screenChangeDurationOverride = -1f;
+    /// <summary>How long a screen takes to fade in or out, and the default for the fade through black.</summary>
+    public static float ScreenChangeDuration => DefaultFadeDuration;
+    public const float DefaultFadeDuration = 0.6f;
 
-    public static void SetScreenChangeDurationOverride(float duration)
+    // Length of the fade in progress. Back to the default once that fade lands (see SetFadeDuration).
+    private float fadeDuration = DefaultFadeDuration;
+
+    /// <summary>The alpha the screen's UI is fading towards.</summary>
+    public float TargetAlpha => active && !suppressed ? 1f : 0f;
+
+    /// <summary>True while the UI is still fading towards <see cref="TargetAlpha"/>.</summary>
+    public bool IsFading => UIHolder != null && !Mathf.Approximately(UIHolder.alpha, TargetAlpha);
+
+    /// <summary>
+    /// Sets how long the next (or current) fade of this screen takes. It applies to that one fade only:
+    /// when the UI reaches its target the duration goes back to <see cref="DefaultFadeDuration"/>.
+    /// </summary>
+    public void SetFadeDuration(float seconds)
     {
-        screenChangeDurationOverride = duration;
+        fadeDuration = seconds > 0f ? seconds : DefaultFadeDuration;
     }
 
-    public static void ClearScreenChangeDurationOverride()
+    /// <summary>Ends any fade in progress by jumping straight to the target alpha.</summary>
+    public void SnapFade()
     {
-        screenChangeDurationOverride = -1f;
+        if (UIHolder == null) return;
+        UIHolder.alpha = TargetAlpha;
+        fadeDuration = DefaultFadeDuration;
     }
-
 
     protected virtual void Update()
     {
-        bool visible = active && !suppressed;
-        if (visible && UIHolder.alpha < 1) UIHolder.alpha += Time.deltaTime / ScreenChangeDuration;
-        else if (!visible && UIHolder.alpha > 0) UIHolder.alpha -= Time.deltaTime / ScreenChangeDuration;
+        if (UIHolder == null) return;
+
+        float target = TargetAlpha;
+        if (Mathf.Approximately(UIHolder.alpha, target)) return;
+
+        UIHolder.alpha = Mathf.MoveTowards(UIHolder.alpha, target, Time.deltaTime / Mathf.Max(0.01f, fadeDuration));
+        if (Mathf.Approximately(UIHolder.alpha, target))
+        {
+            UIHolder.alpha = target;
+            fadeDuration = DefaultFadeDuration;
+        }
     }
 
     public virtual void Enter(bool instant = false)

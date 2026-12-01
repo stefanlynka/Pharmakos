@@ -49,7 +49,9 @@ All gameplay code is in `Assets/Scripts` (default `Assembly-CSharp`, no asmdefs,
 
 **Determinism.** Use the seeded `CustomRandom` (`GameState.RNG`, `Controller.MetaRNG`) for anything gameplay-affecting so seeds and saves reproduce.
 
-**Click protection.** `Utility/InputGuard` blocks clicks while a `ScreenTransitionAnimation` is in flight (from construction until the new screen is revealed, with a 5 s safety cap) and for 0.35 s after any button click (via `ButtonFeedback`). UI is blocked automatically by an invisible top-most overlay; any code that reads the mouse directly (`Input.GetMouseButtonDown` + raycasts) must check `InputGuard.IsBlocked` before acting on a press.
+**Click protection.** `Utility/InputGuard` blocks clicks while a `ScreenTransitionAnimation` is in flight (from construction until the new screen is fully revealed, with a 5 s safety cap refreshed at each phase) and for 0.35 s after any button click (via `ButtonFeedback`). UI is blocked automatically by an invisible top-most overlay; any code that reads the mouse directly (`Input.GetMouseButtonDown` + raycasts) must check `InputGuard.IsBlocked` before acting on a press.
+
+**Hover protection.** Physics hover ignores whatever is drawn on top, so `Utility/HoverGate` is the one place that decides whether something may be hovered: never during a screen change; for 3D things not while the board is darkened (fight intro), the game is paused, a full-screen view is open (deck viewers, compendium, map view, tutorial cover) or the pointer is over UI; for UI things only when the topmost UI under the pointer is in their own screen. `PopupScreenHandler` checks it every frame for everything its popups hang from (so new hover code needs nothing extra to stay hidden under covers), and `SelectionHandler` / `MenuSelectionHandler` clear `CurrentHover` when `HoverGate.CanHoverWorld` is false. Code with its own raycast hover (like the shop's trinket highlight) should check `CanHoverWorld` too. Screen changes themselves are described in `Assets/Scripts/Screens/CLAUDE.md`.
 
 ## Adding content (usually done by the developer; here for reference)
 

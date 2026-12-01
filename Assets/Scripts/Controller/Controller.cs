@@ -740,7 +740,6 @@ public class Controller : MonoBehaviour
                     ShowStatusButton();
                     EventHandler.BeginRandomEvent(() => StartNextLevel());
                 }, () => {}, FadeOverworldLegendOut);
-                transitionAnimation.FadeInDuration = EventHandler.FadeInDuration;
                 View.Instance.AnimationHandler.AddAnimationActionToQueue(transitionAnimation);
             }
             else

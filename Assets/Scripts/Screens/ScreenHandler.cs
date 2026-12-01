@@ -28,6 +28,7 @@ public class ScreenHandler : MonoBehaviour
         }
 
         RegisterUnlistedSceneScreens();
+        KeepFadeCoverOnTop();
         SetupAll();
         HideAll(true);
         EnablePersistentScreens(true);
@@ -48,6 +49,33 @@ public class ScreenHandler : MonoBehaviour
         {
             if (!Screens.Contains(screen))
                 Screens.Add(screen);
+        }
+    }
+
+    /// <summary>
+    /// The Blank screen is the fade-through-black cover, so it has to draw over every other screen on its
+    /// canvas (shop, temple, rewards, popups...). Otherwise those screens sit on top of the black during a
+    /// screen change and pop in or linger. Moving Blank to the bottom of its parent in the scene makes
+    /// this a no-op at startup; screen changes call it again in case a screen moved itself to the front
+    /// (the Library does when it opens).
+    /// </summary>
+    public void KeepFadeCoverOnTop()
+    {
+        if (TryGetScreen(ScreenName.Blank, out Screen blank) && blank != null)
+            blank.transform.SetAsLastSibling();
+    }
+
+    /// <summary>
+    /// Ends every screen fade in progress (except <paramref name="except"/>). Used at the midpoint of a
+    /// screen change: everything under the black settles at once, so nothing is still half-faded when the
+    /// cover lifts.
+    /// </summary>
+    public void SnapFades(Screen except = null)
+    {
+        foreach (Screen screen in Screens)
+        {
+            if (screen != null && screen != except)
+                screen.SnapFade();
         }
     }
 

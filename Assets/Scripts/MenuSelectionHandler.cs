@@ -68,12 +68,8 @@ public class MenuSelectionHandler : MonoBehaviour
     {
         if (!IsActive) return;
         if ((Controller.Instance != null && Controller.Instance.GamePaused)
-            || ContentScrollView.BlocksGameInput || CompendiumScreen.BlocksGameInput || TutorialPresenter.BlocksGameInput)
-        {
-            HideCardPopups();
-            return;
-        }
-        if (OverworldMapView.BlocksGameInput)
+            || ContentScrollView.BlocksGameInput || CompendiumScreen.BlocksGameInput || TutorialPresenter.BlocksGameInput
+            || OverworldMapView.BlocksGameInput)
         {
             CurrentHover = null;
             HideCardPopups();
@@ -82,6 +78,9 @@ public class MenuSelectionHandler : MonoBehaviour
         if (GetSelectionCamera() == null) return;
 
         UpdateTargetUnderMouse();
+        // Nothing under a screen change or under UI is hovered (or clicked through).
+        if (!HoverGate.CanHoverWorld)
+            CurrentHover = null;
         UpdateCardPopups();
         HandleMouseInputs();
     }

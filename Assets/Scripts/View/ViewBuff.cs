@@ -79,8 +79,9 @@ public class ViewBuff : MonoBehaviour
 
     void OnMouseEnter()
     {
-        // Full-screen viewers (status, deck) sit over the shop's trinkets; their popups would show through.
-        if (summaryForced || OverworldMapView.BlocksGameInput || ContentScrollView.BlocksGameInput || CompendiumScreen.BlocksGameInput)
+        // Physics hover ignores whatever screen is on top; PopupScreenHandler keeps the popup hidden while
+        // this trinket is covered (HoverGate) and shows it if the pointer is still here when the cover goes.
+        if (summaryForced)
             return;
 
         ShowHoverSummary();
@@ -121,7 +122,7 @@ public class ViewBuff : MonoBehaviour
 
     private void OnMouseDown()
     {
-        if (OverworldMapView.BlocksGameInput || ContentScrollView.BlocksGameInput || CompendiumScreen.BlocksGameInput)
+        if (!HoverGate.CanHoverWorld || InputGuard.IsBlocked)
             return;
 
         if (OnClick != null)

@@ -1,18 +1,33 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
 
+/// <summary>
+/// The fade through black between screens. Every screen change goes through this, in three phases:
+/// <list type="number">
+/// <item><b>Cover</b>: the Blank screen fades in over everything (<see cref="FadeOutDuration"/>).</item>
+/// <item><b>Swap</b>: under full black, <c>halfwayAction</c> switches screens, then every screen fade still in
+/// progress is snapped to its end so nothing is half-faded when the cover lifts. Held for
+/// <see cref="HalfwayPauseDuration"/>.</item>
+/// <item><b>Reveal</b>: the Blank fades out (<see cref="FadeInDuration"/>).</item>
+/// </list>
+/// From construction (it may wait in the animation queue) until the reveal ends, <see cref="InputGuard"/> blocks
+/// clicks and <see cref="HoverGate"/> keeps hover popups off.
+/// </summary>
 public class ScreenTransitionAnimation : AnimationAction
 {
-    // private float fadeDuration = 0.8f;
     public const float HalfwayPauseDuration = 0.25f;
+
+    /// <summary>How long the cover takes to fade in. Defaults to <see cref="Screen.ScreenChangeDuration"/>.</summary>
     public float FadeOutDuration = -1f;
+    /// <summary>How long the cover takes to lift. Defaults to <see cref="Screen.ScreenChangeDuration"/>.</summary>
     public float FadeInDuration = -1f;
-    private Action halfwayAction;
-    private Action onFinishAction;
-    private Action onStartAction;
+
+    private readonly Action halfwayAction;
+    private readonly Action onFinishAction;
+    private readonly Action onStartAction;
+    private bool holdingInputLock;
+    private Screen cover;
+
     public ScreenTransitionAnimation(GameAction gameAction, Action halfwayAction = null, Action onFinishAction = null, Action onStartAction = null) : base(gameAction)
     {
         this.halfwayAction = halfwayAction;
@@ -25,7 +40,68 @@ public class ScreenTransitionAnimation : AnimationAction
         holdingInputLock = true;
     }
 
-    private bool holdingInputLock;
+    public override void Play(Action onFinish = null)
+    {
+        base.Play(onFinish);
+        InputGuard.RefreshTransition();
+
+        if (FadeOutDuration <= 0f) FadeOutDuration = Screen.ScreenChangeDuration;
+        if (FadeInDuration <= 0f) FadeInDuration = Screen.ScreenChangeDuration;
+
+        Invoke(onStartAction, "start");
+
+        ScreenHandler.Instance.TryGetScreen(ScreenName.Blank, out cover);
+        ScreenHandler.Instance.KeepFadeCoverOnTop();
+        if (cover != null)
+            cover.SetFadeDuration(FadeOutDuration);
+        ScreenHandler.Instance.ShowScreen(ScreenName.Blank, false, false);
+
+        Sequence sequence = new Sequence();
+        sequence.Add(new Tween(Wait, 0, 1, FadeOutDuration));
+        sequence.Add(new SequenceAction(Swap));
+        sequence.Add(new Tween(Wait, 0, 1, HalfwayPauseDuration));
+        sequence.Add(new SequenceAction(Reveal));
+        sequence.Add(new Tween(Wait, 0, 1, FadeInDuration));
+        sequence.Add(new SequenceAction(Finish));
+        sequence.Add(new SequenceAction(CallCallback));
+        sequence.Start();
+    }
+
+    private void Wait(float progress)
+    {
+    }
+
+    private void Swap()
+    {
+        InputGuard.RefreshTransition();
+
+        // The tween and the cover's own fade run on the same clock but can land a frame apart; make sure
+        // the screen is fully black before anything changes under it.
+        if (cover != null)
+            cover.SnapFade();
+
+        Invoke(halfwayAction, "halfway");
+
+        ScreenHandler.Instance.SnapFades(cover);
+    }
+
+    private void Reveal()
+    {
+        InputGuard.RefreshTransition();
+
+        if (cover != null)
+            cover.SetFadeDuration(FadeInDuration);
+        ScreenHandler.Instance.HideScreen(ScreenName.Blank, false);
+    }
+
+    private void Finish()
+    {
+        if (cover != null)
+            cover.SnapFade();
+
+        ReleaseInputLock();
+        Invoke(onFinishAction, "finish");
+    }
 
     private void ReleaseInputLock()
     {
@@ -34,59 +110,21 @@ public class ScreenTransitionAnimation : AnimationAction
         InputGuard.EndTransition();
     }
 
-    public override void Play(Action onFinish = null)
+    // A callback that throws must not stop the sequence: the screen would stay black with input locked.
+    private static void Invoke(Action action, string phase)
     {
-        base.Play(onFinish);
-
-        Screen.ClearScreenChangeDurationOverride();
-        if (FadeOutDuration < 0) FadeOutDuration = Screen.ScreenChangeDuration;
-        if (FadeInDuration < 0) FadeInDuration = Screen.ScreenChangeDuration;
-
-        // Match the blank overlay to a longer fade-out so it darkens for the whole strum.
-        if (FadeOutDuration > Screen.ScreenChangeDuration)
-            Screen.SetScreenChangeDurationOverride(FadeOutDuration);
-
-        onStartAction?.Invoke();
-
-        //Debug.LogWarning("Starting transition");
-        ScreenHandler.Instance.ShowScreen(ScreenName.Blank, false, false);
-
-        Sequence waitSequence = new Sequence();
-        waitSequence.Add(new Tween(Wait, 0, 1, FadeOutDuration));
-        waitSequence.Add(new SequenceAction(Halfway));
-        waitSequence.Add(new Tween(Wait, 0, 1, HalfwayPauseDuration));
-        waitSequence.Add(new SequenceAction(HideBlankScreen));
-        waitSequence.Add(new Tween(Wait, 0, 1, FadeInDuration));
-        waitSequence.Add(new SequenceAction(AnimationOver));
-        waitSequence.Add(new SequenceAction(CallCallback));
-        waitSequence.Start();
-    }
-
-    private void Wait(float progress)
-    {
-
+        if (action == null) return;
+        try
+        {
+            action();
+        }
+        catch (Exception exception)
+        {
+            Debug.LogError($"ScreenTransitionAnimation: the {phase} callback threw; the transition carries on.\n{exception}");
+        }
     }
 
     protected override void Log()
     {
-        //Debug.LogWarning("ScreenTransitionAnimation");
-    }
-    private void HideBlankScreen()
-    {
-        ScreenHandler.Instance.HideScreen(ScreenName.Blank, false);
-        ReleaseInputLock();
-    }
-    private void Halfway()
-    {
-        //Debug.LogWarning("Halways through transition");
-        Screen.ClearScreenChangeDurationOverride();
-        halfwayAction?.Invoke();
-    }
-    private void AnimationOver()
-    {
-        //Debug.LogWarning("Finished transition");
-        Screen.ClearScreenChangeDurationOverride();
-        ReleaseInputLock();
-        onFinishAction?.Invoke();
     }
 }

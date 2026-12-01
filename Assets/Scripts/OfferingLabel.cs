@@ -113,8 +113,8 @@ public class OfferingLabel : MonoBehaviour
 
     void OnMouseEnter()
     {
-        if (!hoverEnabled || ContentScrollView.BlocksGameInput || CompendiumScreen.BlocksGameInput || TutorialPresenter.BlocksGameInput
-            || OverworldMapView.BlocksGameInput)
+        // Covers (deck viewer, map, pause, the fight-intro darkness) are handled by PopupScreenHandler/HoverGate.
+        if (!hoverEnabled)
             return;
 
         ShowHoverSummary();
@@ -139,8 +139,7 @@ public class OfferingLabel : MonoBehaviour
 
     void ShowHoverSummary()
     {
-        if (!hoverEnabled || ContentScrollView.BlocksGameInput || CompendiumScreen.BlocksGameInput || TutorialPresenter.BlocksGameInput
-            || OverworldMapView.BlocksGameInput)
+        if (!hoverEnabled)
             return;
 
         if (string.IsNullOrEmpty(summaryDescription))

@@ -22,7 +22,6 @@ public class PopupScreenHandler : MonoBehaviour
     const float KeywordReminderPopupGap = 16f / 5f;
     const string PopupRenderTextureOnePath = "RenderTextures/Popup1";
     const string PopupRenderTextureTwoPath = "RenderTextures/Popup2";
-    const float BlankCoverAlpha = 0.001f;
 
     [Tooltip("Parent for instantiated text popups. Defaults to this object's RectTransform.")]
     public RectTransform PopupContainer;
@@ -69,6 +68,11 @@ public class PopupScreenHandler : MonoBehaviour
     KeywordReminderSource _keywordSourceTwo;
     Transform _textKeywordAnchor;
     PopupSlot _textKeywordSlot = PopupSlot.One;
+    Transform _handAnchorOne;
+    Transform _handAnchorTwo;
+    Screen _popupScreen;
+    bool _hiddenByCover;
+    readonly List<Transform> _anchorBuffer = new List<Transform>();
 
     enum KeywordReminderSource
     {
@@ -103,30 +107,118 @@ public class PopupScreenHandler : MonoBehaviour
 
     void LateUpdate()
     {
-        // Hover uses physics raycasts, which the fade does not block, and this canvas draws
-        // above the blank overlay. Drop popups until that overlay is gone.
-        if (IsBlankCovering())
-            HidePopupsForBlankFade();
+        // Hover uses physics raycasts, which nothing on screen blocks, and this layer draws above most
+        // screens. HoverGate decides whether what each popup hangs from may be hovered right now.
+        DropPopupsOnLostAnchors();
+
+        if (HoverGate.ScreenChanging)
+        {
+            // The screen is being swapped out: whatever was hovered is going away. Drop the popups for good.
+            HideAllPopups();
+            SetHiddenByCover(false);
+            return;
+        }
+
+        // Covered by something that will go away again (a deck viewer, the pause menu, the fight-intro
+        // darkness, UI under the pointer): keep the popups but don't draw them, so they come back if the
+        // pointer is still on their target when the cover goes.
+        SetHiddenByCover(!AllPopupAnchorsHoverable());
     }
 
-    static bool IsBlankCovering()
+    /// <summary>True while popups are held back because their target is covered (see <see cref="HoverGate"/>).</summary>
+    public bool IsHiddenByCover => _hiddenByCover;
+
+    void SetHiddenByCover(bool hidden)
     {
-        if (ScreenHandler.Instance == null
-            || !ScreenHandler.Instance.TryGetScreen(ScreenName.Blank, out Screen blank)
-            || blank == null
-            || blank.UIHolder == null)
-            return false;
+        if (_hiddenByCover == hidden)
+            return;
 
-        return blank.UIHolder.alpha > BlankCoverAlpha;
+        _hiddenByCover = hidden;
+        if (_popupScreen == null)
+            _popupScreen = GetComponent<Screen>();
+        if (_popupScreen != null)
+            _popupScreen.SetSuppressed(hidden, instant: true);
     }
 
-    void HidePopupsForBlankFade()
+    bool AllPopupAnchorsHoverable()
+    {
+        CollectPopupAnchors(_anchorBuffer);
+        for (int i = 0; i < _anchorBuffer.Count; i++)
+        {
+            if (!HoverGate.AllowsPopupFor(_anchorBuffer[i]))
+                return false;
+        }
+        return true;
+    }
+
+    /// <summary>The targets of every popup showing now.</summary>
+    void CollectPopupAnchors(List<Transform> anchors)
+    {
+        anchors.Clear();
+        if (_activePopup != null && _activePopup.gameObject.activeSelf)
+            AddAnchor(anchors, _hoverAnchor);
+        if (_activeRitualPopup != null && _activeRitualPopup.gameObject.activeSelf)
+            AddAnchor(anchors, _ritualHoverAnchor);
+        if (_imagePopupOne != null && _imagePopupOne.gameObject.activeSelf)
+            AddAnchor(anchors, _imageAnchorOne);
+        if (_imagePopupTwo != null && _imagePopupTwo.gameObject.activeSelf)
+            AddAnchor(anchors, _imageAnchorTwo);
+        AddAnchor(anchors, _followerReferenceAnchor);
+        AddAnchor(anchors, _textKeywordAnchor);
+        if (GetKeywordSource(PopupSlot.One) == KeywordReminderSource.Hand)
+            AddAnchor(anchors, _handAnchorOne);
+        if (GetKeywordSource(PopupSlot.Two) == KeywordReminderSource.Hand)
+            AddAnchor(anchors, _handAnchorTwo);
+    }
+
+    static void AddAnchor(List<Transform> anchors, Transform anchor)
+    {
+        if (anchor != null && !anchors.Contains(anchor))
+            anchors.Add(anchor);
+    }
+
+    static bool IsLost(Transform anchor) => anchor is not null && (anchor == null || !anchor.gameObject.activeInHierarchy);
+
+    /// <summary>
+    /// A popup whose target was destroyed or switched off (a shop closing, a card leaving play) has nothing to
+    /// hover any more. Callers usually hide these themselves; this catches the ones that can't.
+    /// </summary>
+    void DropPopupsOnLostAnchors()
+    {
+        if (IsLost(_hoverAnchor))
+            HideTextPopup();
+        if (IsLost(_ritualHoverAnchor))
+            HideRitualHoverPopup();
+        if (IsLost(_followerReferenceAnchor))
+        {
+            _followerReferenceAnchor = null;
+            _followerReferenceKey = 0;
+            HideImagePopup(_followerReferenceSlot);
+        }
+        if (IsLost(_imageAnchorOne))
+            HideImagePopup(PopupSlot.One);
+        if (IsLost(_imageAnchorTwo))
+            HideImagePopup(PopupSlot.Two);
+        if (IsLost(_textKeywordAnchor))
+            HideTextKeywordReminders();
+        if (IsLost(_handAnchorOne))
+            HideHandKeywordReminders(PopupSlot.One);
+        if (IsLost(_handAnchorTwo))
+            HideHandKeywordReminders(PopupSlot.Two);
+    }
+
+    /// <summary>Hides every hover popup.</summary>
+    public void HideAllPopups()
     {
         HideTextPopup();
         HideRitualHoverPopup();
 
-        if (_followerReferenceAnchor != null)
-            HideFollowerReferencedCard(_followerReferenceAnchor);
+        if (_followerReferenceAnchor is not null)
+        {
+            _followerReferenceAnchor = null;
+            _followerReferenceKey = 0;
+            HideImagePopup(_followerReferenceSlot);
+        }
 
         HideImagePopup(PopupSlot.One);
         HideImagePopup(PopupSlot.Two);
@@ -150,7 +242,7 @@ public class PopupScreenHandler : MonoBehaviour
     /// <param name="showKeywordReminders">Also show reminder popups for keywords named in <paramref name="text"/>, beside this popup.</param>
     public void ShowTextPopup(string text, Transform anchor, PopupPosition position, Camera worldCamera = null, bool showKeywordReminders = false)
     {
-        if (IsBlankCovering() || string.IsNullOrEmpty(text) || anchor == null)
+        if (HoverGate.ScreenChanging || string.IsNullOrEmpty(text) || anchor == null)
             return;
 
         _hoverAnchor = anchor;
@@ -192,7 +284,7 @@ public class PopupScreenHandler : MonoBehaviour
     /// <summary>Shows the ritual summary popup on the given side of <paramref name="anchor"/>.</summary>
     public void ShowRitualHoverPopup(Ritual ritual, Transform anchor, PopupPosition position, Camera worldCamera = null)
     {
-        if (IsBlankCovering() || ritual == null || anchor == null)
+        if (HoverGate.ScreenChanging || ritual == null || anchor == null)
             return;
 
         if (_ritualHoverAnchor != null && _ritualHoverAnchor != anchor)
@@ -568,7 +660,7 @@ public class PopupScreenHandler : MonoBehaviour
 
     public void ShowCardPopup(Card card, Transform anchor, PopupPosition position, PopupSlot slot = PopupSlot.One, Camera worldCamera = null, float lowerByWorld = 0f, float sideGapWorld = 0f, string reminderText = null)
     {
-        if (IsBlankCovering() || card == null || anchor == null || PopupHandler.Instance == null)
+        if (HoverGate.ScreenChanging || card == null || anchor == null || PopupHandler.Instance == null)
             return;
 
         PopupHandler.ShowCard(slot, card);
@@ -593,7 +685,7 @@ public class PopupScreenHandler : MonoBehaviour
 
     public void ShowRitualPopup(Ritual ritual, Transform anchor, PopupPosition position, PopupSlot slot = PopupSlot.One, Camera worldCamera = null)
     {
-        if (IsBlankCovering() || ritual == null || anchor == null || PopupHandler.Instance == null)
+        if (HoverGate.ScreenChanging || ritual == null || anchor == null || PopupHandler.Instance == null)
             return;
 
         PopupHandler.ShowRitual(slot, ritual);
@@ -602,7 +694,7 @@ public class PopupScreenHandler : MonoBehaviour
 
     public void ShowTrinketPopup(Trinket trinket, Transform anchor, PopupPosition position, PopupSlot slot = PopupSlot.One, Camera worldCamera = null)
     {
-        if (IsBlankCovering() || trinket == null || anchor == null || PopupHandler.Instance == null)
+        if (HoverGate.ScreenChanging || trinket == null || anchor == null || PopupHandler.Instance == null)
             return;
 
         PopupHandler.ShowTrinket(slot, trinket);
@@ -618,7 +710,7 @@ public class PopupScreenHandler : MonoBehaviour
 
     public void ShowBuffPopup(StaticPlayerEffect buff, Transform anchor, PopupPosition position, PopupSlot slot = PopupSlot.One, int amount = 1, Camera worldCamera = null)
     {
-        if (IsBlankCovering() || buff == null || anchor == null || PopupHandler.Instance == null)
+        if (HoverGate.ScreenChanging || buff == null || anchor == null || PopupHandler.Instance == null)
             return;
 
         PopupHandler.ShowBuff(slot, buff, amount);
@@ -627,7 +719,7 @@ public class PopupScreenHandler : MonoBehaviour
 
     public void ShowHeartstringPopup(Transform anchor, PopupPosition position, PopupSlot slot = PopupSlot.One, Camera worldCamera = null)
     {
-        if (IsBlankCovering() || anchor == null || PopupHandler.Instance == null)
+        if (HoverGate.ScreenChanging || anchor == null || PopupHandler.Instance == null)
             return;
 
         PopupHandler.ShowHeartstring(slot);
@@ -652,15 +744,25 @@ public class PopupScreenHandler : MonoBehaviour
 
     public void ShowHandKeywordReminders(Follower follower, Transform anchor, PopupSlot slot, Camera worldCamera = null)
     {
-        if (IsBlankCovering() || follower == null || anchor == null)
+        if (HoverGate.ScreenChanging || follower == null || anchor == null)
             return;
 
         SetKeywordSource(slot, KeywordReminderSource.Hand);
+        SetHandAnchor(slot, anchor);
         ShowStaticEffectReminders(slot, follower, anchor, worldCamera, besidePopup: false);
+    }
+
+    void SetHandAnchor(PopupSlot slot, Transform anchor)
+    {
+        if (slot == PopupSlot.One)
+            _handAnchorOne = anchor;
+        else
+            _handAnchorTwo = anchor;
     }
 
     public void HideHandKeywordReminders(PopupSlot slot)
     {
+        SetHandAnchor(slot, null);
         if (GetKeywordSource(slot) != KeywordReminderSource.Hand)
             return;
 
@@ -676,7 +778,7 @@ public class PopupScreenHandler : MonoBehaviour
     /// </summary>
     public void ShowFollowerReferencedCard(Follower follower, Transform anchor, PopupSlot primarySlot, Camera worldCamera = null)
     {
-        if (IsBlankCovering() || anchor == null)
+        if (HoverGate.ScreenChanging || anchor == null)
             return;
 
         if (_followerReferenceAnchor != null && _followerReferenceAnchor != anchor)

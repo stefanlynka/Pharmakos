@@ -11,6 +11,7 @@ public class EventHandler : MonoBehaviour
     public List<EventDefinition> Events = new List<EventDefinition>();
 
     [Header("Camera (intro)")]
+    [Tooltip("Seconds from the event screen appearing (under the fade through black) to its text starting to type.")]
     public float FadeInDuration = 2.0f;
     public float ZoomedInOrthographicSize = 1.6f;
 
@@ -244,11 +245,6 @@ public class EventHandler : MonoBehaviour
     {
         if (selected != null)
             Controller.Instance.AddCardsToPlayerDeck(new List<Card> { selected.MakeBaseCopy() });
-
-        // Blank sits behind this screen. Bring it forward so the return fade covers the deck instead of the skybox.
-        if (ScreenHandler.Instance != null
-            && ScreenHandler.Instance.TryGetScreen(ScreenName.Blank, out Screen blank))
-            blank.transform.SetAsLastSibling();
 
         CompleteAndReturn();
     }
