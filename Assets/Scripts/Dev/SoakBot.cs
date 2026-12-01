@@ -40,6 +40,8 @@ public class SoakBot : MonoBehaviour
     readonly Dictionary<string, ErrorEntry> errors = new Dictionary<string, ErrorEntry>();
     readonly List<string> stallLog = new List<string>();
     readonly List<string> forcedLog = new List<string>();
+    readonly Queue<string> recentLogs = new Queue<string>();      // last console lines, dumped with a stall
+    readonly Queue<string> recentActions = new Queue<string>();   // last bot actions, dumped with a stall
     readonly List<float> aiTimes = new List<float>();
     int aiTimeouts, aiGreedyFallbacks;
     readonly object logLock = new object();
@@ -128,6 +130,9 @@ public class SoakBot : MonoBehaviour
     {
         lock (logLock)
         {
+            recentLogs.Enqueue($"[{type}] {Trim(message, 220).Replace("\n", " ")}");
+            while (recentLogs.Count > 20) recentLogs.Dequeue();
+
             Match m = AiTime.Match(message);
             if (m.Success && float.TryParse(m.Groups[1].Value, System.Globalization.NumberStyles.Float,
                     System.Globalization.CultureInfo.InvariantCulture, out float seconds))
@@ -274,12 +279,29 @@ public class SoakBot : MonoBehaviour
                       $", interactible {view?.IsInteractible}, animations done {view?.AnimationHandler?.AnimationsComplete()}" +
                       $", queue {view?.AnimationHandler?.AnimationActionQueue.Count}, actions {controller.Player1.GameState.ActionHandler.ActionStack.Count}";
             if (controller.Player2 is AIPlayer ai) detail += $", AI phase {ai.TurnPhase}";
+            detail += $", view flags: humansTurn {view?.IsHumansTurn}, turnIsEnding {view?.TurnIsEnding}, doingEndOfTurn {view?.DoingEndOfTurnActions}, waitingForBanner {view?.WaitingForTurnBanner}" +
+                      $", human health {controller.Player1.Health} hand {controller.Player1.Hand.Count} row {controller.Player1.BattleRow.Followers.Count}" +
+                      $", enemy health {controller.Player2?.Health} row {controller.Player2?.BattleRow.Followers.Count}";
         }
+
+        string shot = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Claude", "Soak", $"stall_{stalls}_{DateTime.Now:HHmmss}.png"));
+        ScreenCapture.CaptureScreenshot(shot);
+        detail += $"\n  - screenshot: `{Path.GetFileName(shot)}`";
+        detail += "\n  - last bot actions: " + string.Join(" → ", recentActions);
+        lock (logLock) detail += "\n  - last console lines:\n" + string.Join("\n", Array.ConvertAll(recentLogs.ToArray(), l => "    - " + l));
         stallLog.Add(detail);
         Debug.LogWarning("SoakBot: " + detail + ". Restarting the game.");
         Progress();
         inFight = false;
-        controller.RestartGame();
+        StartCoroutine(RestartAfterCapture(controller));
+    }
+
+    // Lets the stall screenshot land before the scene reloads.
+    System.Collections.IEnumerator RestartAfterCapture(Controller controller)
+    {
+        yield return null;
+        yield return null;
+        if (controller != null) controller.RestartGame();
     }
 
     // ---------------------------------------------------------------- per-screen actions
@@ -410,6 +432,7 @@ public class SoakBot : MonoBehaviour
             kill.Init(human);
             human.Hand.Add(kill);
             decisions++;
+            Note("T" + botTurnsThisFight + " Dev Kill");
             human.TryPlaySpell(kill, c.Player2);
             return true;
         }
@@ -424,6 +447,7 @@ public class SoakBot : MonoBehaviour
                 ? faceAttacks[rng.Next(faceAttacks.Count)]
                 : options[rng.Next(options.Count)];
             decisions++;
+            Note("T" + botTurnsThisFight + " " + pick.GetString());
             if (!human.DoDecision(pick)) decisionFailures++;
             return true;
         }
@@ -431,12 +455,20 @@ public class SoakBot : MonoBehaviour
         if (discardsThisTurn == 0 && human.Hand.Count > 0 && rng.NextDouble() < 0.35)
         {
             discardsThisTurn++;
+            Note("T" + botTurnsThisFight + " discard hand");
             c.DiscardPlayerHand();
             return true;
         }
 
+        Note("T" + botTurnsThisFight + " end turn");
         c.TryEndTurn();
         return true;
+    }
+
+    void Note(string action)
+    {
+        recentActions.Enqueue(action);
+        while (recentActions.Count > 8) recentActions.Dequeue();
     }
 
     List<PlayerDecision> HumanOptions(Player p, Player opponent, out List<PlayerDecision> faceAttacks)
