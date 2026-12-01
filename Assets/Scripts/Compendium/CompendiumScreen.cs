@@ -37,6 +37,8 @@ public class CompendiumScreen : MonoBehaviour
 
     [Header("Contents")]
     public RectTransform ContentsRoot;
+    [Tooltip("Scrolls the contents list when an open chapter's pages don't fit; kept on the open page.")]
+    public ScrollRect ContentsScroll;
     public CompendiumContentsEntry ChapterEntryTemplate;
     public CompendiumContentsEntry PageEntryTemplate;
 
@@ -70,14 +72,10 @@ public class CompendiumScreen : MonoBehaviour
     [Tooltip("Shown after anything the enemy only has deeper in the descent.")]
     public string LaterNote = "(deeper in the descent)";
     public string LaterTileNote = "deeper";
-    [Tooltip("{0} = how often. Followed by the gifts.")]
-    public string TwistIntro = "{0}, the gods favour this foe with a free <b>Twist of Fate</b>, a spell that grants:";
-    public string TwistIntroChoice = "{0}, the gods favour this foe with a free <b>Twist of Fate</b>, a spell that grants one of:";
-    public string EveryTurn = "Every turn";
-    [Tooltip("{0} = turns.")]
-    public string EveryTurns = "Every {0} turns";
-    [Tooltip("Names for pools 1, 2 and 3 when the interval changes with depth.")]
-    public string[] PoolNames = { "early in the descent", "midway", "near the end" };
+    [Tooltip("Above the Twist of Fate gifts when there's only one.")]
+    public string TwistIntro = "When they cast <link=enemy-twist>Twist of Fate</link> it grants:";
+    [Tooltip("Above the Twist of Fate gifts when there are several.")]
+    public string TwistIntroChoice = "When they cast <link=enemy-twist>Twist of Fate</link> it grants one of:";
 
     [Header("Sound")]
     public AudioClip PageTurnSound;
@@ -310,6 +308,7 @@ public class CompendiumScreen : MonoBehaviour
         contentsEntries.Clear();
         if (ContentsRoot == null || ChapterEntryTemplate == null) return;
 
+        RectTransform current = null;
         for (int c = 0; c < Book.Chapters.Count; c++)
         {
             CompendiumChapter chapter = Book.Chapters[c];
@@ -323,6 +322,7 @@ public class CompendiumScreen : MonoBehaviour
             chapterEntry.gameObject.SetActive(true);
             chapterEntry.Set(chapter.Title, currentChapter, () => ShowPage(chapterCopy, firstPage, playSound: true));
             contentsEntries.Add(chapterEntry.gameObject);
+            if (currentChapter) current = chapterEntry.transform as RectTransform;
 
             // Only the open chapter lists its pages (a chapter with one page needs no sub-list).
             if (!currentChapter || PageEntryTemplate == null || visible.Count < 2) continue;
@@ -333,8 +333,29 @@ public class CompendiumScreen : MonoBehaviour
                 pageEntry.gameObject.SetActive(true);
                 pageEntry.Set(chapter.Pages[p].Title, p == pageIndex, () => ShowPage(chapterCopy, pageCopy, playSound: true));
                 contentsEntries.Add(pageEntry.gameObject);
+                if (p == pageIndex) current = pageEntry.transform as RectTransform;
             }
         }
+        KeepInView(current);
+    }
+
+    // Scrolls the contents list as little as possible to show the open page's entry.
+    void KeepInView(RectTransform entry)
+    {
+        if (ContentsScroll == null || entry == null) return;
+        LayoutRebuilder.ForceRebuildLayoutImmediate(ContentsRoot);
+        float view = ContentsScroll.viewport != null ? ContentsScroll.viewport.rect.height : ((RectTransform)ContentsScroll.transform).rect.height;
+        float overflow = ContentsRoot.rect.height - view;
+        if (overflow <= 0f) { ContentsScroll.verticalNormalizedPosition = 1f; return; }
+
+        float top = -entry.anchoredPosition.y - entry.rect.height * (1f - entry.pivot.y); // distance from the list's top
+        float bottom = top + entry.rect.height;
+        float scroll = ContentsRoot.anchoredPosition.y; // how far the list is scrolled down
+        const float margin = 40f;
+        if (top - margin < scroll) scroll = top - margin;
+        else if (bottom + margin > scroll + view) scroll = bottom + margin - view;
+        ContentsScroll.StopMovement();
+        ContentsScroll.verticalNormalizedPosition = 1f - Mathf.Clamp01(scroll / overflow);
     }
 
     void RebuildBlocks(CompendiumPage page)
@@ -405,7 +426,7 @@ public class CompendiumScreen : MonoBehaviour
         if (info.TwistGifts.Count > 0)
         {
             AddText(HeadingTemplate, TwistHeading);
-            AddText(TextTemplate, string.Format(info.TwistGifts.Count > 1 ? TwistIntroChoice : TwistIntro, DescribeIntervals(info.TwistIntervals)));
+            AddText(TextTemplate, info.TwistGifts.Count > 1 ? TwistIntroChoice : TwistIntro);
             foreach (var entry in info.TwistGifts) AddTrinket(entry.Item, entry.LaterOnly);
         }
 
@@ -435,23 +456,6 @@ public class CompendiumScreen : MonoBehaviour
             Text = "<b>" + trinket.Name + ":</b> " + (data != null ? data.Description : "") + Later(laterOnly),
         }));
     }
-
-    string DescribeIntervals(SortedDictionary<int, int> intervals)
-    {
-        if (intervals.Count == 0) return EveryTurn;
-        if (intervals.Values.Distinct().Count() == 1) return Every(intervals.Values.First());
-        var parts = new List<string>();
-        foreach (var kv in intervals)
-        {
-            string when = kv.Key - 1 >= 0 && kv.Key - 1 < PoolNames.Length ? PoolNames[kv.Key - 1] : "";
-            string every = Every(kv.Value);
-            parts.Add(parts.Count == 0 ? every + " " + when : every.ToLowerInvariant() + " " + when);
-        }
-        return parts.Count == 1 ? parts[0]
-            : string.Join(", ", parts.Take(parts.Count - 1)) + " and " + parts[parts.Count - 1];
-    }
-
-    string Every(int turns) => turns <= 1 ? EveryTurn : string.Format(EveryTurns, turns);
 
     void AddBlock(CompendiumBlockView template, System.Action<CompendiumBlockView> fill)
     {

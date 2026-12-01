@@ -5,7 +5,7 @@ using DeckName = ProgressionHandler.DeckName;
 
 /// <summary>
 /// What an enemy's compendium page lists, read from its <see cref="PlayerDetails"/> in ProgressionHandler so the page
-/// follows balance changes: portrait, rituals, starting trinkets, Twist of Fate gifts and interval, and its deck (one
+/// follows balance changes: portrait, rituals, starting trinkets, Twist of Fate gifts, and its deck (one
 /// entry per card). Enemies change by pool (how deep in the descent they're met); an item missing from the first pool
 /// is marked as appearing later.
 /// </summary>
@@ -24,8 +24,6 @@ public static class CompendiumEncounter
         public readonly List<Entry<Trinket>> StartingTrinkets = new List<Entry<Trinket>>();
         public readonly List<Entry<Trinket>> TwistGifts = new List<Entry<Trinket>>();
         public readonly List<Entry<Card>> Deck = new List<Entry<Card>>();
-        /// <summary>Turns between Twist of Fate, by pool (only pools that have one).</summary>
-        public readonly SortedDictionary<int, int> TwistIntervals = new SortedDictionary<int, int>();
     }
 
     static ProgressionHandler definitions;
@@ -54,10 +52,6 @@ public static class CompendiumEncounter
         {
             Collect(details.TwistOfFateBuffs, l => l, info.TwistGifts, t => t.GetType());
             Collect(details.DeckBlueprint, l => l, info.Deck, c => c.GetType());
-            if (details.TwistOfFateIntervals != null && details.TwistOfFateBuffs != null)
-                foreach (var kv in details.TwistOfFateIntervals)
-                    if (details.TwistOfFateBuffs.TryGetValue(kv.Key, out List<Trinket> gifts) && gifts != null && gifts.Count > 0)
-                        info.TwistIntervals[kv.Key] = kv.Value;
         }
 
         info.Deck.Sort((a, b) =>

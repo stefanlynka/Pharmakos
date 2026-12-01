@@ -23,7 +23,7 @@ MonoBehaviour:
       Caption: The Styx tab of the Status screen shows what waits for you.
       ImageHeight: 420
     - Type: 0
-      Text: 'Everything you give in <b>tribute</b> during a run drifts down the River
+      Text: 'Everything you give in <b>Tribute</b> during a run drifts down the River
         Styx: cards given up at <link=node-temple>temples</link> or to events, <link=rituals>rituals</link>
         you replace, and trinkets you give away. <link=styx-tribute>Tribute</link>
         lists them all.'
@@ -51,7 +51,7 @@ MonoBehaviour:
     - Type: 0
       Text: 'Every path passes the river after the bosses. When you cross, you must
         <b>leave behind everything you carry</b>: your deck, your rituals and your
-        trinkets. You take up the Styx deck and every trinket you gave in tribute,
+        trinkets. You take up the Styx deck and every trinket you gave in Tribute,
         and choose up to <b>two</b> of your lost rituals to take with you.'
       Image: {fileID: 0}
       Caption: 
@@ -65,8 +65,8 @@ MonoBehaviour:
     Title: Tribute
     Blocks:
     - Type: 0
-      Text: In Hecatomb, <b>tribute</b> is anything you give up to the gods for the
-        rest of the run. Each tribute leaves your deck, your altars or your trinkets
+      Text: In Hecatomb, <b>Tribute</b> is anything you give up to the gods for the
+        rest of the run. Each Tribute leaves your deck, your altars or your trinkets
         and drifts down the <link=styx>River Styx</link>, where it waits for the
         crossing.
       Image: {fileID: 0}
@@ -85,7 +85,7 @@ MonoBehaviour:
       ImageHeight: 0
     - Type: 5
       Text: <b>Replaced rituals:</b> when you <link=rituals-gaining>take a new ritual</link>,
-        the one it replaces is given in tribute.
+        the one it replaces is given in Tribute.
       Image: {fileID: 21300000, guid: 065c7f65bb594bb40945640d792694e1, type: 3}
       Caption: 
       ImageHeight: 0
@@ -98,12 +98,12 @@ MonoBehaviour:
       ImageHeight: 0
     - Type: 5
       Text: <b>Strings of Fate:</b> the first card you discard in each combat is
-        given in tribute. (A <link=styx-unlocks>Gift of the Styx</link>.)
+        given in Tribute. (A <link=styx-unlocks>Gift of the Styx</link>.)
       Image: {fileID: 21300000, guid: c6d336019aea62741a87d5d049f4d6fc, type: 3}
       Caption: 
       ImageHeight: 0
     - Type: 5
-      Text: <b>Gates Beyond:</b> on the <b>Status</b> screen you can tribute a ritual
+      Text: <b>Gates Beyond:</b> on the <b>Status</b> screen you can Tribute a ritual
         or trinket for a heartstring. (A <link=styx-unlocks>Gift of the Styx</link>.)
       Image: {fileID: 21300000, guid: 0434aed4243dfa04cbc27b3a99c1d598, type: 3}
       Caption: 
@@ -130,7 +130,7 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
-      Text: 'Every tribute does two things: it thins the deck you''re using now and
+      Text: 'Every Tribute does two things: it thins the deck you''re using now and
         builds the deck you''ll use at the end. A strong card given up at a temple
         is a strong card waiting at the river. Give up only weak cards and the Styx
         deck will stay mostly Shades and Haunts.'
@@ -167,7 +167,7 @@ MonoBehaviour:
       ImageHeight: 0
     - Type: 0
       Text: '<b>Gates Beyond</b> (the Hammer), earned by beating the Gate: open the
-        <b>Status</b> screen to tribute a ritual or trinket for a heartstring.'
+        <b>Status</b> screen to Tribute a ritual or trinket for a heartstring.'
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0

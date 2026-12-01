@@ -31,9 +31,9 @@ MonoBehaviour:
       ImageHeight: 0
     - Type: 0
       Text: <b>Rituals</b> are the altars the enemy brings. <b>Starts With</b> lists
-        the trinkets they have from the first turn. <b>Twist of Fate</b> is the free
-        spell the gods hand them as the fight goes on, and what it grants. The <b>Deck</b>
-        shows each card they can draw, once.
+        the trinkets they have from the first turn. <link=enemy-twist>Twist of Fate</link>
+        is the free spell the gods hand them as the fight goes on, and what it grants.
+        The <b>Deck</b> shows each card they can draw, once.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
@@ -41,6 +41,47 @@ MonoBehaviour:
       Text: 'Enemies grow stronger the deeper you meet them: anything marked <i>deeper
         in the descent</i> only appears in later fights. See <link=enemies>The Enemy</link>
         for how they play.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: enemy-twist
+    Title: Twist of Fate
+    RequiresEncounter: 
+    Blocks:
+    - Type: 3
+      Text: 'Some foes are favoured by the gods. As a fight wears on, they are handed
+        a <b>Twist of Fate</b>: a free spell that grants them a new trinket, which
+        they keep for the rest of the fight.
+
+
+        Each enemy''s page lists what
+        its Twist of Fate can grant.'
+      Image: {fileID: 21300000, guid: 75fe652775510fa4fb32ce21e1470dc1, type: 3}
+      Caption: 
+      ImageHeight: 320
+    - Type: 1
+      Text: Time is on their side
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: 'Every Twist of Fate makes the enemy stronger, and its gifts pile up.
+        The longer a fight drags on, the further the gods tip it their way: take
+        too many turns and you''ll find yourself overwhelmed. Strike while you still
+        have the advantage.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      Text: Deeper, faster
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      Text: 'Early in the descent the gods are slow to act, and a Twist of Fate is
+        rare. The deeper you descend, the faster the tides of each battle turn: near
+        the end a favoured foe may receive one every turn or two, and the bosses
+        at the bottom of the world are favoured every single turn.'
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
@@ -151,7 +192,7 @@ MonoBehaviour:
     - Type: 7
       Text: Archiereus:portrait
       Image: {fileID: 0}
-      Caption: The high priest of the temples. Refuse the gods their tribute and
+      Caption: The high priest of the temples. Refuse the gods their Tribute and
         he comes to collect it himself, armed with the faith of the devout and two
         rituals drawn from the gods' own devotions.
       ImageHeight: 0
@@ -161,7 +202,7 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
-      Text: 'You meet Archiereus only by refusing a temple''s tribute. He has 5 Gold
+      Text: 'You meet Archiereus only by refusing a temple''s Tribute. He has 5 Gold
         each turn and two rituals chosen at random from the starting devotions''
         rituals. Beat him and the gods relent: you win a heartstring, a choice of
         one of three trinkets, and the temple''s rituals all the same.'
@@ -295,7 +336,7 @@ MonoBehaviour:
       ImageHeight: 0
     - Type: 0
       Text: And it remembers you. <b>The Lost Return</b> summons, each turn, a follower
-        you gave in <link=styx-tribute>tribute</link> this run. The Throne has 60
+        you gave in <link=styx-tribute>Tribute</link> this run. The Throne has 60
         health. What you carry across the <link=styx>River Styx</link> is all you
         have against it; beat it and the run is won.
       Image: {fileID: 0}

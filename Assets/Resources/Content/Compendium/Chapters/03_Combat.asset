@@ -322,8 +322,9 @@ MonoBehaviour:
       ImageHeight: 0
     - Type: 0
       Text: Some enemies are favoured by the gods. Every few turns they receive a
-        <b>Twist of Fate</b>, a free spell that grants them a new trinket for the
-        rest of the fight. Long fights favour them, so press your advantage.
+        <link=enemy-twist>Twist of Fate</link>, a free spell that grants them a new
+        trinket for the rest of the fight. Long fights favour them, so press your
+        advantage.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0

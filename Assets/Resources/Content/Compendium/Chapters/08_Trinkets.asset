@@ -16,6 +16,7 @@ MonoBehaviour:
   Pages:
   - Id: trinkets
     Title: Trinkets
+    RequiresEncounter: 
     Blocks:
     - Type: 2
       Text: 
@@ -53,8 +54,8 @@ MonoBehaviour:
       ImageHeight: 0
     - Type: 0
       Text: Many enemies carry trinkets of their own, and some receive more through
-        a <b>Twist of Fate</b> as the fight goes on. Hover over them to see what
-        you're up against.
+        a <link=enemy-twist>Twist of Fate</link> as the fight goes on. Hover over
+        them to see what you're up against.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0

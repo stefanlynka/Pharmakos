@@ -102,7 +102,7 @@ MonoBehaviour:
     - Type: 0
       Text: 'Some spells and rituals <b>sacrifice</b> one of your followers: it dies,
         its <b>On Death</b> abilities trigger, and the death produces a Bone like
-        any other. A sacrificed follower stays in your deck: only <link=styx-tribute>tribute</link>
+        any other. A sacrificed follower stays in your deck: only <link=styx-tribute>Tribute</link>
         sends a card down the Styx.'
       Image: {fileID: 0}
       Caption: 
