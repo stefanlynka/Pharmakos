@@ -21376,6 +21376,14 @@ MonoBehaviour:
     ViewPaddingX: 12
     ViewPaddingY: 1
     Columns: 0
+  LibraryCardLayout:
+    ItemWidth: 8.3
+    ItemDepth: 11.3
+    ItemMargin: 0.75
+    ItemScale: 1.5
+    ViewPaddingX: 1.5
+    ViewPaddingY: 1
+    Columns: 0
   PlayHistoryLayout:
     ItemWidth: 58
     ItemDepth: 14
