@@ -71719,6 +71719,10 @@ PrefabInstance:
       propertyPath: PopupOffset.x
       value: 10.5
       objectReference: {fileID: 0}
+    - target: {fileID: 2612490471410026630, guid: 1efe884c649118d44b3a456ab25afd5b, type: 3}
+      propertyPath: FollowerPopupLower
+      value: 4.5
+      objectReference: {fileID: 0}
     - target: {fileID: 4056855975356136567, guid: 1efe884c649118d44b3a456ab25afd5b, type: 3}
       propertyPath: m_Name
       value: Player BattleRow
