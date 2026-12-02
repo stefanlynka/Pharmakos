@@ -34954,9 +34954,7 @@ GameObject:
   m_Component:
   - component: {fileID: 963194228}
   - component: {fileID: 963194227}
-  - component: {fileID: 963194226}
   - component: {fileID: 963194229}
-  - component: {fileID: 963194230}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -34964,14 +34962,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!81 &963194226
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 963194225}
-  m_Enabled: 1
 --- !u!20 &963194227
 Camera:
   m_ObjectHideFlags: 0
@@ -35085,22 +35075,6 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
---- !u!114 &963194230
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 963194225}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8675774186a9c0f41b10e586aca7091e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  CeilingDb: -1
-  LookaheadMs: 1.5
-  ReleaseMs: 100
-  Bypass: 0
 --- !u!114 &971557040 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4869051557630002573, guid: fc4b8bad6d9c0e24a8a7eb9d6496aa57, type: 3}
@@ -66727,6 +66701,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2056111079}
   m_CullTransparentMesh: 1
+--- !u!1 &2056267996
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2056267999}
+  - component: {fileID: 2056267998}
+  - component: {fileID: 2056267997}
+  m_Layer: 0
+  m_Name: Audio Listener
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2056267997
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2056267996}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8675774186a9c0f41b10e586aca7091e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CeilingDb: -1
+  LookaheadMs: 1.5
+  ReleaseMs: 100
+  Bypass: 0
+--- !u!81 &2056267998
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2056267996}
+  m_Enabled: 1
+--- !u!4 &2056267999
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2056267996}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.17364825, y: 0, z: 0, w: 0.9848078}
+  m_LocalPosition: {x: 0, y: -19.5, z: -33.79}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2063582115 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2600620956594926596, guid: 3def01b7f6d5f9d4cbb9aa730b005846, type: 3}
@@ -75113,6 +75144,7 @@ SceneRoots:
   - {fileID: 1261305249}
   - {fileID: 1589095876}
   - {fileID: 963194228}
+  - {fileID: 2056267999}
   - {fileID: 890512267}
   - {fileID: 2065159696}
   - {fileID: 5571354708566974554}

@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 /// <summary>
-/// Brickwall limiter on the final mix (after GameMixer and the sliders), on the Main Camera's AudioListener.
+/// Brickwall limiter on the final mix (after GameMixer and the sliders), on the AudioListener of the always-active "Audio Listener" object in GameScene.
 /// Unity's mixer has no true limiter (its Compressor let four stacked Bumps through at +10.7 dBFS), so this keeps
 /// the output's sample peaks at or under <see cref="CeilingDb"/> without touching anything quieter.
 ///
