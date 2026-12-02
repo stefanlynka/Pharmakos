@@ -10097,7 +10097,7 @@ MonoBehaviour:
   GlowPreset: {fileID: 11400000, guid: 235d67678fa6bc14ca2c03f2d0048e5d, type: 2}
   GlowInnerReach: 0.35
   GlowOuterReach: 0.55
-  GlowLift: 0.02
+  GlowLift: 0.08
   PulseMin: 0.6
   PulseMax: 0.8
   HoverStrength: 1.2
@@ -15298,6 +15298,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3271195522349479780}
   - component: {fileID: 7117037623134218624}
+  - component: {fileID: 483358727184968051}
   m_Layer: 0
   m_Name: KeyLight
   m_TagString: Untagged
@@ -15314,7 +15315,7 @@ Transform:
   m_GameObject: {fileID: 5636839506415233776}
   serializedVersion: 2
   m_LocalRotation: {x: -0.20671801, y: -0, z: -0, w: 0.9784006}
-  m_LocalPosition: {x: 0, y: -10, z: -26}
+  m_LocalPosition: {x: 0, y: -1.82, z: -26}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -15332,10 +15333,10 @@ Light:
   m_Type: 0
   m_Shape: 0
   m_Color: {r: 1, g: 0.8, b: 0.6, a: 1}
-  m_Intensity: 600
+  m_Intensity: 400
   m_Range: 80
-  m_SpotAngle: 75
-  m_InnerSpotAngle: 30
+  m_SpotAngle: 124.588486
+  m_InnerSpotAngle: 73.2502
   m_CookieSize: 10
   m_Shadows:
     m_Type: 2
@@ -15382,6 +15383,36 @@ Light:
   m_UseViewFrustumForShadowCasterCull: 1
   m_ShadowRadius: 0
   m_ShadowAngle: 0
+--- !u!114 &483358727184968051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5636839506415233776}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 027be8c74a2597543b4b0773f5dd881b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetLight: {fileID: 7117037623134218624}
+  useCustomBaseIntensity: 0
+  customBaseIntensity: 8
+  flickerAmount: 0.12
+  smoothing: 10
+  noiseSeed: 4.37
+  slowNoiseFrequency: 0.35
+  midNoiseFrequency: 2.1
+  dipNoiseFrequency: 0.55
+  dipStrength: 0.25
+  enableRangeWobble: 0
+  rangeWobbleAmount: 0.04
+  enableColorShift: 1
+  warmTintColor: {r: 1, g: 0.5, b: 0.18, a: 1}
+  colorShiftStrength: 0.4
+  enablePositionJitter: 0
+  positionJitterRadius: 0.02
+  positionJitterFrequency: 3.5
 --- !u!1 &5738538680528828728
 GameObject:
   m_ObjectHideFlags: 0
@@ -20893,15 +20924,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 0ad9b22ae1a5fa846af430551db78202, type: 3}
       propertyPath: m_LocalScale.x
-      value: 26.947369
+      value: 33
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0ad9b22ae1a5fa846af430551db78202, type: 3}
       propertyPath: m_LocalScale.y
-      value: 26.947369
+      value: 33
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0ad9b22ae1a5fa846af430551db78202, type: 3}
       propertyPath: m_LocalScale.z
-      value: 26.947369
+      value: 33
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0ad9b22ae1a5fa846af430551db78202, type: 3}
       propertyPath: m_LocalPosition.x
@@ -20909,7 +20940,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0ad9b22ae1a5fa846af430551db78202, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.55
+      value: -1.49
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0ad9b22ae1a5fa846af430551db78202, type: 3}
       propertyPath: m_LocalPosition.z
