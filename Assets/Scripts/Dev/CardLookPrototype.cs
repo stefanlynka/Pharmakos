@@ -23,6 +23,7 @@ public class CardLookPrototype : MonoBehaviour
         public Color? CostColor;
         public Color EdgeColor = new Color(0.07f, 0.055f, 0.045f);
         public bool RimByDefault = true;
+        public bool RimLightsEdge;       // the glow also lights the card's own outer edge (a band on top of the frame)
     }
 
     // TMP vertex colours render lighter than set in this Linear project (see View/CLAUDE.md), so dark text is set darker.
@@ -44,6 +45,11 @@ public class CardLookPrototype : MonoBehaviour
         new Look { Name = "F  Edged: bronze", Folder = "F_EdgeBronze", EdgeColor = new Color(0.30f, 0.22f, 0.13f) },
         new Look { Name = "G  Edged: bone", Folder = "G_EdgeBone", EdgeColor = new Color(0.36f, 0.33f, 0.28f) },
         new Look { Name = "H  Edged: offering", Folder = "H_EdgeOffering", EdgeColor = new Color(0.12f, 0.2f, 0.16f) },
+        // Round 3: a ready card must read at a glance next to one that isn't. Dimmer bronze edge, no lifted green on
+        // the card, and the glow lights the card's own edge as well as the halo round it.
+        new Look { Name = "I  Dim bronze, bronze keyline", Folder = "I_BronzeKeyline", EdgeColor = new Color(0.2f, 0.15f, 0.09f), RimLightsEdge = true },
+        new Look { Name = "J  Dim bronze, deep offering keyline", Folder = "J_DeepOffering", EdgeColor = new Color(0.2f, 0.15f, 0.09f), RimLightsEdge = true },
+        new Look { Name = "I2 Dim bronze, bronze keyline, halo only", Folder = "I_BronzeKeyline", EdgeColor = new Color(0.2f, 0.15f, 0.09f) },
     };
 
     public static int Index;
@@ -59,6 +65,7 @@ public class CardLookPrototype : MonoBehaviour
     {
         public SpriteRenderer Frame;
         public SpriteRenderer Rim;
+        public SpriteRenderer RimEdge;
         public readonly Dictionary<TMP_Text, Color> TextColors = new Dictionary<TMP_Text, Color>();
         public readonly Dictionary<Renderer, (int layer, int order)> Sorting = new Dictionary<Renderer, (int, int)>();
         public MaterialPropertyBlock EdgeBlock;
@@ -77,13 +84,13 @@ public class CardLookPrototype : MonoBehaviour
     }
 
     /// <summary>Card-art grades (CardArtClip shader globals). 0 = off.</summary>
-    public static readonly string[] GradeNames = { "off", "vignette", "gentle", "medium" };
+    public static readonly string[] GradeNames = { "off", "vignette 0.4", "vignette 0.6", "vignette 0.8", "vignette 1.0", "gentle", "medium" };
     public static int Grade;
     public static bool ArtGrade => Grade != 0;
 
     public static void ToggleArtGrade() => SetGrade((Grade + 1) % GradeNames.Length);
 
-    public static void SetArtGrade(bool on) => SetGrade(on ? 3 : 0);
+    public static void SetArtGrade(bool on) => SetGrade(on ? GradeNames.Length - 1 : 0);
 
     public static void SetGrade(int grade)
     {
@@ -94,13 +101,13 @@ public class CardLookPrototype : MonoBehaviour
         Vector4 tint = Vector4.one, shadow = Vector4.zero;
         switch (Grade)
         {
-            case 1: // edge darkening only: seats the art inside its keyline, colours untouched
-                vignette = 0.35f;
+            case 1: case 2: case 3: case 4: // edge darkening only: seats the art inside its frame, colours untouched
+                vignette = 0.2f + 0.2f * Grade;
                 break;
-            case 2: // a touch of warmth and highlight roll-off, saturation nearly kept
+            case 5: // a touch of warmth and highlight roll-off, saturation nearly kept
                 sat = 0.92f; tint = new Vector4(1f, 0.95f, 0.88f, 1); shoulder = 0.2f; vignette = 0.3f;
                 break;
-            case 3: // the Medium grade from Claude/ArtGrade
+            case 6: // the Medium grade from Claude/ArtGrade
                 sat = 0.62f; tint = new Vector4(1f, 0.88f, 0.72f, 1); shadow = new Vector4(0.012f, 0.008f, 0.006f, 1);
                 shoulder = 0.7f; vignette = 0.4f;
                 break;
@@ -140,7 +147,7 @@ public class CardLookPrototype : MonoBehaviour
     public static bool CaptureDone = true;
 
     public static void CaptureAll(string prefix, bool? rim = null, bool grade = false, int superSize = 2, int[] only = null)
-        => CaptureAll(prefix, rim, grade ? 3 : 0, superSize, only);
+        => CaptureAll(prefix, rim, grade ? GradeNames.Length - 1 : 0, superSize, only);
 
     public static void CaptureAll(string prefix, bool? rim, int grade, int superSize = 2, int[] only = null)
     {
@@ -166,6 +173,33 @@ public class CardLookPrototype : MonoBehaviour
             string name = $"{prefix}_{i}_{Looks[i].Folder ?? "Current"}.png";
             ScreenCapture.CaptureScreenshot(Path.Combine(dir, name), superSize);
             for (int f = 0; f < 4; f++) yield return null;
+        }
+        Set(keepIndex, keepRim);
+        SetGrade(keepGrade);
+        CaptureDone = true;
+    }
+
+    /// <summary>Captures one look at several art grades, back to back: shots/&lt;prefix&gt;_g&lt;grade&gt;.png.</summary>
+    public static void CaptureGrades(string prefix, int look, int[] grades, int superSize = 2)
+    {
+        Ensure();
+        CaptureDone = false;
+        instance.StartCoroutine(instance.CaptureGradesRoutine(prefix, look, grades, superSize));
+    }
+
+    System.Collections.IEnumerator CaptureGradesRoutine(string prefix, int look, int[] grades, int superSize)
+    {
+        string dir = Path.Combine(Path.GetDirectoryName(Application.dataPath) ?? ".", "Claude", "CardLook", "shots");
+        Directory.CreateDirectory(dir);
+        int keepIndex = Index, keepGrade = Grade;
+        bool? keepRim = RimOverride;
+        Set(look);
+        foreach (int g in grades)
+        {
+            SetGrade(g);
+            for (int f = 0; f < 3; f++) yield return null;
+            ScreenCapture.CaptureScreenshot(Path.Combine(dir, $"{prefix}_g{g}.png"), superSize);
+            for (int f = 0; f < 2; f++) yield return null;
         }
         Set(keepIndex, keepRim);
         SetGrade(keepGrade);
@@ -336,8 +370,23 @@ public class CardLookPrototype : MonoBehaviour
             st.Rim.material = RimMaterial();
         }
 
+        if (st.RimEdge == null)
+        {
+            // On top of the frame (CardLayer -1), under the text: lights the card's own edge band.
+            var go = new GameObject("ProtoRimEdge");
+            go.layer = card.CardHolder.layer;
+            go.transform.SetParent(card.CardHolder.transform, false);
+            go.transform.localPosition = new Vector3(0f, 0f, -0.003f);
+            st.RimEdge = go.AddComponent<SpriteRenderer>();
+            st.RimEdge.sortingLayerName = "CardLayer";
+            st.RimEdge.sortingOrder = 0;
+            st.RimEdge.material = RimMaterial();
+            st.RimEdge.sprite = RimEdgeSprite();
+        }
+
         bool lit = rim && card.IsHighlighted() && card.CardHolder.activeInHierarchy;
         st.Rim.enabled = lit;
+        st.RimEdge.enabled = lit && Current.RimLightsEdge;
         if (!lit || effect == null)
             return;
 
@@ -355,6 +404,7 @@ public class CardLookPrototype : MonoBehaviour
         float strength = Mathf.Lerp(0.70f, 1.0f, breath) * (scale > 1.01f ? 1.35f : 1f);
         c.a = Mathf.Clamp01(strength);
         st.Rim.color = c;
+        st.RimEdge.color = c;
     }
 
     static Material rimMaterial;
@@ -402,6 +452,7 @@ public class CardLookPrototype : MonoBehaviour
     {
         if (st.Frame != null) Destroy(st.Frame.gameObject);
         if (st.Rim != null) Destroy(st.Rim.gameObject);
+        if (st.RimEdge != null) Destroy(st.RimEdge.gameObject);
         foreach (var kv in st.TextColors)
         {
             if (kv.Key == null) continue;
@@ -458,6 +509,38 @@ public class CardLookPrototype : MonoBehaviour
         }
         sprites[key] = sprite;
         return sprite;
+    }
+
+    static Sprite rimEdgeSprite;
+
+    /// <summary>The card's outer edge band (the frame's 1.5-unit edge, ~0.1 world units), soft on its inner side.</summary>
+    static Sprite RimEdgeSprite()
+    {
+        if (rimEdgeSprite != null)
+            return rimEdgeSprite;
+        const float cardW = 5.54f, cardH = 7.58f, radius = 0.245f, ppu = 160f;
+        int w = Mathf.CeilToInt(cardW * ppu), h = Mathf.CeilToInt(cardH * ppu);
+        var tex = new Texture2D(w, h, TextureFormat.RGBA32, true) { wrapMode = TextureWrapMode.Clamp };
+        var px = new Color32[w * h];
+        float hx = cardW * 0.5f - radius, hy = cardH * 0.5f - radius;
+        for (int y = 0; y < h; y++)
+        {
+            for (int x = 0; x < w; x++)
+            {
+                float lx = (x + 0.5f) / ppu - cardW * 0.5f;
+                float ly = (y + 0.5f) / ppu - cardH * 0.5f;
+                float qx = Mathf.Abs(lx) - hx, qy = Mathf.Abs(ly) - hy;
+                float sd = new Vector2(Mathf.Max(qx, 0f), Mathf.Max(qy, 0f)).magnitude + Mathf.Min(Mathf.Max(qx, qy), 0f) - radius;
+                // full over the edge band (sd -0.11 .. 0), fading out over the next 0.06 inward
+                float a = sd > 0f ? 0f : 1f - Mathf.Clamp01((-sd - 0.11f) / 0.06f);
+                byte b = (byte)Mathf.RoundToInt(a * 255f);
+                px[y * w + x] = new Color32(b, b, b, b);
+            }
+        }
+        tex.SetPixels32(px);
+        tex.Apply(true);
+        rimEdgeSprite = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), ppu);
+        return rimEdgeSprite;
     }
 
     /// <summary>A rounded-rect light hugging the card edge: a bright line at the edge and a short soft falloff.</summary>

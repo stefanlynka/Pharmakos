@@ -469,11 +469,14 @@ EDGES = {
     "bronze": ("#C9A063", "#6A4C2C"),
     "bone": ("#E8DCC2", "#A89C84"),
     "offering": None,                 # follows the card type: Crop / Scroll, lifted at the top
+    # round 3: the bronze edge read as a highlight of its own, so it's dimmer (a worn bronze, not a lit one)
+    "bronze_dim": ("#9A7A4C", "#4A3622"),
 }
 OFFERING_EDGE = {True: ("#7DB57F", "#2F5F35"), False: ("#7FA9D6", "#2B5179")}
 
 
-def build_edged(lay, edge):
+def build_edged(lay, edge, keyline=None, keyline_width=1.0):
+    """keyline: the art window's line colour, or a function of the layout (None = the lifted offering colour)."""
     top, bottom = EDGES[edge] or OFFERING_EDGE[lay.follower]
     defs = (f'<linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BODY_TOP}"/>'
             f'<stop offset="1" stop-color="{BODY_BOTTOM}"/></linearGradient>'
@@ -488,8 +491,9 @@ def build_edged(lay, edge):
     b.append(rrect(1.9, 1.9, W - 1.9, H - 1.9, CORNER_R - 1.4, fill="none", stroke="#080605", stroke_width="0.5",
                    opacity="0.8"))
     # art keyline in the offering colour, following the notches
-    b.append(f'<path d="{rounded_poly(lay.window_points(0.75), 1.8)}" fill="none" stroke="{lay.offering()}" '
-             f'stroke-width="1.0"/>')
+    line = keyline(lay) if callable(keyline) else (keyline or lay.offering())
+    b.append(f'<path d="{rounded_poly(lay.window_points(0.75), 1.8)}" fill="none" stroke="{line}" '
+             f'stroke-width="{f(keyline_width)}"/>')
     return svg_wrap("".join(b), defs)
 
 
@@ -502,6 +506,14 @@ DIRECTIONS = {
     "F_EdgeBronze": (lambda lay: build_edged(lay, "bronze"), {"grain": 0.02, "mottle": 0.0, "soot": 0.0}, True),
     "G_EdgeBone": (lambda lay: build_edged(lay, "bone"), {"grain": 0.02, "mottle": 0.0, "soot": 0.0}, True),
     "H_EdgeOffering": (lambda lay: build_edged(lay, "offering"), {"grain": 0.02, "mottle": 0.0, "soot": 0.0}, True),
+    # Round 3: green on the card itself competed with the green Ready glow, so these keep it off the card. I has a
+    # dark bronze keyline (green / blue then only ever means "you can act"); J keeps the offering colour, unlifted
+    # and thinner, so it's a hint rather than a line that reads as light.
+    "I_BronzeKeyline": (lambda lay: build_edged(lay, "bronze_dim", keyline="#6E5233", keyline_width=0.9),
+                        {"grain": 0.02, "mottle": 0.0, "soot": 0.0}, True),
+    "J_DeepOffering": (lambda lay: build_edged(lay, "bronze_dim", keyline=lambda l: l.offering(lifted=False),
+                                               keyline_width=0.75),
+                       {"grain": 0.02, "mottle": 0.0, "soot": 0.0}, True),
 }
 
 LAYOUTS = [b + c for b in ["F_board", "F_board_icon", "F_desc", "F_desc_icon", "S_full", "S_desc"] for c in ["", "_cost"]]
