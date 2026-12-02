@@ -4,7 +4,8 @@ using UnityEngine;
 /// <summary>
 /// The card-shaped groove carved into the main-menu altar: where a menu card is dropped to burn it.
 /// Its transform sits at the groove's centre on the altar's top face (local XY = the altar surface, -Z = up out of
-/// the stone, toward the camera). Size/Depth describe the cut (MenuAltarMeshBuilder builds the stone to match).
+/// the stone, toward the camera). Size/Depth describe the cut and must match the altar model's groove (the Meshy
+/// HecatombSlab; the older built slab came from MenuAltarMeshBuilder).
 /// While a card is held the rim glows like every other board drop target (LaneEdgeGlow.mat, Target preset, DropGlow
 /// timing): pulsing, then steady and brighter while the held card is over the groove.
 /// </summary>
@@ -16,6 +17,9 @@ public class AltarGroove : MonoBehaviour
     public float Depth = 0.4f;
     [Tooltip("Where a card rests in the groove: how far below the top face.")]
     public float SeatDepth = 0.3f;
+    [Tooltip("Size of a card laid on the altar and seated in the groove, relative to its true size (5.4 x 7.59), so it fits "
+        + "between the groove's walls.")]
+    public float CardScale = 1f;
     [Tooltip("A dragged card counts as over the groove while its centre is within this margin of the groove's edge.")]
     public float DropMargin = 2.5f;
 

@@ -429,11 +429,15 @@ public class MainMenuAltar : MonoBehaviour
         t.localScale = Vector3.Lerp(t.localScale, Vector3.Lerp(slot.Scale * HoverScale, AltarScale(slot), lay), blend);
     }
 
-    /// <summary>Local scale that gives a card its true size out on the altar (the hand may be scaled down).</summary>
+    /// <summary>
+    /// Local scale of a card out on the altar: its true size (the hand may be scaled down), times the groove's
+    /// CardScale so it fits the groove.
+    /// </summary>
     Vector3 AltarScale(Slot slot)
     {
         float handScale = Hand.lossyScale.x / transform.lossyScale.x;
-        return handScale > 0f ? slot.Scale / handScale : slot.Scale;
+        Vector3 scale = handScale > 0f ? slot.Scale / handScale : slot.Scale;
+        return Groove != null ? scale * Groove.CardScale : scale;
     }
 
     // ---------------------------------------------------------------- burning ---
