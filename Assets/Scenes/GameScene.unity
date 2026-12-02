@@ -38839,6 +38839,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: CompendiumScreen
       objectReference: {fileID: 0}
+    - target: {fileID: 1242342934688519490, guid: 335180799149210438c7771f125fdf6e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1597550967784152787, guid: 335180799149210438c7771f125fdf6e, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1597550967784152787, guid: 335180799149210438c7771f125fdf6e, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2942801469337116064, guid: 335180799149210438c7771f125fdf6e, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -38929,6 +38941,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4726692789630496244, guid: 335180799149210438c7771f125fdf6e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7462807169327442004, guid: 335180799149210438c7771f125fdf6e, type: 3}
+      propertyPath: m_Alpha
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7786997087063525650, guid: 335180799149210438c7771f125fdf6e, type: 3}

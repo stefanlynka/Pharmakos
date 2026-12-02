@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0b759222ec710442aae58b2573ffdd5, type: 3}
   m_Name: MusicLevels
   m_EditorClassIdentifier: 
-  MenuMusicDecibels: -7
+  MenuMusicDecibels: -6
   CombatMusicLevels:
   - Track: 4
     Decibels: -14.1
