@@ -83,3 +83,7 @@ crashlytics-build.properties
 
 # Python bytecode from the Tools scripts
 __pycache__/
+
+# Bug report Discord webhook URL (read at runtime by BugReportDialog; keep it out of git)
+/[Aa]ssets/[Rr]esources/[Ss]ecrets/
+/[Aa]ssets/[Rr]esources/[Ss]ecrets.meta

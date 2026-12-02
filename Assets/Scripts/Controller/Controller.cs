@@ -184,6 +184,9 @@ public class Controller : MonoBehaviour
         HandleDevHotkeys();
 #endif
 
+        if (pauseScreenPending && Time.frameCount > pauseRequestedFrame + 3)
+            ShowPendingPauseScreen();
+
         if (!frozenByOverlay)
             View.Instance.AnimationUpdate();
     }
@@ -359,7 +362,13 @@ public class Controller : MonoBehaviour
 
     private void HandleEscapeKey()
     {
-        // A confirm dialog (e.g. the pause menu's Quit) closes first.
+        // The bug report panel or a confirm dialog (e.g. the pause menu's Quit) closes first.
+        if (BugReportDialog.Open != null)
+        {
+            BugReportDialog.Open.Close();
+            return;
+        }
+
         if (ConfirmDialog.Open != null)
         {
             ConfirmDialog.Open.Close();
@@ -510,6 +519,7 @@ public class Controller : MonoBehaviour
         Player2 = new AIPlayer();
         int fightSeed = MetaRNG != null ? MetaRNG.Next(1, int.MaxValue) : GetRandomMetaSeed();
         CanonGameState = new GameState(Player1, Player2, fightSeed);
+        BugReport.Step("Fight: " + (ProgressionHandler != null ? ProgressionHandler.GetCurrentFightDisplayName() : "?") + ", fight seed " + fightSeed);
         Player1.AttachToGameState(CanonGameState);
         Player2.AttachToGameState(CanonGameState);
 
@@ -704,6 +714,7 @@ public class Controller : MonoBehaviour
         if (node == null || IsTestChamber) return;
 
         _lastOverworldNodeEntered = node;
+        BugReport.Step("Node: " + node.EncounterType);
 
         if (node.EncounterType == EncounterType.Temple || node.EncounterType == EncounterType.TutorialTemple)
         {
@@ -1032,7 +1043,7 @@ public class Controller : MonoBehaviour
         RunSeed = UnityEngine.Random.Range(1, int.MaxValue);
         starterSeed = RunSeed;
         MetaRNG = new CustomRandom(RunSeed);
-        Debug.Log("MetaSeed: " + RunSeed);
+        BugReport.Step("New run: seed " + RunSeed + (IsTestChamber ? " (test chamber)" : "") + ", version " + Application.version);
         RunHeartStrings = Player.StartingHeartStrings;
         StyxRunState.Reset();
         EncounteredEventsThisRun.Clear();
@@ -1085,6 +1096,7 @@ public class Controller : MonoBehaviour
     }
     private void GoToGameOverScreen()
     {
+        BugReport.Step("Run lost");
         DeleteRunSave();
         CurrentScreen = ScreenName.GameOver;
 
@@ -1191,7 +1203,29 @@ public class Controller : MonoBehaviour
             return;
 
         GamePaused = true;
-        ScreenHandler.Instance.ShowScreen(ScreenName.Pause, true, true, true);
+        // The menu shows once this frame has been captured, so a bug report sent from it has a screenshot of the game.
+        pauseScreenPending = true;
+        pauseRequestedFrame = Time.frameCount;
+        StartCoroutine(CaptureThenShowPause());
+    }
+
+    bool pauseScreenPending;
+    int pauseRequestedFrame;
+
+    IEnumerator CaptureThenShowPause()
+    {
+        yield return BugReport.CaptureAtEndOfFrame();
+        ShowPendingPauseScreen();
+    }
+
+    // Also called from Update a few frames on, in case end-of-frame never comes (an editor Game view that isn't drawing).
+    void ShowPendingPauseScreen()
+    {
+        if (!pauseScreenPending)
+            return;
+        pauseScreenPending = false;
+        if (GamePaused)
+            ScreenHandler.Instance.ShowScreen(ScreenName.Pause, true, true, true);
     }
 
     public void UnPauseGame()
@@ -1201,6 +1235,9 @@ public class Controller : MonoBehaviour
 
         if (ConfirmDialog.Open != null)
             ConfirmDialog.Open.Close();
+        if (BugReportDialog.Open != null)
+            BugReportDialog.Open.Close();
+        pauseScreenPending = false;
         GamePaused = false;
         ScreenHandler.Instance.HideScreen(ScreenName.Pause, true);
         ScreenHandler.Instance.HideScreen(ScreenName.Options, true);
@@ -1361,6 +1398,7 @@ public class Controller : MonoBehaviour
             return;
 
         opponentDefeatCompleted = true;
+        BugReport.Step("Fight won");
 
         ClearLevel();
         ProgressToNextLevel();
@@ -1706,6 +1744,7 @@ public class Controller : MonoBehaviour
 
         IsTutorialRun = save.isTutorialRun;
         IsTestChamber = false;
+        BugReport.Step("Continue run: seed " + save.runSeed + (save.isTutorialRun ? " (tutorial)" : "") + ", version " + Application.version);
         TutorialDirector.Reset();
         FirstTimeSetup();
         BeginFreshPlayerDeck();
