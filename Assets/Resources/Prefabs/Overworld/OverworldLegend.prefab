@@ -357,7 +357,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4290960616
   m_fontColor: {r: 0.9098039, g: 0.8627451, b: 0.7607843, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -491,7 +491,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4290960616
   m_fontColor: {r: 0.9098039, g: 0.8627451, b: 0.7607843, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -625,7 +625,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4290960616
   m_fontColor: {r: 0.9098039, g: 0.8627451, b: 0.7607843, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -759,7 +759,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4290960616
   m_fontColor: {r: 0.9098039, g: 0.8627451, b: 0.7607843, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -893,7 +893,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4290960616
   m_fontColor: {r: 0.9098039, g: 0.8627451, b: 0.7607843, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -1027,7 +1027,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4290960616
   m_fontColor: {r: 0.9098039, g: 0.8627451, b: 0.7607843, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -1097,11 +1097,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 611044727941495074, guid: bc2aed7d98192774fba537bdb33f303d, type: 3}
       propertyPath: m_fontSize
-      value: 20
+      value: 22.25
       objectReference: {fileID: 0}
     - target: {fileID: 611044727941495074, guid: bc2aed7d98192774fba537bdb33f303d, type: 3}
       propertyPath: m_fontSizeBase
       value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 611044727941495074, guid: bc2aed7d98192774fba537bdb33f303d, type: 3}
+      propertyPath: m_enableAutoSizing
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3100806439399511052, guid: bc2aed7d98192774fba537bdb33f303d, type: 3}
       propertyPath: m_Name
