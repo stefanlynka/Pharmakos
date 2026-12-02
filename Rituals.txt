@@ -25,7 +25,7 @@ Ares Minor
 
 Ares Major
   Blitz cost: Blood 3, Bone 3
-  Effect: When one of your Followers kills an enemy, it gains +1/+1 and can attack again
+  Effect: When one of your Followers kills an enemy, it gains +1/+0 and can attack again
 
 Athena Major
   Blitz cost: Blood 3, Scroll 3

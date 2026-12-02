@@ -577,8 +577,8 @@ public class ProgressionHandler
                     new Maenad(),
                     new Maenad(),
                     new Maenad(),
-                    new Panic(),
-                    new Panic(),
+                    new Pan(),
+                    new Pan(),
                     new Panic(),
                     new Panic(),
                     new Panic(),
@@ -2533,7 +2533,7 @@ public class ProgressionHandler
                 if (TryGetFixedBossHealth(deckName, out int bossHealth))
                     newDetails.BaseHealth = bossHealth;
                 else
-                    newDetails.BaseHealth = ENEMY_HEALTH_OVERRIDE > 0 ? ENEMY_HEALTH_OVERRIDE : fightPool * 10 + ((fightNumber - 1) % 3) * 5;
+                    newDetails.BaseHealth = ENEMY_HEALTH_OVERRIDE > 0 ? ENEMY_HEALTH_OVERRIDE : GetEnemyHealthForFloor(fightNumber);
                 if (deckName != DeckName.TutorialCombat1 && deckName != DeckName.TutorialCombat2)
                     newDetails.GoldPerTurn = fightNumber >= 10 ? 5 : 2 + Mathf.Min(fightPool, 2);
             }
@@ -2646,6 +2646,10 @@ public class ProgressionHandler
             Controller.Instance.MetaRNG);
     }
 
+    /// <summary>Non-boss enemy health: 10 on floors 1-2, then +5 every two floors (15 on 3-4, 20 on 5-6, ...).</summary>
+    public static int GetEnemyHealthForFloor(int floor) =>
+        10 + (Mathf.Max(1, floor) - 1) / 2 * 5;
+
     private static bool UsesConfiguredBaseHealth(DeckName deckName) =>
         deckName == DeckName.TestPlayer || deckName == DeckName.TestEnemy;
 
@@ -2655,10 +2659,10 @@ public class ProgressionHandler
         {
             case DeckName.Fates:
             case DeckName.TheGate:
-                health = 50;
+                health = 40;
                 return true;
             case DeckName.Throne:
-                health = 60;
+                health = 50;
                 return true;
             default:
                 health = 0;
@@ -2677,7 +2681,7 @@ public class ProgressionHandler
 
         if (!isHuman && ENEMY_HEALTH_OVERRIDE > 0) return ENEMY_HEALTH_OVERRIDE;
 
-        if (CurrentLevel >= 10) return 40;
+        if (CurrentLevel >= 12) return 40; // floors 9-11 stay at 30 from the formula below; 40 for the final stretch (Throne)
 
         return 15 + Mathf.FloorToInt(CurrentLevel / 3f) * 5; // CurrentPool * 5;
     }

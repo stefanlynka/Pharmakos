@@ -1225,7 +1225,7 @@ public class AresMajorTrinket : Trinket<AresMajorEffectDef>
     public AresMajorTrinket()
     {
         Name = "Ares Major";
-        Description = "When one of your Followers kills an enemy, it gains +1/+1 and can attack again";
+        Description = "When one of your Followers kills an enemy, it gains +1/+0 and can attack again";
     }
 }
 

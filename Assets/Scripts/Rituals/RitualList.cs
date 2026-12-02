@@ -360,15 +360,15 @@ public class AresMinorEffectDef : StaticPlayerEffect
     }
 }
 
-// When one of your Followers kills an enemy, it gains +1/+1 and can attack again
+// When one of your Followers kills an enemy, it gains +1/+0 and can attack again
 public class AresMajor : Ritual
 {
     private int attackGain = 1;
-    private int healthGain = 1;
+    private int healthGain = 0;
     public AresMajor()
     {
         Name = "Ares\nMajor";
-        Description = "When one of your Followers kills an enemy, it gains +1/+1 and can attack again";
+        Description = "When one of your Followers kills an enemy, it gains +1/+0 and can attack again";
 
         if (Controller.BlitzMode)
         {
@@ -415,7 +415,7 @@ public class AresMajorEffectDef : StaticPlayerEffect
     private int healthGain = 0;
 
     // Trinket<T> creates its effect with a single Player argument.
-    public AresMajorEffectDef(Player owner) : this(owner, owner, 1, 1) { }
+    public AresMajorEffectDef(Player owner) : this(owner, owner, 1, 0) { }
 
     public AresMajorEffectDef(Player owner, Player target, int attackGain, int healthGain)
     {
@@ -480,7 +480,7 @@ public class AresMajorEffectDef : StaticPlayerEffect
     }
     protected override string GetDescription()
     {
-        return "When one of your Followers kills an enemy, it gains +1/+1 and can attack again";
+        return "When one of your Followers kills an enemy, it gains +1/+0 and can attack again";
     }
 }
 
