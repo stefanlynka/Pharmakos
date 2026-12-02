@@ -12,6 +12,9 @@ public class CardHighlightEffect : MonoBehaviour
     [Tooltip("The preset this glow plays. Tune the glow by editing the preset asset. " +
              "Cards switch preset by highlight state at runtime (HighlightPalette) without changing this field.")]
     [SerializeField] MeshHighlightSettings settings;
+    [Tooltip("Cards: when set, the glow is this tight rim instead of the mist sprites (which then stay hidden). " +
+             "Colour and pulse rate still come from the preset.")]
+    [SerializeField] CardRimGlow rimGlow;
 
     [Header("Colors")]
     [SerializeField] Color glowCoreColor = new Color(0.68f, 0.9f, 1f, 0.78f);
@@ -57,6 +60,12 @@ public class CardHighlightEffect : MonoBehaviour
     /// <summary>Runtime multiplier on glow intensity (used for the Selected highlight state).</summary>
     public float IntensityScale { get; set; } = 1f;
 
+    /// <summary>Rim glow only: the wider halo (Target, Choice). Set by ViewCard from the highlight state.</summary>
+    public bool WideRim { get; set; }
+
+    // Rim glow: the flare envelope in progress (0 when no flare plays).
+    float flareEnvelope;
+
     /// <summary>Preset chosen at runtime by highlight state (cards). Never written to the serialized field.</summary>
     MeshHighlightSettings livePreset;
 
@@ -98,6 +107,7 @@ public class CardHighlightEffect : MonoBehaviour
         float resting = isActive ? RestingIntensity() : 0f;
         float intensity = resting;
         float emissionMultiplier = 1f;
+        flareEnvelope = 0f;
 
         if (flarePlaying)
         {
@@ -113,6 +123,7 @@ public class CardHighlightEffect : MonoBehaviour
             else
             {
                 float envelope = FlareEnvelope(t);
+                flareEnvelope = envelope;
                 float peak = Mathf.Max(glowPulseMax * flarePeakMultiplier, glowPulseMax);
                 intensity = Mathf.Lerp(resting, peak, envelope);
                 emissionMultiplier = Mathf.Lerp(1f, 1.45f, envelope);
@@ -318,6 +329,12 @@ public class CardHighlightEffect : MonoBehaviour
     {
         bool show = isActive || flarePlaying;
 
+        if (rimGlow != null)
+        {
+            rimGlow.SetVisible(show);
+            show = false;   // the mist stays hidden on cards that use the rim
+        }
+
         if (coreHighlight != null)
             coreHighlight.enabled = show;
 
@@ -327,6 +344,13 @@ public class CardHighlightEffect : MonoBehaviour
 
     void ApplyGlow(float glowIntensity, float emissionMultiplier = 1f)
     {
+        if (rimGlow != null)
+        {
+            float pulse = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * glowPulseSpeed * Mathf.PI * 2f);
+            rimGlow.Apply(glowCoreColor, isActive ? 1f : 0f, pulse, flarePlaying ? flareEnvelope : 0f, IntensityScale, WideRim);
+            return;
+        }
+
         glowIntensity *= IntensityScale;
         ApplyGlowToRenderer(coreHighlight, corePropertyBlock, glowCoreColor, glowIntensity * glowCoreIntensityMultiplier, glowCoreEmissionStrength * emissionMultiplier, coreSeed);
 

@@ -143,6 +143,7 @@ public class ViewCard : ViewTarget
             CardHighlightEffect.UsePreset(preset);
 
         CardHighlightEffect.IntensityScale = state == HighlightState.Selected && palette != null ? palette.SelectedIntensity : 1f;
+        CardHighlightEffect.WideRim = state == HighlightState.Target || state == HighlightState.Choice;
         appliedState = state;
     }
 

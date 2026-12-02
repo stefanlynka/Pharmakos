@@ -20005,6 +20005,8 @@ MonoBehaviour:
   Scale: {x: 1, y: 1, z: 1}
   HighlightY: 4.25
   HighlightZ: -5
+  RestingSortingOrder: -30
+  RaisedSortingOrder: 1
   FaceDown: 0
   BackMaterial: {fileID: 0}
   FanScale: 1
@@ -37943,6 +37945,8 @@ MonoBehaviour:
   Scale: {x: 1, y: 1, z: 1}
   HighlightY: 4.25
   HighlightZ: -5
+  RestingSortingOrder: -30
+  RaisedSortingOrder: 1
   FaceDown: 1
   BackMaterial: {fileID: 2100000, guid: 7520abbe17e02754ca8d60bd3a0addfd, type: 2}
   FanScale: 1
@@ -39426,6 +39430,10 @@ MonoBehaviour:
   MinorRitualVolumeScale: 0.8
   DeathStrikeVolume: 0.6
   ThunderVolume: 0.3
+  HoverMinInterval: 0.07
+  HoverRepeatWindow: 0.25
+  HoverRepeatVolume: 0.55
+  HoverFadeOut: 0.03
   CueVolume: 1
   SpellCastVolume: 1
   MusicFadeDuration: 1.5
@@ -74558,6 +74566,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2065159696}
     m_Modifications:
+    - target: {fileID: 2917121018325109401, guid: 688f4377200d0284982930ac45737413, type: 3}
+      propertyPath: spellMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: e32d39604dd0a134c893d970b043b6c0, type: 2}
+    - target: {fileID: 2917121018325109401, guid: 688f4377200d0284982930ac45737413, type: 3}
+      propertyPath: followerMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: ffdc7913b2aec6749aeb5f0891395410, type: 2}
     - target: {fileID: 3418832710574275483, guid: 688f4377200d0284982930ac45737413, type: 3}
       propertyPath: Popup1View
       value: 
@@ -74570,6 +74586,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: OffscreenRenderArea
       objectReference: {fileID: 0}
+    - target: {fileID: 5985376296392335738, guid: 688f4377200d0284982930ac45737413, type: 3}
+      propertyPath: spellMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: e32d39604dd0a134c893d970b043b6c0, type: 2}
+    - target: {fileID: 5985376296392335738, guid: 688f4377200d0284982930ac45737413, type: 3}
+      propertyPath: followerMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: ffdc7913b2aec6749aeb5f0891395410, type: 2}
     - target: {fileID: 6132688563146424751, guid: 688f4377200d0284982930ac45737413, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

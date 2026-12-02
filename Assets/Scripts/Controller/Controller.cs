@@ -233,12 +233,6 @@ public class Controller : MonoBehaviour
         // F8 still (Shift: 4x), F5 camera push-in.
         CaptureMode.HandleHotkeys();
 
-        // J / H anywhere: next / previous card-look prototype, U: mist / rim glow, Y: card art grade (CardLookPrototype, Claude/CardLook).
-        if (Input.GetKeyDown(KeyCode.J)) CardLookPrototype.Step(1);
-        if (Input.GetKeyDown(KeyCode.H)) CardLookPrototype.Step(-1);
-        if (Input.GetKeyDown(KeyCode.U)) CardLookPrototype.ToggleRim();
-        if (Input.GetKeyDown(KeyCode.Y)) CardLookPrototype.ToggleArtGrade();
-
         // While the meter is open: , / . play the previous / next music track, - / = trim it down / up 0.5 dB
         // (saved to MusicLevels). Best done on the main menu, where only the music is playing.
         if (LoudnessMeter.IsShown && View.Instance != null && View.Instance.AudioHandler != null)
