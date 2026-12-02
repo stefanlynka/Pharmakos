@@ -87,3 +87,9 @@ __pycache__/
 # Bug report Discord webhook URL (read at runtime by BugReportDialog; keep it out of git)
 /[Aa]ssets/[Rr]esources/[Ss]ecrets/
 /[Aa]ssets/[Rr]esources/[Ss]ecrets.meta
+
+# Steam push: this machine's Steam login name and SteamCMD path (see Tools/Steam/README.md)
+/Tools/Steam/steam.local.json
+
+# Claude Code per-machine settings
+/.claude/settings.local.json
