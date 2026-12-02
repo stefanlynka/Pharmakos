@@ -811,12 +811,11 @@ def c_panic(L, rng):
 
 
 def c_scry(L, rng):
-    """Leafing through the pages of the future: a few pages turned by hand at an unhurried, uneven pace, the last one
-    laid flat."""
-    m = rs.Mix(1.1)
-    last = page_turns(m, rng, 0.0, (0.13, 0.19), gain=0.5)
-    place(m, page_turn(rng, 0.3, 0.45), last + 0.16, gain=0.6)
-    place(m, page_settle(rng), last + 0.16 + 0.27, gain=0.35)
+    """Leafing through the pages of the future: two pages turned by hand, the second laid flat."""
+    m = rs.Mix(0.6)
+    place(m, page_turn(rng, 0.2, 0.4), 0.0, gain=0.5, pan=-0.2)
+    place(m, page_turn(rng, 0.24, 0.45), 0.14, gain=0.6, pan=0.15)
+    place(m, page_settle(rng), 0.14 + 0.21, gain=0.35)
     return m.buf
 
 
