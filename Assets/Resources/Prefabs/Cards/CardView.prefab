@@ -3843,8 +3843,9 @@ MonoBehaviour:
   haloSprite: {fileID: 21300000, guid: 03b307adec9602a4e86940eecc737106, type: 3}
   wideHaloSprite: {fileID: 21300000, guid: 7bef0e9c9ef1f1a4fb37fe0e91893696, type: 3}
   lightEdge: 1
-  breathMin: 0.7
+  breathMin: 0.4
   breathMax: 1
+  edgeBreathMin: 0.75
   selectedBoost: 1.35
   flareWhiten: 0.35
   flareGrow: 0.03

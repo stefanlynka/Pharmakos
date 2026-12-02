@@ -20,8 +20,11 @@ public class CardRimGlow : MonoBehaviour
     [SerializeField] bool lightEdge = true;
 
     [Header("Breath (the preset's pulse rate)")]
-    [Range(0f, 1f)] [SerializeField] float breathMin = 0.7f;
+    [Tooltip("The halo's strength at the bottom of each breath (1 = steady).")]
+    [Range(0f, 1f)] [SerializeField] float breathMin = 0.4f;
     [Range(0f, 1f)] [SerializeField] float breathMax = 1f;
+    [Tooltip("The lit edge breathes less than the halo, so a card that can act still reads at the bottom of a breath.")]
+    [Range(0f, 1f)] [SerializeField] float edgeBreathMin = 0.75f;
 
     [Header("Selected and flares")]
     [Tooltip("Selected (IntensityScale > 1) multiplies the breath by this.")]
@@ -56,13 +59,9 @@ public class CardRimGlow : MonoBehaviour
             scaleRead = true;
         }
 
-        float strength = Mathf.Lerp(breathMin, breathMax, pulse) * resting;
-        if (intensityScale > 1.01f)
-            strength *= selectedBoost;
-        strength = Mathf.Max(strength, flare);
-
+        float boost = intensityScale > 1.01f ? selectedBoost : 1f;
         Color c = Color.Lerp(color, Color.white, flare * flareWhiten);
-        c.a = Mathf.Clamp01(strength);
+        c.a = Strength(breathMin, pulse, resting, boost, flare);
 
         if (halo != null)
         {
@@ -74,6 +73,12 @@ public class CardRimGlow : MonoBehaviour
         }
 
         if (edge != null)
+        {
+            c.a = Strength(edgeBreathMin, pulse, resting, boost, flare);
             edge.color = c;
+        }
     }
+
+    float Strength(float min, float pulse, float resting, float boost, float flare) =>
+        Mathf.Clamp01(Mathf.Max(Mathf.Lerp(min, breathMax, pulse) * resting * boost, flare));
 }
