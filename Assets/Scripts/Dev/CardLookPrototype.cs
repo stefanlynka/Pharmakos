@@ -23,7 +23,8 @@ public class CardLookPrototype : MonoBehaviour
         public Color? CostColor;
         public Color EdgeColor = new Color(0.07f, 0.055f, 0.045f);
         public bool RimByDefault = true;
-        public bool RimLightsEdge;       // the glow also lights the card's own outer edge (a band on top of the frame)
+        public bool RimLightsEdge;
+        public bool KeepCard;            // leave the card as shipped; only the glow changes       // the glow also lights the card's own outer edge (a band on top of the frame)
     }
 
     // TMP vertex colours render lighter than set in this Linear project (see View/CLAUDE.md), so dark text is set darker.
@@ -50,6 +51,9 @@ public class CardLookPrototype : MonoBehaviour
         new Look { Name = "I  Dim bronze, bronze keyline", Folder = "I_BronzeKeyline", EdgeColor = new Color(0.2f, 0.15f, 0.09f), RimLightsEdge = true },
         new Look { Name = "J  Dim bronze, deep offering keyline", Folder = "J_DeepOffering", EdgeColor = new Color(0.2f, 0.15f, 0.09f), RimLightsEdge = true },
         new Look { Name = "I2 Dim bronze, bronze keyline, halo only", Folder = "I_BronzeKeyline", EdgeColor = new Color(0.2f, 0.15f, 0.09f) },
+        // Round 4: the shipped card untouched (black bevel, thin mint / ice keyline round the art), only the glow swapped.
+        new Look { Name = "K  Shipped card, new glow (halo)", Folder = null, KeepCard = true },
+        new Look { Name = "K2 Shipped card, new glow lights edge", Folder = null, KeepCard = true, RimLightsEdge = true },
     };
 
     public static int Index;
@@ -84,7 +88,10 @@ public class CardLookPrototype : MonoBehaviour
     }
 
     /// <summary>Card-art grades (CardArtClip shader globals). 0 = off.</summary>
-    public static readonly string[] GradeNames = { "off", "vignette 0.4", "vignette 0.6", "vignette 0.8", "vignette 1.0", "gentle", "medium" };
+    // Vignette-only steps. Past ~1.16 the corners clip to black (the shader's falloff runs from 45% of the way out).
+    static readonly float[] Vignettes = { 0f, 0.4f, 0.6f, 0.8f, 1.0f, 1.25f, 1.5f, 2.0f };
+    public static readonly string[] GradeNames =
+        { "off", "vignette 0.4", "vignette 0.6", "vignette 0.8", "vignette 1.0", "vignette 1.25", "vignette 1.5", "vignette 2.0", "gentle", "medium" };
     public static int Grade;
     public static bool ArtGrade => Grade != 0;
 
@@ -101,13 +108,13 @@ public class CardLookPrototype : MonoBehaviour
         Vector4 tint = Vector4.one, shadow = Vector4.zero;
         switch (Grade)
         {
-            case 1: case 2: case 3: case 4: // edge darkening only: seats the art inside its frame, colours untouched
-                vignette = 0.2f + 0.2f * Grade;
+            case 1: case 2: case 3: case 4: case 5: case 6: case 7: // edge darkening only: colours untouched
+                vignette = Vignettes[Grade];
                 break;
-            case 5: // a touch of warmth and highlight roll-off, saturation nearly kept
+            case 8: // a touch of warmth and highlight roll-off, saturation nearly kept
                 sat = 0.92f; tint = new Vector4(1f, 0.95f, 0.88f, 1); shoulder = 0.2f; vignette = 0.3f;
                 break;
-            case 6: // the Medium grade from Claude/ArtGrade
+            case 9: // the Medium grade from Claude/ArtGrade
                 sat = 0.62f; tint = new Vector4(1f, 0.88f, 0.72f, 1); shadow = new Vector4(0.012f, 0.008f, 0.006f, 1);
                 shoulder = 0.7f; vignette = 0.4f;
                 break;
@@ -279,6 +286,18 @@ public class CardLookPrototype : MonoBehaviour
         }
 
         Look look = Current;
+        if (look.KeepCard)
+        {
+            // coming from a framed look: put the card back as shipped first
+            if (st.Frame != null || st.TextColors.Count > 0)
+            {
+                Restore(card, st);
+                st = new CardState();
+                states[card] = st;
+            }
+            ApplyGlow(card, st);
+            return;
+        }
         bool isFollower = card.Card is Follower;
         string layout = isFollower
             ? (card.IsInDescriptiveMode ? "F_desc" : "F_board")
