@@ -10,14 +10,19 @@ using UnityEngine;
 public class AttackArrowPreview
 {
     const string ArrowResourcePath = "Prefabs/Misc/3DArrow";
-    const float ArrowSpeed = 4.5f;
-    const float ArrowVisualScale = 2f;
-    const float ArrowSpacing = 2.8f * ArrowVisualScale;
+    const float ArrowSpeed = 4f;
+    const float ArrowVisualScale = 1.4f;
+    const float ArrowSpacing = 2.9f * ArrowVisualScale;
     const float TargetArrowLength = 1.65f;
     public const float ArcHeight = 2.4f;
     public const float SpellArcHeight = 6f;
-    const float HideDepth = 1.75f;
     const float AppearBelowTop = 2f;
+    // Both ends of a stream sit this far up the camera ray from the card / board point,
+    // so they stay on the same screen spot but no card face can swallow an arrow.
+    const float LiftTowardCamera = 1f;
+    // Arrows grow out of the launch point and shrink into the target over this many arrow lengths.
+    const float GrowArrowLengths = 0.9f;
+    const float ShrinkArrowLengths = 0.9f;
     const float MinPathLength = 0.8f;
     const int MaxArrows = 48;
     const int ArcSamples = 16;
@@ -29,6 +34,9 @@ public class AttackArrowPreview
     float arrowWorldLength = TargetArrowLength;
     Vector3 tipLocal = Vector3.left;
     Vector3 faceLocal = Vector3.forward;
+    // The mesh's tip in the arrow root's space at scale 1. Arrows are placed by their tip,
+    // so the stream starts exactly at the launch point and ends exactly at the target.
+    Vector3 tipPointLocal = Vector3.zero;
 
     readonly List<ArrowStream> streams = new List<ArrowStream>();
     readonly Stack<Transform> pool = new Stack<Transform>();
@@ -54,7 +62,6 @@ public class AttackArrowPreview
 
     struct Flight
     {
-        public Vector3 LeadStart;
         public Vector3 Launch;
         public Vector3 Control;
         public Vector3 FirstOut;
@@ -62,15 +69,16 @@ public class AttackArrowPreview
         public Vector3 SecondIn;
         public Vector3 SecondOut;
         public Vector3 Middle;
-        public Vector3 TailEnd;
-        public Vector3 ExitDirection;
         public bool HasWaypoint;
-        public float LeadLength;
         public float ArcLength;
         public float SecondArcLength;
-        public float TailLength;
         public float TotalLength;
     }
+
+#if UNITY_EDITOR
+    /// <summary>Editor only: when set, aim previews use this screen point instead of the mouse, so they can be captured from scripts.</summary>
+    public static Vector2? DebugCursor;
+#endif
 
     readonly List<StreamAim> hoverAims = new List<StreamAim>();
     readonly List<float> emptySlots = new List<float>();
@@ -373,38 +381,38 @@ public class AttackArrowPreview
 
     void AdvanceStream(ArrowStream stream, Transform facing, Vector3 launch, Vector3 end, Vector3 boardNormal, bool hasWaypoint, Vector3 waypoint, float arcHeight, bool keepArcHeight)
     {
+        // Arrows used to rise out of the board and sink into the target, hidden by depth.
+        // How much of each showed depended on the shot's angle, so the stream seemed to
+        // start and end in a different place for every distance. Now each arrow grows out
+        // of one fixed point and shrinks into the target, tip first, whatever the angle.
+        Camera camera = GetCamera();
+        launch = TowardCamera(launch, camera);
+        end = TowardCamera(end, camera);
+        if (hasWaypoint)
+            waypoint = TowardCamera(waypoint, camera);
+
         if (!TryBuildFlight(launch, end, boardNormal, hasWaypoint, waypoint, arcHeight, keepArcHeight, out Flight flight))
         {
             ClearStream(stream);
             return;
         }
 
-        // Distances are measured forward from the card. The hidden lead grows as the
-        // shot gets shallower; anchoring there dragged every arrow backward.
         FillArcDistances(stream, ref flight);
         stream.Distance = Mathf.Repeat(stream.Distance + ArrowSpeed * Time.deltaTime, ArrowSpacing);
 
-        float reach = flight.ArcLength + flight.SecondArcLength + flight.TailLength;
         float phase = stream.Distance;
-        int first = Mathf.FloorToInt((-flight.LeadLength - phase) / ArrowSpacing) + 1;
-        int last = Mathf.FloorToInt((reach - phase) / ArrowSpacing);
-        if (last < first)
+        if (flight.TotalLength < phase)
         {
             ClearStream(stream);
             return;
         }
 
-        if (last - first + 1 > MaxArrows)
-            first = last - MaxArrows + 1;
-
-        int count = last - first + 1;
+        int count = Mathf.Min(MaxArrows, Mathf.FloorToInt((flight.TotalLength - phase) / ArrowSpacing) + 1);
         EnsureArrowCount(stream, count);
+        count = Mathf.Min(count, stream.Arrows.Count);
         Vector3 cardUp = facing != null && facing.up.sqrMagnitude > 0.0001f ? facing.up : Vector3.up;
         for (int n = 0; n < count; n++)
-        {
-            float fromLaunch = phase + (first + n) * ArrowSpacing;
-            PlaceArrow(stream.Arrows[n], stream, flight, fromLaunch + flight.LeadLength, boardNormal, cardUp);
-        }
+            PlaceArrow(stream.Arrows[n], stream, flight, phase + n * ArrowSpacing, boardNormal, cardUp);
     }
 
     bool TryBuildFlight(Vector3 launch, Vector3 end, Vector3 boardNormal, bool hasWaypoint, Vector3 waypoint, float arcHeight, bool keepArcHeight, out Flight flight)
@@ -414,48 +422,15 @@ public class AttackArrowPreview
             return TryBuildWaypointFlight(launch, waypoint, end, boardNormal, out flight);
 
         // One arc from a fixed point on the source to the target.
-        // The exit direction is the arc's own initial tangent, so the arrow is
-        // aimed at that target as soon as it appears.
         Vector3 toTarget = end - launch;
         if (toTarget.sqrMagnitude < MinPathLength * MinPathLength)
             return false;
 
         float bow = keepArcHeight ? arcHeight : Mathf.Min(arcHeight, toTarget.magnitude * 0.35f);
-        Vector3 control = (launch + end) * 0.5f + boardNormal * bow;
-        Vector3 exitDir = control - launch;
-        if (exitDir.sqrMagnitude < 0.0001f)
-            return false;
-        exitDir.Normalize();
-
-        float towardCamera = Vector3.Dot(exitDir, boardNormal);
-        float lead = arrowWorldLength + 0.45f;
-        if (towardCamera > 0.05f)
-            lead = Mathf.Max(lead, (HideDepth + arrowWorldLength * 0.35f) / towardCamera);
-
-        Vector3 arriveDir = end - control;
-        if (arriveDir.sqrMagnitude < 0.0001f)
-            arriveDir = toTarget;
-        arriveDir.Normalize();
-
         flight.Launch = launch;
-        flight.LeadStart = launch - exitDir * lead;
-        flight.Control = control;
+        flight.Control = (launch + end) * 0.5f + boardNormal * bow;
         flight.Middle = end;
-        flight.TailEnd = end + arriveDir * (arrowWorldLength + 0.2f);
-        flight.ExitDirection = exitDir;
-
-        float hiddenLead = ArrowSpacing + arrowWorldLength * 0.5f;
-        if (lead < hiddenLead)
-        {
-            lead = hiddenLead;
-            flight.LeadStart = launch - exitDir * lead;
-        }
-
-        flight.LeadLength = lead;
-        flight.ArcLength = EstimateLength(launch, control, end);
-        flight.TailLength = Vector3.Distance(end, flight.TailEnd);
-        flight.TotalLength = flight.LeadLength + flight.ArcLength + flight.TailLength;
-        return flight.ArcLength > 0.05f;
+        return true;
     }
 
     bool TryBuildWaypointFlight(Vector3 launch, Vector3 waypoint, Vector3 end, Vector3 boardNormal, out Flight flight)
@@ -487,25 +462,10 @@ public class AttackArrowPreview
         flight.Launch = launch;
         flight.Waypoint = waypoint;
         flight.Middle = end;
-        flight.ExitDirection = exitDir;
         flight.Control = launch + exitDir * handleIn;
         flight.FirstOut = waypoint - through * handleIn;
         flight.SecondIn = waypoint + through * handleOut;
         flight.SecondOut = end - endTangent * handleOut;
-        flight.TailEnd = end + endTangent * (arrowWorldLength + 0.2f);
-
-        float towardCamera = Vector3.Dot(exitDir, boardNormal);
-        float lead = arrowWorldLength + 0.45f;
-        if (towardCamera > 0.05f)
-            lead = Mathf.Max(lead, (HideDepth + arrowWorldLength * 0.35f) / towardCamera);
-        lead = Mathf.Max(lead, ArrowSpacing + arrowWorldLength * 0.5f);
-
-        flight.LeadStart = launch - exitDir * lead;
-        flight.LeadLength = lead;
-        flight.ArcLength = 1f;
-        flight.SecondArcLength = 1f;
-        flight.TailLength = Vector3.Distance(end, flight.TailEnd);
-        flight.TotalLength = flight.LeadLength + flight.ArcLength + flight.SecondArcLength + flight.TailLength;
         return true;
     }
 
@@ -522,7 +482,7 @@ public class AttackArrowPreview
             flight.SecondArcLength = 0f;
         }
 
-        flight.TotalLength = flight.LeadLength + flight.ArcLength + flight.SecondArcLength + flight.TailLength;
+        flight.TotalLength = flight.ArcLength + flight.SecondArcLength;
     }
 
     static float FillCurve(float[] distances, Vector3 start, Vector3 control, Vector3 secondControl, Vector3 end, bool cubic)
@@ -556,20 +516,34 @@ public class AttackArrowPreview
         if (face.sqrMagnitude < 0.0001f)
             return;
 
-        arrow.position = SamplePosition(stream, flight, distance);
-        arrow.localScale = Vector3.one * arrowScale;
-        arrow.rotation = AlignRotation(tipLocal, tangent, faceLocal, face);
+        // Grow out of the launch point, shrink into the target.
+        float grow = distance / Mathf.Max(0.01f, arrowWorldLength * GrowArrowLengths);
+        float shrink = (flight.TotalLength - distance) / Mathf.Max(0.01f, arrowWorldLength * ShrinkArrowLengths);
+        float size = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(Mathf.Min(grow, shrink)));
+        float scale = Mathf.Max(0.0001f, arrowScale * size);
+
+        Quaternion rotation = AlignRotation(tipLocal, tangent, faceLocal, face);
+        arrow.rotation = rotation;
+        arrow.localScale = Vector3.one * scale;
+        arrow.position = SamplePosition(stream, flight, distance) - rotation * (tipPointLocal * scale);
+    }
+
+    static Vector3 TowardCamera(Vector3 point, Camera camera)
+    {
+        if (camera == null)
+            return point;
+
+        Vector3 toCamera = camera.orthographic
+            ? -camera.transform.forward
+            : camera.transform.position - point;
+        if (toCamera.sqrMagnitude < 0.0001f)
+            return point;
+
+        return point + toCamera.normalized * LiftTowardCamera;
     }
 
     static Vector3 SamplePosition(ArrowStream stream, Flight flight, float distance)
     {
-        if (distance < flight.LeadLength)
-        {
-            float t = flight.LeadLength > 0.0001f ? distance / flight.LeadLength : 0f;
-            return Vector3.Lerp(flight.LeadStart, flight.Launch, t);
-        }
-
-        distance -= flight.LeadLength;
         if (distance < flight.ArcLength)
         {
             float t = ArcParameter(stream.ArcDistance, distance);
@@ -585,34 +559,25 @@ public class AttackArrowPreview
             return Cubic(flight.Waypoint, flight.SecondIn, flight.SecondOut, flight.Middle, t);
         }
 
-        if (flight.HasWaypoint)
-            distance -= flight.SecondArcLength;
-        float tail = flight.TailLength > 0.0001f ? Mathf.Clamp01(distance / flight.TailLength) : 1f;
-        return Vector3.Lerp(flight.Middle, flight.TailEnd, tail);
+        return flight.Middle;
     }
 
     static Vector3 SampleTangent(ArrowStream stream, Flight flight, float distance)
     {
-        if (distance < flight.LeadLength)
-            return flight.ExitDirection;
-
-        distance -= flight.LeadLength;
-        if (distance < flight.ArcLength)
+        if (!flight.HasWaypoint)
         {
-            float t = ArcParameter(stream.ArcDistance, distance);
-            if (flight.HasWaypoint)
-                return CubicTangent(flight.Launch, flight.Control, flight.FirstOut, flight.Waypoint, t);
+            float t = ArcParameter(stream.ArcDistance, Mathf.Min(distance, flight.ArcLength));
             return QuadraticTangent(flight.Launch, flight.Control, flight.Middle, t);
         }
 
-        distance -= flight.ArcLength;
-        if (flight.HasWaypoint && distance < flight.SecondArcLength)
+        if (distance < flight.ArcLength)
         {
-            float t = ArcParameter(stream.SecondArcDistance, distance);
-            return CubicTangent(flight.Waypoint, flight.SecondIn, flight.SecondOut, flight.Middle, t);
+            float t = ArcParameter(stream.ArcDistance, distance);
+            return CubicTangent(flight.Launch, flight.Control, flight.FirstOut, flight.Waypoint, t);
         }
 
-        return flight.TailEnd - flight.Middle;
+        float second = ArcParameter(stream.SecondArcDistance, Mathf.Min(distance - flight.ArcLength, flight.SecondArcLength));
+        return CubicTangent(flight.Waypoint, flight.SecondIn, flight.SecondOut, flight.Middle, second);
     }
 
     static float ArcParameter(float[] distances, float distance)
@@ -752,6 +717,10 @@ public class AttackArrowPreview
 
         tipLocal = arrow.InverseTransformDirection(renderer.transform.TransformDirection(meshTip)).normalized;
         faceLocal = arrow.InverseTransformDirection(renderer.transform.TransformDirection(meshFace)).normalized;
+
+        Vector3 meshTipPoint = renderer.localBounds.center;
+        meshTipPoint[longAxis] -= size[longAxis] * 0.5f;
+        tipPointLocal = arrow.InverseTransformPoint(renderer.transform.TransformPoint(meshTipPoint));
 
         Vector3 lossy = renderer.transform.lossyScale;
         float renderedLength = Mathf.Max(
@@ -959,7 +928,12 @@ public class AttackArrowPreview
     {
         point = default;
         Plane plane = new Plane(planeNormal, planePoint);
-        Ray ray = camera.ScreenPointToRay(Input.mousePosition);
+        Vector3 cursor = Input.mousePosition;
+#if UNITY_EDITOR
+        if (DebugCursor.HasValue)
+            cursor = DebugCursor.Value;
+#endif
+        Ray ray = camera.ScreenPointToRay(cursor);
         if (!plane.Raycast(ray, out float distance))
             return false;
 
@@ -1170,20 +1144,6 @@ public class AttackArrowPreview
     {
         float u = 1f - t;
         return (2f * u * (control - start)) + (2f * t * (end - control));
-    }
-
-    static float EstimateLength(Vector3 start, Vector3 control, Vector3 end)
-    {
-        const int steps = 8;
-        float length = 0f;
-        Vector3 previous = start;
-        for (int i = 1; i <= steps; i++)
-        {
-            Vector3 point = Quadratic(start, control, end, i / (float)steps);
-            length += Vector3.Distance(previous, point);
-            previous = point;
-        }
-        return length;
     }
 
     static Quaternion AlignRotation(Vector3 fromTip, Vector3 toTip, Vector3 fromFace, Vector3 toFace)
