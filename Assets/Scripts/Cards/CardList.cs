@@ -2641,7 +2641,7 @@ public class Keres : Follower
         effectDef.EffectInstances.Add(newEffectInstance);
     }
 }
-// When any Follower dies: Deal 2 damage to the opponent
+// When another Follower dies: Deal 2 damage to the opponent
 public class Erinyes : Follower
 {
     public Erinyes() : base()
@@ -2660,7 +2660,7 @@ public class Erinyes : Follower
         SetBaseStats(1, 2);
         inherentValue = 4;
 
-        Text = "When any Follower dies: Deal 2 damage to the opponent";
+        Text = "When another Follower dies: Deal 2 damage to the opponent";
         Icon = IconType.Skull;
 
         SetupInnateEffects();
@@ -2678,6 +2678,7 @@ public class Erinyes : Follower
     {
         ChangePlayerHealthInstance changePlayerHealthInstance = new ChangePlayerHealthInstance(effectDef, instanceTarget, offset, 0, EffectTrigger.OnAnyFollowerDeath);
         changePlayerHealthInstance.Init(-2, false);
+        changePlayerHealthInstance.IgnoreOwnDeath = true;
         effectDef.EffectInstances.Add(changePlayerHealthInstance);
     }
 }

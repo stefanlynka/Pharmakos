@@ -76,6 +76,8 @@ public class StaticFollowerEffectInstance : FollowerEffectInstance
 public class TriggeredFollowerEffectInstance: FollowerEffectInstance
 {
     public EffectTrigger effectTrigger = EffectTrigger.None;
+    /// <summary>For OnAnyFollowerDeath: skip the death of the follower this effect sits on ("when another Follower dies").</summary>
+    public bool IgnoreOwnDeath = false;
     public TriggeredFollowerEffectInstance(FollowerEffect def, Follower affectedFollower, int offsetFromOwner = 0, int effectNum = 0, EffectTrigger effectTrigger = EffectTrigger.None) : base(def, affectedFollower, offsetFromOwner, effectNum)
     {
         this.effectTrigger = effectTrigger;
@@ -188,6 +190,7 @@ public class TriggeredFollowerEffectInstance: FollowerEffectInstance
     }
     private void OnDeath(Follower follower)
     {
+        if (IgnoreOwnDeath && follower == AffectedFollower) return;
         TriggerFromEvent(follower);
     }
     private void OnSpellPlayed(Spell spell)
