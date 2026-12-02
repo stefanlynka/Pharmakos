@@ -78,8 +78,11 @@ def rrect_path(x0, y0, x1, y1, r):
 
 
 class Layout:
-    def __init__(self, name):
+    def __init__(self, name, full_art=False):
+        """full_art: keep the game's own layouts (Stats for followers with no summary icon: art down to the bottom with
+        notches for the stat numbers; a notch for the cost when it shows) instead of one stat bar for everyone."""
         self.name = name
+        self.full_art = full_art
         self.cost = "_cost" in name             # the cost is shown (hand, shop): a socket at the top-left corner
         self.icon = "_icon" in name             # follower with a summary icon in its stat bar
         name = name.replace("_cost", "").replace("_icon", "")
@@ -99,6 +102,35 @@ class Layout:
         else:
             self.textbox = None
         self.has_stats = self.follower
+        # Notches, as the game's CardArtLayoutAssets cut them (UV of the art sprite, which spans x 3.8 .. 96.2).
+        self.stat_notch = None        # (right edge x of the left notch, top y) for full-art followers
+        self.cost_notch = None        # (right edge x, bottom y) when the cost shows
+        if full_art:
+            if self.follower and not self.desc and not self.icon:
+                self.window = (SIDE, top, W - SIDE, SPELL_B)
+                self.stat_notch = (3.8 + 0.15 * 92.4, SPELL_B - 0.11 * H)
+            if self.cost:
+                self.cost_notch = (3.8 + 0.16 * 92.4, top + 0.03 * H)
+
+    def window_points(self, grow=0.0):
+        """The art window as a polygon (clockwise from top-left), grown outward by `grow`, notches included."""
+        x0, y0, x1, y1 = self.window
+        x0, y0, x1, y1 = x0 - grow, y0 - grow, x1 + grow, y1 + grow
+        pts = []
+        if self.cost_notch:
+            nx, ny = self.cost_notch
+            pts += [(x0, ny + grow), (nx + grow, ny + grow), (nx + grow, y0)]
+        else:
+            pts.append((x0, y0))
+        pts.append((x1, y0))
+        if self.stat_notch:
+            nx, ny = self.stat_notch
+            rx = W - nx
+            pts += [(x1, ny - grow), (rx - grow, ny - grow), (rx - grow, y1), (nx + grow, y1), (nx + grow, ny - grow),
+                    (x0, ny - grow)]
+        else:
+            pts += [(x1, y1), (x0, y1)]
+        return pts
 
     def offering(self, lifted=True):
         if self.follower:
@@ -111,6 +143,23 @@ def frame_mask(lay, inset=0.0, r=1.4):
     x0, y0, x1, y1 = lay.window
     return (rrect_path(0, 0, W, H, CORNER_R) + " " +
             rrect_path(x0 + inset, y0 + inset, x1 - inset, y1 - inset, r))
+
+
+def rounded_poly(pts, r):
+    """Closed path through pts with every corner (convex or concave) rounded by r."""
+    n = len(pts)
+    out = []
+    for i in range(n):
+        px, py = pts[i - 1]
+        cx, cy = pts[i]
+        nx, ny = pts[(i + 1) % n]
+        din = math.hypot(cx - px, cy - py)
+        dout = math.hypot(nx - cx, ny - cy)
+        rr = min(r, din / 2, dout / 2)
+        ax, ay = cx + (px - cx) * rr / din, cy + (py - cy) * rr / din
+        bx, by = cx + (nx - cx) * rr / dout, cy + (ny - cy) * rr / dout
+        out.append(("M" if i == 0 else "L") + f"{f(ax)} {f(ay)} Q{f(cx)} {f(cy)} {f(bx)} {f(by)}")
+    return " ".join(out) + " Z"
 
 
 def svg_wrap(body, defs=""):
@@ -406,12 +455,53 @@ def build_red_figure(lay):
     return svg_wrap("".join(b), defs)
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# F/G/H. Refined, edged (round 2, after Stefan's notes): today's card kept honest. A warm, still distinctly black
+#    body; the art framed by a keyline in the offering colour; loose digits with no sockets; the game's own layouts
+#    (full art down to the bottom for followers with no abilities, notches for stats and cost); no ornament. What's new
+#    is an outer edge that catches a little light from above, so the card's silhouette reads on the dark board even
+#    when it isn't glowing. The three variants differ only in that edge's colour.
+
+BODY_TOP = "#1B1511"
+BODY_BOTTOM = "#110D0A"
+EDGES = {
+    # (top colour, bottom colour): the light falls from above, so the bottom edge is the dimmer one
+    "bronze": ("#C9A063", "#6A4C2C"),
+    "bone": ("#E8DCC2", "#A89C84"),
+    "offering": None,                 # follows the card type: Crop / Scroll, lifted at the top
+}
+OFFERING_EDGE = {True: ("#7DB57F", "#2F5F35"), False: ("#7FA9D6", "#2B5179")}
+
+
+def build_edged(lay, edge):
+    top, bottom = EDGES[edge] or OFFERING_EDGE[lay.follower]
+    defs = (f'<linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BODY_TOP}"/>'
+            f'<stop offset="1" stop-color="{BODY_BOTTOM}"/></linearGradient>'
+            f'<linearGradient id="edge" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="{top}"/>'
+            f'<stop offset="0.5" stop-color="{bottom}" stop-opacity="0.9"/><stop offset="1" stop-color="{bottom}"/>'
+            f'</linearGradient>')
+    window = rounded_poly(lay.window_points(), 1.4)
+    b = [f'<path d="{rrect_path(0, 0, W, H, CORNER_R)} {window}" fill="url(#body)" fill-rule="evenodd"/>']
+    # the outer edge (about 1.5 px at board size) and a dark line inside it so it stays crisp against the body
+    b.append(rrect(0.85, 0.85, W - 0.85, H - 0.85, CORNER_R - 0.6, fill="none", stroke="url(#edge)",
+                   stroke_width="1.5"))
+    b.append(rrect(1.9, 1.9, W - 1.9, H - 1.9, CORNER_R - 1.4, fill="none", stroke="#080605", stroke_width="0.5",
+                   opacity="0.8"))
+    # art keyline in the offering colour, following the notches
+    b.append(f'<path d="{rounded_poly(lay.window_points(0.75), 1.8)}" fill="none" stroke="{lay.offering()}" '
+             f'stroke-width="1.0"/>')
+    return svg_wrap("".join(b), defs)
+
+
 DIRECTIONS = {
     "A_BlackFigure": (build_black_figure, {"grain": 0.05, "mottle": 0.03, "soot": 0.12}),
     "B_VotiveStele": (build_votive_stele, {"grain": 0.05, "mottle": 0.035, "soot": 0.30}),
     "C_KilnGold": (build_kiln_gold, {"grain": 0.04, "mottle": 0.02, "soot": 0.10}),
     "D_Refined": (build_refined, {"grain": 0.03, "mottle": 0.0, "soot": 0.0}),
     "E_RedFigure": (build_red_figure, {"grain": 0.05, "mottle": 0.04, "soot": 0.18}),
+    "F_EdgeBronze": (lambda lay: build_edged(lay, "bronze"), {"grain": 0.02, "mottle": 0.0, "soot": 0.0}, True),
+    "G_EdgeBone": (lambda lay: build_edged(lay, "bone"), {"grain": 0.02, "mottle": 0.0, "soot": 0.0}, True),
+    "H_EdgeOffering": (lambda lay: build_edged(lay, "offering"), {"grain": 0.02, "mottle": 0.0, "soot": 0.0}, True),
 }
 
 LAYOUTS = [b + c for b in ["F_board", "F_board_icon", "F_desc", "F_desc_icon", "S_full", "S_desc"] for c in ["", "_cost"]]
@@ -453,13 +543,15 @@ def main():
     only = sys.argv[1:]
     browser = summary_mono.find_browser()
     os.makedirs(SVG_DIR, exist_ok=True)
-    for name, (builder, mat) in DIRECTIONS.items():
+    for name, entry in DIRECTIONS.items():
         if only and name not in only:
             continue
+        builder, mat = entry[0], entry[1]
+        full_art = len(entry) > 2 and entry[2]
         out_dir = os.path.join(OUT_ROOT, name)
         os.makedirs(out_dir, exist_ok=True)
         for i, layout_name in enumerate(LAYOUTS):
-            svg = builder(Layout(layout_name))
+            svg = builder(Layout(layout_name, full_art))
             svg_path = os.path.join(SVG_DIR, f"{name}_{layout_name}.svg")
             with open(svg_path, "w", encoding="utf-8") as fh:
                 fh.write(svg)

@@ -39,6 +39,11 @@ public class CardLookPrototype : MonoBehaviour
         new Look { Name = "C  Kiln and gold", Folder = "C_KilnGold", EdgeColor = new Color(0.08f, 0.065f, 0.05f) },
         new Look { Name = "D  Refined current", Folder = "D_Refined" },
         new Look { Name = "E  Red-figure", Folder = "E_RedFigure", EdgeColor = new Color(0.30f, 0.13f, 0.07f) },
+        // Round 2 (after Stefan's notes): today's card kept honest, with an outer edge that reads on the dark board.
+        // Full art for followers with no abilities, loose digits, no ornament. Only the edge colour differs.
+        new Look { Name = "F  Edged: bronze", Folder = "F_EdgeBronze", EdgeColor = new Color(0.30f, 0.22f, 0.13f) },
+        new Look { Name = "G  Edged: bone", Folder = "G_EdgeBone", EdgeColor = new Color(0.36f, 0.33f, 0.28f) },
+        new Look { Name = "H  Edged: offering", Folder = "H_EdgeOffering", EdgeColor = new Color(0.12f, 0.2f, 0.16f) },
     };
 
     public static int Index;
@@ -71,21 +76,41 @@ public class CardLookPrototype : MonoBehaviour
         Debug.Log($"Card look: {Current.Name} (rim glow {(UseRim ? "on" : "off")})");
     }
 
-    /// <summary>The Medium card-art grade from Claude/ArtGrade (shader globals; 0 strength = off).</summary>
-    public static bool ArtGrade;
+    /// <summary>Card-art grades (CardArtClip shader globals). 0 = off.</summary>
+    public static readonly string[] GradeNames = { "off", "vignette", "gentle", "medium" };
+    public static int Grade;
+    public static bool ArtGrade => Grade != 0;
 
-    public static void ToggleArtGrade() => SetArtGrade(!ArtGrade);
+    public static void ToggleArtGrade() => SetGrade((Grade + 1) % GradeNames.Length);
 
-    public static void SetArtGrade(bool on)
+    public static void SetArtGrade(bool on) => SetGrade(on ? 3 : 0);
+
+    public static void SetGrade(int grade)
     {
         Ensure();
-        ArtGrade = on;
-        Shader.SetGlobalFloat("_ArtGradeStrength", on ? 1f : 0f);
-        Shader.SetGlobalFloat("_ArtGradeSaturation", 0.62f);
-        Shader.SetGlobalVector("_ArtGradeTint", new Vector4(1f, 0.88f, 0.72f, 1));
-        Shader.SetGlobalVector("_ArtGradeShadow", new Vector4(0.012f, 0.008f, 0.006f, 1));
-        Shader.SetGlobalFloat("_ArtGradeShoulder", 0.7f);
-        Shader.SetGlobalFloat("_ArtGradeVignette", 0.4f);
+        Grade = Mathf.Clamp(grade, 0, GradeNames.Length - 1);
+        // saturation, tint, shadow lift, shoulder, vignette
+        float sat = 1f, shoulder = 0f, vignette = 0f;
+        Vector4 tint = Vector4.one, shadow = Vector4.zero;
+        switch (Grade)
+        {
+            case 1: // edge darkening only: seats the art inside its keyline, colours untouched
+                vignette = 0.35f;
+                break;
+            case 2: // a touch of warmth and highlight roll-off, saturation nearly kept
+                sat = 0.92f; tint = new Vector4(1f, 0.95f, 0.88f, 1); shoulder = 0.2f; vignette = 0.3f;
+                break;
+            case 3: // the Medium grade from Claude/ArtGrade
+                sat = 0.62f; tint = new Vector4(1f, 0.88f, 0.72f, 1); shadow = new Vector4(0.012f, 0.008f, 0.006f, 1);
+                shoulder = 0.7f; vignette = 0.4f;
+                break;
+        }
+        Shader.SetGlobalFloat("_ArtGradeStrength", Grade == 0 ? 0f : 1f);
+        Shader.SetGlobalFloat("_ArtGradeSaturation", sat);
+        Shader.SetGlobalVector("_ArtGradeTint", tint);
+        Shader.SetGlobalVector("_ArtGradeShadow", shadow);
+        Shader.SetGlobalFloat("_ArtGradeShoulder", shoulder);
+        Shader.SetGlobalFloat("_ArtGradeVignette", vignette);
     }
 
     void OnDisable()
@@ -115,20 +140,23 @@ public class CardLookPrototype : MonoBehaviour
     public static bool CaptureDone = true;
 
     public static void CaptureAll(string prefix, bool? rim = null, bool grade = false, int superSize = 2, int[] only = null)
+        => CaptureAll(prefix, rim, grade ? 3 : 0, superSize, only);
+
+    public static void CaptureAll(string prefix, bool? rim, int grade, int superSize = 2, int[] only = null)
     {
         Ensure();
         CaptureDone = false;
         instance.StartCoroutine(instance.CaptureRoutine(prefix, rim, grade, superSize, only));
     }
 
-    System.Collections.IEnumerator CaptureRoutine(string prefix, bool? rim, bool grade, int superSize, int[] only)
+    System.Collections.IEnumerator CaptureRoutine(string prefix, bool? rim, int grade, int superSize, int[] only)
     {
         string dir = Path.Combine(Path.GetDirectoryName(Application.dataPath) ?? ".", "Claude", "CardLook", "shots");
         Directory.CreateDirectory(dir);
         int keepIndex = Index;
         bool? keepRim = RimOverride;
-        bool keepGrade = ArtGrade;
-        SetArtGrade(grade);
+        int keepGrade = Grade;
+        SetGrade(grade);
         for (int i = 0; i < Looks.Length; i++)
         {
             if (only != null && System.Array.IndexOf(only, i) < 0)
@@ -140,7 +168,7 @@ public class CardLookPrototype : MonoBehaviour
             for (int f = 0; f < 4; f++) yield return null;
         }
         Set(keepIndex, keepRim);
-        SetArtGrade(keepGrade);
+        SetGrade(keepGrade);
         CaptureDone = true;
     }
 
@@ -172,7 +200,7 @@ public class CardLookPrototype : MonoBehaviour
         if ((Index == 0 && !ArtGrade) || CaptureMode.HideDevOverlays)
             return;
         GUI.Label(new Rect(12, UnityEngine.Screen.height - 28, 600, 24),
-            $"Card look: {Current.Name}   glow: {(UseRim ? "rim" : "mist")}   art grade: {(ArtGrade ? "on" : "off")}   (J / H look, U glow, Y grade)");
+            $"Card look: {Current.Name}   glow: {(UseRim ? "rim" : "mist")}   art grade: {GradeNames[Grade]}   (J / H look, U glow, Y grade)");
     }
 
     void LateUpdate()
