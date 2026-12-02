@@ -7,6 +7,12 @@ public class SummonFollowerAction : GameAction
     public Follower Follower;
     public int Index;
     public bool CreateCrops = true;
+
+    // Stats as the follower enters play. A follower that has no card view yet (a copy such as Reflection's)
+    // gets its view made with these rather than its printed stats.
+    int enteringAttack;
+    int enteringHealth;
+
     public SummonFollowerAction(Follower follower, int index = -1, bool createCrops = true)
     {
         Follower = follower;
@@ -37,6 +43,9 @@ public class SummonFollowerAction : GameAction
 
     public override void Execute(bool simulated = false, bool successful = true)
     {
+        enteringAttack = Follower.CurrentAttack;
+        enteringHealth = Follower.CurrentHealth;
+
         bool success = Follower.Owner.SummonFollower(Follower, Index, CreateCrops);
 
         if (!simulated && success)
@@ -49,7 +58,8 @@ public class SummonFollowerAction : GameAction
     {
         List<AnimationAction> animationActions = new List<AnimationAction>()
         {
-            new MoveCardAnimation(this, Follower, Follower.Owner, GameZone.Hand, Follower.Owner, GameZone.BattleRow, 0.2f, Index),
+            new MoveCardAnimation(this, Follower, Follower.Owner, GameZone.Hand, Follower.Owner, GameZone.BattleRow, 0.2f, Index)
+                .WithNewViewStats(enteringAttack, enteringHealth),
             //new SummonFollowerAnimation(this)
         };
         return animationActions;

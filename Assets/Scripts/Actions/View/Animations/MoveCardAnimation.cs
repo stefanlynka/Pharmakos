@@ -65,6 +65,20 @@ public class MoveCardAnimation : AnimationAction
             DeckPile.ExpectCardLeaving(previousOwner);
     }
 
+    // Stats for a follower whose card view has to be made here (it was never in a hand, e.g. a copy).
+    // Without them the new view shows the printed stats.
+    private bool hasNewViewStats;
+    private int newViewAttack;
+    private int newViewHealth;
+
+    public MoveCardAnimation WithNewViewStats(int attack, int health)
+    {
+        hasNewViewStats = true;
+        newViewAttack = attack;
+        newViewHealth = health;
+        return this;
+    }
+
     public override void Play(Action onFinish = null)
     {
         base.Play(onFinish);
@@ -74,6 +88,9 @@ public class MoveCardAnimation : AnimationAction
         {
             // Make a new ViewCard
             viewCard = View.Instance.MakeNewViewCard(card);
+
+            if (hasNewViewStats && viewCard is ViewFollower newViewFollower)
+                newViewFollower.SetStats(newViewAttack, newViewHealth);
 
             if (useCurrentScale)
             {
