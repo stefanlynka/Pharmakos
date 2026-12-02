@@ -127,7 +127,7 @@ public class AIPlayer : Player
                     if (!View.Instance.AnimationHandler.AnimationsComplete())
                         break;
 
-                    Debug.LogWarning("Planning Completed: Preparing");
+                    if (Controller.AIDebugMode) Debug.LogWarning("Planning Completed: Preparing");
                     TurnPhase = AITurnPhase.Executing;
                     planningTask = null;
                     planningCompleted = false;
@@ -139,10 +139,10 @@ public class AIPlayer : Player
                 }
                 break;
             case AITurnPhase.Executing:
-                Debug.LogWarning("Starting AI Turn");
+                if (Controller.AIDebugMode) Debug.LogWarning("Starting AI Turn");
                 foreach (PlayerDecision playerDecision in playerDecisions.Decisions)
                 {
-                    Debug.LogWarning("Decision: " + playerDecision.GetString());
+                    if (Controller.AIDebugMode) Debug.LogWarning("Decision: " + playerDecision.GetString());
                     bool result;
                     try
                     {
@@ -169,7 +169,7 @@ public class AIPlayer : Player
                 TurnPhase = TurnInterruptedEarly ? AITurnPhase.Waiting : AITurnPhase.Ending;
                 break;
             case AITurnPhase.Ending:
-                Debug.LogWarning("Ending AI Turn");
+                if (Controller.AIDebugMode) Debug.LogWarning("Ending AI Turn");
                 TurnPhase = AITurnPhase.Waiting;
                 var endTurnAction = new TryEndTurnAction(GameState.CurrentPlayer);
                 GameState.ActionHandler.AddAction(endTurnAction);
