@@ -75,3 +75,5 @@ MonoBehaviour:
     Intensity: 1.5
   ShakeStrength: 1.3
   LightningStrike: 1
+  StormBolts: 2
+  ClimaxRestrikes: 2

@@ -47,8 +47,14 @@ public class RitualTheme : ScriptableObject
     [Header("Impact")]
     [Tooltip("Scales the screen shake on the final note.")]
     [Range(0f, 3f)] public float ShakeStrength = 1f;
-    [Tooltip("Zeus: a lightning bolt strikes the target on the final note.")]
+    [Tooltip("Zeus: a lightning bolt strikes the target on the final note. Major rituals only (Old Ones counts as one).")]
     public bool LightningStrike;
+    [Tooltip("With Lightning Strike, Major rituals only: bolts that hit the board beside the target on the gathering notes, " +
+             "one per note in turn (a storm closing in). Their thunder is in the ritual's own clip.")]
+    [Range(0, 6)] public int StormBolts;
+    [Tooltip("With Lightning Strike, Major rituals only: how many times the final bolt flickers back down onto the target " +
+             "right after it lands (real lightning re-strikes), each with a smaller flash and shake.")]
+    [Range(0, 4)] public int ClimaxRestrikes;
 
     static readonly Dictionary<string, RitualTheme> cache = new Dictionary<string, RitualTheme>();
 

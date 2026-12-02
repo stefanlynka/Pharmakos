@@ -109,7 +109,7 @@ public static class RitualThemeBuilder
                     C(0.9f, 0.93f, 1f), C(1f, 0.85f, 0.5f), drag: 3f, stretch: true, intensity: 3f);
                 t.Drift = Embers(C(1f, 0.82f, 0.45f));
                 t.Extra = Off();
-                t.ShakeStrength = 1.3f; t.LightningStrike = true;
+                t.ShakeStrength = 1.3f; t.LightningStrike = true; t.StormBolts = 2; t.ClimaxRestrikes = 2;
                 break;
             case "Poseidon":
                 t.Glow = C(0.36f, 0.78f, 0.72f); t.Accent = C(0.85f, 1f, 0.95f);

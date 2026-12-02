@@ -12,6 +12,7 @@ What plays when a ritual is used. Entry point: `Ritual.GetPlayVfx` → `VfxLibra
   that god: beats, tail, particles, shake, lights, post pulse. Its clips must be rendered at the same pace:
   `DEFAULT_TEMPO` (0.75 pace, final notes x0.6) or a per-ritual entry in `TEMPO` in `build_ritual_sounds.py`.
   Fixed offsets inside a score (drum hits between beats) must be multiplied by `m.tempo`.
+- **Lightning** (`RitualTheme.LightningStrike`, Zeus) is for Major rituals only: Zeus Minor has none. Zeus Major is a storm: `StormBolts` hit the board beside the target on the gathering notes and `ClimaxRestrikes` flicker the final bolt back down (`RestrikeGap`), all through `LightningStrikes.Strike(..., thunder: false, flashScale)`; their thunder and the storm bed are in `ZeusMajor.wav` (`s_zeus_major`), and only the final bolt plays the shared Thunder clip.
 - "Major" = class name ends in `Major`, plus `OldOnesMinor` (`RitualInvocationVfx.IsMajor`). Minors play smaller
   (`MinorScale`), with 60% of the particles and `AudioHandler.MinorRitualVolumeScale`.
 - **Look per god:** `RitualTheme` assets in `Resources/Content/RitualThemes/<God>.asset` (god from `Ritual.God`, fallback

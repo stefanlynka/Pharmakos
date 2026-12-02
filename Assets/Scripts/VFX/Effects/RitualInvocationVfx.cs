@@ -9,7 +9,7 @@ using UnityEngine;
 ///     the god's sigil, which forms over the target while a seal turns beneath it and a shaft of the god's light grows.
 ///     Each note pulses the sigil and the seal.
 ///  2. The boon (final note): flash, shockwave, the god's particles, screen shake, a tinted post-processing pulse
-///     (and lightning for Zeus). The animation queue is released just after, so the ritual's effect plays out over:
+///     (and lightning for Zeus's Major, with storm bolts beside the target on the gathering notes). The animation queue is released just after, so the ritual's effect plays out over:
 ///  3. The tail: the sigil burns out, embers/petals/ash drift, the lights come back.
 /// Look per god comes from its <see cref="RitualTheme"/>; Minor rituals play it smaller and quicker.
 /// </summary>
@@ -116,6 +116,16 @@ public class RitualInvocationRun : MonoBehaviour
     Vector3 targetPos;
     Vector3 sigilPos;
     Vector3 up;
+    Vector3 right;
+    // Lightning still to come (storm bolts, re-strikes): when, where, and how hard.
+    readonly List<(float time, Vector3 point, float flash, float shake)> pendingBolts = new List<(float, Vector3, float, float)>();
+    int stormBoltsLeft;
+    int stormSide;
+
+    // Storm bolts land this far to the side of the target (world units; a card is ~6.6 wide), re-strikes this long apart.
+    const float StormMinOffset = 9f;
+    const float StormMaxOffset = 20f;
+    const float RestrikeGap = 0.075f;
     Transform targetTransform;
     ViewTarget targetView;
 
@@ -179,6 +189,9 @@ public class RitualInvocationRun : MonoBehaviour
         targetView = context.Target != null ? context.Target : context.Source;
         targetPos = targetTransform != null ? targetTransform.position : (context.Field != null ? context.Field.position : Vector3.zero);
         up = context.Field != null ? context.Field.up : Vector3.up;
+        right = context.Field != null ? context.Field.right : Vector3.right;
+        stormBoltsLeft = Lightning ? theme.StormBolts : 0;
+        stormSide = UnityEngine.Random.value < 0.5f ? -1 : 1;
         Vector3 toCam = cam != null ? (cam.transform.position - targetPos).normalized : Vector3.back;
         sigilPos = targetPos + toCam * SigilLift;
         sigilPos = KeepOnScreen(cam, sigilPos, SigilSize * scale * (theme != null ? theme.SigilScale : 1f) * 1.15f);
@@ -229,6 +242,17 @@ public class RitualInvocationRun : MonoBehaviour
             nextBeat++;
         }
 
+        for (int i = pendingBolts.Count - 1; i >= 0; i--)
+        {
+            if (elapsed < pendingBolts[i].time)
+                continue;
+            var bolt = pendingBolts[i];
+            pendingBolts.RemoveAt(i);
+            Strike(bolt.point, bolt.flash);
+            if (bolt.shake > 0f)
+                ScreenShakeHandler.Shake(bolt.shake, 0.18f * pace);
+        }
+
         UpdateVisuals();
 
         if (elapsed >= lifetime)
@@ -243,6 +267,7 @@ public class RitualInvocationRun : MonoBehaviour
             sealPulse = 1f;
             if (index > 0)
                 ScreenShakeHandler.Shake(0.12f * scale, 0.12f * pace);
+            StormBolt(index);
             return;
         }
 
@@ -261,11 +286,13 @@ public class RitualInvocationRun : MonoBehaviour
             SpawnLayer(theme.Extra, "Extra");
         }
 
-        if (theme != null && theme.LightningStrike && LightningStrikes.Instance != null)
+        if (Lightning)
         {
             Vector3 origin = targetPos + up * 48f;
             origin.z = LightningStrikeVfx.OriginZ;
             LightningStrikes.Instance.Strike(origin, targetPos);
+            for (int i = 0; i < theme.ClimaxRestrikes; i++)
+                pendingBolts.Add((elapsed + RestrikeGap * (i + 1) * (1f + 0.35f * i) * pace, targetPos, 0.55f / (i + 1), 0.3f / (i + 1)));
         }
 
         if (targetView is ViewPlayer && theme != null)
@@ -274,6 +301,35 @@ public class RitualInvocationRun : MonoBehaviour
             wash.a = 0.3f;
             VfxLibrary.PortraitColorFlash(wash, 0.9f * pace).Play(new VfxContext(null, targetView), null);
         }
+    }
+
+    // Lightning belongs to the Major ritual only (Zeus Minor answers without it).
+    bool Lightning => theme != null && theme.LightningStrike && fx.Major && LightningStrikes.Instance != null;
+
+    // Gathering note `index` (of beats.Length - 1) gets its share of the theme's storm bolts, alternating sides.
+    void StormBolt(int index)
+    {
+        int gatheringNotes = beats.Length - 1;
+        int count = stormBoltsLeft / Mathf.Max(1, gatheringNotes - index);
+        if (index == gatheringNotes - 1)
+            count = stormBoltsLeft;
+        for (int i = 0; i < count; i++)
+        {
+            float offset = UnityEngine.Random.Range(StormMinOffset, StormMaxOffset) * stormSide;
+            stormSide = -stormSide;
+            Vector3 point = targetPos + right * offset + up * UnityEngine.Random.Range(-4f, 4f);
+            pendingBolts.Add((elapsed + i * 0.09f * pace, point, 0.45f, 0.18f));
+        }
+        stormBoltsLeft -= count;
+    }
+
+    void Strike(Vector3 point, float flash)
+    {
+        if (LightningStrikes.Instance == null)
+            return;
+        Vector3 origin = point + up * 48f;
+        origin.z = LightningStrikeVfx.OriginZ;
+        LightningStrikes.Instance.Strike(origin, new[] { point }, false, flash);
     }
 
     void UpdateVisuals()

@@ -452,15 +452,58 @@ def crash(L, m, at, gain=0.6):
 
 
 # MIDI: 38 D2, 45 A2, 50 D3, 53 F3, 55 G3, 57 A3, 62 D4, 64 E4, 65 F4, 66 F#4, 67 G4, 69 A4, 70 Bb4, 74 D5
+STORM_THUNDER = os.path.join(ROOT, "Assets", "Resources", "Audio", "SFX", "Thunder.wav")
+
+
+def band(x, lo, hi):
+    n = len(x)
+    size = 1 << (n - 1).bit_length()
+    f = np.fft.rfftfreq(size, 1 / SR)
+    mask = (1 / (1 + (lo / np.maximum(f, 1)) ** 4)) * (1 / (1 + (f / hi) ** 4))
+    return np.stack([np.fft.irfft(np.fft.rfft(x[:, c], size) * mask, size)[:n] for c in range(x.shape[1])], axis=1)
+
+
 def s_zeus_major(L, m, b):
-    chord(L, m, "TrumpetSus", [57], b[0], 80, 0.8, 0.34)
-    chord(L, m, "FHornSus", [45], b[0], 80, 0.6, 0.34)
-    chord(L, m, "TrumpetSus", [62], b[1], 95, 0.9, 0.42)
-    chord(L, m, "FHornSus", [50], b[1], 95, 0.7, 0.42)
-    chord(L, m, "TrumpetSus", [62, 69], b[2], 120, 1.0, 1.5, 0.9)
-    chord(L, m, "FHornSus", [50, 57], b[2], 120, 0.8, 1.5, 0.9)
-    chord(L, m, "TromboneSus", [38], b[2], 120, 0.8, 1.5, 0.9)
-    crash(L, m, b[2], 0.55)
+    """A punishing storm. Wind and rain close in over the gathering, distant thunder cracks on the first two notes (where
+    RitualInvocationVfx's storm bolts hit beside the target), low brass climbs D -> Eb, and the final note is a full
+    D minor stab over a long rolling thunder (the strike's own clap is LightningStrikes' Thunder, played in game) with
+    quick cracks for the bolt's re-strikes (ClimaxRestrikes, RestrikeGap)."""
+    rng = np.random.default_rng(31)
+    climax = b[2]
+    tail = 2.2
+    n = int((climax + tail) * SR)
+    t = np.arange(n) / SR
+    rise = np.where(t < climax, 0.35 + 0.65 * (t / climax) ** 1.5, np.exp(-(t - climax) / 0.9))
+    gust = 0.7 + 0.3 * np.sin(2 * math.pi * 0.9 * t + 1.3) * np.sin(2 * math.pi * 0.37 * t)
+    wind = band(rng.standard_normal((n, 2)), 180, 1400) * (rise * gust)[:, None]
+    m.add(wind, 0.0, gain=0.5, align=False, scale=False)
+    rain = band(rng.standard_normal((n, 2)) * (rng.random((n, 1)) < 0.08), 2500, 9000) * rise[:, None]
+    m.add(rain, 0.0, gain=0.16, align=False, scale=False)
+
+    thunder = load(STORM_THUNDER)
+    # Distant strikes on the gathering notes, the second one closer
+    m.add(lowpass(resample(thunder, 2 ** (-4 / 12)), 1400), b[0], gain=0.55, pan=-0.4, dur=0.5, release=0.45, scale=False)
+    m.add(lowpass(resample(thunder, 2 ** (-3 / 12)), 2200), b[1], gain=0.75, pan=0.4, dur=0.45, release=0.45, scale=False)
+    # The roll after the strike, and cracks for the re-strikes (RitualInvocationVfx.RestrikeGap at the theme's pace)
+    m.add(lowpass(resample(thunder, 2 ** (-7 / 12)), 650), climax + 0.04, gain=1.0, dur=1.6, release=1.0, scale=False)
+    gap = 0.075 * m.tempo
+    for i, at in enumerate((gap, gap * 2 * 1.35)):
+        crack = band(rng.standard_normal((int(0.05 * SR), 2)), 1500, 9000) * np.exp(-np.arange(int(0.05 * SR)) / SR / 0.008)[:, None]
+        m.add(crack, climax + at, gain=0.45 / (i + 1), align=False, scale=False)
+
+    # Low brass: D, then Eb (a semitone of menace), then D minor
+    chord(L, m, "TromboneSus", [38], b[0], 105, 0.8, 0.28)
+    chord(L, m, "FHornSus", [45], b[0], 100, 0.6, 0.28)
+    chord(L, m, "TubaSus", [26], b[0], 100, 0.6, 0.28)
+    chord(L, m, "TromboneSus", [39], b[1], 115, 0.9, 0.32)
+    chord(L, m, "FHornSus", [46], b[1], 110, 0.7, 0.32)
+    chord(L, m, "TubaSus", [27], b[1], 110, 0.65, 0.32)
+    chord(L, m, "TromboneSus", [38, 45], b[2], 127, 0.9, 1.5, 0.9)
+    chord(L, m, "FHornSus", [50, 53], b[2], 127, 0.8, 1.5, 0.9)
+    chord(L, m, "TrumpetSus", [62, 65], b[2], 127, 0.8, 1.4, 0.9)
+    chord(L, m, "TubaSus", [26], b[2], 127, 0.8, 1.5, 0.9)
+    crash(L, m, b[2], 0.5)
+    gong(L, m, b[2], "ff", 0.6)
 
 
 def s_zeus_minor(L, m, b):
@@ -716,7 +759,7 @@ TEMPO = {}
 # one ritual (None = no weight).
 MAJOR_WEIGHT = dict(hit=1.5, pedal=0.6, tame=0.5)
 MINOR_WEIGHT = dict(hit=1.3, pedal=0.5, tame=0.45)  # a little lighter, so Majors land harder
-WEIGHT = {}
+WEIGHT = {"ZeusMajor": dict(hit=1.9, pedal=0.7, tame=0.5)}  # the storm lands hardest
 
 
 def weight_for(name):

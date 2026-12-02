@@ -29,6 +29,15 @@ public class LightningStrikes : MonoBehaviour
 
     public void Strike(Vector3 boltOrigin, IList<Vector3> targets)
     {
+        Strike(boltOrigin, targets, true, 1f);
+    }
+
+    /// <summary>
+    /// Strikes every target at once. thunder = false leaves the clap to the caller's own sound (Zeus Major's storm
+    /// bolts and re-strikes are in its invocation clip); flashScale scales the light flash.
+    /// </summary>
+    public void Strike(Vector3 boltOrigin, IList<Vector3> targets, bool thunder, float flashScale)
+    {
         if (lightningPrefab == null)
         {
             Debug.LogWarning("LightningStrikes has no lightning prefab assigned.");
@@ -48,9 +57,10 @@ public class LightningStrikes : MonoBehaviour
         if (!struck)
             return;
 
-        PlayThunder();
-        if (mainLight != null)
-            mainLight.Flash(lightFlashExtra, duration);
+        if (thunder)
+            PlayThunder();
+        if (mainLight != null && flashScale > 0f)
+            mainLight.Flash(lightFlashExtra * flashScale, duration);
     }
 
     bool PlayBolt(Vector3 boltOrigin, Vector3 target)
