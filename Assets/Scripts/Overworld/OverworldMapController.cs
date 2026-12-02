@@ -671,6 +671,10 @@ public class OverworldMapController : MonoBehaviour
         if (mouse.x < 0f || mouse.y < 0f || mouse.x > screenWidth || mouse.y > screenHeight)
             return Vector2.zero;
 
+        // Buttons near the edge (the legend's ?, Status, Map) shouldn't drag the map away while you aim at them.
+        if (IsPointerOverButton())
+            return Vector2.zero;
+
         float margin = CameraEdgePanMargin;
         float x = 0f;
         float z = 0f;
@@ -685,6 +689,12 @@ public class OverworldMapController : MonoBehaviour
             z = 1f;
 
         return new Vector2(x, z);
+    }
+
+    static bool IsPointerOverButton()
+    {
+        GameObject top = HoverGate.TopUIUnderPointer();
+        return top != null && top.GetComponentInParent<UnityEngine.UI.Selectable>() != null;
     }
 
     bool UseFreeMove()
