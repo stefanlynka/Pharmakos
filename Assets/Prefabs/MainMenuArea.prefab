@@ -10070,7 +10070,7 @@ Transform:
   m_GameObject: {fileID: 4433503844348256058}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -1.5, z: 0}
+  m_LocalPosition: {x: 0, y: 1.04, z: -1.44}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -10088,10 +10088,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 882bb0b0c41a6654a957852e30fc0ca5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Size: {x: 5.4, y: 7.95}
-  Depth: 0.88
-  SeatDepth: 0.8
-  CardScale: 0.9
+  Size: {x: 6.76, y: 9.77}
+  Depth: 1.12
+  SeatDepth: 1.07
+  CardScale: 1.05
   DropMargin: 2.5
   GlowMaterial: {fileID: 2100000, guid: b3c3b8fdfedad634592978fc3fe62b44, type: 2}
   GlowPreset: {fileID: 11400000, guid: 235d67678fa6bc14ca2c03f2d0048e5d, type: 2}
