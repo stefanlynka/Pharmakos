@@ -25,7 +25,7 @@ Presentation only: nothing here changes game state, and none of it runs in AI si
 
 - Clips: `Resources/Audio/SFX/Cues/<Id>.wav` (variants `<Id>_2`... rotate), rendered by `Tools/Audio/build_cue_sounds.py` from the CC0 VSCO samples in `Tools/Audio/Samples` plus synthesis. No voices. `--preview <folder>` writes an HTML page with players and spectrograms.
 - Trigger cues are short (hold ~0.22 s then fade; `BREVITY` lets rare ones ring longer). Spell casts are longer. Levels are mastered per sound (`LEVELS`, loudest 0.1 s RMS), then scaled by `AudioHandler.CueVolume` / `SpellCastVolume`. RMS overrates bass: the Price Of casts (heartbeat) are levelled by K-weighted loudness instead (`PRICE_LUFS`); compare sounds by LUFS (`k_loudness`), not RMS. Bass-heavy beats need harmonics above 150 Hz (saturation, a drum knock) to be heard on laptop speakers.
-- Card draw (Draw trigger, Scry, the Knowledge / Inspiration codas) is paper, not pitch: `paper`, `page_settle`, `riffle`. A rising chime read as an arcade coin.
+- Card draw (Draw trigger, Scry, the Knowledge / Inspiration codas) is paper, not pitch: `paper`, `page_settle`, `page_turn(s)`. A rising chime read as an arcade coin, and an even, quickening riffle of clicks as a wind-up toy: turn pages at uneven gaps, each a soft swish.
 - Repeats of one sound within 0.75 s climb a semitone each (max 7), get slightly quieter and shorten their beat, so combos read as a run of notes. Played on `AudioHandler.PlayPitched` (a small voice pool; `PlayOneShot` can't pitch per shot).
 - Timings shared with VFX are constants on both sides: `HEARTBEATS` ↔ `HeartbeatVfx.Beats` (Price Of...), `FATE_STRIKE` ↔ `TwistOfFateVfx.GatherTime`, `GNAW_CLOSE` ↔ `BiteVfx.CloseTime`.
 

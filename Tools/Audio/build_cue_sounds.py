@@ -59,7 +59,7 @@ CAST_DB = -16.5
 LEVELS = {
     "Chime": -22.0, "Boon": -21.0, "Siphon": -21.5, "Draw": -21.8, "Empower": -20.0, "Weaken": -20.0,
     "Doom": -17.5, "Maelstrom": -18.0, "CastFate": -15.0, "CastRoar": -15.0, "CastTitans": -15.5,
-    "CastSpell": -19.0, "CastScry": -18.5, "CastBless": -14.5, "CastHerald": -18.0,
+    "CastSpell": -19.0, "CastScry": -17.5, "CastBless": -14.5, "CastHerald": -18.0,
 }
 
 
@@ -210,18 +210,27 @@ def page_settle(rng):
     return peak_norm(x)
 
 
-def riffle(m, rng, at, count, gap0, gap1, gain=0.5):
-    """Pages flipping past under a thumb: `count` flaps whose spacing goes from gap0 to gap1, alternating sides.
-    Returns the time of the last flap."""
+def page_turn(rng, seconds=0.22, peak=0.4, lo=(450, 1300), hi=(3200, 7000), grit=0.12):
+    """One page turned over by hand: a soft swish whose band rises as the page lifts, with a slow flutter in it (the
+    page bending), not a click. Peak 1."""
+    n = int(seconds * SR)
+    x = sweep_filter(noise(rng, seconds), lo[0], lo[1], hi[0], hi[1])
+    flutter = 1 + 0.4 * peak_norm(ds.lowpass(rng.standard_normal((n, 1)), rng.uniform(18, 30)))
+    body = peak_norm(x * swell(seconds, seconds * peak, seconds * (1 - peak)) * flutter)
+    grains = peak_norm(crackle(rng, seconds, 500, seconds * 0.6, 2500, 9000)) * swell(seconds, seconds * peak,
+                                                                                       seconds * (1 - peak))
+    return peak_norm(body + grains * grit)
+
+
+def page_turns(m, rng, at, gaps, gain=0.5):
+    """Pages turned one after another at uneven gaps (an even, quickening run read as a wind-up toy), each a little
+    different in length, pitch and side. Returns the time of the last turn."""
     t = at
-    for k in range(count):
-        a = k / max(1, count - 1)
-        flap = paper(rng, 0.06, rng.uniform(0.002, 0.005), rng.uniform(0.01, 0.018), rng.uniform(700, 1100),
-                     rng.uniform(5500, 8000), grit=0.6)
-        place(m, flap, t, gain=gain * rng.uniform(0.75, 1.0) * (0.8 + 0.2 * math.sin(math.pi * a)),
-              pan=(0.25 if k % 2 else -0.25) * rng.uniform(0.5, 1.0))
-        if k < count - 1:
-            t += gap0 * (gap1 / gap0) ** a
+    for k, gap in enumerate([0.0] + list(gaps)):
+        t += gap
+        turn = page_turn(rng, rng.uniform(0.17, 0.26), rng.uniform(0.3, 0.5),
+                         (rng.uniform(380, 520), rng.uniform(1100, 1500)), (rng.uniform(2800, 3600), rng.uniform(6000, 8000)))
+        place(m, turn, t, gain=gain * rng.uniform(0.7, 1.0), pan=rng.uniform(-0.35, 0.35))
     return t
 
 
@@ -802,13 +811,12 @@ def c_panic(L, rng):
 
 
 def c_scry(L, rng):
-    """Thumbing through the pages of the future: a riffle that speeds up, then one page laid open."""
-    m = rs.Mix(1.0)
-    place(m, whoosh(rng, 0.35, 0.18, 700, 6000), 0.0, gain=0.08)
-    last = riffle(m, rng, 0.02, 9, 0.04, 0.02, gain=0.5)
-    end = last + 0.07
-    place(m, paper(rng, 0.12, 0.012, 0.03, 800, 6500, grit=0.4), end, gain=0.55)
-    place(m, page_settle(rng), end + 0.035, gain=0.45)
+    """Leafing through the pages of the future: a few pages turned by hand at an unhurried, uneven pace, the last one
+    laid flat."""
+    m = rs.Mix(1.1)
+    last = page_turns(m, rng, 0.0, (0.13, 0.19), gain=0.5)
+    place(m, page_turn(rng, 0.3, 0.45), last + 0.16, gain=0.6)
+    place(m, page_settle(rng), last + 0.16 + 0.27, gain=0.35)
     return m.buf
 
 
@@ -871,8 +879,8 @@ def coda_knowledge(L, m, rng, at):
 
 
 def coda_inspiration(L, m, rng, at):
-    # Many cards drawn: a riffle
-    riffle(m, rng, at, 7, 0.035, 0.025, gain=0.42)
+    # Many cards drawn: several pages turned
+    page_turns(m, rng, at, (0.09, 0.12, 0.08), gain=0.42)
 
 
 def coda_wealth(L, m, rng, at):
