@@ -12,16 +12,16 @@
 
 ## Hex meshes
 
-- `Resources/Overworld/Hexes/Meshes/*.fbx` (one per node type, loaded by name in `OverworldMapNode.ApplyEncounter`) are low-poly versions of the Meshy hexes. They were ~380K triangles each (Event ~709K) and the map drew ~80M triangles a frame; now they're 15–68K and the map draws ~10M.
-- **Built by `Tools/Blender/hex_lowpoly.py`** (usage in its header), from the originals in git history before the commit that added it. How it works:
-  - It keeps one connected mesh (so no cracks) and preserves the emblem slots and the body under them.
-  - It collapses the rest of the body to ~15K triangles.
-  - It copies custom normals back from the original (`NEAREST_POLYNOR`; Event uses `POLYINTERP_NEAREST` with its eye thinned to 50%).
+- `Resources/Overworld/Hexes/Meshes/*.fbx` (one per node type, loaded by name in `OverworldMapNode.ApplyEncounter`) are low-poly versions of the Meshy hexes. They were ~380K triangles each (Event ~709K) and the map drew ~80M triangles a frame; now they're 32–38K (Event 98K) and the map draws ~10–12M.
+- **Built by `Tools/Blender/hex_lowpoly.py`** (usage and shipped settings in its header), from the originals in git at `6476a3c~1`. How it works:
+  - It keeps one connected mesh (no cracks), and the emblem plus the whole recessed flat top (out to 64% of the half-width) at full detail.
+  - It collapses the meander border, sides and underside to ~15K triangles, then copies the original's normals back.
 - **Gotchas found the hard way:**
+  - **Don't decimate the flat top.** The colour texture is mapped unevenly there, so big triangles shift it per triangle and show as soft wedges (seen on Event, blank and Boss; more triangles elsewhere and recomputed normals didn't help, a plain material hid it). The top is only ~17K triangles at full detail.
   - Unity reads Blender's FBX mirrored on Z compared to Meshy's (the script mirrors the source first).
   - The FBX must keep the original object names (`Combat`, `Temple`, `Market`, `Boss`, `None` for Styx and None, `EventHex`) so the sub-asset fileIDs, and the Node prefab's and scene's references, stay valid.
   - Blender's collapse decimation keeps a vertex group's verts only when the group is **inverted**.
-  - Replace the `.fbx` in place and keep its `.meta`.
+  - Replace the `.fbx` in place and keep its `.meta`. Re-importing an original into another folder without copying all of its import settings shows the emblems flipped.
 
 ## Encounter layout
 
