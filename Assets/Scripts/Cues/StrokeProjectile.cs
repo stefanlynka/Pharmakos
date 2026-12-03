@@ -6,7 +6,10 @@ using UnityEngine;
 /// points along the flight, a trail of strokes that wipe out behind it, and a burst of strokes radiating from the
 /// target on impact. Thrown by ArcProjectileAnimation when a style has a StrokeFolder.
 /// Stroke sets live in Resources/Images/Particles/&lt;Set&gt; (Water and Fire are painted; Blood, Ink and Gold are
-/// recoloured from Water by Tools/VFX/build_stroke_sets.py).
+/// recoloured from Water by Tools/VFX/build_stroke_sets.py). Each set paints with its element's living-paint material
+/// (Resources/VFX/Materials/BrushStroke&lt;Set&gt;: a dark contour in the element's ramp, paint flowing through the stroke;
+/// Docs/StyleGuide.md "Effects (VFX)"), falling back to the plain BrushStroke material. Fire paints in heat: a pale-gold
+/// head, an orange trail cooling to oxblood, an orange burst.
 /// </summary>
 public static class StrokeProjectiles
 {
@@ -34,6 +37,7 @@ public static class StrokeProjectiles
 public class StrokeProjectileView : MonoBehaviour
 {
     const string MaterialPath = "VFX/Materials/BrushStroke";
+    const string ParticlesPath = "Images/Particles/";
     const string SortingLayerName = "CardLayer";
     const int SortingOrderBase = 6000;
 
@@ -41,11 +45,11 @@ public class StrokeProjectileView : MonoBehaviour
     const int HeadStrokes = 3;
     // Heads sit this far either side of the path (authoring units), so the head reads as a glob, not a line.
     const float HeadSpread = 0.16f;
-    const float HeadScale = 0.7f;
+    const float HeadScale = 0.8f;
     // Trail
     const float TrailSpacing = 0.35f;
-    const float TrailScaleMin = 0.34f;
-    const float TrailScaleMax = 0.5f;
+    const float TrailScaleMin = 0.4f;
+    const float TrailScaleMax = 0.58f;
     const float TrailPaint = 0.04f;
     const float TrailHold = 0.05f;
     const float TrailWipe = 0.3f;
@@ -67,8 +71,22 @@ public class StrokeProjectileView : MonoBehaviour
         return cam != null ? cam.transform.forward : Vector3.forward;
     }
 
-    static Material material;
+    static readonly Dictionary<string, Material> materials = new Dictionary<string, Material>();
     static readonly Dictionary<string, Sprite[]> spriteSets = new Dictionary<string, Sprite[]>();
+
+    // Sets painted in heat: the head runs hottest, the trail cools behind it (ember share), the burst burns orange
+    class HeatSet
+    {
+        public string Head;
+        public string Body;
+        public string Ember;
+        public float EmberShare;
+    }
+
+    static readonly Dictionary<string, HeatSet> heatSets = new Dictionary<string, HeatSet>
+    {
+        { ParticlesPath + "Fire", new HeatSet { Head = ParticlesPath + "FireCore", Body = ParticlesPath + "FireFlame", Ember = ParticlesPath + "FireEmber", EmberShare = 0.35f } },
+    };
 
     class Stroke
     {
@@ -86,7 +104,11 @@ public class StrokeProjectileView : MonoBehaviour
 
     readonly List<Stroke> strokes = new List<Stroke>();
     readonly Stack<SpriteRenderer> free = new Stack<SpriteRenderer>();
+    Material material;
     Sprite[] sprites;
+    Sprite[] headSprites;
+    Sprite[] emberSprites;
+    float emberShare;
     Vector3 lastTrailPoint;
     bool hasTrailPoint;
     bool released;
@@ -102,12 +124,22 @@ public class StrokeProjectileView : MonoBehaviour
     public static StrokeProjectileView Create(string folder, bool withHead, float headScale = HeadScale)
     {
         Sprite[] sprites = LoadSprites(folder);
-        if (sprites.Length == 0 || LoadMaterial() == null)
+        Material strokeMaterial = LoadMaterial(folder);
+        if (sprites.Length == 0 || strokeMaterial == null)
             return null;
 
         GameObject root = new GameObject(withHead ? "StrokeProjectile" : "StrokePainter");
         StrokeProjectileView view = root.AddComponent<StrokeProjectileView>();
+        view.material = strokeMaterial;
         view.sprites = sprites;
+        view.headSprites = sprites;
+        if (heatSets.TryGetValue(folder, out HeatSet heat))
+        {
+            view.sprites = Fallback(LoadSprites(heat.Body), sprites);
+            view.headSprites = Fallback(LoadSprites(heat.Head), sprites);
+            view.emberSprites = LoadSprites(heat.Ember);
+            view.emberShare = heat.EmberShare;
+        }
         if (withHead)
         {
             for (int i = 0; i < HeadStrokes; i++)
@@ -173,7 +205,7 @@ public class StrokeProjectileView : MonoBehaviour
         for (int i = 1; i <= count; i++)
         {
             Vector3 point = Vector3.Lerp(lastTrailPoint, position, i / (float)count);
-            Spawn(point, Quaternion.AngleAxis(Random.Range(-15f, 15f), CameraForward()) * tangent, Random.Range(TrailScaleMin, TrailScaleMax), TrailPaint, TrailHold, TrailWipe, 0f, false);
+            Spawn(point, Quaternion.AngleAxis(Random.Range(-15f, 15f), CameraForward()) * tangent, Random.Range(TrailScaleMin, TrailScaleMax), TrailPaint, TrailHold, TrailWipe, 0f, false, true);
         }
         if (count > 0)
             lastTrailPoint = position;
@@ -216,14 +248,17 @@ public class StrokeProjectileView : MonoBehaviour
         }
     }
 
-    void Spawn(Vector3 position, Vector3 direction, float scale, float paint, float hold, float wipe, float drift, bool head)
+    void Spawn(Vector3 position, Vector3 direction, float scale, float paint, float hold, float wipe, float drift, bool head, bool trail = false)
     {
         // Sizes and drifts are authored for a card about 2.5 units wide; Unit scales them to the board's cards.
         scale *= CueVfxUtil.Unit;
         drift *= CueVfxUtil.Unit;
 
         SpriteRenderer renderer = GetRenderer();
-        renderer.sprite = sprites[Random.Range(0, sprites.Length)];
+        Sprite[] pool = head ? headSprites
+            : trail && emberSprites != null && emberSprites.Length > 0 && Random.value < emberShare ? emberSprites
+            : sprites;
+        renderer.sprite = pool[Random.Range(0, pool.Length)];
         renderer.sortingOrder = SortingOrderBase + (spawnCount++ % 1000);
         float flip = Random.value < 0.5f ? -1f : 1f;
         renderer.transform.localScale = new Vector3(scale * flip, scale, scale);
@@ -311,11 +346,24 @@ public class StrokeProjectileView : MonoBehaviour
         return renderer;
     }
 
-    static Material LoadMaterial()
+    static Sprite[] Fallback(Sprite[] set, Sprite[] fallback)
     {
-        if (material == null)
-            material = Resources.Load<Material>(MaterialPath);
-        return material;
+        return set != null && set.Length > 0 ? set : fallback;
+    }
+
+    // The set's own living-paint material (BrushStroke + the folder's name, e.g. BrushStrokeWater), else the plain one
+    static Material LoadMaterial(string folder)
+    {
+        string key = folder ?? "";
+        if (materials.TryGetValue(key, out Material cached) && cached != null)
+            return cached;
+
+        string set = key.Substring(key.LastIndexOf('/') + 1);
+        Material loaded = string.IsNullOrEmpty(set) ? null : Resources.Load<Material>(MaterialPath + set);
+        if (loaded == null)
+            loaded = Resources.Load<Material>(MaterialPath);
+        materials[key] = loaded;
+        return loaded;
     }
 
     public static Sprite[] LoadSprites(string folder)
