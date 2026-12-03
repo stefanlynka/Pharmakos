@@ -75,3 +75,8 @@ MonoBehaviour:
     Intensity: 1.4
   ShakeStrength: 1.2
   LightningStrike: 0
+  StormBolts: 0
+  ClimaxRestrikes: 0
+  Painted: 0
+  StrokeSet: Ink
+  PaintColor: {r: 0.74, g: 0.7, b: 0.62, a: 1}

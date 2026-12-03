@@ -80,6 +80,7 @@ public class RitualInvocationRun : MonoBehaviour
     const int SortingOrder = 9000;
 
     static readonly int MainTexId = Shader.PropertyToID("_MainTex");
+    static readonly int MainTexStId = Shader.PropertyToID("_MainTex_ST");
     static readonly int ColorId = Shader.PropertyToID("_Color");
     static readonly int IntensityId = Shader.PropertyToID("_Intensity");
 
@@ -471,12 +472,13 @@ public class RitualInvocationRun : MonoBehaviour
     {
         if (paintedSigil == null)
             return;
-        float size = SigilSize * scale * theme.SigilScale;
+        // Paint is opaque where glow was see-through, so the painted sigil is smaller and lets a little of the target through
+        float size = SigilSize * scale * theme.SigilScale * PaintedSigilSize;
         float reveal = Smooth(0.05f, 0.8f, build);
         float erase = climaxDone ? Smooth(0.2f, 1.1f, after) : 0f;
         float grow = climaxDone ? 1f + 0.08f * EaseOut(Mathf.Clamp01(after / 0.4f)) : 1f + sigilPulse * 0.05f;
         paintedSigil.transform.localScale = new Vector3(size * grow, size * grow, 1f);
-        paintedSigil.color = BrushStroke.EncodeState(reveal, erase, paintedSeed, 1f);
+        paintedSigil.color = BrushStroke.EncodeState(reveal, erase, paintedSeed, PaintedSigilAlpha);
     }
 
     // Each gathering note: strokes rush in from a ring onto the sigil
@@ -527,13 +529,15 @@ public class RitualInvocationRun : MonoBehaviour
         if (colors.Count == 0)
             colors.Add(glow);
 
-        Texture2D moteTexture = LoadTexture("Glow");
+        // Painted: each offering is a fleck of paint (one of the particle dabs, turned at random) in its own colour,
+        // alpha-blended at intensity 1, instead of a glowing dot lifted toward white
+        Texture2D moteTexture = Painted ? PaintDabs() : LoadTexture("Glow");
         int count = fx.Major ? 30 : 18;
         float lastArrival = climax - 0.08f;
         System.Random rng = new System.Random(fx.Ritual != null ? fx.Ritual.GetID() * 31 + 7 : 7);
         for (int i = 0; i < count; i++)
         {
-            Color c = Color.Lerp(colors[i % colors.Count], Color.white, 0.25f);
+            Color c = Painted ? colors[i % colors.Count] : Color.Lerp(colors[i % colors.Count], Color.white, 0.25f);
             float flight = Mathf.Lerp(0.38f, 0.55f, (float)rng.NextDouble()) * (fx.Major ? 1f : 0.85f) * pace;
             float startTime = Mathf.Lerp(0.02f, Mathf.Max(0.05f, lastArrival - flight), (float)i / Mathf.Max(1, count - 1));
             startTime += ((float)rng.NextDouble() - 0.5f) * 0.06f * pace;
@@ -542,20 +546,29 @@ public class RitualInvocationRun : MonoBehaviour
             Vector3 end = sigilPos + new Vector3((float)rng.NextDouble() - 0.5f, (float)rng.NextDouble() - 0.5f, 0f) * 2f;
             Vector3 control = Vector3.Lerp(start, end, 0.35f) + up * (10f + (float)rng.NextDouble() * 8f);
 
+            Quaternion roll = sigil.Transform.rotation;
+            if (Painted)
+                roll *= Quaternion.Euler(0f, 0f, (float)rng.NextDouble() * 360f);
             Mote mote = new Mote
             {
-                Glyph = MakeGlyph("Mote", moteTexture, true, c, intensity * 1.3f, start, sigil.Transform.rotation, 5),
+                Glyph = Painted ? MakeGlyph("Mote", moteTexture, false, c, 1f, start, roll, 5)
+                    : MakeGlyph("Mote", moteTexture, true, c, intensity * 1.3f, start, sigil.Transform.rotation, 5),
                 Start = start,
                 Control = control,
                 End = end,
                 StartTime = Mathf.Max(0f, startTime),
                 Flight = flight,
-                Size = Mathf.Lerp(3.2f, 5f, (float)rng.NextDouble()) * scale,
+                Size = Mathf.Lerp(3.2f, 5f, (float)rng.NextDouble()) * scale * (Painted ? PaintedMoteSize : 1f),
             };
+            if (Painted)
+                PickDab(mote.Glyph, rng);
             mote.Trail = new Glyph[MoteTrail];
             for (int k = 0; k < MoteTrail; k++)
             {
-                mote.Trail[k] = MakeGlyph("MoteTrail", moteTexture, true, c, intensity * 0.9f, start, sigil.Transform.rotation, 4);
+                mote.Trail[k] = Painted ? MakeGlyph("MoteTrail", moteTexture, false, c, 1f, start, roll, 4)
+                    : MakeGlyph("MoteTrail", moteTexture, true, c, intensity * 0.9f, start, sigil.Transform.rotation, 4);
+                if (Painted)
+                    PickDab(mote.Trail[k], rng);
                 mote.Trail[k].Set(0f, 0f);
             }
             mote.Glyph.Set(0f, 0f);
@@ -594,6 +607,32 @@ public class RitualInvocationRun : MonoBehaviour
                 return owner.transform.position;
         }
         return targetPos + up * 30f;
+    }
+
+    const float PaintedSigilSize = 0.8f;
+    const float PaintedSigilAlpha = 0.88f;
+    const float PaintedMoteSize = 0.5f; // a dab fills its quad; a glow dot is mostly soft falloff
+
+    static Texture2D paintDabs;
+
+    // The 2x2 painted dab sheet small particles use (ParticleDefault's texture, Tools/VFX/build_paint_dabs.py)
+    static Texture2D PaintDabs()
+    {
+        if (paintDabs == null)
+        {
+            Material particles = Resources.Load<Material>("VFX/Materials/ParticleDefault");
+            if (particles != null && particles.HasProperty("_BaseMap"))
+                paintDabs = particles.GetTexture("_BaseMap") as Texture2D;
+        }
+        return paintDabs != null ? paintDabs : LoadTexture("Glow");
+    }
+
+    static void PickDab(Glyph g, System.Random rng)
+    {
+        if (paintDabs == null)
+            return;
+        int dab = rng.Next(4);
+        g.Block.SetVector(MainTexStId, new Vector4(0.5f, 0.5f, (dab % 2) * 0.5f, (dab / 2) * 0.5f));
     }
 
     const int MoteTrail = 4;
