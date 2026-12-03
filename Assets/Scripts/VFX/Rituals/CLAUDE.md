@@ -50,8 +50,10 @@ What plays when a ritual is used. Entry point: `Ritual.GetPlayVfx` → `VfxLibra
   `StrokeSet` living-paint material (`Resources/VFX/Materials/BrushStroke<Set>`, falling back to Fire) tinted
   `PaintColor` through a property block, painting in from the bottom over the gathering and charring away after the
   climax; `StrokeProjectileView` strokes from `Images/Particles/<StrokeSet>` gather onto it on each note and a hollow
-  ring splashes off the target on the final note. The glow glyphs and particle layers are skipped; motes, lighting,
-  post pulse, shake and lightning still play. The painter destroys itself once its strokes are gone, so `Painter()`
-  makes a new one per burst. Try it on a god in play mode by setting the fields on the loaded theme (changes to a
-  loaded ScriptableObject outlive play mode in memory: set them back). Poseidon tuning (Sea, paint `0.5, 0.66, 0.72`)
-  and the shipped-vs-painted captures are in `Claude/VFXReview/Ritual`.
+  ring splashes off the target on the final note. Offering motes become paint flecks (the `ParticleDefault` dab sheet,
+  one dab per mote via `_MainTex_ST`). The sigil is drawn at `PaintedSigilSize` 0.8 and `PaintedSigilAlpha` 0.88 since
+  paint is opaque. The glow glyphs and particle layers are skipped; lighting, post pulse, shake and lightning still play.
+  Poseidon, Hephaestus, Hades, Ares and Apollo have painted settings saved (still off). The painter destroys itself
+  once its strokes are gone, so `Painter()` makes a new one per burst. Try it on a god in play mode by setting the fields on the loaded theme (changes to a
+  loaded ScriptableObject outlive play mode in memory: set them back). Shipped-vs-painted captures are in
+  `Claude/VFXReview/Ritual`.
