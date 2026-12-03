@@ -73,7 +73,7 @@ public static class VfxLibrary
     {
         BrushStrokeFlurryVfx flood = new BrushStrokeFlurryVfx
         {
-            SpriteFolder = "Images/Particles/Water",
+            SpriteFolder = "Images/Particles/Sea",   // the water ramp (Tools/VFX/build_stroke_sets.py Sea)
             PeakRate = 280f,
             SweepDirection = Vector2.left,
             SweepDuration = 1.5f,

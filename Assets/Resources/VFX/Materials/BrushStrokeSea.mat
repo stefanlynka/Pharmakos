@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: BrushStrokeWater
+  m_Name: BrushStrokeSea
   m_Shader: {fileID: 4800000, guid: 3b8e5d17c4a94f2e9d06a1b7f53c2e84, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0

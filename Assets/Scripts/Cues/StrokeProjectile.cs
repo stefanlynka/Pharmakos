@@ -13,7 +13,7 @@ using UnityEngine;
 /// </summary>
 public static class StrokeProjectiles
 {
-    public static readonly ArcProjectileStyle Water = Make("Images/Particles/Water", "ImpactWater");
+    public static readonly ArcProjectileStyle Water = Make("Images/Particles/Sea", "ImpactWater");   // the water ramp
     public static readonly ArcProjectileStyle Fire = Make("Images/Particles/Fire", "ImpactFire");
     public static readonly ArcProjectileStyle Blood = Make("Images/Particles/Blood", "ImpactBlood");
     public static readonly ArcProjectileStyle Ink = Make("Images/Particles/Ink", "ImpactInk");

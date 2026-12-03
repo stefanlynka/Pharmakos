@@ -5,6 +5,8 @@ keep the hand-painted bristle texture. Palette from Docs/StyleGuide.md:
     Blood  Blood offering red (#9E1B22) from a near-black clot to a wet highlight   (Hera's buff, Vengeance, Price Of...)
     Ink    Kiln Black (#141110) roots into ash grey and Bone (#E8DCC2) streaks: shades, curses, fear (Erinyes, Haunt, Panic)
     Gold   Votive Gold (#D9B45A) from fired umber to pale gold                     (Twist of Fate, gold cues)
+    Sea    Scroll blue (#2E5C8A) from the abyss to foam bone: the water ramp     (floods, the Styx, Siren). The painted
+           Water set itself stays as it is: it's the source every recoloured set is mapped from
 The fire heat sets are mapped the same way from the painted fire strokes (their luminance), for burns that change
 colour as they go (BrushStrokeFlurryVfx.HeatFolders):
     FireEmber  oxblood to deep red: the cool tips and the smoulder as a burn dies
@@ -30,6 +32,7 @@ SETS = {
     "Blood":     ((0.16, 0.01, 0.02), (0.62, 0.10, 0.13), (0.88, 0.30, 0.24)),
     "Ink":       ((0.06, 0.05, 0.05), (0.32, 0.29, 0.26), (0.91, 0.86, 0.76)),
     "Gold":      ((0.36, 0.22, 0.07), (0.85, 0.71, 0.35), (1.00, 0.94, 0.74)),
+    "Sea":       ((0.03, 0.09, 0.16), (0.18, 0.37, 0.57), (0.66, 0.77, 0.80)),
     "FireEmber": ((0.20, 0.03, 0.02), (0.56, 0.10, 0.05), (0.84, 0.26, 0.10)),
     "FireFlame": ((0.66, 0.15, 0.04), (0.93, 0.38, 0.09), (1.00, 0.66, 0.28)),
     "FireCore":  ((0.82, 0.38, 0.08), (0.98, 0.70, 0.32), (1.00, 0.93, 0.72)),
@@ -69,6 +72,8 @@ def main():
             t = np.clip((lum - lo) / max(hi - lo, 1e-3), 0, 1)
             if name == "Ink":
                 t = t ** 1.25  # smoke: dark roots, ash-grey body, bone in the brightest bristle streaks
+            if name == "Sea":
+                t = t ** 2.5  # the water strokes are bright all over: keep foam to the brightest streaks
             rgb = gradient(t, stops)
             out = np.concatenate([rgb, im[..., 3:4]], axis=2)
             target = os.path.join(out_dir, os.path.basename(path))

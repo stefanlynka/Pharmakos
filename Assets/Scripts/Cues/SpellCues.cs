@@ -12,7 +12,7 @@ public static class SpellCues
     const string Blood = "Images/Particles/Blood";
     const string Gold = "Images/Particles/Gold";
     const string Ink = "Images/Particles/Ink";
-    const string Water = "Images/Particles/Water";
+    const string Water = "Images/Particles/Sea";   // the water ramp
 
     public static Dictionary<string, SpellCueDef> Build()
     {

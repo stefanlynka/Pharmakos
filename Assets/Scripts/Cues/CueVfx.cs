@@ -109,7 +109,7 @@ public static class CueVfxUtil
 /// <summary>Strokes from one set burst outward on the target (or source). A splash of water, blood or gold.</summary>
 public class StrokeBurstVfx : VfxEffect
 {
-    public string Folder = "Images/Particles/Water";
+    public string Folder = "Images/Particles/Sea";
     public int Count = 9;
     public float Scale = 1f;
     public float Spread = 0.4f;
