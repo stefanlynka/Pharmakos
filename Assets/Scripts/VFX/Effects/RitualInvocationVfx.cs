@@ -140,6 +140,15 @@ public class RitualInvocationRun : MonoBehaviour
     float sigilPulse;
     float sealPulse;
 
+    // Painted mode (RitualTheme.Painted): the sigil as living paint and stroke bursts, instead of the glow glyphs
+    const string StrokeMaterialPath = "VFX/Materials/BrushStroke";
+    const string StrokeSetPath = "Images/Particles/";
+    SpriteRenderer paintedSigil;
+    MaterialPropertyBlock paintedBlock;
+    StrokeProjectileView painter;
+    float paintedSeed;
+    bool Painted => theme != null && theme.Painted;
+
     class Glyph
     {
         public Transform Transform;
@@ -214,6 +223,9 @@ public class RitualInvocationRun : MonoBehaviour
         foreach (Glyph g in new[] { seal, beam, sigil, sigilEcho, flash, shockwave })
             g.Set(0f, 0f);
 
+        if (Painted)
+            CreatePaintedSigil(sigilTexture, faceCam);
+
         CreateMotes(context, glow, intensity);
 
         if (fx.PlaySound && fx.Ritual != null && View.Instance != null && View.Instance.AudioHandler != null)
@@ -265,6 +277,8 @@ public class RitualInvocationRun : MonoBehaviour
         {
             sigilPulse = 1f;
             sealPulse = 1f;
+            if (Painted)
+                PaintedGather();
             if (index > 0)
                 ScreenShakeHandler.Shake(0.12f * scale, 0.12f * pace);
             StormBolt(index);
@@ -279,7 +293,9 @@ public class RitualInvocationRun : MonoBehaviour
         else
             PostFXPulse.Ritual();
 
-        if (theme != null)
+        if (Painted)
+            PaintedStrike();
+        else if (theme != null)
         {
             SpawnLayer(theme.Burst, "Burst");
             SpawnLayer(theme.Drift, "Drift");
@@ -342,6 +358,13 @@ public class RitualInvocationRun : MonoBehaviour
         float build = Mathf.Clamp01(t / climax);              // 0..1 over the gathering
         float after = Mathf.Max(0f, t - climax) / pace;       // seconds since the final note, at standard pace
 
+        if (Painted)
+        {
+            UpdatePaintedSigil(build, after);
+            UpdateMotes(t);
+            return;
+        }
+
         // Seal: unfolds under the target and turns slowly; flares and widens on the boon, then fades.
         float sealSize = SealSize * scale;
         float sealAlpha, sealGrow;
@@ -396,6 +419,95 @@ public class RitualInvocationRun : MonoBehaviour
         }
 
         UpdateMotes(t);
+    }
+
+    void OnDestroy()
+    {
+        // The painted sigil's sprite is made at runtime (Sprite.Create), so it isn't freed with the object
+        if (paintedSigil != null && paintedSigil.sprite != null)
+            Destroy(paintedSigil.sprite);
+    }
+
+    // --------------------------------------------------------------- painted ---
+    // The sigil painted in the god's colour with its stroke set's contour (BrushStroke<Set>, living paint), painting in
+    // from the bottom over the gathering and charring away in the tail.
+    void CreatePaintedSigil(Texture2D texture, Quaternion faceCam)
+    {
+        if (texture == null)
+            return;
+        Material material = Resources.Load<Material>(StrokeMaterialPath + theme.StrokeSet);
+        if (material == null)
+            material = Resources.Load<Material>(StrokeMaterialPath + "Fire");
+        if (material == null)
+            return;
+
+        GameObject go = new GameObject("PaintedSigil");
+        go.transform.SetParent(transform, false);
+        go.transform.SetPositionAndRotation(sigilPos, faceCam);
+        paintedSigil = go.AddComponent<SpriteRenderer>();
+        paintedSigil.sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(0.5f, 0.5f),
+            texture.width, 0, SpriteMeshType.FullRect);
+        paintedSigil.sharedMaterial = material;
+        paintedSigil.sortingOrder = SortingOrder + 3;
+        paintedBlock = new MaterialPropertyBlock();
+        paintedSigil.GetPropertyBlock(paintedBlock);
+        Color paint = theme.PaintColor;
+        paint.a = 1f;
+        paintedBlock.SetColor(ColorId, paint);
+        paintedSigil.SetPropertyBlock(paintedBlock);
+        paintedSeed = UnityEngine.Random.value;
+        paintedSigil.color = BrushStroke.EncodeState(0f, 0f, paintedSeed, 1f);
+    }
+
+    // A stroke painter removes itself once its strokes are gone (and outlives this run), so get one per burst
+    StrokeProjectileView Painter()
+    {
+        if (painter == null)
+            painter = StrokeProjectileView.Create(StrokeSetPath + theme.StrokeSet, false);
+        return painter;
+    }
+
+    void UpdatePaintedSigil(float build, float after)
+    {
+        if (paintedSigil == null)
+            return;
+        float size = SigilSize * scale * theme.SigilScale;
+        float reveal = Smooth(0.05f, 0.8f, build);
+        float erase = climaxDone ? Smooth(0.2f, 1.1f, after) : 0f;
+        float grow = climaxDone ? 1f + 0.08f * EaseOut(Mathf.Clamp01(after / 0.4f)) : 1f + sigilPulse * 0.05f;
+        paintedSigil.transform.localScale = new Vector3(size * grow, size * grow, 1f);
+        paintedSigil.color = BrushStroke.EncodeState(reveal, erase, paintedSeed, 1f);
+    }
+
+    // Each gathering note: strokes rush in from a ring onto the sigil
+    void PaintedGather()
+    {
+        StrokeProjectileView painter = Painter();
+        if (painter == null)
+            return;
+        Camera cam = Camera.main;
+        Vector3 forward = cam != null ? cam.transform.forward : Vector3.forward;
+        Vector3 axis = cam != null ? cam.transform.up : Vector3.up;
+        int count = fx.Major ? 9 : 6;
+        float radius = SigilSize * scale * 0.9f;
+        for (int i = 0; i < count; i++)
+        {
+            float angle = i * 360f / count + UnityEngine.Random.Range(-15f, 15f);
+            Vector3 outward = Quaternion.AngleAxis(angle, forward) * axis;
+            painter.Paint(sigilPos + outward * radius, -outward, UnityEngine.Random.Range(0.55f, 0.85f) * scale,
+                0.06f * pace, 0.08f * pace, 0.3f * pace, radius / CueVfxUtil.Unit * 1.4f / pace);
+        }
+    }
+
+    // The final note: paint splashes off the target and the sigil, then drifts and wipes away
+    void PaintedStrike()
+    {
+        StrokeProjectileView painter = Painter();
+        if (painter == null)
+            return;
+        float big = fx.Major ? 1f : 0.75f;
+        // A hollow ring flung wide, so the target stays readable through the strike (style guide rule 7)
+        painter.Burst(targetPos, up, Mathf.RoundToInt(11 * big), 2f * scale, 2.6f, 4.2f);
     }
 
     // -------------------------------------------------------- offering motes ---

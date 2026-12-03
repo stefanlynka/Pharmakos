@@ -56,6 +56,18 @@ public class RitualTheme : ScriptableObject
              "right after it lands (real lightning re-strikes), each with a smaller flash and shake.")]
     [Range(0, 4)] public int ClimaxRestrikes;
 
+    [Header("Painted (proposed)")]
+    [Tooltip("Prototype of the painted invocation (Docs/StyleGuide.md \"Effects (VFX)\"): the sigil is painted in over the " +
+             "gathering and wiped away in the tail, strokes gather onto it on each note and splash off the target on the " +
+             "final note, instead of the glowing sigil, seal, shaft, flash, ring and glow particles. Offerings, lighting, " +
+             "post pulse, shake and lightning are the same.")]
+    public bool Painted;
+    [Tooltip("Stroke set (a folder under Resources/Images/Particles: Sea, Fire, Blood, Ink, Gold...) the strokes and the " +
+             "sigil's contour come from.")]
+    public string StrokeSet = "Gold";
+    [Tooltip("The painted sigil's colour: the god's colour as paint, muted like its altar.")]
+    public Color PaintColor = new Color(0.85f, 0.72f, 0.42f);
+
     static readonly Dictionary<string, RitualTheme> cache = new Dictionary<string, RitualTheme>();
 
     /// <summary>The theme for a ritual's god, falling back to Default. Null only if no Default theme exists.</summary>
