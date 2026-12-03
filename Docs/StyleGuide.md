@@ -137,19 +137,102 @@ The game is dark and grand, and the board must never compete with what the playe
 
 - Card art and event art share one colour grade *(TBD)*: warm, slightly desaturated, lifted blacks toward Kiln Black.
 - 3D props (trinkets, braziers, lyre) are lit warm from firelight; avoid cool rim light and glossy plastic specular.
-- VFX use the palette: embers and fire in Terracotta/Gold, offerings in their offering colour. Particles must be large enough to read at 1080p.
-- **Combat cue VFX (proposed):** painted brushstrokes, like the fire and water flurries: projectiles and bursts in Water (Siren), Fire, Blood (Hera, Gnaw, the Price Of... sacrifices; the offering's red for life and blood), Ink (ash grey with bone streaks: shades, fear, the Furies) and Gold (Twist of Fate, the gods' favour). Sized relative to the cards (`CueVfxUtil.Unit`).
-- **Painted effects light the world (proposed, 2026-12-03):** effects on paintings (cards, portraits) are paint; what they give off into the 3D world is physical. A painted fire casts a soft flickering warm light on what's around it and throws ember sparks that rise in 3D and outlive the flames by a moment (`FireGlow`), so the strokes sit in the scene instead of on top of it. Embers are pale Votive Gold cooling through Terracotta to Fired Clay.
+- Effects (VFX) follow their own rules: see *Effects (VFX)* below.
+- Nothing important is cut off by the screen edge.
+- **Post-processing (proposed):** grade the world, never the UI. UI keeps its palette exactly (combat UI on a post-free overlay camera); the world gets Neutral tonemapping (not ACES: it crushes the dark board), a midtone lift so the board's carving reads, a gentle vignette and fine grain. Gameplay pulses (damage, ritual) may tint the edges briefly. Options and reasoning: `Docs/PostProcessing.md`.
+
+## Effects (VFX)
+
+**Status: proposed (2026-12-03).** Every effect that happens in the world (burns, floods, cues, projectiles, deaths,
+rituals, ambient fire) is checked against this section. Card highlights, drop glows and other interaction feedback are
+UI: they follow *Interaction states* above, not these rules.
+
+**Identity: *Living paint, real light.*** Effects are hand-painted brush marks that move by flowing, in the same oil
+paint as the card art. What they give off into the 3D world (light, embers, ash, smoke) is physical. The tone benchmark
+is the painted brazier flame: brush-torn tongues in three values, always moving, lighting the bowl.
+
+### The rules
+
+1. **Painted from the library.** Every visible mark comes from our painted stroke sets (`Resources/Images/Particles`:
+   Fire, FireEmber/FireFlame/FireCore, Water, Blood, Ink, Gold) or a texture built from them
+   (`Tools/VFX/build_stroke_sets.py`, `build_flame_brush.py`). New looks get a new set built the same way, never a stock
+   sprite.
+   - *On style:* the tribute burn; the brazier tongues torn by `PaintedFlameBrush`; Twist of Fate's gold strokes.
+   - *Off style:* soft round glow sprites, smoke puffs, sparkle stars, generic particle-pack textures (the old Hovl
+     smoke flames), flat-colour discs and rings.
+2. **Three values.** Every effect has a dark contour, a body and a small light heart (the element ramps below). The dark
+   contour keeps it readable on the pale temple slab and the dark board alike, and it's what ties paint to black-figure
+   pottery: a dark silhouette is that style's whole idea. The light heart is small: a fifth of the effect or less.
+   - *On style:* the brazier flame (oxblood edge, orange body, pale-gold heart low down).
+   - *Off style:* one flat mid-value colour (torn coloured paper); mostly pale effects that bloom to white.
+3. **One ramp per element.** Fire, water, blood, ink, gold, bone and growth each have one ramp (below), used everywhere
+   that element appears. A god's own colour appears only in its ritual, muted like its altar, never neon, never cyan.
+   Offering colours keep their meaning (red life and blood, white bone and death, green crops and followers, blue
+   scrolls and spells).
+   - *Off style:* the near-neon green heal wash; cobalt-to-sky-blue water; a ritual that blooms to pure white.
+4. **Paint flows, never pops.** Motion is continuous: rising, streaming, tearing, pooling, as paint moving through a
+   shape. Nothing appears or vanishes in one frame. Timing is **gather → strike → linger**: a short build, one clear
+   hit, then a smoulder, drip, settle or drift of embers. The linger is what puts the effect in the world.
+   - *On style:* the brazier (paint scrolls up through each tongue); the death skull dropping, the dust settling.
+   - *Off style:* stamps that paint in, hold still and wipe out; effects that simply end.
+5. **Paint is flat; its light is real.** Painted marks are unlit (paint doesn't catch light, it *is* the light). An
+   effect that would glow casts real light on the world around it (`FireGlow`: a soft flickering point light) and
+   throws physical particles in 3D (embers, ash) that outlive it by a moment. Bloom belongs to the light heart only;
+   the body and contour sit below the bloom threshold.
+   - *Off style:* fire that lights nothing; additive layers stacked until everything blooms.
+6. **Faces the viewer like a painting.** Painted marks are upright on screen (camera-plane facing) or lie in the plane
+   of the painting they're on (cards, portraits). No visible quad edges, no hard clipping against geometry, no flat
+   stage-prop cards standing in the world.
+7. **Loudness follows importance.** Size, brightness, contrast and screen time scale with how much the moment matters,
+   in four tiers (below), sized relative to the cards (`CueVfxUtil.Unit`). The effect lands on its target and the
+   target stays readable through it: nothing covers the card or number the player needs at the moment it changes.
+   Ambient effects are slow and low-contrast, and nothing at rest on the board pulls the eye.
+
+### Element ramps
+
+Contour → body → heart. Each is a three-stop gradient through the painted value of the strokes
+(`build_stroke_sets.py` `SETS`), so the bristle texture survives.
+
+| Element | Contour (dark) | Body | Heart (small, light) | Meaning |
+|---|---|---|---|---|
+| Fire | Oxblood `#5A0E07` | Orange `#E8611A` | Pale gold `#FFE6B0` | Burning, tribute, Hephaestus, Chimera |
+| Water | Abyss `#0B1E33` | Scroll blue `#2E5C8A` | Foam bone `#D8E0DA` | Floods, the Styx, Siren, Poseidon |
+| Blood | Clot `#290305` | Blood `#9E1B22` | Wet coral `#E04C3D` | Life change (damage *and* healing), sacrifice |
+| Ink | Kiln Black `#141110` | Ash grey `#524A42` | Bone `#E8DCC2` | Shades, fear, curses, the Furies |
+| Gold | Fired umber `#5C3812` | Votive Gold `#D9B45A` | Pale cream `#FFF0BD` | Fate, the gods' favour, gold |
+| Bone | Kiln Black `#141110` | Bone (offering) `#D8D4CC` | Bone `#E8DCC2` | Death, bones, the skull, dust |
+| Growth | Dark olive `#1C3318` | Crop `#2F6B3A` | Young leaf `#A9C47A` | Crops, followers, summoning |
+
+Embers and sparks are always pale Votive Gold cooling through Terracotta to Fired Clay.
+
+### Loudness tiers
+
+| Tier | What | Size | Brightness | Time |
+|---|---|---|---|---|
+| Ambient | Braziers, altar fire, idle embers | Under a card | Heart only just blooms; low contrast | Loops, slow |
+| Feedback | Trigger flares, stat changes, small cues, projectiles | About a card | Body below bloom | ≤ 0.5 s |
+| Event | Spells, deaths, burns, floods | One to three cards | Heart blooms | 1–2 s |
+| Climax | Ritual invocations | The arena | The only full-strength bloom, and the board dims first | ≤ 1 s to the strike, then linger |
+
+### Checking a new effect
+
+Capture it in game, in the frame where it plays, and check: Are all its marks painted (1)? Squint: can you see a dark
+contour, a body and a small heart (2)? Are its colours on its element's ramp (3)? Film it: does it flow and linger
+rather than pop (4)? Does it light anything (5)? Any quad edge or clip (6)? Is it as loud as its tier, no louder, and is
+the target still readable at the strike (7)?
+
+### Effect notes
+
+- **Combat cue VFX (proposed):** painted brushstrokes, like the fire and water flurries: projectiles and bursts in Water (Siren), Fire, Blood (Hera, Gnaw, the Price Of... sacrifices; the offering's red for life and blood), Ink (ash grey with bone streaks: shades, fear, the Furies) and Gold (Twist of Fate, the gods' favour). Sized relative to the cards (`CueVfxUtil.Unit`). Particles must be large enough to read at 1080p.
+- **Painted effects light the world (proposed, 2026-12-03):** effects on paintings (cards, portraits) are paint; what they give off into the 3D world is physical. A painted fire casts a soft flickering warm light on what's around it and throws ember sparks that rise in 3D and outlive the flames by a moment (`FireGlow`), so the strokes sit in the scene instead of on top of it.
 - **Braziers (proposed, 2026-12-03):** black-glaze vessels like the other board objects (matte, no metal: the old
   full-metallic map is off), holding a bed of dark coals whose seams glow in the fire's bands, with painted flames rising
   off it: the painted fire strokes, oxblood edges, orange body, pale-gold heart low down, pointing up the screen like a
   painting. Sparks are pale gold cooling through terracotta. See `Assets/Scripts/VFX/CLAUDE.md`.
 - **Painted fire has a value range (proposed, 2026-12-03):** never one flat orange-red. Burns paint a pale-gold heart low in the fire, an orange body and oxblood tips, and cool to an oxblood smoulder as they die (`FireCore` / `FireFlame` / `FireEmber` stroke sets).
-- **Ritual invocations (proposed):** the one place a god's own colour is used as light. Each god's glow comes from its
+- **Ritual invocations (proposed; to be repainted under the rules above):** the one place a god's own colour is used as light. Each god's glow comes from its
   altar style, pushed toward light (Zeus pale gold, Poseidon muted sea green, Hades bone, Ares crimson, Hera lapis
   violet...), set in its `RitualTheme` (`Resources/Content/RitualThemes`). Same rules as the altars: muted rather than
   neon, no cyan. The offerings that pay for the ritual stream in their offering colours; the god's sigil is its altar
   corner emblem. Darkness first, light second: the board dims before the god answers. See
-  `Assets/Scripts/VFX/Rituals/CLAUDE.md`.
-- Nothing important is cut off by the screen edge.
-- **Post-processing (proposed):** grade the world, never the UI. UI keeps its palette exactly (combat UI on a post-free overlay camera); the world gets Neutral tonemapping (not ACES: it crushes the dark board), a midtone lift so the board's carving reads, a gentle vignette and fine grain. Gameplay pulses (damage, ritual) may tint the edges briefly. Options and reasoning: `Docs/PostProcessing.md`.
+  `Assets/Scripts/VFX/Rituals/CLAUDE.md`. Today's light disc, column and ring break rules 1, 2 and 7.
