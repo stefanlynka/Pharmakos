@@ -8,6 +8,9 @@ using UnityEngine;
 public class ParticleBurstVfx : VfxEffect
 {
     private const string DefaultMaterialPath = "VFX/Materials/ParticleDefault";
+    // The default material's texture is a 2x2 sheet of painted dabs (Tools/VFX/build_paint_dabs.py); each particle
+    // takes one at random and a random turn, so dust and ash read as paint rather than soft dots
+    private const int DefaultSheetTiles = 2;
     private static Material defaultMaterial;
 
     public int Count = 30;
@@ -73,6 +76,7 @@ public class ParticleBurstVfx : VfxEffect
         main.startSpeed = new ParticleSystem.MinMaxCurve(SpeedMin, SpeedMax);
         main.startSize = new ParticleSystem.MinMaxCurve(SizeMin, SizeMax);
         main.startColor = Color.white;
+        main.startRotation = new ParticleSystem.MinMaxCurve(0f, 2f * Mathf.PI);
         main.gravityModifier = Gravity;
         main.maxParticles = Mathf.Max(1, Count);
     }
@@ -135,6 +139,18 @@ public class ParticleBurstVfx : VfxEffect
         particleRenderer.renderMode = ParticleSystemRenderMode.Billboard;
         particleRenderer.sharedMaterial = Material != null ? Material : GetDefaultMaterial();
         particleRenderer.sortingOrder = SortingOrder;
+
+        ParticleSystem.TextureSheetAnimationModule sheet = particleRenderer.GetComponent<ParticleSystem>().textureSheetAnimation;
+        sheet.enabled = Material == null;
+        if (Material == null)
+        {
+            sheet.numTilesX = DefaultSheetTiles;
+            sheet.numTilesY = DefaultSheetTiles;
+            sheet.animation = ParticleSystemAnimationType.WholeSheet;
+            sheet.frameOverTime = new ParticleSystem.MinMaxCurve(0f);
+            sheet.startFrame = new ParticleSystem.MinMaxCurve(0f, DefaultSheetTiles * DefaultSheetTiles - 0.001f);
+            sheet.cycleCount = 1;
+        }
     }
 
     public static Material GetDefaultMaterial()

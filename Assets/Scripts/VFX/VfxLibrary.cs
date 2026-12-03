@@ -8,6 +8,12 @@ public static class VfxLibrary
 {
     const string FireStrokeMaterialPath = "VFX/Materials/BrushStrokeFire";
 
+    // Washes on the element ramps (Docs/StyleGuide.md "Effects (VFX)"): growth green for buffs and healing, blood red for
+    // harm, Votive Gold for a spent heartstring. Was a near-neon green (0.25, 0.95, 0.3) and a hot red (0.95, 0.2, 0.15).
+    static readonly Color GrowthWash = new Color(0.45f, 0.76f, 0.34f, 0.3f);
+    static readonly Color BloodWash = new Color(0.82f, 0.15f, 0.13f, 0.3f);
+    static readonly Color GoldWash = new Color(0.9f, 0.72f, 0.35f, 0.3f);
+
     // A god answering a ritual: offerings stream into its sigil, then the boon lands on the target. Timed to the
     // ritual's invocation sound; look per god from its RitualTheme. See RitualInvocationVfx.
     public static RitualInvocationVfx RitualInvocation(Ritual ritual)
@@ -108,13 +114,13 @@ public static class VfxLibrary
     // Gold wash when a heartstring is spent to stop lethal damage.
     public static PortraitColorFlashVfx PortraitHeartstringFlash(float duration = 0.8f)
     {
-        return PortraitColorFlash(new Color(1f, 0.78f, 0.2f, 0.3f), duration);
+        return PortraitColorFlash(GoldWash, duration);
     }
 
     // Green wash when a player gains health. Same green as a follower's StatChangeTint buff.
     public static PortraitColorFlashVfx PortraitHealFlash(float duration = 0.8f)
     {
-        return PortraitColorFlash(new Color(0.25f, 0.95f, 0.3f, 0.3f), duration);
+        return PortraitColorFlash(GrowthWash, duration);
     }
 
     // A green or red wash over the card. It fades in quickly, holds, and is gone when duration elapses.
@@ -123,9 +129,7 @@ public static class VfxLibrary
         duration = Mathf.Max(duration, 0.05f);
         return new CharCardVfx
         {
-            CharColor = buff
-                ? new Color(0.25f, 0.95f, 0.3f, 0.3f)
-                : new Color(0.95f, 0.2f, 0.15f, 0.3f),
+            CharColor = buff ? GrowthWash : BloodWash,
             Delay = 0f,
             FadeDuration = duration * 0.5f,
             FadeOutDuration = duration * 0.5f,
@@ -151,8 +155,9 @@ public static class VfxLibrary
             LifetimeMax = 0.5f,
             SizeMin = 0.08f,
             SizeMax = 0.2f,
-            StartColor = new Color(0.8f, 0.9f, 1f),
-            EndColor = new Color(0.4f, 0.6f, 1f, 0f),
+            // Embers, not cold blue sparks (no cyan): pale gold cooling through terracotta
+            StartColor = new Color(1f, 0.9f, 0.68f),
+            EndColor = new Color(0.85f, 0.4f, 0.18f, 0f),
             Drag = 4f,
             QueueHold = 0.2f,
         };
