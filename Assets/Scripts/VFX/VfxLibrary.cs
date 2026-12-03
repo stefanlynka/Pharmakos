@@ -19,6 +19,17 @@ public static class VfxLibrary
         return new BrushStrokeFlurryVfx
         {
             SpriteFolder = "Images/Particles/Fire",
+            // The same painted strokes in three heats (Tools/VFX/build_stroke_sets.py): it flares gold, burns orange and
+            // smoulders oxblood before it clears; strokes low in the fire run hotter than the tips
+            HeatFolders = new[] { "Images/Particles/FireEmber", "Images/Particles/FireFlame", "Images/Particles/FireCore" },
+            HeatOverTime = new AnimationCurve(
+                new Keyframe(0f,    0.8f),   // the first strokes catch hot
+                new Keyframe(0.25f, 0.62f),  // the body burns orange
+                new Keyframe(0.6f,  0.5f),
+                new Keyframe(0.85f, 0.25f),  // dying down to a smoulder
+                new Keyframe(1f,    0.05f)),
+            HeatByHeight = 0.5f,
+            HeatJitter = 0.35f,
             StartSoundPath = "Audio/SFX/Rituals/FlameStart",
             Duration = 1f,       // how long new strokes keep being created
             PeakRate = 90f,      // strokes per second when the curve is at 1

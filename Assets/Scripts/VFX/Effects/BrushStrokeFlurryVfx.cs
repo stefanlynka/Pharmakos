@@ -22,6 +22,15 @@ public class BrushStrokeFlurryVfx : VfxEffect
     public Sprite[] Sprites = null;
     public Material Material = null;
 
+    // Optional heat: Resources folders of the same strokes painted cool to hot (e.g. ember, flame, core). Each stroke's
+    // heat (0-1) picks its folder, split evenly: HeatOverTime through Duration, plus HeatByHeight (strokes low in the
+    // area run hotter, the tips cooler; it is the difference from bottom to top) and a random +-HeatJitter/2.
+    // When unset or a folder is empty, every stroke comes from SpriteFolder / Sprites.
+    public string[] HeatFolders = null;
+    public AnimationCurve HeatOverTime = AnimationCurve.Constant(0f, 1f, 0.5f);
+    public float HeatByHeight = 0f;
+    public float HeatJitter = 0f;
+
     // Seconds during which strokes are created; strokes still alive at the end finish their own lifetime
     public float Duration = 2f;
     // Strokes per second when RateOverTime is 1
@@ -92,7 +101,7 @@ public class BrushStrokeFlurryVfx : VfxEffect
         PlayStartSound();
 
         Transform root = CreateRoot(context, out Vector2 areaCenter, out Vector2 areaSize);
-        FlurryRun run = new FlurryRun(this, root, sprites, material, areaCenter, areaSize);
+        FlurryRun run = new FlurryRun(this, root, sprites, ResolveHeatSprites(), material, areaCenter, areaSize);
 
         float totalDuration = Duration + StrokeLifetime;
         Glow?.Play(root, areaCenter, areaSize, totalDuration);
@@ -152,12 +161,35 @@ public class BrushStrokeFlurryVfx : VfxEffect
     private Sprite[] ResolveSprites()
     {
         if (Sprites != null && Sprites.Length > 0) return Sprites;
-        if (string.IsNullOrEmpty(SpriteFolder)) return Array.Empty<Sprite>();
+        return LoadFolder(SpriteFolder);
+    }
 
-        if (!spritesByFolder.TryGetValue(SpriteFolder, out Sprite[] sprites))
+    // One sprite set per heat band (coolest first), or null when heat isn't used or a band has no sprites
+    private Sprite[][] ResolveHeatSprites()
+    {
+        if (HeatFolders == null || HeatFolders.Length == 0) return null;
+
+        Sprite[][] bands = new Sprite[HeatFolders.Length][];
+        for (int i = 0; i < HeatFolders.Length; i++)
         {
-            sprites = Resources.LoadAll<Sprite>(SpriteFolder);
-            spritesByFolder[SpriteFolder] = sprites;
+            bands[i] = LoadFolder(HeatFolders[i]);
+            if (bands[i].Length == 0)
+            {
+                Debug.LogWarning("BrushStrokeFlurryVfx: no sprites in heat folder '" + HeatFolders[i] + "'; using SpriteFolder.");
+                return null;
+            }
+        }
+        return bands;
+    }
+
+    private static Sprite[] LoadFolder(string folder)
+    {
+        if (string.IsNullOrEmpty(folder)) return Array.Empty<Sprite>();
+
+        if (!spritesByFolder.TryGetValue(folder, out Sprite[] sprites))
+        {
+            sprites = Resources.LoadAll<Sprite>(folder);
+            spritesByFolder[folder] = sprites;
         }
         return sprites;
     }
@@ -183,6 +215,8 @@ public class BrushStrokeFlurryVfx : VfxEffect
         private readonly BrushStrokeFlurryVfx settings;
         private readonly Transform root;
         private readonly Sprite[] sprites;
+        // Per heat band, coolest first; null when the flurry has no heat
+        private readonly Sprite[][] heatSprites;
         private readonly Material material;
         private readonly int sortingLayerID;
 
@@ -202,11 +236,12 @@ public class BrushStrokeFlurryVfx : VfxEffect
         private float spawnBudget;
         private int spawnCount;
 
-        public FlurryRun(BrushStrokeFlurryVfx settings, Transform root, Sprite[] sprites, Material material, Vector2 areaCenter, Vector2 areaSize)
+        public FlurryRun(BrushStrokeFlurryVfx settings, Transform root, Sprite[] sprites, Sprite[][] heatSprites, Material material, Vector2 areaCenter, Vector2 areaSize)
         {
             this.settings = settings;
             this.root = root;
             this.sprites = sprites;
+            this.heatSprites = heatSprites;
             this.material = material;
 
             int layerID = SortingLayer.NameToID(settings.SortingLayerName);
@@ -328,7 +363,8 @@ public class BrushStrokeFlurryVfx : VfxEffect
             float flip = settings.RandomFlipX && UnityEngine.Random.value < 0.5f ? -1f : 1f;
             strokeTransform.localScale = new Vector3(scale * flip, scale, scale);
 
-            strokeRenderer.sprite = sprites[UnityEngine.Random.Range(0, sprites.Length)];
+            Sprite[] pool = PickSprites(time, (row + 0.5f) / rows);
+            strokeRenderer.sprite = pool[UnityEngine.Random.Range(0, pool.Length)];
             strokeRenderer.sortingOrder = settings.SortingOrder + spawnCount % 1000;
             spawnCount++;
 
@@ -344,6 +380,19 @@ public class BrushStrokeFlurryVfx : VfxEffect
             strokeRenderer.color = EvaluateStroke(stroke, 0f);
             activeStrokes.Add(stroke);
             return true;
+        }
+
+        // The sprite set for a stroke born at this time, this far up the area (0 bottom, 1 top)
+        private Sprite[] PickSprites(float time, float height)
+        {
+            if (heatSprites == null) return sprites;
+
+            float progress = settings.Duration > 0f ? Mathf.Clamp01(time / settings.Duration) : 0f;
+            float heat = settings.HeatOverTime.Evaluate(progress)
+                + settings.HeatByHeight * (0.5f - height)
+                + settings.HeatJitter * (UnityEngine.Random.value - 0.5f);
+            int band = Mathf.Clamp(Mathf.FloorToInt(heat * heatSprites.Length), 0, heatSprites.Length - 1);
+            return heatSprites[band];
         }
 
         // Whether the sweep has opened this cell (and its trailing front hasn't closed it yet) at this time
