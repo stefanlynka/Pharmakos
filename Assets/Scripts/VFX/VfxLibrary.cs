@@ -37,6 +37,8 @@ public static class VfxLibrary
             WiggleAmplitude = 0.12f,
             WiggleFrequency = 1.5f,
             QueueHold = 2f,
+            // Real light on what's around the flames, and embers rising off them
+            Glow = new FireGlow(),
         };
     }
 

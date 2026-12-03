@@ -139,6 +139,7 @@ The game is dark and grand, and the board must never compete with what the playe
 - 3D props (trinkets, braziers, lyre) are lit warm from firelight; avoid cool rim light and glossy plastic specular.
 - VFX use the palette: embers and fire in Terracotta/Gold, offerings in their offering colour. Particles must be large enough to read at 1080p.
 - **Combat cue VFX (proposed):** painted brushstrokes, like the fire and water flurries: projectiles and bursts in Water (Siren), Fire, Blood (Hera, Gnaw, the Price Of... sacrifices; the offering's red for life and blood), Ink (ash grey with bone streaks: shades, fear, the Furies) and Gold (Twist of Fate, the gods' favour). Sized relative to the cards (`CueVfxUtil.Unit`).
+- **Painted effects light the world (proposed, 2026-12-03):** effects on paintings (cards, portraits) are paint; what they give off into the 3D world is physical. A painted fire casts a soft flickering warm light on what's around it and throws ember sparks that rise in 3D and outlive the flames by a moment (`FireGlow`), so the strokes sit in the scene instead of on top of it. Embers are pale Votive Gold cooling through Terracotta to Fired Clay.
 - **Ritual invocations (proposed):** the one place a god's own colour is used as light. Each god's glow comes from its
   altar style, pushed toward light (Zeus pale gold, Poseidon muted sea green, Hades bone, Ares crimson, Hera lapis
   violet...), set in its `RitualTheme` (`Resources/Content/RitualThemes`). Same rules as the altars: muted rather than

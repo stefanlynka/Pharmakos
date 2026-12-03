@@ -69,6 +69,9 @@ public class BrushStrokeFlurryVfx : VfxEffect
     public string StartSoundPath = "";
     public float StartSoundVolume = 1f;
 
+    // Optional light and embers played over the same area for the flurry's whole life (fire uses it; water doesn't)
+    public FireGlow Glow = null;
+
     public string SortingLayerName = "CardLayer";
     // Each new stroke gets the next order up from this, so later strokes paint over earlier ones
     public int SortingOrder = 100;
@@ -92,6 +95,7 @@ public class BrushStrokeFlurryVfx : VfxEffect
         FlurryRun run = new FlurryRun(this, root, sprites, material, areaCenter, areaSize);
 
         float totalDuration = Duration + StrokeLifetime;
+        Glow?.Play(root, areaCenter, areaSize, totalDuration);
         Sequence sequence = new Sequence();
         sequence.Add(new Tween(run.Step, 0f, totalDuration, totalDuration));
         sequence.Add(new SequenceAction(run.Destroy));
