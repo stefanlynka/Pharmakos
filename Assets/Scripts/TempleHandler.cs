@@ -28,6 +28,9 @@ public class TempleHandler : MonoBehaviour
     public EaseType CardMoveEase = EaseType.EaseOutQuad;
     [Tooltip("Seconds into the fire brushstroke flurry at which the sacrificed card vanishes; it should be fully covered by then.")]
     public float SacrificeHideDelay = 1.1f;
+    [Tooltip("Cards cast shadows only within this distance (CardHolder units) of a slot. The temple's overhead light " +
+             "throws hard black shadows of cards flying high above the slab, often before the card is on screen.")]
+    public float ShadowLandingDistance = 0.08f;
 
     const int CardsPerBatch = 3;
     const int BatchCount = 3;
@@ -37,6 +40,8 @@ public class TempleHandler : MonoBehaviour
     readonly List<ViewCard> _activeViewCards = new List<ViewCard>();
     TempleCardPose[] _onScreenPoses = new TempleCardPose[CardsPerBatch];
     TempleCardPose[] _offScreenPoses = new TempleCardPose[CardsPerBatch];
+    // Shadow-casting renderers of cards that are in the air, switched off until they land (or are released)
+    readonly Dictionary<ViewCard, List<Renderer>> _suppressedShadows = new Dictionary<ViewCard, List<Renderer>>();
 
     int _currentBatchIndex;
     int _selectedCardIndex;
@@ -376,17 +381,63 @@ public class TempleHandler : MonoBehaviour
     Sequence BuildCardMoveSequence(ViewCard viewCard, TempleCardPose from, TempleCardPose to, float delay)
     {
         Sequence sequence = new Sequence();
+        UpdateCardShadow(viewCard);
         if (delay > 0f)
             sequence.Add(new Tween(_ => { }, 0, 0, delay));
 
         sequence.Add(new Tween(progress =>
         {
+            if (viewCard == null) return;
             viewCard.transform.localPosition = Vector3.Lerp(from.LocalPosition, to.LocalPosition, progress);
             viewCard.transform.localEulerAngles = Vector3.Lerp(from.LocalEulerAngles, to.LocalEulerAngles, progress);
             viewCard.transform.localScale = Vector3.Lerp(from.LocalScale, to.LocalScale, progress);
+            UpdateCardShadow(viewCard);
         }, 0, 1, CardMoveDuration, CardMoveEase));
 
         return sequence;
+    }
+
+    // A card casts its shadow only once it has (nearly) landed in a slot: on the slab it's a thin contact shadow that
+    // grounds the card, in the air the overhead light makes it a hard black rectangle sweeping across the slab
+    void UpdateCardShadow(ViewCard viewCard)
+    {
+        if (viewCard == null) return;
+        Vector3 position = viewCard.transform.localPosition;
+        bool landed = false;
+        foreach (TempleCardPose pose in _onScreenPoses)
+        {
+            if (pose != null && Vector3.Distance(position, pose.LocalPosition) <= ShadowLandingDistance)
+            {
+                landed = true;
+                break;
+            }
+        }
+        SetCardCastsShadows(viewCard, landed);
+    }
+
+    void SetCardCastsShadows(ViewCard viewCard, bool cast)
+    {
+        if (viewCard == null) return;
+        bool suppressed = _suppressedShadows.TryGetValue(viewCard, out List<Renderer> casters);
+        if (cast)
+        {
+            if (!suppressed) return;
+            foreach (Renderer caster in casters)
+                if (caster != null) caster.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
+            _suppressedShadows.Remove(viewCard);
+        }
+        else
+        {
+            if (suppressed) return;
+            casters = new List<Renderer>();
+            foreach (Renderer renderer in viewCard.GetComponentsInChildren<Renderer>(true))
+            {
+                if (renderer.shadowCastingMode != UnityEngine.Rendering.ShadowCastingMode.On) continue;
+                renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                casters.Add(renderer);
+            }
+            _suppressedShadows[viewCard] = casters;
+        }
     }
 
     void OnSacrificeCardClicked(ViewTarget viewTarget)
@@ -435,6 +486,8 @@ public class TempleHandler : MonoBehaviour
     void ReleaseViewCard(ViewCard viewCard)
     {
         if (viewCard == null) return;
+        // Pooled cards go back casting shadows as usual
+        SetCardCastsShadows(viewCard, true);
         SetCardContentVisible(viewCard, true);
         viewCard.SetHighlight(false);
         if (viewCard.CardCollider != null) viewCard.CardCollider.enabled = false;

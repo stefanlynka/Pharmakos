@@ -5,6 +5,7 @@
 - Most `onClick` handlers are wired **in the scene** (targets on `GameHandler`), not in the screen prefabs, because the targets live in the scene. Replacing a button object loses that wiring; re-add it with `UnityEventTools.AddPersistentListener`.
 - `DeckViewer.MyButton` references the scene's `MyDeckButtonScreen/DeckButton`. `TutorialSpotlight` finds End Turn by its label text "End Turn", so keep that label.
 - One `ButtonFeedback` per button. Duplicates fight over the label colour every frame.
+- **Cards cast real shadows** (`CardBasic`, `TextBack*`, `StatDivider` are ShadowCasting On). Under a hard spot light with no fill, like the temple's overhead `OverworldMainLight`, a card flying high above a surface throws a pitch-black rectangle that can sweep in before the card is on screen. `TempleHandler` therefore switches a card's casters off while it's in the air and back on within `ShadowLandingDistance` of a slot (and on pool release). Do the same for any new screen that flies cards over a lit surface.
 
 ## Highlights
 
