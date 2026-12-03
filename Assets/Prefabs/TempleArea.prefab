@@ -1606,9 +1606,9 @@ ParticleSystem:
       maxColor: {r: 1, g: 1, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
-        key0: {r: 1.5, g: 1.2, b: 0.5, a: 0}
-        key1: {r: 1.8, g: 1.4, b: 0.35, a: 1}
-        key2: {r: 1, g: 0.35, b: 0.08, a: 0.65}
+        key0: {r: 1, g: 0.82, b: 0.5, a: 0}
+        key1: {r: 1, g: 0.55, b: 0.22, a: 1}
+        key2: {r: 0.7, g: 0.22, b: 0.08, a: 0.65}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
         key5: {r: 0, g: 0, b: 0, a: 0}
@@ -16406,9 +16406,9 @@ ParticleSystem:
       maxColor: {r: 1, g: 1, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
-        key0: {r: 1.5, g: 1.2, b: 0.5, a: 0}
-        key1: {r: 1.8, g: 1.4, b: 0.35, a: 1}
-        key2: {r: 1, g: 0.35, b: 0.08, a: 0.65}
+        key0: {r: 1, g: 0.82, b: 0.5, a: 0}
+        key1: {r: 1, g: 0.55, b: 0.22, a: 1}
+        key2: {r: 0.7, g: 0.22, b: 0.08, a: 0.65}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
         key5: {r: 0, g: 0, b: 0, a: 0}
@@ -20016,6 +20016,11 @@ MonoBehaviour:
   sparkMaterial: {fileID: 2100000, guid: 9016b939614252b41ba7613c7560585f, type: 2}
   effectScale: 1
   animationSpeed: 0.1
+  painted: 1
+  paintedFlameMaterial: {fileID: 0}
+  coalMaterial: {fileID: 0}
+  paintedFlameSize: 1
+  bowl: {fileID: 0}
 --- !u!1 &4575455506893585555
 GameObject:
   m_ObjectHideFlags: 0
@@ -22027,9 +22032,9 @@ ParticleSystem:
       maxColor: {r: 1, g: 1, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
-        key0: {r: 1.5, g: 1.2, b: 0.5, a: 0}
-        key1: {r: 1.8, g: 1.4, b: 0.35, a: 1}
-        key2: {r: 1, g: 0.35, b: 0.08, a: 0.65}
+        key0: {r: 1, g: 0.82, b: 0.5, a: 0}
+        key1: {r: 1, g: 0.55, b: 0.22, a: 1}
+        key2: {r: 0.7, g: 0.22, b: 0.08, a: 0.65}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
         key5: {r: 0, g: 0, b: 0, a: 0}
@@ -25599,6 +25604,11 @@ MonoBehaviour:
   sparkMaterial: {fileID: 2100000, guid: 9016b939614252b41ba7613c7560585f, type: 2}
   effectScale: 1
   animationSpeed: 0.1
+  painted: 1
+  paintedFlameMaterial: {fileID: 0}
+  coalMaterial: {fileID: 0}
+  paintedFlameSize: 1
+  bowl: {fileID: 0}
 --- !u!1 &6796337797402528749
 GameObject:
   m_ObjectHideFlags: 0
@@ -25767,6 +25777,11 @@ MonoBehaviour:
   sparkMaterial: {fileID: 2100000, guid: 9016b939614252b41ba7613c7560585f, type: 2}
   effectScale: 1
   animationSpeed: 0.1
+  painted: 1
+  paintedFlameMaterial: {fileID: 0}
+  coalMaterial: {fileID: 0}
+  paintedFlameSize: 1
+  bowl: {fileID: 0}
 --- !u!1 &7892010411585465122
 GameObject:
   m_ObjectHideFlags: 0
@@ -25828,6 +25843,7 @@ MonoBehaviour:
   CardMoveStagger: 0.12
   CardMoveEase: 2
   SacrificeHideDelay: 1.1
+  ShadowLandingDistance: 0.08
 --- !u!1 &9016408897950871787
 GameObject:
   m_ObjectHideFlags: 0

@@ -182,4 +182,56 @@ public static class CueTestBench
         }
         CuePlayer.Hold(step * count + 0.1f, () => Time.timeScale = 1f);
     }
+
+    /// <summary>
+    /// Renders a close-up of target into file (PNG, made synchronously): a temporary camera copied from the camera
+    /// named source (its post-processing and AA too), looking at target along source's line of sight from distance
+    /// away. For close looks at small things (a brazier, a token) that are a few pixels in the game view.
+    /// </summary>
+    public static void CloseUp(string file, string source, Vector3 target, float distance, float fov = 40f,
+        int width = 1200, int height = 1000)
+    {
+        Camera src = null;
+        foreach (Camera camera in Camera.allCameras)
+            if (camera.name == source) src = camera;
+        if (src == null) throw new ArgumentException("No active camera " + source);
+
+        GameObject go = new GameObject("CueTestBenchCloseUp");
+        RenderTexture rt = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32);
+        try
+        {
+            Camera cam = go.AddComponent<Camera>();
+            cam.CopyFrom(src);
+            var srcData = src.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();
+            var data = go.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();
+            if (srcData != null)
+            {
+                data.renderPostProcessing = srcData.renderPostProcessing;
+                data.antialiasing = srcData.antialiasing;
+            }
+            Vector3 dir = (target - src.transform.position).normalized;
+            go.transform.SetPositionAndRotation(target - dir * distance, Quaternion.LookRotation(dir, Vector3.up));
+            cam.fieldOfView = fov;
+            cam.targetTexture = rt;
+            cam.enabled = false;
+            cam.Render();
+
+            RenderTexture previous = RenderTexture.active;
+            RenderTexture.active = rt;
+            Texture2D tex = new Texture2D(width, height, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, width, height), 0, 0);
+            tex.Apply();
+            RenderTexture.active = previous;
+            string path = System.IO.Path.GetFullPath(file);
+            System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(path));
+            System.IO.File.WriteAllBytes(path, tex.EncodeToPNG());
+            UnityEngine.Object.Destroy(tex);
+        }
+        finally
+        {
+            UnityEngine.Object.Destroy(go);
+            rt.Release();
+            UnityEngine.Object.Destroy(rt);
+        }
+    }
 }

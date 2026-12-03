@@ -16,3 +16,16 @@
   burns orange, smoulders oxblood), `HeatByHeight` (low strokes hotter, tips cooler) and `HeatJitter`. Later strokes paint
   over earlier ones, so the cooling reads. The plain `Fire` set is untouched; the fire projectiles (Chimera, Tunic of
   Nessus) still use it. New sprite sets must import as Sprite, mesh Tight, like `Fire`.
+- **Brazier fire** (`FlickeringFireEffect`, on every brazier's `Fire` child in the 3D area prefabs) is painted by default:
+  a bed of coals (`Pharmakos/BrazierCoals`) and seven flame tongues (`Pharmakos/PaintedFlame`, materials in
+  `Resources/VFX/Materials`), drawn with `Graphics.DrawMesh` in `LateUpdate` (no child objects, nothing serialized) in
+  the space of the sibling `Brazier` model, so they fit its bowl whatever the instance's scale (the area prefabs scale
+  braziers 0.7 to 11.2 and their `Fire` objects wildly). Bowl numbers (floor y 0.26, wall r 0.74 at y 0.42, rim 0.57)
+  are constants at the top of the painted section. The tongues are torn into shape by the painted fire strokes
+  themselves: `Tools/VFX/build_flame_brush.py` scatters them over a seamless texture (`VFX/Fire/Textures/PaintedFlameBrush`,
+  R paint, G bristle) that scrolls up through each tongue. Tongues face the camera's plane (`_Billboard` 1), so they point
+  up the screen; true verticals lean outward at the edges of the temple's downward camera. The old Flames particle system
+  is still built but stopped (`painted` off brings it back). DrawMesh in LateUpdate means a manual `Camera.Render()` from
+  an Update-time callback misses the fire; render after LateUpdate (e.g. directly from `execute_code`).
+- `CueTestBench.CloseUp(file, camera, target, distance)` renders a close-up of a small 3D thing through a temporary copy of
+  a named camera (the temple's is `AltarCamera`).

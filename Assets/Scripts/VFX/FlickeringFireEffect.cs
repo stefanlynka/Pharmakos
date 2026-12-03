@@ -5,8 +5,11 @@ using UnityEditor;
 #endif
 
 /// <summary>
-/// Sets up two URP particle systems (soft flame billboards + sparks) for a semi-realistic flickering fire.
-/// No lights — appearance is purely particle rendering. Add this to an empty GameObject; materials resolve automatically in the editor.
+/// A brazier's fire. Painted (the default): a bed of glowing coals filling the bowl and painted flame tongues rising
+/// off it (Pharmakos/BrazierCoals and Pharmakos/PaintedFlame), drawn with Graphics.DrawMesh in the space of the sibling
+/// "Brazier" model, so they fit its bowl whatever the instance's scale; plus a particle system of sparks. With Painted
+/// off it falls back to the old soft flame billboards. The particle systems are children it builds itself.
+/// No lights here: the torch light next to it is a TorchFlickerLight.
 /// </summary>
 [ExecuteAlways]
 [DisallowMultipleComponent]
@@ -33,8 +36,34 @@ public sealed class FlickeringFireEffect : MonoBehaviour
     [Min(0.01f)]
     float animationSpeed = 1f;
 
+    [Header("Painted fire")]
+    [Tooltip("Coals and painted flames in the brazier's bowl instead of the old soft flame billboards.")]
+    [SerializeField]
+    bool painted = true;
+
+    [Tooltip("Empty = Resources/VFX/Materials/PaintedFlame.")]
+    [SerializeField]
+    Material paintedFlameMaterial;
+
+    [Tooltip("Empty = Resources/VFX/Materials/BrazierCoals.")]
+    [SerializeField]
+    Material coalMaterial;
+
+    [Tooltip("Size of the painted flames relative to the bowl (1 = the temple's braziers).")]
+    [SerializeField]
+    [Min(0.05f)]
+    float paintedFlameSize = 1f;
+
+    [Tooltip("The bowl the coals fill and the flames rise from. Empty = the sibling named Brazier.")]
+    [SerializeField]
+    Transform bowl;
+
+    const string PaintedFlameResource = "VFX/Materials/PaintedFlame";
+    const string CoalResource = "VFX/Materials/BrazierCoals";
+
     ParticleSystem flames;
     ParticleSystem sparks;
+    MaterialPropertyBlock paintedBlock;
 
 #if UNITY_EDITOR
     void Reset()
@@ -118,6 +147,169 @@ public sealed class FlickeringFireEffect : MonoBehaviour
 
         flames.transform.localPosition = Vector3.zero;
         sparks.transform.localPosition = Vector3.zero;
+
+        // The painted flames replace the billboards (kept, so turning Painted off brings them back)
+        if (painted)
+            flames.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+    }
+
+    // ---- Painted fire ----
+    // Everything below is in the Brazier model's own units: its bowl's floor is at y 0.26, the inside of the wall
+    // reaches r 0.74 at y 0.42 and the rim is at y 0.57, r 0.85.
+
+    const float CoalRadius = 0.74f;
+    const float CoalEdgeHeight = 0.4f;
+    const float CoalDome = 0.07f;
+
+    static Mesh coalMesh;
+    static Mesh flameMesh;
+
+    void LateUpdate()
+    {
+        if (!painted) return;
+
+        Transform frame = ResolveBowl();
+        if (frame == null) return;
+
+        Material flame = paintedFlameMaterial != null ? paintedFlameMaterial : Resources.Load<Material>(PaintedFlameResource);
+        Material coals = coalMaterial != null ? coalMaterial : Resources.Load<Material>(CoalResource);
+        if (flame == null || coals == null) return;
+
+        if (coalMesh == null) coalMesh = BuildCoalMesh();
+        if (flameMesh == null) flameMesh = BuildFlameMesh();
+
+        if (paintedBlock == null)
+        {
+            paintedBlock = new MaterialPropertyBlock();
+            // Each brazier burns out of step with the others
+            Vector3 p = transform.position;
+            paintedBlock.SetFloat("_Seed", Mathf.Repeat(p.x * 0.731f + p.y * 0.373f + p.z * 0.917f, 97f));
+        }
+
+        Matrix4x4 bowlMatrix = frame.localToWorldMatrix;
+        Matrix4x4 flameMatrix = bowlMatrix
+            * Matrix4x4.Translate(new Vector3(0f, CoalEdgeHeight, 0f))
+            * Matrix4x4.Scale(Vector3.one * paintedFlameSize)
+            * Matrix4x4.Translate(new Vector3(0f, -CoalEdgeHeight, 0f));
+        int layer = gameObject.layer;
+        Graphics.DrawMesh(coalMesh, bowlMatrix, coals, layer, null, 0, paintedBlock, false, false);
+        Graphics.DrawMesh(flameMesh, flameMatrix, flame, layer, null, 0, paintedBlock, false, false);
+    }
+
+    Transform ResolveBowl()
+    {
+        if (bowl != null) return bowl;
+        return transform.parent != null ? transform.parent.Find("Brazier") : null;
+    }
+
+    static float CoalSurface(float r)
+    {
+        float k = Mathf.Clamp01(r / CoalRadius);
+        return CoalEdgeHeight + CoalDome * (1f - k * k);
+    }
+
+    // A low dome of coals filling the bowl, a little lumpy so the chunks catch the light unevenly
+    static Mesh BuildCoalMesh()
+    {
+        const int rings = 10;
+        const int segments = 40;
+        var vertices = new System.Collections.Generic.List<Vector3>();
+        var triangles = new System.Collections.Generic.List<int>();
+
+        vertices.Add(new Vector3(0f, CoalSurface(0f), 0f));
+        for (int ring = 1; ring <= rings; ring++)
+        {
+            float r = CoalRadius * ring / rings;
+            for (int s = 0; s < segments; s++)
+            {
+                float a = s * Mathf.PI * 2f / segments;
+                float lump = ring < rings ? (Mathf.PerlinNoise(Mathf.Cos(a) * r * 9f + 3.1f, Mathf.Sin(a) * r * 9f + 7.7f) - 0.5f) * 0.035f : 0f;
+                vertices.Add(new Vector3(Mathf.Cos(a) * r, CoalSurface(r) + lump, Mathf.Sin(a) * r));
+            }
+        }
+
+        for (int s = 0; s < segments; s++)
+        {
+            int next = (s + 1) % segments;
+            triangles.Add(0);
+            triangles.Add(1 + next);
+            triangles.Add(1 + s);
+        }
+        for (int ring = 1; ring < rings; ring++)
+        {
+            int inner = 1 + (ring - 1) * segments;
+            int outer = 1 + ring * segments;
+            for (int s = 0; s < segments; s++)
+            {
+                int next = (s + 1) % segments;
+                triangles.Add(inner + s);
+                triangles.Add(inner + next);
+                triangles.Add(outer + next);
+                triangles.Add(inner + s);
+                triangles.Add(outer + next);
+                triangles.Add(outer + s);
+            }
+        }
+
+        var mesh = new Mesh { name = "BrazierCoals", hideFlags = HideFlags.DontSave };
+        mesh.SetVertices(vertices);
+        mesh.SetTriangles(triangles, 0);
+        mesh.RecalculateNormals();
+        mesh.RecalculateBounds();
+        return mesh;
+    }
+
+    // Flame tongues: x, z on the coals, height, width (bowl units), heat. Listed back to front (cameras look along +z)
+    static readonly float[,] Tongues =
+    {
+        { -0.06f,  0.22f, 0.66f, 0.90f, 0.85f },
+        {  0.26f,  0.10f, 0.46f, 0.70f, 0.75f },
+        { -0.28f,  0.08f, 0.50f, 0.70f, 0.75f },
+        {  0.00f,  0.00f, 0.88f, 1.00f, 1.0f },
+        {  0.18f, -0.10f, 0.56f, 0.72f, 0.85f },
+        { -0.17f, -0.12f, 0.52f, 0.72f, 0.85f },
+        {  0.04f, -0.24f, 0.34f, 0.64f, 0.7f },
+    };
+
+    static Mesh BuildFlameMesh()
+    {
+        int count = Tongues.GetLength(0);
+        var vertices = new Vector3[count * 4];
+        var uvs = new Vector2[count * 4];
+        var corners = new Vector2[count * 4];
+        var colors = new Color[count * 4];
+        var triangles = new int[count * 6];
+
+        for (int i = 0; i < count; i++)
+        {
+            float x = Tongues[i, 0], z = Tongues[i, 1], height = Tongues[i, 2], width = Tongues[i, 3], heat = Tongues[i, 4];
+            // Sunk a little into the coals, which hide the tongue's flat base so it grows out of the bed
+            Vector3 pivot = new Vector3(x, CoalSurface(Mathf.Sqrt(x * x + z * z)) - 0.07f, z);
+            Color data = new Color((i * 0.618f) % 1f, heat, 0f, 1f);
+            for (int c = 0; c < 4; c++)
+            {
+                int v = i * 4 + c;
+                float u = c % 2;
+                float up = c / 2;
+                vertices[v] = pivot;
+                uvs[v] = new Vector2(u, up);
+                corners[v] = new Vector2((u - 0.5f) * width, up * height);
+                colors[v] = data;
+            }
+            int t = i * 6, b = i * 4;
+            triangles[t] = b; triangles[t + 1] = b + 2; triangles[t + 2] = b + 1;
+            triangles[t + 3] = b + 1; triangles[t + 4] = b + 2; triangles[t + 5] = b + 3;
+        }
+
+        var mesh = new Mesh { name = "PaintedFlame", hideFlags = HideFlags.DontSave };
+        mesh.vertices = vertices;
+        mesh.uv = uvs;
+        mesh.uv2 = corners;
+        mesh.colors = colors;
+        mesh.triangles = triangles;
+        // The quads turn to face the camera in the shader, so the bounds must hold them whichever way they turn
+        mesh.bounds = new Bounds(new Vector3(0f, 1f, 0f), new Vector3(3f, 3f, 3f));
+        return mesh;
     }
 
     ParticleSystem GetOrCreateSystem(string childName, Material mat, System.Action<ParticleSystem, float> configure)
@@ -293,9 +485,10 @@ public sealed class FlickeringFireEffect : MonoBehaviour
         g.SetKeys(
             new[]
             {
-                new GradientColorKey(new Color(1.5f, 1.2f, 0.5f), 0f),
-                new GradientColorKey(new Color(1.8f, 1.4f, 0.35f), 0.35f),
-                new GradientColorKey(new Color(1f, 0.35f, 0.08f), 1f)
+                // Pale gold cooling through terracotta (the style guide's embers; the old yellows read lime)
+                new GradientColorKey(new Color(1f, 0.82f, 0.5f), 0f),
+                new GradientColorKey(new Color(1f, 0.55f, 0.22f), 0.35f),
+                new GradientColorKey(new Color(0.7f, 0.22f, 0.08f), 1f)
             },
             new[]
             {
