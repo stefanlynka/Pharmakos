@@ -16,6 +16,13 @@
   burns orange, smoulders oxblood), `HeatByHeight` (low strokes hotter, tips cooler) and `HeatJitter`. Later strokes paint
   over earlier ones, so the cooling reads. The plain `Fire` set is untouched; the fire projectiles (Chimera, Tunic of
   Nessus) still use it. New sprite sets must import as Sprite, mesh Tight, like `Fire`.
+- **Living paint** (`BrushStrokeReveal`'s optional `_LIVING_PAINT` keyword, on `Resources/VFX/Materials/BrushStrokeFire`,
+  which the fire burns use): crisp stroke silhouettes with a narrow deep-oxblood contour inside them (mean alpha on a
+  ring of `_ContourWidth` sprite UV), a dark band running ahead of the wipe so strokes char away, and `PaintedFlameBrush`
+  scrolling along each stroke to streak it and tear its edges. The plain `BrushStroke` material (water, projectiles,
+  damage icons) doesn't have it. Gotchas found tuning it: a dark contour on the soft alpha fringe reads as a muddy
+  translucent halo (hence the hard `smoothstep(0.28, 0.42)` alpha), and a wide or half-blended contour reads as brick,
+  not as an edge. Near-black (`0.075, 0.01, 0.005`) gives a strong black-figure outline; the kept oxblood is `0.15, 0.018, 0.01`.
 - **Brazier fire** (`FlickeringFireEffect`, on every brazier's `Fire` child in the 3D area prefabs) is painted by default:
   a bed of coals (`Pharmakos/BrazierCoals`) and seven flame tongues (`Pharmakos/PaintedFlame`, materials in
   `Resources/VFX/Materials`), drawn with `Graphics.DrawMesh` in `LateUpdate` (no child objects, nothing serialized) in

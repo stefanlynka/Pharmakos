@@ -6,6 +6,8 @@ using UnityEngine;
 /// </summary>
 public static class VfxLibrary
 {
+    const string FireStrokeMaterialPath = "VFX/Materials/BrushStrokeFire";
+
     // A god answering a ritual: offerings stream into its sigil, then the boon lands on the target. Timed to the
     // ritual's invocation sound; look per god from its RitualTheme. See RitualInvocationVfx.
     public static RitualInvocationVfx RitualInvocation(Ritual ritual)
@@ -19,17 +21,21 @@ public static class VfxLibrary
         return new BrushStrokeFlurryVfx
         {
             SpriteFolder = "Images/Particles/Fire",
+            // Living paint (BrushStrokeReveal _LIVING_PAINT): oxblood contours, paint flowing up through each stroke,
+            // strokes charring away as they're wiped. Empty falls back to the plain stroke material.
+            Material = Resources.Load<Material>(FireStrokeMaterialPath),
             // The same painted strokes in three heats (Tools/VFX/build_stroke_sets.py): it flares gold, burns orange and
             // smoulders oxblood before it clears; strokes low in the fire run hotter than the tips
             HeatFolders = new[] { "Images/Particles/FireEmber", "Images/Particles/FireFlame", "Images/Particles/FireCore" },
+            // The heart stays small and low (Docs/StyleGuide.md "Effects (VFX)": three values, a small light heart)
             HeatOverTime = new AnimationCurve(
-                new Keyframe(0f,    0.8f),   // the first strokes catch hot
-                new Keyframe(0.25f, 0.62f),  // the body burns orange
-                new Keyframe(0.6f,  0.5f),
+                new Keyframe(0f,    0.72f),  // the first strokes catch hot
+                new Keyframe(0.25f, 0.52f),  // the body burns orange
+                new Keyframe(0.6f,  0.45f),
                 new Keyframe(0.85f, 0.25f),  // dying down to a smoulder
                 new Keyframe(1f,    0.05f)),
-            HeatByHeight = 0.5f,
-            HeatJitter = 0.35f,
+            HeatByHeight = 0.45f,
+            HeatJitter = 0.3f,
             StartSoundPath = "Audio/SFX/Rituals/FlameStart",
             Duration = 1f,       // how long new strokes keep being created
             PeakRate = 90f,      // strokes per second when the curve is at 1

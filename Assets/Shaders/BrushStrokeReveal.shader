@@ -9,6 +9,10 @@ Shader "Pharmakos/BrushStrokeReveal"
     // Changing the angle per renderer needs a MaterialPropertyBlock, which breaks batching for that renderer, so for
     // large numbers of strokes keep the angle at 0 and rotate the transforms instead.
     // Requires sprites that are not packed into a Sprite Atlas, so UVs span 0-1 across the sprite.
+    // Living paint (optional, _LIVING_PAINT; Docs/StyleGuide.md "Effects (VFX)"): a dark contour round each stroke's
+    // painted shape, a dark band eating in ahead of the wipe (the stroke chars away rather than vanishing), and paint
+    // flowing through the still silhouette: a seamless brush texture (R paint, G bristle) scrolls along the stroke,
+    // streaking its colour and tearing its edges so they lick. Off by default, so plain strokes are unchanged.
     Properties
     {
         [PerRendererData] _MainTex ("Sprite Texture", 2D) = "white" {}
@@ -19,6 +23,17 @@ Shader "Pharmakos/BrushStrokeReveal"
         _StrokeAngle ("Stroke Angle (degrees clockwise from up)", Range(-180, 180)) = 0
         [Toggle(_USE_STROKE_ORDER)] _UseStrokeOrder ("Use Stroke Order Map", Float) = 0
         _StrokeOrderTex ("Stroke Order (R: 0 paints first, 1 paints last)", 2D) = "black" {}
+        [Header(Living paint)]
+        [Toggle(_LIVING_PAINT)] _LivingPaint ("Living Paint", Float) = 0
+        [HDR] _ContourColor ("Contour Colour", Color) = (0.3, 0.04, 0.02, 1)
+        _ContourWidth ("Contour Width (sprite UV)", Range(0.002, 0.1)) = 0.03
+        _ContourStrength ("Contour Strength", Range(0, 1)) = 0.8
+        _CharWidth ("Char Band Ahead Of The Wipe", Range(0, 0.4)) = 0.12
+        [NoScaleOffset] _FlowTex ("Flow Brush (R paint, G bristle)", 2D) = "white" {}
+        _FlowScale ("Flow Scale (x across, y along)", Vector) = (1.2, 0.8, 0, 0)
+        _FlowSpeed ("Flow Speed (along the stroke)", Float) = 0.6
+        _FlowStreak ("Flow Streaks", Range(0, 1)) = 0.5
+        _FlowErode ("Flow Tears The Edges", Range(0, 1)) = 0.5
     }
 
     SubShader
@@ -45,6 +60,7 @@ Shader "Pharmakos/BrushStrokeReveal"
             #pragma vertex vert
             #pragma fragment frag
             #pragma shader_feature_local _USE_STROKE_ORDER
+            #pragma shader_feature_local _LIVING_PAINT
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
@@ -70,6 +86,8 @@ Shader "Pharmakos/BrushStrokeReveal"
             SAMPLER(sampler_NoiseTex);
             TEXTURE2D(_StrokeOrderTex);
             SAMPLER(sampler_StrokeOrderTex);
+            TEXTURE2D(_FlowTex);
+            SAMPLER(sampler_FlowTex);
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _MainTex_ST;
@@ -78,6 +96,14 @@ Shader "Pharmakos/BrushStrokeReveal"
                 half _EdgeNoise;
                 half _EdgeSoftness;
                 float _StrokeAngle;
+                half4 _ContourColor;
+                half _ContourWidth;
+                half _ContourStrength;
+                half _CharWidth;
+                float4 _FlowScale;
+                half _FlowSpeed;
+                half _FlowStreak;
+                half _FlowErode;
             CBUFFER_END
 
             // 0 at the corner the stroke starts from, 1 at the opposite corner, for any angle.
@@ -122,9 +148,47 @@ Shader "Pharmakos/BrushStrokeReveal"
                 float erase = lerp(-halfNoise - s, 1.0 + halfNoise, input.color.g);
                 float shown = smoothstep(t - s, t, reveal) * (1.0 - smoothstep(t - s, t, erase));
 
-                half alpha = tex.a * _Color.a * input.color.a * shown;
+                half3 rgb = tex.rgb * _Color.rgb;
+                half a = tex.a;
+
+                #if defined(_LIVING_PAINT)
+                    // How far inside the painted shape this pixel is: the mean alpha on a ring round it. Near the
+                    // edge (and in the gaps between bristles) the ring catches empty canvas.
+                    float r = _ContourWidth;
+                    float ring = 0;
+                    ring += SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv + float2( r, 0)).a;
+                    ring += SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv + float2(-r, 0)).a;
+                    ring += SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv + float2(0,  r)).a;
+                    ring += SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv + float2(0, -r)).a;
+                    ring += SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv + float2( r,  r) * 0.7071).a;
+                    ring += SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv + float2(-r,  r) * 0.7071).a;
+                    ring += SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv + float2( r, -r) * 0.7071).a;
+                    ring += SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv + float2(-r, -r) * 0.7071).a;
+                    float inside = ring * 0.125;
+                    float edge = 1.0 - smoothstep(0.64, 0.9, inside);   // a narrow, sharp band: a half-blend reads as mud
+
+                    // Paint flowing along the stroke through its still shape
+                    float seed = input.color.b;
+                    float2 flowUV = float2(input.uv.x * _FlowScale.x + seed * 5.37,
+                                           input.uv.y * _FlowScale.y - _Time.y * _FlowSpeed + seed * 2.91);
+                    half2 flow = SAMPLE_TEXTURE2D(_FlowTex, sampler_FlowTex, flowUV).rg;
+                    rgb *= lerp(1.0, 0.7 + 0.6 * flow.g, _FlowStreak);
+                    // Gaps in the flowing paint tear the edges, so the silhouette licks instead of sitting still
+                    a *= saturate(1.0 - (1.0 - flow.r) * _FlowErode * edge * 1.5);
+
+                    // Crisp painted edges: a dark rim at low opacity reads as a muddy halo, so the soft alpha fringe
+                    // is tightened and the contour sits inside the paint
+                    a = smoothstep(0.28, 0.42, a);
+
+                    // The stroke chars away: a dark band runs ahead of the wipe
+                    float charBand = _CharWidth > 0 ? smoothstep(t - s - _CharWidth, t - s, erase) * step(0.001, input.color.g) : 0;
+                    float contour = saturate(max(edge * _ContourStrength, charBand));
+                    rgb = lerp(rgb, _ContourColor.rgb, contour);
+                #endif
+
+                half alpha = a * _Color.a * input.color.a * shown;
                 clip(alpha - 0.001);
-                return half4(tex.rgb * _Color.rgb, alpha);
+                return half4(rgb, alpha);
             }
             ENDHLSL
         }
