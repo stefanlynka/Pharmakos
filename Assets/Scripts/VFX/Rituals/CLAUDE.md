@@ -46,3 +46,12 @@ What plays when a ritual is used. Entry point: `Ritual.GetPlayVfx` → `VfxLibra
   the top edge (the enemy portrait) don't cut it off.
 - **Preview (editor only):** in a running combat, `Tools → Rituals → Preview Every Ritual Invocation`, or
   `RitualInvocationPreview.Play("ZeusMajor", targetId, captureTimes, folder)` via execute_code (screenshots at those times).
+- **Painted prototype** (`RitualTheme.Painted`, off on every theme): the sigil texture drawn as a sprite with the theme's
+  `StrokeSet` living-paint material (`Resources/VFX/Materials/BrushStroke<Set>`, falling back to Fire) tinted
+  `PaintColor` through a property block, painting in from the bottom over the gathering and charring away after the
+  climax; `StrokeProjectileView` strokes from `Images/Particles/<StrokeSet>` gather onto it on each note and a hollow
+  ring splashes off the target on the final note. The glow glyphs and particle layers are skipped; motes, lighting,
+  post pulse, shake and lightning still play. The painter destroys itself once its strokes are gone, so `Painter()`
+  makes a new one per burst. Try it on a god in play mode by setting the fields on the loaded theme (changes to a
+  loaded ScriptableObject outlive play mode in memory: set them back). Poseidon tuning (Sea, paint `0.5, 0.66, 0.72`)
+  and the shipped-vs-painted captures are in `Claude/VFXReview/Ritual`.

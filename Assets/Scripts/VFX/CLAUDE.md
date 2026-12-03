@@ -14,15 +14,30 @@
 - **Fire heat:** those burns also set `HeatFolders` (`FireEmber` / `FireFlame` / `FireCore`, the painted fire strokes
   gradient-mapped by `Tools/VFX/build_stroke_sets.py`). Each stroke's heat picks its set: `HeatOverTime` (flares gold,
   burns orange, smoulders oxblood), `HeatByHeight` (low strokes hotter, tips cooler) and `HeatJitter`. Later strokes paint
-  over earlier ones, so the cooling reads. The plain `Fire` set is untouched; the fire projectiles (Chimera, Tunic of
-  Nessus) still use it. New sprite sets must import as Sprite, mesh Tight, like `Fire`.
+  over earlier ones, so the cooling reads. New sprite sets must import as Sprite, mesh Tight, like `Fire`.
 - **Living paint** (`BrushStrokeReveal`'s optional `_LIVING_PAINT` keyword, on `Resources/VFX/Materials/BrushStrokeFire`,
   which the fire burns use): crisp stroke silhouettes with a narrow deep-oxblood contour inside them (mean alpha on a
   ring of `_ContourWidth` sprite UV), a dark band running ahead of the wipe so strokes char away, and `PaintedFlameBrush`
-  scrolling along each stroke to streak it and tear its edges. The plain `BrushStroke` material (water, projectiles,
-  damage icons) doesn't have it. Gotchas found tuning it: a dark contour on the soft alpha fringe reads as a muddy
+  scrolling along each stroke to streak it and tear its edges. The plain `BrushStroke` material (floods, damage icons)
+  doesn't have it. Gotchas found tuning it: a dark contour on the soft alpha fringe reads as a muddy
   translucent halo (hence the hard `smoothstep(0.28, 0.42)` alpha), and a wide or half-blended contour reads as brick,
   not as an edge. Near-black (`0.075, 0.01, 0.005`) gives a strong black-figure outline; the kept oxblood is `0.15, 0.018, 0.01`.
+- **Per-set stroke materials:** `Resources/VFX/Materials/BrushStroke<Set>` (Fire, Sea, Blood, Ink, Gold), each living
+  paint with its element's contour colour. `StrokeProjectileView.LoadMaterial` picks one from the stroke folder's last
+  segment and falls back to the plain `BrushStroke`. HDR colours come out lighter than their numbers after
+  post-processing, so contours must be set very dark. Water floods keep the plain material (no contour).
+- **Stroke sets:** every set in `Resources/Images/Particles` is the `Water` strokes gradient-mapped by
+  `Tools/VFX/build_stroke_sets.py` (fire sets map Fire luminance). `Water` stays as the source; `Sea` (abyss → Scroll
+  blue → foam, `t**2.5` so foam stays in the brightest streaks) is what water effects use. Fire projectiles paint heat
+  like the burn: `StrokeProjectileView.heatSets` (FireCore head, FireFlame body, a share of FireEmber in the trail).
+- **Paint dabs:** `ParticleBurstVfx` with no material uses `ParticleDefault`, whose texture is the 2x2 dab sheet
+  `Assets/VFX/Particles/PaintDabs.png` (`Tools/VFX/build_paint_dabs.py`); the texture-sheet module picks a dab per
+  particle and start rotation is random. A burst that sets its own `Material` gets no sheet animation.
+- **Altar ready flame** (`Pharmakos/AltarFlame`, `Resources/Models/Materials/AltarFlame`) is alpha-blended in the
+  brazier flame's value bands (colours copied from `PaintedFlame.mat`) and torn by `PaintedFlameBrush`; keep the two
+  materials' colours in step.
+- **Wash colours** (`VfxLibrary.GrowthWash` / `BloodWash` / `GoldWash`) are the palette tints for buff and heal, harm,
+  and heartstrings. Rules and ramps for all of this: `Docs/StyleGuide.md` → *Effects (VFX)*.
 - **Brazier fire** (`FlickeringFireEffect`, on every brazier's `Fire` child in the 3D area prefabs) is painted by default:
   a bed of coals (`Pharmakos/BrazierCoals`) and seven flame tongues (`Pharmakos/PaintedFlame`, materials in
   `Resources/VFX/Materials`), drawn with `Graphics.DrawMesh` in `LateUpdate` (no child objects, nothing serialized) in
