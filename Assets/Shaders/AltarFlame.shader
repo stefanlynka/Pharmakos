@@ -1,14 +1,26 @@
 Shader "Pharmakos/AltarFlame"
 {
     // Flame skirt for ritual altars (see AltarFlame.cs). The mesh is a ring of quads round the altar's footprint:
-    // uv.y = 0 at the base, 1 at the flame tips. Tongues come from 3D noise on the object-space position scrolling
-    // upward, so the ring has no seams. Additive, no depth write, both sides drawn.
+    // uv.y = 0 at the base, 1 at the flame tips, uv.x along the outline. Tongues come from 3D noise on the object-space
+    // position scrolling upward, so the ring has no seams, and are torn by the painted fire strokes (_BrushTex, the
+    // brazier's PaintedFlameBrush) rising through them. Painted like the brazier (Docs/StyleGuide.md "Effects (VFX)"):
+    // alpha-blended value bands, an oxblood edge, an orange body and a small pale-gold heart low down; only the heart
+    // blooms. No depth write, both sides drawn.
     Properties
     {
-        _HotColor ("Hot (base)", Color) = (1, 0.92, 0.6, 1)
-        _MidColor ("Body", Color) = (1, 0.45, 0.08, 1)
-        _TipColor ("Tips", Color) = (0.55, 0.06, 0.01, 1)
+        [HDR] _HotColor ("Heart (pale gold, low down)", Color) = (2.4, 1.6, 0.8, 1)
+        [HDR] _MidColor ("Body (orange)", Color) = (1.4, 0.45, 0.1, 1)
+        [HDR] _TipColor ("Edge (oxblood)", Color) = (0.42, 0.06, 0.03, 1)
         _Intensity ("Intensity", Float) = 1
+        _EdgeAt ("Edge threshold", Range(0, 1)) = 0.06
+        _BodyAt ("Body threshold", Range(0, 1)) = 0.24
+        _CoreAt ("Heart threshold", Range(0, 1)) = 0.6
+        _Softness ("Band softness", Range(0.001, 0.2)) = 0.035
+        [NoScaleOffset] _BrushTex ("Brush (R paint, G bristle)", 2D) = "white" {}
+        _BrushScale ("Brush scale (x along, y up)", Vector) = (0.9, 0.6, 0, 0)
+        _Rise ("Brush rise speed", Float) = 0.35
+        _Erode ("Tongue breakup", Range(0, 2)) = 0.8
+        _Streak ("Brush streaks", Range(0, 0.5)) = 0.2
         _NoiseScale ("Noise Scale", Float) = 6
         _RiseSpeed ("Rise Speed", Float) = 0.9
         _TongueSharpness ("Tongue Sharpness", Range(0.02, 0.6)) = 0.22
@@ -21,7 +33,7 @@ Shader "Pharmakos/AltarFlame"
         Tags { "Queue"="Transparent+100" "IgnoreProjector"="True" "RenderType"="Transparent" "RenderPipeline"="UniversalPipeline" }
         Cull Off
         ZWrite Off
-        Blend One One
+        Blend SrcAlpha OneMinusSrcAlpha
 
         Pass
         {
@@ -55,7 +67,18 @@ Shader "Pharmakos/AltarFlame"
                 half _TongueSharpness;
                 half _BaseGlow;
                 float _Seed;
+                half _EdgeAt;
+                half _BodyAt;
+                half _CoreAt;
+                half _Softness;
+                float4 _BrushScale;
+                half _Rise;
+                half _Erode;
+                half _Streak;
             CBUFFER_END
+
+            TEXTURE2D(_BrushTex);
+            SAMPLER(sampler_BrushTex);
 
             float Hash31(float3 p)
             {
@@ -113,18 +136,30 @@ Shader "Pharmakos/AltarFlame"
                 float detail = Fbm(float3(p.x * 2.3 + 5.1, p.y * 2.3, v * 4.5 - t * 2.6));
                 float n = body * 0.7 + detail * 0.3;
 
-                // Tongues: noise must beat a threshold that rises with height, so flames thin out into tips.
+                // Tongues: noise must beat a threshold that rises with height, so flames thin out into tips. Heat is
+                // how far it beats it: 0 at a tongue's edge, rising into its middle.
                 float threshold = lerp(0.18, 0.78, v);
-                float tongue = smoothstep(threshold, threshold + _TongueSharpness, n);
-                float baseFade = smoothstep(0.0, 0.08, v);              // soft where it meets the board
-                float flame = tongue * baseFade;
-                float baseGlow = exp(-v * 9.0) * _BaseGlow * (0.6 + 0.4 * n);
+                float heat = (n - threshold) / max(_TongueSharpness * 2.0, 0.05);
 
-                half3 color = lerp(_HotColor.rgb, _MidColor.rgb, saturate(v * 1.8 + (1 - tongue) * 0.3));
-                color = lerp(color, _TipColor.rgb, saturate((v - 0.45) * 1.6));
+                // The painted fire strokes rising through the skirt: thin paint tears the tongues, bristles streak them
+                float2 brushUV = float2(i.uv.x * _BrushScale.x + _Seed * 0.37, v * _BrushScale.y - t * _Rise);
+                half2 brush = SAMPLE_TEXTURE2D(_BrushTex, sampler_BrushTex, brushUV).rg;
+                heat -= (1.0 - brush.r) * _Erode * (0.15 + 0.6 * v);
+                heat += (brush.g - 0.5) * _Streak;
+                // A low seam of embers where it meets the stone (the old base glow), cooling with height
+                heat += exp(-v * 9.0) * _BaseGlow * 0.3 * (0.6 + 0.4 * n);
+                heat *= smoothstep(0.0, 0.08, v);                       // soft where it meets the board
+
+                half soft = _Softness;
+                half alpha = smoothstep(_EdgeAt, _EdgeAt + soft, heat);
+                half toBody = smoothstep(_BodyAt - soft, _BodyAt + soft, heat);
+                half toCore = smoothstep(_CoreAt - soft, _CoreAt + soft, heat * (1.1 - 1.4 * v));   // the heart stays low and small
+                half3 color = lerp(_TipColor.rgb, _MidColor.rgb, toBody);
+                color = lerp(color, _HotColor.rgb, toCore);
+                color *= 0.8 + 0.4 * brush.g;
+
                 float flicker = 0.85 + 0.3 * Noise3(float3(t * 3.1, _Seed, 0));
-                half3 result = (color * flame + _MidColor.rgb * baseGlow) * _Intensity * flicker;
-                return half4(result, 1);
+                return half4(color * _Intensity * flicker, alpha);
             }
             ENDHLSL
         }
