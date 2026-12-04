@@ -143,7 +143,7 @@ The game is dark and grand, and the board must never compete with what the playe
 
 ## Effects (VFX)
 
-**Status: proposed (2026-12-03).** Every effect that happens in the world (burns, floods, cues, projectiles, deaths,
+**Status: approved (2026-12-04).** Every effect that happens in the world (burns, floods, cues, projectiles, deaths,
 rituals, ambient fire) is checked against this section. Card highlights, drop glows and other interaction feedback are
 UI: they follow *Interaction states* above, not these rules.
 
@@ -197,11 +197,11 @@ Contour → body → heart. Each is a three-stop gradient through the painted va
 |---|---|---|---|---|
 | Fire | Oxblood `#5A0E07` | Orange `#E8611A` | Pale gold `#FFE6B0` | Burning, tribute, Hephaestus, Chimera |
 | Water | Abyss `#0B1E33` | Scroll blue `#2E5C8A` | Foam bone `#D8E0DA` | Floods, the Styx, Siren, Poseidon |
-| Blood | Clot `#290305` | Blood `#9E1B22` | Wet coral `#E04C3D` | Life change (damage *and* healing), sacrifice |
+| Blood | Clot `#290305` | Blood `#9E1B22` | Wet coral `#E04C3D` | Life change (damage *and* healing a player), sacrifice |
 | Ink | Kiln Black `#141110` | Ash grey `#524A42` | Bone `#E8DCC2` | Shades, fear, curses, the Furies |
 | Gold | Fired umber `#5C3812` | Votive Gold `#D9B45A` | Pale cream `#FFF0BD` | Fate, the gods' favour, gold |
 | Bone | Kiln Black `#141110` | Bone (offering) `#D8D4CC` | Bone `#E8DCC2` | Death, bones, the skull, dust |
-| Growth | Dark olive `#1C3318` | Crop `#2F6B3A` | Young leaf `#A9C47A` | Crops, followers, summoning |
+| Growth | Dark olive `#1C3318` | Crop `#2F6B3A` | Young leaf `#A9C47A` | Crops, followers, summoning, a follower's stats going up |
 
 Embers and sparks are always pale Votive Gold cooling through Terracotta to Fired Clay.
 
