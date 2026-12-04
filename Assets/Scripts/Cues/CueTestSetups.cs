@@ -5,10 +5,10 @@ using UnityEngine;
 
 /// <summary>
 /// Test chamber benches for the combat cues (trigger flashes, cue sounds, spell casts, projectiles). Dev builds only.
-/// In the test chamber, L / K load the next / previous setup: the fight is rebuilt with these rows and hands, both
+/// In the test chamber, the legend's Setup row loads the next / previous setup (TestChamberControls, Left / Right): the fight is rebuilt with these rows and hands, both
 /// players at 60 health and every offering (gold included) at 10. The player always has a Chariot in the middle of
 /// their row, so followers played next to it can attack at once (the setup's own followers are ready too).
-/// [ / ] turn every cue and cast sound down / up (AudioHandler.CueVolume and SpellCastVolume, play mode only; copy the
+/// Its Audio row turns every cue and cast sound down / up (AudioHandler.CueVolume and SpellCastVolume, play mode only; copy the
 /// values shown on screen into the AudioHandler inspector to keep them).
 /// Add a setup by adding an entry to Setups. Card, trinket and buff classes are referenced by type so typos don't compile.
 /// </summary>
@@ -28,7 +28,7 @@ public static class CueTestSetups
         /// <summary>Runs once the turn has started (e.g. the AI casting a spell).</summary>
         public Action<Player, Player> AfterStart;
 
-        // Optional, used by the showcase setups (ShowcaseSetups, N / M); cue benches leave them at their defaults.
+        // Optional, used by the showcase setups (ShowcaseSetups, the legend's Showcase row); cue benches leave them at their defaults.
         /// <summary>Board to show (a value of View.backgroundNamesByDeckName, e.g. "TheGate"); null keeps the current one.</summary>
         public string Board;
         /// <summary>Ritual class names for the player's two altars; null keeps the current ones.</summary>
@@ -50,6 +50,14 @@ public static class CueTestSetups
 
     public static readonly Setup[] Setups =
     {
+        new Setup
+        {
+            Name = "Painted spells",
+            Hint = "The spells cast in the rituals' painted language (PaintedCastVfx): Shield of Ajax (gold ward), Talaria (gold dash), Harpe of Perseus (blood slash), Restoration (growth sprouting) on a follower; Scry (sea spiral on the card); Titanomachy last (ink ash on the board: Cyclops and Agamemnon have 3+ Attack, so it clears the board).",
+            HumanRow = T(typeof(Hoplite), typeof(Peltast), typeof(Hoplite)),
+            HumanHand = T(typeof(ShieldOfAjax), typeof(Talaria), typeof(HarpeOfPerseus), typeof(Restoration), typeof(Scry), typeof(Titanomachy)),
+            AiRow = T(typeof(Hoplite), typeof(Cyclops), typeof(Agamemnon), typeof(Hoplite)),
+        },
         new Setup
         {
             Name = "Deaths and gold",
@@ -131,7 +139,7 @@ public static class CueTestSetups
         new Setup
         {
             Name = "Twist of Fate",
-            Hint = "The enemy casts Twist of Fate as this loads. Press K then L to see it again.",
+            Hint = "The enemy casts Twist of Fate as this loads. Press Left then Right on the Setup row to see it again.",
             HumanRow = T(typeof(Hoplite), typeof(Hoplite)),
             AiRow = T(typeof(Hoplite), typeof(Hoplite)),
             AfterStart = CastTwistOfFate,
@@ -158,7 +166,7 @@ public static class CueTestSetups
 
     /// <summary>The setup the next test chamber fight loads instead of the deck's own start (-1: none yet).</summary>
     public static int Current = -1;
-    /// <summary>True when the showcase list (ShowcaseSetups, N / M) is the one being stepped through instead of the benches.</summary>
+    /// <summary>True when the showcase list (ShowcaseSetups, the Showcase row) is the one being stepped through instead of the benches.</summary>
     public static bool ShowcaseMode;
     static Setup[] List => ShowcaseMode ? ShowcaseSetups.Setups : Setups;
     public static Setup Active => Current >= 0 && Current < List.Length ? List[Current] : null;
@@ -319,28 +327,6 @@ public static class CueTestSetups
         audio.SpellCastVolume = Mathf.Clamp(audio.SpellCastVolume * factor, 0.02f, 2f);
         CuePlayer.Play(CueLibrary.Gold);
         Debug.Log("Cue volume " + audio.CueVolume.ToString("0.00") + ", spell cast volume " + audio.SpellCastVolume.ToString("0.00"));
-    }
-
-    /// <summary>The on-screen label in the test chamber: current setup, its hint, keys and volumes.</summary>
-    public static void DrawLabel()
-    {
-        AudioHandler audio = View.Instance != null ? View.Instance.AudioHandler : null;
-        Setup setup = Active;
-        string title = setup != null
-            ? (ShowcaseMode ? "Showcase " : "Cue setup ") + (Current + 1) + "/" + List.Length + ": " + setup.Name
-            : "Cue setups: press L (next) or K (previous). Showcase moments: N / M";
-        string text = title
-            + (setup != null ? "\n" + setup.Hint : "")
-            + "\nL / K cue setups    N / M showcase    F7 hide UI    F6 slow    F8 still    F5 push-in    [ / ] cue volume"
-            + (audio != null ? "    cues " + audio.CueVolume.ToString("0.00") + ", casts " + audio.SpellCastVolume.ToString("0.00") : "");
-
-        GUIStyle style = new GUIStyle(GUI.skin.label) { wordWrap = true, fontSize = 15 };
-        style.normal.textColor = new Color(0.91f, 0.86f, 0.76f);
-        Rect area = new Rect(12, 8, Mathf.Min(760, UnityEngine.Screen.width - 24), 110);
-        GUI.color = new Color(0f, 0f, 0f, 0.55f);
-        GUI.DrawTexture(new Rect(area.x - 6, area.y - 4, area.width + 12, style.CalcHeight(new GUIContent(text), area.width) + 8), Texture2D.whiteTexture);
-        GUI.color = Color.white;
-        GUI.Label(area, text, style);
     }
 }
 #endif

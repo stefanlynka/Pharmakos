@@ -197,35 +197,9 @@ public class Controller : MonoBehaviour
     {
         HandleLibraryDevHotkeys();
 
-        // P in the test chamber: swap your two rituals for the next god's (see TestChamberRitualPairs).
-        if (Input.GetKeyDown(KeyCode.P) && IsTestChamber && GameRunning && !GamePaused)
-            CycleTestChamberRituals();
-
-        // O / I in the test chamber: show the next / previous encounter's board (ground, lanes and back edge).
-        if (IsTestChamber && GameRunning && !GamePaused && View.Instance != null)
-        {
-            int step = Input.GetKeyDown(KeyCode.O) ? 1 : Input.GetKeyDown(KeyCode.I) ? -1 : 0;
-            if (step != 0)
-                CycleTestChamberBoard(step);
-        }
-
-        // L / K in the test chamber: rebuild the fight as the next / previous cue setup (CueTestSetups).
-        // [ / ] turn every cue and spell cast sound down / up.
-        if (IsTestChamber && GameRunning && !GamePaused && View.Instance != null)
-        {
-            int setupStep = Input.GetKeyDown(KeyCode.L) ? 1 : Input.GetKeyDown(KeyCode.K) ? -1 : 0;
-            if (setupStep != 0)
-                LoadCueTestSetup(setupStep);
-
-            // N / M: the next / previous showcase moment for trailers and screenshots (ShowcaseSetups).
-            int showcaseStep = Input.GetKeyDown(KeyCode.N) ? 1 : Input.GetKeyDown(KeyCode.M) ? -1 : 0;
-            if (showcaseStep != 0)
-                LoadCueTestSetup(showcaseStep, showcase: true);
-
-            int volumeStep = Input.GetKeyDown(KeyCode.RightBracket) ? 1 : Input.GetKeyDown(KeyCode.LeftBracket) ? -1 : 0;
-            if (volumeStep != 0)
-                CueTestSetups.StepVolume(volumeStep);
-        }
+        // In the test chamber: the legend's rows (cue setups, showcase moments, board, rituals, volume), F1 to show
+        // or hide it, arrows / 1-5 to pick and change (TestChamberControls).
+        TestChamberControls.HandleKeys(this, CurrentScreen == ScreenName.Game);
 
         // F11 anywhere: show / hide the loudness meter (LUFS of the final mix). Showing it restarts the reading.
         // (F9 is the Profiler's record key in the editor.)
@@ -261,7 +235,8 @@ public class Controller : MonoBehaviour
         }
     }
 
-    private void LoadCueTestSetup(int step, bool showcase = false)
+    /// <summary>Rebuilds the test chamber fight as the next / previous cue setup or showcase moment (CueTestSetups).</summary>
+    public void LoadCueTestSetup(int step, bool showcase = false)
     {
         // Rebuilding mid-animation or on the AI's turn would leave animations and planning pointing at the old fight.
         if (AnimationHandler.IsAnimating || View.Instance.AnimationHandler.AnimationActionQueue.Count > 0
@@ -280,60 +255,7 @@ public class Controller : MonoBehaviour
 
     void OnGUI()
     {
-        if (IsTestChamber && GameRunning && CurrentScreen == ScreenName.Game && !CaptureMode.HideDevOverlays)
-            CueTestSetups.DrawLabel();
-    }
-
-    // Each press of P loads the next pair. Gods with both rituals come together; gods with only one share a pair.
-    // The first pair is the test deck's own (Old Ones + Zeus Major), so the cycle starts on the next one.
-    static readonly (string Minor, string Major)[] TestChamberRitualPairs =
-    {
-        ("OldOnesMinor", "ZeusMajor"),
-        ("ZeusMinor", "ZeusMajor"),
-        ("PoseidonMinor", "PoseidonMajor"),
-        ("HadesMinor", "HadesMajor"),
-        ("AresMinor", "AresMajor"),
-        ("ApolloMinor", "ApolloMajor"),
-        ("AphroditeMinor", "AphroditeMajor"),
-        ("DemeterMinor", "DemeterMajor"),
-        ("HermesMinor", "HermesMajor"),
-        ("DionysusMinor", "AthenaMajor"),
-        ("HestiaMinor", "HephaestusMajor"),
-        ("MuseMinor", "HeraMajor"),
-    };
-    int testChamberRitualPair;
-    int testChamberBoard;
-
-    private void CycleTestChamberBoard(int step)
-    {
-        var boards = new System.Collections.Generic.List<string>();
-        foreach (string board in View.Instance.backgroundNamesByDeckName.Values)
-            if (!boards.Contains(board))
-                boards.Add(board);
-        testChamberBoard = ((testChamberBoard + step) % boards.Count + boards.Count) % boards.Count;
-        View.Instance.ShowBoard(boards[testChamberBoard]);
-        Debug.Log("Test chamber board: " + boards[testChamberBoard]);
-    }
-
-    private void CycleTestChamberRituals()
-    {
-        // Swapping mid-aim or mid-animation would strand the selection or the queued ritual view.
-        if (View.Instance == null || View.Instance.Player1 == null || Player1 == null) return;
-        if (View.Instance.SelectionHandler != null && View.Instance.SelectionHandler.IsSelectingTarget()) return;
-
-        testChamberRitualPair = (testChamberRitualPair + 1) % TestChamberRitualPairs.Length;
-        var pair = TestChamberRitualPairs[testChamberRitualPair];
-        Player1.LoadRitual(MakeRitual(pair.Minor), 0);
-        Player1.LoadRitual(MakeRitual(pair.Major), 1);
-        View.Instance.Player1.ViewMinorRitual.Init(Player1.MinorRitual);
-        View.Instance.Player1.ViewMajorRitual.Init(Player1.MajorRitual);
-        Debug.Log("Test chamber rituals: " + pair.Minor + " + " + pair.Major);
-    }
-
-    static Ritual MakeRitual(string className)
-    {
-        System.Type type = typeof(Ritual).Assembly.GetType(className);
-        return (Ritual)System.Activator.CreateInstance(type);
+        TestChamberControls.Draw(this, CurrentScreen == ScreenName.Game);
     }
 
     // Ctrl+Shift+F9 / Ctrl+Shift+F10: mark every Library entry discovered / forget them all (refreshes an open Library).
@@ -549,7 +471,7 @@ public class Controller : MonoBehaviour
         TutorialCombatScript.ArmForCurrentFight(Player1, Player2);
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-        // Test chamber cue bench (L / K): the setup's rows, hands and buffs instead of the deck's own start.
+        // Test chamber cue bench (the legend's Setup row, TestChamberControls): the setup's rows, hands and buffs instead of the deck's own start.
         if (IsTestChamber && CueTestSetups.Active != null)
         {
             CueTestSetups.Apply(Player1, Player2);

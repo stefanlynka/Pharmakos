@@ -2,8 +2,8 @@
 using System;
 
 /// <summary>
-/// Hero moments for trailers and store screenshots, staged in the test chamber with N / M (next / previous).
-/// Same format and loader as the cue benches (CueTestSetups, L / K), plus a board, the player's two rituals and
+/// Hero moments for trailers and store screenshots, staged in the test chamber from the legend's Showcase row (TestChamberControls; Left / Right).
+/// Same format and loader as the cue benches (CueTestSetups, the Setup row), plus a board, the player's two rituals and
 /// health. Rituals are free in the test chamber. Pair with CaptureMode (F7 hide UI, F6 slow time, F8 still, F5 push-in).
 /// Each Hint says what to do for the shot. Add a moment by adding an entry; card and trinket classes are typed so
 /// typos don't compile.

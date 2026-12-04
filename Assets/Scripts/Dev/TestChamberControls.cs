@@ -1,0 +1,233 @@
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+using System.Collections.Generic;
+using System.Text.RegularExpressions;
+using UnityEngine;
+
+/// <summary>
+/// The test chamber's dev controls and their legend (top left; dev builds only). One row per thing you can switch,
+/// each changed on its own: pick a row with Up / Down (or 1-5) and change it with Left / Right. F1 shows or hides the
+/// legend. Rows: cue setups (CueTestSetups), showcase moments (ShowcaseSetups), the board, the player's two rituals
+/// (one god's pair at a time) and the cue / cast volume. Called from Controller.HandleDevHotkeys and OnGUI.
+/// </summary>
+public static class TestChamberControls
+{
+    enum Row { Setup, Showcase, Board, Rituals, Audio }
+    static readonly string[] RowNames = { "Setup", "Showcase", "Board", "Rituals", "Audio" };
+
+    const string ShownPref = "Dev.TestChamberLegend";
+    static Row selected;
+    static int ritualPair;
+    static int board = -1;
+
+    /// <summary>The legend is open (remembered between sessions).</summary>
+    public static bool Shown
+    {
+        get => PlayerPrefs.GetInt(ShownPref, 1) == 1;
+        set => PlayerPrefs.SetInt(ShownPref, value ? 1 : 0);
+    }
+
+    // The keys only work on the fight screen, with nothing over it (pause, compendium, deck viewers).
+    static bool Active(Controller controller, bool fightScreen) =>
+        controller.IsTestChamber && controller.GameRunning && fightScreen && View.Instance != null && !HoverGate.WorldCovered;
+
+    /// <summary>fightScreen: the Controller's current screen is the fight (ScreenName.Game).</summary>
+    public static void HandleKeys(Controller controller, bool fightScreen)
+    {
+        if (!Active(controller, fightScreen))
+            return;
+
+        if (Input.GetKeyDown(KeyCode.F1))
+            Shown = !Shown;
+
+        for (int i = 0; i < RowNames.Length; i++)
+        {
+            if (Input.GetKeyDown(KeyCode.Alpha1 + i) || Input.GetKeyDown(KeyCode.Keypad1 + i))
+                selected = (Row)i;
+        }
+        int rowStep = Input.GetKeyDown(KeyCode.DownArrow) ? 1 : Input.GetKeyDown(KeyCode.UpArrow) ? -1 : 0;
+        if (rowStep != 0)
+            selected = (Row)(((int)selected + rowStep + RowNames.Length) % RowNames.Length);
+
+        int step = Input.GetKeyDown(KeyCode.RightArrow) ? 1 : Input.GetKeyDown(KeyCode.LeftArrow) ? -1 : 0;
+        if (step == 0)
+            return;
+
+        switch (selected)
+        {
+            case Row.Setup: controller.LoadCueTestSetup(step); break;
+            case Row.Showcase: controller.LoadCueTestSetup(step, showcase: true); break;
+            case Row.Board: StepBoard(step); break;
+            case Row.Rituals: StepRituals(controller, step); break;
+            case Row.Audio: CueTestSetups.StepVolume(step); break;
+        }
+    }
+
+    // ------------------------------------------------------------------------------------------- boards ---
+    static List<string> Boards()
+    {
+        var boards = new List<string>();
+        foreach (string name in View.Instance.backgroundNamesByDeckName.Values)
+            if (!boards.Contains(name))
+                boards.Add(name);
+        return boards;
+    }
+
+    static void StepBoard(int step)
+    {
+        List<string> boards = Boards();
+        if (boards.Count == 0)
+            return;
+        board = board < 0 ? (step > 0 ? 0 : boards.Count - 1) : ((board + step) % boards.Count + boards.Count) % boards.Count;
+        View.Instance.ShowBoard(boards[board]);
+    }
+
+    // ------------------------------------------------------------------------------------------ rituals ---
+    // Gods with both rituals come together; gods with only one share a pair. The first pair is the test deck's own
+    // (Old Ones + Zeus Major).
+    static readonly (string Minor, string Major)[] RitualPairs =
+    {
+        ("OldOnesMinor", "ZeusMajor"),
+        ("ZeusMinor", "ZeusMajor"),
+        ("PoseidonMinor", "PoseidonMajor"),
+        ("HadesMinor", "HadesMajor"),
+        ("AresMinor", "AresMajor"),
+        ("ApolloMinor", "ApolloMajor"),
+        ("AphroditeMinor", "AphroditeMajor"),
+        ("DemeterMinor", "DemeterMajor"),
+        ("HermesMinor", "HermesMajor"),
+        ("DionysusMinor", "AthenaMajor"),
+        ("HestiaMinor", "HephaestusMajor"),
+        ("MuseMinor", "HeraMajor"),
+    };
+
+    static void StepRituals(Controller controller, int step)
+    {
+        // Swapping mid-aim would strand the selection
+        Player human = controller.Player1;
+        if (human == null || View.Instance.Player1 == null)
+            return;
+        if (View.Instance.SelectionHandler != null && View.Instance.SelectionHandler.IsSelectingTarget())
+            return;
+
+        ritualPair = ((ritualPair + step) % RitualPairs.Length + RitualPairs.Length) % RitualPairs.Length;
+        var pair = RitualPairs[ritualPair];
+        human.LoadRitual(MakeRitual(pair.Minor), 0);
+        human.LoadRitual(MakeRitual(pair.Major), 1);
+        View.Instance.Player1.ViewMinorRitual.Init(human.MinorRitual);
+        View.Instance.Player1.ViewMajorRitual.Init(human.MajorRitual);
+    }
+
+    static Ritual MakeRitual(string className)
+    {
+        System.Type type = typeof(Ritual).Assembly.GetType(className);
+        return (Ritual)System.Activator.CreateInstance(type);
+    }
+
+    // ------------------------------------------------------------------------------------------- legend ---
+    static string Spaced(string className) => Regex.Replace(className ?? "", "(?<=[a-z])(?=[A-Z])", " ");
+
+    static string Value(Controller controller, Row row)
+    {
+        switch (row)
+        {
+            case Row.Setup:
+                return !CueTestSetups.ShowcaseMode && CueTestSetups.Active != null
+                    ? (CueTestSetups.Current + 1) + "/" + CueTestSetups.Setups.Length + "  " + CueTestSetups.Active.Name
+                    : "off  (" + CueTestSetups.Setups.Length + " benches)";
+            case Row.Showcase:
+                return CueTestSetups.ShowcaseMode && CueTestSetups.Active != null
+                    ? (CueTestSetups.Current + 1) + "/" + ShowcaseSetups.Setups.Length + "  " + CueTestSetups.Active.Name
+                    : "off  (" + ShowcaseSetups.Setups.Length + " moments)";
+            case Row.Board:
+            {
+                List<string> boards = Boards();
+                return board >= 0 && board < boards.Count ? (board + 1) + "/" + boards.Count + "  " + Spaced(boards[board]) : "the deck's own";
+            }
+            case Row.Rituals:
+            {
+                Player human = controller.Player1;
+                string minor = human?.MinorRitual != null ? Spaced(human.MinorRitual.GetType().Name) : "none";
+                string major = human?.MajorRitual != null ? Spaced(human.MajorRitual.GetType().Name) : "none";
+                return minor + "  +  " + major;
+            }
+            default:
+            {
+                AudioHandler audio = View.Instance != null ? View.Instance.AudioHandler : null;
+                return audio != null ? "cues " + audio.CueVolume.ToString("0.00") + ",  casts " + audio.SpellCastVolume.ToString("0.00") : "-";
+            }
+        }
+    }
+
+    static GUIStyle text, title, faint;
+
+    static void MakeStyles()
+    {
+        if (text != null)
+            return;
+        Color parchment = new Color(0.91f, 0.86f, 0.76f);
+        text = new GUIStyle(GUI.skin.label) { fontSize = 15, wordWrap = false, richText = true };
+        text.normal.textColor = parchment;
+        title = new GUIStyle(text) { fontStyle = FontStyle.Bold };
+        faint = new GUIStyle(text) { fontSize = 13, wordWrap = true };
+        faint.normal.textColor = new Color(0.72f, 0.68f, 0.6f);
+    }
+
+    public static void Draw(Controller controller, bool fightScreen)
+    {
+        if (!controller.IsTestChamber || !controller.GameRunning || !fightScreen || CaptureMode.HideDevOverlays)
+            return;
+        MakeStyles();
+
+        if (!Shown)
+        {
+            Rect tag = new Rect(12, 8, 220, 22);
+            Panel(tag, 0.35f);
+            GUI.Label(tag, "  F1  test chamber controls", faint);
+            return;
+        }
+
+        const float width = 620f, line = 22f, nameWidth = 110f;
+        float x = 14f, y = 10f;
+        CueTestSetups.Setup setup = CueTestSetups.Active;
+        string hint = setup != null ? setup.Hint : "Pick Setup (1) or Showcase (2) and press Right to load one.";
+        string keys = "Up / Down or 1-5  pick a row      Left / Right  change it      F1  hide\n"
+            + "Capture: F5 push-in   F6 slow   F7 hide UI   F8 still      F11 loudness meter";
+        float hintHeight = faint.CalcHeight(new GUIContent(hint), width - 8f);
+        float keysHeight = faint.CalcHeight(new GUIContent(keys), width - 8f);
+        float height = line + RowNames.Length * line + 8f + hintHeight + 6f + keysHeight + 10f;
+        Panel(new Rect(x - 6f, y - 4f, width + 12f, height), 0.8f);
+
+        GUI.Label(new Rect(x, y, width, line), "TEST CHAMBER", title);
+        y += line;
+
+        Color terracotta = new Color(0.83f, 0.45f, 0.3f);
+        for (int i = 0; i < RowNames.Length; i++)
+        {
+            bool on = (int)selected == i;
+            if (on)
+            {
+                GUI.color = new Color(terracotta.r, terracotta.g, terracotta.b, 0.28f);
+                GUI.DrawTexture(new Rect(x - 4f, y + 1f, width + 8f, line - 2f), Texture2D.whiteTexture);
+                GUI.color = Color.white;
+            }
+            string name = (i + 1) + "  " + RowNames[i];
+            GUI.Label(new Rect(x, y, nameWidth, line), on ? "<b>" + name + "</b>" : name, text);
+            string value = Value(controller, (Row)i);
+            GUI.Label(new Rect(x + nameWidth, y, width - nameWidth, line), on ? "<b>◀  " + value + "  ▶</b>" : value, text);
+            y += line;
+        }
+
+        y += 8f;
+        GUI.Label(new Rect(x, y, width - 8f, hintHeight), hint, faint);
+        y += hintHeight + 6f;
+        GUI.Label(new Rect(x, y, width - 8f, keysHeight), keys, faint);
+    }
+
+    static void Panel(Rect rect, float alpha)
+    {
+        GUI.color = new Color(0.05f, 0.04f, 0.035f, alpha);
+        GUI.DrawTexture(rect, Texture2D.whiteTexture);
+        GUI.color = Color.white;
+    }
+}
+#endif
