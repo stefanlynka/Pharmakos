@@ -179,7 +179,17 @@ public class RitualInvocationRun : MonoBehaviour
     Quaternion facePlaneRot;
     Vector3 planePosition;
     Vector3 toCamera;
+    Vector3 sourcePosition;
     float slamStart = -1f;
+
+    // The strike motion's strokes (RitualTheme.PaintMotion), many of them staggered after the final note
+    struct QueuedStroke
+    {
+        public float Time;
+        public Vector3 Position, Direction;
+        public float Scale, Paint, Hold, Wipe, Drift;
+    }
+    readonly List<QueuedStroke> queuedStrokes = new List<QueuedStroke>();
 
     class Glyph
     {
@@ -259,6 +269,7 @@ public class RitualInvocationRun : MonoBehaviour
         facePlaneRot = facePlane;
         planePosition = planePos;
         toCamera = toCam;
+        sourcePosition = GetSourcePosition(context);
         if (Painted)
         {
             CreatePaintedSigil(sigilTexture, faceCam);
@@ -305,6 +316,17 @@ public class RitualInvocationRun : MonoBehaviour
             Strike(bolt.point, bolt.flash);
             if (bolt.shake > 0f)
                 ScreenShakeHandler.Shake(bolt.shake, 0.18f * pace);
+        }
+
+        for (int i = queuedStrokes.Count - 1; i >= 0; i--)
+        {
+            QueuedStroke s = queuedStrokes[i];
+            if (elapsed < s.Time)
+                continue;
+            queuedStrokes.RemoveAt(i);
+            StrokeProjectileView strokePainter = Painter();
+            if (strokePainter != null)
+                strokePainter.Paint(s.Position, s.Direction, s.Scale, s.Paint, s.Hold, s.Wipe, s.Drift);
         }
 
         UpdateVisuals();
@@ -553,18 +575,227 @@ public class RitualInvocationRun : MonoBehaviour
         }
     }
 
-    // The final note: paint splashes off the target and the sigil, then drifts and wipes away
+    // The final note: the splash is flung out and the god's strokes fly in its own motion (RitualTheme.PaintMotion),
+    // then drift and wipe away. Everything is at the sigil's depth, so a raised portrait doesn't hide it; the splash and
+    // the slam carry the weight and the ring opens round the target, so the target itself stays readable (rule 7).
     void PaintedStrike()
     {
-        StrokeProjectileView painter = Painter();
-        if (painter == null)
-            return;
-        float big = fx.Major ? 1f : 0.75f;
-        // Flecks flung wide off the sigil (at its depth, so a raised portrait doesn't hide them); the splash shape and the
-        // slam carry the weight, and the ring opens round the target, so the target itself stays readable (rule 7)
-        painter.Burst(sigilPos - toCamera * 0.5f, up, Mathf.RoundToInt(16 * big), 2.2f * scale, 3.2f, 6f);
         if (paintSplash != null)
             paintSplash.Renderer.enabled = true;
+        PaintedMotion();
+    }
+
+    // The motion's strokes are big and reach past the splash, so the god's motion reads over the shared shapes
+    const float MotionStrokeScale = 1.7f;
+    const float MotionReach = 1.25f;
+    const float MotionLinger = 0.1f;   // extra hold (standard pace), so the motion lingers rather than pops (rule 4)
+
+    // The splash is radial: under a motion with a direction of its own (a wave, a spray) it's smaller, so it doesn't
+    // fight it. Burst and Rays are radial themselves and keep it full size.
+    float SplashScale => theme == null || theme.PaintMotion == RitualPaintMotion.Burst || theme.PaintMotion == RitualPaintMotion.Rays ? 1f : 0.75f;
+
+    // Strike-motion frame: the sigil's depth, the camera's axes on screen, the sigil's size and a count multiplier
+    Vector3 strikeOrigin, strikeRight, strikeUp, strikeForward;
+    float strikeRadius, strikeCount;
+
+    int Count(int major) => Mathf.Max(3, Mathf.RoundToInt(major * strikeCount));
+    Vector3 Turn(Vector3 v, float degrees) => Quaternion.AngleAxis(degrees, strikeForward) * v;
+    Vector3 OnScreen(float x, float y) => strikeRight * (x * strikeRadius) + strikeUp * (y * strikeRadius);
+    static float Rand(float a, float b) => UnityEngine.Random.Range(a, b);
+
+    void BurstFlecks(int count, float strokeScale, float spread, float drift)
+    {
+        StrokeProjectileView strokePainter = Painter();
+        if (strokePainter != null)
+            strokePainter.Burst(strikeOrigin, up, count, strokeScale * scale, spread, drift);
+    }
+
+    // One stroke of the motion, `delay` seconds (standard pace) after the final note, at `offset` from the sigil.
+    // Scale and drift are in the stroke painter's card-relative units; times are scaled by the god's pace.
+    void QueueStroke(float delay, Vector3 offset, Vector3 direction, float strokeScale, float paint, float hold, float wipe, float drift)
+    {
+        queuedStrokes.Add(new QueuedStroke
+        {
+            Time = elapsed + delay * pace,
+            Position = strikeOrigin + offset,
+            Direction = direction,
+            Scale = strokeScale * scale * MotionStrokeScale,
+            Paint = paint * pace,
+            Hold = (hold + MotionLinger) * pace,
+            Wipe = wipe * pace,
+            Drift = drift / pace,
+        });
+    }
+
+    void PaintedMotion()
+    {
+        Camera cam = Camera.main;
+        strikeRight = cam != null ? cam.transform.right : right;
+        strikeUp = cam != null ? cam.transform.up : up;
+        strikeForward = cam != null ? cam.transform.forward : Vector3.forward;
+        strikeOrigin = sigilPos - toCamera * 0.5f;
+        strikeRadius = SigilSize * scale * (theme != null ? theme.SigilScale : 1f) * MotionReach;
+        strikeCount = fx.Major ? 1f : 0.7f;
+        float side = UnityEngine.Random.value < 0.5f ? -1f : 1f;
+
+        switch (theme.PaintMotion)
+        {
+            case RitualPaintMotion.Wave:
+                // Three crests sweep across from one side, rising at the front and curling over, then foam thrown up
+                for (int c = 0; c < 3; c++)
+                {
+                    int n = Count(9);
+                    for (int j = 0; j < n; j++)
+                    {
+                        float u = j / (float)(n - 1);
+                        float a = Mathf.Lerp(55f, -35f, u) * Mathf.Deg2Rad;
+                        Vector3 dir = strikeRight * (side * Mathf.Cos(a)) + strikeUp * Mathf.Sin(a);
+                        Vector3 at = OnScreen(side * Mathf.Lerp(-1.1f, 1.1f, u), (c - 1) * 0.28f + Mathf.Sin(u * Mathf.PI) * 0.12f);
+                        QueueStroke(c * 0.06f + u * 0.16f, at, dir, Rand(0.6f, 0.9f), 0.05f, 0.12f, 0.35f, 5f);
+                    }
+                }
+                for (int i = 0; i < Count(9); i++)
+                    QueueStroke(Rand(0.1f, 0.32f), OnScreen(Rand(-0.9f, 0.9f), Rand(0.25f, 0.45f)), Turn(strikeUp, Rand(-30f, 30f)),
+                        Rand(0.3f, 0.45f), 0.05f, 0.1f, 0.35f, Rand(3f, 5f));
+                break;
+
+            case RitualPaintMotion.Rays:
+                // Long rays: each a chain of strokes painted outward, thinning toward its end
+                for (int i = 0, n = Count(12); i < n; i++)
+                {
+                    Vector3 dir = Turn(strikeUp, i * 360f / n + Rand(-6f, 6f));
+                    for (int k = 0; k < 4; k++)
+                        QueueStroke(k * 0.035f, dir * (strikeRadius * (0.25f + 0.3f * k)), dir, 0.9f - 0.15f * k, 0.04f, 0.1f, 0.35f, 3f);
+                }
+                break;
+
+            case RitualPaintMotion.Sparks:
+                // A fast fan of sparks thrown up off the anvil, then a smaller, wider spray
+                for (int i = 0; i < Count(28); i++)
+                {
+                    Vector3 dir = Turn(strikeUp, Rand(-60f, 60f));
+                    QueueStroke(Rand(0f, 0.1f), OnScreen(Rand(-0.2f, 0.2f), 0.25f) + dir * (strikeRadius * Rand(0.05f, 0.25f)), dir,
+                        Rand(0.3f, 0.55f), 0.03f, 0.05f, 0.25f, Rand(12f, 20f));
+                }
+                for (int i = 0; i < Count(10); i++)
+                {
+                    Vector3 dir = Turn(strikeUp, Rand(-80f, 80f));
+                    QueueStroke(Rand(0.12f, 0.22f), OnScreen(0f, 0.2f) + dir * (strikeRadius * 0.15f), dir, Rand(0.25f, 0.4f), 0.03f, 0.05f, 0.25f, Rand(7f, 11f));
+                }
+                break;
+
+            case RitualPaintMotion.Embers:
+                // The hearth flares, then embers rise slowly all round the target
+                BurstFlecks(Count(8), 1.6f, 2.4f, 4f);
+                for (int i = 0; i < Count(26); i++)
+                    QueueStroke(Rand(0f, 0.6f), OnScreen(Rand(-0.8f, 0.8f), Rand(-0.6f, 0.2f)), Turn(strikeUp, Rand(-20f, 20f)),
+                        Rand(0.3f, 0.55f), 0.08f, 0.25f, 0.4f, Rand(3.5f, 6f));
+                break;
+
+            case RitualPaintMotion.Spray:
+            {
+                // A cone of blood sprayed from the caster's side through the target, spattering beyond it
+                Vector3 dirS = Vector3.ProjectOnPlane(targetPos - sourcePosition, strikeForward);
+                dirS = dirS.sqrMagnitude > 0.01f ? dirS.normalized : -strikeUp;
+                Vector3 across = Vector3.Cross(dirS, strikeForward).normalized;
+                for (int i = 0; i < Count(26); i++)
+                {
+                    Vector3 dir = Turn(dirS, Rand(-24f, 24f));
+                    QueueStroke(Rand(0f, 0.07f), -dirS * (strikeRadius * Rand(0.4f, 0.8f)) + across * (strikeRadius * Rand(-0.15f, 0.15f)), dir,
+                        Rand(0.6f, 1f), 0.03f, 0.08f, 0.3f, Rand(14f, 22f));
+                }
+                for (int i = 0; i < Count(12); i++)
+                    QueueStroke(Rand(0.08f, 0.18f), dirS * (strikeRadius * Rand(0.6f, 1.3f)) + across * (strikeRadius * Rand(-0.5f, 0.5f)),
+                        Turn(dirS, Rand(-70f, 70f)), Rand(0.35f, 0.6f), 0.03f, 0.25f, 0.35f, 2f);
+                break;
+            }
+
+            case RitualPaintMotion.Petals:
+                // Strokes drift out and fall slowly, turned every way like petals
+                for (int i = 0; i < Count(18); i++)
+                {
+                    Vector3 outward = Turn(strikeUp, Rand(0f, 360f));
+                    QueueStroke(Rand(0f, 0.35f), outward * (strikeRadius * Rand(0.1f, 0.4f)), (outward - strikeUp * 0.6f).normalized,
+                        Rand(0.35f, 0.6f), 0.07f, 0.35f, 0.45f, Rand(2f, 4f));
+                }
+                break;
+
+            case RitualPaintMotion.Ash:
+                // Heavy drips run down off the sigil while ash rises slowly from it
+                for (int i = 0; i < Count(9); i++)
+                    QueueStroke(Rand(0f, 0.15f), OnScreen(Rand(-0.4f, 0.4f), Rand(-0.6f, -0.4f)), Turn(-strikeUp, Rand(-6f, 6f)),
+                        Rand(0.6f, 0.9f), 0.1f, 0.35f, 0.5f, Rand(3f, 5f));
+                for (int i = 0; i < Count(14); i++)
+                    QueueStroke(Rand(0.1f, 0.9f), OnScreen(Rand(-0.5f, 0.5f), Rand(-0.4f, 0.4f)), Turn(strikeUp, Rand(-35f, 35f)),
+                        Rand(0.25f, 0.4f), 0.08f, 0.3f, 0.5f, Rand(1.2f, 2.2f));
+                break;
+
+            case RitualPaintMotion.Spiral:
+                // Two arms winding outward from the sigil, each stroke along the arm
+                for (int i = 0, n = Count(22); i < n; i++)
+                {
+                    int k = i / 2;
+                    Vector3 outward = Turn(strikeUp, (i % 2) * 180f + k * 38f * side);
+                    Vector3 tangent = Turn(outward, -90f * side);
+                    QueueStroke(k * 0.025f, outward * (strikeRadius * (0.12f + 0.07f * k)), tangent, Rand(0.5f, 0.75f), 0.04f, 0.1f, 0.35f, 3.5f);
+                }
+                break;
+
+            case RitualPaintMotion.Dash:
+                // Fast streaks dashing across the target, all the same way
+                for (int i = 0; i < Count(20); i++)
+                    QueueStroke(Rand(0f, 0.14f), OnScreen(-side * Rand(0.3f, 1f), Rand(-0.6f, 0.6f)), Turn(strikeRight * side, Rand(-5f, 5f)),
+                        Rand(0.6f, 1f), 0.025f, 0.08f, 0.25f, Rand(16f, 24f));
+                break;
+
+            case RitualPaintMotion.Fan:
+                // Rows of strokes opening upward like a peacock's tail, the middle first
+                for (int r = 0; r < 3; r++)
+                {
+                    int n = Count(9);
+                    for (int j = 0; j < n; j++)
+                    {
+                        float a = Mathf.Lerp(-75f, 75f, j / (float)(n - 1));
+                        Vector3 dir = Turn(strikeUp, a);
+                        QueueStroke(r * 0.05f + Mathf.Abs(a) / 75f * 0.06f, dir * (strikeRadius * (0.3f + 0.22f * r)) - strikeUp * (strikeRadius * 0.15f),
+                            dir, 0.55f + 0.12f * r, 0.05f, 0.2f, 0.4f, 1.2f);
+                    }
+                }
+                break;
+
+            case RitualPaintMotion.Laurel:
+                // Two branches painted up either side of the sigil, leaves turned out and in along them: a wreath
+                for (int s = -1; s <= 1; s += 2)
+                {
+                    int n = Count(10);
+                    for (int j = 0; j < n; j++)
+                    {
+                        float u = j / (float)(n - 1);
+                        float a = Mathf.Lerp(-100f, 75f, u) * Mathf.Deg2Rad;
+                        Vector3 at = (strikeRight * (s * Mathf.Cos(a)) + strikeUp * Mathf.Sin(a)) * (strikeRadius * 0.62f);
+                        Vector3 along = strikeRight * (-s * Mathf.Sin(a)) + strikeUp * Mathf.Cos(a);
+                        QueueStroke(u * 0.18f, at, Turn(along, (j % 2 == 0 ? 35f : -35f) * s), Rand(0.5f, 0.7f), 0.05f, 0.25f, 0.4f, 0.6f);
+                    }
+                }
+                break;
+
+            case RitualPaintMotion.Sprout:
+                // Stalks growing up from below the target, each painted from the root
+                for (int i = 0, n = Count(6); i < n; i++)
+                {
+                    float x = Mathf.Lerp(-0.7f, 0.7f, n > 1 ? i / (float)(n - 1) : 0.5f) + Rand(-0.06f, 0.06f);
+                    float start = Rand(0f, 0.08f);
+                    for (int k = 0; k < 4; k++)
+                        QueueStroke(start + k * 0.04f, OnScreen(x + x * 0.08f * k, -0.55f + 0.22f * k), Turn(strikeUp, -x * 14f + Rand(-8f, 8f)),
+                            0.7f - 0.1f * k, 0.05f, 0.25f, 0.4f, 1f);
+                }
+                break;
+
+            default:
+                // Flecks flung wide off the sigil
+                BurstFlecks(Count(16), 2.2f, 3.2f, 6f);
+                break;
+        }
     }
 
     const float PaintSlamLead = 0.09f; // the slam starts this long (standard pace) before the final note and lands on it
@@ -691,7 +922,7 @@ public class RitualInvocationRun : MonoBehaviour
         // Splash: flung out from the middle the moment the note lands, held, then charred away
         if (paintSplash != null && climaxDone)
         {
-            float splashSize = PaintSplashSize * k * Mathf.Lerp(0.55f, 1f, EaseOut(Mathf.Clamp01(after / 0.16f)));
+            float splashSize = PaintSplashSize * k * SplashScale * Mathf.Lerp(0.55f, 1f, EaseOut(Mathf.Clamp01(after / 0.16f)));
             SetPaintShape(paintSplash, splashSize, Smooth(0f, 0.13f, after), Smooth(0.28f, 0.9f, after), 0.9f);
         }
 

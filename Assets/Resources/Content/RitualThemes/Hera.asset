@@ -75,3 +75,9 @@ MonoBehaviour:
     Intensity: 1.5
   ShakeStrength: 1
   LightningStrike: 0
+  StormBolts: 0
+  ClimaxRestrikes: 0
+  Painted: 1
+  StrokeSet: Lapis
+  PaintColor: {r: 0.95, g: 0.84, b: 0.58, a: 1}
+  PaintMotion: 10

@@ -75,3 +75,9 @@ MonoBehaviour:
     Intensity: 1.5
   ShakeStrength: 1
   LightningStrike: 0
+  StormBolts: 0
+  ClimaxRestrikes: 0
+  Painted: 1
+  StrokeSet: Sky
+  PaintColor: {r: 0.94, g: 0.92, b: 0.84, a: 1}
+  PaintMotion: 9

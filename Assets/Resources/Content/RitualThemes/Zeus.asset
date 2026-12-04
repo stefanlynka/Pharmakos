@@ -77,3 +77,7 @@ MonoBehaviour:
   LightningStrike: 1
   StormBolts: 2
   ClimaxRestrikes: 2
+  Painted: 1
+  StrokeSet: Gold
+  PaintColor: {r: 1, g: 0.88, b: 0.58, a: 1}
+  PaintMotion: 0

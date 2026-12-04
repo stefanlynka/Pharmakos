@@ -56,17 +56,22 @@ public class RitualTheme : ScriptableObject
              "right after it lands (real lightning re-strikes), each with a smaller flash and shake.")]
     [Range(0, 4)] public int ClimaxRestrikes;
 
-    [Header("Painted (proposed)")]
-    [Tooltip("Prototype of the painted invocation (Docs/StyleGuide.md \"Effects (VFX)\"): the sigil is painted in over the " +
-             "gathering and wiped away in the tail, strokes gather onto it on each note and splash off the target on the " +
-             "final note, instead of the glowing sigil, seal, shaft, flash, ring and glow particles. Offerings, lighting, " +
-             "post pulse, shake and lightning are the same.")]
-    public bool Painted;
-    [Tooltip("Stroke set (a folder under Resources/Images/Particles: Sea, Fire, Blood, Ink, Gold...) the strokes and the " +
-             "sigil's contour come from.")]
+    [Header("Painted")]
+    [Tooltip("The painted invocation (Docs/StyleGuide.md \"Effects (VFX)\"): the sigil is painted in over the gathering " +
+             "and charred away in the tail, a ring is painted round the target, strokes gather onto the sigil on each " +
+             "note, and the final note slams, splashes and flings strokes in the god's own motion, instead of the " +
+             "glowing sigil, seal, shaft, flash, ring and glow particles (the Light, Sigil and Boon sections above). " +
+             "Offerings, lighting, post pulse, shake and lightning play either way.")]
+    public bool Painted = true;
+    [Tooltip("Stroke set: a folder under Resources/Images/Particles (Sea, Fire, Blood, Ink, Gold, Growth, or a god ramp: " +
+             "Rose, Wine, Olive, Lapis, Sky, Verdigris) with matching BrushStroke<Set> / BrushStroke<Set>Ritual materials " +
+             "and Images/RitualFX/Paint/<Set> shapes.")]
     public string StrokeSet = "Gold";
-    [Tooltip("The painted sigil's colour: the god's colour as paint, muted like its altar.")]
+    [Tooltip("The painted sigil's colour: the god's colour as paint, at the light end of its stroke set's ramp so the " +
+             "sigil is the light heart among the strokes.")]
     public Color PaintColor = new Color(0.85f, 0.72f, 0.42f);
+    [Tooltip("How the god's strokes move on the final note.")]
+    public RitualPaintMotion PaintMotion = RitualPaintMotion.Burst;
 
     static readonly Dictionary<string, RitualTheme> cache = new Dictionary<string, RitualTheme>();
 
@@ -93,6 +98,24 @@ public class RitualTheme : ScriptableObject
         }
         return theme;
     }
+}
+
+/// <summary>The strike motion of a painted invocation (RitualInvocationRun.PaintedMotion): how the god's strokes fly.</summary>
+public enum RitualPaintMotion
+{
+    [Tooltip("Flecks flung out all round the sigil.")] Burst,
+    [Tooltip("Crests sweeping across the target from one side, throwing up foam (Poseidon).")] Wave,
+    [Tooltip("Long rays chained outward from the sigil (Apollo).")] Rays,
+    [Tooltip("A fast fan of sparks thrown upward, a second spray after it (Hephaestus).")] Sparks,
+    [Tooltip("A small burst, then embers rising slowly round the target (Hestia).")] Embers,
+    [Tooltip("A cone of paint sprayed from the caster through the target, spattering beyond it (Ares).")] Spray,
+    [Tooltip("Strokes drifting out and down slowly, like falling petals (Aphrodite).")] Petals,
+    [Tooltip("Heavy drips running down from the sigil while ash rises slowly (Hades).")] Ash,
+    [Tooltip("Two arms of strokes winding outward from the sigil (Dionysus, the Muse, the Old Ones).")] Spiral,
+    [Tooltip("Fast streaks dashing across the target, all one way (Hermes).")] Dash,
+    [Tooltip("Rows of strokes opening upward like a peacock's tail (Hera).")] Fan,
+    [Tooltip("Two branches of leaves painted up either side of the sigil, a wreath (Athena).")] Laurel,
+    [Tooltip("Stalks growing up from below the target (Demeter).")] Sprout,
 }
 
 public enum RitualParticleShape
