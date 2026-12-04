@@ -22,13 +22,15 @@
   doesn't have it. Gotchas found tuning it: a dark contour on the soft alpha fringe reads as a muddy
   translucent halo (hence the hard `smoothstep(0.28, 0.42)` alpha), and a wide or half-blended contour reads as brick,
   not as an edge. Near-black (`0.075, 0.01, 0.005`) gives a strong black-figure outline; the kept oxblood is `0.15, 0.018, 0.01`.
-- **Per-set stroke materials:** `Resources/VFX/Materials/BrushStroke<Set>` (Fire, Sea, Blood, Ink, Gold), each living
+- **Per-set stroke materials:** `Resources/VFX/Materials/BrushStroke<Set>` (Fire, Sea, Blood, Ink, Gold, Growth, and the
+  ritual-only god ramps Rose, Wine, Olive, Lapis, Sky, Verdigris), each living
   paint with its element's contour colour. `StrokeProjectileView.LoadMaterial` picks one from the stroke folder's last
   segment and falls back to the plain `BrushStroke`. HDR colours come out lighter than their numbers after
   post-processing, so contours must be set very dark. Water floods keep the plain material (no contour).
 - **Stroke sets:** every set in `Resources/Images/Particles` is the `Water` strokes gradient-mapped by
   `Tools/VFX/build_stroke_sets.py` (fire sets map Fire luminance). `Water` stays as the source; `Sea` (abyss → Scroll
-  blue → foam, `t**2.5` so foam stays in the brightest streaks) is what water effects use. Fire projectiles paint heat
+  blue → foam, `t**2.5` so foam stays in the brightest streaks) is what water effects use. God ramps (painted rituals
+  only) get `GOD_RAMP_GAMMA` for the same reason. Fire projectiles paint heat
   like the burn: `StrokeProjectileView.heatSets` (FireCore head, FireFlame body, a share of FireEmber in the trail).
 - **Paint dabs:** `ParticleBurstVfx` with no material uses `ParticleDefault`, whose texture is the 2x2 dab sheet
   `Assets/VFX/Particles/PaintDabs.png` (`Tools/VFX/build_paint_dabs.py`); the texture-sheet module picks a dab per

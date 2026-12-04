@@ -45,7 +45,7 @@ Presentation only: nothing here changes game state, and none of it runs in AI si
 
 ## VFX (`StrokeProjectile.cs`, `CueVfx.cs`)
 
-- Everything is painted brushstrokes (`BrushStrokeReveal` shader, state in vertex colour), facing the camera. Stroke sets: `Images/Particles/Water`, `Fire` (painted), `Blood`, `Ink`, `Gold` (recoloured from Water by `Tools/VFX/build_stroke_sets.py`; they must import as Sprite, mesh Tight), and the fire heats `FireEmber` / `FireFlame` / `FireCore` (recoloured from Fire, used by burns; see `VFX/CLAUDE.md`).
+- Everything is painted brushstrokes (`BrushStrokeReveal` shader, state in vertex colour), facing the camera. Stroke sets: `Images/Particles/Water`, `Fire` (painted), `Blood`, `Ink`, `Gold`, `Growth` (recoloured from Water by `Tools/VFX/build_stroke_sets.py`; they must import as Sprite, mesh Tight; the god ramps Rose, Wine, Olive, Lapis, Sky and Verdigris are for painted rituals only), and the fire heats `FireEmber` / `FireFlame` / `FireCore` (recoloured from Fire, used by burns; see `VFX/CLAUDE.md`).
 - `ArcProjectileStyle.StrokeFolder` makes `ArcProjectileAnimation` paint the projectile instead of instantiating a prefab; it bursts on impact and plays `ImpactCue`.
 - Sizes and offsets are written for a card ~2.5 units wide and scaled by `CueVfxUtil.Unit` (board cards are ~6.5 units wide, so Unit ≈ 2.6). Always multiply world offsets by it.
 - Bespoke: `FearVfx` (Panic), `RoarVfx`, `BiteVfx` (Gnaw), `HeartbeatVfx` (Price Of...), `TwistOfFateVfx` (+ `PostFXPulse.TwistOfFate`, settings in `PostFXPulseSettings`).

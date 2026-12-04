@@ -154,7 +154,7 @@ is the painted brazier flame: brush-torn tongues in three values, always moving,
 ### The rules
 
 1. **Painted from the library.** Every visible mark comes from our painted stroke sets (`Resources/Images/Particles`:
-   Fire, FireEmber/FireFlame/FireCore, Water, Blood, Ink, Gold) or a texture built from them
+   Fire, FireEmber/FireFlame/FireCore, Water, Sea, Blood, Ink, Gold, Growth, and the god ramps) or a texture built from them
    (`Tools/VFX/build_stroke_sets.py`, `build_flame_brush.py`). New looks get a new set built the same way, never a stock
    sprite.
    - *On style:* the tribute burn; the brazier tongues torn by `PaintedFlameBrush`; Twist of Fate's gold strokes.
@@ -205,6 +205,21 @@ Contour → body → heart. Each is a three-stop gradient through the painted va
 
 Embers and sparks are always pale Votive Gold cooling through Terracotta to Fired Clay.
 
+**God ramps (proposed, 2026-12-04): ritual invocations only.** A god's own colour, muted like its altar (rule 3), for
+gods no element ramp fits. Same three values; the light heart is kept to the brightest streaks.
+
+| God | Ramp | Contour (dark) | Body | Heart |
+|---|---|---|---|---|
+| Aphrodite | Rose | `#330912` | Rose `#B33D52` | Blush `#F7CCBD` |
+| Dionysus | Wine | `#1A0512` | Wine `#6B1745` | Pale mauve `#D99EB3` |
+| Athena | Olive | `#171C12` | Grey olive `#667352` | Silver `#E0E3C7` |
+| Hera | Lapis | `#0A0D29` | Lapis `#3D4A99` | Gold vein `#EBD699` |
+| Hermes | Sky | `#141C2B` | Sky slate `#6E85A3` | Cream feather `#F2EBD6` |
+| Old Ones | Verdigris | `#0F140F` | Verdigris `#387061` | Pale patina `#B8D6B3` |
+
+The other gods use element ramps: Poseidon Water (Sea), Hephaestus and Hestia Fire, Hades Ink, Ares Blood, Demeter
+Growth, Zeus, Apollo, the Muse and Default Gold.
+
 ### Loudness tiers
 
 | Tier | What | Size | Brightness | Time |
@@ -230,9 +245,13 @@ the target still readable at the strike (7)?
   off it: the painted fire strokes, oxblood edges, orange body, pale-gold heart low down, pointing up the screen like a
   painting. Sparks are pale gold cooling through terracotta. See `Assets/Scripts/VFX/CLAUDE.md`.
 - **Painted fire has a value range (proposed, 2026-12-03):** never one flat orange-red. Burns paint a pale-gold heart low in the fire, an orange body and oxblood tips, and cool to an oxblood smoulder as they die (`FireCore` / `FireFlame` / `FireEmber` stroke sets).
-- **Ritual invocations (proposed; to be repainted under the rules above):** the one place a god's own colour is used as light. Each god's glow comes from its
-  altar style, pushed toward light (Zeus pale gold, Poseidon muted sea green, Hades bone, Ares crimson, Hera lapis
-  violet...), set in its `RitualTheme` (`Resources/Content/RitualThemes`). Same rules as the altars: muted rather than
-  neon, no cyan. The offerings that pay for the ritual stream in their offering colours; the god's sigil is its altar
-  corner emblem. Darkness first, light second: the board dims before the god answers. See
-  `Assets/Scripts/VFX/Rituals/CLAUDE.md`. Today's light disc, column and ring break rules 1, 2 and 7.
+- **Ritual invocations (painted, 2026-12-04):** the one place a god's own colour is used as paint and as light. Each god
+  paints in its ramp (element or god ramp, above), set in its `RitualTheme` (`Resources/Content/RitualThemes`). Same
+  rules as the altars: muted rather than neon, no cyan. Darkness first, light second: the board dims, then the god's
+  sigil (its altar emblem in impasto inside a Kiln Black outline, in the light end of the ramp) paints in over an enso
+  ring and a winding swirl while the offerings stream in as paint flecks in their offering colours. On the final note a
+  stroke slams onto the sigil, a splash is flung out, a real light in the god's colour flares, and the god's own motion
+  plays (Poseidon a wave, Apollo rays, Hephaestus sparks, Hestia embers, Ares a spray from the caster, Aphrodite
+  petals, Hades drips and ash, Hermes dashes, Hera a peacock fan, Athena a laurel wreath, Demeter sprouting stalks,
+  Dionysus / the Muse / the Old Ones a spiral, Zeus a burst under his lightning). Everything then chars away. See
+  `Assets/Scripts/VFX/Rituals/CLAUDE.md`.

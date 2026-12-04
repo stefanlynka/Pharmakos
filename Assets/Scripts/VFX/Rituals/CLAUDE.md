@@ -46,33 +46,29 @@ What plays when a ritual is used. Entry point: `Ritual.GetPlayVfx` → `VfxLibra
   the top edge (the enemy portrait) don't cut it off.
 - **Preview (editor only):** in a running combat, `Tools → Rituals → Preview Every Ritual Invocation`, or
   `RitualInvocationPreview.Play("ZeusMajor", targetId, captureTimes, folder)` via execute_code (screenshots at those times).
-- **Painted prototype** (`RitualTheme.Painted`, off on every theme): the sigil texture drawn as a sprite with the theme's
-  `StrokeSet` living-paint material (`Resources/VFX/Materials/BrushStroke<Set>`, falling back to Fire) tinted
-  `PaintColor` through a property block, painting in from the bottom over the gathering and charring away after the
-  climax; `StrokeProjectileView` strokes from `Images/Particles/<StrokeSet>` gather onto it on each note and a hollow
-  ring splashes off the target on the final note. Offering motes become paint flecks (the `ParticleDefault` dab sheet,
-  one dab per mote via `_MainTex_ST`). The sigil is drawn at `PaintedSigilSize` 0.8 and `PaintedSigilAlpha` 0.88 since
-  paint is opaque. The glow glyphs and particle layers are skipped; lighting, post pulse, shake and lightning still play.
-  Poseidon, Hephaestus, Hades, Ares and Apollo have painted settings saved (still off).
-  Second pass (the first lost the glow version's weight): big painted shapes from `Resources/Images/RitualFX/Paint/<Set>/`
-  (`Tools/VFX/build_ritual_paint.py`, from FLUX-generated black-on-white sources in `Tools/VFX/RitualPaint`): a ring
-  painted round the target on the board, a swirl winding in behind the sigil, a slam stroke landing on the sigil just
-  before the final note, and a splash flung out at it, plus a real point light in the god's colour (`PaintLightPeak`)
-  that builds and flares, so the board takes the god's colour as light. They reveal by paint-order maps (`Order/`) through
-  `BrushStroke<Set>Ritual` materials (`_USE_STROKE_ORDER` on, narrow contour). Those must stay real assets in Resources:
-  a keyword enabled only on a runtime material copy gets its shader variant stripped from builds (and the editor shows
-  a cyan placeholder while it compiles). Everything struck at the climax hangs at the sigil's depth facing the camera,
-  because a raised portrait hides anything at the target's own depth.
-  The sigil is the focus among strokes of its own colour, so it doesn't use the glow sigil: `SigilsPainted/<God>`
-  (`painted_sigil` in `Tools/RitualFX/build_ritual_textures.py`, from the same altar emblems) is a crisp white body in
-  a Kiln Black outline with low relief and inner seams incised in Kiln Black, painted with `BrushStrokeSigil` (flow
-  streaks, no torn edges, no extra contour; the tint can't lighten the black). Its `PaintColor` sits at the light end
-  of the god's ramp so it's the light heart among the mid-value strokes. The glow sigils' soft halo is what made the
-  living-paint contour patchy on them. Hades has its own drawn skull there (`painted_skull`: brow, angular sockets,
-  cheekbones, wedge-gap teeth); the altar's round-cranium skull read as a cartoon once outlined. An impasto variant
-  (`impasto=True`) was compared in `Claude/VFXReview/Ritual/v4/plain_vs_impasto.png`; plain is in use.
-  Gotcha: theme fields set in play mode for a preview get written to disk by the next `AssetDatabase` save or import
-  (creating a material, reimporting a texture); check `git diff` on `RitualThemes` before committing. The painter destroys itself
-  once its strokes are gone, so `Painter()` makes a new one per burst. Try it on a god in play mode by setting the fields on the loaded theme (changes to a
-  loaded ScriptableObject outlive play mode in memory: set them back). Shipped-vs-painted captures are in
-  `Claude/VFXReview/Ritual`.
+- **Painted invocation** (`RitualTheme.Painted`, on for every god; untick it to get the old glow version back, whose
+  code and theme fields are untouched). Per theme: `StrokeSet` (a folder in `Images/Particles` with matching
+  `BrushStroke<Set>` / `BrushStroke<Set>Ritual` materials and `Images/RitualFX/Paint/<Set>` shapes), `PaintColor` (the
+  sigil's tint, at the light end of the set's ramp so the sigil is the light heart) and `PaintMotion`.
+  - **Gathering:** the sigil (`SigilsPainted/<God>`, impasto body in a Kiln Black outline, built by `painted_sigil` in
+    `Tools/RitualFX/build_ritual_textures.py`; Hades has his own drawn skull, `painted_skull`) paints in with
+    `BrushStrokeSigil`; a ring (enso) paints round the target on the board, a swirl winds in behind the sigil, strokes
+    spiral onto it on each note, offering motes are paint dabs, and a point light in the god's colour builds.
+  - **Strike:** a slam stroke lands on the sigil just before the final note (`PaintSlamLead`), the sigil punches up, a
+    splash is flung out, the light flares, and the god's motion plays (`PaintedMotion`, one case per `RitualPaintMotion`:
+    strokes queued in `queuedStrokes`, many staggered after the note). Motion strokes are `MotionStrokeScale` 1.7x and reach
+    `MotionReach` past the sigil so they read over the shared shapes; under a directional motion the splash is 0.75 size
+    (`SplashScale`). Ares' Spray runs from the source (altar, or the AI's portrait) through the target.
+  - Big shapes come from `Tools/VFX/build_ritual_paint.py` (FLUX black-on-white sources in `Tools/VFX/RitualPaint`, a
+    ramp per set, paint-order maps in `Paint/Order`). A new set: add it to `build_stroke_sets.SETS` (god ramps get a
+    `GOD_RAMP_GAMMA` so their light heart stays in the brightest streaks), run both builders, import the sprite folders
+    like `Particles/Gold` (Sprite, Tight; every file, the folders hold eight) and `Paint/Gold`, and copy
+    `BrushStrokeGold(.mat|Ritual.mat)` with a dark contour in the set's hue.
+  - The ordered materials must stay real assets in Resources: a keyword enabled only on a runtime material copy gets its
+    shader variant stripped from builds (and the editor shows a cyan placeholder while it compiles). Everything struck at
+    the climax hangs at the sigil's depth facing the camera, because a raised portrait hides anything at the target's depth.
+  - Gotcha: theme fields set in play mode for a preview get written to disk by the next `AssetDatabase` save or import
+    (creating a material, reimporting a texture); check `git diff` on `RitualThemes` before committing (changes to a
+    loaded ScriptableObject outlive play mode in memory: set them back). The stroke painter destroys itself once its
+    strokes are gone, so `Painter()` makes a new one when needed.
+  - Captures of every god: `Claude/VFXReview/Ritual/v5` (`sheet.py` makes contact sheets from preview shots).
