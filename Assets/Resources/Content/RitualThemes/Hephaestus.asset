@@ -79,4 +79,4 @@ MonoBehaviour:
   ClimaxRestrikes: 0
   Painted: 0
   StrokeSet: Fire
-  PaintColor: {r: 0.86, g: 0.45, b: 0.18, a: 1}
+  PaintColor: {r: 1, g: 0.8, b: 0.48, a: 1}

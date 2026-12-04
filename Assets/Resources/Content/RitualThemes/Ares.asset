@@ -79,4 +79,4 @@ MonoBehaviour:
   ClimaxRestrikes: 0
   Painted: 0
   StrokeSet: Blood
-  PaintColor: {r: 0.66, g: 0.13, b: 0.12, a: 1}
+  PaintColor: {r: 0.9, g: 0.36, b: 0.28, a: 1}

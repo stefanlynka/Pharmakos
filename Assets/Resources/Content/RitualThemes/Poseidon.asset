@@ -79,4 +79,4 @@ MonoBehaviour:
   ClimaxRestrikes: 0
   Painted: 0
   StrokeSet: Sea
-  PaintColor: {r: 0.5, g: 0.66, b: 0.72, a: 1}
+  PaintColor: {r: 0.62, g: 0.76, b: 0.8, a: 1}

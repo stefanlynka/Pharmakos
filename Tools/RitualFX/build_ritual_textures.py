@@ -1,6 +1,10 @@
 """Builds the textures the ritual invocation VFX uses (RitualInvocationVfx / RitualTheme).
 
   Assets/Resources/Images/RitualFX/Sigils/<God>.png   the god's emblem as a glowing glyph (white; tinted in game)
+  Assets/Resources/Images/RitualFX/SigilsPainted/<God>.png   the same emblem for the painted invocation
+                                                      (RitualTheme.Painted): a crisp silhouette in white paint (tinted in
+                                                      game) inside a Kiln Black outline, with its low relief and the
+                                                      seams between its parts incised in Kiln Black, like black-figure ware
   Assets/Resources/Images/RitualFX/<Name>.png         particle and ring sprites (white; tinted in game)
 
 The sigils reuse the emblem shapes the altar corners are carved with (Tools/Blender/altar_textures.py, CORNERS), so a
@@ -93,6 +97,32 @@ def sigil(god, emblem, n=512):
     # the halo only outside the glyph, so it never washes out the shading inside
     alpha = np.clip(core + (glow * 0.55 + wide * 0.35) * (1 - shape), 0, 1)
     save_alpha("Sigils/" + god, alpha)
+
+
+KILN_BLACK = np.array([0.078, 0.067, 0.063])
+
+
+def painted_sigil(god, emblem, n=512):
+    """A crisp emblem to be painted: white body (the game tints it the god's paint colour), a Kiln Black outline round
+    the silhouette, and the carving's low relief and the seams between parts incised in Kiln Black. The tint multiplies,
+    so the black stays black whatever the god's colour; that's what keeps the sigil standing out from strokes of its own
+    colour."""
+    x, y = grid(n)
+    u, v = (x - 0.5) / 0.8 + 0.5, (y - 0.5) / 0.8 + 0.5
+    h = A["CORNERS"][emblem](u, v)
+    shape = smoothstep(0.07, 0.11, h)
+    outline = smoothstep(0.04, 0.12, blur(shape, n * 0.017))
+    # Incisions: where the carving drops to low relief inside the shape, and along steep seams between raised parts
+    low = shape * (1 - smoothstep(0.32, 0.4, h))
+    gy, gx = np.gradient(blur(h, 1, 1))
+    # (only well inside the silhouette: the carving's bevel round the outside would otherwise read as a second outline)
+    inner = smoothstep(0.9, 0.99, blur(shape, n * 0.012))
+    seam = inner * smoothstep(0.6, 0.85, np.sqrt(gx * gx + gy * gy) * n * 0.05)
+    dark = np.clip(np.maximum(1 - shape, np.maximum(low, seam * 0.9)), 0, 1)
+    # A little modelling in the paint: raised parts a touch lighter
+    body = 0.86 + 0.14 * np.clip(h, 0, 1)
+    rgb = body[..., None] * (1 - dark[..., None]) + KILN_BLACK * dark[..., None]
+    save_alpha("SigilsPainted/" + god, outline, rgb)
 
 
 # -------------------------------------------------------------- particles ---
@@ -206,6 +236,7 @@ def p_beam():
 def main():
     for god, emblem in GOD_EMBLEMS.items():
         sigil(god, emblem)
+        painted_sigil(god, emblem)
     for fn in (p_glow, p_ember, p_mote, p_petal, p_leaf, p_feather, p_droplet, p_shard, p_smoke, p_ring, p_halo,
                p_flash, p_beam):
         fn()

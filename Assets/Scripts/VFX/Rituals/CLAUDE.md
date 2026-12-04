@@ -62,7 +62,13 @@ What plays when a ritual is used. Entry point: `Ritual.GetPlayVfx` → `VfxLibra
   `BrushStroke<Set>Ritual` materials (`_USE_STROKE_ORDER` on, narrow contour). Those must stay real assets in Resources:
   a keyword enabled only on a runtime material copy gets its shader variant stripped from builds (and the editor shows
   a cyan placeholder while it compiles). Everything struck at the climax hangs at the sigil's depth facing the camera,
-  because a raised portrait hides anything at the target's own depth. The painter destroys itself
+  because a raised portrait hides anything at the target's own depth.
+  The sigil is the focus among strokes of its own colour, so it doesn't use the glow sigil: `SigilsPainted/<God>`
+  (`painted_sigil` in `Tools/RitualFX/build_ritual_textures.py`, from the same altar emblems) is a crisp white body in
+  a Kiln Black outline with low relief and inner seams incised in Kiln Black, painted with `BrushStrokeSigil` (flow
+  streaks, no torn edges, no extra contour; the tint can't lighten the black). Its `PaintColor` sits at the light end
+  of the god's ramp so it's the light heart among the mid-value strokes. The glow sigils' soft halo is what made the
+  living-paint contour patchy on them. The painter destroys itself
   once its strokes are gone, so `Painter()` makes a new one per burst. Try it on a god in play mode by setting the fields on the loaded theme (changes to a
   loaded ScriptableObject outlive play mode in memory: set them back). Shipped-vs-painted captures are in
   `Claude/VFXReview/Ritual`.

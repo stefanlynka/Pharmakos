@@ -472,13 +472,19 @@ public class RitualInvocationRun : MonoBehaviour
     }
 
     // --------------------------------------------------------------- painted ---
-    // The sigil painted in the god's colour with its stroke set's contour (BrushStroke<Set>, living paint), painting in
-    // from the bottom over the gathering and charring away in the tail.
+    // The sigil painted in the god's colour, painting in from the bottom over the gathering and charring away in the
+    // tail. It's the focus among strokes of its own colour, so it's crisp (SigilsPainted/<God>: a Kiln Black outline
+    // and incised detail baked in, which the tint can't lighten; Tools/RitualFX/build_ritual_textures.py) and painted
+    // with BrushStrokeSigil (living paint streaks, but no torn edges or extra contour). Its paint colour sits at the
+    // light end of the god's ramp, so it's the light heart among mid-value strokes.
     void CreatePaintedSigil(Texture2D texture, Quaternion faceCam)
     {
         if (texture == null)
             return;
-        Material material = Resources.Load<Material>(StrokeMaterialPath + theme.StrokeSet);
+        Texture2D crisp = Resources.Load<Texture2D>(TexturePath + "SigilsPainted/" + texture.name);
+        if (crisp != null)
+            texture = crisp;
+        Material material = Resources.Load<Material>(StrokeMaterialPath + "Sigil");
         if (material == null)
             material = Resources.Load<Material>(StrokeMaterialPath + "Fire");
         if (material == null)
@@ -796,7 +802,7 @@ public class RitualInvocationRun : MonoBehaviour
     }
 
     const float PaintedSigilSize = 0.8f;
-    const float PaintedSigilAlpha = 0.88f;
+    const float PaintedSigilAlpha = 0.96f;
     const float PaintedMoteSize = 0.5f; // a dab fills its quad; a glow dot is mostly soft falloff
 
     static Texture2D paintDabs;
