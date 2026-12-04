@@ -112,6 +112,8 @@ public class StrokeProjectileView : MonoBehaviour
     Vector3 lastTrailPoint;
     bool hasTrailPoint;
     bool released;
+    Transform follow;
+    Vector3 followFrom, followOffset;
     int spawnCount;
     float now;
 
@@ -156,6 +158,23 @@ public class StrokeProjectileView : MonoBehaviour
     public void Paint(Vector3 position, Vector3 direction, float scale, float paint, float hold, float wipe, float drift = 0f)
     {
         Spawn(position, direction, scale, paint, hold, wipe, drift, false);
+    }
+
+    /// <summary>Every stroke moves with this transform from now on (a mark painted on a card that may slide along its row).</summary>
+    public void Follow(Transform target)
+    {
+        follow = target;
+        followFrom = target != null ? target.position : Vector3.zero;
+        followOffset = Vector3.zero;
+    }
+
+    /// <summary>Paint, starting `delay` seconds from now (the stroke waits unpainted, so the painter stays alive).</summary>
+    public void PaintLater(float delay, Vector3 position, Vector3 direction, float scale, float paint, float hold, float wipe, float drift = 0f)
+    {
+        Spawn(position, direction, scale, paint, hold, wipe, drift, false);
+        Stroke stroke = strokes[strokes.Count - 1];
+        stroke.Born += Mathf.Max(0f, delay);
+        Apply(stroke, now - stroke.Born);
     }
 
     /// <summary>A ring of strokes flung outward from a point (scale multiplies the impact strokes).</summary>
@@ -283,6 +302,9 @@ public class StrokeProjectileView : MonoBehaviour
     void LateUpdate()
     {
         now += Time.deltaTime;
+        // A card that leaves play goes back to the pool: the strokes stay where it was last seen
+        if (follow != null && follow.gameObject.activeInHierarchy)
+            followOffset = follow.position - followFrom;
         for (int i = strokes.Count - 1; i >= 0; i--)
         {
             Stroke stroke = strokes[i];
@@ -311,7 +333,8 @@ public class StrokeProjectileView : MonoBehaviour
         stroke.Renderer.color = BrushStroke.EncodeState(reveal, erase, stroke.Seed, 1f);
 
         Vector3 position = stroke.Position;
-        if (stroke.Drift > 0f)
+        position += followOffset;
+        if (stroke.Drift > 0f && age > 0f)
             position += stroke.Direction.normalized * stroke.Drift * age * (1f - 0.5f * Mathf.Clamp01(age / 0.4f));
 
         Transform t = stroke.Renderer.transform;

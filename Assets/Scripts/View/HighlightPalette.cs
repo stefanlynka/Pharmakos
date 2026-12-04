@@ -16,6 +16,14 @@ public enum HighlightState
     Choice,
 }
 
+/// <summary>How a triggered ability marks its card (TriggerFlash).</summary>
+public enum TriggerFlashStyle
+{
+    Paint,
+    Glow,
+    Both,
+}
+
 /// <summary>
 /// Which preset a card's glow plays for each highlight state. Lives at Assets/Resources/Content/HighlightSettings/HighlightPalette.asset.
 /// Only cards switch preset at runtime (their state changes); everything else plays the preset assigned in its inspector.
@@ -37,6 +45,9 @@ public class HighlightPalette : ScriptableObject
 
     [Tooltip("Brief flash when a card's triggered ability fires (On Death, On Attack...). Votive gold; not an interaction state, so it never stays lit.")]
     public MeshHighlightSettings Triggered;
+
+    [Tooltip("How a triggered ability marks its card. Paint: votive-gold brush strokes sweep round the card's edge (the painted language of spells and rituals). Glow: the Triggered preset above flares the rim. Both: the two together.")]
+    public TriggerFlashStyle TriggerFlash = TriggerFlashStyle.Paint;
 
     [Tooltip("Intensity multiplier for the Selected state.")]
     public float SelectedIntensity = 1.45f;

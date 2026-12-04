@@ -246,7 +246,10 @@ public static class TriggerFlash
             return 0f;
 
         HighlightPalette palette = HighlightPalette.Instance;
-        if (view.CardHighlightEffect != null)
+        TriggerFlashStyle style = palette != null ? palette.TriggerFlash : TriggerFlashStyle.Paint;
+        if (style != TriggerFlashStyle.Glow)
+            PaintFrame(view, repeat);
+        if (style != TriggerFlashStyle.Paint && view.CardHighlightEffect != null)
         {
             if (palette != null && palette.Triggered != null)
                 view.CardHighlightEffect.Flare(palette.Triggered, FlareDuration);
@@ -261,6 +264,107 @@ public static class TriggerFlash
         // Repeats in a fast chain pulse a little less, so a combo reads as a ripple rather than a shake.
         float amount = (PulseScale - 1f) * Mathf.Max(0.45f, Mathf.Pow(0.8f, repeat));
         return Pulse(holder, 1f + amount, PulseDuration);
+    }
+
+    // ------------------------------------------------------------------------------------------ painted ---
+    // The trigger tier of the painted language (a ritual strikes, a spell lands, an ability marks its card): votive-gold
+    // strokes chase each other round the card's edge from one corner and char away, like a brush ticking the card.
+    // No ring, no motion, no light: triggers come in chains, so they stay small and quick.
+    const string FrameStrokes = "Images/Particles/Gold";
+    const int FrameStrokeCount = 22;
+    const float FrameSweep = 0.16f;        // first stroke to last, round the card
+    const float FrameStrokePaint = 0.04f;
+    const float FrameStrokeHold = 0.1f;
+    const float FrameStrokeWipe = 0.28f;
+    const float FrameStrokeSize = 0.3f;   // authoring units (CueVfxUtil.Unit)
+    const float FrameOutset = 0.03f;       // of the card's width, just outside its edge
+    const float FrameDrift = 0.25f;
+    const int RoundStrokeCount = 14;
+    const float RoundStrokeSize = 0.24f;
+
+    static void PaintFrame(ViewCard view, int repeat)
+    {
+        BoxCollider box = view.GetComponentInChildren<BoxCollider>();
+        Camera cam = Camera.main;
+        if (box == null || cam == null)
+            return;
+        Vector3 right = cam.transform.right, up = cam.transform.up;
+        Vector3 centre = box.bounds.center;
+        float halfWidth = box.bounds.extents.x * (1f + FrameOutset);
+        float halfHeight = box.bounds.extents.y + box.bounds.extents.x * FrameOutset;
+        float perimeter = 4f * (halfWidth + halfHeight);
+        // From one of the corners (as fractions of the way round from the top-left)
+        float[] corners = { 0f, halfWidth * 2f / perimeter, 0.5f, 0.5f + halfWidth * 2f / perimeter };
+        float from = corners[UnityEngine.Random.Range(0, corners.Length)];
+        PaintAround(view.transform, centre, repeat, FrameStrokeCount, FrameStrokeSize, u =>
+        {
+            Vector3 point = RectPoint(from + u, halfWidth, halfHeight, perimeter, right, up, out Vector3 tangent);
+            return (point, tangent);
+        });
+    }
+
+    /// <summary>
+    /// The trigger tier round something round (a trinket, a ritual buff): the same votive-gold strokes chasing round
+    /// a circle of `radius` (world) about `centre`, following `follow`.
+    /// </summary>
+    public static void PaintRound(Transform follow, Vector3 centre, float radius, int repeat = 0)
+    {
+        Camera cam = Camera.main;
+        if (cam == null)
+            return;
+        Vector3 right = cam.transform.right, up = cam.transform.up;
+        float from = UnityEngine.Random.value;
+        PaintAround(follow, centre, repeat, RoundStrokeCount, RoundStrokeSize, u =>
+        {
+            float a = (from + u) * Mathf.PI * 2f;
+            Vector3 outward = right * Mathf.Cos(a) + up * Mathf.Sin(a);
+            return (outward * radius, right * -Mathf.Sin(a) + up * Mathf.Cos(a));
+        });
+    }
+
+    // Strokes chasing once round a closed shape on screen: shape(u) gives the offset from centre and the way round at
+    // fraction u. One way or the other at random, painted over FrameSweep, lifted along the camera rays so they keep
+    // their place on screen and draw in front of the thing they mark
+    static void PaintAround(Transform follow, Vector3 centre, int repeat, int strokes, float strokeSize, Func<float, (Vector3, Vector3)> shape)
+    {
+        Camera cam = Camera.main;
+        StrokeProjectileView painter = StrokeProjectileView.Create(FrameStrokes, false);
+        if (painter == null || cam == null)
+            return;
+        painter.Follow(follow);
+
+        // Repeats in a fast chain paint a lighter mark, so a combo reads as a ripple
+        float weight = Mathf.Max(0.6f, Mathf.Pow(0.85f, repeat));
+        int count = Mathf.Max(8, Mathf.RoundToInt(strokes * weight));
+        float way = UnityEngine.Random.value < 0.5f ? 1f : -1f;
+        float lift = CueVfxUtil.Lift * CueVfxUtil.Unit;
+        for (int i = 0; i < count; i++)
+        {
+            float u = way * (i + UnityEngine.Random.Range(-0.15f, 0.15f)) / count;
+            (Vector3 offset, Vector3 tangent) = shape(u - Mathf.Floor(u));
+            Vector3 point = centre + offset;
+            point += (cam.transform.position - point).normalized * lift;
+            Vector3 direction = Quaternion.AngleAxis(UnityEngine.Random.Range(-6f, 6f), cam.transform.forward) * tangent * way;
+            painter.PaintLater(FrameSweep * i / count, point, direction,
+                strokeSize * weight * UnityEngine.Random.Range(0.85f, 1.15f), FrameStrokePaint, FrameStrokeHold, FrameStrokeWipe, FrameDrift);
+        }
+    }
+
+    // A point at fraction u (wrapping) round a card-sized rectangle on screen, starting at its top-left corner and
+    // going clockwise, and the way round there
+    static Vector3 RectPoint(float u, float halfWidth, float halfHeight, float perimeter, Vector3 right, Vector3 up, out Vector3 tangent)
+    {
+        u -= Mathf.Floor(u);
+        float d = u * perimeter;
+        float w = 2f * halfWidth, h = 2f * halfHeight;
+        if (d < w) { tangent = right; return right * (-halfWidth + d) + up * halfHeight; }
+        d -= w;
+        if (d < h) { tangent = -up; return right * halfWidth + up * (halfHeight - d); }
+        d -= h;
+        if (d < w) { tangent = -right; return right * (halfWidth - d) - up * halfHeight; }
+        d -= w;
+        tangent = up;
+        return -right * halfWidth + up * (-halfHeight + d);
     }
 
     /// <summary>Scales the transform up and back over the duration; overlapping pulses share one resting scale.</summary>

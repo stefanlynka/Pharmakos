@@ -148,11 +148,28 @@ public class ViewBuff : MonoBehaviour
             HighlightObject.SetActive(value);
     }
 
+    /// <summary>The trinket or buff acted: votive-gold strokes chase round its puck, and/or its glow flares
+    /// (HighlightPalette.TriggerFlash, the same switch as a follower's trigger flash).</summary>
     public void FlareHighlight()
     {
+        HighlightPalette palette = HighlightPalette.Instance;
+        TriggerFlashStyle style = palette != null ? palette.TriggerFlash : TriggerFlashStyle.Paint;
+        if (style != TriggerFlashStyle.Glow)
+            PaintFlare();
+        if (style == TriggerFlashStyle.Paint)
+            return;
         EnsureHighlight();
         if (HighlightEffect != null)
             HighlightEffect.Flare();
+    }
+
+    void PaintFlare()
+    {
+        // The puck's own size (TrinketBase sizes the model from the art), else the art's
+        TrinketBase trinketBase = GetComponentInChildren<TrinketBase>();
+        Renderer puck = trinketBase != null ? trinketBase.GetComponent<Renderer>() : null;
+        Bounds bounds = puck != null ? puck.bounds : Icon != null ? Icon.bounds : new Bounds(transform.position, Vector3.one);
+        TriggerFlash.PaintRound(transform, bounds.center, Mathf.Max(bounds.extents.x, bounds.extents.y) * 1.08f);
     }
 
     // The glow preset (Choice) is assigned on the prefab's CardHighlightEffect.
