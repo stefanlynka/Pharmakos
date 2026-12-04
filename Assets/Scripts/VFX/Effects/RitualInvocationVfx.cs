@@ -474,7 +474,7 @@ public class RitualInvocationRun : MonoBehaviour
     }
 
     // --------------------------------------------------------------- painted ---
-    // The sigil painted in the god's colour, painting in from the bottom over the gathering and charring away in the
+    // The sigil painted in the god's colour, appearing in one blow at the climax (UpdatePaintedSigil) and charring away in the
     // tail. It's the focus among strokes of its own colour, so it's crisp (SigilsPainted/<God>: a Kiln Black outline
     // and incised detail baked in, which the tint can't lighten; Tools/RitualFX/build_ritual_textures.py) and painted
     // with BrushStrokeSigil (living paint streaks, but no torn edges or extra contour). Its paint colour sits at the
@@ -524,11 +524,12 @@ public class RitualInvocationRun : MonoBehaviour
             return;
         // Paint is opaque where glow was see-through, so the painted sigil is smaller and lets a little of the target through
         float size = SigilSize * scale * theme.SigilScale * PaintedSigilSize;
-        float reveal = Smooth(0.05f, 0.8f, build);
-        float erase = climaxDone ? Smooth(0.2f, 1.1f, after) : 0f;
-        // On the final note the sigil is struck: it punches up, then settles a little larger than it gathered
-        float punch = climaxDone ? Mathf.Lerp(1.35f, 1.12f, EaseOut(Mathf.Clamp01((after - 0.06f) / 0.3f))) * Mathf.Lerp(0.9f, 1f, Mathf.Clamp01(after / 0.06f)) : 1f;
-        float grow = climaxDone ? punch : 1f + sigilPulse * 0.05f;
+        // The god's sign is the strike: nothing sits in the middle while the strokes, swirl and offerings gather onto the
+        // empty spot, and on the final note the sigil is painted in at once under the slam, big, and snaps down to size
+        float reveal = climaxDone ? Smooth(0f, PaintedSigilReveal, after) : 0f;
+        float erase = climaxDone ? Smooth(PaintedSigilHold, PaintedSigilHold + 0.9f, after) : 0f;
+        float snap = EaseOut(Mathf.Clamp01(after / PaintedSigilSnap));
+        float grow = climaxDone ? Mathf.Lerp(PaintedSigilPunch, 1.06f, snap) + 0.06f * Smooth(PaintedSigilSnap, PaintedSigilHold + 0.9f, after) : 1f;
         paintedSigil.transform.localScale = new Vector3(size * grow, size * grow, 1f);
         paintedSigil.color = BrushStroke.EncodeState(reveal, erase, paintedSeed, PaintedSigilAlpha);
     }
@@ -822,6 +823,12 @@ public class RitualInvocationRun : MonoBehaviour
     }
 
     const float PaintedSigilSize = 0.8f;
+    // The sigil appears on the final note (standard-pace seconds after it): painted in this fast, starting this much
+    // larger and snapping down to size over PaintedSigilSnap, held, then charred away
+    const float PaintedSigilReveal = 0.06f;
+    const float PaintedSigilPunch = 1.6f;
+    const float PaintedSigilSnap = 0.16f;
+    const float PaintedSigilHold = 0.35f;
     const float PaintedSigilAlpha = 0.96f;
     const float PaintedMoteSize = 0.5f; // a dab fills its quad; a glow dot is mostly soft falloff
 

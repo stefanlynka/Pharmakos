@@ -50,12 +50,14 @@ What plays when a ritual is used. Entry point: `Ritual.GetPlayVfx` → `VfxLibra
   code and theme fields are untouched). Per theme: `StrokeSet` (a folder in `Images/Particles` with matching
   `BrushStroke<Set>` / `BrushStroke<Set>Ritual` materials and `Images/RitualFX/Paint/<Set>` shapes), `PaintColor` (the
   sigil's tint, at the light end of the set's ramp so the sigil is the light heart) and `PaintMotion`.
-  - **Gathering:** the sigil (`SigilsPainted/<God>`, impasto body in a Kiln Black outline, built by `painted_sigil` in
-    `Tools/RitualFX/build_ritual_textures.py`; Hades has his own drawn skull, `painted_skull`) paints in with
-    `BrushStrokeSigil`; a ring (enso) paints round the target on the board, a swirl winds in behind the sigil, strokes
-    spiral onto it on each note, offering motes are paint dabs, and a point light in the god's colour builds.
-  - **Strike:** a slam stroke lands on the sigil just before the final note (`PaintSlamLead`), the sigil punches up, a
-    splash is flung out, the light flares, and the god's motion plays (`PaintedMotion` → `PaintMotionRun.Play` in
+  - **Gathering:** the middle stays empty: a ring (enso) paints round the target on the board, a swirl winds in where
+    the sigil will be, strokes spiral onto that spot on each note, offering motes are paint dabs, and a point light in
+    the god's colour builds.
+  - **Strike:** a slam stroke lands just before the final note (`PaintSlamLead`) and on the note the sigil appears
+    (`SigilsPainted/<God>`, impasto body in a Kiln Black outline, built by `painted_sigil` in
+    `Tools/RitualFX/build_ritual_textures.py`; Hades has his own drawn skull, `painted_skull`; painted with
+    `BrushStrokeSigil`): revealed in `PaintedSigilReveal` 0.06 s at `PaintedSigilPunch` 1.6x size, snapping down over
+    `PaintedSigilSnap`, held `PaintedSigilHold`, then charred away. A splash is flung out, the light flares, and the god's motion plays (`PaintedMotion` → `PaintMotionRun.Play` in
     `VFX/Effects/PaintMotions.cs`, one case per `PaintMotion`, many strokes staggered after the note; the painted spell
     casts use the same motions). Motion strokes are `MotionStrokeScale` 1.7x and reach
     `MotionReach` past the sigil so they read over the shared shapes; under a directional motion the splash is 0.75 size

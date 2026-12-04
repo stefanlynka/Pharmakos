@@ -248,10 +248,11 @@ the target still readable at the strike (7)?
 - **Painted fire has a value range (proposed, 2026-12-03):** never one flat orange-red. Burns paint a pale-gold heart low in the fire, an orange body and oxblood tips, and cool to an oxblood smoulder as they die (`FireCore` / `FireFlame` / `FireEmber` stroke sets).
 - **Ritual invocations (painted, 2026-12-04):** the one place a god's own colour is used as paint and as light. Each god
   paints in its ramp (element or god ramp, above), set in its `RitualTheme` (`Resources/Content/RitualThemes`). Same
-  rules as the altars: muted rather than neon, no cyan. Darkness first, light second: the board dims, then the god's
-  sigil (its altar emblem in impasto inside a Kiln Black outline, in the light end of the ramp) paints in over an enso
-  ring and a winding swirl while the offerings stream in as paint flecks in their offering colours. On the final note a
-  stroke slams onto the sigil, a splash is flung out, a real light in the god's colour flares, and the god's own motion
+  rules as the altars: muted rather than neon, no cyan. Darkness first, light second: the board dims, an enso ring
+  and a winding swirl paint in round an empty middle and the offerings stream into it as paint flecks in their offering
+  colours. On the final note a stroke slams down and the god's sigil (its altar emblem in impasto inside a Kiln Black
+  outline, in the light end of the ramp) appears in one blow, big, and snaps down to size; a splash is flung out, a
+  real light in the god's colour flares, and the god's own motion
   plays (Poseidon a wave, Apollo rays, Hephaestus sparks, Hestia embers, Ares a spray from the caster, Aphrodite
   petals, Hades drips and ash, Hermes dashes, Hera a peacock fan, Athena a laurel wreath, Demeter sprouting stalks,
   Dionysus / the Muse / the Old Ones a spiral, Zeus a burst under his lightning). Everything then chars away. See
