@@ -53,7 +53,16 @@ What plays when a ritual is used. Entry point: `Ritual.GetPlayVfx` → `VfxLibra
   ring splashes off the target on the final note. Offering motes become paint flecks (the `ParticleDefault` dab sheet,
   one dab per mote via `_MainTex_ST`). The sigil is drawn at `PaintedSigilSize` 0.8 and `PaintedSigilAlpha` 0.88 since
   paint is opaque. The glow glyphs and particle layers are skipped; lighting, post pulse, shake and lightning still play.
-  Poseidon, Hephaestus, Hades, Ares and Apollo have painted settings saved (still off). The painter destroys itself
+  Poseidon, Hephaestus, Hades, Ares and Apollo have painted settings saved (still off).
+  Second pass (the first lost the glow version's weight): big painted shapes from `Resources/Images/RitualFX/Paint/<Set>/`
+  (`Tools/VFX/build_ritual_paint.py`, from FLUX-generated black-on-white sources in `Tools/VFX/RitualPaint`): a ring
+  painted round the target on the board, a swirl winding in behind the sigil, a slam stroke landing on the sigil just
+  before the final note, and a splash flung out at it, plus a real point light in the god's colour (`PaintLightPeak`)
+  that builds and flares, so the board takes the god's colour as light. They reveal by paint-order maps (`Order/`) through
+  `BrushStroke<Set>Ritual` materials (`_USE_STROKE_ORDER` on, narrow contour). Those must stay real assets in Resources:
+  a keyword enabled only on a runtime material copy gets its shader variant stripped from builds (and the editor shows
+  a cyan placeholder while it compiles). Everything struck at the climax hangs at the sigil's depth facing the camera,
+  because a raised portrait hides anything at the target's own depth. The painter destroys itself
   once its strokes are gone, so `Painter()` makes a new one per burst. Try it on a god in play mode by setting the fields on the loaded theme (changes to a
   loaded ScriptableObject outlive play mode in memory: set them back). Shipped-vs-painted captures are in
   `Claude/VFXReview/Ritual`.

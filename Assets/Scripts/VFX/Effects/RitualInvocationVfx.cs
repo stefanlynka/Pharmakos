@@ -150,6 +150,37 @@ public class RitualInvocationRun : MonoBehaviour
     float paintedSeed;
     bool Painted => theme != null && theme.Painted;
 
+    // Painted mode's big shapes (Resources/Images/RitualFX/Paint/<Set>/<Shape>, Tools/VFX/build_ritual_paint.py): a
+    // ring painted round the target on the board, a swirl winding in behind the sigil over the gathering, and at the
+    // final note one broad stroke slamming down onto the sigil and a splash flung across the board. They paint in the
+    // order their Order map gives (BrushStrokeReveal's _USE_STROKE_ORDER) and char away like every stroke.
+    const string PaintShapePath = "Images/RitualFX/Paint/";
+    static readonly int StrokeOrderTexId = Shader.PropertyToID("_StrokeOrderTex");
+    static readonly Dictionary<string, Material> orderedMaterials = new Dictionary<string, Material>();
+    const float PaintRingSize = 26f;     // across, world units (a card is ~6.6 wide; the glow seal is 19)
+    const float PaintSwirlSize = 30f;
+    const float PaintSplashSize = 31f;
+    const float PaintSlamLength = 34f;
+    const float PaintLightRange = 48f;
+    const float PaintLightPeak = 1600f;  // point light at the final note; the gathering builds to a fraction of it
+    const float PaintLightHeight = 14f;  // above the board, toward the camera
+    class PaintShape
+    {
+        public SpriteRenderer Renderer;
+        public float Seed;
+        public float Spin;
+    }
+    PaintShape paintRing;
+    PaintShape paintSwirl;
+    PaintShape paintSlam;
+    PaintShape paintSplash;
+    Light paintLight;
+    Quaternion faceCamRot;
+    Quaternion facePlaneRot;
+    Vector3 planePosition;
+    Vector3 toCamera;
+    float slamStart = -1f;
+
     class Glyph
     {
         public Transform Transform;
@@ -224,8 +255,15 @@ public class RitualInvocationRun : MonoBehaviour
         foreach (Glyph g in new[] { seal, beam, sigil, sigilEcho, flash, shockwave })
             g.Set(0f, 0f);
 
+        faceCamRot = faceCam;
+        facePlaneRot = facePlane;
+        planePosition = planePos;
+        toCamera = toCam;
         if (Painted)
+        {
             CreatePaintedSigil(sigilTexture, faceCam);
+            CreatePaintedShapes(glow);
+        }
 
         CreateMotes(context, glow, intensity);
 
@@ -248,6 +286,9 @@ public class RitualInvocationRun : MonoBehaviour
     void Update()
     {
         elapsed += Time.deltaTime;
+
+        if (Painted && slamStart < 0f && elapsed >= climax - PaintSlamLead * pace)
+            StartSlam();
 
         while (nextBeat < beats.Length && elapsed >= beats[nextBeat])
         {
@@ -362,6 +403,7 @@ public class RitualInvocationRun : MonoBehaviour
         if (Painted)
         {
             UpdatePaintedSigil(build, after);
+            UpdatePaintedShapes(t, build, after);
             UpdateMotes(t);
             return;
         }
@@ -476,7 +518,9 @@ public class RitualInvocationRun : MonoBehaviour
         float size = SigilSize * scale * theme.SigilScale * PaintedSigilSize;
         float reveal = Smooth(0.05f, 0.8f, build);
         float erase = climaxDone ? Smooth(0.2f, 1.1f, after) : 0f;
-        float grow = climaxDone ? 1f + 0.08f * EaseOut(Mathf.Clamp01(after / 0.4f)) : 1f + sigilPulse * 0.05f;
+        // On the final note the sigil is struck: it punches up, then settles a little larger than it gathered
+        float punch = climaxDone ? Mathf.Lerp(1.35f, 1.12f, EaseOut(Mathf.Clamp01((after - 0.06f) / 0.3f))) * Mathf.Lerp(0.9f, 1f, Mathf.Clamp01(after / 0.06f)) : 1f;
+        float grow = climaxDone ? punch : 1f + sigilPulse * 0.05f;
         paintedSigil.transform.localScale = new Vector3(size * grow, size * grow, 1f);
         paintedSigil.color = BrushStroke.EncodeState(reveal, erase, paintedSeed, PaintedSigilAlpha);
     }
@@ -496,7 +540,9 @@ public class RitualInvocationRun : MonoBehaviour
         {
             float angle = i * 360f / count + UnityEngine.Random.Range(-15f, 15f);
             Vector3 outward = Quaternion.AngleAxis(angle, forward) * axis;
-            painter.Paint(sigilPos + outward * radius, -outward, UnityEngine.Random.Range(0.55f, 0.85f) * scale,
+            // In along a spiral, turning the same way as the swirl behind the sigil
+            Vector3 inward = Quaternion.AngleAxis(-50f, forward) * -outward;
+            painter.Paint(sigilPos + outward * radius, inward, UnityEngine.Random.Range(0.55f, 0.85f) * scale,
                 0.06f * pace, 0.08f * pace, 0.3f * pace, radius / CueVfxUtil.Unit * 1.4f / pace);
         }
     }
@@ -508,8 +554,148 @@ public class RitualInvocationRun : MonoBehaviour
         if (painter == null)
             return;
         float big = fx.Major ? 1f : 0.75f;
-        // A hollow ring flung wide, so the target stays readable through the strike (style guide rule 7)
-        painter.Burst(targetPos, up, Mathf.RoundToInt(11 * big), 2f * scale, 2.6f, 4.2f);
+        // Flecks flung wide off the sigil (at its depth, so a raised portrait doesn't hide them); the splash shape and the
+        // slam carry the weight, and the ring opens round the target, so the target itself stays readable (rule 7)
+        painter.Burst(sigilPos - toCamera * 0.5f, up, Mathf.RoundToInt(16 * big), 2.2f * scale, 3.2f, 6f);
+        if (paintSplash != null)
+            paintSplash.Renderer.enabled = true;
+    }
+
+    const float PaintSlamLead = 0.09f; // the slam starts this long (standard pace) before the final note and lands on it
+
+    void CreatePaintedShapes(Color glow)
+    {
+        bool alt = UnityEngine.Random.value < 0.5f;
+        paintRing = MakePaintShape(alt ? "RingB" : "RingA", planePosition, facePlaneRot, 0);
+        paintSwirl = MakePaintShape("Swirl", sigilPos - toCamera * 1.2f, faceCamRot, 1);
+        paintSlam = MakePaintShape("Slam", sigilPos, faceCamRot, 2);
+        paintSplash = MakePaintShape(alt ? "SplashB" : "SplashA", sigilPos - toCamera * 0.8f,
+            faceCamRot * Quaternion.Euler(0f, 0f, UnityEngine.Random.Range(0f, 360f)), 1);
+        if (paintSplash != null)
+            paintSplash.Renderer.enabled = false;
+
+        // Paint is flat; its light is real (rule 5): a point light in the god's colour over the target, building
+        // through the gathering and flaring on the final note, lights the cards and board round it
+        GameObject lightObject = new GameObject("PaintLight");
+        lightObject.transform.SetParent(transform, false);
+        lightObject.transform.position = targetPos + toCamera * PaintLightHeight * scale;
+        paintLight = lightObject.AddComponent<Light>();
+        paintLight.type = LightType.Point;
+        paintLight.color = glow;
+        paintLight.range = PaintLightRange * scale;
+        paintLight.intensity = 0f;
+        paintLight.shadows = LightShadows.None;
+    }
+
+    PaintShape MakePaintShape(string shape, Vector3 position, Quaternion rotation, int order)
+    {
+        Sprite sprite = Resources.Load<Sprite>(PaintShapePath + theme.StrokeSet + "/" + shape);
+        if (sprite == null)
+            sprite = Resources.Load<Sprite>(PaintShapePath + "Gold/" + shape);
+        Material material = OrderedMaterial(theme.StrokeSet);
+        if (sprite == null || material == null)
+            return null;
+
+        GameObject go = new GameObject("Paint" + shape);
+        go.transform.SetParent(transform, false);
+        go.transform.SetPositionAndRotation(position, rotation);
+        SpriteRenderer r = go.AddComponent<SpriteRenderer>();
+        r.sprite = sprite;
+        r.sharedMaterial = material;
+        r.sortingOrder = SortingOrder + order;
+        Texture2D orderMap = Resources.Load<Texture2D>(PaintShapePath + "Order/" + shape);
+        if (orderMap != null)
+        {
+            MaterialPropertyBlock block = new MaterialPropertyBlock();
+            r.GetPropertyBlock(block);
+            block.SetTexture(StrokeOrderTexId, orderMap);
+            r.SetPropertyBlock(block);
+        }
+        PaintShape paint = new PaintShape { Renderer = r, Seed = UnityEngine.Random.value };
+        SetPaintShape(paint, 0f, 0f, 0f, 1f);
+        return paint;
+    }
+
+    // The set's living-paint material with paint order on (BrushStroke<Set>Ritual: a narrower contour for these big
+    // shapes). Real assets, not runtime copies, so builds keep the shader variant and the values show in the inspector.
+    static Material OrderedMaterial(string set)
+    {
+        if (orderedMaterials.TryGetValue(set, out Material cached) && cached != null)
+            return cached;
+        Material m = Resources.Load<Material>(StrokeMaterialPath + set + "Ritual");
+        if (m == null)
+            m = Resources.Load<Material>(StrokeMaterialPath + "FireRitual");
+        orderedMaterials[set] = m;
+        return m;
+    }
+
+    // size is the shape's longer side in world units
+    static void SetPaintShape(PaintShape paint, float size, float reveal, float erase, float alpha)
+    {
+        if (paint == null)
+            return;
+        Vector3 bounds = paint.Renderer.sprite.bounds.size;
+        float s = size / Mathf.Max(0.001f, Mathf.Max(bounds.x, bounds.y));
+        paint.Renderer.transform.localScale = new Vector3(s, s, 1f);
+        paint.Renderer.color = BrushStroke.EncodeState(Mathf.Clamp01(reveal), Mathf.Clamp01(erase), paint.Seed, alpha);
+    }
+
+    void StartSlam()
+    {
+        slamStart = elapsed;
+    }
+
+    void UpdatePaintedShapes(float t, float build, float after)
+    {
+        float k = scale * (theme != null ? theme.SigilScale : 1f);
+
+        // Ring: painted round the target over the gathering, flung open and charred away after the final note
+        if (paintRing != null)
+        {
+            float open = climaxDone ? EaseOut(Mathf.Clamp01(after / 0.5f)) : 0f;
+            float ringSize = PaintRingSize * scale * (1f + 0.04f * sigilPulse + 0.5f * open);
+            SetPaintShape(paintRing, ringSize, Smooth(0.02f, 0.8f, build), climaxDone ? Smooth(0.1f, 0.8f, after) : 0f, 0.92f);
+        }
+
+        // Swirl: winds in behind the sigil from the outside, turning faster and tightening; gone in the strike
+        if (paintSwirl != null)
+        {
+            paintSwirl.Spin = -260f * build * build;
+            paintSwirl.Renderer.transform.rotation = faceCamRot * Quaternion.Euler(0f, 0f, paintSwirl.Spin);
+            float swirlSize = PaintSwirlSize * k * Mathf.Lerp(1.05f, 0.75f, build);
+            SetPaintShape(paintSwirl, swirlSize, Smooth(0.2f, 0.95f, build), climaxDone ? Smooth(0f, 0.14f, after) : 0f, 0.8f);
+        }
+
+        // Slam: one broad stroke from above, painted top-down in a blink, its foot on the sigil
+        if (paintSlam != null)
+        {
+            if (slamStart < 0f)
+                SetPaintShape(paintSlam, 0f, 0f, 0f, 0f);
+            else
+            {
+                float since = (t - slamStart) / pace;
+                float length = PaintSlamLength * k;
+                Camera cam = Camera.main;
+                Vector3 camUp = cam != null ? cam.transform.up : up;
+                paintSlam.Renderer.transform.position = sigilPos + camUp * (length * 0.42f) - toCamera * 0.3f;
+                SetPaintShape(paintSlam, length, Smooth(0f, PaintSlamLead, since), Smooth(PaintSlamLead + 0.2f, PaintSlamLead + 0.65f, since), 1f);
+            }
+        }
+
+        // Splash: flung out from the middle the moment the note lands, held, then charred away
+        if (paintSplash != null && climaxDone)
+        {
+            float splashSize = PaintSplashSize * k * Mathf.Lerp(0.55f, 1f, EaseOut(Mathf.Clamp01(after / 0.16f)));
+            SetPaintShape(paintSplash, splashSize, Smooth(0f, 0.13f, after), Smooth(0.28f, 0.9f, after), 0.9f);
+        }
+
+        if (paintLight != null)
+        {
+            float level = climaxDone
+                ? Mathf.Lerp(0.25f, 1f, Mathf.Clamp01(after / 0.04f)) * Mathf.Exp(-Mathf.Max(0f, after - 0.04f) * 3.2f)
+                : 0.25f * build * build + 0.06f * sigilPulse;
+            paintLight.intensity = PaintLightPeak * scale * scale * level;
+        }
     }
 
     // -------------------------------------------------------- offering motes ---
