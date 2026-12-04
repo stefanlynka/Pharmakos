@@ -36,7 +36,18 @@ SETS = {
     "FireEmber": ((0.20, 0.03, 0.02), (0.56, 0.10, 0.05), (0.84, 0.26, 0.10)),
     "FireFlame": ((0.66, 0.15, 0.04), (0.93, 0.38, 0.09), (1.00, 0.66, 0.28)),
     "FireCore":  ((0.82, 0.38, 0.08), (0.98, 0.70, 0.32), (1.00, 0.93, 0.72)),
+    "Growth":    ((0.11, 0.20, 0.09), (0.18, 0.42, 0.23), (0.66, 0.77, 0.48)),
+    # God ramps: a god's own colour, muted like its altar, used only in its ritual (Docs/StyleGuide.md, rule 3)
+    "Rose":      ((0.20, 0.03, 0.07), (0.70, 0.24, 0.32), (0.97, 0.80, 0.74)),   # Aphrodite: blood-red roses
+    "Wine":      ((0.10, 0.02, 0.07), (0.42, 0.09, 0.27), (0.85, 0.62, 0.70)),   # Dionysus: wine-red marble
+    "Olive":     ((0.09, 0.11, 0.07), (0.40, 0.45, 0.32), (0.88, 0.89, 0.78)),   # Athena: grey-green stone, silver olive
+    "Lapis":     ((0.04, 0.05, 0.16), (0.24, 0.29, 0.60), (0.92, 0.84, 0.60)),   # Hera: lapis with gold veins
+    "Sky":       ((0.08, 0.11, 0.17), (0.43, 0.52, 0.64), (0.95, 0.92, 0.84)),   # Hermes: sky slate, cream feathers
+    "Verdigris": ((0.06, 0.08, 0.06), (0.22, 0.44, 0.38), (0.72, 0.84, 0.70)),   # the Old Ones: verdigris serpent
 }
+
+# The god ramps' hearts are light: keep them to the brightest streaks so the body stays the god's colour
+GOD_RAMP_GAMMA = {"Rose": 1.8, "Wine": 1.6, "Olive": 2.0, "Lapis": 2.6, "Sky": 2.4, "Verdigris": 2.0}
 
 # Source strokes per set (default Water) and how a pixel's brightness is read from them
 SOURCE = {"FireEmber": "Fire", "FireFlame": "Fire", "FireCore": "Fire"}
@@ -74,6 +85,7 @@ def main():
                 t = t ** 1.25  # smoke: dark roots, ash-grey body, bone in the brightest bristle streaks
             if name == "Sea":
                 t = t ** 2.5  # the water strokes are bright all over: keep foam to the brightest streaks
+            t = t ** GOD_RAMP_GAMMA.get(name, 1.0)
             rgb = gradient(t, stops)
             out = np.concatenate([rgb, im[..., 3:4]], axis=2)
             target = os.path.join(out_dir, os.path.basename(path))

@@ -3,7 +3,7 @@
 Sources (Tools/VFX/RitualPaint/*.png) are single brush marks in thick black oil paint on white, generated with FLUX 2
 Pro (fal) through the Unity MCP bridge: rings (an enso painted round the target on the board), a swirl (the wind-up), splashes (the strike,
 flung flat across the board) and a slam (one broad stroke that comes down onto the target). For each stroke set the
-paint is mapped through the set's three-value ramp (build_stroke_sets.SETS, plus Fire): the paint body sits on the mid
+paint is mapped through the set's three-value ramp (build_stroke_sets.SETS, god ramps included, plus Fire): the paint body sits on the mid
 colour and the wet sheen of the thick paint lifts toward the highlight; the dark contour comes from the set's
 living-paint material. Alpha is the paint's density, so dry-brush streaks stay ragged.
 
@@ -27,9 +27,9 @@ SOURCE = os.path.join(ROOT, "Tools", "VFX", "RitualPaint")
 OUT = os.path.join(ROOT, "Assets", "Resources", "Images", "RitualFX", "Paint")
 SIZE = 512
 
-RAMPS = {name: STROKE_SETS[name] for name in ("Sea", "Blood", "Ink", "Gold")}
+RAMPS = {name: STROKE_SETS[name] for name in
+         ("Sea", "Blood", "Ink", "Gold", "Growth", "Rose", "Wine", "Olive", "Lapis", "Sky", "Verdigris")}
 RAMPS["Fire"] = ((0.35, 0.06, 0.03), (0.91, 0.38, 0.10), (1.00, 0.86, 0.55))
-RAMPS["Growth"] = ((0.11, 0.20, 0.09), (0.28, 0.52, 0.27), (0.70, 0.79, 0.50))
 
 # shape -> (source file, paint order, extra). Ring start angles are where the brush touched down, in degrees
 # counter-clockwise from the right (y up); the stroke then runs clockwise.
