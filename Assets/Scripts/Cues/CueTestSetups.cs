@@ -53,7 +53,7 @@ public static class CueTestSetups
         new Setup
         {
             Name = "Painted spells",
-            Hint = "The spells cast in the rituals' painted language (PaintedCastVfx): Shield of Ajax (gold ward), Talaria (gold dash), Harpe of Perseus (blood slash), Restoration (growth sprouting) on a follower; Scry (sea spiral on the card); Titanomachy last (ink ash on the board: Cyclops and Agamemnon have 3+ Attack, so it clears the board).",
+            Hint = "Spells are cast in the rituals' painted language (PaintedCastVfx; the three Spells benches have the rest). Shield of Ajax (gold ward), Talaria (gold dash), Harpe of Perseus (blood slash), Restoration (growth sprouting) on a follower; Scry (sea spiral on the card); Titanomachy last (ink burst on the board: Cyclops and Agamemnon have 3+ Attack, so it clears the board).",
             HumanRow = T(typeof(Hoplite), typeof(Peltast), typeof(Hoplite)),
             HumanHand = T(typeof(ShieldOfAjax), typeof(Talaria), typeof(HarpeOfPerseus), typeof(Restoration), typeof(Scry), typeof(Titanomachy)),
             AiRow = T(typeof(Hoplite), typeof(Cyclops), typeof(Agamemnon), typeof(Hoplite)),

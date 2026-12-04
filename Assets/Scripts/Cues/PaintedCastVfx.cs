@@ -10,6 +10,9 @@ public enum PaintedCastLanding
     Card,
     /// <summary>A comet flies to the middle of the board and strikes there, larger (spells that hit every follower).</summary>
     Board,
+    /// <summary>A comet flies to the middle of the target player's row (the caster's if the target is a follower of
+    /// theirs, or none) and strikes along it: summons.</summary>
+    Row,
 }
 
 /// <summary>
@@ -24,18 +27,29 @@ public class PaintedCastVfx : VfxEffect
     public string StrokeSet = "Gold";
     public PaintMotion Motion = PaintMotion.Burst;
     public PaintedCastLanding Landing = PaintedCastLanding.Target;
+    /// <summary>The motion and the enso at the landing. Off when Then carries the strike itself (Drown's flood).</summary>
+    public bool Strike = true;
+    /// <summary>A cue (CuePlayer id) on landing: the damage spells keep their projectile's impact sound.</summary>
+    public string ImpactSound;
+    /// <summary>An effect of the spell's own, played on the landing with the same source and target (Panic's fear,
+    /// Drown's flood); the queue waits for its hold too.</summary>
+    public Func<VfxEffect> Then;
 
     public PaintedCastVfx()
     {
         QueueHold = PaintedCastRun.Gather + PaintedCastRun.Flight + 0.08f;
     }
 
+    /// <summary>Seconds from the start to the landing.</summary>
+    public float LandsAt => Landing == PaintedCastLanding.Card ? PaintedCastRun.Gather : PaintedCastRun.Gather + PaintedCastRun.Flight;
+
     public override void Play(VfxContext context, Action onComplete)
     {
         GameObject go = new GameObject("PaintedCast " + StrokeSet + " " + Motion);
         PaintedCastRun run = go.AddComponent<PaintedCastRun>();
-        run.Begin(this, context);
-        float hold = Landing == PaintedCastLanding.Card ? PaintedCastRun.Gather + 0.08f : QueueHold;
+        VfxEffect then = Then?.Invoke();
+        run.Begin(this, context, then);
+        float hold = LandsAt + (then != null ? then.QueueHold : QueueHold - PaintedCastRun.Gather - PaintedCastRun.Flight);
         CompleteAfter(hold, onComplete);
     }
 }
@@ -53,12 +67,14 @@ public class PaintedCastRun : MonoBehaviour
     const int GatherStrokes = 7;
     const float MotionRadius = 7f;
     const float BoardMotionRadius = 12f;
+    const float RowMotionRadius = 10f;
     const float MotionCount = 0.75f;
     const float MotionStrokeScale = 1.15f;
     const float MotionLinger = 0.05f;
     const float RingSize = 18f;           // round a follower, just clear of its corner numbers
     const float CardRingSize = 16f;       // frames the cast card in the play zone
     const float BoardRingSize = 34f;
+    const float RowRingSize = 26f;
     const float RingAlpha = 0.6f;         // sits back behind the motion, so it frames rather than covers
     const float PlaneLift = 0.6f;         // keeps the ring just off the board
     const float ArcHeight = 0.3f;         // of the flight's length, up the screen
@@ -75,6 +91,8 @@ public class PaintedCastRun : MonoBehaviour
     static readonly int StrokeOrderTexId = Shader.PropertyToID("_StrokeOrderTex");
 
     PaintedCastVfx fx;
+    VfxContext context;
+    VfxEffect then;
     string folder;
     float elapsed;
     bool launched, landed;
@@ -88,9 +106,11 @@ public class PaintedCastRun : MonoBehaviour
     float ringSeed;
     Light flare;
 
-    public void Begin(PaintedCastVfx effect, VfxContext context)
+    public void Begin(PaintedCastVfx effect, VfxContext context, VfxEffect then = null)
     {
         fx = effect;
+        this.context = context;
+        this.then = then;
         folder = StrokeSetPath + effect.StrokeSet;
 
         Camera cam = Camera.main;
@@ -111,6 +131,10 @@ public class PaintedCastRun : MonoBehaviour
                 anchor = BoardMiddle(context);
                 landPoint = anchor + (cam != null ? (cam.transform.position - anchor).normalized : Vector3.back) * (CueVfxUtil.Lift * CueVfxUtil.Unit);
                 break;
+            case PaintedCastLanding.Row:
+                anchor = RowMiddle(context, source);
+                landPoint = anchor + (cam != null ? (cam.transform.position - anchor).normalized : Vector3.back) * (CueVfxUtil.Lift * CueVfxUtil.Unit);
+                break;
             default:
                 ViewTarget target = context.Target != null ? context.Target : source;
                 landPoint = CueVfxUtil.Point(target);
@@ -121,13 +145,16 @@ public class PaintedCastRun : MonoBehaviour
         Vector3 toCam = cam != null ? (cam.transform.position - anchor).normalized : Vector3.back;
         planePoint = anchor + toCam * PlaneLift;
         ringRotation = plane;
-        ringSize = effect.Landing == PaintedCastLanding.Board ? BoardRingSize : effect.Landing == PaintedCastLanding.Card ? CardRingSize : RingSize;
+        ringSize = effect.Landing == PaintedCastLanding.Board ? BoardRingSize
+            : effect.Landing == PaintedCastLanding.Row ? RowRingSize
+            : effect.Landing == PaintedCastLanding.Card ? CardRingSize : RingSize;
 
         Vector3 screenUp = CueVfxUtil.ScreenUp();
         control = Vector3.Lerp(sourcePoint, landPoint, 0.5f) + screenUp * (Vector3.Distance(sourcePoint, landPoint) * ArcHeight);
 
         PaintGather();
-        CreateRing();
+        if (effect.Strike)
+            CreateRing();
         CreateLight(toCam);
     }
 
@@ -249,7 +276,10 @@ public class PaintedCastRun : MonoBehaviour
         if (landed)
         {
             float open = 1f - Mathf.Pow(1f - Mathf.Clamp01(after / 0.6f), 3f);
-            SetRing(ringSize * (0.85f + 0.25f * open), Smooth(0f, 0.18f, after), Smooth(0.35f, 1.1f, after));
+            // On the cast card the ring chars away with the card, not after it (a bare ring left in the play zone)
+            bool onCard = fx.Landing == PaintedCastLanding.Card;
+            SetRing(ringSize * (0.85f + 0.25f * open), Smooth(0f, 0.18f, after),
+                onCard ? Smooth(0.2f, 0.6f, after) : Smooth(0.35f, 1.1f, after));
         }
 
         if (flare != null)
@@ -275,10 +305,20 @@ public class PaintedCastRun : MonoBehaviour
             comet = null;
         }
 
+        if (!string.IsNullOrEmpty(fx.ImpactSound))
+            CuePlayer.Play(fx.ImpactSound);
+        if (then != null)
+            then.Play(context, null);
+        if (!fx.Strike)
+            return;
+
         // On the board the motion is bigger; on the cast card it's lighter, so the card's text still shows through
         Vector3 travel = Flies ? landPoint - sourcePoint : -CueVfxUtil.ScreenUp();
         switch (fx.Landing)
         {
+            case PaintedCastLanding.Row:
+                PaintMotionRun.Play(fx.Motion, folder, landPoint, RowMotionRadius, count: 1f, strokeScale: 1.5f, linger: MotionLinger, travel: travel);
+                break;
             case PaintedCastLanding.Board:
                 PaintMotionRun.Play(fx.Motion, folder, landPoint, BoardMotionRadius, count: 1.2f, strokeScale: 2f, linger: MotionLinger, travel: travel);
                 break;
@@ -289,6 +329,29 @@ public class PaintedCastRun : MonoBehaviour
                 PaintMotionRun.Play(fx.Motion, folder, landPoint, MotionRadius, count: MotionCount, strokeScale: MotionStrokeScale, linger: MotionLinger, travel: travel);
                 break;
         }
+    }
+
+    // The middle of a player's battle row, at the field's depth (see BoardMiddle): the target player's, the owner's of a
+    // targeted follower, else the caster's
+    static Vector3 RowMiddle(VfxContext context, ViewTarget source)
+    {
+        Vector3 field = context.Field != null ? context.Field.position : Vector3.zero;
+        View view = View.Instance;
+        if (view == null)
+            return field;
+        Player player = null;
+        if (context.Target is ViewPlayer targetPlayer)
+            player = targetPlayer.Player;
+        else if (context.Target is ViewFollower follower && follower.Follower != null)
+            player = follower.Follower.Owner;
+        else if (source is ViewCard card && card.Card != null)
+            player = card.Card.Owner;
+        ViewPlayer row = player != null ? view.GetViewPlayer(player) : null;
+        if (row == null || row.BattleRow == null)
+            return field;
+        Vector3 middle = row.BattleRow.transform.position;
+        Vector3 normal = context.Field != null ? context.Field.forward : Vector3.forward;
+        return middle - normal * Vector3.Dot(middle - field, normal);
     }
 
     // Between the two battle rows (the GameField's own origin sits nearer the player's side), at the field's depth: the

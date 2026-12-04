@@ -1,18 +1,16 @@
+using System;
 using System.Collections.Generic;
 
 /// <summary>
-/// Every spell's cast cue: its sound (Resources/Audio/SFX/Cues/Cast*.wav), and for some a VFX or a projectile thrown
-/// from the caster. A spell's own GetPlayVfx / GetThrowStyle (Smite, Lightning, Throw Stone) win over these, and spells
+/// Every spell's cast cue: its sound (Resources/Audio/SFX/Cues/Cast*.wav) and its VFX. Most spells are cast in the
+/// rituals' painted language (Painted: PaintedCastVfx, a stroke set by meaning and a PaintMotion); a few keep a
+/// signature effect of their own (the Price Of heartbeat, Roar, Gnaw's bite, Twist of Fate). A spell's own
+/// GetPlayVfx / GetThrowStyle (Smite, Lightning, Throw Stone) win over these, and spells
 /// whose own VFX already makes a sound have no cast sound here. Spells without an entry play Default.
 /// </summary>
 public static class SpellCues
 {
     public static readonly SpellCueDef Default = new SpellCueDef("CastSpell");
-
-    const string Blood = "Images/Particles/Blood";
-    const string Gold = "Images/Particles/Gold";
-    const string Ink = "Images/Particles/Ink";
-    const string Water = "Images/Particles/Sea";   // the water ramp
 
     public static Dictionary<string, SpellCueDef> Build()
     {
@@ -24,41 +22,41 @@ public static class SpellCues
             { nameof(ThrowStone), new SpellCueDef("") },
 
             // Summons (their followers' entrances are animated)
-            { nameof(DragonTeeth), new SpellCueDef("CastEarth") },
-            { nameof(ReleasePrey), new SpellCueDef("CastHunt") },
-            { nameof(CreateFilth), new SpellCueDef("CastFilth") },
-            { nameof(EyesInTheDark), new SpellCueDef("CastEyes") },
-            { nameof(MacabreFestivities), new SpellCueDef("CastMacabre") },
+            { nameof(DragonTeeth), Painted("CastEarth", "Growth", PaintMotion.Sprout, PaintedCastLanding.Row) },
+            { nameof(ReleasePrey), Painted("CastHunt", "Growth", PaintMotion.Dash, PaintedCastLanding.Row) },
+            { nameof(CreateFilth), Painted("CastFilth", "Ink", PaintMotion.Petals, PaintedCastLanding.Row) },
+            { nameof(EyesInTheDark), Painted("CastEyes", "Ink", PaintMotion.Burst, PaintedCastLanding.Row) },
+            { nameof(MacabreFestivities), Painted("CastMacabre", "Ink", PaintMotion.Spiral, PaintedCastLanding.Row) },
 
             // Damage
-            { nameof(Haunt), new SpellCueDef("CastHaunt") { Projectile = StrokeProjectiles.Ink } },
-            { nameof(FirstFlame), new SpellCueDef("CastFlame") { Projectile = StrokeProjectiles.Fire } },
-            { nameof(Vengeance), new SpellCueDef("CastVengeance") { Projectile = StrokeProjectiles.Blood } },
-            { nameof(RiverStyx), new SpellCueDef("CastStyx") },
-            { nameof(Titanomachy), Painted("CastTitans", "Ink", PaintMotion.Ash, PaintedCastLanding.Board) },
-            { nameof(Drown), new SpellCueDef("CastDrown") { Vfx = (spell, target) => DrownFlurry() } },
+            { nameof(Haunt), Painted("CastHaunt", "Ink", PaintMotion.Ash, impact: "ImpactInk") },
+            { nameof(FirstFlame), Painted("CastFlame", "Fire", PaintMotion.Embers, impact: "ImpactFire") },
+            { nameof(Vengeance), Painted("CastVengeance", "Blood", PaintMotion.Spray, impact: "ImpactBlood") },
+            { nameof(RiverStyx), Painted("CastStyx", "Sea", PaintMotion.Wave, PaintedCastLanding.Board) },
+            { nameof(Titanomachy), Painted("CastTitans", "Ink", PaintMotion.Burst, PaintedCastLanding.Board) },
+            { nameof(Drown), Painted("CastDrown", "Sea", PaintMotion.Wave, strike: false, then: DrownFlurry) },
             { nameof(Gnaw), new SpellCueDef("CastGnaw") { Vfx = (spell, target) => new BiteVfx() } },
 
             // Buffs and debuffs (their stat changes are animated)
-            { nameof(Blessing), new SpellCueDef("CastBless") { Vfx = (spell, target) => Burst(Gold, 7, 0.8f) } },
-            { nameof(Contraption), new SpellCueDef("CastGears") },
-            { nameof(Confusion), new SpellCueDef("CastConfuse") { Vfx = (spell, target) => Burst(Ink, 7, 0.75f) } },
+            { nameof(Blessing), Painted("CastBless", "Gold", PaintMotion.Rays) },
+            { nameof(Contraption), Painted("CastGears", "Fire", PaintMotion.Sparks) },
+            { nameof(Confusion), Painted("CastConfuse", "Ink", PaintMotion.Spiral) },
             { nameof(Talaria), Painted("CastWings", "Gold", PaintMotion.Dash) },
             { nameof(HarpeOfPerseus), Painted("CastBlade", "Blood", PaintMotion.Slash) },
             { nameof(ShieldOfAjax), Painted("CastShield", "Gold", PaintMotion.Ward) },
-            { nameof(StygianPact), new SpellCueDef("CastPact") { Vfx = (spell, target) => Burst(Blood, 7, 0.8f) } },
-            { nameof(Reverie), new SpellCueDef("CastDream") },
+            { nameof(StygianPact), Painted("CastPact", "Blood", PaintMotion.Ash) },
+            { nameof(Reverie), Painted("CastDream", "Growth", PaintMotion.Petals) },
             { nameof(Restoration), Painted("CastRestore", "Growth", PaintMotion.Sprout) },
-            { nameof(Reflection), new SpellCueDef("CastMirror") },
+            { nameof(Reflection), Painted("CastMirror", "Sea", PaintMotion.Ward) },
             { nameof(Roar), new SpellCueDef("CastRoar") { Vfx = (spell, target) => new RoarVfx { Caster = spell.Owner } } },
-            { nameof(Panic), new SpellCueDef("CastPanic") { Vfx = (spell, target) => new FearVfx() } },
+            { nameof(Panic), Painted("CastPanic", "Ink", PaintMotion.Dash, strike: false, then: () => new FearVfx()) },
 
             // Cards and offerings
             { nameof(Scry), Painted("CastScry", "Sea", PaintMotion.Spiral, PaintedCastLanding.Card) },
-            { nameof(Herald), new SpellCueDef("CastHerald") },
-            { nameof(PropheticDraught), new SpellCueDef("CastDraught") },
-            { nameof(FinalRites), new SpellCueDef("CastRites") },
-            { nameof(LastingGift), new SpellCueDef("CastHarvest") },
+            { nameof(Herald), Painted("CastHerald", "Sea", PaintMotion.Dash, PaintedCastLanding.Card) },
+            { nameof(PropheticDraught), Painted("CastDraught", "Blood", PaintMotion.Spiral, PaintedCastLanding.Card) },
+            { nameof(FinalRites), Painted("CastRites", "Ink", PaintMotion.Ash, PaintedCastLanding.Card) },
+            { nameof(LastingGift), Painted("CastHarvest", "Growth", PaintMotion.Fan) },
 
             // The Price Of... sacrifices: a heartbeat under every one, a different coda each
             { nameof(PriceOfProfit), Price("CastPriceProfit") },
@@ -77,19 +75,21 @@ public static class SpellCues
 
     // A spell cast in the rituals' painted language (PaintedCastVfx): its stroke set by meaning (spells all cost Gold),
     // its motion from the shared PaintMotions
-    static SpellCueDef Painted(string sound, string set, PaintMotion motion, PaintedCastLanding landing = PaintedCastLanding.Target)
+    static SpellCueDef Painted(string sound, string set, PaintMotion motion, PaintedCastLanding landing = PaintedCastLanding.Target,
+        string impact = null, bool strike = true, Func<VfxEffect> then = null)
     {
-        return new SpellCueDef(sound) { Vfx = (spell, target) => new PaintedCastVfx { StrokeSet = set, Motion = motion, Landing = landing } };
+        return new SpellCueDef(sound)
+        {
+            Vfx = (spell, target) => new PaintedCastVfx
+            {
+                StrokeSet = set, Motion = motion, Landing = landing, ImpactSound = impact, Strike = strike, Then = then,
+            },
+        };
     }
 
     static SpellCueDef Price(string sound)
     {
         return new SpellCueDef(sound) { Vfx = (spell, target) => new HeartbeatVfx() };
-    }
-
-    static StrokeBurstVfx Burst(string folder, int count, float scale)
-    {
-        return new StrokeBurstVfx { Folder = folder, Count = count, Scale = scale, Delay = 0.05f };
     }
 
     static VfxEffect DrownFlurry()
