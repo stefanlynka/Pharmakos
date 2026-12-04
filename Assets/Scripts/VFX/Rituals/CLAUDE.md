@@ -68,7 +68,11 @@ What plays when a ritual is used. Entry point: `Ritual.GetPlayVfx` → `VfxLibra
   a Kiln Black outline with low relief and inner seams incised in Kiln Black, painted with `BrushStrokeSigil` (flow
   streaks, no torn edges, no extra contour; the tint can't lighten the black). Its `PaintColor` sits at the light end
   of the god's ramp so it's the light heart among the mid-value strokes. The glow sigils' soft halo is what made the
-  living-paint contour patchy on them. The painter destroys itself
+  living-paint contour patchy on them. Hades has its own drawn skull there (`painted_skull`: brow, angular sockets,
+  cheekbones, wedge-gap teeth); the altar's round-cranium skull read as a cartoon once outlined. An impasto variant
+  (`impasto=True`) was compared in `Claude/VFXReview/Ritual/v4/plain_vs_impasto.png`; plain is in use.
+  Gotcha: theme fields set in play mode for a preview get written to disk by the next `AssetDatabase` save or import
+  (creating a material, reimporting a texture); check `git diff` on `RitualThemes` before committing. The painter destroys itself
   once its strokes are gone, so `Painter()` makes a new one per burst. Try it on a god in play mode by setting the fields on the loaded theme (changes to a
   loaded ScriptableObject outlive play mode in memory: set them back). Shipped-vs-painted captures are in
   `Claude/VFXReview/Ritual`.

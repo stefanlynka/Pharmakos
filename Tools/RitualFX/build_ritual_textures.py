@@ -4,7 +4,10 @@
   Assets/Resources/Images/RitualFX/SigilsPainted/<God>.png   the same emblem for the painted invocation
                                                       (RitualTheme.Painted): a crisp silhouette in white paint (tinted in
                                                       game) inside a Kiln Black outline, with its low relief and the
-                                                      seams between its parts incised in Kiln Black, like black-figure ware
+                                                      seams between its parts incised in Kiln Black, like black-figure ware.
+                                                      painted_sigil(..., impasto=True) writes an impasto variant (thick
+                                                      lit brush ridges) to SigilsImpasto/ for comparison; not built by
+                                                      default
   Assets/Resources/Images/RitualFX/<Name>.png         particle and ring sprites (white; tinted in game)
 
 The sigils reuse the emblem shapes the altar corners are carved with (Tools/Blender/altar_textures.py, CORNERS), so a
@@ -102,15 +105,84 @@ def sigil(god, emblem, n=512):
 KILN_BLACK = np.array([0.078, 0.067, 0.063])
 
 
-def painted_sigil(god, emblem, n=512):
+def painted_skull(u, v):
+    """Hades' painted sigil gets its own skull: the altar's carved one (a round cranium on a box jaw) reads as a cartoon
+    once it's outlined, its jaw seam like pursed lips. This one has a brow over angular sockets, cheekbones narrowing to
+    the jaw, a nasal cavity, and teeth. Returns (shape, incised), both 0-1."""
+    def fill(pts, soft=0.006):
+        return smoothstep(0.35, 0.65, A["polygon"](u, v, pts, soft))
+
+    def line(pts, width):
+        return smoothstep(width, width * 0.6, A["poly_dist"](u, v, pts))
+
+    def mirror(pts):
+        return [(1 - x, y) for x, y in reversed(pts)]
+
+    cranium = smoothstep(1.0, 0.97, np.sqrt(((u - 0.5) / 0.275) ** 2 + ((v - 0.615) / 0.225) ** 2))
+    face = fill([(0.25, 0.6), (0.75, 0.6), (0.725, 0.47), (0.655, 0.375), (0.345, 0.375), (0.275, 0.47)])
+    jaw = fill([(0.365, 0.39), (0.635, 0.39), (0.625, 0.27), (0.575, 0.205), (0.425, 0.205), (0.375, 0.27)])
+    shape = np.maximum.reduce([cranium, face, jaw])
+
+    # Sockets: heavy under the brow, rounded, a little slanted toward the nose
+    socket = [(0.285, 0.555), (0.33, 0.6), (0.4, 0.615), (0.465, 0.6), (0.485, 0.53), (0.455, 0.465), (0.38, 0.45),
+              (0.31, 0.48)]
+    eyes = np.maximum(fill(socket, 0.025), fill(mirror(socket), 0.025))
+    nose = fill([(0.5, 0.455), (0.532, 0.392), (0.518, 0.372), (0.5, 0.388), (0.482, 0.372), (0.468, 0.392)])
+    # Teeth: wedge-shaped gaps, wide at the gums and closing at the bite, so the row reads as teeth (no lip line)
+    gaps = []
+    for x in (0.41, 0.445, 0.48, 0.52, 0.555, 0.59):
+        gaps.append(fill([(x - 0.011, 0.352), (x + 0.011, 0.352), (x + 0.002, 0.305), (x - 0.002, 0.305)], 0.003))
+        gaps.append(fill([(x - 0.002, 0.297), (x + 0.002, 0.297), (x + 0.009, 0.25), (x - 0.009, 0.25)], 0.003))
+    teeth = np.maximum.reduce(gaps)
+    # Cheekbones: short cuts under the outer corners of the sockets, kept inside the silhouette
+    cheeks = np.maximum(line([(0.315, 0.44), (0.355, 0.405)], 0.007), line([(0.685, 0.44), (0.645, 0.405)], 0.007))
+    inside = smoothstep(0.9, 0.99, blur(shape, 6))
+    incised = shape * np.clip(np.maximum.reduce([eyes, nose, teeth, cheeks * inside]), 0, 1)
+    return shape, incised
+
+
+
+def impasto_shade(shape, u, v, seed, n):
+    """Thick paint: a few broad loaded strokes dragged across the body, each a soft bump with paint pushed up into
+    ridges along its edges, fine bristle grooves inside, the whole body rounded at the silhouette, lit from the top left.
+    Returns a value around 1 (lighter where the paint faces the light, darker in the troughs) to multiply the body by."""
+    rng = np.random.default_rng(seed)
+    angle = rng.uniform(0.35, 0.8)  # one brush direction per sigil, a little off the diagonal
+    across = u * math.cos(angle) + v * math.sin(angle)
+    along = -u * math.sin(angle) + v * math.cos(angle)
+    wobble = (np.interp(along * 6, np.arange(30), rng.random(30)) - 0.5) * 0.03
+    width = 0.075
+    k = (across + wobble) / width
+    band = np.floor(k)
+    t = k - band
+    stroke = np.sin(np.pi * t) * 0.55 + (smoothstep(0.7, 0.92, t) * (1 - smoothstep(0.92, 1.0, t))
+                                          + smoothstep(0.0, 0.08, t) * (1 - smoothstep(0.08, 0.3, t))) * 0.45
+    loads = np.interp(band + along * 3, np.arange(-40, 40), rng.random(80) * 0.6 + 0.4)
+    bristle = np.interp((across + wobble) * 520, np.arange(600), rng.random(600)) * 0.12
+    body = blur(shape, n * 0.014)
+    height = body * (0.7 + 0.3 * loads) + (stroke * loads * 0.35 + bristle) * shape
+    gy, gx = np.gradient(blur(height, 1.5, 2))
+    nx, ny = -gx * n * 0.06, -gy * n * 0.06
+    norm = np.sqrt(nx * nx + ny * ny + 1)
+    light = np.array([-0.5, 0.55, 0.67])
+    shade = (nx * light[0] + ny * light[1] + light[2]) / norm
+    return np.clip(1 + 0.75 * (shade - light[2]), 0.68, 1.12)
+
+
+def painted_sigil(god, emblem, n=512, impasto=False):
     """A crisp emblem to be painted: white body (the game tints it the god's paint colour), a Kiln Black outline round
     the silhouette, and the carving's low relief and the seams between parts incised in Kiln Black. The tint multiplies,
     so the black stays black whatever the god's colour; that's what keeps the sigil standing out from strokes of its own
     colour."""
     x, y = grid(n)
     u, v = (x - 0.5) / 0.8 + 0.5, (y - 0.5) / 0.8 + 0.5
-    h = A["CORNERS"][emblem](u, v)
-    shape = smoothstep(0.07, 0.11, h)
+    if emblem == "skull":
+        shape, incised = painted_skull(u, v)
+        h = shape * 0.8
+    else:
+        h = A["CORNERS"][emblem](u, v)
+        shape = smoothstep(0.07, 0.11, h)
+        incised = None
     outline = smoothstep(0.04, 0.12, blur(shape, n * 0.017))
     # Incisions: where the carving drops to low relief inside the shape, and along steep seams between raised parts
     low = shape * (1 - smoothstep(0.32, 0.4, h))
@@ -119,10 +191,14 @@ def painted_sigil(god, emblem, n=512):
     inner = smoothstep(0.9, 0.99, blur(shape, n * 0.012))
     seam = inner * smoothstep(0.6, 0.85, np.sqrt(gx * gx + gy * gy) * n * 0.05)
     dark = np.clip(np.maximum(1 - shape, np.maximum(low, seam * 0.9)), 0, 1)
+    if incised is not None:
+        dark = np.clip(np.maximum(1 - shape, incised), 0, 1)
     # A little modelling in the paint: raised parts a touch lighter
     body = 0.86 + 0.14 * np.clip(h, 0, 1)
+    if impasto:
+        body = np.clip(0.92 * impasto_shade(shape * (1 - dark), u, v, sum(map(ord, god)), n), 0, 1)
     rgb = body[..., None] * (1 - dark[..., None]) + KILN_BLACK * dark[..., None]
-    save_alpha("SigilsPainted/" + god, outline, rgb)
+    save_alpha(("SigilsImpasto/" if impasto else "SigilsPainted/") + god, outline, rgb)
 
 
 # -------------------------------------------------------------- particles ---
