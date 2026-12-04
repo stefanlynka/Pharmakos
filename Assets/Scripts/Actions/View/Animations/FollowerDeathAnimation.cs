@@ -35,6 +35,11 @@ public class FollowerDeathAnimation : AnimationAction
     static readonly Color SootColor = new Color(0.10f, 0.09f, 0.08f, 0.9f);
     static readonly Color SootEndColor = new Color(0.05f, 0.04f, 0.04f, 0f);
 
+    // The dust and soot are painted strokes (the game's painted VFX language): bone-pale flecks knocked out low from
+    // under the card, then ash rising as it goes. False brings back the round particle dabs.
+    static readonly bool PaintedDust = true;   // not const: the particle branch would warn as unreachable
+    const string DustStrokes = "Images/Particles/Ink";
+
     static float lastImpactTime = -1f;
 
     // Followers mid-death, with what waits for their ash (the Bone token's flight).
@@ -181,6 +186,12 @@ public class FollowerDeathAnimation : AnimationAction
         if (ViewFollower == null || !ViewFollower.gameObject.activeInHierarchy)
             return;
 
+        if (PaintedDust)
+        {
+            PaintDust();
+            return;
+        }
+
         // Dust: bone-white, a heavy puff knocked out from under the card that spreads low and settles.
         new ParticleBurstVfx
         {
@@ -236,6 +247,12 @@ public class FollowerDeathAnimation : AnimationAction
         if (ViewFollower == null || !ViewFollower.gameObject.activeInHierarchy)
             return;
 
+        if (PaintedDust)
+        {
+            PaintAsh();
+            return;
+        }
+
         new ParticleBurstVfx
         {
             Count = 26,
@@ -252,6 +269,45 @@ public class FollowerDeathAnimation : AnimationAction
             Gravity = -0.35f,
             QueueHold = 0f,
         }.Play(context, null);
+    }
+
+    // Bone-pale flecks knocked out sideways and low from under the card's lower half, fast, then wiping away
+    void PaintDust()
+    {
+        StrokeProjectileView painter = StrokeProjectileView.Create(DustStrokes, false);
+        Camera cam = Camera.main;
+        if (painter == null || cam == null)
+            return;
+        Vector3 right = cam.transform.right, up = cam.transform.up, forward = cam.transform.forward;
+        Vector3 centre = CueVfxUtil.Point(ViewFollower);
+        float unit = CueVfxUtil.Unit;
+        for (int i = 0; i < 14; i++)
+        {
+            float side = i % 2 == 0 ? 1f : -1f;
+            Vector3 dir = Quaternion.AngleAxis(side * UnityEngine.Random.Range(-35f, 15f), forward) * (right * side);
+            Vector3 from = centre + right * (side * unit * UnityEngine.Random.Range(0.2f, 1f)) - up * (unit * UnityEngine.Random.Range(0.3f, 1.3f));
+            painter.PaintLater(UnityEngine.Random.Range(0f, 0.05f), from, dir, UnityEngine.Random.Range(0.28f, 0.45f),
+                0.03f, 0.08f, 0.45f, UnityEngine.Random.Range(5f, 9f));
+        }
+    }
+
+    // A few strokes of ash rising slowly off where the card went
+    void PaintAsh()
+    {
+        StrokeProjectileView painter = StrokeProjectileView.Create(DustStrokes, false);
+        Camera cam = Camera.main;
+        if (painter == null || cam == null)
+            return;
+        Vector3 right = cam.transform.right, up = cam.transform.up, forward = cam.transform.forward;
+        Vector3 centre = CueVfxUtil.Point(ViewFollower);
+        float unit = CueVfxUtil.Unit;
+        for (int i = 0; i < 8; i++)
+        {
+            Vector3 from = centre + right * (unit * UnityEngine.Random.Range(-0.8f, 0.8f)) + up * (unit * UnityEngine.Random.Range(-0.8f, 0.6f));
+            Vector3 dir = Quaternion.AngleAxis(UnityEngine.Random.Range(-30f, 30f), forward) * up;
+            painter.PaintLater(UnityEngine.Random.Range(0f, 0.2f), from, dir, UnityEngine.Random.Range(0.22f, 0.36f),
+                0.08f, 0.25f, 0.5f, UnityEngine.Random.Range(1.2f, 2.2f));
+        }
     }
 
     static float EaseOut(float t)
