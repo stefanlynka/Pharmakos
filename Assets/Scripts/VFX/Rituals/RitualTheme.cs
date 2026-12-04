@@ -71,7 +71,7 @@ public class RitualTheme : ScriptableObject
              "sigil is the light heart among the strokes.")]
     public Color PaintColor = new Color(0.85f, 0.72f, 0.42f);
     [Tooltip("How the god's strokes move on the final note.")]
-    public RitualPaintMotion PaintMotion = RitualPaintMotion.Burst;
+    public PaintMotion PaintMotion = PaintMotion.Burst;
 
     static readonly Dictionary<string, RitualTheme> cache = new Dictionary<string, RitualTheme>();
 
@@ -98,24 +98,6 @@ public class RitualTheme : ScriptableObject
         }
         return theme;
     }
-}
-
-/// <summary>The strike motion of a painted invocation (RitualInvocationRun.PaintedMotion): how the god's strokes fly.</summary>
-public enum RitualPaintMotion
-{
-    [Tooltip("Flecks flung out all round the sigil.")] Burst,
-    [Tooltip("Crests sweeping across the target from one side, throwing up foam (Poseidon).")] Wave,
-    [Tooltip("Long rays chained outward from the sigil (Apollo).")] Rays,
-    [Tooltip("A fast fan of sparks thrown upward, a second spray after it (Hephaestus).")] Sparks,
-    [Tooltip("A small burst, then embers rising slowly round the target (Hestia).")] Embers,
-    [Tooltip("A cone of paint sprayed from the caster through the target, spattering beyond it (Ares).")] Spray,
-    [Tooltip("Strokes drifting out and down slowly, like falling petals (Aphrodite).")] Petals,
-    [Tooltip("Heavy drips running down from the sigil while ash rises slowly (Hades).")] Ash,
-    [Tooltip("Two arms of strokes winding outward from the sigil (Dionysus, the Muse, the Old Ones).")] Spiral,
-    [Tooltip("Fast streaks dashing across the target, all one way (Hermes).")] Dash,
-    [Tooltip("Rows of strokes opening upward like a peacock's tail (Hera).")] Fan,
-    [Tooltip("Two branches of leaves painted up either side of the sigil, a wreath (Athena).")] Laurel,
-    [Tooltip("Stalks growing up from below the target (Demeter).")] Sprout,
 }
 
 public enum RitualParticleShape
