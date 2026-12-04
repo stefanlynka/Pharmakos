@@ -35,7 +35,7 @@ public static class SpellCues
             { nameof(FirstFlame), new SpellCueDef("CastFlame") { Projectile = StrokeProjectiles.Fire } },
             { nameof(Vengeance), new SpellCueDef("CastVengeance") { Projectile = StrokeProjectiles.Blood } },
             { nameof(RiverStyx), new SpellCueDef("CastStyx") },
-            { nameof(Titanomachy), new SpellCueDef("CastTitans") },
+            { nameof(Titanomachy), Painted("CastTitans", "Ink", PaintMotion.Ash, PaintedCastLanding.Board) },
             { nameof(Drown), new SpellCueDef("CastDrown") { Vfx = (spell, target) => DrownFlurry() } },
             { nameof(Gnaw), new SpellCueDef("CastGnaw") { Vfx = (spell, target) => new BiteVfx() } },
 
@@ -43,18 +43,18 @@ public static class SpellCues
             { nameof(Blessing), new SpellCueDef("CastBless") { Vfx = (spell, target) => Burst(Gold, 7, 0.8f) } },
             { nameof(Contraption), new SpellCueDef("CastGears") },
             { nameof(Confusion), new SpellCueDef("CastConfuse") { Vfx = (spell, target) => Burst(Ink, 7, 0.75f) } },
-            { nameof(Talaria), new SpellCueDef("CastWings") },
-            { nameof(HarpeOfPerseus), new SpellCueDef("CastBlade") },
-            { nameof(ShieldOfAjax), new SpellCueDef("CastShield") },
+            { nameof(Talaria), Painted("CastWings", "Gold", PaintMotion.Dash) },
+            { nameof(HarpeOfPerseus), Painted("CastBlade", "Blood", PaintMotion.Slash) },
+            { nameof(ShieldOfAjax), Painted("CastShield", "Gold", PaintMotion.Ward) },
             { nameof(StygianPact), new SpellCueDef("CastPact") { Vfx = (spell, target) => Burst(Blood, 7, 0.8f) } },
             { nameof(Reverie), new SpellCueDef("CastDream") },
-            { nameof(Restoration), new SpellCueDef("CastRestore") },
+            { nameof(Restoration), Painted("CastRestore", "Growth", PaintMotion.Sprout) },
             { nameof(Reflection), new SpellCueDef("CastMirror") },
             { nameof(Roar), new SpellCueDef("CastRoar") { Vfx = (spell, target) => new RoarVfx { Caster = spell.Owner } } },
             { nameof(Panic), new SpellCueDef("CastPanic") { Vfx = (spell, target) => new FearVfx() } },
 
             // Cards and offerings
-            { nameof(Scry), new SpellCueDef("CastScry") },
+            { nameof(Scry), Painted("CastScry", "Sea", PaintMotion.Spiral, PaintedCastLanding.Card) },
             { nameof(Herald), new SpellCueDef("CastHerald") },
             { nameof(PropheticDraught), new SpellCueDef("CastDraught") },
             { nameof(FinalRites), new SpellCueDef("CastRites") },
@@ -73,6 +73,13 @@ public static class SpellCues
             { nameof(TwistOfFate), new SpellCueDef("CastFate") { Vfx = (spell, target) => new TwistOfFateVfx() } },
         };
         return cues;
+    }
+
+    // A spell cast in the rituals' painted language (PaintedCastVfx): its stroke set by meaning (spells all cost Gold),
+    // its motion from the shared PaintMotions
+    static SpellCueDef Painted(string sound, string set, PaintMotion motion, PaintedCastLanding landing = PaintedCastLanding.Target)
+    {
+        return new SpellCueDef(sound) { Vfx = (spell, target) => new PaintedCastVfx { StrokeSet = set, Motion = motion, Landing = landing } };
     }
 
     static SpellCueDef Price(string sound)
