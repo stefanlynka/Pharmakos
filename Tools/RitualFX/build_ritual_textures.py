@@ -4,10 +4,9 @@
   Assets/Resources/Images/RitualFX/SigilsPainted/<God>.png   the same emblem for the painted invocation
                                                       (RitualTheme.Painted): a crisp silhouette in white paint (tinted in
                                                       game) inside a Kiln Black outline, with its low relief and the
-                                                      seams between its parts incised in Kiln Black, like black-figure ware.
-                                                      painted_sigil(..., impasto=True) writes an impasto variant (thick
-                                                      lit brush ridges) to SigilsImpasto/ for comparison; not built by
-                                                      default
+                                                      seams between its parts incised in Kiln Black, like black-figure ware,
+                                                      the body laid in impasto (thick lit brush ridges). impasto=False
+                                                      gives the flat body instead
   Assets/Resources/Images/RitualFX/<Name>.png         particle and ring sprites (white; tinted in game)
 
 The sigils reuse the emblem shapes the altar corners are carved with (Tools/Blender/altar_textures.py, CORNERS), so a
@@ -169,7 +168,7 @@ def impasto_shade(shape, u, v, seed, n):
     return np.clip(1 + 0.75 * (shade - light[2]), 0.68, 1.12)
 
 
-def painted_sigil(god, emblem, n=512, impasto=False):
+def painted_sigil(god, emblem, n=512, impasto=True):
     """A crisp emblem to be painted: white body (the game tints it the god's paint colour), a Kiln Black outline round
     the silhouette, and the carving's low relief and the seams between parts incised in Kiln Black. The tint multiplies,
     so the black stays black whatever the god's colour; that's what keeps the sigil standing out from strokes of its own
@@ -198,7 +197,7 @@ def painted_sigil(god, emblem, n=512, impasto=False):
     if impasto:
         body = np.clip(0.92 * impasto_shade(shape * (1 - dark), u, v, sum(map(ord, god)), n), 0, 1)
     rgb = body[..., None] * (1 - dark[..., None]) + KILN_BLACK * dark[..., None]
-    save_alpha(("SigilsImpasto/" if impasto else "SigilsPainted/") + god, outline, rgb)
+    save_alpha("SigilsPainted/" + god, outline, rgb)
 
 
 # -------------------------------------------------------------- particles ---
