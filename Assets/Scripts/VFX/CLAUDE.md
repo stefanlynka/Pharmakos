@@ -36,8 +36,8 @@
 - **Altar ready flame** (`Pharmakos/AltarFlame`, `Resources/Models/Materials/AltarFlame`) is alpha-blended in the
   brazier flame's value bands (colours copied from `PaintedFlame.mat`) and torn by `PaintedFlameBrush`; keep the two
   materials' colours in step.
-- **Wash colours** (`VfxLibrary.GrowthWash` / `BloodWash` / `GoldWash`) are the palette tints for buff and heal, harm,
-  and heartstrings. Rules and ramps for all of this: `Docs/StyleGuide.md` → *Effects (VFX)*.
+- **Wash colours** (`VfxLibrary.GrowthWash` / `BloodWash` / `HealWash` / `GoldWash`): follower buffs green, harm blood
+  red, a player healing the warm top of the Blood ramp (health is life, the Blood offering), heartstrings gold. Rules and ramps for all of this: `Docs/StyleGuide.md` → *Effects (VFX)*.
 - **Brazier fire** (`FlickeringFireEffect`, on every brazier's `Fire` child in the 3D area prefabs) is painted by default:
   a bed of coals (`Pharmakos/BrazierCoals`) and seven flame tongues (`Pharmakos/PaintedFlame`, materials in
   `Resources/VFX/Materials`), drawn with `Graphics.DrawMesh` in `LateUpdate` (no child objects, nothing serialized) in

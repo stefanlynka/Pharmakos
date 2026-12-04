@@ -12,6 +12,9 @@ public static class VfxLibrary
     // harm, Votive Gold for a spent heartstring. Was a near-neon green (0.25, 0.95, 0.3) and a hot red (0.95, 0.2, 0.15).
     static readonly Color GrowthWash = new Color(0.45f, 0.76f, 0.34f, 0.3f);
     static readonly Color BloodWash = new Color(0.82f, 0.15f, 0.13f, 0.3f);
+    // A player's health is life, the Blood offering's theme: healing washes the portrait in the warm top of the Blood ramp
+    // (wet coral), lighter than harm's blood red. Positive follower stat changes stay growth green.
+    static readonly Color HealWash = new Color(0.88f, 0.30f, 0.24f, 0.3f);
     static readonly Color GoldWash = new Color(0.9f, 0.72f, 0.35f, 0.3f);
 
     // A god answering a ritual: offerings stream into its sigil, then the boon lands on the target. Timed to the
@@ -117,10 +120,10 @@ public static class VfxLibrary
         return PortraitColorFlash(GoldWash, duration);
     }
 
-    // Green wash when a player gains health. Same green as a follower's StatChangeTint buff.
+    // Warm red wash when a player gains health (life, the Blood offering's colour).
     public static PortraitColorFlashVfx PortraitHealFlash(float duration = 0.8f)
     {
-        return PortraitColorFlash(GrowthWash, duration);
+        return PortraitColorFlash(HealWash, duration);
     }
 
     // A green or red wash over the card. It fades in quickly, holds, and is gone when duration elapses.
