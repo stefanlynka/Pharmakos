@@ -55,8 +55,9 @@ What plays when a ritual is used. Entry point: `Ritual.GetPlayVfx` → `VfxLibra
     `BrushStrokeSigil`; a ring (enso) paints round the target on the board, a swirl winds in behind the sigil, strokes
     spiral onto it on each note, offering motes are paint dabs, and a point light in the god's colour builds.
   - **Strike:** a slam stroke lands on the sigil just before the final note (`PaintSlamLead`), the sigil punches up, a
-    splash is flung out, the light flares, and the god's motion plays (`PaintedMotion`, one case per `RitualPaintMotion`:
-    strokes queued in `queuedStrokes`, many staggered after the note). Motion strokes are `MotionStrokeScale` 1.7x and reach
+    splash is flung out, the light flares, and the god's motion plays (`PaintedMotion` → `PaintMotionRun.Play` in
+    `VFX/Effects/PaintMotions.cs`, one case per `PaintMotion`, many strokes staggered after the note; the painted spell
+    casts use the same motions). Motion strokes are `MotionStrokeScale` 1.7x and reach
     `MotionReach` past the sigil so they read over the shared shapes; under a directional motion the splash is 0.75 size
     (`SplashScale`). Ares' Spray runs from the source (altar, or the AI's portrait) through the target.
   - Big shapes come from `Tools/VFX/build_ritual_paint.py` (FLUX black-on-white sources in `Tools/VFX/RitualPaint`, a

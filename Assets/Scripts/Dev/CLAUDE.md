@@ -18,6 +18,12 @@ Everything here is wrapped in `#if UNITY_EDITOR || DEVELOPMENT_BUILD`, so releas
   - screen visit counts.
 - **Immortal** (default on): once the human drops below 100 health, they're topped back up to 200 at the start of their turn, so random play reaches later floors and bosses. Win rates then measure coverage, not difficulty. Half the time an attack on the enemy player is taken when one exists, so fights end.
 
+## Test chamber controls (`TestChamberControls.cs`)
+
+- One legend at the top left of the test chamber fight, one row per thing you can switch: **Setup** (cue benches, `Cues/CueTestSetups.cs`), **Showcase** (`ShowcaseSetups`), **Board**, **Rituals** (the human's two altars, a god's pair at a time, `RitualPairs`) and **Audio** (cue / cast volume). **Up / Down** or **1–5** pick a row, **Left / Right** change it, **F1** shows or hides the legend (a `PlayerPrefs` flag, so it stays as you left it). Each row shows its current value; the active setup's hint and the capture keys are listed under the rows.
+- The keys work only in the test chamber, on the fight screen, with nothing over it (`HoverGate.WorldCovered`: pause, compendium, deck viewers), so the compendium's own arrow keys don't also step a row. Setup and Showcase loads wait for your turn with nothing animating (`Controller.LoadCueTestSetup`).
+- Add a row: a `Row` value, its name in `RowNames`, a case in `HandleKeys` and in `Value`.
+
 ## Capture mode (`CaptureMode.cs`, `CapturePushIn.cs`) and showcase boards (`ShowcaseSetups.cs`)
 
 - **Keys** (anywhere, via `Controller.HandleDevHotkeys`):
@@ -26,14 +32,14 @@ Everything here is wrapped in `#if UNITY_EDITOR || DEVELOPMENT_BUILD`, so releas
   - **F8** saves a 2x still (**Shift+F8**: 4x) to `Claude/Captures` (builds: `persistentDataPath/Captures`).
   - **F5** eases the Main Camera forward over 6 s (its children, including UICamera, come along); press again to ease back. The exact start position is restored.
 - **From code:** `CaptureMode.SetLevel(...)`, `CaptureMode.Capture(superSize)`, `CapturePushIn.Toggle()`.
-- **Showcase moments:** **N** / **M** in the test chamber step through `ShowcaseSetups.Setups`. They use the cue bench loader (`CueTestSetups`, L / K) with extra optional `Setup` fields:
+- **Showcase moments:** the test chamber legend's **Showcase** row steps through `ShowcaseSetups.Setups`. They use the cue bench loader (`CueTestSetups`, the Setup row) with extra optional `Setup` fields:
   - `Board`, `MinorRitual`/`MajorRitual` (class names);
   - `HumanHealth`/`AiHealth`;
   - `AiPortrait` (the chamber's enemy portrait is blank otherwise);
   - `OfferingAmount` (Gold goes to `GoldPerTurn`, so the dials don't read "10/3");
   - `NoChariot`.
   - Each `Hint` says what to do for the shot.
-  - Loading waits for the player's turn with nothing animating, the same as L / K.
+  - Loading waits for the player's turn with nothing animating, the same as the cue benches.
   - Contact sheet of all eight: `Claude/Captures/showcase_contact_sheet.png`.
 - **Forced finish:** after 20 of the bot's turns in one fight, the enemy is set to 1 health and hit with a Dev Kill, retried every 3 turns. It goes through the normal victory path and is listed in the report with the enemy's health at the time. Random spells on enemy followers next to Asclepius can heal the enemy into the hundreds; that's a bot artefact.
 - **Stalls** record:
