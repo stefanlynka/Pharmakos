@@ -233,6 +233,10 @@ public class Controller : MonoBehaviour
             Debug.Log("Dev hotkey: starting test chamber");
             StartTestChamber();
         }
+
+        // Ctrl+Shift+N: replay the Ninefold studio splash (prototype; StudioSplash).
+        if (Input.GetKeyDown(KeyCode.N) && StudioSplash.Instance != null && !StudioSplash.IsPlaying)
+            StudioSplash.Instance.Play();
     }
 
     /// <summary>Rebuilds the test chamber fight as the next / previous cue setup or showcase moment (CueTestSetups).</summary>
