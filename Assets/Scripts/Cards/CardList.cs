@@ -4258,14 +4258,14 @@ public class Titanomachy : Spell
 
         foreach (Follower follower in Owner.BattleRow.Followers)
         {
-            if (follower.CurrentAttack >= 5) giantFollowerCount++;
+            if (follower.CurrentAttack >= 3) giantFollowerCount++;
         }
 
         Player otherPlayer = Owner.GetOtherPlayer();
 
         foreach (Follower follower in otherPlayer.BattleRow.Followers)
         {
-            if (follower.CurrentAttack >= 5) giantFollowerCount++;
+            if (follower.CurrentAttack >= 3) giantFollowerCount++;
         }
 
         return giantFollowerCount > 1;
