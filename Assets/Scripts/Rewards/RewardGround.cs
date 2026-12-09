@@ -2,7 +2,8 @@ using UnityEngine;
 
 /// <summary>
 /// The ground a reward altar stands on: the painted board of the fight just won (<see cref="View.CurrentBoardStyle"/>),
-/// so the rewards are handed out on that battlefield. Put it on a quad laid over the reward camera's view the way the
+/// so the rewards are handed out on that battlefield, or a fixed board for screens that don't follow a fight (the
+/// ritual reward mostly opens after a temple, so it stands on the Temple board). Put it on a quad laid over the reward camera's view the way the
 /// combat ground covers the combat camera's, so the board's composition (calm arena in the middle, story in the
 /// margins) lands the same way.
 ///
@@ -14,7 +15,10 @@ using UnityEngine;
 [RequireComponent(typeof(MeshRenderer))]
 public class RewardGround : MonoBehaviour
 {
-    [Tooltip("Shown when no painted board has been fought yet (or the last one has no BoardStyle).")]
+    [Tooltip("On: show the board of the fight just won. Off: always show the Fallback Board.")]
+    public bool FollowLastFight = true;
+
+    [Tooltip("Shown when Follow Last Fight is off, or when no painted board has been fought yet (or the last one has no BoardStyle).")]
     public BoardStyle FallbackBoard;
 
     MeshRenderer meshRenderer;
@@ -41,7 +45,7 @@ public class RewardGround : MonoBehaviour
         Material ground = meshRenderer.sharedMaterial;
         if (Application.isPlaying)
         {
-            BoardStyle style = View.Instance != null ? View.Instance.CurrentBoardStyle : null;
+            BoardStyle style = FollowLastFight && View.Instance != null ? View.Instance.CurrentBoardStyle : null;
             if (style == null || style.Ground == null)
                 style = FallbackBoard;
             if (style != null && style.Ground != null)
