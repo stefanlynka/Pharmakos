@@ -2,7 +2,11 @@
 
 The standard every visual change is checked against. Goal: one visual language across every screen, so the game reads as a finished, professional release.
 
-**Direction:** *Black-figure pottery in a candlelit temple.* Dark grounds, terracotta and bone accents, warm firelight, restrained gold for anything precious or interactive. The inked main-menu illustration is the tone benchmark: ancient, hand-made, slightly grim.
+**Direction:** *Oil paintings and painted pottery in a firelit sanctuary.* Art is oil paint (the card art, and the painted VFX that move in the same brush language); graphics are black- and red-figure pottery (terracotta and Kiln Black, the Greek key on UI, wave scroll and egg-and-dart on objects); light is fire in darkness (a warm pool of light on a dark surface, braziers at its edge, black beyond); gold is rare and means something precious. Ancient, hand-made, dark and grand.
+
+Tone benchmarks: the card art (painting), the brazier flame (effects), the Hunt and Archiereus boards (ground), the terracotta portrait frame (objects), the main-menu altar (stone and fire, see below).
+
+**Everything the player sees outside the game follows the same direction** (Steam capsules, library art, trailers): oil paint, firelight, the pottery palette. The older inked key art (`Images/Misc/HecatombOnlyTitle.png`) is off-direction and due to be repainted. The HECATOMB logo should exist once as a vector master that every use (store art, menu carving, splash, end cards) is made from, and must read at Steam's small capsule size (184 × 69).
 
 Status: **draft**. Values marked *(TBD)* get locked as each step lands. Locked so far: typography, buttons, plaques, interaction states.
 
