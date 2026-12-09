@@ -224,6 +224,29 @@ public static class StudioSplashBuilder
         s.FindProperty("canvasRoot").objectReferenceValue = canvasGo;
         s.FindProperty("cover").objectReferenceValue = cover;
         s.FindProperty("wordmark").objectReferenceValue = word;
+        // Sound: harp notes in D minor, one per pit in lighting order (up D F A, down G E C, up F A D), each the
+        // nearest harp sample played up or down to the note; the fire catching under each; a soft gong as it settles.
+        // Only filled in when empty, so clips picked in the inspector survive a rebuild.
+        if (s.FindProperty("pitNotes").arraySize == 0)
+        {
+            const string harp = "Assets/Resources/Audio/Instruments/Strings/Harp/KSHarp_";
+            string[] samples = { "D4", "F4", "A4", "F4", "F4", "D4", "F4", "A4", "C5" };
+            float[] semitones = { 0f, 0f, 0f, 2f, -1f, -2f, 0f, 0f, 2f };
+            SerializedProperty notes = s.FindProperty("pitNotes");
+            SerializedProperty pitches = s.FindProperty("pitNotePitch");
+            notes.arraySize = samples.Length;
+            pitches.arraySize = samples.Length;
+            for (int i = 0; i < samples.Length; i++)
+            {
+                notes.GetArrayElementAtIndex(i).objectReferenceValue =
+                    AssetDatabase.LoadAssetAtPath<AudioClip>(harp + samples[i] + "_mf.wav");
+                pitches.GetArrayElementAtIndex(i).floatValue = Mathf.Pow(2f, semitones[i] / 12f);
+            }
+            s.FindProperty("igniteClip").objectReferenceValue =
+                AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Resources/Audio/SFX/Cues/Flame.wav");
+            s.FindProperty("settleClip").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AudioClip>(
+                "Assets/Resources/Audio/Instruments/VSCO 1 Percussion/varMetal/Gong/gong_hit_pp.wav");
+        }
         s.ApplyModifiedProperties();
 
         EditorSceneManager.MarkSceneDirty(root.scene);

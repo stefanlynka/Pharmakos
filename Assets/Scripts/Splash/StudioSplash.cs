@@ -87,10 +87,32 @@ public class StudioSplash : MonoBehaviour
     [Tooltip("The flames die down to this fraction of their height as the camera tilts overhead, leaving the glowing coal beds as the logo's dots.")]
     [SerializeField] [Range(0.1f, 1f)] private float overheadFlameHeight = 0.6f;
 
+    [Header("Sound (through AudioHandler: cue voices and mixer group)")]
+    [Tooltip("One note per fire pit, in lighting order: three groups of three (up the first corridor, down the second, up the third).")]
+    [SerializeField] private AudioClip[] pitNotes;
+    [Tooltip("Playback pitch for each note (a sample played up or down to the wanted note; 1 = as recorded).")]
+    [SerializeField] private float[] pitNotePitch;
+    [SerializeField] [Range(0f, 1f)] private float noteVolume = 0.6f;
+    [Tooltip("The first note of each group of three is this much louder than the other two, so the groups are heard.")]
+    [SerializeField] [Range(1f, 2f)] private float groupAccent = 1.35f;
+    [Tooltip("The fire catching, under each pit's note.")]
+    [SerializeField] private AudioClip igniteClip;
+    [SerializeField] [Range(0f, 1f)] private float igniteVolume = 0.3f;
+    [Tooltip("Struck as the logo settles overhead.")]
+    [SerializeField] private AudioClip settleClip;
+    [SerializeField] [Range(0f, 1f)] private float settleVolume = 0.5f;
+    [Tooltip("Dip the music while the splash plays.")]
+    [SerializeField] private bool duckMusic = true;
+
     private float[] flameDistances;
     private float[] pathDistances;
     private float pathLength;
     private bool skipRequested;
+    private bool settleStruck;
+    private int litCount;
+    private AudioSource[] voices;
+    private AudioSource effects;
+    private AudioSource settleVoice;
     private Coroutine running;
 
     private void Awake()
@@ -136,6 +158,11 @@ public class StudioSplash : MonoBehaviour
     {
         IsPlaying = true;
         skipRequested = false;
+        settleStruck = false;
+        litCount = 0;
+        AudioHandler handler = Audio;
+        if (duckMusic && handler != null)
+            handler.FadeMusicOut();
         MeasurePath();
 
         sceneRoot.SetActive(true);
@@ -183,6 +210,8 @@ public class StudioSplash : MonoBehaviour
         }
 
         HideAll();
+        if (duckMusic && handler != null)
+            handler.FadeMusicIn();
         IsPlaying = false;
         running = null;
     }
@@ -239,11 +268,74 @@ public class StudioSplash : MonoBehaviour
             flames[i].Height = flameHeight;
             flames[i].Overhead = tilt;
             if (!flames[i].IsLit && t >= darkBeat && tip >= flameDistances[i] - flameLead)
+            {
                 flames[i].Ignite();
+                PlayPitSound(litCount++);
+            }
         }
 
         overheadLight.intensity = overheadLightIntensity * Mathf.SmoothStep(0f, 1f, crane);
+        if (!settleStruck && t >= craneStart + craneDuration - 0.2f)
+        {
+            settleStruck = true;
+            PlaySettle();
+        }
         wordmark.alpha = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((t - (craneStart + craneDuration - 0.2f)) / wordmarkFade));
+    }
+
+    private static AudioHandler Audio => View.Instance != null ? View.Instance.AudioHandler : null;
+
+    /// <summary>The n-th pit to light: its note (accented at the start of each group of three) and the fire catching.</summary>
+    private void PlayPitSound(int n)
+    {
+        if (!EnsureVoices())
+            return;
+        if (pitNotes != null && n < pitNotes.Length && pitNotes[n] != null)
+        {
+            // Each note gets a voice of its own, so the harp rings on instead of being cut by the next sound
+            AudioSource voice = voices[n % voices.Length];
+            voice.Stop();
+            voice.clip = pitNotes[n];
+            voice.pitch = pitNotePitch != null && n < pitNotePitch.Length ? pitNotePitch[n] : 1f;
+            voice.volume = Mathf.Clamp01(noteVolume * (n % 3 == 0 ? groupAccent : 1f));
+            voice.Play();
+        }
+        if (igniteClip != null)
+        {
+            effects.pitch = 0.92f + 0.03f * (n % 3);
+            effects.PlayOneShot(igniteClip, igniteVolume);
+        }
+    }
+
+    private void PlaySettle()
+    {
+        if (settleClip != null && EnsureVoices())
+            settleVoice.PlayOneShot(settleClip, settleVolume);
+    }
+
+    /// <summary>The splash's own audio sources (made on first use), routed like the game's cues so the sound settings
+    /// apply. False when there's no AudioHandler to take the routing from.</summary>
+    private bool EnsureVoices()
+    {
+        if (voices != null)
+            return true;
+        AudioHandler handler = Audio;
+        if (handler == null)
+            return false;
+        AudioSource Make()
+        {
+            AudioSource source = gameObject.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.spatialBlend = 0f;
+            source.outputAudioMixerGroup = handler.CuesGroup;
+            return source;
+        }
+        voices = new AudioSource[9];
+        for (int i = 0; i < voices.Length; i++)
+            voices[i] = Make();
+        effects = Make();
+        settleVoice = Make();
+        return true;
     }
 
     private void MeasurePath()
