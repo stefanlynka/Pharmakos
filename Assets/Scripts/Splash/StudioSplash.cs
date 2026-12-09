@@ -84,6 +84,8 @@ public class StudioSplash : MonoBehaviour
     [SerializeField] [Range(0.3f, 1f)] private float threadFinish = 0.8f;
     [Tooltip("The overhead light fades up during the rise so the wall tops read as the logo's strokes.")]
     [SerializeField] private float overheadLightIntensity = 400f;
+    [Tooltip("The flames die down to this fraction of their height as the camera tilts overhead, leaving the glowing coal beds as the logo's dots.")]
+    [SerializeField] [Range(0.1f, 1f)] private float overheadFlameHeight = 0.6f;
 
     private float[] flameDistances;
     private float[] pathDistances;
@@ -198,11 +200,12 @@ public class StudioSplash : MonoBehaviour
         Vector3 pos = Vector3.Lerp(walkStart, walkEnd, EaseInOut(walk));
         Quaternion rot = Quaternion.Euler(walkPitch, 0f, 0f);
         float fov = walkFov;
+        float tilt = 0f;
         if (crane > 0f)
         {
             // Front-loaded: clears the 6 m walls in the first fifth of the rise instead of staring at the far wall.
             float rise = Mathf.SmoothStep(0f, 1f, Mathf.Pow(crane, riseFrontLoad));
-            float tilt = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((crane - tiltDelay) / (1f - tiltDelay)));
+            tilt = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((crane - tiltDelay) / (1f - tiltDelay)));
             float zoom = EaseInOut(crane);
             fov = Mathf.Lerp(walkFov, overheadFov, zoom * zoom);
             float finalHeight = overheadView / (2f * Mathf.Tan(overheadFov * 0.5f * Mathf.Deg2Rad));
@@ -230,9 +233,14 @@ public class StudioSplash : MonoBehaviour
             tip = Mathf.Lerp(walkEnd.z + threadLead, pathLength, EaseInOut(Mathf.Clamp01(crane / threadFinish)));
         DrawThread(tip);
 
+        float flameHeight = Mathf.Lerp(1f, overheadFlameHeight, tilt);
         for (int i = 0; i < flames.Length; i++)
+        {
+            flames[i].Height = flameHeight;
+            flames[i].Overhead = tilt;
             if (!flames[i].IsLit && t >= darkBeat && tip >= flameDistances[i] - flameLead)
                 flames[i].Ignite();
+        }
 
         overheadLight.intensity = overheadLightIntensity * Mathf.SmoothStep(0f, 1f, crane);
         wordmark.alpha = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((t - (craneStart + craneDuration - 0.2f)) / wordmarkFade));
