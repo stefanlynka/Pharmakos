@@ -16,7 +16,7 @@ public static class RewardStageBuilder
     const string MaterialPath = Folder + "/RewardFloor.mat";
     const string StageName = "RewardStage";
 
-    static readonly string[] Areas = { "CardRewardArea", "RitualRewardArea", "StarterBundleArea", "TrinketRewardArea" };
+    static readonly string[] Areas = { "CardRewardArea", "RitualRewardArea", "StarterBundleArea", "TrinketRewardArea", "TempleArea" };
     static readonly string[] OldParts = { "Altar", "Carpets", "CarpetHolder (1)", "BackgroundFloor", "Lights" };
 
     // the altar these areas were built around is 147 units across in the big areas; the trinket area is a 1/25.6 copy
