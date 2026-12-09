@@ -2,11 +2,37 @@
 
 The standard every visual change is checked against. Goal: one visual language across every screen, so the game reads as a finished, professional release.
 
-**Direction:** *Oil paintings and painted pottery in a firelit sanctuary.* Art is oil paint (the card art, and the painted VFX that move in the same brush language); graphics are black- and red-figure pottery (terracotta and Kiln Black, the Greek key on UI, wave scroll and egg-and-dart on objects); light is fire in darkness (a warm pool of light on a dark surface, braziers at its edge, black beyond); gold is rare and means something precious. Ancient, hand-made, dark and grand.
+**Direction:** *Dark and grand: a real place, lit by fire.* Hecatomb is a card game played at an altar in an ancient sanctuary, in the dark. Making a card game 3D costs a lot; what it buys is the feeling of being somewhere real, so the world carries as much as it can and UI is kept to what must be UI. Everything is ancient and hand-made, nothing machine-precise.
 
-Tone benchmarks: the card art (painting), the brazier flame (effects), the Hunt and Archiereus boards (ground), the terracotta portrait frame (objects), the main-menu altar (stone and fire, see below).
+### Colour identity
 
-**Everything the player sees outside the game follows the same direction** (Steam capsules, library art, trailers): oil paint, firelight, the pottery palette. The older inked key art (`Images/Misc/HecatombOnlyTitle.png`) is off-direction and due to be repainted. The HECATOMB logo should exist once as a vector master that every use (store art, menu carving, splash, end cards) is made from, and must read at Steam's small capsule size (184 × 69).
+The game's colours are those of Greek **black- and red-figure pottery: Kiln Black and terracotta**, with firelight as their light. On any screen they should be the first colours a player would name. They live on the pottery objects and the UI; stone and ground stay out of the terracotta hue (umber, grey, olive, bone) so the pottery and the fire own it, and carry the identity only through what's on them (fired-clay red and black in carvings and ornament) and through the warm light falling on them.
+
+**Gold is a resource, not the look.** It marks Gold the resource and things that are precious (costs, counters, the heartstrings dial, the carved logo): rare and small. The offering colours carry their meaning only (see Palette).
+
+### The five layers
+
+Everything on screen belongs to one layer. Each layer is made one way and has one place in the value order: the pictures lead, the stage recedes. This is the combat screen's structure, and every other screen follows it.
+
+| Layer | What | Made as | Rules | Benchmarks |
+|---|---|---|---|---|
+| **Pictures** | Card art and portraits, and the painted VFX that move in the same brush language | Oil paint | The only painted images in the game, and the brightest, most saturated, most detailed things on screen (cards average ~0.47 luminance). Nothing else is a painting: no painted backdrops, no painted world surfaces (`Docs/Boards.md`: a painted back edge read as a pasted picture). VFX rules below ("Living paint, real light") | The card art; the brazier flame |
+| **Objects** | Things in the world the player reads or uses: portrait frames, resource holders, discard bowl, deck piles, ritual altars, the main-menu altar | Sculpted 3D models (Meshy), lit by the scene | Pottery (black glaze, fired terracotta) or carved stone (altars: one stone per god, `Docs/AltarKit.md`). Matte, mid value, worn and irregular; real carved relief, not flat decals. No metal (the scene has no reflections, so metal reads as mud or needs cheats that look wrong). Text that belongs to an object is carved or painted on it in its material (the HECATOMB logo cut into the menu altar, rules text on altars, DISCARD on the bowl) | The terracotta portrait frame; the ritual altars |
+| **Stage** | What the objects stand on and in: combat boards and back edges, the menu's floor, the Styx | Real geometry with surfaces from generated tiles, composed by script (`Docs/Boards.md`) | Low value, calm, one hue family per scene, fading to black at the edges and top. The board spec below applies to every stage | Hunt, Archiereus and TheGate boards; Troy's back edge |
+| **UI** | Flat graphics over the scene: buttons, plaques, popups | Pottery graphics | Terracotta = touchable, black plaque = read; Cinzel and Alegreya Sans (UI components below). Only what must be UI: anything that can live in the world does (the menu is cards dropped on an altar, counts sit on the resource holders, discard is a bowl) | Buttons and plaques |
+| **Light** | Fire in darkness | Scene lights from fires in or just outside the frame; painted fire that lights the world | One warm pool of light per scene, black beyond. Mood comes from light colour and temperature, not texture. Glow means something (ready, target, fire, a god's ritual) and nothing glows for decoration | The braziers; the combat board's pool of light |
+
+**Rules across the layers:**
+- **Value order:** pictures > objects and UI > stage. Check with the squint test: blur a greyscale capture of the full frame; the cards (or the menu cards) must still lead.
+- **Hand-made at every scale.** Edges chip, carving wanders, hollows are cut by hand. Extruded primitives and ruler-straight cuts read as computer-made (the main-menu slab prototypes, 2026-12: an extruded block with a perfect rectangular groove, gilded letters in real metal, every surface evenly lit; rejected as clean, shiny and bright).
+- **Surfaces are never stacked procedural noise.** Layered noise (flakes, pits, grime, speckle) reads mottled and amateur. Surfaces come from generated tiles; what's drawn on top is a few deliberate, clean marks.
+- **Judged in a full frame**, in game, with cards, UI and objects present. A piece that looks good alone can still fail in the frame.
+
+### Checking a screen
+
+For any screen or new visual: name the layer of every element; check each is made the way its layer is made; check the value order (squint test) and that the stage meets the board numbers; check the colour identity (black and terracotta first, gold small); check what could move from UI into the world. Audit (2026-12): Combat is the reference. Main menu: being redone (its altar is an object on a stage, made like the ritual altars and the boards). Still to check: overworld map, River Styx, rewards, shop, temple and events.
+
+**Everything the player sees outside the game follows the same layers** (Steam capsules, library art, trailers): the game's own place, fire in darkness, the pottery's black and terracotta. In-engine scenes are the natural source. The older inked key art (`Images/Misc/HecatombOnlyTitle.png`) is off-direction and due to be remade. The HECATOMB logo should exist once as a vector master that every use (store art, the carving in the menu altar, splash, end cards) is made from, and must read at Steam's small capsule size (184 × 69).
 
 Status: **draft**. Values marked *(TBD)* get locked as each step lands. Locked so far: typography, buttons, plaques, interaction states.
 
@@ -103,7 +129,7 @@ Targeting arrows are black with orange edges; the edges glow ember (emission mas
 
 ## Combat board
 
-- **Ground and lanes:** each encounter's board is painted (`Docs/Boards.md`). It follows the board spec below.
+- **Ground and lanes:** each encounter's board is composed by script from generated tiles and drawn marks (`Docs/Boards.md`). It follows the board spec below.
 
 ### Board spec: the board is the stage, not an actor
 
