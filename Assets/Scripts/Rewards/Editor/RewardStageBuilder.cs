@@ -16,8 +16,15 @@ public static class RewardStageBuilder
     const string MaterialPath = Folder + "/RewardFloor.mat";
     const string StageName = "RewardStage";
 
-    static readonly string[] Areas = { "CardRewardArea", "RitualRewardArea", "StarterBundleArea", "TrinketRewardArea", "TempleArea" };
-    static readonly string[] OldParts = { "Altar", "Carpets", "CarpetHolder (1)", "BackgroundFloor", "Lights" };
+    static readonly string[] Areas = { "CardRewardArea", "RitualRewardArea", "StarterBundleArea", "TrinketRewardArea", "TempleArea", "ShopArea" };
+    // the market's banded mat (Carpet2) sits on a carved frame (Loom) that would show without it
+    static readonly string[] OldParts = { "Altar", "Carpets", "CarpetHolder (1)", "BackgroundFloor", "Lights", "Carpet2", "Loom" };
+
+    // areas with no altar to measure: stage height (the old mat's top) and scale
+    static readonly Dictionary<string, Vector2> Fixed = new Dictionary<string, Vector2>
+    {
+        { "ShopArea", new Vector2(1.78f, 0.039f) },
+    };
 
     // the altar these areas were built around is 147 units across in the big areas; the trinket area is a 1/25.6 copy
     const float ReferenceAltarWidth = 146.9f;
@@ -77,7 +84,13 @@ public static class RewardStageBuilder
         if (stage == null)
         {
             var altar = area.Find("Altar");
-            if (altar == null || !Measure(area, altar, out float height, out float unit))
+            float height, unit;
+            if (Fixed.TryGetValue(area.name, out Vector2 f))
+            {
+                height = f.x;
+                unit = f.y;
+            }
+            else if (altar == null || !Measure(area, altar, out height, out unit))
             {
                 Debug.LogWarning("RewardStageBuilder: can't measure the altar in " + area.name + " (Use Old, then rebuild)");
                 return;
