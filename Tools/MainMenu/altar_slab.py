@@ -1,9 +1,10 @@
 """Generates the main-menu altar slab's textures: the first altar, parent of the ritual altars.
 
 Style (Docs/StyleGuide.md, "oil paintings and painted pottery in a firelit sanctuary"; altar rules in Docs/AltarKit.md):
-bone limestone, matte and weathered, soot and old libation stains; a carved border of tongues (a pottery motif; the
-Greek key belongs to the UI) with flaking fired-clay pigment and rosettes in the corners; the HECATOMB inscription cut
-as a chisel V with pointed ends and gilded; the card groove charred, with dried blood at its lip.
+bone limestone (a generated surface tile, Tools/MainMenu/gen), calm and clean; a carved border of tongues (a pottery
+motif; the Greek key belongs to the UI) with fired-clay red in its ground and rosettes in the corners; the HECATOMB
+inscription cut as a chisel V with pointed ends and gilded (real metal, lit by the slab's reflection probe); the card
+groove charred, with one pool and run of dried blood at its lip. Restraint is the rule: no stacked noise.
 
 Writes into Assets/Resources/Content/MainMenu/AltarSlab/:
   AltarSlabTop_Albedo.png / _Normal.png / _Mask.png   the top face, once across it (non-tiling)
@@ -268,10 +269,12 @@ def carve_letters():
 
 # ---------------------------------------------------------------- the border ---
 def border_fields():
-    """Returns (relief height -1..1, pigment mask, incised-line depth) for the carved border:
-    two incised lines, a band of tongues between them, rosettes in the corner squares."""
+    """Returns (relief height -1..1, red pigment, black pigment, incised-line depth) for the carved border: two
+    incised lines, a band of tongues between them painted alternately red and black (as on painted Greek mouldings),
+    and rosettes in the corner squares (red petals, black boss). The recessed ground stays stone."""
     relief = np.zeros((H, W), np.float32)
-    pigment = np.zeros((H, W), np.float32)
+    red = np.zeros((H, W), np.float32)
+    black = np.zeros((H, W), np.float32)
     lines = np.zeros((H, W), np.float32)
 
     for inset in (BAND_IN, BAND_OUT):
@@ -301,14 +304,14 @@ def border_fields():
         mine = in_band & ~corner & (dist <= inset + 1e-6)
         t = (dist - BAND_IN) / band
         length = a1 - a0
-        n = int(round(length / 1.3))
+        n = int(round(length / 0.95))
         spacing = length / n
         k = np.clip(np.floor((along - a0) / spacing), 0, n - 1)
         local = (along - a0) - (k + 0.5) * spacing                         # along-band offset from the tongue centre
         hand = (jitter - 0.5) * 0.05                                         # hand-cut irregularity
-        half = spacing * 0.40 + hand
+        half = spacing * 0.36 + hand
         # a tongue: flat at the outer line, rounded toward the inside
-        tip = 0.80
+        tip = 0.90
         cap_c = tip - half / band
         tt = np.minimum(t, cap_c)
         d_t = np.hypot(local, (t - tt) * band)
@@ -317,7 +320,10 @@ def border_fields():
         # gently domed face, crisp edge
         dome = np.sqrt(np.clip(-sdf / (half + 1e-6), 0, 1))
         relief += tongue * (0.5 + 0.35 * dome)
-        pigment = np.maximum(pigment, mine * (1 - tongue))
+        odd = (k % 2).astype(np.float32)
+        paint = smoothstep(0.0, -0.06, sdf) * mine                        # paint stops just short of the carved edge
+        red = np.maximum(red, paint * (1 - odd))
+        black = np.maximum(black, paint * odd)
 
     # rosettes in the corner squares
     for cx, cy in [(X0 + (BAND_IN + BAND_OUT) / 2, Y0 + (BAND_IN + BAND_OUT) / 2),
@@ -334,237 +340,186 @@ def border_fields():
         boss = smoothstep(0.03, -0.03, r - R * 0.26)
         sq = corner[sl].astype(np.float32)
         relief[sl] += sq * (-0.5 + petals * (0.5 + 0.3 * np.clip(1 - r / R, 0, 1)) + boss * 0.25)
-        pigment[sl] = np.maximum(pigment[sl], sq * (1 - petals) + boss * 0.8)
+        red[sl] = np.maximum(red[sl], sq * petals * (1 - boss))
+        black[sl] = np.maximum(black[sl], sq * boss)
 
-    return relief, np.clip(pigment, 0, 1), lines
+    return relief, np.clip(red, 0, 1), np.clip(black, 0, 1), lines
 
 
 # ---------------------------------------------------------------- the stone ---
+# The stone's surface is a generated limestone tile (Tools/MainMenu/gen, FLUX 2 Pro through MCP for Unity's
+# generate_image, the same route as the combat boards' generated tiles). Everything laid over it is drawn clean and
+# sparingly: a carved border, the gilded inscription, the charred groove and one pool of dried blood. No noise-built
+# grime, pits, flakes or cracks: stacked noise is what made the first version read mottled.
+GEN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "gen")
+LUM = np.array([0.2126, 0.7152, 0.0722], np.float32)
+
+
+def load_tile(name, crop=0.15):
+    """A generated tile, its outer margin cropped away (the model likes to bevel the edges) and made seamless by
+    cross-fading with a half-offset copy of itself near its own edges."""
+    img = np.asarray(Image.open(os.path.join(GEN, name)).convert("RGB"), np.float32) / 255.0
+    h, w, _ = img.shape
+    c = int(min(h, w) * crop)
+    img = img[c:h - c, c:w - c]
+    h, w, _ = img.shape
+    shifted = np.roll(np.roll(img, h // 2, 0), w // 2, 1)
+    yy = np.abs(np.arange(h, dtype=np.float32) / (h - 1) - 0.5) * 2
+    xx = np.abs(np.arange(w, dtype=np.float32) / (w - 1) - 0.5) * 2
+    t = smoothstep(0.5, 1.0, np.maximum(yy[:, None], xx[None, :]))[..., None]
+    return img * (1 - t) + shifted * t
+
+
+def sample_tile(tile, px, py, size, flip=False):
+    """Samples a seamless tile over altar coordinates, one repeat every `size` units (bilinear). `flip` turns it
+    half round, so two samples can be mixed without crossing the tooling marks."""
+    h, w, _ = tile.shape
+    if flip:
+        px, py = -px, -py
+    u = (px / size % 1.0) * w
+    v = (-py / size % 1.0) * h
+    x0 = np.floor(u).astype(np.int64); y0 = np.floor(v).astype(np.int64)
+    fx = (u - x0)[..., None]; fy = (v - y0)[..., None]
+    x1 = (x0 + 1) % w; y1 = (y0 + 1) % h
+    x0 %= w; y0 %= h
+    a = tile[y0, x0] * (1 - fx) + tile[y0, x1] * fx
+    b = tile[y1, x0] * (1 - fx) + tile[y1, x1] * fx
+    return (a * (1 - fy) + b * fy).astype(np.float32)
+
+
+def stone(tile, px, py, size, mix, bone, mean, calm=0.25):
+    """Limestone from the tile: two samples mixed through a broad field (so no repeat reads), most of the tile's
+    colour taken out and replaced by the bone tint, its contrast eased, at a set mean brightness. Returns
+    (albedo, luminance detail for the height map)."""
+    mix = np.asarray(mix, np.float32)[..., None] if np.ndim(mix) else mix
+    s = sample_tile(tile, px, py, size) * (1 - mix) + sample_tile(tile, px + 3.7, py + 1.9, size * 1.37, True) * mix
+    lum = s @ LUM
+    m = float(lum.mean())
+    detail = np.clip((lum - m) / m, -0.16, 0.16)     # outliers (the odd gouge or pit) flattened, the tooling kept
+    l = 1 + detail * (1 - calm)
+    return (bone[None, None] * (mean * l)[..., None]).astype(np.float32), detail.astype(np.float32)
+
+
+def normal_from_height(height, wrap=False):
+    hs = blur(height, 0.8)
+    if wrap:
+        dx = (np.roll(hs, -1, 1) - np.roll(hs, 1, 1)) * 0.5
+        dy = (np.roll(hs, 1, 0) - np.roll(hs, -1, 0)) * 0.5
+    else:
+        dx = np.zeros_like(hs); dy = np.zeros_like(hs)
+        dx[:, 1:-1] = (hs[:, 2:] - hs[:, :-2]) * 0.5
+        dy[1:-1, :] = (hs[:-2, :] - hs[2:, :]) * 0.5          # rows run downward, v runs upward
+    nx, ny, nz = -dx, -dy, np.ones_like(hs)
+    n = np.sqrt(nx * nx + ny * ny + nz * nz)
+    return np.stack([nx / n, ny / n, nz / n], -1) * 0.5 + 0.5
+
+
+BONE = np.array([0.98, 0.95, 0.88], np.float32)     # limestone tint; the firelight adds the warmth
+GOLD = np.array([0.95, 0.74, 0.40], np.float32)     # metal colour (the menu's reflection probe gives it light)
+CLAY = np.array([0.40, 0.155, 0.085], np.float32)   # fired-clay red in the border's ground
+KILN = np.array([0.055, 0.045, 0.040], np.float32)   # Kiln Black, the pottery's slip
+CHAR = np.array([0.045, 0.040, 0.037], np.float32)
+CLOT = np.array([0.20, 0.022, 0.022], np.float32)
+TILE = "AltarTop_LimestoneTile.png"
+
+
 def build_top():
     os.makedirs(OUT, exist_ok=True)
     gx, gy = GROOVE_CENTER
+    tile = load_tile(TILE)
+    broad = fbm(3, 3, 0.5)                                # only the broadest variation: one or two soft clouds
+    albedo, detail = stone(tile, X, Y, 13.0, smoothstep(0.35, 0.65, fbm(4, 2, 0.5)), BONE, 0.34, calm=0.45)
+    height = detail * 4.0
 
-    # warp the coordinates a little so the stone's mottling isn't grid-born
-    broad = fbm(5, 5, 0.55)
-    mid = fbm(22, 4, 0.5)
-    fine = fbm(120, 3, 0.55)
-    grain = value_noise(900) * 0.55 + value_noise(450) * 0.45
-    pits = (value_noise(1100) > 0.986).astype(np.float32)
-    pits = blur(pits, 1.0)
-    pits = np.clip(pits * 2.5, 0, 1)
+    # ---- light falloff baked in a little: the back and the far sides sink toward the dark
+    albedo *= (1 - 0.22 * smoothstep(2, 17, Y) - 0.22 * smoothstep(16, 31, np.abs(X)))[..., None]
+    albedo *= (0.93 + 0.14 * broad)[..., None]
+    # worn smoother and a touch paler where hands and offerings touched it: in front of the groove
+    worn = np.exp(-((X - gx) / 7.0) ** 2 - ((Y - (gy - 8.5)) / 4.5) ** 2)
+    albedo *= (1 + 0.10 * worn)[..., None]
 
-    height = (broad - 0.5) * 10 + (mid - 0.5) * 4 + (fine - 0.5) * 2.2 + (grain - 0.5) * 1.2 - pits * 1.6
-
-    # ---- cracks: a few, branching, out in the margins
-    crack = np.zeros((H, W), np.float32)
-    seeds = [(-27.5, -14.0, 0.6), (26.0, -15.5, 2.3), (-24.0, 13.5, -0.4), (27.5, 9.0, 3.6), (-12.5, -16.5, 1.4),
-             (14.0, 14.8, -1.9)]
-    for sx, sy, ang in seeds:
-        stack = [(sx, sy, ang, 1.0, int(rng.integers(9, 16)))]
-        while stack:
-            x, y, a, w, steps = stack.pop()
-            pts = [(x, y)]
-            for _ in range(steps):
-                a += rng.normal(0, 0.35)
-                step = rng.uniform(0.35, 0.8)
-                x += math.cos(a) * step
-                y += math.sin(a) * step
-                pts.append((x, y))
-                if w > 0.6 and rng.random() < 0.12:
-                    stack.append((x, y, a + rng.choice([-1, 1]) * rng.uniform(0.6, 1.1), w * 0.6, int(rng.integers(3, 7))))
-            incise(crack, pts, (0.05 * w + 0.02) * rng.uniform(0.8, 1.2))
-    keep = np.clip((np.abs(Y - LOGO_CENTER_Y) - 2.6) / 1.5, 0, 1)
-    keep = np.maximum(keep, smoothstep(16.5, 18.5, np.abs(X)))
-    keep *= smoothstep(1.2, 3.0, rect_sdf(gx, gy, GROOVE_RIM[0] / 2, GROOVE_RIM[1] / 2))
-    crack *= keep
-    height -= crack * 6
-
-    # ---- border
-    relief, pigment, lines = border_fields()
-    height += relief * 9
-    height -= lines * 5
-
-    # ---- inscription
-    letters = carve_letters()
-    LETTER_DEPTH = 34.0
-    # chipped arrises: the cut's edge breaks out a little here and there
-    chips = smoothstep(0.78, 0.92, value_noise(420)) * (letters > 0.02) * (letters < 0.35)
-    letters = np.clip(letters + chips * 0.12, 0, 1)
-    height -= letters * LETTER_DEPTH
-
-    # ---- wear on the slab's own edge (the rounded arris is part of this texture's outer ring)
+    # ---- the slab's own edge: the rounded arris is the outer ring of this texture, a little darker and worn
     edge_in = np.minimum(np.minimum(X - X0, X1 - X), np.minimum(Y - Y0, Y1 - Y))
-    edge_wear = smoothstep(0.7, 0.0, edge_in) * (0.5 + 0.5 * fbm(60, 3))
+    albedo *= (1 - 0.25 * smoothstep(0.5, 0.0, edge_in))[..., None]
 
-    # ================================================================ colour
-    lime_light = np.array([0.50, 0.485, 0.45])
-    lime_dark = np.array([0.33, 0.32, 0.30])
-    t = np.clip(broad * 1.1 + mid * 0.3 - 0.25, 0, 1)[..., None]
-    albedo = lime_dark * (1 - t) + lime_light * t
-    albedo *= (0.92 + 0.16 * fine)[..., None]
-    albedo *= (0.95 + 0.10 * grain)[..., None]
-    albedo *= (1 - 0.12 * pits)[..., None]
-    # faint fossil-ish flecks of limestone
-    fleck = smoothstep(0.9, 0.97, value_noise(1300)) * 0.06
-    albedo += fleck[..., None]
-
-    # grime: old soot settled over the whole top, heavier toward the back and the sides (away from the priest's hands)
-    grime = 0.25 + 0.25 * smoothstep(-6, 16, Y) + 0.2 * smoothstep(14, 30, np.abs(X))
-    grime *= 0.6 + 0.8 * fbm(10, 4, 0.6)
-    soot = np.array([0.10, 0.085, 0.075])
-    g01 = np.clip(grime * 0.55, 0, 0.75)[..., None]
-    albedo = albedo * (1 - g01) + soot * g01
-
-    # worn paler where hands and offerings touched it: in front of the groove
-    worn = np.exp(-((X - gx) / 8.0) ** 2 - ((Y - (gy - 9)) / 5.0) ** 2)
-    albedo = albedo * (1 + 0.18 * worn[..., None])
-
-    # cracks, edge wear
-    albedo *= (1 - 0.38 * smoothstep(0.0, 0.8, crack))[..., None]
-    albedo *= (1 - 0.35 * edge_wear)[..., None]
-
-    # ---- border pigment: fired clay, flaking, and grime in the recesses
-    flake = smoothstep(0.38, 0.62, fbm(90, 4, 0.6)) * (0.55 + 0.45 * value_noise(500))
-    clay = np.array([0.50, 0.22, 0.12])
-    pig = (pigment * flake * 0.85)[..., None]
+    # ---- border: a recessed band of tongues between two incised lines, fired-clay red in the ground
+    relief, red, black, lines = border_fields()
+    height += relief * 9 - lines * 5
     recess = np.clip(-relief, 0, 1)[..., None]
-    albedo = albedo * (1 - 0.35 * recess)
-    albedo = albedo * (1 - pig) + clay * pig
-    albedo *= (1 - 0.6 * lines)[..., None]
+    albedo *= 1 - 0.25 * recess
+    rub = 0.82 + 0.12 * broad                                     # painted on evenly, rubbed a little thinner here and there
+    tex = (1 + 0.15 * detail)[..., None]
+    pr = (red * rub)[..., None]
+    albedo = albedo * (1 - pr) + CLAY * tex * pr
+    pb = (black * rub)[..., None]
+    albedo = albedo * (1 - pb) + KILN * tex * pb
+    albedo *= (1 - 0.55 * lines)[..., None]
 
-    # ---- the groove: charred black inside, a soot plume round it, flames lean up the slab
+    # ---- the groove: charred inside, a tight soot halo at the rim that climbs a little up the slab (flames lean back)
     g = rect_sdf(gx, gy, GROOVE_RIM[0] / 2, GROOVE_RIM[1] / 2, 0.25)
-    soot_n = fbm(36, 4, 0.55)
-    gw = g + (soot_n - 0.5) * 2.4
-    scorch = np.exp(-np.maximum(gw, 0) / 1.1) * (0.35 + 0.7 * fbm(70, 3, 0.6))
-    scorch += np.exp(-np.maximum(g, 0) / 0.25) * 0.5
-    lick = np.exp(-np.maximum(g, 0) / 3.0) * smoothstep(0.5, 0.78, fbm(12, 3)) * smoothstep(gy, gy + 5, Y)
-    scorch = np.clip(scorch + lick * 0.55, 0, 1)
-    sc = (scorch * 0.85)[..., None]
-    albedo = albedo * (1 - sc) + np.array([0.05, 0.042, 0.036]) * sc
-
+    up = smoothstep(gy - 3, gy + 6, Y)
+    halo = np.exp(-np.maximum(g, 0) / (0.35 + 0.9 * up)) * (0.75 + 0.25 * broad)
+    sc = np.clip(halo * 0.85, 0, 0.9)[..., None]
+    albedo = albedo * (1 - sc) + CHAR * sc
     inside = smoothstep(0.06, -0.10, g)
-    ash = smoothstep(0.66, 0.86, value_noise(900) * 0.5 + value_noise(1800) * 0.5) * 0.6
-    char = np.array([0.06, 0.054, 0.05]) * (1 - ash[..., None]) + np.array([0.24, 0.22, 0.20]) * ash[..., None]
-    ins = (inside * 0.95)[..., None]
-    albedo = albedo * (1 - ins) + char * ins
+    char = CHAR[None, None] * (1 + 0.35 * np.clip(detail, -1, 1))[..., None]
+    albedo = albedo * (1 - inside[..., None]) + char * inside[..., None]
 
-    # ---- dried blood: pooled at the groove's front lip and run toward the priest's edge, soaked into the stone
-    blood = np.zeros((H, W), np.float32)
-    warp = fbm(80, 4, 0.6)
+    # ---- dried blood: soaked into the stone where it spilled over the groove's front lip. A horizontal slab
+    # pools and soaks, it doesn't drip: one stain, its edge wandering (a mid-scale warp), its inside even, the stone
+    # showing through.
     lip_y = gy - GROOVE_RIM[1] / 2
-    for cx, cy, rx, ry, a in [(0.6, lip_y - 0.55, 1.9, 0.75, 0.9), (-1.6, lip_y - 0.25, 0.9, 0.5, 0.7),
-                              (2.6, lip_y + 0.6, 0.45, 0.9, 0.5)]:
-        d = np.hypot((X - cx) / rx, (Y - cy) / ry) + (warp - 0.5) * 0.9
-        blood = np.maximum(blood, smoothstep(1.0, 0.55, d) * a)
-    # two runs down the slab toward the front edge, thinning
-    for x0_, wobble, length in [(0.9, 0.25, 9.5), (-1.3, 0.18, 5.0)]:
-        pts = []
-        x, y = x0_, lip_y - 0.6
-        for i in range(40):
-            pts.append((x, y))
-            y -= length / 40
-            x += (rng.random() - 0.5) * wobble
-        run = np.zeros((H, W), np.float32)
-        for i, (a, b) in enumerate(zip(pts[:-1], pts[1:])):
-            hw = 0.16 * (1 - i / 40) + 0.03
-            sl = bbox_slices(a[0], a[1], b[0], b[1], hw * 1.6)
-            d = seg_dist(X[sl], Y[sl], a, b)
-            run[sl] = np.maximum(run[sl], smoothstep(hw, hw * 0.4, d) * (0.85 - 0.5 * i / 40))
-        blood = np.maximum(blood, run)
-    blood *= (0.55 + 0.45 * fbm(140, 3, 0.6))
-    blood *= (1 - inside)
-    clot = np.array([0.24, 0.03, 0.03])
-    bl = np.clip(blood * 1.05, 0, 0.92)[..., None]
+    warp = fbm(28, 3, 0.5) - 0.5
+    blood = np.zeros((H, W), np.float32)
+    for cx, cy, rx, ry in [(0.3, lip_y - 0.2, 2.1, 0.6), (1.6, lip_y - 0.6, 1.0, 0.75), (-1.1, lip_y - 0.25, 1.0, 0.45),
+                           (2.3, lip_y - 1.3, 0.35, 0.3)]:
+        d = np.hypot((X - cx) / rx, (Y - cy) / ry) + warp * 0.7
+        blood = np.maximum(blood, smoothstep(1.0, 0.82, d))
+    blood *= 1 - inside
+    tide = np.clip(blood - blur(blood, 3), 0, 1) * 2              # darker where it dried at the edge
+    bl = (blood * 0.72)[..., None]
+    clot = CLOT[None, None] * (1 + 0.25 * np.clip(detail, -1, 1))[..., None] * (1 - 0.4 * np.clip(tide, 0, 1))[..., None]
     albedo = albedo * (1 - bl) + clot * bl
 
-    # ---- libation stains: wine and oil, faint, matte
-    stain = np.zeros((H, W), np.float32)
-    for cx, cy, r in [(-9.5, -6.0, 1.6), (11.0, -3.5, 1.2), (-18.5, 4.0, 2.0), (19.5, -9.5, 1.7), (7.5, 4.5, 0.8),
-                      (-6.0, -12.0, 1.0)]:
-        d = np.hypot(X - cx, (Y - cy) * 1.2) + (warp - 0.5) * r * 1.3
-        stain = np.maximum(stain, smoothstep(r * 0.85, r * 0.5, d) * 0.7)
-        stain = np.maximum(stain, smoothstep(0.05, 0.0, np.abs(d - r * 0.8)) * 0.35)   # tide mark
-    stain *= 0.5 + 0.5 * fbm(110, 3, 0.6)
-    wine = np.array([0.26, 0.12, 0.10])
-    st = (stain * 0.35)[..., None]
-    albedo = albedo * (1 - st) + wine * st
+    # ---- inscription: a chisel V-cut, gilded over its whole face, the stone arris left crisp
+    letters = carve_letters()
+    LETTER_DEPTH = 34.0
+    gild = smoothstep(0.02, 0.08, letters)
+    height = height * (1 - gild) - letters * LETTER_DEPTH     # gold leaf is smooth: no stone grain under it
+    gold = GOLD[None, None] * (0.92 + 0.08 * broad)[..., None]
+    albedo = albedo * (1 - gild[..., None]) + gold * gild[..., None]
 
-    # ---- inscription: grime in the cut, gilded with flaking gold leaf
-    cut = smoothstep(0.0, 0.25, letters)[..., None]
-    albedo = albedo * (1 - 0.35 * cut)
-    leaf_keep = value_noise(260) * 0.55 + value_noise(900) * 0.45
-    gild = smoothstep(0.03, 0.2, letters) * smoothstep(0.12, 0.2, leaf_keep)
-    gold_dark = np.array([0.52, 0.40, 0.17])
-    gold_light = np.array([0.80, 0.68, 0.40])
-    gt = smoothstep(0.2, 0.9, value_noise(180))[..., None]
-    gold = gold_dark * (1 - gt) + gold_light * gt
-    gl = gild[..., None]
-    albedo = albedo * (1 - gl) + gold * gl
-
-    # deep reads dark: occlusion down the cut, strongest on its centre line, so the letters sit in the stone
-    albedo *= (1 - 0.55 * letters ** 1.6)[..., None]
-
-    # ---- cavity: darken recesses a little so carving reads under flat light
+    # ---- cavity: recesses of the border a little darker so the carving holds under flat light
     hb = blur(height, 6)
-    cavity = np.clip((hb - height) / 10.0, 0, 1)
-    albedo *= (1 - 0.35 * cavity)[..., None]
+    cavity = np.clip((hb - height) / 10.0, 0, 1) * (1 - gild)
+    albedo *= (1 - 0.3 * cavity)[..., None]
 
-    # ================================================================ normal
-    hs = blur(height, 0.8)
-    dx = np.zeros_like(hs); dy = np.zeros_like(hs)
-    dx[:, 1:-1] = (hs[:, 2:] - hs[:, :-2]) * 0.5
-    dy[1:-1, :] = (hs[:-2, :] - hs[2:, :]) * 0.5          # rows run downward, v runs upward
-    strength = 1.0
-    nx, ny, nz = -dx * strength, -dy * strength, np.ones_like(hs)
-    n = np.sqrt(nx * nx + ny * ny + nz * nz)
-    normal = np.stack([nx / n, ny / n, nz / n], -1) * 0.5 + 0.5
+    normal = normal_from_height(height)
 
-    # ================================================================ mask
-    smooth = 0.20 + 0.10 * worn - 0.10 * scorch + 0.05 * (fine - 0.5) + 0.12 * blood * (1 - inside)
-    smooth = smooth * (1 - gild) + 0.52 * gild
-    metal = 0.22 * gild
+    smooth = 0.22 + 0.08 * worn - 0.12 * np.maximum(halo, inside) + 0.18 * blood
+    smooth = smooth * (1 - gild) + 0.62 * gild
     mask = np.zeros((H, W, 4), np.float32)
-    mask[..., 0] = metal
-    mask[..., 3] = np.clip(smooth, 0.04, 0.6)
+    mask[..., 0] = gild                                   # real metal: the probe gives it something to reflect
+    mask[..., 3] = np.clip(smooth, 0.04, 0.7)
 
     save("AltarSlabTop_Albedo.png", albedo, "RGB")
     save("AltarSlabTop_Normal.png", normal, "RGB")
     save("AltarSlabTop_Mask.png", mask, "RGBA")
-    return albedo, normal
+    return albedo, normal, mask
 
 
 def build_side():
-    """Tiling limestone for the slab's sides and mouldings (UV'd in world units by the mesh builder)."""
+    """Tiling limestone for the slab's sides and mouldings (UV'd in world units by the mesh builder): the same tile,
+    a shade darker and calmer than the top."""
     S = 1024
-    shape = (S, S)
-    broad = fbm(4, 5, 0.55, shape, True)
-    mid = fbm(16, 4, 0.5, shape, True)
-    grain = value_noise(256, shape, True) * 0.5 + value_noise(512, shape, True) * 0.5
-    pits = np.clip(blur((value_noise(400, shape, True) > 0.96).astype(np.float32), 0.8) * 2.5, 0, 1)
-    # faint bedding planes, running horizontally (v = depth down the slab)
-    v = (np.arange(S) / S)[:, None]
-    strata = 0.5 + 0.5 * np.sin((v * 6 + (broad - 0.5) * 0.6) * math.tau)
-    height = (broad - 0.5) * 8 + (mid - 0.5) * 3 + (grain - 0.5) * 1.5 - pits * 3 + strata * 1.2
-
-    lime_light = np.array([0.47, 0.455, 0.42])
-    lime_dark = np.array([0.31, 0.30, 0.28])
-    t = np.clip(broad * 1.1 + mid * 0.3 - 0.25, 0, 1)[..., None]
-    albedo = lime_dark * (1 - t) + lime_light * t
-    albedo *= (0.94 + 0.12 * grain)[..., None]
-    albedo *= (1 - 0.35 * pits)[..., None]
-    albedo *= (0.93 + 0.07 * strata)[..., None]
-    grime = (0.35 + 0.35 * fbm(8, 4, 0.6, shape, True))[..., None]
-    albedo = albedo * (1 - grime * 0.6) + np.array([0.09, 0.08, 0.07]) * grime * 0.6
-
-    hs = blur(height, 0.8)
-    dx = (np.roll(hs, -1, 1) - np.roll(hs, 1, 1)) * 0.5
-    dy = (np.roll(hs, 1, 0) - np.roll(hs, -1, 0)) * 0.5
-    nx, ny, nz = -dx, -dy, np.ones_like(hs)
-    n = np.sqrt(nx * nx + ny * ny + nz * nz)
-    normal = np.stack([nx / n, ny / n, nz / n], -1) * 0.5 + 0.5
+    tile = load_tile(TILE)
+    u = (np.arange(S, dtype=np.float32) + 0.5) / S
+    px, py = np.meshgrid(u * 5.0, -u * 5.0)
+    # sample exactly one repeat over the texture so it still tiles
+    albedo, detail = stone(tile, px, py, 5.0, 0.0, BONE * 0.97, 0.27, calm=0.35)
+    normal = normal_from_height(detail * 2.0, wrap=True)
     mask = np.zeros((S, S, 4), np.float32)
-    mask[..., 3] = 0.18 + 0.05 * (mid - 0.5)
+    mask[..., 3] = 0.2
     save("AltarSlabSide_Albedo.png", albedo, "RGB")
     save("AltarSlabSide_Normal.png", normal, "RGB")
     save("AltarSlabSide_Mask.png", mask, "RGBA")
@@ -597,7 +552,7 @@ def preview(albedo, normal):
 
 
 if __name__ == "__main__":
-    a, nrm = build_top()
+    a, nrm, _ = build_top()
     build_side()
     if "--preview" in sys.argv:
         preview(a, nrm)

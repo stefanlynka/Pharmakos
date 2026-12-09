@@ -95,8 +95,8 @@ public static class MenuSlabBuilder
         EditorUtility.SetDirty(mesh);
 
         SetUpTextures();
-        Material topMat = MakeMaterial(TopMaterialPath, "AltarSlabTop", 1f);
-        Material sideMat = MakeMaterial(SideMaterialPath, "AltarSlabSide", 1f);
+        Material topMat = MakeMaterial(TopMaterialPath, "AltarSlabTop", 1f, true);
+        Material sideMat = MakeMaterial(SideMaterialPath, "AltarSlabSide", 1f, false);
         AssetDatabase.SaveAssets();
 
         // Scene object: created once (inactive, beside the current slab); later builds only refresh its mesh/materials.
@@ -114,6 +114,8 @@ public static class MenuSlabBuilder
         var renderer = slab.GetComponent<MeshRenderer>();
         renderer.sharedMaterials = new[] { topMat, sideMat };
         EditorUtility.SetDirty(slab.gameObject);
+        BuildReflections(slab);
+        BuildInscriptionLight(slab);
         UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(area.scene);
         Debug.Log("Built " + MeshPath + " (" + vertices.Count + " vertices); groove " + rim + " deep " + depth + " floor " + floor);
     }
@@ -368,7 +370,139 @@ public static class MenuSlabBuilder
         if (changed) importer.SaveAndReimport();
     }
 
-    static Material MakeMaterial(string path, string prefix, float smoothness)
+    // ------------------------------------------------------------------ light for the gold and the inscription
+
+    const string CubemapPath = Folder + "/AltarSlabFirelight.cubemap";
+
+    /// <summary>
+    /// The menu has no ambient light or reflections, so real metal would render black. The slab carries its own
+    /// reflection probe with a painted environment (black temple, a warm band of firelight round the horizon that
+    /// flares toward the braziers at the sides, a dim warm haze overhead) so the gilded letters read as gold. The
+    /// cubemap is regenerated every build; the probe's settings are set once, then they're the inspector's.
+    /// </summary>
+    static void BuildReflections(Transform slab)
+    {
+        const int size = 128;
+        var cube = AssetDatabase.LoadAssetAtPath<Cubemap>(CubemapPath);
+        bool isNew = cube == null;
+        if (isNew) cube = new Cubemap(size, TextureFormat.RGBAHalf, true);
+        var faces = new[] { CubemapFace.PositiveX, CubemapFace.NegativeX, CubemapFace.PositiveY, CubemapFace.NegativeY,
+                            CubemapFace.PositiveZ, CubemapFace.NegativeZ };
+        var pixels = new Color[size * size];
+        foreach (var face in faces)
+        {
+            for (int y = 0; y < size; y++)
+            for (int x = 0; x < size; x++)
+            {
+                // Unity's cubemap faces store their top row first
+                float s = (x + 0.5f) / size * 2f - 1f, t = (y + 0.5f) / size * 2f - 1f;
+                Vector3 d;
+                switch (face)
+                {
+                    case CubemapFace.PositiveX: d = new Vector3(1f, -t, -s); break;
+                    case CubemapFace.NegativeX: d = new Vector3(-1f, -t, s); break;
+                    case CubemapFace.PositiveY: d = new Vector3(s, 1f, t); break;
+                    case CubemapFace.NegativeY: d = new Vector3(s, -1f, -t); break;
+                    case CubemapFace.PositiveZ: d = new Vector3(s, -t, 1f); break;
+                    default: d = new Vector3(-s, -t, -1f); break;
+                }
+                pixels[y * size + x] = Firelight(d.normalized);
+            }
+            cube.SetPixels(pixels, face);
+        }
+        cube.Apply(true);
+        if (isNew) AssetDatabase.CreateAsset(cube, CubemapPath);
+        EditorUtility.SetDirty(cube);
+
+        Transform child = slab.Find("Reflections");
+        if (child == null)
+        {
+            var go = new GameObject("Reflections", typeof(ReflectionProbe));
+            Undo.RegisterCreatedObjectUndo(go, "Build Altar Slab");
+            go.transform.SetParent(slab, false);
+            go.transform.localPosition = new Vector3(0f, 0f, TopZ);
+            var probe = go.GetComponent<ReflectionProbe>();
+            probe.mode = UnityEngine.Rendering.ReflectionProbeMode.Custom;
+            probe.size = new Vector3(70f, 10f, 44f);       // world-aligned: X across, Y up, Z away from the camera
+            probe.importance = 10;
+            probe.intensity = 1f;
+            probe.boxProjection = false;
+            child = go.transform;
+        }
+        child.GetComponent<ReflectionProbe>().customBakedTexture = cube;
+        EditorUtility.SetDirty(child.gameObject);
+    }
+
+    /// <summary>The painted environment in world directions (Y up, X across, Z away from the camera).</summary>
+    static Color Firelight(Vector3 d)
+    {
+        Vector3 fire = new Vector3(1f, 0.55f, 0.24f);
+        float band = Mathf.Exp(-Mathf.Pow((d.y - 0.12f) / 0.3f, 2f));                // just above the horizon
+        float side = Mathf.Pow(Mathf.Abs(d.x), 3f);
+        float back = Mathf.Max(0f, d.z);
+        float glow = band * (0.3f + 1.3f * side + 0.7f * back);
+        float zenith = Mathf.Pow(Mathf.Max(0f, d.y), 2f) * 0.22f;
+        float braziers = 0f;
+        foreach (float sx in new[] { -1f, 1f })
+            braziers += Mathf.Pow(Mathf.Max(0f, Vector3.Dot(d, new Vector3(sx, 0.18f, 0.4f).normalized)), 40f) * 5f;
+        float below = Mathf.Lerp(0.08f, 1f, Mathf.InverseLerp(-0.3f, 0.05f, d.y));        // the slab and the floor are dark
+        Vector3 c = new Vector3(0.012f, 0.008f, 0.005f) + fire * ((glow + zenith + braziers) * 1.5f * below);
+        return new Color(c.x, c.y, c.z, 1f);
+    }
+
+    /// <summary>
+    /// The inscription's own light, from beyond it (the far side of the slab) and above, with soft shadows. Lit from
+    /// the camera's side a V-cut reads raised (its far wall catches the light, like the top of a bevelled bar); lit
+    /// from beyond, the near wall catches it and the far edge drops into shadow, so the letters read cut. The area's
+    /// own InscriptionLight lights the Meshy slab's title from the front; Use New Altar Slab turns it off. Created
+    /// once, then it's the inspector's.
+    /// </summary>
+    static void BuildInscriptionLight(Transform slab)
+    {
+        if (slab.Find("InscriptionLight") != null) return;
+        var go = new GameObject("InscriptionLight", typeof(Light));
+        Undo.RegisterCreatedObjectUndo(go, "Build Altar Slab");
+        go.transform.SetParent(slab, false);
+        Vector3 target = new Vector3(0f, 10.35f, TopZ);
+        go.transform.localPosition = new Vector3(0f, 22f, -12f);
+        // look at the letters; -Z is up in the area, so "up" for the light is toward the camera's side (-Y)
+        go.transform.localRotation = Quaternion.LookRotation(target - go.transform.localPosition, Vector3.down);
+        var light = go.GetComponent<Light>();
+        light.type = LightType.Spot;
+        light.spotAngle = 100f;
+        light.innerSpotAngle = 55f;
+        light.range = 40f;
+        light.intensity = 120f;
+        light.color = new Color(1f, 0.78f, 0.52f);
+        light.shadows = LightShadows.Soft;
+        light.shadowBias = 0.02f;
+        light.shadowNormalBias = 0.2f;
+    }
+
+    // ------------------------------------------------------------------ swapping between the slabs
+
+    [MenuItem("Tools/Main Menu/Use New Altar Slab")]
+    public static void UseNewSlab() { UseSlab(true); }
+
+    [MenuItem("Tools/Main Menu/Use Meshy Altar Slab")]
+    public static void UseMeshySlab() { UseSlab(false); }
+
+    /// <summary>Shows one slab and hides the other, with the title light that belongs to each.</summary>
+    static void UseSlab(bool useNew)
+    {
+        var area = GameObject.Find("3DAreas/MainMenuArea");
+        if (area == null) return;
+        foreach (var name in new[] { "AltarSlab", "HecatombSlab", "InscriptionLight" })
+        {
+            Transform t = area.transform.Find(name);
+            if (t == null) continue;
+            Undo.RecordObject(t.gameObject, "Swap Altar Slab");
+            t.gameObject.SetActive(name == "AltarSlab" ? useNew : !useNew);
+        }
+        UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(area.scene);
+    }
+
+    static Material MakeMaterial(string path, string prefix, float smoothness, bool reflections)
     {
         var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
         if (mat == null)
@@ -379,7 +513,7 @@ public static class MenuSlabBuilder
             mat.SetColor("_BaseColor", Color.white);
             mat.SetFloat("_Smoothness", smoothness);
             mat.SetFloat("_BumpScale", 1f);
-            mat.SetFloat("_EnvironmentReflections", 0f);
+            mat.SetFloat("_EnvironmentReflections", reflections ? 1f : 0f);
         }
         mat.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(Folder + "/" + prefix + "_Albedo.png"));
         mat.SetTexture("_BumpMap", AssetDatabase.LoadAssetAtPath<Texture2D>(Folder + "/" + prefix + "_Normal.png"));
