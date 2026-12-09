@@ -246,6 +246,10 @@ public class View : MonoBehaviour
 
     private const string BoardStyleFolder = "Content/Boards/";
 
+    /// <summary>The painted board last shown (the fight just fought), or null when that board has no BoardStyle.
+    /// The reward screens stand their altar on it (<see cref="RewardGround"/>).</summary>
+    public BoardStyle CurrentBoardStyle { get; private set; }
+
     /// <summary>The board look for a board name (a value of backgroundNamesByDeckName): its BoardStyle when one exists,
     /// otherwise the old Images/Backgrounds/Materials pair; bosses without either fall back to Underworld.</summary>
     public void ShowBoard(string materialBaseName)
@@ -259,6 +263,7 @@ public class View : MonoBehaviour
             ShowBoard("Underworld");
             return;
         }
+        CurrentBoardStyle = style;
 
         MeshRenderer backgroundRenderer = FindChildMeshRenderer("Background");
         if (style != null)
