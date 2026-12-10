@@ -68,7 +68,7 @@ public class StatusScreenHandler : MonoBehaviour
     [CompendiumPageId] public string StyxHelpPage = "styx";
 
     [Header("Tab Colors")]
-    public Color TabColor = new Color(0.55f, 0.55f, 0.55f, 1f);
+    public Color TabColor = new Color(0.64f, 0.64f, 0.64f, 1f);
     public Color TabSelectedColor = Color.white;
 
     const float HeaderTopPadding = 6f;

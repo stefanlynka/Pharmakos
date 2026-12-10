@@ -45,7 +45,7 @@ public class DeckPileScreenHandler : MonoBehaviour
     public string EnemySubtitle = "{0} cards they might draw";
 
     [Header("Tab Colors")]
-    public Color TabColor = new Color(0.55f, 0.55f, 0.55f, 1f);
+    public Color TabColor = new Color(0.64f, 0.64f, 0.64f, 1f);
     public Color TabSelectedColor = Color.white;
 
     Player shownPlayer;

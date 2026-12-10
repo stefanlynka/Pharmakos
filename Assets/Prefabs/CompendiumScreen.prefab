@@ -2294,7 +2294,7 @@ MonoBehaviour:
   m_text: Library
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6187af34ccea5074ba89e678d8b6d220, type: 2}
-  m_sharedMaterial: {fileID: -7812985619046522512, guid: 6187af34ccea5074ba89e678d8b6d220, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 9bd23ef5766442e4cb9933aadd940015, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

@@ -805,7 +805,7 @@ MonoBehaviour:
   HelpButton: {fileID: 3316059067054972157}
   PossessionsHelpPage: status-screen
   StyxHelpPage: styx
-  TabColor: {r: 0.55, g: 0.55, b: 0.55, a: 1}
+  TabColor: {r: 0.64, g: 0.64, b: 0.64, a: 1}
   TabSelectedColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &4176852113028412971
 GameObject:

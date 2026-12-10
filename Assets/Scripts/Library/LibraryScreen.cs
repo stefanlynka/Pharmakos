@@ -102,7 +102,7 @@ public class LibraryScreen : MonoBehaviour
     public List<string> AltarOptions = new List<string> { "Major", "Minor" };
 
     [Header("Tab Colors")]
-    public Color TabColor = new Color(0.55f, 0.55f, 0.55f, 1f);
+    public Color TabColor = new Color(0.64f, 0.64f, 0.64f, 1f);
     public Color TabSelectedColor = Color.white;
 
     bool open;

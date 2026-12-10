@@ -324,6 +324,9 @@ MonoBehaviour:
   HoverScale: 1.1
   PressedScale: 0.92
   Speed: 18
+  NudgeScale: 1.12
+  NudgeDuration: 0.7
+  NudgePulses: 2
 --- !u!1 &333912657637934945
 GameObject:
   m_ObjectHideFlags: 0
@@ -597,6 +600,9 @@ MonoBehaviour:
   HoverScale: 1
   PressedScale: 0.98
   Speed: 18
+  NudgeScale: 1.12
+  NudgeDuration: 0.7
+  NudgePulses: 2
 --- !u!1 &602344431198095800
 GameObject:
   m_ObjectHideFlags: 0
@@ -735,6 +741,9 @@ MonoBehaviour:
   HoverScale: 1.1
   PressedScale: 0.92
   Speed: 18
+  NudgeScale: 1.12
+  NudgeDuration: 0.7
+  NudgePulses: 2
 --- !u!1 &730598782219385237
 GameObject:
   m_ObjectHideFlags: 0
@@ -1360,6 +1369,9 @@ MonoBehaviour:
   HoverScale: 1
   PressedScale: 0.98
   Speed: 18
+  NudgeScale: 1.12
+  NudgeDuration: 0.7
+  NudgePulses: 2
 --- !u!1 &1722102199939633279
 GameObject:
   m_ObjectHideFlags: 0
@@ -1900,6 +1912,9 @@ MonoBehaviour:
   HoverScale: 1.1
   PressedScale: 0.92
   Speed: 18
+  NudgeScale: 1.12
+  NudgeDuration: 0.7
+  NudgePulses: 2
 --- !u!1 &2272397450596656964
 GameObject:
   m_ObjectHideFlags: 0
@@ -2038,6 +2053,9 @@ MonoBehaviour:
   HoverScale: 1.1
   PressedScale: 0.92
   Speed: 18
+  NudgeScale: 1.12
+  NudgeDuration: 0.7
+  NudgePulses: 2
 --- !u!1 &2661815380711084870
 GameObject:
   m_ObjectHideFlags: 0
@@ -2215,6 +2233,9 @@ MonoBehaviour:
   HoverScale: 1.1
   PressedScale: 0.92
   Speed: 18
+  NudgeScale: 1.12
+  NudgeDuration: 0.7
+  NudgePulses: 2
 --- !u!1 &2956226950602978510
 GameObject:
   m_ObjectHideFlags: 0
@@ -2549,7 +2570,7 @@ MonoBehaviour:
   AltarOptions:
   - Major
   - Minor
-  TabColor: {r: 0.55, g: 0.55, b: 0.55, a: 1}
+  TabColor: {r: 0.64, g: 0.64, b: 0.64, a: 1}
   TabSelectedColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &4176852113028412971
 GameObject:
@@ -2836,6 +2857,9 @@ MonoBehaviour:
   HoverScale: 1.1
   PressedScale: 0.92
   Speed: 18
+  NudgeScale: 1.12
+  NudgeDuration: 0.7
+  NudgePulses: 2
 --- !u!1 &4432857605446826905
 GameObject:
   m_ObjectHideFlags: 0
@@ -3376,6 +3400,9 @@ MonoBehaviour:
   HoverScale: 1.1
   PressedScale: 0.92
   Speed: 18
+  NudgeScale: 1.12
+  NudgeDuration: 0.7
+  NudgePulses: 2
 --- !u!1 &5589648841565083550
 GameObject:
   m_ObjectHideFlags: 0
@@ -3514,6 +3541,9 @@ MonoBehaviour:
   HoverScale: 1.1
   PressedScale: 0.92
   Speed: 18
+  NudgeScale: 1.12
+  NudgeDuration: 0.7
+  NudgePulses: 2
 --- !u!1 &5813416061866674872
 GameObject:
   m_ObjectHideFlags: 0
@@ -4132,6 +4162,9 @@ MonoBehaviour:
   HoverScale: 1.04
   PressedScale: 0.97
   Speed: 18
+  NudgeScale: 1.12
+  NudgeDuration: 0.7
+  NudgePulses: 2
 --- !u!1 &6217764409958697924
 GameObject:
   m_ObjectHideFlags: 0
@@ -4309,6 +4342,9 @@ MonoBehaviour:
   HoverScale: 1
   PressedScale: 0.98
   Speed: 18
+  NudgeScale: 1.12
+  NudgeDuration: 0.7
+  NudgePulses: 2
 --- !u!1 &6266659979354624339
 GameObject:
   m_ObjectHideFlags: 0
@@ -4485,6 +4521,9 @@ MonoBehaviour:
   HoverScale: 1.1
   PressedScale: 0.92
   Speed: 18
+  NudgeScale: 1.12
+  NudgeDuration: 0.7
+  NudgePulses: 2
 --- !u!1 &6518822515249507359
 GameObject:
   m_ObjectHideFlags: 0
@@ -5135,6 +5174,9 @@ MonoBehaviour:
   HoverScale: 1.1
   PressedScale: 0.92
   Speed: 18
+  NudgeScale: 1.12
+  NudgeDuration: 0.7
+  NudgePulses: 2
 --- !u!1 &7036723607285066942
 GameObject:
   m_ObjectHideFlags: 0
@@ -5312,6 +5354,9 @@ MonoBehaviour:
   HoverScale: 1
   PressedScale: 0.98
   Speed: 18
+  NudgeScale: 1.12
+  NudgeDuration: 0.7
+  NudgePulses: 2
 --- !u!1 &7252218788592026271
 GameObject:
   m_ObjectHideFlags: 0
@@ -5523,6 +5568,9 @@ MonoBehaviour:
   HoverScale: 1
   PressedScale: 0.98
   Speed: 18
+  NudgeScale: 1.12
+  NudgeDuration: 0.7
+  NudgePulses: 2
 --- !u!1 &7323342682891224546
 GameObject:
   m_ObjectHideFlags: 0
@@ -5699,6 +5747,9 @@ MonoBehaviour:
   HoverScale: 1.1
   PressedScale: 0.92
   Speed: 18
+  NudgeScale: 1.12
+  NudgeDuration: 0.7
+  NudgePulses: 2
 --- !u!1 &8062138708948928548
 GameObject:
   m_ObjectHideFlags: 0
@@ -5910,6 +5961,9 @@ MonoBehaviour:
   HoverScale: 1
   PressedScale: 0.98
   Speed: 18
+  NudgeScale: 1.12
+  NudgeDuration: 0.7
+  NudgePulses: 2
 --- !u!1 &8285796365226759124
 GameObject:
   m_ObjectHideFlags: 0
@@ -6048,6 +6102,9 @@ MonoBehaviour:
   HoverScale: 1.1
   PressedScale: 0.92
   Speed: 18
+  NudgeScale: 1.12
+  NudgeDuration: 0.7
+  NudgePulses: 2
 --- !u!1 &8402163425036554941
 GameObject:
   m_ObjectHideFlags: 0
@@ -6116,7 +6173,7 @@ MonoBehaviour:
   m_text: Trinkets
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6187af34ccea5074ba89e678d8b6d220, type: 2}
-  m_sharedMaterial: {fileID: -7812985619046522512, guid: 6187af34ccea5074ba89e678d8b6d220, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 9bd23ef5766442e4cb9933aadd940015, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6454,6 +6511,9 @@ MonoBehaviour:
   HoverScale: 1.1
   PressedScale: 0.92
   Speed: 18
+  NudgeScale: 1.12
+  NudgeDuration: 0.7
+  NudgePulses: 2
 --- !u!1 &8593828608360671097
 GameObject:
   m_ObjectHideFlags: 0
@@ -6870,6 +6930,9 @@ MonoBehaviour:
   HoverScale: 1.1
   PressedScale: 0.92
   Speed: 18
+  NudgeScale: 1.12
+  NudgeDuration: 0.7
+  NudgePulses: 2
 --- !u!1 &8852372593891516504
 GameObject:
   m_ObjectHideFlags: 0
@@ -7047,6 +7110,9 @@ MonoBehaviour:
   HoverScale: 1
   PressedScale: 0.98
   Speed: 18
+  NudgeScale: 1.12
+  NudgeDuration: 0.7
+  NudgePulses: 2
 --- !u!1001 &868662540440289024
 PrefabInstance:
   m_ObjectHideFlags: 0
