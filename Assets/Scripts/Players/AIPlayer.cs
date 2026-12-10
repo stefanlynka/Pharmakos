@@ -637,6 +637,22 @@ public class AIPlayer : Player
         bool pickingAttacks = false;
 
         List<Card> playableCards = gameState.AI.GetPlayableCards();
+
+        // Twist of Fate is always played first, before anything else in the turn.
+        foreach (Card card in playableCards)
+        {
+            if (card is not TwistOfFate twist)
+                continue;
+
+            List<ITarget> twistTargets = twist.GetTargets();
+            if (twistTargets.Count == 0)
+                break;
+
+            ITarget twistTarget = twistTargets.Contains(gameState.AI) ? gameState.AI : twistTargets[0];
+            options.Add(new PlaySpellDecision(twist.ID, twistTarget.GetID()));
+            return new LegalMoves { Options = options, PickingAttacks = false };
+        }
+
         Dictionary<string, Follower> followersByName = new Dictionary<string, Follower>();
         Dictionary<string, Spell> spellsByName = new Dictionary<string, Spell>();
         Dictionary<string, Follower> freeFollowersByName = new Dictionary<string, Follower>();
