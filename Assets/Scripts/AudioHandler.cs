@@ -100,6 +100,8 @@ public class AudioHandler : MonoBehaviour
     [Header("Follower Death")]
     [Tooltip("A follower dying: the skull landing as the card is crushed into ash. Clip: Audio/SFX/Death/DeathStrike (Tools/Audio/build_death_sounds.py).")]
     [Range(0f, 2f)] public float DeathStrikeVolume = 0.7f;
+    [Tooltip("A ritual dropped into a new place on the ritual select screen: a stone tablet dragged a short way. Clip: Audio/SFX/Rituals/StoneDrag (Tools/Audio/build_stone_drag.py).")]
+    [Range(0f, 2f)] public float StoneDragVolume = 0.5f;
 
     [Header("Lightning")]
     [Tooltip("Thunder on every lightning strike (Lightning spell, Zeus's invocation; LightningStrikes). Board group. Clip: Audio/SFX/Thunder.")]
@@ -775,6 +777,16 @@ public class AudioHandler : MonoBehaviour
         if (deathStrikeClip == null)
             deathStrikeClip = Resources.Load<AudioClip>("Audio/SFX/Death/DeathStrike");
         PlayOneShot(deathStrikeClip, DeathStrikeVolume);
+    }
+
+    AudioClip stoneDragClip;
+
+    /// <summary>A ritual dropped into a new place on the ritual select screen.</summary>
+    public void PlayStoneDrag()
+    {
+        if (stoneDragClip == null)
+            stoneDragClip = Resources.Load<AudioClip>("Audio/SFX/Rituals/StoneDrag");
+        PlayOneShot(stoneDragClip, StoneDragVolume);
     }
 
     const int PitchedVoiceCount = 10;

@@ -19,6 +19,14 @@ public class RitualRewardHandler : MonoBehaviour
     [Tooltip("How quickly a dragged ritual catches up to the cursor.")]
     [SerializeField] float dragFollowSharpness = 25f;
 
+    [Header("Tribute")]
+    [Tooltip("On Continue, the player's rituals that were swapped out burn in tribute (the temple's fire). Seconds until the burning ritual is hidden under the flames.")]
+    [SerializeField] float tributeHideDelay = 1.1f;
+    [Tooltip("Seconds after Continue before the screen moves on, when a ritual is burning.")]
+    [SerializeField] float tributeLeaveDelay = 1.35f;
+    [Tooltip("A card is about this wide in its own units; the fire's stroke sizes are tuned for cards, so it is scaled to the ritual by this.")]
+    [SerializeField] float cardWidthForFire = 5.4f;
+
     List<Ritual> possibleRewards = new List<Ritual>();
 
     ViewRitual draggedRitual;
@@ -26,6 +34,13 @@ public class RitualRewardHandler : MonoBehaviour
     Vector3 dragGrabOffset;
     ViewRitual hoveredRitual;
     bool isContinuing;
+
+    // The player's rituals when the screen opened: any that end up outside the player's slots were given in tribute.
+    readonly List<Ritual> originalRituals = new List<Ritual>();
+    // Renderers and lights hidden by a tribute burn, shown again when the screen is next used
+    readonly List<Renderer> burnedRenderers = new List<Renderer>();
+    readonly List<Light> burnedLights = new List<Light>();
+    readonly List<GameObject> burnAnchors = new List<GameObject>();
 
     void OnDisable()
     {
@@ -53,6 +68,10 @@ public class RitualRewardHandler : MonoBehaviour
     {
         isContinuing = false;
         ResetInteraction();
+        RestoreBurned();
+        originalRituals.Clear();
+        if (topRitual != null) originalRituals.Add(topRitual);
+        if (bottomRitual != null) originalRituals.Add(bottomRitual);
 
         CurrentTopRitual.Load(topRitual, RitualPressed);
         CurrentBottomRitual.Load(bottomRitual, RitualPressed);
@@ -139,6 +158,21 @@ public class RitualRewardHandler : MonoBehaviour
 
         Controller.Instance.SetRituals(CurrentTopRitual.ViewRitual.Ritual, CurrentBottomRitual.ViewRitual.Ritual);
 
+        if (BurnTributes())
+        {
+            // Let the given-up rituals burn before moving on; nothing else on screen may be clicked meanwhile.
+            InputGuard.BlockFor(tributeLeaveDelay);
+            Sequence burnSequence = new Sequence();
+            burnSequence.Add(new Tween(Wait, 0, 1, tributeLeaveDelay));
+            burnSequence.Add(new SequenceAction(Leave));
+            burnSequence.Start();
+        }
+        else
+            Leave();
+    }
+
+    void Leave()
+    {
         Controller.Instance.OnOverworldRitualNodeRewardsComplete();
 
         Sequence moveSequence = new Sequence();
@@ -154,8 +188,90 @@ public class RitualRewardHandler : MonoBehaviour
     {
         ResetInteraction();
         DeactivateMenuSelection();
+        // Burned rituals stay hidden until the screen is next loaded: the screen may still be fading out here.
 
         gameObject.SetActive(false);
+    }
+
+    /// <summary>
+    /// Burns every ritual the player had when the screen opened that now sits outside the player's slots: the temple's
+    /// tribute fire. Returns whether anything burns.
+    /// </summary>
+    bool BurnTributes()
+    {
+        bool any = false;
+        foreach (RitualHolder holder in new[] { TopRitualReward, BottomRitualReward })
+        {
+            ViewRitual viewRitual = holder != null ? holder.ViewRitual : null;
+            if (viewRitual == null || viewRitual.Ritual == null || !originalRituals.Contains(viewRitual.Ritual))
+                continue;
+
+            BurnRitual(viewRitual);
+            any = true;
+        }
+        return any;
+    }
+
+    void BurnRitual(ViewRitual viewRitual)
+    {
+        BoxCollider box = viewRitual.GetComponent<BoxCollider>();
+        if (box == null) box = viewRitual.GetComponentInChildren<BoxCollider>();
+        if (box == null) return;
+
+        // The fire is tuned for a card's size: burn on an anchor scaled so the ritual is card-sized in its units,
+        // lying on the ritual's top face (its local -Z is up out of the altar).
+        Vector3 size = viewRitual.transform.InverseTransformVector(box.transform.TransformVector(box.size));
+        Vector3 center = viewRitual.transform.InverseTransformPoint(box.transform.TransformPoint(box.center));
+        float scale = Mathf.Max(0.01f, Mathf.Abs(size.x) / cardWidthForFire);
+
+        GameObject anchor = new GameObject("TributeBurn");
+        anchor.layer = viewRitual.gameObject.layer;
+        anchor.transform.SetParent(viewRitual.transform, false);
+        anchor.transform.localPosition = new Vector3(center.x, center.y, center.z - Mathf.Abs(size.z) * 0.5f);
+        anchor.transform.localScale = Vector3.one * scale;
+        burnAnchors.Add(anchor);
+
+        BrushStrokeFlurryVfx fire = VfxLibrary.FireBrushStrokes();
+        fire.AnchorOverride = anchor.transform;
+        fire.AreaSize = new Vector2(Mathf.Abs(size.x), Mathf.Abs(size.y)) / scale;
+        fire.Play(new VfxContext(null, viewRitual), null);
+
+        Sequence hide = new Sequence();
+        hide.Add(new Tween(Wait, 0, 1, tributeHideDelay));
+        hide.Add(new SequenceAction(() => HideRitual(viewRitual, anchor.transform)));
+        hide.Start();
+    }
+
+    // The ritual burns away under the strokes: hide everything of it but the fire itself.
+    void HideRitual(ViewRitual viewRitual, Transform fireAnchor)
+    {
+        if (viewRitual == null) return;
+
+        foreach (Renderer renderer in viewRitual.GetComponentsInChildren<Renderer>())
+        {
+            if (!renderer.enabled || (fireAnchor != null && renderer.transform.IsChildOf(fireAnchor))) continue;
+            renderer.enabled = false;
+            burnedRenderers.Add(renderer);
+        }
+        foreach (Light light in viewRitual.GetComponentsInChildren<Light>())
+        {
+            if (!light.enabled || (fireAnchor != null && light.transform.IsChildOf(fireAnchor))) continue;
+            light.enabled = false;
+            burnedLights.Add(light);
+        }
+    }
+
+    void RestoreBurned()
+    {
+        foreach (Renderer renderer in burnedRenderers)
+            if (renderer != null) renderer.enabled = true;
+        foreach (Light light in burnedLights)
+            if (light != null) light.enabled = true;
+        foreach (GameObject anchor in burnAnchors)
+            if (anchor != null) Destroy(anchor);
+        burnedRenderers.Clear();
+        burnedLights.Clear();
+        burnAnchors.Clear();
     }
 
     IEnumerable<RitualHolder> Holders()
@@ -254,6 +370,7 @@ public class RitualRewardHandler : MonoBehaviour
             ViewRitual displaced = target.ViewRitual;
             target.Receive(draggedRitual);
             dragOrigin.Receive(displaced);
+            View.Instance?.AudioHandler?.PlayStoneDrag();
         }
         else
             dragOrigin.SlideToRest();
