@@ -20,6 +20,9 @@ public class GameState
     public Action<Follower> FollowerEnters;
     public void FireFollowerDies(Follower follower) { if (FollowerDies != null) FollowerDies(follower); }
     public Action<Follower> FollowerDies;
+    // A follower left the board without dying (Aphrodite's elopement): no death triggers, but rows and auras change.
+    public void FireFollowerLeaves(Follower follower) { if (FollowerLeaves != null) FollowerLeaves(follower); }
+    public Action<Follower> FollowerLeaves;
     public void FireFollowerSacrificed(Follower follower) { if (FollowerSacrificed != null) FollowerSacrificed(follower); }
     public Action<Follower> FollowerSacrificed;
     public void FireFollowerAttacked(Follower attacker) { if (FollowerAttacked != null) FollowerAttacked(attacker); }
@@ -199,6 +202,7 @@ public class GameState
 
         FollowerEnters = null;
         FollowerDies = null;
+        FollowerLeaves = null;
         FollowerSacrificed = null;
         FollowerAttacked = null;
         SpellPlayed = null;

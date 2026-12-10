@@ -82,6 +82,7 @@ public abstract class FollowerEffect
                 // Listen to retarget when the battlerow changes
                 source.GameState.FollowerEnters += Reapply;
                 source.GameState.FollowerDies += Reapply;
+                source.GameState.FollowerLeaves += Reapply;
 
                 // Apply effect instances to neighbours
                 int sourceIndex = source.Owner.BattleRow.GetIndexOfFollower(source);
@@ -109,6 +110,7 @@ public abstract class FollowerEffect
             case EffectTarget.AllAllies:
                 source.GameState.FollowerEnters += Reapply;
                 source.GameState.FollowerDies += Reapply;
+                source.GameState.FollowerLeaves += Reapply;
 
                 foreach (Follower ally in source.Owner.BattleRow.Followers)
                 {
@@ -141,6 +143,7 @@ public abstract class FollowerEffect
             case EffectTarget.AllAllies:
                 EffectSource.GameState.FollowerEnters -= Reapply;
                 EffectSource.GameState.FollowerDies -= Reapply;
+                EffectSource.GameState.FollowerLeaves -= Reapply;
                 break;
         }
 
