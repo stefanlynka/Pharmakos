@@ -31,7 +31,7 @@ public class StarterBundleHandler : MonoBehaviour
             selectionCamera = GetComponentInChildren<Camera>(true);
 
         if (View.Instance.MenuSelectionHandler != null)
-            View.Instance.MenuSelectionHandler.Activate(selectionCamera, () => false);
+            View.Instance.MenuSelectionHandler.Activate(selectionCamera, () => false, blockAfterClick: false, showCardPopups: true);
 
 
 

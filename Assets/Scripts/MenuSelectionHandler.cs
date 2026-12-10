@@ -14,6 +14,8 @@ public class MenuSelectionHandler : MonoBehaviour
 
     Camera _selectionCamera;
     Func<bool> _blockInput;
+    bool _blockAfterClick = true;
+    bool _showCardPopups;
 
     public bool IsActive { get; private set; }
     public ViewTarget CurrentHover { get; private set; }
@@ -21,6 +23,7 @@ public class MenuSelectionHandler : MonoBehaviour
     // The card whose hover popups (keyword reminders, referenced card) are showing, and where they hang.
     ViewCard _popupCard;
     Transform _popupAnchor;
+    bool _popupIsCard;
 
     void Awake()
     {
@@ -40,11 +43,19 @@ public class MenuSelectionHandler : MonoBehaviour
 
     /// <param name="camera">Camera used for screen-point rays (e.g. altar / event camera). Falls back to Camera.main.</param>
     /// <param name="blockInput">When this returns true, clicks are ignored (e.g. during animations).</param>
-    public void Activate(Camera camera = null, Func<bool> blockInput = null)
+    /// <param name="blockAfterClick">Whether a click blocks further clicks for <see cref="InputGuard.ClickBlockDuration"/>.
+    /// Pass false on screens whose clicks only select (the starting devotion): switching quickly between options
+    /// must not drop the second click. Their Continue button still guards itself.</param>
+    /// <param name="showCardPopups">Hovering a card shows it enlarged (with its keyword reminders beside it), for screens
+    /// whose cards are too small to read (the starting devotion). Otherwise a hovered follower only gets its reminders.</param>
+    public void Activate(Camera camera = null, Func<bool> blockInput = null, bool blockAfterClick = true, bool showCardPopups = false)
     {
+        HideCardPopups();
         IsActive = true;
         _selectionCamera = camera;
         _blockInput = blockInput;
+        _blockAfterClick = blockAfterClick;
+        _showCardPopups = showCardPopups;
         enabled = true;
     }
 
@@ -54,6 +65,8 @@ public class MenuSelectionHandler : MonoBehaviour
         IsActive = false;
         _selectionCamera = null;
         _blockInput = null;
+        _blockAfterClick = true;
+        _showCardPopups = false;
         CurrentHover = null;
         enabled = false;
     }
@@ -99,12 +112,26 @@ public class MenuSelectionHandler : MonoBehaviour
             return;
 
         HideCardPopups();
-        if (hovered == null || !(hovered.Card is Follower follower) || PopupScreenHandler.Instance == null)
+        if (hovered == null || hovered.Card == null || PopupScreenHandler.Instance == null)
+            return;
+
+        Camera camera = GetSelectionCamera();
+        if (_showCardPopups)
+        {
+            _popupCard = hovered;
+            _popupAnchor = hovered.transform;
+            _popupIsCard = true;
+            PopupScreenHandler.Instance.ShowCardPopup(hovered.Card, _popupAnchor, PopupPosition.Right, PopupSlot.One, camera);
+            if (hovered.Card is Follower shownFollower)
+                PopupScreenHandler.Instance.ShowFollowerReferencedCard(shownFollower, _popupAnchor, PopupSlot.One, camera);
+            return;
+        }
+
+        if (!(hovered.Card is Follower follower))
             return;
 
         _popupCard = hovered;
         _popupAnchor = hovered.transform;
-        Camera camera = GetSelectionCamera();
         PopupScreenHandler.Instance.ShowHandKeywordReminders(follower, _popupAnchor, PopupSlot.One, camera);
         PopupScreenHandler.Instance.ShowFollowerReferencedCard(follower, _popupAnchor, PopupSlot.One, camera);
     }
@@ -116,6 +143,8 @@ public class MenuSelectionHandler : MonoBehaviour
 
         if (PopupScreenHandler.Instance != null)
         {
+            if (_popupIsCard)
+                PopupScreenHandler.Instance.HideImagePopup(PopupSlot.One);
             PopupScreenHandler.Instance.HideHandKeywordReminders(PopupSlot.One);
             if (_popupAnchor != null)
                 PopupScreenHandler.Instance.HideFollowerReferencedCard(_popupAnchor);
@@ -125,6 +154,7 @@ public class MenuSelectionHandler : MonoBehaviour
 
         _popupCard = null;
         _popupAnchor = null;
+        _popupIsCard = false;
     }
 
     void UpdateTargetUnderMouse()
@@ -163,7 +193,8 @@ public class MenuSelectionHandler : MonoBehaviour
 
         if (CurrentHover != null)
         {
-            InputGuard.BlockFor(InputGuard.ClickBlockDuration);
+            if (_blockAfterClick)
+                InputGuard.BlockFor(InputGuard.ClickBlockDuration);
             CurrentHover.OnClick?.Invoke(CurrentHover);
         }
     }

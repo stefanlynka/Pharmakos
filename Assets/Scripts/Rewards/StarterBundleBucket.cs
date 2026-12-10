@@ -38,9 +38,11 @@ public class StarterBundleBucket : MonoBehaviour
         ViewRitual.Init(starterBundle.Ritual, false);
         EnableRitualHover(cardClicked);
 
+        // The cards keep their colliders so hovering one shows it enlarged; clicking one picks this bundle.
+        ViewTarget bucketTarget = ViewTarget;
         for (int i = 0; i < 3; i++)
         {
-            CardRewards[i].Load(starterBundle.Cards[i], null, false);
+            CardRewards[i].Load(starterBundle.Cards[i], _ => cardClicked?.Invoke(bucketTarget), true);
         }
 
         PlayerEffectDescriptionData descriptionData = starterBundle.Trinket.GetDescriptionData();
