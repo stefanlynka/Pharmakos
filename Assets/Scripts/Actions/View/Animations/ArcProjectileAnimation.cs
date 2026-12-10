@@ -225,6 +225,10 @@ public class ArcProjectileAnimation : AnimationAction
         if (!arc.Sample(distance, out Vector3 position, out Vector3 tangent))
             return;
 
+        // The target can still be moving when the shot leaves (a hovered card settling back after the spell was
+        // dropped on it, a row re-spacing after a death): bend the path onto where it is now, more as the shot nears it.
+        position += TargetDrift() * DriftWeight(distance);
+
         if (strokes != null)
         {
             // Painted projectiles end at the target in a burst instead of flying through it.
@@ -253,6 +257,22 @@ public class ArcProjectileAnimation : AnimationAction
         }
     }
 
+    /// <summary>How far the target has moved since the shot was aimed.</summary>
+    Vector3 TargetDrift()
+    {
+        if (target == null || !AttackArrowPreview.TryGetTargetCenter(target, out Vector3 now))
+            return Vector3.zero;
+        return now - arc.End;
+    }
+
+    /// <summary>0 at the launch, rising to 1 at the target and staying there through it.</summary>
+    float DriftWeight(float distance)
+    {
+        if (arc.ArcLength <= 0.0001f)
+            return 1f;
+        return Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((distance - arc.LeadLength) / arc.ArcLength));
+    }
+
     void ReachTarget()
     {
         if (reached)
@@ -261,7 +281,7 @@ public class ArcProjectileAnimation : AnimationAction
         reached = true;
         if (strokes != null)
         {
-            strokes.Impact(arc.End, arc.ArriveDirection);
+            strokes.Impact(arc.End + TargetDrift(), arc.ArriveDirection);
             strokes.Release();
         }
         if (!string.IsNullOrEmpty(style?.ImpactCue))

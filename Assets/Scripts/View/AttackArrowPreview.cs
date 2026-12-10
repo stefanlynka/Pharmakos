@@ -797,6 +797,12 @@ public class AttackArrowPreview
         return null;
     }
 
+    /// <summary>Where a shot at <paramref name="target"/> aims right now: a follower's card centre, a player's portrait.</summary>
+    public static bool TryGetTargetCenter(ITarget target, out Vector3 center)
+    {
+        return TryGetTargetOccluder(target, out center, out _, out _);
+    }
+
     static bool TryGetTargetOccluder(ITarget target, out Vector3 middle, out Bounds bounds, out bool hasBounds)
     {
         middle = default;
