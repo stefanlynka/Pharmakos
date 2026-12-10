@@ -51,7 +51,7 @@
   are constants at the top of the painted section. The tongues are torn into shape by the painted fire strokes
   themselves: `Tools/VFX/build_flame_brush.py` scatters them over a seamless texture (`VFX/Fire/Textures/PaintedFlameBrush`,
   R paint, G bristle) that scrolls up through each tongue. Tongues face the camera's plane (`_Billboard` 1), so they point
-  up the screen; true verticals lean outward at the edges of the temple's downward camera. The old Flames particle system
+  up the screen; true verticals lean outward at the edges of a downward camera, so `_FollowUpright` (default 0.35) turns each tongue part of the way toward the on-screen direction of the brazier's own upright through its pivot. 1 is geometrically true but, with these steep close cameras, splays tongues near the frame edge sideways like wind-blown fire (comparison: `Claude/LHF/flames_compare_sheet.png`). The old Flames particle system
   is still built but stopped (`painted` off brings it back). DrawMesh in LateUpdate means a manual `Camera.Render()` from
   an Update-time callback misses the fire; render after LateUpdate (e.g. directly from `execute_code`).
 - `CueTestBench.CloseUp(file, camera, target, distance)` renders a close-up of a small 3D thing through a temporary copy of

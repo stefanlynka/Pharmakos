@@ -27,6 +27,7 @@ Shader "Pharmakos/PaintedFlame"
         _Erode ("Tongue breakup", Range(0, 2)) = 0.9
         _Streak ("Brush streaks", Range(0, 0.5)) = 0.2
         _Billboard ("Point up the screen (0 = stand upright in the world)", Range(0, 1)) = 1
+        _FollowUpright ("Lean with the brazier near the frame's edges (0 = straight up the screen)", Range(0, 1)) = 0.35
         _Seed ("Seed", Float) = 0
     }
 
@@ -77,6 +78,7 @@ Shader "Pharmakos/PaintedFlame"
                 half _Erode;
                 half _Streak;
                 half _Billboard;
+                half _FollowUpright;
                 float _Seed;
                 float4 _BrushScale;
                 half _Rise;
@@ -122,12 +124,25 @@ Shader "Pharmakos/PaintedFlame"
                 float scale = length(upColumn);
                 float3 objectUp = upColumn / max(scale, 1e-5);
 
-                // Facing the camera's plane, like a painting: flames point straight up the screen wherever the
-                // brazier is in the frame (true verticals lean out toward the edges of a camera looking down)
+                // Facing the camera's plane, like a painting. A camera looking down makes true verticals lean out
+                // toward the edges of the frame, so straight up the screen reads as off-angle on a brazier near an
+                // edge: _FollowUpright turns each tongue to the on-screen direction of the brazier's own upright
+                // through its pivot (the perspective projection of that line), still flat to the camera.
                 float3 camRight = UNITY_MATRIX_V[0].xyz;
                 float3 camUp = UNITY_MATRIX_V[1].xyz;
-                float3 up = normalize(lerp(objectUp, camUp, _Billboard));
-                float3 right = camRight;
+
+                float3 pivotVS = TransformWorldToView(pivotWS);
+                float3 upVS = TransformWorldToViewDir(objectUp);
+                // d/dt of (P + tU).xy / -(P + tU).z at t = 0, up to a positive factor; an orthographic camera keeps U.xy
+                float2 screenUp = unity_OrthoParams.w > 0.5 ? upVS.xy : upVS.xy * -pivotVS.z + pivotVS.xy * upVS.z;
+                float screenUpLength = length(screenUp);
+                screenUp = screenUpLength > 1e-5 ? screenUp / screenUpLength : float2(0, 1);
+                screenUp = normalize(lerp(float2(0, 1), screenUp, _FollowUpright));
+
+                float3 planeUp = camRight * screenUp.x + camUp * screenUp.y;
+                float3 planeRight = camRight * screenUp.y - camUp * screenUp.x;
+                float3 up = normalize(lerp(objectUp, planeUp, _Billboard));
+                float3 right = normalize(lerp(camRight, planeRight, _Billboard));
 
                 float3 positionWS = pivotWS + (right * input.corner.x + up * input.corner.y) * scale;
                 o.positionCS = TransformWorldToHClip(positionWS);
