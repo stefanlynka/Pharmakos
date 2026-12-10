@@ -55,7 +55,12 @@ public static class StaticEffectReminders
                 continue;
 
             if (follower.HasStaticEffect(effect) || GrantsOrHasInnate(follower, effect))
-                results.Add(GetText(effect));
+            {
+                string text = GetText(effect);
+                if (effect == StaticEffect.Frenzy)
+                    text += AttacksLeftLine(follower);
+                results.Add(text);
+            }
         }
 
         if (HasLifeSiphon(follower))
@@ -132,7 +137,7 @@ public static class StaticEffectReminders
             case StaticEffect.RangedAttacker:
                 return "<b>Archer</b>\nAttacks enemies outside melee range and takes no damage when attacking.";
             case StaticEffect.Frenzy:
-                return "<b>Frenzy</b>\nCan attack twice each turn.";
+                return "<b>Frenzy</b>\nCan attack an extra time each turn.";
             case StaticEffect.Immobile:
                 return "<b>Immobile</b>\nCannot attack.";
             case StaticEffect.LowVision:
@@ -140,6 +145,26 @@ public static class StaticEffectReminders
             default:
                 return effect.ToString();
         }
+    }
+
+    /// <summary>
+    /// For a follower on the board during its owner's turn, how many of this turn's attacks it still has
+    /// ("\n1/2 attacks left this turn."). Empty for cards in hand, the library or the compendium.
+    /// </summary>
+    static string AttacksLeftLine(Follower follower)
+    {
+        if (follower.Owner == null || follower.Owner.BattleRow == null || !follower.Owner.BattleRow.Followers.Contains(follower))
+            return string.Empty;
+        // Only on its owner's turn: the other side's followers can't attack now anyway.
+        if (!follower.Owner.IsMyTurn)
+            return string.Empty;
+
+        int perTurn = follower.GetAttacksPerTurn();
+        if (perTurn <= 0)
+            return string.Empty;
+
+        int left = follower.CanAttack() ? Math.Max(0, perTurn - follower.TimesThisAttackedThisTurn) : 0;
+        return "\n" + left + "/" + perTurn + (perTurn == 1 ? " attack" : " attacks") + " left this turn.";
     }
 
     static bool GrantsOrHasInnate(Follower follower, StaticEffect effect)
