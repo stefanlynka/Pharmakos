@@ -22,6 +22,8 @@ public class ViewCardScroller : MonoBehaviour
     public float scrollSpeed = 5f;
     // The mouse wheel only scrolls while the mouse is inside this region, in viewport space (0-1)
     public Rect ScrollRegion = new Rect(0f, 0f, 1f, 1f);
+    [Tooltip("Shrink away cards that are scrolled out of the Height window (or don't fit in it yet) instead of laying them out past it, so a grid on a surface (the Styx altar) never spills over its edges.")]
+    public bool ClipToHeight = false;
     private float currentScrollOffset = 0f;
     private float desiredScrollOffset = 0f;
     private float maxScrollOffset = 0f;
@@ -68,8 +70,21 @@ public class ViewCardScroller : MonoBehaviour
 
     void ApplyCardScale(ViewCard viewCard)
     {
-        float scale = CardScale;
+        float scale = CardScale * VisibleFraction(viewCard.transform.localPosition.y);
         viewCard.transform.localScale = new Vector3(scale, scale, 1f);
+    }
+
+    // 1 inside the Height window, falling to 0 as the card moves a row past either edge (always 1 without ClipToHeight)
+    float VisibleFraction(float y)
+    {
+        if (!ClipToHeight) return 1f;
+
+        float halfHeight = CardHeight * 0.5f;
+        float windowTop = halfHeight;
+        float windowBottom = halfHeight - Height;
+        float overshoot = Mathf.Max(0f, (y + halfHeight) - windowTop, windowBottom - (y - halfHeight));
+        float fade = Mathf.Max(0.0001f, CardHeight + CardMargin);
+        return Mathf.SmoothStep(0f, 1f, 1f - overshoot / fade);
     }
 
     public void ClearViewCards()
@@ -125,13 +140,16 @@ public class ViewCardScroller : MonoBehaviour
         if (scrollVector == 0) return;
         if (!IsMouseInScrollRegion()) return;
 
+        // Clipped grids scroll a whole row at a time, so they never come to rest with a row half shrunk away
+        float increment = ClipToHeight ? CardHeight + CardMargin : scrollIncrement;
+        float from = ClipToHeight ? desiredScrollOffset : currentScrollOffset;
         if (scrollVector < 0)
         {
-            desiredScrollOffset = currentScrollOffset + scrollIncrement;
+            desiredScrollOffset = from + increment;
         }
         else
         {
-            desiredScrollOffset = currentScrollOffset - scrollIncrement;
+            desiredScrollOffset = from - increment;
         }
 
         desiredScrollOffset = Mathf.Clamp(desiredScrollOffset, 0, maxScrollOffset);
@@ -172,12 +190,18 @@ public class ViewCardScroller : MonoBehaviour
         float numRows = Mathf.Ceil(viewCards.Count / (float)totalColumns);
         maxScrollOffset = (numRows*CardHeight + (numRows-1)*CardMargin) - Height;
         maxScrollOffset = Mathf.Max(maxScrollOffset, 0);
+        if (ClipToHeight)
+        {
+            float rowPitch = CardHeight + CardMargin;
+            maxScrollOffset = Mathf.Ceil(maxScrollOffset / rowPitch - 0.01f) * rowPitch;
+        }
 
         int col = 0;
         int row = 0;
         foreach (ViewCard viewCard in viewCards)
         {
             viewCard.transform.localPosition = new Vector3(col * (CardWidth + CardMargin), -row * (CardHeight + CardMargin) + currentScrollOffset);
+            if (ClipToHeight) ApplyCardScale(viewCard);
             if (col == totalColumns-1)
             {
                 col = 0;

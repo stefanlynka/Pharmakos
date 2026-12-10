@@ -10817,6 +10817,7 @@ MonoBehaviour:
     y: 0
     width: 1
     height: 1
+  ClipToHeight: 0
 --- !u!1 &2384395860415052796
 GameObject:
   m_ObjectHideFlags: 0

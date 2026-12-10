@@ -276,6 +276,27 @@ public class StyxHandler : MonoBehaviour
         ritualScrollOffset = 0f;
         ritualScrollTarget = 0f;
         ritualMaxScroll = LayoutGrid(ritualTransforms, RitualColumns, RitualSpacing, RitualVisibleRows, 0f);
+        ApplyRitualVisibility();
+    }
+
+    // Rows scrolled above the first row, or below the visible rows, shrink away instead of hanging off the altar
+    void ApplyRitualVisibility()
+    {
+        if (RitualVisibleRows <= 0 || RitualSpacing.y <= 0f) return;
+
+        float bottom = -(RitualVisibleRows - 1) * RitualSpacing.y;
+        for (int i = 0; i < ritualViews.Count; i++)
+        {
+            float y = ritualTransforms[i].localPosition.y;
+            float overshoot = Mathf.Max(0f, y, bottom - y);
+            float visible = Mathf.SmoothStep(0f, 1f, 1f - overshoot / RitualSpacing.y);
+
+            bool shown = visible > 0.001f;
+            if (ritualViews[i].gameObject.activeSelf != shown)
+                ritualViews[i].gameObject.SetActive(shown);
+            if (shown)
+                ritualViews[i].SetDisplayScale(Vector3.one * RitualScale * visible);
+        }
     }
 
     void UpdateRitualScroll()
@@ -293,6 +314,7 @@ public class StyxHandler : MonoBehaviour
 
         ritualScrollOffset = Mathf.MoveTowards(ritualScrollOffset, ritualScrollTarget, RitualScrollSpeed * RitualSpacing.y * Time.deltaTime);
         LayoutGrid(ritualTransforms, RitualColumns, RitualSpacing, RitualVisibleRows, ritualScrollOffset);
+        ApplyRitualVisibility();
     }
 
     void ShowTrinkets(List<Trinket> trinkets)
