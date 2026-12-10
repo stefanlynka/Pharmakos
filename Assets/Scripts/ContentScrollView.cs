@@ -134,6 +134,14 @@ public class ContentScrollView : MonoBehaviour
         public float DesiredScrollOffset;
         public float MaxScrollOffset;
 
+        // The backdrop only covers a few screens of scroll, so it travels with the camera: the carpet in whole tiles
+        // (its tiles repeat seamlessly), the lights exactly, so a long list never scrolls off the end of it.
+        public Transform Carpets;
+        public float CarpetBaseZ;
+        public float CarpetPeriod;
+        public Transform Lights;
+        public float LightsBaseZ;
+
         public readonly List<Transform> Items = new List<Transform>();
         // From each item's origin to the centre of its footprint, in container space
         public readonly List<Vector3> ItemOffsets = new List<Vector3>();
@@ -194,6 +202,7 @@ public class ContentScrollView : MonoBehaviour
         _mainSection.Container = ContentContainer;
         if (ScrollCamera != null)
             _mainSection.CameraBaseZ = ScrollCamera.transform.localPosition.z;
+        BindBackdrop(_mainSection, transform);
 
         _contentLayer = LayerMask.NameToLayer(ContentLayerName);
 
@@ -443,6 +452,8 @@ public class ContentScrollView : MonoBehaviour
             Vector3 carpetPosition = carpets.localPosition;
             carpetPosition.z = TrinketCarpetZ;
             carpets.localPosition = carpetPosition;
+            section.CarpetBaseZ = TrinketCarpetZ;
+            ApplyCameraScroll(section);
         }
 
         GameObject prefab = LoadPrefab(ref _trinketPrefab, TrinketPrefabPath);
@@ -1359,7 +1370,11 @@ public class ContentScrollView : MonoBehaviour
                 Vector3 scale = copy.transform.localScale;
                 scale.x *= SideCarpetWidthScale;
                 copy.transform.localScale = scale;
+                // The main view may be scrolled, which moves its carpet and lights: copy them from where they rest.
+                SetLocalZ(copy.transform, _mainSection.CarpetBaseZ);
             }
+            else if (copy.name == "Lights")
+                SetLocalZ(copy.transform, _mainSection.LightsBaseZ);
         }
 
         Camera sectionCamera = Instantiate(ScrollCamera, root.transform, false);
@@ -1379,7 +1394,7 @@ public class ContentScrollView : MonoBehaviour
         container.localPosition = ContentContainer.localPosition;
         container.localRotation = ContentContainer.localRotation;
 
-        return new Section
+        Section section = new Section
         {
             Root = root,
             Camera = sectionCamera,
@@ -1387,6 +1402,49 @@ public class ContentScrollView : MonoBehaviour
             CameraBaseZ = cameraPosition.z,
             BaseFieldOfView = sectionCamera.fieldOfView,
         };
+        BindBackdrop(section, root.transform);
+        return section;
+    }
+
+    static void SetLocalZ(Transform target, float z)
+    {
+        Vector3 position = target.localPosition;
+        position.z = z;
+        target.localPosition = position;
+    }
+
+    // Finds a section's Carpets and Lights (children of its area root) and the spacing of the carpet's tiles.
+    static void BindBackdrop(Section section, Transform root)
+    {
+        section.Carpets = root.Find("Carpets");
+        section.Lights = root.Find("Lights");
+        if (section.Carpets != null)
+        {
+            section.CarpetBaseZ = section.Carpets.localPosition.z;
+            section.CarpetPeriod = CarpetTileSpacing(section.Carpets, root);
+        }
+        if (section.Lights != null)
+            section.LightsBaseZ = section.Lights.localPosition.z;
+    }
+
+    // Distance between neighbouring carpet tiles along the scroll, in the area root's space; 0 if there is only one.
+    static float CarpetTileSpacing(Transform carpets, Transform root)
+    {
+        List<float> tileZs = new List<float>();
+        foreach (Renderer tile in carpets.GetComponentsInChildren<Renderer>(true))
+            tileZs.Add(root.InverseTransformPoint(tile.transform.position).z);
+        if (tileZs.Count < 2)
+            return 0f;
+
+        tileZs.Sort();
+        float spacing = float.MaxValue;
+        for (int i = 1; i < tileZs.Count; i++)
+        {
+            float gap = tileZs[i] - tileZs[i - 1];
+            if (gap > 0.01f)
+                spacing = Mathf.Min(spacing, gap);
+        }
+        return spacing == float.MaxValue ? 0f : spacing;
     }
 
     bool IsBackdrop(Transform child)
@@ -1763,6 +1821,20 @@ public class ContentScrollView : MonoBehaviour
         Vector3 localPosition = cameraTransform.localPosition;
         localPosition.z = section.CameraBaseZ - section.CurrentScrollOffset;
         cameraTransform.localPosition = localPosition;
+
+        if (section.Carpets != null && section.CarpetPeriod > 0f)
+        {
+            Vector3 carpetPosition = section.Carpets.localPosition;
+            carpetPosition.z = section.CarpetBaseZ
+                - Mathf.Floor(Mathf.Max(0f, section.CurrentScrollOffset) / section.CarpetPeriod) * section.CarpetPeriod;
+            section.Carpets.localPosition = carpetPosition;
+        }
+        if (section.Lights != null)
+        {
+            Vector3 lightsPosition = section.Lights.localPosition;
+            lightsPosition.z = section.LightsBaseZ - section.CurrentScrollOffset;
+            section.Lights.localPosition = lightsPosition;
+        }
     }
 
     static void ApplyItemScale(Transform target, float scale)
