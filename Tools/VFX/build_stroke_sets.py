@@ -7,6 +7,8 @@ keep the hand-painted bristle texture. Palette from Docs/StyleGuide.md:
     Gold   Votive Gold (#D9B45A) from fired umber to pale gold                     (Twist of Fate, gold cues)
     Sea    Scroll blue (#2E5C8A) from the abyss to foam bone: the water ramp     (floods, the Styx, Siren). The painted
            Water set itself stays as it is: it's the source every recoloured set is mapped from
+    Abyss  near-black water up to Scroll blue: the body of the Styx flood
+    Foam   Scroll blue up to foam bone: the Styx flood's crest, spray and the lace it leaves as it drains
 The fire heat sets are mapped the same way from the painted fire strokes (their luminance), for burns that change
 colour as they go (BrushStrokeFlurryVfx.HeatFolders):
     FireEmber  oxblood to deep red: the cool tips and the smoulder as a burn dies
@@ -33,6 +35,8 @@ SETS = {
     "Ink":       ((0.06, 0.05, 0.05), (0.32, 0.29, 0.26), (0.91, 0.86, 0.76)),
     "Gold":      ((0.36, 0.22, 0.07), (0.85, 0.71, 0.35), (1.00, 0.94, 0.74)),
     "Sea":       ((0.03, 0.09, 0.16), (0.18, 0.37, 0.57), (0.66, 0.77, 0.80)),
+    "Abyss":     ((0.02, 0.06, 0.13), (0.07, 0.19, 0.34), (0.30, 0.50, 0.67)),
+    "Foam":      ((0.14, 0.31, 0.46), (0.52, 0.68, 0.77), (0.90, 0.93, 0.90)),
     "FireEmber": ((0.20, 0.03, 0.02), (0.56, 0.10, 0.05), (0.84, 0.26, 0.10)),
     "FireFlame": ((0.66, 0.15, 0.04), (0.93, 0.38, 0.09), (1.00, 0.66, 0.28)),
     "FireCore":  ((0.82, 0.38, 0.08), (0.98, 0.70, 0.32), (1.00, 0.93, 0.72)),
@@ -85,6 +89,10 @@ def main():
                 t = t ** 1.25  # smoke: dark roots, ash-grey body, bone in the brightest bristle streaks
             if name == "Sea":
                 t = t ** 2.5  # the water strokes are bright all over: keep foam to the brightest streaks
+            if name == "Foam":
+                t = t ** 1.8  # Scroll blue foam: bone white only in the brightest streaks
+            if name == "Abyss":
+                t = t ** 1.2  # deep water: mostly dark, Scroll blue in the brighter streaks
             t = t ** GOD_RAMP_GAMMA.get(name, 1.0)
             rgb = gradient(t, stops)
             out = np.concatenate([rgb, im[..., 3:4]], axis=2)

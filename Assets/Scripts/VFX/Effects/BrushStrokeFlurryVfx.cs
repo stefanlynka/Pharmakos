@@ -55,6 +55,20 @@ public class BrushStrokeFlurryVfx : VfxEffect
     // Seconds after the start when a trailing front follows the first across the area (also over SweepDuration),
     // closing it off behind so the area clears in the same direction. Negative keeps the area open once crossed.
     public float SweepOutDelay = -1f;
+    // How long the trailing front takes to cross; negative uses SweepDuration
+    public float SweepOutDuration = -1f;
+    // Fraction of the area each cell's place on the sweep is moved at random (both fronts), so they arrive ragged
+    // instead of as a straight line
+    public float SweepJitter = 0f;
+    // Fraction of the area the top of the area runs ahead of the bottom on both fronts (a wave's face leaning over)
+    public float SweepLean = 0f;
+    // Strokes hold from painting in until the trailing front (SweepOutDelay) closes their cell, plus up to WipeStagger
+    // seconds, then wipe out: a body of paint that stays whole between the fronts instead of being replaced. Needs
+    // SweepOutDelay >= 0; Duration should last until the trailing front has crossed.
+    public bool HoldUntilSweepOut = false;
+    public float WipeStagger = 0f;
+    // Most strokes alive in one cell at once; 0 for no limit (the rate alone decides)
+    public int MaxStrokesPerCell = 0;
     // Distance in front of the anchor's face (towards its local -Z)
     public float Lift = 0.5f;
     // When set, the flurry is parented here instead of the ViewTarget, in this transform's local space.
@@ -62,6 +76,8 @@ public class BrushStrokeFlurryVfx : VfxEffect
 
     public float ScaleMin = 0.9f;
     public float ScaleMax = 1.3f;
+    // Extra scale along each stroke's length (the sprite's Y): above 1 draws longer, thinner streaks
+    public float LengthStretch = 1f;
     // 0 paints bottom to top in the anchor's space
     public float StrokeAngle = 0f;
     public float AngleJitter = 15f;
@@ -73,6 +89,8 @@ public class BrushStrokeFlurryVfx : VfxEffect
     // Each stroke starts at a random point in the swing so they don't move in unison.
     public float WiggleAmplitude = 0f;
     public float WiggleFrequency = 1.5f;
+    // Units per second each stroke drifts along the anchor's local XY over its lifetime (added to RiseSpeed)
+    public Vector2 DriftVelocity = Vector2.zero;
 
     // Resources path of a sound played when the effect starts; empty for silence
     public string StartSoundPath = "";
@@ -84,6 +102,8 @@ public class BrushStrokeFlurryVfx : VfxEffect
     public string SortingLayerName = "CardLayer";
     // Each new stroke gets the next order up from this, so later strokes paint over earlier ones
     public int SortingOrder = 100;
+    // Orders used before wrapping back to SortingOrder; flurries layered over each other need separate ranges
+    public int SortingRange = 1000;
 
     public float StrokeLifetime => PaintInDuration + HoldDuration + WipeOutDuration;
 
@@ -103,7 +123,7 @@ public class BrushStrokeFlurryVfx : VfxEffect
         Transform root = CreateRoot(context, out Vector2 areaCenter, out Vector2 areaSize);
         FlurryRun run = new FlurryRun(this, root, sprites, ResolveHeatSprites(), material, areaCenter, areaSize);
 
-        float totalDuration = Duration + StrokeLifetime;
+        float totalDuration = Duration + StrokeLifetime + (HoldUntilSweepOut ? WipeStagger : 0f);
         Glow?.Play(root, areaCenter, areaSize, totalDuration);
         Sequence sequence = new Sequence();
         sequence.Add(new Tween(run.Step, 0f, totalDuration, totalDuration));
@@ -208,6 +228,8 @@ public class BrushStrokeFlurryVfx : VfxEffect
         public float SpawnTime;
         public int Cell;
         public float NoiseSeed;
+        // When the stroke starts wiping out (seconds from the start); only for HoldUntilSweepOut
+        public float WipeStart;
     }
 
     private class FlurryRun
@@ -274,7 +296,12 @@ public class BrushStrokeFlurryVfx : VfxEffect
 
             float range = max - min;
             for (int i = 0; i < positions.Length; i++)
+            {
                 positions[i] = range > 0f ? (positions[i] - min) / range : 0f;
+                float height = (i / columns + 0.5f) / rows;
+                positions[i] += settings.SweepLean * (0.5f - height)
+                    + settings.SweepJitter * (UnityEngine.Random.value - 0.5f);
+            }
             return positions;
         }
 
@@ -315,12 +342,12 @@ public class BrushStrokeFlurryVfx : VfxEffect
             {
                 Stroke stroke = activeStrokes[i];
                 float age = elapsed - stroke.SpawnTime;
-                if (age >= settings.StrokeLifetime)
+                if (settings.HoldUntilSweepOut ? elapsed >= stroke.WipeStart + settings.WipeOutDuration : age >= settings.StrokeLifetime)
                 {
                     Retire(i);
                     continue;
                 }
-                stroke.Renderer.color = EvaluateStroke(stroke, age);
+                stroke.Renderer.color = EvaluateStroke(stroke, age, elapsed);
                 stroke.Renderer.transform.localPosition = stroke.StartPosition + DriftOffset(stroke, age);
             }
         }
@@ -328,14 +355,14 @@ public class BrushStrokeFlurryVfx : VfxEffect
         private Vector3 DriftOffset(Stroke stroke, float age)
         {
             float wiggle = settings.WiggleAmplitude * Mathf.Sin(stroke.WigglePhase + 2f * Mathf.PI * settings.WiggleFrequency * age);
-            return new Vector3(wiggle, settings.RiseSpeed * age, 0f);
+            return new Vector3(wiggle + settings.DriftVelocity.x * age, (settings.RiseSpeed + settings.DriftVelocity.y) * age, 0f);
         }
 
-        private Color EvaluateStroke(Stroke stroke, float age)
+        private Color EvaluateStroke(Stroke stroke, float age, float elapsed)
         {
             float reveal = settings.PaintInDuration > 0f ? BrushStroke.EaseOutCubic(age / settings.PaintInDuration) : 1f;
 
-            float wipeAge = age - settings.PaintInDuration - settings.HoldDuration;
+            float wipeAge = settings.HoldUntilSweepOut ? elapsed - stroke.WipeStart : age - settings.PaintInDuration - settings.HoldDuration;
             float erase = 0f;
             if (wipeAge > 0f)
                 erase = settings.WipeOutDuration > 0f ? BrushStroke.EaseOutCubic(wipeAge / settings.WipeOutDuration) : 1f;
@@ -361,11 +388,11 @@ public class BrushStrokeFlurryVfx : VfxEffect
             strokeTransform.localRotation = Quaternion.Euler(0f, 0f, settings.StrokeAngle + UnityEngine.Random.Range(-settings.AngleJitter, settings.AngleJitter));
             float scale = UnityEngine.Random.Range(settings.ScaleMin, settings.ScaleMax);
             float flip = settings.RandomFlipX && UnityEngine.Random.value < 0.5f ? -1f : 1f;
-            strokeTransform.localScale = new Vector3(scale * flip, scale, scale);
+            strokeTransform.localScale = new Vector3(scale * flip, scale * settings.LengthStretch, scale);
 
             Sprite[] pool = PickSprites(time, (row + 0.5f) / rows);
             strokeRenderer.sprite = pool[UnityEngine.Random.Range(0, pool.Length)];
-            strokeRenderer.sortingOrder = settings.SortingOrder + spawnCount % 1000;
+            strokeRenderer.sortingOrder = settings.SortingOrder + spawnCount % Mathf.Max(1, settings.SortingRange);
             spawnCount++;
 
             Stroke stroke = new Stroke
@@ -376,8 +403,9 @@ public class BrushStrokeFlurryVfx : VfxEffect
                 SpawnTime = time,
                 Cell = cell,
                 NoiseSeed = UnityEngine.Random.value,
+                WipeStart = CellCloseTime(cell) + UnityEngine.Random.value * settings.WipeStagger,
             };
-            strokeRenderer.color = EvaluateStroke(stroke, 0f);
+            strokeRenderer.color = EvaluateStroke(stroke, 0f, time);
             activeStrokes.Add(stroke);
             return true;
         }
@@ -402,9 +430,18 @@ public class BrushStrokeFlurryVfx : VfxEffect
 
             float sweepDuration = Mathf.Max(0.0001f, settings.SweepDuration);
             if (cellSweepPosition[cell] > time / sweepDuration) return false;
-            if (settings.SweepOutDelay >= 0f && cellSweepPosition[cell] < (time - settings.SweepOutDelay) / sweepDuration) return false;
+            if (settings.SweepOutDelay >= 0f && cellSweepPosition[cell] < (time - settings.SweepOutDelay) / SweepOutDuration) return false;
             return true;
         }
+
+        // When the trailing front closes this cell (seconds from the start); never when there's no trailing front
+        private float CellCloseTime(int cell)
+        {
+            if (cellSweepPosition == null || settings.SweepOutDelay < 0f) return float.MaxValue / 4f;
+            return settings.SweepOutDelay + Mathf.Max(0f, cellSweepPosition[cell]) * SweepOutDuration;
+        }
+
+        private float SweepOutDuration => Mathf.Max(0.0001f, settings.SweepOutDuration >= 0f ? settings.SweepOutDuration : settings.SweepDuration);
 
         private int OpenCellCount(float time)
         {
@@ -421,6 +458,7 @@ public class BrushStrokeFlurryVfx : VfxEffect
             for (int i = 0; i < strokesPerCell.Length; i++)
             {
                 if (!IsCellOpen(i, time)) continue;
+                if (settings.MaxStrokesPerCell > 0 && strokesPerCell[i] >= settings.MaxStrokesPerCell) continue;
 
                 if (strokesPerCell[i] < fewest)
                 {

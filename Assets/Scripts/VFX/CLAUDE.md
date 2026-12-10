@@ -26,7 +26,10 @@
   ritual-only god ramps Rose, Wine, Olive, Lapis, Sky, Verdigris), each living
   paint with its element's contour colour. `StrokeProjectileView.LoadMaterial` picks one from the stroke folder's last
   segment and falls back to the plain `BrushStroke`. HDR colours come out lighter than their numbers after
-  post-processing, so contours must be set very dark. Water floods keep the plain material (no contour).
+  post-processing, so contours must be set very dark. The Drown flurry keeps the plain material (no contour). The
+  contour width is in sprite UV, so it grows with the stroke: on the Styx flood's screen-sized strokes Sea's 0.035 drew
+  wide flat slate bands, so the flood has its own `BrushStrokeAbyss` / `BrushStrokeFoam` (width 0.012-0.02, strength
+  0.55-0.75) and Sea stays as the projectiles and spells use it.
 - **Stroke sets:** every set in `Resources/Images/Particles` is the `Water` strokes gradient-mapped by
   `Tools/VFX/build_stroke_sets.py` (fire sets map Fire luminance). `Water` stays as the source; `Sea` (abyss → Scroll
   blue → foam, `t**2.5` so foam stays in the brightest streaks) is what water effects use. God ramps (painted rituals
@@ -54,3 +57,13 @@
 - `CueTestBench.CloseUp(file, camera, target, distance)` renders a close-up of a small 3D thing through a temporary copy of
   a named camera (the temple's is `AltarCamera`).
 - **Lightning** (`LightningStrikes`: Smite, Lightning, Zeus Major's storm) is painted by default (`painted` on the scene component; off brings back the particle `lightningPrefab`): `PaintedBolt` cracks a jagged chain of Gold strokes from just above the top of the screen (leaning up to 12% of the screen toward the caster) down onto each target in 0.07 s, with an occasional fork and a splash of flecks, then chars away. Strokes overlap heavily (`Spacing` 0.4 of a stroke's length); at 0.85 the bolt read as a string of beads. Thunder and the main light's flash are unchanged. The old bolt started at the cast card, so a multi-target cast criss-crossed the whole row; from the sky they stay parallel.
+- **River Styx flood** (`StyxFloodVfx`, played by `StyxHandler`): five `BrushStrokeFlurryVfx` layers on the flood anchor,
+  each in its own sorting range: Body (Abyss, `HoldUntilSweepOut`: strokes stay from the front until the drain closes
+  their cell, capped per cell, so the area is solidly covered; 0.0% of the frame showing through for ~3 s), Surface (Sea
+  strokes drifting with the flow), Crest and Spray (Foam bands riding the wave's front: a short `SweepOutDelay` makes the
+  open area a moving band) and Lace (Foam on the drain's edge). Fronts are ragged and lean (`SweepJitter`, `SweepLean`);
+  strokes are stretched along their length (`LengthStretch`) so the body reads as current, not cobbles. Timing
+  (`CoveredAt`, `DrainAt`, `DrainDuration`) drives the content swap (mid-hold), the shake and the three sounds
+  (`FloodSurge` / `FloodUnder` / `FloodDrain`, `Resources/Audio/SFX/Styx`, rendered by `Tools/Audio/build_flood_sounds.py`;
+  inspector fields on `StyxHandler`). Coverage was checked by diffing frames against the pre-flood frame
+  (`Claude/VFXReview/Flood/coverage.py`).

@@ -57,8 +57,30 @@ public class StyxHandler : MonoBehaviour
     public int FloodColumns = 9;
     [Tooltip("Stroke size in coverage cells.")]
     public float FloodStrokeCells = 2f;
-    [Tooltip("Strokes kept alive on each covered cell at once; higher fills gaps as strokes paint in and wipe out.")]
-    public float FloodStrokesPerCell = 2f;
+    [Tooltip("Deep-water strokes in each coverage cell of the flood's body; higher closes the last pinholes.")]
+    public float FloodStrokesPerCell = 3f;
+    [Tooltip("Seconds the whole area stays under water before it drains.")]
+    public float FloodHold = 2.2f;
+    [Tooltip("Seconds the wave takes to cross the area, and the water to drain from it.")]
+    public float FloodSweepIn = 1f;
+    public float FloodSweepOut = 1.3f;
+    [Tooltip("Seconds after crossing when the wave breaks over the altar: the camera shakes and the surge's crash lands " +
+             "(Tools/Audio/build_flood_sounds.py FLOOD_SURGE_CRASH).")]
+    public float FloodCrashTime = 0.5f;
+    [Tooltip("Camera shake as the wave breaks over the altar: intensity, then seconds.")]
+    public float FloodShake = 0.35f;
+    public float FloodShakeDuration = 0.9f;
+
+    [Header("Flood Sounds")]
+    [Tooltip("The wave coming on and breaking, played as the player crosses.")]
+    public AudioClip FloodSurgeSound;
+    public float FloodSurgeVolume = 1.5f;
+    [Tooltip("Under water, from the crash while the altar is drowned; it fades by itself.")]
+    public AudioClip FloodUnderSound;
+    public float FloodUnderVolume = 1.4f;
+    [Tooltip("The water rushing away, played as the drain starts.")]
+    public AudioClip FloodDrainSound;
+    public float FloodDrainVolume = 1.4f;
 
     public StyxPhase Phase { get; private set; } = StyxPhase.Inactive;
 
@@ -145,15 +167,26 @@ public class StyxHandler : MonoBehaviour
 
         if (FloodAnchor != null)
         {
-            BrushStrokeFlurryVfx flood = BuildFlood();
-            bool floodDone = false;
-            flood.Play(new VfxContext(null, FloodAnchor), () => floodDone = true);
+            StyxFloodVfx flood = BuildFlood();
+            flood.Play(new VfxContext(null, FloodAnchor), null);
+            PlayFloodSound(FloodSurgeSound, FloodSurgeVolume);
+            float start = Time.time;
 
-            // The whole area is covered once the sweep has crossed it and the last strokes have painted in
-            yield return new WaitForSeconds(flood.SweepDuration + flood.PaintInDuration);
+            // The wave breaks over the altar as its crest reaches the middle
+            yield return WaitUntilFloodTime(start, FloodCrashTime);
+            if (FloodShake > 0f && StyxCamera != null)
+                ScreenShakeHandler.Shake(StyxCamera, FloodShake, FloodShakeDuration);
+            PlayFloodSound(FloodUnderSound, FloodUnderVolume);
+
+            // Swap the content halfway through the time it's all under water
+            yield return WaitUntilFloodTime(start, flood.CoveredAt + flood.HoldDuration * 0.5f);
             ShowStyxContent();
 
-            while (!floodDone) yield return null;
+            yield return WaitUntilFloodTime(start, flood.DrainAt);
+            PlayFloodSound(FloodDrainSound, FloodDrainVolume);
+
+            // Choosing can start once most of the water has gone
+            yield return WaitUntilFloodTime(start, flood.DrainAt + flood.DrainDuration * 0.85f);
         }
         else
         {
@@ -165,9 +198,27 @@ public class StyxHandler : MonoBehaviour
             StyxScreenHandler.ShowChoosing();
     }
 
-    BrushStrokeFlurryVfx BuildFlood()
+    static IEnumerator WaitUntilFloodTime(float start, float time)
     {
-        BrushStrokeFlurryVfx flood = VfxLibrary.WaterFlood();
+        while (Time.time - start < time) yield return null;
+    }
+
+    static void PlayFloodSound(AudioClip clip, float volume)
+    {
+        if (clip != null && View.Instance != null && View.Instance.AudioHandler != null)
+            View.Instance.AudioHandler.PlayOneShot(clip, volume);
+    }
+
+    StyxFloodVfx BuildFlood()
+    {
+        StyxFloodVfx flood = new StyxFloodVfx
+        {
+            HoldDuration = FloodHold,
+            SweepIn = FloodSweepIn,
+            SweepOut = FloodSweepOut,
+            StrokeCells = FloodStrokeCells,
+            BodyStrokesPerCell = Mathf.Max(1, Mathf.RoundToInt(FloodStrokesPerCell)),
+        };
         if (StyxCamera == null) return flood;
 
         Transform anchor = FloodAnchor.transform;
@@ -186,17 +237,8 @@ public class StyxHandler : MonoBehaviour
         flood.AreaCenter = new Vector2(viewCenter.x, viewCenter.y);
         flood.AreaSize = area;
 
-        float cell = area.x / Mathf.Max(1, FloodColumns);
-        flood.CoverageCellSize = new Vector2(cell, cell);
-        int cellCount = Mathf.Max(1, FloodColumns) * Mathf.Max(1, Mathf.RoundToInt(area.y / cell));
-
-        float spriteSize = GetFloodSpriteSize(flood.SpriteFolder);
-        float scale = FloodStrokeCells * cell / spriteSize;
-        flood.ScaleMin = scale * 0.8f;
-        flood.ScaleMax = scale * 1.25f;
-
-        // Enough to replace each covered cell's strokes as they expire
-        flood.PeakRate = cellCount * FloodStrokesPerCell / Mathf.Max(0.05f, flood.StrokeLifetime);
+        flood.CellSize = area.x / Mathf.Max(1, FloodColumns);
+        flood.CellScale = 1f / GetFloodSpriteSize(StyxFloodVfx.BodySet);
         return flood;
     }
 

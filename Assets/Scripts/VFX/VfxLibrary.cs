@@ -71,7 +71,8 @@ public static class VfxLibrary
     // Water brushstrokes flood the anchor's area from right to left, then drain away the same way. Strokes are short-lived
     // and keep being replaced; the flood moves because of where they're allowed to spawn. The whole area is covered from
     // about SweepDuration + PaintInDuration until SweepOutDelay.
-    // Callers covering a large area should set AreaSize, CoverageCellSize, scale and PeakRate to match it.
+    // Callers covering a large area should set AreaSize, CoverageCellSize, scale and PeakRate to match it. The Drown spell
+    // uses it; the River Styx has its own layered flood (StyxFloodVfx).
     public static BrushStrokeFlurryVfx WaterFlood()
     {
         BrushStrokeFlurryVfx flood = new BrushStrokeFlurryVfx

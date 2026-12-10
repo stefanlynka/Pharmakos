@@ -5838,6 +5838,18 @@ MonoBehaviour:
   FloodColumns: 9
   FloodStrokeCells: 2
   FloodStrokesPerCell: 3
+  FloodHold: 2.2
+  FloodSweepIn: 1
+  FloodSweepOut: 1.3
+  FloodCrashTime: 0.5
+  FloodShake: 0.35
+  FloodShakeDuration: 0.9
+  FloodSurgeSound: {fileID: 8300000, guid: 0f19e8e46a463b6499170fe363a68ae6, type: 3}
+  FloodSurgeVolume: 1.5
+  FloodUnderSound: {fileID: 8300000, guid: 7bd70efa378a03c45a1e0ab82d97c1f9, type: 3}
+  FloodUnderVolume: 1.4
+  FloodDrainSound: {fileID: 8300000, guid: 5871f37a23f85cb459f717b2b642c7dd, type: 3}
+  FloodDrainVolume: 1.4
 --- !u!1 &2039783778124362591
 GameObject:
   m_ObjectHideFlags: 0

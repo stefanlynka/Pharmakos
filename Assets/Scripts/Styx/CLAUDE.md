@@ -6,3 +6,8 @@
 - Side sections stretch their copy of the carpet (`ContentScrollView.SideCarpetWidthScale`) so the carpet's meander borders stay out of their narrow views.
 - **Styx area layout** (the reward altar, see `Assets/Scripts/Rewards/CLAUDE.md`) is scene overrides on the `StyxArea` prefab instance. **Don't run Pharmakos → Setup Styx Area**: it deletes and re-clones the decor from `CardRewardArea` and rebuilds the camera, grid and containers, undoing the altar layout.
 - Rows outside the visible window shrink away instead of hanging off the altar: the deck grid through `ViewCardScroller.ClipToHeight` (each wheel step is then exactly one row, and the scroll range is rounded up to whole rows, so it never rests on a half-shrunk row), the rituals through `StyxHandler.ApplyRitualVisibility` (hidden rows are deactivated, so their spot lights go out too).
+- **Crossing** (`StyxHandler.CrossStyxRoutine`) runs on the flood's own clock (`StyxFloodVfx` timings, see
+  `Assets/Scripts/VFX/CLAUDE.md`): surge sound at once; shake and the under-water bed at `FloodCrashTime`; the deck,
+  rituals and trinkets swap halfway through the drowned hold (nothing shows through then); the drain sound as it starts;
+  Choosing once 85% of the drain has crossed. Hold, sweep times, shake and the three sounds' clips and trims are
+  inspector fields under Flood / Flood Sounds.
