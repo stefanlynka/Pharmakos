@@ -40,19 +40,23 @@ public class PlayRandomSpellAction : GameAction
 
         if (potentialSpells.Count == 0)
         {
-            Debug.LogError("PlayRandomSpellAction: No Spells found");
+            if (!simulated) Debug.LogError("PlayRandomSpellAction: No Spells found");
+            base.Execute(simulated, false);
+            return;
         }
 
-        Spell randomSpell = potentialSpells[Owner.GameState.RNG.Next(0, potentialSpells.Count - 1)];
+        // RNG.Next's upper bound is exclusive: Count, not Count - 1, or the last spell and the last target
+        // (the enemy, for spells aimed at a player) could never come up.
+        Spell randomSpell = potentialSpells[Owner.GameState.RNG.Next(0, potentialSpells.Count)];
         randomSpell.Init(Owner);
         List<ITarget> possibleTargets = randomSpell.GetTargets();
         if (possibleTargets.Count == 0)
         {
-            randomSpell.Play(null);
+            randomSpell.PlayRecorded(null);
             base.Execute(simulated);
             return;
         }
-        ITarget randomTarget = possibleTargets[Owner.GameState.RNG.Next(0, possibleTargets.Count - 1)];
+        ITarget randomTarget = possibleTargets[Owner.GameState.RNG.Next(0, possibleTargets.Count)];
         randomSpell.PlayRecorded(randomTarget);
 
         base.Execute(simulated);

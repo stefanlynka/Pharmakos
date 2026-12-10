@@ -790,7 +790,7 @@ public class AddRandomFreeSpellToHandInstance : TriggeredFollowerEffectInstance
         amount = Mathf.Min(CardHandler.HighestSpellCost, amount);
         if (!CardHandler.SpellsByCost.ContainsKey(amount)) return;
 
-        Spell randomSpell = CardHandler.SpellsByCost[amount][EffectOwner.GameState.RNG.Next(0, CardHandler.SpellsByCost[amount].Count - 1)];
+        Spell randomSpell = CardHandler.SpellsByCost[amount][EffectOwner.GameState.RNG.Next(0, CardHandler.SpellsByCost[amount].Count)];
         if (randomSpell == null) return;
         Spell randomSpellCopy = (Spell)randomSpell.MakeBaseCopy();
 

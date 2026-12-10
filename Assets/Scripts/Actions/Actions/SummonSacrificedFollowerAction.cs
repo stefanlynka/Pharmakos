@@ -25,7 +25,7 @@ public class SummonSacrificedFollowerAction : GameAction
         List<Follower> sacrificedFollowers = Controller.Instance.SacrificedFollowers;
         if (sacrificedFollowers.Count == 0) return;
 
-        Follower followerCopy = (Follower)sacrificedFollowers[Player.GameState.RNG.Next(0, sacrificedFollowers.Count - 1)].MakeBaseCopy();
+        Follower followerCopy = (Follower)sacrificedFollowers[Player.GameState.RNG.Next(0, sacrificedFollowers.Count)].MakeBaseCopy();
         if (followerCopy == null) return;
 
         followerCopy.Init(Player);

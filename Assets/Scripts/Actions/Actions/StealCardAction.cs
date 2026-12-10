@@ -35,7 +35,7 @@ public class StealCardAction : GameAction
             return;
         }
 
-        stolenCard = Target.DeckBlueprint[Thief.GameState.RNG.Next(0, Target.DeckBlueprint.Count - 1)].MakeBaseCopy();
+        stolenCard = Target.DeckBlueprint[Thief.GameState.RNG.Next(0, Target.DeckBlueprint.Count)].MakeBaseCopy();
 
         stolenCard.Costs[OfferingType.Gold] = Mathf.Max(0, stolenCard.Costs[OfferingType.Gold]-1);
         //stolenCard.Owner = Thief;
