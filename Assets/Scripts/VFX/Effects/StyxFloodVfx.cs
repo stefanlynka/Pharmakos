@@ -35,7 +35,7 @@ public class StyxFloodVfx : VfxEffect
     public float SweepIn = 1f;
     public float SweepOut = 1.3f;
     // Seconds the whole area stays under water before the drain starts
-    public float HoldDuration = 2.2f;
+    public float HoldDuration = 0.7f;
     // Ragged, leaning fronts (fractions of the area; see BrushStrokeFlurryVfx.SweepJitter / SweepLean)
     public float Jitter = 0.12f;
     public float Lean = 0.1f;

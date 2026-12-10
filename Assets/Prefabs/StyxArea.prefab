@@ -5838,7 +5838,7 @@ MonoBehaviour:
   FloodColumns: 9
   FloodStrokeCells: 2
   FloodStrokesPerCell: 3
-  FloodHold: 2.2
+  FloodHold: 0.7
   FloodSweepIn: 1
   FloodSweepOut: 1.3
   FloodCrashTime: 0.5

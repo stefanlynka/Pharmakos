@@ -59,7 +59,7 @@
 - **Lightning** (`LightningStrikes`: Smite, Lightning, Zeus Major's storm) is painted by default (`painted` on the scene component; off brings back the particle `lightningPrefab`): `PaintedBolt` cracks a jagged chain of Gold strokes from just above the top of the screen (leaning up to 12% of the screen toward the caster) down onto each target in 0.07 s, with an occasional fork and a splash of flecks, then chars away. Strokes overlap heavily (`Spacing` 0.4 of a stroke's length); at 0.85 the bolt read as a string of beads. Thunder and the main light's flash are unchanged. The old bolt started at the cast card, so a multi-target cast criss-crossed the whole row; from the sky they stay parallel.
 - **River Styx flood** (`StyxFloodVfx`, played by `StyxHandler`): five `BrushStrokeFlurryVfx` layers on the flood anchor,
   each in its own sorting range: Body (Abyss, `HoldUntilSweepOut`: strokes stay from the front until the drain closes
-  their cell, capped per cell, so the area is solidly covered; 0.0% of the frame showing through for ~3 s), Surface (Sea
+  their cell, capped per cell, so the area is solidly covered; 0.0% of the frame showing through for ~1.5 s with `FloodHold` 0.7, which is the hold plus ~0.8 s of ragged fronts), Surface (Sea
   strokes drifting with the flow), Crest and Spray (Foam bands riding the wave's front: a short `SweepOutDelay` makes the
   open area a moving band) and Lace (Foam on the drain's edge). Fronts are ragged and lean (`SweepJitter`, `SweepLean`);
   strokes are stretched along their length (`LengthStretch`) so the body reads as current, not cobbles. Timing

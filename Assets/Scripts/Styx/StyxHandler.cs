@@ -59,8 +59,8 @@ public class StyxHandler : MonoBehaviour
     public float FloodStrokeCells = 2f;
     [Tooltip("Deep-water strokes in each coverage cell of the flood's body; higher closes the last pinholes.")]
     public float FloodStrokesPerCell = 3f;
-    [Tooltip("Seconds the whole area stays under water before it drains.")]
-    public float FloodHold = 2.2f;
+    [Tooltip("Seconds from the wave's last strokes landing to the drain starting. The ragged fronts add about 0.8 s, so the area reads fully drowned for about this + 0.8 s (0.7 gives ~1.5 s).")]
+    public float FloodHold = 0.7f;
     [Tooltip("Seconds the wave takes to cross the area, and the water to drain from it.")]
     public float FloodSweepIn = 1f;
     public float FloodSweepOut = 1.3f;

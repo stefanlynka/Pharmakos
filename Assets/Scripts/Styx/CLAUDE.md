@@ -10,4 +10,5 @@
   `Assets/Scripts/VFX/CLAUDE.md`): surge sound at once; shake and the under-water bed at `FloodCrashTime`; the deck,
   rituals and trinkets swap halfway through the drowned hold (nothing shows through then); the drain sound as it starts;
   Choosing once 85% of the drain has crossed. Hold, sweep times, shake and the three sounds' clips and trims are
-  inspector fields under Flood / Flood Sounds.
+  inspector fields under Flood / Flood Sounds. `FloodUnder` is rendered to fit the default timing (crash to drain,
+  `FLOOD_UNDER_SECONDS` in `Tools/Audio/build_flood_sounds.py`): re-render it if the hold or sweep times change much.
