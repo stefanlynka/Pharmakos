@@ -161,6 +161,11 @@ public class CreateOfferingAnimation : AnimationAction
 		}
 
         soundEffects.Start();
+
+        // A spell's Scroll is a side note to the cast: let what the spell does next (Panic's attack, a summon)
+        // start while it flies. The count still ticks up when it lands.
+        if (offeringType == OfferingType.Scroll)
+            Complete();
     }
 
     // private void TweenProgress(float progress)
