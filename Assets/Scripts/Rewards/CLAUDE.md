@@ -35,27 +35,25 @@ The altar stays the same; each screen's place is built round it: its band, its l
 it and a sound bed (`AreaAmbience`, see `Assets/Scripts/Audio/CLAUDE.md`). Decision log with the alternatives tried:
 `Claude/AreaIdentity/DecisionLog.md`.
 
-**Props must be low.** Every area camera looks steeply down with a 60-degree lens and the altar fills the middle, so
-props stand at the frame edges, where tall things splay outward and read as toppling (tall burners, a tropaion and a
-hekataion were all tried and dropped). Squat or flat objects (bowls, a shield lying down, a dish) read well. Place
-them by casting from the area's camera at the screen point you want onto `RewardGround`'s plane (the shop's floor is
-tilted 8.5 degrees), and size them in the area's altar units: the areas are built at very different scales (the ritual
-reward's altar is 16.8x the temple's). Meshy props share the reward altar's material setup, but a bowl facing the main
-spot needs a darker tint or the grading saturates it.
+**Atmosphere over props.** A place reads through its light source and a layer of ambient motion across the visible
+floor, not through single small props: one small object per screen looked lost (2026-12-11: a wool basket, a supper
+dish and fallen arms were dropped). Tall things at the frame edge splay outward under these steep, wide cameras.
+Layers are `AmbientStrokes` boxes laid over the floor the camera sees (cast the viewport corners onto `RewardGround`'s
+plane), sized in the area's altar units (areas are built at very different scales: k = altar scale / 2.25). Keep a
+layer low: rising strokes come toward the camera and read as scratches; anything above the altar top can cover cards.
+Tinted stroke materials are copies of `BrushStrokeFoam` with a `_Color` (Incense, Fog, Smoke, Ember).
 
-- **Temple + ritual reward = a sanctuary** (`TempleArea/Sanctuary`, `RitualRewardArea/Sanctuary`): laurel band
-  (`Tools/Altar/laurel_band.py`), two low burners of coals (`MeshyImports/TempleBurner`: emission map cut from the
-  texture's ember pixels, tint 0.25/0.185/0.155, `EmberLight` 0.9 with a `TorchFlickerLight`, toggled after changing
-  the intensity because it captures its base in `OnEnable`).
-- **Market = the Fates' stall** (`ShopArea/Stall`): guilloche band (`Tools/Altar/guilloche_band.py`, two threads
-  twisting, the heartstrings), a black-glaze basket of the Fates' wool in the top-left corner (`MeshyImports/FatesBasket`,
-  tint lightened to 0.72/0.64/0.57 so the wool reads cream). No lamp: a moving light would move on the cards.
-- **Starting devotion = Hecate's crossroads** (`StarterBundleArea/PlaceProps`): keeps the key band (Hecate is the
-  key-bearer); Hecate's supper, a dish of cakes, eggs and a lit lamp in the left margin (`MeshyImports/HecateSupper`,
-  flame lit by an emission map, tint 0.42/0.36/0.33). `LampLight` is only 9: at 40 it turned the dish and floor red.
-- **Card + trinket rewards = the fight's aftermath** (`CardRewardArea/PlaceProps`, `TrinketRewardArea/PlaceProps`):
-  key band; fallen arms (shield face up, crested helmet, broken spear; `MeshyImports/FallenArms`) at the left edge.
-- Edit-mode renders differ from play: the grading saturates warm props and lights, so judge colour in play mode.
+- **Temple + ritual reward = a sanctuary:** laurel band; the area's own two braziers (`Lights/LeftTorch`,
+  `RightTorch`: brazier, fire and light together) moved into frame either side of the altar, so the light visibly
+  comes from fire on screen; `Incense`: a faint gold haze low on the floor (Gold sprites). The ritual reward's haze is
+  half as strong: at the same opacity its larger frame showed smears.
+- **Market:** guilloche band only. Its altar fills the frame, so floor layers barely show (gold motes were tried:
+  confetti when they rose, invisible when capped under the altar top). Open.
+- **Starting devotion = Hecate's crossroads:** key band (Hecate is the key-bearer); `Atmosphere/InkLayer`, a cold
+  ground fog over the whole floor.
+- **Card + trinket rewards = the fight's aftermath:** key band; `Atmosphere`: drifting brown battle smoke (Ink sprites)
+  and small embers rising (FireEmber, HDR tint); the side fires turned down to 0.8 and warmer, the fires dying.
+- Edit-mode renders differ from play: particles and strokes only run in play, and the grading saturates warm props.
 
 The **River Styx landing** (`3DAreas/StyxArea/StyxLanding`, scene objects):
 - **Wave band:** the Styx altar's `AltarKeyBand.BandMaterial` is `RewardAltar_WaveBand.mat` (texture from
