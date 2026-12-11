@@ -71,6 +71,24 @@ public class MenuSelectionHandler : MonoBehaviour
         enabled = false;
     }
 
+    /// <summary>
+    /// Deactivates only while still working for <paramref name="camera"/>: a screen tidying up (on disable, or in a
+    /// delayed cleanup) must not switch off the selection the next screen has already started.
+    /// </summary>
+    public void DeactivateFor(Camera camera)
+    {
+        if (!IsActive) return;
+        if (camera != null && _selectionCamera != null && _selectionCamera != camera) return;
+        Deactivate();
+    }
+
+    /// <summary>Deactivates if the selection camera is inside <paramref name="area"/> (a 3D area being switched off).</summary>
+    public void DeactivateIfCameraIn(Transform area)
+    {
+        if (IsActive && _selectionCamera != null && area != null && _selectionCamera.transform.IsChildOf(area))
+            Deactivate();
+    }
+
     void Update()
     {
         if (!IsActive) return;

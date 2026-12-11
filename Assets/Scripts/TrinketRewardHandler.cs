@@ -65,7 +65,7 @@ public class TrinketRewardHandler : MonoBehaviour
 
         menuSelectionActive = false;
         if (View.Instance != null && View.Instance.MenuSelectionHandler != null)
-            View.Instance.MenuSelectionHandler.Deactivate();
+            View.Instance.MenuSelectionHandler.DeactivateFor(GetRewardCamera());
     }
 
     Camera GetRewardCamera()

@@ -49,6 +49,9 @@ public class Controller : MonoBehaviour
 
     private ScreenName CurrentScreen = ScreenName.Blank;
 
+    /// <summary>The screen the run is on, seen through the Status overlay to the place it opened over.</summary>
+    public ScreenName PlaceScreen => CurrentScreen == ScreenName.Status ? _screenBeforeStatus : CurrentScreen;
+
     public List<Follower> SacrificedFollowers = new List<Follower>();
 
     /// <summary>Tracks cards/rituals/trinkets removed during the current run for the River Styx node.</summary>
@@ -574,19 +577,19 @@ public class Controller : MonoBehaviour
     void TearDownOverworldEncounter()
     {
         if (ShopHandler == null)
-            ShopHandler = FindObjectOfType<ShopHandler>();
+            ShopHandler = FindObjectOfType<ShopHandler>(true);
 
         if (ShopHandler != null && ShopHandler.gameObject.activeInHierarchy)
             ShopHandler.EndShop();
 
         if (TempleHandler == null)
-            TempleHandler = FindObjectOfType<TempleHandler>();
+            TempleHandler = FindObjectOfType<TempleHandler>(true);
 
         if (TempleHandler != null && TempleHandler.gameObject.activeInHierarchy)
             TempleHandler.EndTemple();
 
         if (EventHandler == null)
-            EventHandler = FindObjectOfType<EventHandler>();
+            EventHandler = FindObjectOfType<EventHandler>(true);
 
         if (EventHandler != null)
             EventHandler.CleanupEventPresentation();
@@ -671,7 +674,7 @@ public class Controller : MonoBehaviour
             ProgressionHandler.RegisterEventEncounter();
             if (EventHandler == null)
             {
-                EventHandler = FindObjectOfType<EventHandler>();
+                EventHandler = FindObjectOfType<EventHandler>(true);
             }
 
             if (EventHandler != null)
@@ -720,7 +723,7 @@ public class Controller : MonoBehaviour
     private void BeginTempleEncounter(bool scriptedTutorial = false)
     {
         if (TempleHandler == null)
-            TempleHandler = FindObjectOfType<TempleHandler>();
+            TempleHandler = FindObjectOfType<TempleHandler>(true);
 
         if (TempleHandler == null)
         {
@@ -773,7 +776,7 @@ public class Controller : MonoBehaviour
     private void BeginShopEncounter(bool scriptedTutorial = false)
     {
         if (ShopHandler == null)
-            ShopHandler = FindObjectOfType<ShopHandler>();
+            ShopHandler = FindObjectOfType<ShopHandler>(true);
 
         if (ShopHandler == null)
         {

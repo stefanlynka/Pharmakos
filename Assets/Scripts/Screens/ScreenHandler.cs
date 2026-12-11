@@ -11,6 +11,29 @@ public class ScreenHandler : MonoBehaviour
 
     public Screen CurrentScreen = null;
 
+    [Header("3D places")]
+    [Tooltip("Screens that show a 3D area of their own: the child of 3DAreas holding the screen's Camera. The area is " +
+        "switched on when one of its screens is entered and off once none of them is in use (shown, or the place the " +
+        "run is on under Pause / Options / Status / the deck viewer), so its lights, colliders and handler never reach " +
+        "other screens.")]
+    [SerializeField] List<ScreenName> placeScreens = new List<ScreenName>
+    {
+        ScreenName.StarterBundle,
+        ScreenName.StyxTrinketSelect,
+        ScreenName.Event,
+        ScreenName.Temple,
+        ScreenName.RitualRewards,
+        ScreenName.Shop,
+        ScreenName.Styx,
+        ScreenName.CardGainRewards,
+        ScreenName.TrinketRewardScreen,
+        ScreenName.TrinketUnlock,
+    };
+
+    // Each place area and the screens that use it; filled on first use.
+    readonly Dictionary<GameObject, List<Screen>> placeAreas = new Dictionary<GameObject, List<Screen>>();
+    bool placeAreasFound;
+
     void Awake()
     {
         AwakeSetup();
@@ -107,6 +130,8 @@ public class ScreenHandler : MonoBehaviour
         if (TryGetScreen(name, out Screen screen))
         {
             if (hideOthers) HideAll(hideOthersInstant);
+            // Before Enter, so the screen's camera and its handler's code run on an active area.
+            ActivatePlaceArea(screen);
             screen.Enter(instant);
             CurrentScreen = screen;
         }
@@ -175,6 +200,90 @@ public class ScreenHandler : MonoBehaviour
         }
 
         return Camera.main;
+    }
+
+    // After every screen's and handler's Update, so a screen entered this frame (and the place the run moved to) counts.
+    void LateUpdate()
+    {
+        SwitchOffUnusedPlaceAreas();
+    }
+
+    /// <summary>
+    /// Switches off every 3D place area that no screen is using. Areas are only switched on by entering one of their
+    /// screens (<see cref="ShowScreen"/>) or by their own handlers, as before.
+    /// </summary>
+    void SwitchOffUnusedPlaceAreas()
+    {
+        FindPlaceAreas();
+        if (placeAreas.Count == 0) return;
+
+        bool hasPlace = Controller.Instance != null;
+        ScreenName place = hasPlace ? Controller.Instance.PlaceScreen : ScreenName.Blank;
+
+        foreach (KeyValuePair<GameObject, List<Screen>> pair in placeAreas)
+        {
+            GameObject area = pair.Key;
+            if (area == null || !area.activeSelf) continue;
+            if (IsPlaceAreaInUse(pair.Value, hasPlace, place)) continue;
+
+            // A click handler still aimed through this area's camera would fall back to another camera and click there.
+            if (MenuSelectionHandler.Instance != null)
+                MenuSelectionHandler.Instance.DeactivateIfCameraIn(area.transform);
+            area.SetActive(false);
+        }
+    }
+
+    static bool IsPlaceAreaInUse(List<Screen> screens, bool hasPlace, ScreenName place)
+    {
+        foreach (Screen screen in screens)
+        {
+            if (screen == null) continue;
+            // Shown, or the place under an overlay that hid it (Pause, Options, deck viewer, Status).
+            if (screen.IsActive || (hasPlace && screen.Name == place))
+                return true;
+        }
+        return false;
+    }
+
+    void ActivatePlaceArea(Screen screen)
+    {
+        FindPlaceAreas();
+        foreach (KeyValuePair<GameObject, List<Screen>> pair in placeAreas)
+        {
+            if (pair.Key != null && !pair.Key.activeSelf && pair.Value.Contains(screen))
+                pair.Key.SetActive(true);
+        }
+    }
+
+    /// <summary>
+    /// A place screen's area is the child of a scene root (3DAreas) that holds the screen's Camera. Areas holding a
+    /// Screen themselves (the overworld) are left alone: switching them off would take the screen with them.
+    /// </summary>
+    void FindPlaceAreas()
+    {
+        if (placeAreasFound) return;
+        placeAreasFound = true;
+
+        foreach (Screen screen in Screens)
+        {
+            if (screen == null || screen.Camera == null || !placeScreens.Contains(screen.Name)) continue;
+
+            Transform area = screen.Camera.transform;
+            while (area.parent != null && area.parent.parent != null)
+                area = area.parent;
+            if (area.parent == null || area.GetComponentInChildren<Screen>(true) != null)
+            {
+                Debug.LogWarning("ScreenHandler: " + screen.Name + "'s camera is not inside a 3D area of its own; its area is not switched on and off.");
+                continue;
+            }
+
+            if (!placeAreas.TryGetValue(area.gameObject, out List<Screen> areaScreens))
+            {
+                areaScreens = new List<Screen>();
+                placeAreas.Add(area.gameObject, areaScreens);
+            }
+            areaScreens.Add(screen);
+        }
     }
 }
 

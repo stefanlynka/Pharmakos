@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Numerics;
 using UnityEngine;
 
 public class CardGainRewardHandler : MonoBehaviour
@@ -9,6 +8,8 @@ public class CardGainRewardHandler : MonoBehaviour
     public List<CardRewardHolder> CardRewardHolders = new List<CardRewardHolder>();
 
     public int rewardCount = 2;
+
+    Camera activeSelectionCamera;
 
     void OnDisable()
     {
@@ -55,13 +56,15 @@ public class CardGainRewardHandler : MonoBehaviour
             selectionCamera = screen.Camera;
 
         SetRewardCameraActive(true);
+        activeSelectionCamera = selectionCamera;
         View.Instance.MenuSelectionHandler.Activate(selectionCamera, () => false);
     }
 
+    // Only this screen's selection: the cleanup runs after the next screen (often the trinket reward) may have started its own.
     void DeactivateMenuSelection()
     {
         if (View.Instance?.MenuSelectionHandler != null)
-            View.Instance.MenuSelectionHandler.Deactivate();
+            View.Instance.MenuSelectionHandler.DeactivateFor(activeSelectionCamera);
     }
 
     void SetRewardCameraActive(bool active)

@@ -34,6 +34,7 @@ public class RitualRewardHandler : MonoBehaviour
     Vector3 dragGrabOffset;
     ViewRitual hoveredRitual;
     bool isContinuing;
+    Camera activeSelectionCamera;
 
     // The player's rituals when the screen opened: any that end up outside the player's slots were given in tribute.
     readonly List<Ritual> originalRituals = new List<Ritual>();
@@ -140,13 +141,15 @@ public class RitualRewardHandler : MonoBehaviour
             && ScreenHandler.Instance.TryGetScreen(ScreenName.RitualRewards, out Screen screen))
             selectionCamera = screen.Camera;
 
+        activeSelectionCamera = selectionCamera;
         View.Instance.MenuSelectionHandler.Activate(selectionCamera, () => isContinuing);
     }
 
+    // Only this screen's selection: the cleanup runs after the next screen may have started its own.
     void DeactivateMenuSelection()
     {
         if (View.Instance?.MenuSelectionHandler != null)
-            View.Instance.MenuSelectionHandler.Deactivate();
+            View.Instance.MenuSelectionHandler.DeactivateFor(activeSelectionCamera);
     }
 
     public void SetRitualsAndContinue()
