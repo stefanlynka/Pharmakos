@@ -25985,6 +25985,8 @@ MonoBehaviour:
   - {fileID: 2777937438634376952}
   - {fileID: 0}
   rewardCount: 2
+  CardsOffered: 6
+  MaxCopiesOffered: 2
 --- !u!1 &9010737476934168387
 GameObject:
   m_ObjectHideFlags: 0

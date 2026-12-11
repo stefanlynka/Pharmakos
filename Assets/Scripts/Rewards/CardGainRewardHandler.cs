@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,9 +6,16 @@ public class CardGainRewardHandler : MonoBehaviour
     public Camera CardRewardCamera;
     public List<CardRewardHolder> CardRewardHolders = new List<CardRewardHolder>();
 
+    [Tooltip("How many of the offered cards the player may take.")]
     public int rewardCount = 2;
+    [Tooltip("How many cards are offered, filling the holders' slots in order.")]
+    public int CardsOffered = 6;
+    [Tooltip("The most copies of one card the offer may hold.")]
+    public int MaxCopiesOffered = 2;
 
     Camera activeSelectionCamera;
+    // Picked cards, oldest first: picking past rewardCount lets go of the oldest pick.
+    readonly List<ViewCard> picks = new List<ViewCard>();
 
     void OnDisable()
     {
@@ -18,29 +24,67 @@ public class CardGainRewardHandler : MonoBehaviour
 
     public void Load(int levelCompleted)
     {
-        List<Card> possibleRewards;
-        List<List<Card>> cardBuckets = new List<List<Card>>
-        {
-            new List<Card>(),
-            new List<Card>(),
-            new List<Card>()
-        };
-        for (int i = 0; i < rewardCount; i++)
-        {
-            possibleRewards = Controller.Instance.ProgressionHandler.GetPossibleCardRewards();
-            if (possibleRewards.Count == 0) continue;
+        picks.Clear();
+        List<Card> offer = RollOffer();
 
-            for (int j = 0; j < 3; j++)
-            {
-                int randomIndex = Controller.Instance.MetaRNG.Next(0, possibleRewards.Count);
-                cardBuckets[i].Add(possibleRewards[randomIndex]);
-                possibleRewards.RemoveAt(randomIndex);
-            }
-
-            CardRewardHolders[i].Load(cardBuckets[i]);
+        int next = 0;
+        foreach (CardRewardHolder holder in CardRewardHolders)
+        {
+            if (holder == null || !holder.gameObject.activeInHierarchy)
+                continue;
+            int count = Mathf.Min(holder.CardRewards.Count, offer.Count - next);
+            if (count <= 0)
+                break;
+            holder.Load(offer.GetRange(next, count), CardClicked);
+            next += count;
         }
 
         ActivateMenuSelection();
+    }
+
+    // CardsOffered cards from the enemy's reward pool, no card more than MaxCopiesOffered times. Each pick comes from a
+    // fresh base copy, so copies are separate cards.
+    List<Card> RollOffer()
+    {
+        List<Card> offer = new List<Card>();
+        List<Card> pool = Controller.Instance.ProgressionHandler.GetPossibleCardRewards();
+        if (pool.Count == 0)
+            return offer;
+
+        Dictionary<System.Type, int> copies = new Dictionary<System.Type, int>();
+        while (offer.Count < CardsOffered)
+        {
+            List<Card> open = pool.FindAll(card => !copies.TryGetValue(card.GetType(), out int n) || n < MaxCopiesOffered);
+            if (open.Count == 0)
+                break;
+            Card picked = open[Controller.Instance.MetaRNG.Next(0, open.Count)];
+            copies[picked.GetType()] = copies.TryGetValue(picked.GetType(), out int had) ? had + 1 : 1;
+            offer.Add(picked.MakeBaseCopy());
+        }
+        return offer;
+    }
+
+    public void CardClicked(ViewTarget viewTarget)
+    {
+        ViewCard viewCard = CardViewRaycastTarget.ResolveViewCard(viewTarget);
+        if (viewCard == null)
+            return;
+
+        if (picks.Remove(viewCard))
+        {
+            viewCard.SetHighlight(false);
+            return;
+        }
+
+        if (rewardCount <= 0)
+            return;
+        while (picks.Count >= rewardCount)
+        {
+            picks[0].SetHighlight(false);
+            picks.RemoveAt(0);
+        }
+        picks.Add(viewCard);
+        viewCard.SetHighlight(true, HighlightState.Choice);
     }
 
     void ActivateMenuSelection()
@@ -80,12 +124,10 @@ public class CardGainRewardHandler : MonoBehaviour
     public void SelectCardsAndContinue()
     {
         List<Card> cards = new List<Card>();
-
-        for (int i = 0; i < rewardCount; i++)
-        {
-            cards.AddRange(CardRewardHolders[i].GetHighlightedCardRewards());
-            //CardRewardHolders[i].Cleanup();
-        }
+        foreach (ViewCard pick in picks)
+            if (pick != null && pick.Card != null && pick.IsHighlighted())
+                cards.Add(pick.Card);
+        picks.Clear();
 
         Controller.Instance.AddCardsToPlayerDeck(cards);
 
@@ -107,10 +149,9 @@ public class CardGainRewardHandler : MonoBehaviour
     {
         DeactivateMenuSelection();
 
-        for (int i = 0; i < rewardCount; i++)
-        {
-            CardRewardHolders[i].Cleanup();
-        }
+        foreach (CardRewardHolder holder in CardRewardHolders)
+            if (holder != null && holder.gameObject.activeInHierarchy)
+                holder.Cleanup();
         View.Instance.Clear();
         gameObject.SetActive(false);
     }

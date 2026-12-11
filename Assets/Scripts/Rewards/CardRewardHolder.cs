@@ -1,4 +1,4 @@
-using System.Collections;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,8 +6,14 @@ public class CardRewardHolder : MonoBehaviour
 {
     public List<CardReward> CardRewards = new List<CardReward>();
 
-    public void Load(List<Card> cardRewards)
+    // Set when the screen picks across every row itself (the card reward); null = one pick per row (card removal).
+    Action<ViewTarget> clickOverride;
+
+    /// <summary>Shows up to three cards. With <paramref name="onClick"/>, clicks go to it instead of this row's
+    /// one-pick-per-row selection.</summary>
+    public void Load(List<Card> cardRewards, Action<ViewTarget> onClick = null)
     {
+        clickOverride = onClick;
         if (cardRewards.Count == 0) return;
         CardRewards[0].Load(cardRewards[0], CardClicked);
         if (cardRewards.Count == 1) return;
@@ -18,6 +24,12 @@ public class CardRewardHolder : MonoBehaviour
 
     public void CardClicked(ViewTarget viewTarget)
     {
+        if (clickOverride != null)
+        {
+            clickOverride(viewTarget);
+            return;
+        }
+
         ViewCard viewCard = CardViewRaycastTarget.ResolveViewCard(viewTarget);
         if (viewCard != null)
         {
@@ -55,8 +67,8 @@ public class CardRewardHolder : MonoBehaviour
 
     public void Cleanup()
     {
-        CardRewards[0].ViewCard.SetHighlight(false);
-        CardRewards[1].ViewCard.SetHighlight(false);
-        CardRewards[2].ViewCard.SetHighlight(false);
+        foreach (CardReward cardReward in CardRewards)
+            if (cardReward != null && cardReward.ViewCard != null)
+                cardReward.ViewCard.SetHighlight(false);
     }
 }
