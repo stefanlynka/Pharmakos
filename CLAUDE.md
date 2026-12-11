@@ -15,6 +15,12 @@ The game's release title is **Hecatomb**; "Pharmakos" is only the repo/project n
 - Everything lives in one scene: `Assets/Scenes/GameScene.unity`. Screens are toggled, not loaded. Don't create new scenes.
 - Prefer editing C# over hand-editing `.unity` / `.prefab` / `.asset` YAML. If a scene or prefab change is needed, make it through MCP tools and save the scene.
 - New scripts need `.meta` files; let Unity generate them (refresh after creating the file) rather than hand-writing GUIDs. Never delete or regenerate existing `.meta` files — scene references break.
+- **One agent in the editor at a time: take the lock.** Several sessions often share this editor, and one agent's play/stop, recompile or test board wipes out another's play session. The lock is `Claude/unity.lock` (git-ignored):
+  - **Needs the lock:** entering or leaving play mode, `refresh_unity` / recompiles, anything that changes play state or the scene (`execute_code` that stages boards, starts fights or the soak bot, captures), saving the scene. Reading the console and editing files on disk don't; their refresh does.
+  - **Take it** only if no one holds it. This creates the file and fails if it already exists: `(set -o noclobber; echo "<session name> | <what you're doing> | $(date -u +%FT%TZ)" > Claude/unity.lock)`.
+  - **If it's held**, read it. If the time is under 15 minutes old, leave the editor alone: do work that doesn't need it and check again later (wait with a background `sleep`, never a busy loop). If it's older, the holder is gone: delete the file, take the lock, and say so in your reply.
+  - **Keep it fresh** on long jobs (soak bot, timed captures): rewrite the line with a new time at least every 10 minutes.
+  - **Release it** (`rm -f Claude/unity.lock`) once you're done with the editor, and always before ending your turn: never hold it while waiting for the user. Leave play mode stopped when you release unless the next step needs it.
 
 ## Code layout
 
