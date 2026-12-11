@@ -82,6 +82,8 @@ public class Controller : MonoBehaviour
 
     public GameObject GameField;
     public CardGainRewardHandler CardGainRewardHandler;
+    [Tooltip("Card reward entrance after a won fight (the reward altar drops onto the board). Empty = the plain fade.")]
+    public AltarDropTransition AltarDrop;
     public RitualRewardHandler RitualRewardHandler;
     public StarterBundleHandler StarterBundleHandler;
     public TutorialHandler TutorialHandler;
@@ -1285,8 +1287,28 @@ public class Controller : MonoBehaviour
         View.Instance.WaitingForTurnBanner = false;
         View.Instance.DoingEndOfTurnActions = false;
 
+        if (AltarDrop != null && AltarDrop.CanPlay && WillOfferCardRewardAfterFight())
+        {
+            AltarDrop.Play(CompleteOpponentDefeat);
+            return;
+        }
+
         ScreenTransitionAnimation transitionAnimation = new ScreenTransitionAnimation(null, FinishOpponentDefeat);
         View.Instance.AnimationHandler.PlayAlongsideCurrent(transitionAnimation);
+    }
+
+    // True when winning this fight leads straight to the card reward screen: the same branches as
+    // ApplyPostEncounterProgression, without unlocking anything.
+    bool WillOfferCardRewardAfterFight()
+    {
+        ProgressionHandler.DeckName enemy = ProgressionHandler.CurrentEnemy;
+        if (enemy == ProgressionHandler.DeckName.Fates && !StyxUnlocks.StringsOfFateUnlocked)
+            return false;
+        if (enemy == ProgressionHandler.DeckName.TheGate && !StyxUnlocks.GatesBeyondUnlocked)
+            return false;
+        if (enemy == ProgressionHandler.DeckName.Throne || enemy == ProgressionHandler.DeckName.Archiereus)
+            return false;
+        return !ProgressionHandler.IsCurrentEnemyBoss();
     }
 
     void FinishOpponentDefeat()
