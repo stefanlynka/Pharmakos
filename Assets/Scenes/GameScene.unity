@@ -36843,6 +36843,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 878799646}
+  - component: {fileID: 878799647}
   m_Layer: 0
   m_Name: RewardAltar
   m_TagString: Untagged
@@ -36866,6 +36867,25 @@ Transform:
   - {fileID: 165527660}
   m_Father: {fileID: 629979973}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &878799647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 878799645}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c7851e2185845840978ca4c1cf0ea2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  BandMaterial: {fileID: 2100000, guid: a8b6a4ce22dcec74cbde62dcd36a6d7d, type: 2}
+  SkirtMaterial: {fileID: 2100000, guid: f552b9381a8bf4f44949213f4f91f7dd, type: 2}
+  OuterHalfExtents: {x: 0.904, y: 0.564}
+  InnerHalfExtents: {x: 0.8016, y: 0.4522}
+  Top: 0.2747
+  SkirtDepth: 0.005
+  PeriodPerWidth: 0.8888889
 --- !u!114 &879586900 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7152166732231577002, guid: fc4b8bad6d9c0e24a8a7eb9d6496aa57, type: 3}
@@ -41359,6 +41379,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1185472948}
+  - component: {fileID: 1185472949}
   m_Layer: 0
   m_Name: RewardAltar
   m_TagString: Untagged
@@ -41382,6 +41403,25 @@ Transform:
   - {fileID: 2080928798}
   m_Father: {fileID: 504036828}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1185472949
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1185472947}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c7851e2185845840978ca4c1cf0ea2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  BandMaterial: {fileID: 2100000, guid: a8b6a4ce22dcec74cbde62dcd36a6d7d, type: 2}
+  SkirtMaterial: {fileID: 2100000, guid: f552b9381a8bf4f44949213f4f91f7dd, type: 2}
+  OuterHalfExtents: {x: 0.904, y: 0.564}
+  InnerHalfExtents: {x: 0.8016, y: 0.4522}
+  Top: 0.2747
+  SkirtDepth: 0.005
+  PeriodPerWidth: 0.8888889
 --- !u!1 &1198061764
 GameObject:
   m_ObjectHideFlags: 0
@@ -41709,6 +41749,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1221285473}
+  - component: {fileID: 1221285474}
   m_Layer: 0
   m_Name: RewardAltar
   m_TagString: Untagged
@@ -41732,6 +41773,25 @@ Transform:
   - {fileID: 432721476}
   m_Father: {fileID: 2150000301}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1221285474
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1221285472}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c7851e2185845840978ca4c1cf0ea2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  BandMaterial: {fileID: 2100000, guid: a8b6a4ce22dcec74cbde62dcd36a6d7d, type: 2}
+  SkirtMaterial: {fileID: 2100000, guid: f552b9381a8bf4f44949213f4f91f7dd, type: 2}
+  OuterHalfExtents: {x: 0.904, y: 0.564}
+  InnerHalfExtents: {x: 0.8016, y: 0.4522}
+  Top: 0.2747
+  SkirtDepth: 0.005
+  PeriodPerWidth: 0.8888889
 --- !u!1 &1225939412
 GameObject:
   m_ObjectHideFlags: 0
@@ -42590,6 +42650,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1271848116}
+  - component: {fileID: 1271848117}
   m_Layer: 0
   m_Name: RewardAltar
   m_TagString: Untagged
@@ -42613,6 +42674,25 @@ Transform:
   - {fileID: 1242853817}
   m_Father: {fileID: 2051613465}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1271848117
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1271848115}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c7851e2185845840978ca4c1cf0ea2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  BandMaterial: {fileID: 2100000, guid: a8b6a4ce22dcec74cbde62dcd36a6d7d, type: 2}
+  SkirtMaterial: {fileID: 2100000, guid: f552b9381a8bf4f44949213f4f91f7dd, type: 2}
+  OuterHalfExtents: {x: 0.904, y: 0.564}
+  InnerHalfExtents: {x: 0.8016, y: 0.4522}
+  Top: 0.2747
+  SkirtDepth: 0.005
+  PeriodPerWidth: 0.8888889
 --- !u!1001 &1274670781
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -57916,6 +57996,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1699469322}
+  - component: {fileID: 1699469323}
   m_Layer: 0
   m_Name: RewardAltar
   m_TagString: Untagged
@@ -57939,6 +58020,25 @@ Transform:
   - {fileID: 302405398}
   m_Father: {fileID: 1501870407}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1699469323
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1699469321}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c7851e2185845840978ca4c1cf0ea2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  BandMaterial: {fileID: 2100000, guid: a8b6a4ce22dcec74cbde62dcd36a6d7d, type: 2}
+  SkirtMaterial: {fileID: 2100000, guid: f552b9381a8bf4f44949213f4f91f7dd, type: 2}
+  OuterHalfExtents: {x: 0.904, y: 0.564}
+  InnerHalfExtents: {x: 0.8016, y: 0.4522}
+  Top: 0.2747
+  SkirtDepth: 0.005
+  PeriodPerWidth: 0.8888889
 --- !u!1001 &1699844097
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -72921,6 +73021,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2055617262}
+  - component: {fileID: 2055617263}
   m_Layer: 0
   m_Name: RewardAltar
   m_TagString: Untagged
@@ -72944,6 +73045,25 @@ Transform:
   - {fileID: 1973982537}
   m_Father: {fileID: 415919178}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2055617263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2055617261}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c7851e2185845840978ca4c1cf0ea2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  BandMaterial: {fileID: 2100000, guid: a8b6a4ce22dcec74cbde62dcd36a6d7d, type: 2}
+  SkirtMaterial: {fileID: 2100000, guid: f552b9381a8bf4f44949213f4f91f7dd, type: 2}
+  OuterHalfExtents: {x: 0.904, y: 0.564}
+  InnerHalfExtents: {x: 0.8016, y: 0.4522}
+  Top: 0.2747
+  SkirtDepth: 0.005
+  PeriodPerWidth: 0.8888889
 --- !u!1 &2056111079
 GameObject:
   m_ObjectHideFlags: 0
@@ -73144,6 +73264,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2060814479}
+  - component: {fileID: 2060814480}
   m_Layer: 0
   m_Name: RewardAltar
   m_TagString: Untagged
@@ -73167,6 +73288,25 @@ Transform:
   - {fileID: 703856725}
   m_Father: {fileID: 590696008}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2060814480
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2060814478}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c7851e2185845840978ca4c1cf0ea2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  BandMaterial: {fileID: 2100000, guid: a8b6a4ce22dcec74cbde62dcd36a6d7d, type: 2}
+  SkirtMaterial: {fileID: 2100000, guid: f552b9381a8bf4f44949213f4f91f7dd, type: 2}
+  OuterHalfExtents: {x: 0.904, y: 0.564}
+  InnerHalfExtents: {x: 0.8016, y: 0.4522}
+  Top: 0.2747
+  SkirtDepth: 0.005
+  PeriodPerWidth: 0.8888889
 --- !u!114 &2063582115 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2600620956594926596, guid: 3def01b7f6d5f9d4cbb9aa730b005846, type: 3}
