@@ -35,7 +35,7 @@ public class AmbientStrokes : MonoBehaviour
 
     [Header("Life, in seconds")]
     public float PaintIn = 2.5f;
-    [Tooltip("Hold between x and y")]
+    [Tooltip("Seconds fully painted before the wipe starts, between x and y. Negative starts the wipe before Paint In ends: the paint-in eases out, so a stroke already looks whole about 60% of the way through it (at -0.4 x Paint In the wipe starts as it looks complete).")]
     public Vector2 Hold = new Vector2(2f, 4f);
     public float WipeOut = 3f;
 
