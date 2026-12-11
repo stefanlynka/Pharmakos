@@ -6,6 +6,12 @@ public static class StaticEffectReminders
 {
     const string LifeSiphonText = "<b>Life Siphon</b>\nHeals you for the damage this deals.";
 
+    // A trigger, not a keyword: it gets a reminder because its name doesn't say what it means. Not in
+    // AllReminders (the compendium's Cards chapter already lists every trigger), and only for cards whose
+    // text names it, so followers given a draw-blood effect by a ritual don't show it unexplained.
+    const string DrawBloodText = "<b>On Draw Blood</b>\nTriggers when this deals damage to the enemy player.";
+    static readonly Regex DrawBloodPattern = new Regex(@"\bon\s+draw\s+blood\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
     static readonly StaticEffect[] AllEffects = (StaticEffect[])Enum.GetValues(typeof(StaticEffect));
     static readonly KeywordMention[] Mentions;
     static readonly List<int> MentionOrder = new List<int>();
@@ -39,6 +45,12 @@ public static class StaticEffectReminders
             Reminder = LifeSiphonText,
         });
 
+        mentions.Add(new KeywordMention
+        {
+            Pattern = DrawBloodPattern,
+            Reminder = DrawBloodText,
+        });
+
         Mentions = mentions.ToArray();
     }
 
@@ -65,6 +77,9 @@ public static class StaticEffectReminders
 
         if (HasLifeSiphon(follower))
             results.Add(LifeSiphonText);
+
+        if (!string.IsNullOrEmpty(follower.Text) && DrawBloodPattern.IsMatch(follower.Text))
+            results.Add(DrawBloodText);
     }
 
     /// <summary>
