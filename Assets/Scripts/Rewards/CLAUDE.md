@@ -50,6 +50,12 @@ spot needs a darker tint or the grading saturates it.
 - **Market = the Fates' stall** (`ShopArea/Stall`): guilloche band (`Tools/Altar/guilloche_band.py`, two threads
   twisting, the heartstrings), a black-glaze basket of the Fates' wool in the top-left corner (`MeshyImports/FatesBasket`,
   tint lightened to 0.72/0.64/0.57 so the wool reads cream). No lamp: a moving light would move on the cards.
+- **Starting devotion = Hecate's crossroads** (`StarterBundleArea/PlaceProps`): keeps the key band (Hecate is the
+  key-bearer); Hecate's supper, a dish of cakes, eggs and a lit lamp in the left margin (`MeshyImports/HecateSupper`,
+  flame lit by an emission map, tint 0.42/0.36/0.33). `LampLight` is only 9: at 40 it turned the dish and floor red.
+- **Card + trinket rewards = the fight's aftermath** (`CardRewardArea/PlaceProps`, `TrinketRewardArea/PlaceProps`):
+  key band; fallen arms (shield face up, crested helmet, broken spear; `MeshyImports/FallenArms`) at the left edge.
+- Edit-mode renders differ from play: the grading saturates warm props and lights, so judge colour in play mode.
 
 The **River Styx landing** (`3DAreas/StyxArea/StyxLanding`, scene objects):
 - **Wave band:** the Styx altar's `AltarKeyBand.BandMaterial` is `RewardAltar_WaveBand.mat` (texture from
