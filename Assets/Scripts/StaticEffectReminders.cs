@@ -58,7 +58,7 @@ public static class StaticEffectReminders
             {
                 string text = GetText(effect);
                 if (effect == StaticEffect.Frenzy)
-                    text += AttacksLeftLine(follower);
+                    text = FrenzyText(follower) + AttacksLeftLine(follower);
                 results.Add(text);
             }
         }
@@ -151,6 +151,15 @@ public static class StaticEffectReminders
     /// For a follower on the board during its owner's turn, how many of this turn's attacks it still has
     /// ("\n1/2 attacks left this turn."). Empty for cards in hand, the library or the compendium.
     /// </summary>
+    // Frenzy stacks: "Frenzy x2 / Can attack 2 extra times each turn." when a follower has more than one.
+    static string FrenzyText(Follower follower)
+    {
+        int stacks = follower.GetStaticEffectCount(StaticEffect.Frenzy);
+        if (stacks <= 1)
+            return GetText(StaticEffect.Frenzy);
+        return "<b>Frenzy x" + stacks + "</b>\nCan attack " + stacks + " extra times each turn.";
+    }
+
     static string AttacksLeftLine(Follower follower)
     {
         if (follower.Owner == null || follower.Owner.BattleRow == null || !follower.Owner.BattleRow.Followers.Contains(follower))

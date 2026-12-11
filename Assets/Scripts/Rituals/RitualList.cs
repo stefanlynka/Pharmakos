@@ -473,10 +473,11 @@ public class AresMajorEffectDef : StaticPlayerEffect
         gainStatsEffectInstance.SourceEffect = this;
         effectDef.EffectInstances.Add(gainStatsEffectInstance);
 
-        RefreshFollowerAttackInstance refreshAttackEffectInstance = new RefreshFollowerAttackInstance(effectDef, instanceTarget, offset, 1, EffectTrigger.OnKill);
-        refreshAttackEffectInstance.Init(1);
-        refreshAttackEffectInstance.SourceEffect = this;
-        effectDef.EffectInstances.Add(refreshAttackEffectInstance);
+        // "Can attack again" is a Frenzy stack for the rest of the turn, so it stacks with other Frenzy and shows
+        // in the follower's popup (attacks left this turn).
+        GrantFrenzyThisTurnInstance frenzyEffectInstance = new GrantFrenzyThisTurnInstance(effectDef, instanceTarget, offset, 1, EffectTrigger.OnKill);
+        frenzyEffectInstance.SourceEffect = this;
+        effectDef.EffectInstances.Add(frenzyEffectInstance);
     }
     protected override string GetDescription()
     {

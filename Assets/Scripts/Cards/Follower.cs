@@ -149,11 +149,16 @@ public class Follower : Card, ITarget
         return followerTargets[0];
     }
 
+    // Each Frenzy stack (one per source: innate, aura, spell, Pan's Flute, Ares' Major ritual) adds an attack
     public int GetAttacksPerTurn()
     {
         if (HasStaticEffect(StaticEffect.Immobile)) return 0;
-        else if (HasStaticEffect(StaticEffect.Frenzy)) return 2;
-        return 1;
+        return 1 + GetStaticEffectCount(StaticEffect.Frenzy);
+    }
+
+    public int GetStaticEffectCount(StaticEffect effect)
+    {
+        return StaticEffects.TryGetValue(effect, out List<FollowerEffectInstance> instances) ? instances.Count : 0;
     }
 
     // Only trigger on your turn

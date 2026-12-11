@@ -31,14 +31,15 @@ public class RemoveFollowerStaticEffectAction : GameAction
     {
         if (Target is Follower followerTarget)
         {
-            List<FollowerEffect> followerEffects = new List<FollowerEffect>(followerTarget.InnateEffects);
-
-            foreach (FollowerEffect followerEffect in followerEffects)
+            // Removes one stack, the most recently given, so a temporary grant (Pan's Flute, Ares' Major
+            // ritual) takes back its own stack and leaves the card's innate one.
+            for (int i = followerTarget.InnateEffects.Count - 1; i >= 0; i--)
             {
+                FollowerEffect followerEffect = followerTarget.InnateEffects[i];
                 if (followerEffect is StaticEffectDef staticEffectDef && staticEffectDef.StaticEffectName == StaticEffectName)
                 {
                     followerEffect.Unapply();
-                    followerTarget.InnateEffects.Remove(followerEffect);
+                    followerTarget.InnateEffects.RemoveAt(i);
                     break;
                 }
             }

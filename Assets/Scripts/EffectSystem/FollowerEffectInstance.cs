@@ -740,6 +740,26 @@ public class RefreshFollowerAttackInstance : TriggeredFollowerEffectInstance
     }
 }
 
+// A Frenzy stack until the end of its owner's turn ("can attack again"). Only on the owner's turn: a kill made
+// while defending would otherwise carry an extra attack into the owner's next turn.
+public class GrantFrenzyThisTurnInstance : TriggeredFollowerEffectInstance
+{
+    public StaticPlayerEffect SourceEffect;
+    public GrantFrenzyThisTurnInstance(FollowerEffect def, Follower affectedFollower, int offsetFromOwner = 0, int effectNum = 0, EffectTrigger effectTrigger = EffectTrigger.None) : base(def, affectedFollower, offsetFromOwner, effectNum, effectTrigger) { }
+
+    public override void Trigger(ITarget target = null, int triggerAmount = 0)
+    {
+        Player owner = AffectedFollower.Owner;
+        if (owner == null || !owner.IsMyTurn) return;
+
+        GiveFollowerStaticEffectAction action = new GiveFollowerStaticEffectAction(AffectedFollower, StaticEffect.Frenzy);
+        action.SourceEffect = SourceEffect;
+        owner.GameState.ActionHandler.AddAction(action, true, true);
+
+        owner.EndOfTurnActions.Add(new DelayedGameAction(new RemoveFollowerStaticEffectAction(AffectedFollower, StaticEffect.Frenzy)));
+    }
+}
+
 public class SummonRandomMonsterInstance : TriggeredFollowerEffectInstance
 {
     public int SummonPositionOffset = 0;
