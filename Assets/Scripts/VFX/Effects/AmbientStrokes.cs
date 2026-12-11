@@ -64,7 +64,16 @@ public class AmbientStrokes : MonoBehaviour
         public float SwayPhase;
     }
 
+    [Tooltip("Seconds the whole layer takes to fade in each time it's switched on (0 = shows at once). The card reward uses it so its smoke rises after the altar drop's camera move instead of popping in with the screen.")]
+    public float FadeInOnEnable = 0f;
+
     readonly List<Stroke> strokes = new List<Stroke>();
+    float enabledAt = -1f;
+
+    void OnEnable()
+    {
+        enabledAt = Time.time;
+    }
     Sprite[] sprites;
 
     void Start()
@@ -131,7 +140,8 @@ public class AmbientStrokes : MonoBehaviour
             float reveal = PaintIn > 0f ? BrushStroke.EaseOutCubic(Mathf.Clamp01(stroke.Age / PaintIn)) : 1f;
             float wipeAge = stroke.Age - PaintIn - stroke.Hold;
             float erase = wipeAge > 0f && WipeOut > 0f ? BrushStroke.EaseOutCubic(Mathf.Clamp01(wipeAge / WipeOut)) : 0f;
-            stroke.Renderer.color = BrushStroke.EncodeState(reveal, erase, stroke.Seed, stroke.Opacity);
+            float fade = FadeInOnEnable > 0f ? Mathf.SmoothStep(0f, 1f, (Time.time - enabledAt) / FadeInOnEnable) : 1f;
+            stroke.Renderer.color = BrushStroke.EncodeState(reveal, erase, stroke.Seed, stroke.Opacity * fade);
 
             Transform t = stroke.Renderer.transform;
             float sway = Sway * Mathf.Sin(stroke.SwayPhase + 2f * Mathf.PI * SwayFrequency * stroke.Age);
