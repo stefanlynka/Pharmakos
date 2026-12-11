@@ -1032,11 +1032,11 @@ public class ContentScrollView : MonoBehaviour
         }
     }
 
-    // Deck views draw their cards in full text, but a hovered follower still gets the popups a card raised in the
-    // hand does: its keyword reminders and any card it names.
+    // Deck views draw their cards in full text, but a hovered card still gets the popups a card raised in the
+    // hand does: its keyword reminders and, for a follower, any card it names.
     void UpdateCardHover()
     {
-        Follower follower = null;
+        Card card = null;
         Bounds bounds = default;
         int index = IsPointerOverButton() ? -1 : GetItemIndexUnderMouse(_mainSection);
         if (_libraryMode)
@@ -1047,17 +1047,17 @@ public class ContentScrollView : MonoBehaviour
         if (index >= 0 && index < _viewCards.Count && index < _mainSection.Items.Count && _viewCards[index] != null
             && !_hiddenCardIndices.Contains(index))
         {
-            follower = _viewCards[index].Card as Follower;
-            if (follower != null)
+            card = _viewCards[index].Card;
+            if (card != null)
                 bounds = GetItemWorldBounds(_mainSection, index);
         }
 
-        if (follower == _hoverSubject)
+        if (card == _hoverSubject)
             return;
 
         HidePlayHistoryPopups();
-        _hoverSubject = follower;
-        if (follower == null || PopupScreenHandler.Instance == null)
+        _hoverSubject = card;
+        if (card == null || PopupScreenHandler.Instance == null)
             return;
 
         if (_popupAnchor == null)
@@ -1068,8 +1068,9 @@ public class ContentScrollView : MonoBehaviour
         _popupAnchor.ScreenRect = BoundsToScreenRect(bounds, _mainSection.ScrollRegion);
         _popupAnchor.Surface = _mainSection.ScrollRegion;
         Transform anchor = _popupAnchor.transform;
-        PopupScreenHandler.Instance.ShowHandKeywordReminders(follower, anchor, PopupSlot.One);
-        PopupScreenHandler.Instance.ShowFollowerReferencedCard(follower, anchor, PopupSlot.One);
+        PopupScreenHandler.Instance.ShowHandKeywordReminders(card, anchor, PopupSlot.One);
+        if (card is Follower follower)
+            PopupScreenHandler.Instance.ShowFollowerReferencedCard(follower, anchor, PopupSlot.One);
     }
 
     static Bounds GetItemWorldBounds(Section section, int index)

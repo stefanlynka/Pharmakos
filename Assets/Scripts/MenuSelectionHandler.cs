@@ -145,13 +145,11 @@ public class MenuSelectionHandler : MonoBehaviour
             return;
         }
 
-        if (!(hovered.Card is Follower follower))
-            return;
-
         _popupCard = hovered;
         _popupAnchor = hovered.transform;
-        PopupScreenHandler.Instance.ShowHandKeywordReminders(follower, _popupAnchor, PopupSlot.One, camera);
-        PopupScreenHandler.Instance.ShowFollowerReferencedCard(follower, _popupAnchor, PopupSlot.One, camera);
+        PopupScreenHandler.Instance.ShowHandKeywordReminders(hovered.Card, _popupAnchor, PopupSlot.One, camera);
+        if (hovered.Card is Follower follower)
+            PopupScreenHandler.Instance.ShowFollowerReferencedCard(follower, _popupAnchor, PopupSlot.One, camera);
     }
 
     void HideCardPopups()

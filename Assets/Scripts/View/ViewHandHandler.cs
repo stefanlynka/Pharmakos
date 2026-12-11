@@ -303,10 +303,13 @@ public class ViewHandHandler : MonoBehaviour
     public void UpdateKeywordReminders()
     {
         PopupSlot slot = GetPopupSlot();
-        if (raisedKeywordCard != null && raisedKeywordCard.Card is Follower follower)
+        if (raisedKeywordCard != null && raisedKeywordCard.Card != null)
         {
-            PopupScreenHandler.Instance?.ShowHandKeywordReminders(follower, raisedKeywordCard.transform, slot);
-            PopupScreenHandler.Instance?.ShowFollowerReferencedCard(follower, raisedKeywordCard.transform, slot);
+            PopupScreenHandler.Instance?.ShowHandKeywordReminders(raisedKeywordCard.Card, raisedKeywordCard.transform, slot);
+            if (raisedKeywordCard.Card is Follower follower)
+                PopupScreenHandler.Instance?.ShowFollowerReferencedCard(follower, raisedKeywordCard.transform, slot);
+            else
+                PopupScreenHandler.Instance?.HideFollowerReferencedCardUnder(transform);
             return;
         }
 

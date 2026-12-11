@@ -11,6 +11,9 @@ public static class StaticEffectReminders
     // text names it, so followers given a draw-blood effect by a ritual don't show it unexplained.
     const string DrawBloodText = "<b>On Draw Blood</b>\nTriggers when this deals damage to the enemy player.";
     static readonly Regex DrawBloodPattern = new Regex(@"\bon\s+draw\s+blood\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+    // The same idea in a sentence ("When one of your Followers draws blood", Athena's ritual).
+    const string DrawsBloodText = "<b>Draw Blood</b>\nA follower draws blood when it deals damage to the enemy player.";
+    static readonly Regex DrawsBloodPattern = new Regex(@"\bdraws\s+blood\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
     static readonly StaticEffect[] AllEffects = (StaticEffect[])Enum.GetValues(typeof(StaticEffect));
     static readonly KeywordMention[] Mentions;
@@ -51,7 +54,25 @@ public static class StaticEffectReminders
             Reminder = DrawBloodText,
         });
 
+        mentions.Add(new KeywordMention
+        {
+            Pattern = DrawsBloodPattern,
+            Reminder = DrawsBloodText,
+        });
+
         Mentions = mentions.ToArray();
+    }
+
+    /// <summary>
+    /// A card's keyword reminders: a follower's from its keywords (see the Follower overload), a spell's from
+    /// the keywords its text names (Harpe of Perseus: "...and Frenzy").
+    /// </summary>
+    public static void Collect(Card card, List<string> results)
+    {
+        if (card is Follower follower)
+            Collect(follower, results);
+        else
+            CollectFromText(card?.Text, results);
     }
 
     public static void Collect(Follower follower, List<string> results)

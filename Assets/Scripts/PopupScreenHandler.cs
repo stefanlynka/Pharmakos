@@ -302,6 +302,13 @@ public class PopupScreenHandler : MonoBehaviour
 
         PositionNearTarget(popup.RectTransform, anchor, position, worldCamera);
         ShowRitualReferenceCards(ritual, anchor, position, worldCamera);
+
+        // Keywords its altar text names (Sprint, draws blood), beside the summary. A ritual that previews
+        // cards keeps the space beyond the summary for them and their own reminders.
+        if (_ritualReferenceAnchor == anchor)
+            HideTextKeywordReminders(anchor);
+        else
+            ShowTextKeywordReminders(ritual.Description, anchor, worldCamera, popup.RectTransform);
     }
 
     /// <summary>Hides the ritual summary popup only if it was shown for <paramref name="anchor"/>.</summary>
@@ -330,6 +337,7 @@ public class PopupScreenHandler : MonoBehaviour
         if (_activeRitualPopup != null)
             _activeRitualPopup.gameObject.SetActive(false);
 
+        HideTextKeywordReminders(anchor);
         HideRitualReferenceCards(anchor);
     }
 
@@ -372,12 +380,13 @@ public class PopupScreenHandler : MonoBehaviour
 
         for (int i = 0; i < count; i++)
         {
-            if (_ritualReferenceCards[i] is not Follower follower)
+            Card card = _ritualReferenceCards[i];
+            if (card == null)
                 continue;
 
             PopupSlot slot = i == 0 ? PopupSlot.One : PopupSlot.Two;
             SetKeywordSource(slot, KeywordReminderSource.ImagePopup);
-            ShowStaticEffectReminders(slot, follower, anchor, worldCamera, besidePopup: true);
+            ShowStaticEffectReminders(slot, card, anchor, worldCamera, besidePopup: true);
         }
 
         LayoutRitualHoverGroup(anchor, position, worldCamera, count);
@@ -666,15 +675,16 @@ public class PopupScreenHandler : MonoBehaviour
         PopupHandler.ShowCard(slot, card);
         ShowImagePopup(slot, anchor, position, worldCamera, lowerByWorld, sideGapWorld);
 
-        if (card is Follower follower)
+        // Followers always own their reminder slot (it refreshes as their keywords change); a spell only when
+        // its text names a keyword or the caller adds a reminder.
+        StaticEffectReminders.Collect(card, _reminderTextBuffer);
+        if (!string.IsNullOrEmpty(reminderText))
+            _reminderTextBuffer.Add(reminderText);
+
+        if (card is Follower || _reminderTextBuffer.Count > 0)
         {
             SetKeywordSource(slot, KeywordReminderSource.ImagePopup);
-            ShowStaticEffectReminders(slot, follower, anchor, worldCamera, besidePopup: true, reminderText);
-        }
-        else if (!string.IsNullOrEmpty(reminderText))
-        {
-            SetKeywordSource(slot, KeywordReminderSource.ImagePopup);
-            ShowReminderText(slot, reminderText, anchor, worldCamera, besidePopup: true);
+            PresentReminderBuffer(slot, anchor, worldCamera, besidePopup: true);
         }
         else if (GetKeywordSource(slot) == KeywordReminderSource.ImagePopup)
         {
@@ -742,14 +752,15 @@ public class PopupScreenHandler : MonoBehaviour
         }
     }
 
-    public void ShowHandKeywordReminders(Follower follower, Transform anchor, PopupSlot slot, Camera worldCamera = null)
+    /// <summary>Keyword reminders beside a card raised in the hand or hovered in a menu (a spell's from its text).</summary>
+    public void ShowHandKeywordReminders(Card card, Transform anchor, PopupSlot slot, Camera worldCamera = null)
     {
-        if (HoverGate.ScreenChanging || follower == null || anchor == null)
+        if (HoverGate.ScreenChanging || card == null || anchor == null)
             return;
 
         SetKeywordSource(slot, KeywordReminderSource.Hand);
         SetHandAnchor(slot, anchor);
-        ShowStaticEffectReminders(slot, follower, anchor, worldCamera, besidePopup: false);
+        ShowStaticEffectReminders(slot, card, anchor, worldCamera, besidePopup: false);
     }
 
     void SetHandAnchor(PopupSlot slot, Transform anchor)
@@ -1483,7 +1494,8 @@ public class PopupScreenHandler : MonoBehaviour
         }
     }
 
-    void ShowTextKeywordReminders(string text, Transform anchor, Camera worldCamera)
+    /// <param name="hostPopup">The popup the reminders sit beside; the text popup when null.</param>
+    void ShowTextKeywordReminders(string text, Transform anchor, Camera worldCamera, RectTransform hostPopup = null)
     {
         StaticEffectReminders.CollectFromText(text, _reminderTextBuffer);
         if (_reminderTextBuffer.Count == 0)
@@ -1497,14 +1509,25 @@ public class PopupScreenHandler : MonoBehaviour
         _textKeywordAnchor = anchor;
         SetKeywordSource(slot, KeywordReminderSource.Text);
 
+        if (hostPopup == null && _activePopup != null)
+            hostPopup = _activePopup.RectTransform;
+
         int count = FillReminderPopups(slot);
-        if (count == 0 || _activePopup == null)
+        if (count == 0 || hostPopup == null)
             return;
 
-        Rect host = GetRectInContainer(_activePopup.RectTransform);
+        LayoutRebuilder.ForceRebuildLayoutImmediate(hostPopup);
+        Rect host = GetRectInContainer(hostPopup);
         worldCamera = ResolveWorldCamera(worldCamera);
         Rect avoid = GetAnchorRectInContainer(anchor, worldCamera);
         LayoutKeywordReminders(GetKeywordReminders(slot), count, host, avoid);
+    }
+
+    /// <summary>Hides the text reminders only if they were shown for <paramref name="anchor"/>.</summary>
+    void HideTextKeywordReminders(Transform anchor)
+    {
+        if (anchor != null && _textKeywordAnchor == anchor)
+            HideTextKeywordReminders();
     }
 
     void HideTextKeywordReminders()
@@ -1540,20 +1563,11 @@ public class PopupScreenHandler : MonoBehaviour
         return source == KeywordReminderSource.None || source == KeywordReminderSource.Text;
     }
 
-    void ShowStaticEffectReminders(PopupSlot slot, Follower follower, Transform anchor, Camera worldCamera, bool besidePopup, string extraReminder = null)
+    void ShowStaticEffectReminders(PopupSlot slot, Card card, Transform anchor, Camera worldCamera, bool besidePopup, string extraReminder = null)
     {
-        StaticEffectReminders.Collect(follower, _reminderTextBuffer);
+        StaticEffectReminders.Collect(card, _reminderTextBuffer);
         if (!string.IsNullOrEmpty(extraReminder))
             _reminderTextBuffer.Add(extraReminder);
-
-        PresentReminderBuffer(slot, anchor, worldCamera, besidePopup);
-    }
-
-    void ShowReminderText(PopupSlot slot, string text, Transform anchor, Camera worldCamera, bool besidePopup)
-    {
-        _reminderTextBuffer.Clear();
-        if (!string.IsNullOrEmpty(text))
-            _reminderTextBuffer.Add(text);
 
         PresentReminderBuffer(slot, anchor, worldCamera, besidePopup);
     }
