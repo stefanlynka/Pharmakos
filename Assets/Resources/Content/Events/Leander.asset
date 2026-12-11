@@ -31,6 +31,8 @@ MonoBehaviour:
       RewardInfo:
       - AphroditeMajor
       - PoseidonMajor
+      HeartstringCost: 0
+    ResultText: 
   - OptionText: 'You have seen how these stories often end
 
       (Gain Cards)'
@@ -39,3 +41,7 @@ MonoBehaviour:
       RewardInfo:
       - Drown
       - Drown
+      HeartstringCost: 0
+    ResultText: 
+  Frieze: {fileID: 2800000, guid: 57f3809fc57569642add5192f782dc4e, type: 3}
+  Title: Leander

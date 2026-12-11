@@ -8,6 +8,8 @@ the same tile), and the alpha carries smoothness: glossy black, matte terracotta
 
 Panels are generated images (terracotta figures on black, ground line at the bottom). Per panel, give the row where
 its own ground line starts (it is cropped off) and optionally boxes to paint out (stray signatures and the like).
+With --fit the ground line is found, paper borders and empty black at the sides are trimmed, and a panel wider than
+its slot is shrunk to fit (events with four or five panels round the pot); compose_all.py builds every event this way.
 
     python Tools/Events/compose_frieze.py out.png panelA.png:656 panelB.png:663 panelC.png:673 \
         --blackout 2:1440,630,1536,673
@@ -32,13 +34,65 @@ KILN = np.array([20, 17, 16], dtype=np.float32)
 TERRACOTTA = np.array([214, 128, 66], dtype=np.float32)
 
 
-def load_panel(spec, blackouts):
-    path, _, crop = spec.partition(":")
+def is_terracotta(a):
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    return (r > 110) & (r > g * 1.18) & (g > b * 1.05)
+
+
+def find_ground(a):
+    """Top row of the panel's own ground line: the lowest run of rows that are mostly terracotta."""
+    h = a.shape[0]
+    frac = is_terracotta(a).mean(axis=1)
+    rows = [y for y in range(h - 1, int(h * 0.6), -1) if frac[y] > 0.75]
+    if not rows:
+        lit = np.where(a.max(axis=2).max(axis=1) > 60)[0]
+        return int(lit[-1]) + 1 if len(lit) else h
+    y = rows[0]
+    while y - 1 > h * 0.6 and frac[y - 1] > 0.75:
+        y -= 1
+    return y
+
+
+def border_box(a):
+    """(top, left, right) of the picture inside any paper border: edge rows/columns that are mostly light."""
+    lum = a @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+    light = (lum > 120) & ~is_terracotta(a)
+    h, w = lum.shape
+    top = 0
+    while top < 60 and light[top].mean() > 0.3:
+        top += 1
+    left, right = 0, w
+    while left < 60 and light[:, left].mean() > 0.3:
+        left += 1
+    while w - right < 60 and light[:, right - 1].mean() > 0.3:
+        right -= 1
+    # a few more pixels past a border: generated paper edges are soft
+    return top + (6 if top else 0), left + (6 if left else 0), right - (6 if right < w else 0)
+
+
+def trim_sides(a, margin=18):
+    """Drop empty black at the sides."""
+    lum = a @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+    cols = np.where((lum > 60).mean(axis=0) > 0.02)[0]
+    if len(cols):
+        a = a[:, max(0, cols[0] - margin):min(a.shape[1], cols[-1] + 1 + margin)]
+    return a
+
+
+def load_panel(spec, blackouts, fit=False):
+    path, _, crop = spec.rpartition(":")
+    if not crop.isdigit():  # no ground row given (and a drive letter's colon is not one)
+        path, crop = spec, ""
     image = Image.open(path).convert("RGB")
     a = np.asarray(image).astype(np.float32)
+    if fit:
+        top, left, right = border_box(a)
+        ground = int(crop) if crop else find_ground(a)
     for (x0, y0, x1, y1) in blackouts:
         a[y0:y1, x0:x1] = 0
-    if crop:
+    if fit:
+        a = trim_sides(a[top:ground, left:right])
+    elif crop:
         a = a[: int(crop)]
     # Crush the near-black ground so the gain below can't lift it into a visible rectangle.
     a = np.clip((a - 12.0) * 255.0 / 243.0, 0, 255)
@@ -127,6 +181,7 @@ def main():
     p.add_argument("panels", nargs="+", help="path[:groundRow]")
     p.add_argument("--blackout", action="append", default=[], help="panelIndex:x0,y0,x1,y1")
     p.add_argument("--no-wear", action="store_true", help="flat Kiln Black, no wear or smoothness alpha")
+    p.add_argument("--fit", action="store_true", help="find ground lines, trim borders, shrink panels to their slots")
     args = p.parse_args()
 
     blackouts = {}
@@ -134,7 +189,7 @@ def main():
         idx, _, box = b.partition(":")
         blackouts.setdefault(int(idx), []).append(tuple(int(v) for v in box.split(",")))
 
-    given = [load_panel(s, blackouts.get(i, [])) for i, s in enumerate(args.panels)]
+    given = [load_panel(s, blackouts.get(i, []), args.fit) for i, s in enumerate(args.panels)]
     order = panel_order(len(given))
     panels = [given[k] for k in order]
     strip_h = HEIGHT - TOP_BAND - BOTTOM_BAND - GROUND
@@ -146,13 +201,24 @@ def main():
     strip_bottom = TOP_BAND + strip_h
     for i, a in enumerate(panels):
         h, w = a.shape[:2]
-        nw, nh = round(w * scale), round(h * scale)
+        k = scale
+        if args.fit and w * k > slot - 24:
+            k = (slot - 24) / w
+        nw, nh = round(w * k), round(h * k)
         resized = np.asarray(Image.fromarray(a.astype(np.uint8)).resize((nw, nh), Image.LANCZOS)).astype(np.float32)
         nw = min(nw, int(slot) - 8)
         cx = (i + 0.5) * slot
         x0 = int(round(cx - nw / 2))
         y0 = strip_bottom - nh
-        out[y0:strip_bottom, x0:x0 + nw] = resized[:, (resized.shape[1] - nw) // 2:(resized.shape[1] - nw) // 2 + nw]
+        piece = resized[:, (resized.shape[1] - nw) // 2:(resized.shape[1] - nw) // 2 + nw]
+        if args.fit:
+            # fade the sides into the black, so a figure the generator cut at its frame doesn't end in a hard edge
+            fade = min(90, nw // 8)
+            ramp = np.ones(nw, np.float32)
+            ramp[:fade] = np.linspace(0, 1, fade)
+            ramp[-fade:] = np.linspace(1, 0, fade)
+            piece = piece * ramp[None, :, None]
+        out[y0:strip_bottom, x0:x0 + nw] = piece
 
     out = to_kiln(out)
     out[strip_bottom:strip_bottom + GROUND] = TERRACOTTA

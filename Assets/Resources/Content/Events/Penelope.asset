@@ -29,6 +29,7 @@ MonoBehaviour:
       RewardInfo:
       - 2
       HeartstringCost: 0
+    ResultText: 
   - OptionText: 'Why move on when she is strong enough to wait
 
       (Gain Trinket)'
@@ -37,3 +38,6 @@ MonoBehaviour:
       RewardInfo:
       - Odyssey
       HeartstringCost: 0
+    ResultText: 
+  Frieze: {fileID: 2800000, guid: eb1e1e197284c594fb7731dfc90afe1d, type: 3}
+  Title: Penelope

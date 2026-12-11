@@ -30,6 +30,7 @@ MonoBehaviour:
       RewardInfo:
       - 2
       HeartstringCost: 0
+    ResultText: 
   - OptionText: 'Look upon the future
 
       (Gain Rituals)'
@@ -39,3 +40,6 @@ MonoBehaviour:
       - ApolloMajor
       - HeraMajor
       HeartstringCost: 0
+    ResultText: 
+  Frieze: {fileID: 2800000, guid: 8ea58cbcdfa82554fa3742cfd5acc939, type: 3}
+  Title: Tiresias

@@ -31,6 +31,7 @@ MonoBehaviour:
       RewardInfo:
       - 2
       HeartstringCost: 0
+    ResultText: 
   - OptionText: 'Hear more of her trials
 
       (Gain Rituals)'
@@ -40,3 +41,6 @@ MonoBehaviour:
       - HermesMinor
       - HermesMajor
       HeartstringCost: 0
+    ResultText: 
+  Frieze: {fileID: 2800000, guid: 9863402af621b0347a1e5d6c5d961107, type: 3}
+  Title: Psyche

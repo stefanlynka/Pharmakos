@@ -29,6 +29,8 @@ MonoBehaviour:
       OutcomeType: 2
       RewardInfo:
       - HermesSandals
+      HeartstringCost: 0
+    ResultText: 
   - OptionText: 'Follow his gaze to what lies beyond
 
       (Gain Trinket)'
@@ -36,3 +38,7 @@ MonoBehaviour:
       OutcomeType: 2
       RewardInfo:
       - GoldenFleeceTuft
+      HeartstringCost: 0
+    ResultText: 
+  Frieze: {fileID: 2800000, guid: ae3f883ee02735e438ce11de663c4bb9, type: 3}
+  Title: Lynceus

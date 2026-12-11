@@ -25,8 +25,14 @@ public class EventScreenHandler : MonoBehaviour
     public GameObject KraterTitlePlaque;
     [Tooltip("Shown under the closing text once a choice is made, to leave the event.")]
     public Button ContinueButton;
+    [Tooltip("Tallest the krater story text may lay out, so a long story's plaque stays clear of the choice tablets. "
+        + "Longer stories step their font size down from the authored size, no lower than Krater Story Min Font Size.")]
+    public float KraterStoryMaxHeight = 340f;
+    [Tooltip("Smallest font size a long krater story is shrunk to (see Krater Story Max Height).")]
+    public float KraterStoryMinFontSize = 22f;
 
     TextMeshProUGUI _eventText;
+    float _kraterStoryFontSize = -1f; // the story text's authored size, read once; fitting changes only the runtime size
 
     Coroutine _typewriterRoutine;
 
@@ -261,6 +267,7 @@ public class EventScreenHandler : MonoBehaviour
         // Lay out the finished paragraph first so auto-size and wrapping stay put while characters appear.
         _eventText.maxVisibleCharacters = int.MaxValue;
         _eventText.text = fullText;
+        FitKraterStory();
         _eventText.ForceMeshUpdate();
 
         int count = _eventText.textInfo.characterCount;
@@ -274,6 +281,25 @@ public class EventScreenHandler : MonoBehaviour
         }
 
         _eventText.maxVisibleCharacters = int.MaxValue;
+    }
+
+    /// <summary>On the krater plaque, steps a long story's font size down until it fits <see cref="KraterStoryMaxHeight"/>.</summary>
+    void FitKraterStory()
+    {
+        if (KraterSummary == null || _eventText != KraterSummary.SummaryText)
+            return;
+
+        if (_kraterStoryFontSize < 0f)
+            _kraterStoryFontSize = _eventText.fontSize;
+
+        float width = _eventText.rectTransform.rect.width;
+        float size = _kraterStoryFontSize;
+        _eventText.fontSize = size;
+        while (size > KraterStoryMinFontSize && _eventText.GetPreferredValues(_eventText.text, width, 0f).y > KraterStoryMaxHeight)
+        {
+            size = Mathf.Max(KraterStoryMinFontSize, size - 1f);
+            _eventText.fontSize = size;
+        }
     }
 
     public void ClearEventText()

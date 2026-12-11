@@ -32,9 +32,15 @@ MonoBehaviour:
       RewardInfo:
       - ZeusMinor
       - ZeusMajor
+      HeartstringCost: 0
+    ResultText: 
   - OptionText: 'This cannot stand
 
       (Rebuke the Gods)'
     Outcome:
       OutcomeType: 11
       RewardInfo: []
+      HeartstringCost: 0
+    ResultText: 
+  Frieze: {fileID: 2800000, guid: b4cfa584e6b324846b7be87db09cdd06, type: 3}
+  Title: Zeus

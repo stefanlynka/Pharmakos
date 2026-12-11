@@ -32,6 +32,8 @@ MonoBehaviour:
       OutcomeType: 1
       RewardInfo:
       - Pegasus
+      HeartstringCost: 0
+    ResultText: 
   - OptionText: 'Hear more of his tales before wishing him luck
 
       (Gain Rituals)'
@@ -40,3 +42,7 @@ MonoBehaviour:
       RewardInfo:
       - AphroditeMajor
       - PoseidonMajor
+      HeartstringCost: 0
+    ResultText: 
+  Frieze: {fileID: 2800000, guid: d83256125766a8f4c81038ea8c35aa0f, type: 3}
+  Title: Bellerophon

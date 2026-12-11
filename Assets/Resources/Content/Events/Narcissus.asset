@@ -29,6 +29,8 @@ MonoBehaviour:
     Outcome:
       OutcomeType: 6
       RewardInfo: []
+      HeartstringCost: 0
+    ResultText: 
   - OptionText: 'You turn your eye to your own reflection
 
       (Gain Card)'
@@ -36,3 +38,7 @@ MonoBehaviour:
       OutcomeType: 1
       RewardInfo:
       - Reflection
+      HeartstringCost: 0
+    ResultText: 
+  Frieze: {fileID: 2800000, guid: 7b271bf84a6384b4cae691c40c2c35a0, type: 3}
+  Title: Narcissus

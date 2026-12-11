@@ -28,6 +28,8 @@ MonoBehaviour:
       OutcomeType: 1
       RewardInfo:
       - LastingGift
+      HeartstringCost: 0
+    ResultText: 
   - OptionText: 'Fall
 
       (Gain Card)'
@@ -35,6 +37,8 @@ MonoBehaviour:
       OutcomeType: 1
       RewardInfo:
       - PropheticDraught
+      HeartstringCost: 0
+    ResultText: 
   - OptionText: 'Winter
 
       (Gain Card)'
@@ -42,6 +46,8 @@ MonoBehaviour:
       OutcomeType: 1
       RewardInfo:
       - FinalRites
+      HeartstringCost: 0
+    ResultText: 
   - OptionText: 'Spring
 
       (Gain Card)'
@@ -49,3 +55,7 @@ MonoBehaviour:
       OutcomeType: 1
       RewardInfo:
       - MacabreFestivities
+      HeartstringCost: 0
+    ResultText: 
+  Frieze: {fileID: 2800000, guid: 98ac0f76b6c722b4581b8c7885003862, type: 3}
+  Title: Demeter
