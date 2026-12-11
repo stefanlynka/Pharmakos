@@ -9,6 +9,10 @@ namespace Pharmakos.Events
         [Multiline]
         public string OptionText;
         public EventOutcomeData Outcome = new EventOutcomeData();
+
+        [Tooltip("Krater events: shown in place of the story once this choice is made. Leave empty to leave at once.")]
+        [TextArea(2, 5)]
+        public string ResultText;
     }
 
     [System.Serializable]
@@ -32,6 +36,14 @@ namespace Pharmakos.Events
         public EventSummaryPosition SummaryPosition;
 
         public List<EventOptionData> Options = new List<EventOptionData>();
+
+        [Header("Krater")]
+        [Tooltip("The myth painted round the krater (Tools/Events/compose_frieze.py): the scene, then one panel per option, evenly round the pot. Set it to stage the event on the krater; leave it empty for the painted backdrop.")]
+        public Texture2D Frieze;
+        [Tooltip("Shown above the story on the krater stage.")]
+        public string Title;
+
+        public bool UsesKrater => Frieze != null;
     }
 
     public enum EventName

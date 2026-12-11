@@ -10,6 +10,12 @@ public class EventHandler : MonoBehaviour
     public EventScreenHandler EventScreenHandler;
     public List<EventDefinition> Events = new List<EventDefinition>();
 
+    [Header("Krater stage")]
+    [Tooltip("Stages events that have a Frieze: the myth painted round a krater, choices on tablets.")]
+    public EventKraterStage KraterStage;
+    [Tooltip("Seconds from the krater stage appearing (under the fade through black) to its story starting.")]
+    public float KraterTextDelay = 0.7f;
+
     [Header("Camera (intro)")]
     [Tooltip("Seconds from the event screen appearing (under the fade through black) to its text starting to type.")]
     public float FadeInDuration = 2.0f;
@@ -34,6 +40,12 @@ public class EventHandler : MonoBehaviour
     // Fade-out to request on the leave transition so the heartstring strum finishes before the camera swap.
     const float HeartstringStrumTail = 0.05f;
     float _heartstringDepartureFadeOut = -1f;
+    bool _usingKrater;
+
+    /// <summary>The camera showing the current event: the krater stage's, or the backdrop camera.</summary>
+    public Camera ActiveCamera => _usingKrater && KraterStage != null && KraterStage.StageCamera != null
+        ? KraterStage.StageCamera
+        : EventCamera;
 
     public void BeginRandomEvent(System.Action onEventComplete)
     {
@@ -45,6 +57,24 @@ public class EventHandler : MonoBehaviour
         }
 
         var encountered = Controller.Instance.EncounteredEventsThisRun;
+
+        // Testing: ProgressionHandler.FORCED_FIRST_EVENT picks the run's first event.
+        ProgressionHandler progression = Controller.Instance.ProgressionHandler;
+        if (progression != null && progression.TryTakeForcedFirstEvent(out string forcedName))
+        {
+            EventDefinition forced = Events.Find(e => e != null && e.name == forcedName);
+            if (forced == null)
+                Debug.LogError("FORCED_FIRST_EVENT not found in EventHandler.Events: " + forcedName);
+            else if (!IsEventAvailable(forced))
+                Debug.LogWarning("FORCED_FIRST_EVENT " + forcedName + " isn't available yet (it needs a previous combat); picking at random.");
+            else
+            {
+                encountered.Add(forced);
+                BeginEvent(forced, onEventComplete);
+                return;
+            }
+        }
+
         var pool = new List<EventDefinition>();
         foreach (var e in Events)
         {
@@ -94,6 +124,24 @@ public class EventHandler : MonoBehaviour
         _eventRunning = true;
         _currentDefinition = eventDefinition;
         _onEventComplete = onEventComplete;
+        _usingKrater = eventDefinition != null && eventDefinition.UsesKrater && KraterStage != null;
+        if (EventScreenHandler != null)
+            EventScreenHandler.HideContinue();
+
+        if (_usingKrater)
+        {
+            if (EventCamera != null)
+                EventCamera.gameObject.SetActive(false);
+            if (EventBackground != null)
+                EventBackground.gameObject.SetActive(false);
+            if (_sequenceRoutine != null)
+                StopCoroutine(_sequenceRoutine);
+            _sequenceRoutine = StartCoroutine(RunKraterSequence());
+            return;
+        }
+
+        if (KraterStage != null)
+            KraterStage.Hide();
         if (EventCamera != null)
             EventCamera.gameObject.SetActive(true);
 
@@ -171,6 +219,112 @@ public class EventHandler : MonoBehaviour
             yield return _eventImageIntroRoutine;
             _eventImageIntroRoutine = null;
         }
+    }
+
+    IEnumerator RunKraterSequence()
+    {
+        EventDefinition definition = _currentDefinition;
+        if (EventScreenHandler != null)
+        {
+            EventScreenHandler.HideAllOptions();
+            EventScreenHandler.ApplyKraterSummary(definition.Title);
+            EventScreenHandler.ClearEventText();
+        }
+
+        KraterStage.OptionHovered -= OnKraterOptionHovered;
+        KraterStage.OptionChosen -= OnKraterOptionChosen;
+        KraterStage.OptionHovered += OnKraterOptionHovered;
+        KraterStage.OptionChosen += OnKraterOptionChosen;
+        KraterStage.Show(definition, ChoiceText, RewardText, CanChooseOption);
+
+        for (float t = 0f; t < KraterTextDelay; t += Time.deltaTime)
+        {
+            if (!_eventRunning)
+                yield break;
+            yield return null;
+        }
+
+        if (_eventRunning && EventScreenHandler != null)
+            yield return StartCoroutine(EventScreenHandler.PlayEventBodyTyping(definition.EventText));
+    }
+
+    string ChoiceText(int optionIndex) => StripRewardLine(_currentDefinition.Options[optionIndex].OptionText);
+
+    string RewardText(int optionIndex) => EventOutcomePreview.Describe(_currentDefinition.Options[optionIndex].Outcome);
+
+    // Older option text ends with a hand-typed "(Gain Card)" line; the krater writes that line from the outcome.
+    static string StripRewardLine(string optionText)
+    {
+        if (string.IsNullOrEmpty(optionText))
+            return string.Empty;
+        string text = optionText.Trim();
+        int open = text.LastIndexOf('(');
+        if (open > 0 && text.EndsWith(")"))
+            text = text.Substring(0, open).Trim();
+        return text;
+    }
+
+    bool CanChooseOption(int optionIndex)
+    {
+        EventOutcomeData outcome = _currentDefinition.Options[optionIndex].Outcome;
+        return outcome == null
+            || outcome.HeartstringCost <= 0
+            || Controller.Instance.RunHeartStrings >= outcome.HeartstringCost;
+    }
+
+    // The hovered choice's reward stands on the altar beside the krater (EventRewardDisplay), with its own popups.
+    void OnKraterOptionHovered(int optionIndex)
+    {
+        EventRewardDisplay display = KraterStage != null ? KraterStage.RewardDisplay : null;
+        if (display == null || _currentDefinition == null)
+            return;
+        if (optionIndex < 0 || optionIndex >= _currentDefinition.Options.Count)
+            display.Hide();
+        else
+            display.Show(_currentDefinition.Options[optionIndex].Outcome);
+    }
+
+    void OnKraterOptionChosen(int optionIndex)
+    {
+        if (!_eventRunning || _currentDefinition == null)
+            return;
+        var options = _currentDefinition.Options;
+        if (options == null || optionIndex < 0 || optionIndex >= options.Count)
+            return;
+
+        KraterStage.ShowChoice(optionIndex);
+        if (EventScreenHandler != null)
+            EventScreenHandler.CancelEventBodyTyping();
+
+        EventOptionData option = options[optionIndex];
+        // The chosen reward stays on the altar while the closing text is read; its popups go.
+        if (KraterStage.RewardDisplay != null)
+        {
+            KraterStage.RewardDisplay.Show(option.Outcome);
+            KraterStage.RewardDisplay.HidePopups();
+        }
+        if (option.Outcome != null && option.Outcome.OutcomeType == EventOutcomeType.CopyCardInDeck)
+        {
+            BeginCopyCardSelection();
+            return;
+        }
+
+        ApplyOutcome(option.Outcome);
+        if (string.IsNullOrEmpty(option.ResultText) || EventScreenHandler == null)
+        {
+            CompleteAndReturn();
+            return;
+        }
+
+        if (_sequenceRoutine != null)
+            StopCoroutine(_sequenceRoutine);
+        _sequenceRoutine = StartCoroutine(ShowResult(option.ResultText));
+    }
+
+    IEnumerator ShowResult(string resultText)
+    {
+        EventScreenHandler.ShowContinue(CompleteAndReturn);
+        yield return StartCoroutine(EventScreenHandler.PlayEventBodyTyping(resultText));
     }
 
     IEnumerator RunEventImageIntroCoroutine()
@@ -394,6 +548,13 @@ public class EventHandler : MonoBehaviour
             EventScreenHandler.CancelEventBodyTyping();
             EventScreenHandler.HideAllOptions();
             EventScreenHandler.SetOptionsInteractable(false);
+            EventScreenHandler.HideContinue();
+        }
+        if (KraterStage != null)
+        {
+            KraterStage.Interactive = false;
+            if (KraterStage.RewardDisplay != null)
+                KraterStage.RewardDisplay.HidePopups();
         }
 
         var complete = _onEventComplete;
@@ -421,5 +582,9 @@ public class EventHandler : MonoBehaviour
 
         if (EventCamera != null)
             EventCamera.gameObject.SetActive(false);
+
+        if (KraterStage != null)
+            KraterStage.Hide();
+        _usingKrater = false;
     }
 }

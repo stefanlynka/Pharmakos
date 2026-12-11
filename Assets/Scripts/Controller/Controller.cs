@@ -1877,7 +1877,7 @@ public class Controller : MonoBehaviour
 
         Camera shakeCamera = null;
         if (CurrentScreen == ScreenName.Event && EventHandler != null)
-            shakeCamera = EventHandler.EventCamera;
+            shakeCamera = EventHandler.ActiveCamera;
         if (shakeCamera == null && TempleHandler != null)
             shakeCamera = TempleHandler.TempleCamera;
         if (shakeCamera == null

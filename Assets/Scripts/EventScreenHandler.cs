@@ -16,6 +16,16 @@ public class EventScreenHandler : MonoBehaviour
     public GameObject Popup1;
     public GameObject Popup2;
 
+    [Header("Krater stage")]
+    [Tooltip("The story plaque used when the event is staged on the krater (EventDefinition.Frieze set).")]
+    public EventSummaryView KraterSummary;
+    [Tooltip("The myth's name above the story on the krater stage.")]
+    public TextMeshProUGUI KraterTitle;
+    [Tooltip("The plaque KraterTitle sits on; hidden when the event has no title.")]
+    public GameObject KraterTitlePlaque;
+    [Tooltip("Shown under the closing text once a choice is made, to leave the event.")]
+    public Button ContinueButton;
+
     TextMeshProUGUI _eventText;
 
     Coroutine _typewriterRoutine;
@@ -27,6 +37,10 @@ public class EventScreenHandler : MonoBehaviour
     public void ApplySummaryPosition(EventSummaryPosition position)
     {
         _eventText = null;
+        if (KraterSummary != null && KraterSummary.Container != null)
+            KraterSummary.Container.SetActive(false);
+        if (KraterTitlePlaque != null)
+            KraterTitlePlaque.SetActive(false);
         if (EventSummaryPositions == null)
             return;
 
@@ -51,6 +65,60 @@ public class EventScreenHandler : MonoBehaviour
 
         if (_eventText == null)
             Debug.LogWarning($"EventScreenHandler: no EventSummaryView for summary position {position}. Assign one in EventSummaryPositions.");
+    }
+
+    /// <summary>Hides the backdrop story boxes and routes the story to the krater stage's plaque, titled <paramref name="title"/>.</summary>
+    public void ApplyKraterSummary(string title)
+    {
+        _eventText = null;
+        if (EventSummaryPositions != null)
+        {
+            foreach (EventSummaryView view in EventSummaryPositions)
+            {
+                if (view != null && view.Container != null)
+                    view.Container.SetActive(false);
+            }
+        }
+
+        if (KraterSummary == null)
+        {
+            Debug.LogWarning("EventScreenHandler: no KraterSummary assigned for krater events.");
+            return;
+        }
+
+        if (KraterSummary.Container != null)
+            KraterSummary.Container.SetActive(true);
+        _eventText = KraterSummary.SummaryText;
+        if (KraterTitle != null)
+            KraterTitle.text = title ?? string.Empty;
+        if (KraterTitlePlaque != null)
+            KraterTitlePlaque.SetActive(!string.IsNullOrEmpty(title));
+    }
+
+    public void ShowContinue(System.Action onContinue)
+    {
+        if (ContinueButton == null)
+        {
+            onContinue?.Invoke();
+            return;
+        }
+
+        ContinueButton.onClick.RemoveAllListeners();
+        ContinueButton.onClick.AddListener(() =>
+        {
+            HideContinue();
+            onContinue?.Invoke();
+        });
+        ContinueButton.interactable = true;
+        ContinueButton.gameObject.SetActive(true);
+    }
+
+    public void HideContinue()
+    {
+        if (ContinueButton == null)
+            return;
+        ContinueButton.onClick.RemoveAllListeners();
+        ContinueButton.gameObject.SetActive(false);
     }
 
     public void ShowTypingText(string fullText)

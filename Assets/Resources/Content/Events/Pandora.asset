@@ -28,6 +28,9 @@ MonoBehaviour:
       OutcomeType: 2
       RewardInfo:
       - PandorasBox
+      HeartstringCost: 0
+    ResultText: She lets it go with both hands, as if it were heavier than it looks.
+      Walking away, you feel something shift inside.
   - OptionText: 'Offer to open the box for her
 
       (Gain Trinket)'
@@ -35,3 +38,8 @@ MonoBehaviour:
       OutcomeType: 2
       RewardInfo:
       - PandorasHope
+      HeartstringCost: 0
+    ResultText: The lid lifts. Something small and bright climbs out, looks back
+      at her, and stays.
+  Frieze: {fileID: 2800000, guid: 9e3c1c15c20b9a540992bc0dda9b9827, type: 3}
+  Title: Pandora

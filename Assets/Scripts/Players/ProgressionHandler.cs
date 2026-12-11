@@ -13,6 +13,7 @@ public class ProgressionHandler
     public static bool ForceCombatEnemyHealthToOne = false;
     private const DeckName FORCED_FIRST_ENEMY = DeckName.None; // DeckName.None to disable
     private const string FORCED_STARTER_BUNDLE_RITUAL = ""; // HestiaMinor // e.g. nameof(HadesMinor); "" to disable
+    private const string FORCED_FIRST_EVENT = ""; // EventDefinition asset name, e.g. "Pandora"; "" to disable
     public const int BossPoolNumber = 4;
     public const int HighestEnemyPoolNumber = 3;
 
@@ -2329,6 +2330,21 @@ public class ProgressionHandler
     public void RegisterEventEncounter()
     {
         CurrentLevel++;
+    }
+
+    private bool hasTakenForcedFirstEvent = false;
+
+    /// <summary>
+    /// Testing: the first event of a run is <see cref="FORCED_FIRST_EVENT"/> (an EventDefinition asset name) when it's set.
+    /// Returns it once per ProgressionHandler (so once per run, and again after Continue, like FORCED_FIRST_ENEMY).
+    /// </summary>
+    public bool TryTakeForcedFirstEvent(out string eventName)
+    {
+        eventName = FORCED_FIRST_EVENT;
+        if (string.IsNullOrEmpty(eventName) || hasTakenForcedFirstEvent)
+            return false;
+        hasTakenForcedFirstEvent = true;
+        return true;
     }
 
     /// <summary>Overworld Styx node: advance level without combat.</summary>

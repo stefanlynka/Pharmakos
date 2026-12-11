@@ -156,6 +156,86 @@ public static class EventOutcomePreview
         }
     }
 
+    /// <summary>
+    /// A short line saying what a choice gives and costs ("Gain Pandora's Box", "Lose 1 Heartstring, gain First
+    /// Flame"), made from the outcome so it never has to be typed into the option text.
+    /// </summary>
+    public static string Describe(EventOutcomeData outcome)
+    {
+        if (outcome == null)
+            return "Nothing";
+
+        string gain = DescribeGain(outcome);
+        if (outcome.HeartstringCost <= 0)
+            return gain;
+
+        string cost = "Lose " + outcome.HeartstringCost + (outcome.HeartstringCost == 1 ? " Heartstring" : " Heartstrings");
+        return gain == "Nothing" ? cost : cost + ", " + char.ToLowerInvariant(gain[0]) + gain.Substring(1);
+    }
+
+    static string DescribeGain(EventOutcomeData outcome)
+    {
+        var info = outcome.RewardInfo ?? new System.Collections.Generic.List<string>();
+        switch (outcome.OutcomeType)
+        {
+            case EventOutcomeType.GainCard:
+            {
+                var names = new System.Collections.Generic.List<string>();
+                foreach (string rewardName in info)
+                {
+                    Card card = TryCreateCard(rewardName);
+                    if (card != null) names.Add(card.GetName());
+                }
+                return names.Count == 0 ? "Gain a card" : "Gain " + JoinCounted(names);
+            }
+            case EventOutcomeType.GainTrinket:
+            {
+                var names = new System.Collections.Generic.List<string>();
+                foreach (string rewardName in info)
+                {
+                    Trinket trinket = TryCreateTrinket(rewardName);
+                    if (trinket != null) names.Add(trinket.Name);
+                }
+                return names.Count == 0 ? "Gain a trinket" : "Gain " + JoinCounted(names);
+            }
+            case EventOutcomeType.GainRituals:
+                return "Choose a new ritual";
+            case EventOutcomeType.GainHeartstring:
+            {
+                int count = info.Count > 0 && int.TryParse(info[0], out int parsed) ? parsed : 1;
+                return "Gain " + count + (count == 1 ? " Heartstring" : " Heartstrings");
+            }
+            case EventOutcomeType.CopyCardInDeck:
+                return "Copy a card in your deck";
+            case EventOutcomeType.RemoveCardFromDeck:
+                return "Remove a card from your deck";
+            case EventOutcomeType.RemoveAllSmallFollowers:
+                return "Remove every 0 and 1 cost Follower from your deck";
+            case EventOutcomeType.BecomeLastEnemy:
+                return "Become the enemy you last fought";
+            case EventOutcomeType.RebukeTheGods:
+                return "Rebuke the Gods";
+            default:
+                return "Nothing";
+        }
+    }
+
+    // "Drown" x2 → "2 Drown"; distinct names joined with "and".
+    static string JoinCounted(System.Collections.Generic.List<string> names)
+    {
+        var counts = new System.Collections.Generic.Dictionary<string, int>();
+        var order = new System.Collections.Generic.List<string>();
+        foreach (string name in names)
+        {
+            if (!counts.ContainsKey(name)) { counts[name] = 0; order.Add(name); }
+            counts[name]++;
+        }
+        var parts = new System.Collections.Generic.List<string>();
+        foreach (string name in order)
+            parts.Add(counts[name] > 1 ? counts[name] + " " + name : name);
+        return string.Join(" and ", parts);
+    }
+
     public static bool TryGetOfferedRituals(System.Collections.Generic.List<string> rewardInfo, out Ritual topReward, out Ritual bottomReward)
     {
         topReward = null;
@@ -227,6 +307,12 @@ public static class EventOutcomePreview
 
     static void ApplyGainHeartstrings(System.Collections.Generic.List<string> rewardInfo)
     {
+        Controller.Instance.AddHeartstrings(HeartstringAmount(rewardInfo));
+    }
+
+    /// <summary>How many heartstrings a GainHeartstring outcome gives: a number in its first entry, else one per entry, at least one.</summary>
+    public static int HeartstringAmount(System.Collections.Generic.List<string> rewardInfo)
+    {
         int amount = 1;
         if (rewardInfo != null && rewardInfo.Count > 0)
         {
@@ -245,8 +331,7 @@ public static class EventOutcomePreview
                     amount = namedEntries;
             }
         }
-
-        Controller.Instance.AddHeartstrings(amount);
+        return amount;
     }
 
     public static Card TryCreateCard(string typeName)
