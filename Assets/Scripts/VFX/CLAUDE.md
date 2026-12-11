@@ -69,3 +69,9 @@
   (`Claude/VFXReview/Flood/coverage.py`).
 - **Painted hearts** (Aphrodite's elopement, `FollowerElopeAnimation`): a 2x2 sheet `Assets/VFX/Particles/PaintHearts.png` (`Tools/VFX/build_paint_hearts.py`: two round lobes into a point, bristle streaks along each lobe's stroke, white so particle colour tints them) on `Resources/VFX/Materials/ParticleHearts` (a copy of `ParticleDefault`). Particles that use a sheet set up the texture-sheet module themselves (2x2, random start frame); keep start rotation small, an upside-down heart reads as something else. Deep rose fading to wine: pastel pink read as clip art on the dark board.
 - **Arc shots land on moving targets:** `ArcProjectileAnimation` bends the path onto the target's live centre (`AttackArrowPreview.TryGetTargetCenter`) more as it nears it, so stones, arrows and painted projectiles still hit a card that is settling or re-spacing.
+- **Ambient strokes** (`AmbientStrokes`, scene component): a place's slow, never-ending paint (the Styx landing's river
+  mist). Keeps `Count` SpriteRenderer strokes painting in, drifting and wiping out inside a local box, respawning each
+  somewhere new; they start part-way through their lives so the effect is already there on arrival, and only run while
+  `FacingCamera` is on. Strokes face the camera but are depth-tested, so a mist laid round an altar's foot shows only
+  where the floor does. Overlapping strokes stack their alpha: in a narrow margin 10+ Foam strokes at 0.13 read as
+  opaque paper scraps, so ambient mist sits at 0.04-0.09. Count is read in `Start`; change it in edit mode.

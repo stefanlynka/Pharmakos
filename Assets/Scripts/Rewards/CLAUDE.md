@@ -28,3 +28,22 @@ The card reward screen (`3DAreas/CardRewardArea`) hands its cards out on an alta
 - Dropping a ritual into a new holder plays `AudioHandler.PlayStoneDrag` (`Resources/Audio/SFX/Rituals/StoneDrag`, rendered by `Tools/Audio/build_stone_drag.py`); a ritual released back where it was is silent.
 - On Continue, every ritual the player had when the screen loaded that ends up in a reward holder burns in tribute (the temple's `VfxLibrary.FireBrushStrokes`) before the screen moves on (`Tribute` inspector fields). The fire is tuned for card-sized anchors, so it plays on a child anchor scaled by the ritual's collider width / `cardWidthForFire`. Burned rituals stay hidden (renderers and lights off) until the next `Load`, because the screen may still be fading out when `Cleanup` runs.
 - **Starting devotion / Gifts of the Styx clicks:** `MenuSelectionHandler.Activate(..., blockAfterClick, showCardPopups)`. Screens whose clicks only select or toggle pass `blockAfterClick: false`, so quick clicks between choices aren't eaten by the 0.35 s `InputGuard` block; `showCardPopups` shows the full card popup (and any card it names) for a hovered `ViewCard`, which needs the cards' colliders on (`StarterBundleBucket` loads them with colliders).
+
+## Place identity (2026-12-10, `Docs/StyleGuide.md` "One altar, a different place each time")
+
+The altar stays the same; each screen's place is built round it. Done so far: the **River Styx landing**
+(`3DAreas/StyxArea/StyxLanding`, scene objects):
+- **Wave band:** the Styx altar's `AltarKeyBand.BandMaterial` is `RewardAltar_WaveBand.mat` (texture from
+  `Tools/Altar/wave_band.py`: a running wave on the key's rails and grid, so `PeriodPerWidth` stays 8/9). Any altar can
+  take another band the same way: a band material copy with a new texture.
+- **RiverLight:** a cold, muted teal point light (0.34, 0.62, 0.62), 5000 at local (0, 45, 70), range 130, behind the
+  river: it washes the bank and the far band, the warm main light still leads on the cards. At (0, 24, 30) it made a hot
+  spot on the water. The river itself sits under the title plaque, so the place shows in the margins.
+- **MistLeft / MistRight / MistRiver:** `AmbientStrokes` boxes of Foam strokes at the altar's foot (y 18-21), opacity
+  0.03-0.07, drifting +x with the river. The altar body hides the strokes behind it.
+- **MooringPost:** Meshy sculpt `Assets/MeshyImports/StyxPost` (concept `Claude/AreaIdentity/Styx/StyxPost_concept_a.png`,
+  made with the reward altar concept as the style reference; GLB converted with `meshy_glb_to_fbx.py`, decimated to 40k
+  tris). The model child is offset so the root sits on the ground; scale 7.4 keeps its top (local y 31.3) under the
+  flood anchor (y 32), so the crossing still covers it (checked mid-flood). `LanternLight` is a faint cold spill (30):
+  stronger, it lights the post's glossy side teal instead of the lantern.
+- Edit-mode renders of `StyxCamera` show the placeholder Temple ground: `RewardGround` swaps in The Gate only at runtime.
