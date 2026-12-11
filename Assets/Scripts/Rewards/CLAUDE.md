@@ -31,8 +31,27 @@ The card reward screen (`3DAreas/CardRewardArea`) hands its cards out on an alta
 
 ## Place identity (2026-12-10, `Docs/StyleGuide.md` "One altar, a different place each time")
 
-The altar stays the same; each screen's place is built round it. Done so far: the **River Styx landing**
-(`3DAreas/StyxArea/StyxLanding`, scene objects):
+The altar stays the same; each screen's place is built round it: its band, its light, one low prop on the floor beside
+it and a sound bed (`AreaAmbience`, see `Assets/Scripts/Audio/CLAUDE.md`). Decision log with the alternatives tried:
+`Claude/AreaIdentity/DecisionLog.md`.
+
+**Props must be low.** Every area camera looks steeply down with a 60-degree lens and the altar fills the middle, so
+props stand at the frame edges, where tall things splay outward and read as toppling (tall burners, a tropaion and a
+hekataion were all tried and dropped). Squat or flat objects (bowls, a shield lying down, a dish) read well. Place
+them by casting from the area's camera at the screen point you want onto `RewardGround`'s plane (the shop's floor is
+tilted 8.5 degrees), and size them in the area's altar units: the areas are built at very different scales (the ritual
+reward's altar is 16.8x the temple's). Meshy props share the reward altar's material setup, but a bowl facing the main
+spot needs a darker tint or the grading saturates it.
+
+- **Temple + ritual reward = a sanctuary** (`TempleArea/Sanctuary`, `RitualRewardArea/Sanctuary`): laurel band
+  (`Tools/Altar/laurel_band.py`), two low burners of coals (`MeshyImports/TempleBurner`: emission map cut from the
+  texture's ember pixels, tint 0.25/0.185/0.155, `EmberLight` 0.9 with a `TorchFlickerLight`, toggled after changing
+  the intensity because it captures its base in `OnEnable`).
+- **Market = the Fates' stall** (`ShopArea/Stall`): guilloche band (`Tools/Altar/guilloche_band.py`, two threads
+  twisting, the heartstrings), a black-glaze basket of the Fates' wool in the top-left corner (`MeshyImports/FatesBasket`,
+  tint lightened to 0.72/0.64/0.57 so the wool reads cream). No lamp: a moving light would move on the cards.
+
+The **River Styx landing** (`3DAreas/StyxArea/StyxLanding`, scene objects):
 - **Wave band:** the Styx altar's `AltarKeyBand.BandMaterial` is `RewardAltar_WaveBand.mat` (texture from
   `Tools/Altar/wave_band.py`: a running wave on the key's rails and grid, so `PeriodPerWidth` stays 8/9). Any altar can
   take another band the same way: a band material copy with a new texture.
