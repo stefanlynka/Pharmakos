@@ -2723,8 +2723,8 @@ public class Typhon : Follower
     }
     private void CustomEffectAction(FollowerEffect effectDef, Follower instanceTarget, int offset)
     {
-        RefreshFollowerAttackInstance newEffectInstance = new RefreshFollowerAttackInstance(effectDef, instanceTarget, offset, 0, EffectTrigger.OnKill);
-        newEffectInstance.Init(1);
+        // "Can attack again" is a Frenzy stack until the end of the turn, as with Ares' Major ritual
+        GrantFrenzyThisTurnInstance newEffectInstance = new GrantFrenzyThisTurnInstance(effectDef, instanceTarget, offset, 0, EffectTrigger.OnKill);
         effectDef.EffectInstances.Add(newEffectInstance);
     }
 }
