@@ -169,10 +169,13 @@ public static class CueTestSetups
     /// <summary>True when the showcase list (ShowcaseSetups, the Showcase row) is the one being stepped through instead of the benches.</summary>
     public static bool ShowcaseMode;
     static Setup[] List => ShowcaseMode ? ShowcaseSetups.Setups : Setups;
-    public static Setup Active => Current >= 0 && Current < List.Length ? List[Current] : null;
+    /// <summary>A setup built elsewhere (ShortsScript's stage lines) that the next load uses instead of the lists; Step clears it.</summary>
+    public static Setup Override;
+    public static Setup Active => Override ?? (Current >= 0 && Current < List.Length ? List[Current] : null);
 
     public static void Step(int step, bool showcase = false)
     {
+        Override = null;
         if (showcase != ShowcaseMode)
         {
             ShowcaseMode = showcase;

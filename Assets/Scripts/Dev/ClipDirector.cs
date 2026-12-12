@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 using System.Threading;
+using Unity.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Experimental.Rendering;
@@ -15,7 +16,9 @@ using UnityEngine.UI;
 /// steps (move the pointer, press, release, wait, call code, start/stop recording) run in game time.
 /// While a take runs, the pointer is scripted (<see cref="PointerInput"/>) and a drawn cursor stands in for the
 /// mouse. Steps run in real (unscaled) time. Recording captures real-time frames with their timestamps to
-/// Claude/Clips/&lt;name&gt;/ (JPGs + times.txt); Tools/Clips/make_gifs.py resamples and turns them into GIFs.
+/// Claude/Clips/&lt;name&gt;/ (JPGs + times.txt), plus the final audio mix (audio.wav), the pointer and camera focus
+/// per frame (track.txt) and the time each step started (markers.txt). Tools/Clips/make_gifs.py turns recordings
+/// into GIFs; Tools/Shorts/make_short.py into vertical shorts (see Tools/Shorts/README.md).
 /// Start one from MCP execute_code: <c>ClipDirector.Play(new ClipDirector.Take().Record("x").MoveTo(...)...)</c>,
 /// then poll <see cref="Status"/>.
 /// </summary>
@@ -29,6 +32,8 @@ public class ClipDirector : MonoBehaviour
     public static bool ShowCursor = true;
     /// <summary>Cursor height as a fraction of the screen height (48 px at 1080p, the real cursor's size).</summary>
     public static float CursorScreenFraction = 48f / 1080f;
+    /// <summary>Diagnostics: false records sound, markers and the track but no frames.</summary>
+    public static bool CaptureFrames = true;
 
     const string CursorPath = "Images/UI/cursors/cursor1";
     const string PressedCursorPath = "Images/UI/cursors/cursor2";
@@ -42,6 +47,12 @@ public class ClipDirector : MonoBehaviour
 
     // Recording.
     string recordFolder;
+    double recordStart;
+    Func<Vector2> focus;
+    ClipAudioTap audioTap;
+    long recordStartTicks;
+    readonly List<(double time, string label)> markers = new List<(double, string)>();
+    readonly List<string> track = new List<string>();
     int recordFrame;
     int pendingWrites;
     bool recording;
@@ -107,6 +118,13 @@ public class ClipDirector : MonoBehaviour
 
     public static string Log => string.Join("\n", Instance != null ? Instance.log : new List<string>());
 
+    /// <summary>Adds a line to the running take's log (shown in Status when it finishes) and the console.</summary>
+    public static void LogLine(string line)
+    {
+        Debug.LogWarning("ClipDirector: " + line);
+        if (Instance != null) Instance.log.Add(line);
+    }
+
     // ------------------------------------------------------------------ take
 
     /// <summary>A scripted sequence. Every method adds a step and returns the take, so steps chain.</summary>
@@ -146,6 +164,13 @@ public class ClipDirector : MonoBehaviour
             Add("wait until " + label, d => d.WaitFor(condition, timeout, label));
         public Take Do(Action action, string label = "do") => Add(label, d => Once(action));
         public Take Note(string text) => Add("note: " + text, d => Once(() => d.log.Add(text)));
+        /// <summary>A named point in the recording (markers.txt), for cutting by name instead of by seconds.</summary>
+        public Take Mark(string label) => Add("mark " + label, d => Once(() => d.AddMarker("mark:" + label)));
+        /// <summary>What the shorts camera should look at from here on (track.txt); null: back to following the pointer.</summary>
+        public Take Focus(Func<Vector2> target) => Add("focus", d => Once(() => d.focus = target));
+        public Take Focus(Transform target) => Focus(target == null ? null : (Func<Vector2>)(() => ScreenOf(target)));
+        /// <summary>Shows or hides the drawn cursor from here on.</summary>
+        public Take Cursor(bool visible) => Add("cursor " + visible, d => Once(() => { ShowCursor = visible; d.SetCursorVisible(true); }));
 
         static IEnumerator Once(Action action) { action(); yield break; }
     }
@@ -163,12 +188,14 @@ public class ClipDirector : MonoBehaviour
     IEnumerator Run(Take take)
     {
         log.Clear();
+        focus = null;
         PointerInput.SetScripted(true);
         SetCursorVisible(true);
         int index = 0;
         foreach (var step in take.Steps)
         {
             index++;
+            if (recording) AddMarker($"step {index}: {step.name}");
             Status = $"step {index}/{take.Steps.Count}: {step.name}" + (recording ? $" (recording, {recordFrame} frames)" : "");
             IEnumerator routine;
             try { routine = step.run(this); }
@@ -201,7 +228,7 @@ public class ClipDirector : MonoBehaviour
     {
         if (mouseOver != null) mouseOver.SendMessage("OnMouseExit", SendMessageOptions.DontRequireReceiver);
         mouseOver = mousePressed = null;
-        if (recording) { recording = false; WriteInfo(); }
+        if (recording) { recording = false; StopAudio(); WriteInfo(); }
         PointerInput.SetScripted(false);
         SetCursorVisible(false);
         current = null;
@@ -368,11 +395,18 @@ public class ClipDirector : MonoBehaviour
             foreach (string file in Directory.GetFiles(recordFolder, "frame_*.*")) File.Delete(file);
             File.Delete(Path.Combine(recordFolder, "clip.txt"));
             File.Delete(Path.Combine(recordFolder, "times.txt"));
+            foreach (string extra in new[] { "track.txt", "markers.txt", "audio.wav" })
+                File.Delete(Path.Combine(recordFolder, extra));
         }
         Directory.CreateDirectory(recordFolder);
         recordFrame = 0;
         droppedFrames = 0;
         lock (stamps) stamps.Clear();
+        markers.Clear();
+        track.Clear();
+        recordStart = Time.realtimeSinceStartupAsDouble;
+        recordStartTicks = System.Diagnostics.Stopwatch.GetTimestamp();
+        StartAudio();
         recording = true;
         StartCoroutine(CaptureLoop());
         yield break;
@@ -382,6 +416,7 @@ public class ClipDirector : MonoBehaviour
     {
         if (!recording) yield break;
         recording = false;
+        StopAudio();
         while (Volatile.Read(ref pendingWrites) > 0) yield return null;
         WriteInfo();
         log.Add($"recorded {recordFrame} frames ({droppedFrames} dropped) to {recordFolder}");
@@ -393,6 +428,21 @@ public class ClipDirector : MonoBehaviour
         var sb = new System.Text.StringBuilder();
         sb.Append($"fps={currentTake?.Fps ?? 25}\nframes={recordFrame}\ndropped={droppedFrames}\n");
         sb.Append($"width={UnityEngine.Screen.width}\nheight={UnityEngine.Screen.height}\nflipped={(SystemInfo.graphicsUVStartsAtTop ? 1 : 0)}\n");
+        var inv = System.Globalization.CultureInfo.InvariantCulture;
+        if (audioTap != null && audioTap.FirstTicks >= 0)
+        {
+            WriteWav(Path.Combine(recordFolder, "audio.wav"), audioTap.TakeSamples(AudioSettings.outputSampleRate), audioTap.Channels, AudioSettings.outputSampleRate);
+            sb.Append($"audio_gaps={audioTap.Gaps}\naudio_gap_seconds={audioTap.GapSeconds.ToString("0.000", inv)}\n");
+            File.WriteAllText(Path.Combine(recordFolder, "audio_chunks.txt"), audioTap.ChunkLog);
+            // Seconds from the first frame's clock to the first audio sample (both real time).
+            double offset = (audioTap.FirstTicks - recordStartTicks) / (double)System.Diagnostics.Stopwatch.Frequency;
+            sb.Append("audio_offset=").Append(offset.ToString("0.0000", inv)).Append('\n');
+        }
+        if (audioTap != null) { Destroy(audioTap); audioTap = null; }
+        File.WriteAllText(Path.Combine(recordFolder, "track.txt"), string.Join("\n", track) + "\n");
+        var markerLines = new System.Text.StringBuilder();
+        foreach (var (time, label) in markers) markerLines.Append(time.ToString("0.0000", inv)).Append('\t').Append(label).Append('\n');
+        File.WriteAllText(Path.Combine(recordFolder, "markers.txt"), markerLines.ToString());
         File.WriteAllText(Path.Combine(recordFolder, "clip.txt"), sb.ToString());
         lock (stamps)
         {
@@ -407,15 +457,36 @@ public class ClipDirector : MonoBehaviour
     // slow), at most MaxCaptureRate a second, read back without stalling the GPU and encoded off the main thread.
     // Each frame's real time goes to times.txt; make_gifs.py resamples to an even frame rate from those.
     const float MaxCaptureRate = 50f;
-    const int MaxPendingFrames = 24;
+    const int MaxPendingFrames = 30;
     const int JpgQuality = 95;
     int droppedFrames;
     readonly List<(int index, double time)> stamps = new List<(int, double)>();
 
+    // JPG encoding runs on a few below-normal-priority threads of its own. On the thread pool it took every core at
+    // 1440p, and the audio mixer thread starved: the recorded sound (and the editor's own) dropped buffers.
+    // Five keep up with 4K at ~30 fps on 16 cores without starving the audio thread; fewer on small machines.
+    static readonly int EncodeThreads = Mathf.Clamp(SystemInfo.processorCount / 3, 2, 5);
+    static System.Collections.Concurrent.BlockingCollection<Action> encodeQueue;
+    static System.Collections.Concurrent.BlockingCollection<Action> EncodeQueue
+    {
+        get
+        {
+            if (encodeQueue != null) return encodeQueue;
+            encodeQueue = new System.Collections.Concurrent.BlockingCollection<Action>();
+            for (int i = 0; i < EncodeThreads; i++)
+            {
+                var thread = new Thread(() => { foreach (Action job in encodeQueue.GetConsumingEnumerable()) job(); })
+                { IsBackground = true, Priority = System.Threading.ThreadPriority.BelowNormal, Name = "ClipDirector encode " + i };
+                thread.Start();
+            }
+            return encodeQueue;
+        }
+    }
+
     IEnumerator CaptureLoop()
     {
         var endOfFrame = new WaitForEndOfFrame();
-        double start = Time.realtimeSinceStartupAsDouble;
+        double start = recordStart;
         double lastShot = double.NegativeInfinity;
         while (recording)
         {
@@ -423,6 +494,7 @@ public class ClipDirector : MonoBehaviour
             if (!recording) break;
             double now = Time.realtimeSinceStartupAsDouble - start;
             if (now - lastShot < 1.0 / MaxCaptureRate - 0.002) continue;
+            if (!CaptureFrames) continue;
             if (Volatile.Read(ref pendingWrites) >= MaxPendingFrames) { droppedFrames++; continue; }
             lastShot = now;
 
@@ -431,25 +503,172 @@ public class ClipDirector : MonoBehaviour
             ScreenCapture.CaptureScreenshotIntoRenderTexture(target);
             int index = recordFrame++;
             double stamp = now;
+            Vector2 pointer = PointerInput.Position;
+            Vector2 focusPoint = new Vector2(-1f, -1f);
+            if (focus != null)
+            {
+                try { focusPoint = focus(); } catch (Exception) { focus = null; }
+            }
+            var inv = System.Globalization.CultureInfo.InvariantCulture;
+            track.Add(string.Format(inv, "{0} {1:0.0} {2:0.0} {3} {4:0.0} {5:0.0}", index, pointer.x, pointer.y,
+                PointerInput.GetButton(0) ? 1 : 0, focusPoint.x, focusPoint.y));
             string path = Path.Combine(recordFolder, $"frame_{index:D5}.jpg");
             Interlocked.Increment(ref pendingWrites);
-            UnityEngine.Rendering.AsyncGPUReadback.Request(target, 0, TextureFormat.RGBA32, request =>
+            // No managed allocations per frame: at 1440p a fresh 15 MB array a frame made the GC pause often enough
+            // to starve the audio callback (OnAudioFilterRead is managed), so the recorded sound lost buffers.
+            // Readbacks land in pooled native arrays, and JPGs are encoded into native memory.
+            NativeArray<byte> pixels = RentPixels(width * height * 4);
+            UnityEngine.Rendering.AsyncGPUReadback.RequestIntoNativeArray(ref pixels, target, 0, TextureFormat.RGBA32, request =>
             {
                 RenderTexture.ReleaseTemporary(target);
-                if (request.hasError) { Interlocked.Decrement(ref pendingWrites); droppedFrames++; return; }
-                byte[] raw = request.GetData<byte>().ToArray();
+                if (request.hasError) { ReturnPixels(pixels); Interlocked.Decrement(ref pendingWrites); droppedFrames++; return; }
                 lock (stamps) stamps.Add((index, stamp));
-                ThreadPool.QueueUserWorkItem(_ =>
+                EncodeQueue.Add(() =>
                 {
                     try
                     {
-                        byte[] jpg = ImageConversion.EncodeArrayToJPG(raw, GraphicsFormat.R8G8B8A8_UNorm, (uint)width, (uint)height, 0, JpgQuality);
-                        File.WriteAllBytes(path, jpg);
+                        using (NativeArray<byte> jpg = ImageConversion.EncodeNativeArrayToJPG(pixels, GraphicsFormat.R8G8B8A8_UNorm, (uint)width, (uint)height, 0, JpgQuality))
+                        {
+                            byte[] buffer = WriteBuffer(jpg.Length);
+                            NativeArray<byte>.Copy(jpg, 0, buffer, 0, jpg.Length);
+                            using (var file = new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.None, 1 << 16))
+                                file.Write(buffer, 0, jpg.Length);
+                        }
                     }
                     catch (Exception e) { Debug.LogWarning("ClipDirector: frame write failed: " + e.Message); }
-                    finally { Interlocked.Decrement(ref pendingWrites); }
+                    finally { ReturnPixels(pixels); Interlocked.Decrement(ref pendingWrites); }
                 });
             });
+        }
+    }
+
+    static readonly System.Collections.Concurrent.ConcurrentBag<NativeArray<byte>> pixelPool = new System.Collections.Concurrent.ConcurrentBag<NativeArray<byte>>();
+    [ThreadStatic] static byte[] writeBuffer;
+
+    static NativeArray<byte> RentPixels(int length)
+    {
+        while (pixelPool.TryTake(out NativeArray<byte> pooled))
+        {
+            if (pooled.Length == length) return pooled;
+            pooled.Dispose(); // the resolution changed
+        }
+        return new NativeArray<byte>(length, Allocator.Persistent, NativeArrayOptions.UninitializedMemory);
+    }
+
+    static void ReturnPixels(NativeArray<byte> pixels) => pixelPool.Add(pixels);
+
+    static byte[] WriteBuffer(int length)
+    {
+        if (writeBuffer == null || writeBuffer.Length < length) writeBuffer = new byte[Math.Max(length, 4 << 20)];
+        return writeBuffer;
+    }
+
+    // ------------------------------------------------------------------ markers and audio
+
+    void AddMarker(string label)
+    {
+        if (!recording) return;
+        markers.Add((Time.realtimeSinceStartupAsDouble - recordStart, label));
+    }
+
+    /// <summary>Taps the final mix: a filter added after everything on the AudioListener (MasterLimiter included).</summary>
+    void StartAudio()
+    {
+        AudioListener listener = FindObjectOfType<AudioListener>();
+        if (listener == null) { log.Add("no AudioListener: recording without sound"); return; }
+        audioTap = listener.gameObject.AddComponent<ClipAudioTap>();
+        audioTap.Active = true;
+    }
+
+    void StopAudio()
+    {
+        if (audioTap != null) audioTap.Active = false;
+    }
+
+    static void WriteWav(string path, float[] samples, int channels, int rate)
+    {
+        using (var writer = new BinaryWriter(File.Create(path)))
+        {
+            int bytes = samples.Length * 4;
+            writer.Write(System.Text.Encoding.ASCII.GetBytes("RIFF"));
+            writer.Write(36 + bytes);
+            writer.Write(System.Text.Encoding.ASCII.GetBytes("WAVEfmt "));
+            writer.Write(16);
+            writer.Write((short)3); // IEEE float
+            writer.Write((short)channels);
+            writer.Write(rate);
+            writer.Write(rate * channels * 4);
+            writer.Write((short)(channels * 4));
+            writer.Write((short)32);
+            writer.Write(System.Text.Encoding.ASCII.GetBytes("data"));
+            writer.Write(bytes);
+            foreach (float sample in samples) writer.Write(sample);
+        }
+    }
+}
+
+/// <summary>
+/// Collects what the AudioListener outputs (on the audio thread) while ClipDirector records, with the real time each
+/// buffer was mixed. If the editor stalls the audio thread, buffers arrive late or not at all; TakeSamples lays each
+/// buffer at its own time (silence fills a gap) so the sound stays in step with the frames.
+/// </summary>
+public class ClipAudioTap : MonoBehaviour
+{
+    public volatile bool Active;
+    /// <summary>Stopwatch time of the first buffer mixed while recording: the audio clock the frames are matched to.</summary>
+    public long FirstTicks = -1;
+    public int Channels = 2;
+    public int Gaps;
+    public double GapSeconds;
+    readonly List<(long ticks, float[] data)> chunks = new List<(long, float[])>();
+    readonly object gate = new object();
+
+    void OnAudioFilterRead(float[] data, int channels)
+    {
+        if (!Active) return;
+        long now = System.Diagnostics.Stopwatch.GetTimestamp();
+        lock (gate)
+        {
+            if (FirstTicks < 0) FirstTicks = now;
+            Channels = channels;
+            chunks.Add((now, (float[])data.Clone()));
+        }
+    }
+
+    /// <summary>Diagnostics: each buffer's arrival (ms after the first) and length in sample frames.</summary>
+    public string ChunkLog = "";
+
+    public float[] TakeSamples(int rate)
+    {
+        lock (gate)
+        {
+            var chunkLog = new System.Text.StringBuilder();
+            foreach (var (ticks, data) in chunks)
+                chunkLog.Append(((ticks - FirstTicks) * 1000.0 / System.Diagnostics.Stopwatch.Frequency).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture))
+                    .Append(' ').Append(data.Length / Math.Max(1, Channels)).Append('\n');
+            ChunkLog = chunkLog.ToString();
+            var all = new List<float>(chunks.Count * 2048);
+            double frequency = System.Diagnostics.Stopwatch.Frequency;
+            long written = 0; // sample frames
+            foreach (var (ticks, data) in chunks)
+            {
+                int frames = data.Length / Math.Max(1, Channels);
+                // Where this buffer belongs: its mix time, less one buffer (it was mixed for what follows it).
+                long due = (long)Math.Round((ticks - FirstTicks) / frequency * rate);
+                long behind = due - written;
+                if (behind > frames + rate / 50) // more than a buffer and 20 ms late: buffers went missing
+                {
+                    long fill = behind - frames;
+                    all.AddRange(new float[fill * Channels]);
+                    written += fill;
+                    Gaps++;
+                    GapSeconds += fill / (double)rate;
+                }
+                all.AddRange(data);
+                written += frames;
+            }
+            chunks.Clear();
+            return all.ToArray();
         }
     }
 }

@@ -269,6 +269,22 @@ public class Controller : MonoBehaviour
         LoadLevel();
     }
 
+    /// <summary>Rebuilds the test chamber fight from a setup built in code (Dev/ShortsScript's stage lines), under the
+    /// same rules as LoadCueTestSetup. Returns false when it can't now (animating, not your turn).</summary>
+    public bool LoadCustomSetup(CueTestSetups.Setup setup)
+    {
+        if (AnimationHandler.IsAnimating || View.Instance.AnimationHandler.AnimationActionQueue.Count > 0
+            || CanonGameState == null || !CanonGameState.CurrentPlayer.IsHuman
+            || (View.Instance.SelectionHandler != null && View.Instance.SelectionHandler.IsSelectingTarget()))
+            return false;
+
+        CueTestSetups.Override = setup;
+        PlayHistoryHandler.Clear();
+        ClearLevel();
+        LoadLevel();
+        return true;
+    }
+
     void OnGUI()
     {
         TestChamberControls.Draw(this, CurrentScreen == ScreenName.Game);
