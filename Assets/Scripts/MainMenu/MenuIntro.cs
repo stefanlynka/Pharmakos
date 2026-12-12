@@ -21,6 +21,8 @@ public class MenuIntro : MonoBehaviour
         public Transform Point;
         [Tooltip("Seconds from the start of the intro.")]
         public float Time;
+        [Tooltip("Field of view at this key, eased between keys. 0 keeps the camera's own (its resting one).")]
+        public float Fov;
     }
 
     /// <summary>True from launch until the intro has played (or been skipped): the menu holds its hand back.</summary>
@@ -90,6 +92,7 @@ public class MenuIntro : MonoBehaviour
     Vector3 restPosition;
     Quaternion restRotation;
     float restFarClip;
+    float restFov;
     float[] lightPeaks;
     float throneRest;
     MaterialPropertyBlock block;
@@ -170,6 +173,7 @@ public class MenuIntro : MonoBehaviour
         restPosition = Camera.transform.position;
         restRotation = Camera.transform.rotation;
         restFarClip = Camera.farClipPlane;
+        restFov = Camera.fieldOfView;
         Camera.farClipPlane = Mathf.Max(restFarClip, FarClip);
         SetIntroOnly(true);
         Pose(0f);
@@ -184,6 +188,7 @@ public class MenuIntro : MonoBehaviour
         {
             Camera.transform.SetPositionAndRotation(restPosition, restRotation);
             Camera.farClipPlane = restFarClip;
+            Camera.fieldOfView = restFov;
         }
         SetIntroOnly(false);
         Flash(-1f);
@@ -216,6 +221,13 @@ public class MenuIntro : MonoBehaviour
 
     float KeyTime(int i) => i < Keys.Count ? Keys[i].Time : Duration;
 
+    float KeyFov(int i)
+    {
+        i = Mathf.Clamp(i, 0, Count - 1);
+        float f = i < Keys.Count ? Keys[i].Fov : 0f;
+        return f > 0f ? f : restFov;
+    }
+
     void Pose(float t)
     {
         int seg = 0;
@@ -238,6 +250,9 @@ public class MenuIntro : MonoBehaviour
             if (seg == Count - 2) rot = Quaternion.Slerp(rot, restRotation, u * u);
         }
         Camera.transform.SetPositionAndRotation(pos, rot);
+        Vector3 fov = CatmullRom(new Vector3(KeyFov(seg - 1), 0f, 0f), new Vector3(KeyFov(seg), 0f, 0f),
+            new Vector3(KeyFov(seg + 1), 0f, 0f), new Vector3(KeyFov(seg + 2), 0f, 0f), u);
+        Camera.fieldOfView = Mathf.Clamp(fov.x, 10f, 100f);
     }
 
     static Vector3 CatmullRom(Vector3 p0, Vector3 p1, Vector3 p2, Vector3 p3, float u)

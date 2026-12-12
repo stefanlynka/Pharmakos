@@ -4,13 +4,13 @@ Stylised and clean, like the board pieces: plain blocks with soft bevels, fluted
 cracks. It is seen almost only where firelight or the lightning reaches it, so the forms are simple and big.
 
 Layout (metres, Blender axes: X across, Y into the temple from its front edge, Z up, ground at Z 0):
-  - krepis of three steps round a stylobate 44 x 84 (top at Z 1.5) and a stair in front of the centre bays;
-  - peristyle 10 x 18 Doric columns (12.1 tall), architrave, frieze with triglyphs, cornice, pediments, roof;
-  - cella (walls x +-16.5) with a door 6 x 10.5 in its front wall (Y 10..11.2) and its back wall at Y 71..72.2,
-    a two-tier interior colonnade along the sides (Y 14.5..42.5), a flat ceiling at Z 18.2;
+  - krepis of three steps round a stylobate 60 x 102 (top at Z 1.5) and a stair in front of the centre bays;
+  - peristyle 10 x 17 Doric columns (17.6 tall), architrave, frieze with triglyphs, cornice, pediments, roof;
+  - cella (walls x +-23) with a door 8.5 x 15 in its front wall (Y 12..13.2) and its back wall at Y 89.1..90.3,
+    a two-tier interior colonnade along the sides (Y 16.5..49.5), a flat ceiling at Z 25.6;
   - the council at the back of the cella: Hades' plinth and stair, the gods' podium rising toward it (COUNCIL_*),
     on a low dais whose riser carries a trim band; the gods' seats are written to a CSV for Unity;
-  - clerestory openings high in the back wall (Z 12.6..16.8) with a separate Sky plane behind them, which Unity
+  - clerestory openings high in the back wall (Z 19..24.2) with a separate Sky plane behind them, which Unity
     flashes for the lightning;
   - a paved plaza round it all.
 
@@ -42,26 +42,27 @@ TILE = 2.4          # metres per texture repeat
 BEVEL = 0.05
 
 # ---------------------------------------------------------------- dimensions ---
-STYLO_W, STYLO_L, STYLO_Z = 44.0, 84.0, 1.5
+STYLO_W, STYLO_L, STYLO_Z = 60.0, 102.0, 1.5
 STEP_RISE, STEP_TREAD, STEPS = 0.5, 0.7, 3
-STAIR_W, STAIR_STEPS = 12.0, 9
+STAIR_W, STAIR_STEPS = 18.0, 9
 
-COL_D0, COL_D1 = 2.2, 1.75          # shaft bottom / top diameter
-COL_SHAFT, ECHINUS, ABACUS = 11.0, 0.65, 0.47
-ABACUS_W = 2.7
-COL_FRONT, COL_SIDE = 10, 18
-COL_X0 = STYLO_W / 2 - COL_D0 / 2 - 0.3     # 16.75
-COL_Y0 = COL_D0 / 2 + 0.3                   # 1.25
-COL_TOP = STYLO_Z + COL_SHAFT + ECHINUS + ABACUS   # 11.75
+COL_D0, COL_D1 = 3.0, 2.4           # shaft bottom / top diameter
+COL_SHAFT, ECHINUS, ABACUS = 16.0, 0.9, 0.65
+ABACUS_W = 3.7
+COL_FRONT, COL_SIDE = 10, 17
+COL_X0 = STYLO_W / 2 - COL_D0 / 2 - 0.3     # 28.2
+COL_Y0 = COL_D0 / 2 + 0.3                   # 1.8
+COL_TOP = STYLO_Z + COL_SHAFT + ECHINUS + ABACUS   # 19.05
 
-ARCH_H, FRIEZE_H, CORNICE_H = 1.6, 1.6, 0.63
-PED_H = 5.2
+ARCH_H, FRIEZE_H, CORNICE_H = 2.2, 2.2, 0.85
+PED_H = 7.0
 
-CELLA_X, WALL_T = 16.5, 1.2
-CELLA_Y0, CELLA_Y1 = 10.0, 72.2
-DOOR_W, DOOR_H = 6.0, 10.5
-CELLA_TOP = 18.4
-CEILING_Z = 18.2
+CELLA_X, WALL_T = 23.0, 1.2
+CELLA_Y0, CELLA_Y1 = 12.0, 90.3
+DOOR_W, DOOR_H = 8.5, 15.0
+CELLA_TOP = 25.8
+CEILING_Z = 25.6
+BEAM_STEP, BEAM_W, BEAM_D = 5.5, 1.0, 0.9   # the ceiling's cross beams
 
 DAIS_RISE = 0.35
 
@@ -69,23 +70,23 @@ DAIS_RISE = 0.35
 # that follows a U round it (a half circle toward the back wall, straight sides running forward), each god on its own
 # segment, the segments rising toward the throne. Seats are laid out by each statue's width (width / height of the
 # Meshy model, measured in Unity); the side with fewer gods spaces them wider so both sides end together.
-COUNCIL_C = (0.0, 55.4)        # centre of the seats' half circle
-COUNCIL_R = 12.8               # radius of the line the gods sit on
-PLINTH_D = 3.6                 # depth of the podium across that line
-SEAT_H = 5.2                   # a god's seated height
-PLINTH_TOP = (3.4, 0.5)        # podium height beside Hades' plinth, and at the ends
-GAP = 0.5                      # space between neighbouring gods (the fuller side)
-HADES_PLINTH = (7.0, 5.0, 4.2) # width, depth, height
-STAIR_W, STAIR_RISE, STAIR_TREAD = 4.6, 0.3, 0.42
-CAP_H, CAP_OUT, BAND_H = 0.28, 0.15, 0.42
+COUNCIL_C = (0.0, 66.6)        # centre of the seats' half circle
+COUNCIL_R = 18.5               # radius of the line the gods sit on
+PLINTH_D = 5.0                 # depth of the podium across that line
+SEAT_H = 7.2                   # a god's seated height
+PLINTH_TOP = (4.8, 0.7)        # podium height beside Hades' plinth, and at the ends
+GAP = 0.7                      # space between neighbouring gods (the fuller side)
+HADES_PLINTH = (12.0, 7.0, 5.5) # width, depth, height
+THRONE_STAIR_W, STAIR_RISE, STAIR_TREAD = 6.0, 0.35, 0.5
+CAP_H, CAP_OUT, BAND_H = 0.4, 0.2, 0.6
 COUNCIL = {-1: [("Zeus", 0.89), ("Hera", 0.77), ("Athena", 0.61), ("Apollo", 0.74), ("Hermes", 0.74),
                 ("Dionysus", 0.70)],
            1: [("Poseidon", 0.65), ("Demeter", 0.69), ("Aphrodite", 0.66), ("Ares", 0.62), ("Hephaestus", 0.73)]}
 
-CLER_Z = (12.6, 16.8)
-CLER_OPENINGS = 7
+CLER_Z = (19.0, 24.2)
+CLER_OPENINGS, CLER_PIER = 9, 1.5
 
-PLAZA = (-90.0, 90.0, -70.0, 124.0)
+PLAZA = (-120.0, 120.0, -90.0, 150.0)
 
 
 # ---------------------------------------------------------------- scene ---
@@ -324,8 +325,11 @@ for y in side_spans:
         xo = xx + sgn * 0.14
         ent.box(min(xx, xo), max(xx, xo), y - tri_w / 2, y + tri_w / 2, zf + 0.02, zc - 0.02, "TempleStone")
 ring_band(ent, zc, zc + CORNICE_H, 0.6, -0.4, "TempleStone")   # cornice, overhanging
-# ceiling over the walkway round the cella, at the architrave's underside
-ent.face([(-half_w, y_front, za), (half_w, y_front, za), (half_w, y_back, za), (-half_w, y_back, za)][::-1], "TempleDark")
+# ceiling over the walkway round the cella, at the architrave's underside: a frame round the cella, not across it
+# (a single plane cut through the cella at the column tops and hid its upper walls and clerestory)
+for (x0_, x1_, y0_, y1_) in ((-half_w, half_w, y_front, CELLA_Y0), (-half_w, half_w, CELLA_Y1, y_back),
+                             (-half_w, -CELLA_X, CELLA_Y0, CELLA_Y1), (CELLA_X, half_w, CELLA_Y0, CELLA_Y1)):
+    ent.face([(x0_, y0_, za), (x1_, y0_, za), (x1_, y1_, za), (x0_, y1_, za)][::-1], "TempleDark")
 ent.finish(bevel=0.03)
 
 # ---------------------------------------------------------------- pediments + roof ---
@@ -380,7 +384,7 @@ by0, by1 = CELLA_Y1 - WALL_T, CELLA_Y1
 cella.box(-CELLA_X, CELLA_X, by0, by1, z0, CLER_Z[0], "TempleStone")
 cella.box(-CELLA_X, CELLA_X, by0, by1, CLER_Z[1], CELLA_TOP, "TempleStone")
 inner = CELLA_X - WALL_T
-pier = 1.1
+pier = CLER_PIER
 open_w = (2 * inner - (CLER_OPENINGS + 1) * pier) / CLER_OPENINGS
 x = -inner
 for i in range(CLER_OPENINGS + 1):
@@ -399,24 +403,29 @@ cella.finish(bevel=0.04)
 
 # ---------------------------------------------------------------- interior colonnade ---
 inter = Builder("Interior")
-lower_d0, lower_d1, lower_shaft = 1.45, 1.2, 7.8
-upper_d0, upper_d1, upper_shaft = 1.05, 0.88, 4.4
-row_x = 11.0
-row_ys = [14.5 + 4.0 * i for i in range(8)]
-lower_top = z0 + lower_shaft + 0.4 + 0.3
+IK = 1.35          # the interior order's size against the first, smaller temple's
+lower_d0, lower_d1, lower_shaft = 1.45 * IK, 1.2 * IK, 7.8 * IK
+upper_d0, upper_d1, upper_shaft = 1.05 * IK, 0.88 * IK, 4.4 * IK
+row_x = 15.0
+row_ys = [CELLA_Y0 + 4.5 + 5.5 * i for i in range(7)]     # stops short of the council's podium
+lower_top = z0 + lower_shaft + (0.4 + 0.3) * IK
+arch_w, arch_h = 0.85 * IK, 0.75 * IK
 for x in (-row_x, row_x):
     for y in row_ys:
-        column(inter, x, y, z0, lower_d0, lower_d1, lower_shaft, 0.4, 0.3, 1.55, flutes=16, rings=6)
+        column(inter, x, y, z0, lower_d0, lower_d1, lower_shaft, 0.4 * IK, 0.3 * IK, 1.55 * IK, flutes=16, rings=6)
     # architrave over the lower tier, with a gallery floor reaching back to the wall
     sx = 1 if x > 0 else -1
-    inter.box(x - 0.85, x + 0.85, row_ys[0] - 0.85, row_ys[-1] + 0.85, lower_top, lower_top + 0.75, "TempleStone")
-    gx0, gx1 = sorted((x + sx * 0.85, sx * (CELLA_X - WALL_T)))
-    inter.box(gx0, gx1, row_ys[0] - 0.85, row_ys[-1] + 0.85, lower_top + 0.45, lower_top + 0.75, "TempleStone")
-    upper_z = lower_top + 0.75
+    inter.box(x - arch_w, x + arch_w, row_ys[0] - arch_w, row_ys[-1] + arch_w, lower_top, lower_top + arch_h,
+              "TempleStone")
+    gx0, gx1 = sorted((x + sx * arch_w, sx * (CELLA_X - WALL_T)))
+    inter.box(gx0, gx1, row_ys[0] - arch_w, row_ys[-1] + arch_w, lower_top + arch_h * 0.6, lower_top + arch_h,
+              "TempleStone")
+    upper_z = lower_top + arch_h
     for y in row_ys:
-        column(inter, x, y, upper_z, upper_d0, upper_d1, upper_shaft, 0.3, 0.22, 1.15, flutes=16, rings=4)
-    upper_top = upper_z + upper_shaft + 0.3 + 0.22
-    inter.box(x - 0.65, x + 0.65, row_ys[0] - 0.65, row_ys[-1] + 0.65, upper_top, upper_top + 0.55, "TempleStone")
+        column(inter, x, y, upper_z, upper_d0, upper_d1, upper_shaft, 0.3 * IK, 0.22 * IK, 1.15 * IK, flutes=16, rings=4)
+    upper_top = upper_z + upper_shaft + (0.3 + 0.22) * IK
+    inter.box(x - 0.65 * IK, x + 0.65 * IK, row_ys[0] - 0.65 * IK, row_ys[-1] + 0.65 * IK, upper_top,
+              upper_top + 0.55 * IK, "TempleStone")
 inter.finish(bevel=0.02)
 
 # ---------------------------------------------------------------- ceiling ---
@@ -424,9 +433,9 @@ ceil = Builder("Ceiling")
 ceil.face([(-CELLA_X, CELLA_Y0, CEILING_Z), (-CELLA_X, CELLA_Y1, CEILING_Z), (CELLA_X, CELLA_Y1, CEILING_Z),
            (CELLA_X, CELLA_Y0, CEILING_Z)], "TempleDark")
 # heavy beams across, so the ceiling has a shape when the flash catches it
-for i in range(int((CELLA_Y1 - CELLA_Y0 - 4) / 4.0) + 1):
-    yb = CELLA_Y0 + 3 + i * 4.0
-    ceil.box(-CELLA_X + WALL_T, CELLA_X - WALL_T, yb - 0.35, yb + 0.35, CEILING_Z - 0.6, CEILING_Z, "TempleDark",
+for i in range(int((CELLA_Y1 - CELLA_Y0 - BEAM_STEP) / BEAM_STEP) + 1):
+    yb = CELLA_Y0 + BEAM_STEP * 0.75 + i * BEAM_STEP
+    ceil.box(-CELLA_X + WALL_T, CELLA_X - WALL_T, yb - BEAM_W / 2, yb + BEAM_W / 2, CEILING_Z - BEAM_D, CEILING_Z, "TempleDark",
              skip=("top",))
 ceil.finish(bevel=0.02)
 
@@ -541,12 +550,12 @@ steps = int(math.ceil(ph / STAIR_RISE))
 rise = ph / steps
 for k in range(steps):
     yy0 = py0 - CAP_OUT - (steps - k) * STAIR_TREAD
-    council.box(-STAIR_W / 2, STAIR_W / 2, yy0, py0 - CAP_OUT + 0.01, DAIS_TOP + k * rise, DAIS_TOP + (k + 1) * rise,
+    council.box(-THRONE_STAIR_W / 2, THRONE_STAIR_W / 2, yy0, py0 - CAP_OUT + 0.01, DAIS_TOP + k * rise, DAIS_TOP + (k + 1) * rise,
                 "TempleStone", skip=("bottom", "back"))
 # cheek walls either side of the stair, sloping with it
 stair_front = py0 - CAP_OUT - steps * STAIR_TREAD
 for sx in (-1, 1):
-    xa, xb = sorted((sx * STAIR_W / 2, sx * (STAIR_W / 2 + 0.55)))
+    xa, xb = sorted((sx * THRONE_STAIR_W / 2, sx * (THRONE_STAIR_W / 2 + 0.7)))
     prof = [(stair_front - 0.2, DAIS_TOP), (py0 - CAP_OUT + 0.01, DAIS_TOP), (py0 - CAP_OUT + 0.01, DAIS_TOP + ph + 0.35),
             (stair_front - 0.2, DAIS_TOP + 0.55)]
     for xx, dirx in ((xa, -1), (xb, 1)):
@@ -564,7 +573,7 @@ council.finish(bevel=0.03, smooth_angle=40)
 # straight sides forward to the podium's ends.
 dais = Builder("Dais")
 cx, cy = COUNCIL_C
-r = COUNCIL_R + PLINTH_D / 2 + CAP_OUT + 0.45
+r = COUNCIL_R + PLINTH_D / 2 + CAP_OUT + 0.3
 front = cy - (side_len - QUARTER) - 0.6
 seg = 64
 zb, zt = z0, DAIS_TOP
