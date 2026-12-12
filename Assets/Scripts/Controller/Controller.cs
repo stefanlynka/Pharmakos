@@ -242,6 +242,13 @@ public class Controller : MonoBehaviour
         // Ctrl+Shift+N: replay the Ninefold studio splash (prototype; StudioSplash).
         if (Input.GetKeyDown(KeyCode.N) && StudioSplash.Instance != null && !StudioSplash.IsPlaying)
             StudioSplash.Instance.Play();
+
+        // Ctrl+Shift+I on the main menu: replay the opening flight through the temple (MenuIntro).
+        if (Input.GetKeyDown(KeyCode.I))
+        {
+            MenuIntro intro = FindObjectOfType<MenuIntro>();
+            if (intro != null) intro.Replay();
+        }
     }
 
     /// <summary>Rebuilds the test chamber fight as the next / previous cue setup or showcase moment (CueTestSetups).</summary>

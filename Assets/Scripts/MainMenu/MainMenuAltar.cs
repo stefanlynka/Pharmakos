@@ -97,6 +97,8 @@ public class MainMenuAltar : MonoBehaviour
     Vector3 dragVelocity;
     bool busy;
     bool wasStartActive;
+    // Entered while the opening flight (MenuIntro) holds the hand back: deal once it lets go.
+    bool dealPending;
 
     void Awake()
     {
@@ -127,6 +129,12 @@ public class MainMenuAltar : MonoBehaviour
     /// <summary>Re-reads the run save and deals in any card that should now be in the hand.</summary>
     public void Refresh()
     {
+        // The opening flight (MenuIntro) holds the hand back until the camera has arrived.
+        if (MenuIntro.IsHolding)
+        {
+            dealPending = true;
+            return;
+        }
         bool hasSave = RunSave.HasSave();
         float now = Time.unscaledTime;
         int dealt = 0;
@@ -176,6 +184,16 @@ public class MainMenuAltar : MonoBehaviour
         card.transform.SetPositionAndRotation(pose.position - Hand.up * DealDrop, pose.rotation);
     }
 
+    /// <summary>Takes the hand back to be dealt again once the opening flight lets go (MenuIntro.Replay).</summary>
+    public void HoldHand()
+    {
+        if (busy) return;
+        foreach (Slot slot in slots)
+            if (slot.State != CardState.Hidden) Hide(slot);
+        dragging = false;
+        dealPending = true;
+    }
+
     void Hide(Slot slot)
     {
         slot.State = CardState.Hidden;
@@ -205,6 +223,11 @@ public class MainMenuAltar : MonoBehaviour
                 if (slot.State == CardState.Committed) slot.State = CardState.Hidden;
             Refresh();
         }
+        if (dealPending && !MenuIntro.IsHolding && startActive)
+        {
+            dealPending = false;
+            Refresh();
+        }
         if (!shown) return;
 
         UpdateInput();
@@ -232,7 +255,7 @@ public class MainMenuAltar : MonoBehaviour
 
     bool CanInteract()
     {
-        if (busy || InputGuard.IsBlocked) return false;
+        if (busy || InputGuard.IsBlocked || MenuIntro.IsHolding) return false;
         if (StartScreen == null || !StartScreen.IsActive) return false;
         if (ConfirmDialog.Open != null) return false;
         if (Controller.Instance != null && Controller.Instance.GamePaused) return false;
