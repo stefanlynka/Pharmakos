@@ -39,6 +39,38 @@ public static class ShortsScript
         catch (Exception e) { return e.Message; }
     }
 
+    /// <summary>
+    /// The fight as take targets: both rows, your hand with each card's legal targets, your altars' targets and
+    /// each follower's attack targets. Call it after staging a fight to write the take's moves.
+    /// </summary>
+    public static string Describe()
+    {
+        GameState state = Controller.Instance.CanonGameState;
+        if (state == null) return "no fight";
+        Player human = Controller.Instance.Player1, ai = Controller.Instance.Player2;
+        var sb = new System.Text.StringBuilder();
+        string Names(IEnumerable<ITarget> targets) => string.Join(", ", targets.Select(Describe));
+        sb.AppendLine($"turn: {(state.CurrentPlayer.IsHuman ? "yours" : "enemy")}; health you {human.Health} / enemy {ai.Health}; idle {Idle}");
+        sb.AppendLine("enemy row: " + string.Join(", ", ai.BattleRow.Followers.Select((f, i) => $"#{i} {f.GetType().Name} {f.GetCurrentAttack()}/{f.CurrentHealth}")));
+        sb.AppendLine("your row: " + string.Join(", ", human.BattleRow.Followers.Select((f, i) => $"#{i} {f.GetType().Name} {f.GetCurrentAttack()}/{f.CurrentHealth}")));
+        foreach (Follower f in human.BattleRow.Followers)
+            if (f.CanAttack()) sb.AppendLine($"  attack {f.GetType().Name} -> {Names(f.GetAttackTargets())}");
+        sb.AppendLine("hand:");
+        foreach (Card card in human.Hand)
+        {
+            string costs = string.Join(" ", card.Costs.Where(c => c.Value > 0).Select(c => c.Value + " " + c.Key));
+            string targets = card is Spell spell ? (spell.CanPlay() ? " -> " + Names(spell.GetTargets()) : " (can't play now)")
+                : (card.CanPlay() ? " (play onto your row)" : " (can't play now)");
+            sb.AppendLine($"  {card.GetType().Name} [{costs}]{targets}");
+        }
+        foreach (var (slot, ritual) in new[] { ("minor", human.MinorRitual), ("major", human.MajorRitual) })
+        {
+            if (ritual == null) continue;
+            sb.AppendLine($"altar {slot}: {ritual.GetType().Name}" + (ritual.CanPlay() ? " -> " + Names(ritual.GetTargets()) : " (can't use now)"));
+        }
+        return sb.ToString();
+    }
+
     static string ReadScript(string pathOrText)
     {
         if (pathOrText.Contains("\n") || !pathOrText.EndsWith(".take")) return pathOrText;
@@ -204,7 +236,8 @@ public static class ShortsScript
                 WaitIdle(take, 30f);
                 break;
             case "endturn":
-                take.MoveTo(Target("ui:End Turn"), 0.6f).Wait(0.15f).Click();
+                // Through the controller, so it works with the buttons hidden (ui nobuttons); "click ui:End Turn" shows the click.
+                take.Do(() => Controller.Instance.TryEndTurn(), "end turn");
                 take.Mark("end turn");
                 take.WaitUntil(() => !Controller.Instance.CanonGameState.CurrentPlayer.IsHuman, 10f, "enemy turn");
                 take.Mark("enemy turn");
