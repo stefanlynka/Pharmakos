@@ -246,6 +246,98 @@ def value_noise(cells_x, cells_y, seed):
     return top + (bot - top) * fy[:, None]
 
 
+def blur(a, k):
+    """Box blur three times (close to gaussian), clamped at the edges."""
+    for axis in (0, 1):
+        for _ in range(3):
+            pad = [(0, 0), (0, 0)]
+            pad[axis] = (k + 1, k)
+            c = np.cumsum(np.pad(a, pad, mode="edge"), axis=axis)
+            n = a.shape[axis]
+            a = (np.take(c, range(2 * k + 1, 2 * k + 1 + n), axis=axis) - np.take(c, range(0, n), axis=axis)) / (2 * k + 1)
+    return a
+
+
+def to_px(x, z):
+    return (x + PANEL_W / 2) / PANEL_W * W, (PANEL_D / 2 - z) / PANEL_D * H
+
+
+def wear_layers(rim_out):
+    """Age on the glaze, the pottery's way (as on the loom's bars): nothing grimy. Returns masks 0..1:
+    rub     browner, matte glaze where hands have worked it: the near edge and round the groove
+    soot    dark, dead-matte scorching round the groove, uneven, fading out over ~2 units
+    bare    bare clay: chips at the groove's rim and fine specks, more toward the panel's edges
+    scratch fine pale scratches
+    dent    small dips for the normal map (the chips and specks)"""
+    from PIL import ImageDraw
+    r = np.random.default_rng(77)
+    blot = value_noise(22, 11, 41)
+    blot2 = value_noise(70, 35, 42)
+    edge = np.minimum(PANEL_W / 2 - np.abs(X), PANEL_D / 2 - np.abs(Z))             # distance to the panel's edge
+    near_edge = np.clip(1 - (Z + PANEL_D / 2) / 5.0, 0, 1) ** 1.5                   # the side the player stands at
+    round_groove = np.clip(1 - np.maximum(rim_out, 0) / 3.2, 0, 1) ** 1.6
+    rub = np.clip((0.55 * near_edge + 0.65 * round_groove) * (0.35 + 0.9 * blot) + 0.25 * (blot2 - 0.45), 0, 1)
+    rub *= rim_out > 0
+
+    ragged = value_noise(160, 80, 43)
+    soot = np.clip(1 - np.maximum(rim_out, 0) / (1.0 + 1.6 * ragged), 0, 1) ** 1.3
+    soot *= np.clip(0.55 + 0.8 * value_noise(48, 24, 44), 0, 1)
+    soot *= rim_out > 0
+
+    # chips and specks, drawn at the texture's resolution
+    img = Image.new("L", (W, H), 0)
+    dent = Image.new("L", (W, H), 0)
+    d, dd = ImageDraw.Draw(img), ImageDraw.Draw(dent)
+    sx = W / PANEL_W                                                               # px per unit
+    rx, rz = RECESS[0] / 2, RECESS[1] / 2
+    perim = 2 * (RECESS[0] + RECESS[1])
+    for _ in range(70):                                                            # chips bitten out of the rim
+        t = r.uniform(0, perim)
+        if t < RECESS[0]:
+            x, z, nx, nz = RECESS_C[0] - rx + t, RECESS_C[1] - rz, 0, -1
+        elif t < RECESS[0] + RECESS[1]:
+            x, z, nx, nz = RECESS_C[0] + rx, RECESS_C[1] - rz + (t - RECESS[0]), 1, 0
+        elif t < 2 * RECESS[0] + RECESS[1]:
+            x, z, nx, nz = RECESS_C[0] + rx - (t - RECESS[0] - RECESS[1]), RECESS_C[1] + rz, 0, 1
+        else:
+            x, z, nx, nz = RECESS_C[0] - rx, RECESS_C[1] + rz - (t - 2 * RECESS[0] - RECESS[1]), -1, 0
+        size = r.uniform(0.04, 0.16) * (1.8 if r.random() < 0.1 else 1.0)
+        pts = []
+        for k in range(9):                                                         # a lopsided blob on the edge
+            a = k / 9 * 2 * math.pi
+            rr = size * r.uniform(0.55, 1.0)
+            px, pz = x + math.cos(a) * rr * (1.6 if nx == 0 else 1), z + math.sin(a) * rr * (1.6 if nz == 0 else 1)
+            pts.append(to_px(px, pz))
+        d.polygon(pts, fill=170)
+        dd.polygon(pts, fill=255)
+    for _ in range(900):                                                           # specks, crowding the edges
+        x, z = r.uniform(-PANEL_W / 2, PANEL_W / 2), r.uniform(-PANEL_D / 2, PANEL_D / 2)
+        e = min(PANEL_W / 2 - abs(x), PANEL_D / 2 - abs(z))
+        if r.random() > 0.05 + 0.95 * math.exp(-e / 1.2):
+            continue
+        rr = r.uniform(0.012, 0.045) * sx
+        cx, cz = to_px(x, z)
+        d.ellipse([cx - rr, cz - rr * r.uniform(0.6, 1), cx + rr, cz + rr], fill=int(r.uniform(90, 200)))
+        dd.ellipse([cx - rr, cz - rr, cx + rr, cz + rr], fill=160)
+    bare = blur(np.asarray(img, np.float32) / 255, 1)
+    dents = blur(np.asarray(dent, np.float32) / 255, 2)
+
+    sc = Image.new("L", (W, H), 0)
+    ds = ImageDraw.Draw(sc)
+    for _ in range(260):                                                           # fine scratches, some in clusters
+        x, z = r.uniform(-PANEL_W / 2, PANEL_W / 2), r.uniform(-PANEL_D / 2, PANEL_D / 2)
+        ang = r.uniform(0, math.pi) if r.random() < 0.6 else r.normal(0, 0.25)      # many run across the slab
+        n = 1 if r.random() < 0.7 else r.integers(2, 5)
+        for k in range(n):
+            L = r.uniform(0.3, 2.4)
+            ox, oz = r.normal(0, 0.08), r.normal(0, 0.08)
+            x0, z0 = x + ox, z + oz
+            x1, z1 = x0 + math.cos(ang) * L, z0 + math.sin(ang) * L
+            ds.line([to_px(x0, z0), to_px(x1, z1)], fill=int(r.uniform(90, 200)), width=1)
+    scratch = np.asarray(sc, np.float32) / 255
+    return rub, soot, bare, scratch, dents
+
+
 def main():
     preview = "--preview" in sys.argv
     os.makedirs(OUT, exist_ok=True)
@@ -275,8 +367,24 @@ def main():
     smooth = GLAZE_SMOOTH * (1 + 0.06 * drift) * (1 - clay_mask[..., 0]) + CLAY_SMOOTH * clay_mask[..., 0]
     smooth = smooth * (1 - rim_line) + CLAY_SMOOTH * rim_line
 
-    # height -> normal: the cut goes down CUT_DEPTH at its centre line
+    # age: rubbed and matte where worked, scorched round the groove, chipped at its rim, specked and scratched
+    rub, soot, bare, scratch, dents = wear_layers(outside)
+    glaze_area = 1 - clay_mask[..., 0]
+    BROWN = np.array([0.19, 0.135, 0.10], np.float32)
+    SOOT = np.array([0.035, 0.03, 0.028], np.float32)
+    colour = colour + (BROWN - colour) * (0.55 * rub * glaze_area)[..., None]
+    colour = colour + (CLAY[None, None, :] * 0.55 - colour) * (0.6 * scratch * glaze_area)[..., None] * 0.35
+    ash = np.clip(0.35 * (value_noise(120, 60, 45) - 0.3), 0, 0.25)                 # dust and ash settled in the cuts
+    colour = colour * (1 - (ash * clay_mask[..., 0])[..., None])
+    colour = colour + (CLAY[None, None, :] * 0.78 - colour) * bare[..., None]
+    colour = colour + (SOOT - colour) * (0.85 * soot)[..., None]
+    smooth = smooth * (0.78 - 0.45 * rub) * (1 - 0.85 * soot) * (1 - 0.6 * scratch)
+    smooth = smooth * (1 - bare) + CLAY_SMOOTH * 0.6 * bare
+    smooth = smooth * (0.8 + 0.35 * value_noise(30, 15, 46))
+
+    # height -> normal: the cut goes down CUT_DEPTH at its centre line; chips and specks dip, the glaze undulates
     height = -cut * CUT_DEPTH
+    height = height - 0.05 * dents + 0.006 * (value_noise(90, 45, 47) - 0.5) + 0.0025 * (value_noise(400, 200, 48) - 0.5)
     texel = PANEL_W / W
     gx = np.gradient(height, axis=1) / texel
     gz = -np.gradient(height, axis=0) / texel                # rows run far -> near, so flip to +z

@@ -25,6 +25,15 @@ public class MenuIntro : MonoBehaviour
         public float Fov;
     }
 
+    [System.Serializable]
+    public class Bolt
+    {
+        [Tooltip("A quad behind a clerestory window with an additive material; its _BaseColor is driven.")]
+        public Renderer Renderer;
+        [Tooltip("When it shows, as fractions of the flash's duration; in between it follows the flash's flicker.")]
+        public Vector2 Window = new Vector2(0f, 0.2f);
+    }
+
     /// <summary>True from launch until the intro has played (or been skipped): the menu holds its hand back.</summary>
     public static bool IsHolding { get; private set; }
 
@@ -75,6 +84,9 @@ public class MenuIntro : MonoBehaviour
     [Tooltip("The cold light on Hades' throne: always on, this many times brighter at the flash's peak.")]
     public Light ThroneLight;
     public float ThroneFlashBoost = 5f;
+    [Tooltip("Bolts seen through the clerestory windows. Hidden outside their part of the flash.")]
+    public Bolt[] Bolts;
+    [ColorUsage(false, true)] public Color BoltColor = new Color(3f, 3.2f, 4f);
     public AudioClip Thunder;
     public float ThunderDelay = 0.35f;
     [Range(0f, 2f)] public float ThunderVolume = 0.9f;
@@ -115,6 +127,9 @@ public class MenuIntro : MonoBehaviour
             LightningLights[i].enabled = false;
         }
         if (ThroneLight != null) throneRest = ThroneLight.intensity;
+        if (Bolts != null)
+            foreach (Bolt b in Bolts)
+                if (b != null && b.Renderer != null) b.Renderer.enabled = false;
         block = new MaterialPropertyBlock();
         skyRest = new Color[SkyRenderers != null ? SkyRenderers.Length : 0];
         for (int i = 0; i < skyRest.Length; i++)
@@ -291,6 +306,21 @@ public class MenuIntro : MonoBehaviour
                 block.SetColor(EmissionColorId, WallFlashColor * k);
                 r.SetPropertyBlock(block);
             }
+        if (Bolts != null)
+        {
+            float u = since / LightningDuration;
+            foreach (Bolt b in Bolts)
+            {
+                if (b == null || b.Renderer == null) continue;
+                bool on = k > 0.001f && u >= b.Window.x && u <= b.Window.y;
+                b.Renderer.enabled = on;
+                if (!on) continue;
+                block.Clear();
+                // a bolt is there or it isn't: full strength through most of its flicker, fading only at the ends
+                block.SetColor(BaseColorId, BoltColor * Mathf.Clamp01(k * 1.8f));
+                b.Renderer.SetPropertyBlock(block);
+            }
+        }
         block.Clear();
         if (ThroneLight != null) ThroneLight.intensity = throneRest * (1f + (ThroneFlashBoost - 1f) * k);
     }
