@@ -105,6 +105,21 @@ public static class ShortsScript
         string[] words = line.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
         string verb = words[0].ToLowerInvariant();
         string rest = line.Substring(words[0].Length).Trim();
+        // A trailing "away" on play / cast / attack / ritual eases the pointer off the target after the release,
+        // so the target's hover popup doesn't cover the payoff.
+        bool away = words.Length > 2 && words[words.Length - 1].ToLowerInvariant() == "away";
+        if (away) words = words.Take(words.Length - 1).ToArray();
+        // The camera holds on the release point meanwhile (the edit's frame would otherwise follow the pointer off),
+        // and goes back to following the pointer once the action has settled.
+        void Away()
+        {
+            if (!away) return;
+            Vector2 held = default;
+            take.Do(() => held = PointerInput.Position, "hold focus");
+            take.Focus(() => held);
+            take.MoveTo(Target("pt:0.8,0.6"), 0.45f);
+        }
+        void AwayDone() { if (away) take.Focus((Func<Vector2>)null); }
         string Arg(int i) => i < words.Length ? words[i] : throw new Exception("missing argument " + i);
         float Num(int i, float fallback) => i < words.Length ? float.Parse(words[i], CultureInfo.InvariantCulture) : fallback;
 
@@ -210,30 +225,38 @@ public static class ShortsScript
                 string slot = words.Length > 3 && words[2].ToLowerInvariant() == "slot" ? "slot:human:" + words[3] : "slot:human:end";
                 Drag(take, Target("hand:" + Arg(1)), Target(slot), 0.75f);
                 take.Mark("played " + Arg(1));
+                Away();
                 take.Wait(0.2f);
                 WaitIdle(take, 20f);
+                AwayDone();
                 break;
             }
             case "cast":
                 CheckLegal(take, "cast " + Arg(1) + " on " + Arg(2), () => ((Spell)FindCard(View.Instance.Player1.HandHandler.ViewCards, Arg(1), "your hand").Card).GetTargets(), Arg(2));
                 Drag(take, Target("hand:" + Arg(1)), Target(Arg(2)), 0.75f);
                 take.Mark("cast " + Arg(1));
+                Away();
                 take.Wait(0.2f);
                 WaitIdle(take, 25f);
+                AwayDone();
                 break;
             case "attack":
                 CheckLegal(take, Arg(1) + " attacks " + Arg(2), () => FindCard(View.Instance.Player1.BattleRow.Followers, Arg(1), "your row").Follower.GetAttackTargets(), Arg(2));
                 Drag(take, Target("human:" + Arg(1)), Target(Arg(2)), 0.65f);
                 take.Mark("attack " + Arg(1));
+                Away();
                 take.Wait(0.2f);
                 WaitIdle(take, 20f);
+                AwayDone();
                 break;
             case "ritual":
                 CheckLegal(take, "ritual " + Arg(1) + " on " + Arg(2), () => (Arg(1) == "major" ? View.Instance.Player1.ViewMajorRitual : View.Instance.Player1.ViewMinorRitual).Ritual.GetTargets(), Arg(2));
                 Drag(take, Target("altar:" + Arg(1)), Target(Arg(2)), 0.9f, hold: 0.5f);
                 take.Mark("ritual " + Arg(1));
+                Away();
                 take.Wait(0.2f);
                 WaitIdle(take, 30f);
+                AwayDone();
                 break;
             case "endturn":
                 // Through the controller, so it works with the buttons hidden (ui nobuttons); "click ui:End Turn" shows the click.
