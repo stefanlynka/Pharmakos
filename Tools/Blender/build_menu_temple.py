@@ -4,16 +4,18 @@ Stylised and clean, like the board pieces: plain blocks with soft bevels, fluted
 cracks. It is seen almost only where firelight or the lightning reaches it, so the forms are simple and big.
 
 Layout (metres, Blender axes: X across, Y into the temple from its front edge, Z up, ground at Z 0):
-  - krepis of three steps round a stylobate 36 x 70 (top at Z 1.5) and a stair in front of the centre bays;
-  - peristyle 8 x 15 Doric columns (10.25 tall), architrave, frieze with triglyphs, cornice, pediments, roof;
-  - cella (walls x +-12.5) with a door 5.5 x 9 in its front wall (Y 10..11.2) and its back wall at Y 57..58.2,
-    a two-tier interior colonnade along the sides (Y 14.5..38.5), a flat ceiling at Z 15.8;
-  - a semicircular dais (centre (0, 46), two steps) for the twelve thrones, its risers carrying a trim band;
-  - clerestory openings high in the back wall (Z 10.5..14.5) with a separate Sky plane behind them, which Unity
+  - krepis of three steps round a stylobate 44 x 84 (top at Z 1.5) and a stair in front of the centre bays;
+  - peristyle 10 x 18 Doric columns (12.1 tall), architrave, frieze with triglyphs, cornice, pediments, roof;
+  - cella (walls x +-16.5) with a door 6 x 10.5 in its front wall (Y 10..11.2) and its back wall at Y 71..72.2,
+    a two-tier interior colonnade along the sides (Y 14.5..42.5), a flat ceiling at Z 18.2;
+  - the council at the back of the cella: Hades' plinth and stair, the gods' podium rising toward it (COUNCIL_*),
+    on a low dais whose riser carries a trim band; the gods' seats are written to a CSV for Unity;
+  - clerestory openings high in the back wall (Z 12.6..16.8) with a separate Sky plane behind them, which Unity
     flashes for the lightning;
   - a paved plaza round it all.
 
-Objects (each its own mesh): Plaza, Krepis, Peristyle, Entablature, Roof, Cella, Interior, Dais, Ceiling, Sky.
+Objects (each its own mesh): Plaza, Krepis, Peristyle, Entablature, Roof, Cella, Interior, Council, Dais, Ceiling,
+Sky.
 Material slots: TempleStone, TempleFloor, TempleTrim, TempleDark, TempleSky. UVs are world-space box projections
 (one texture repeat = TILE metres), cylindrical on column shafts, along the arc on the dais risers.
 
@@ -21,9 +23,10 @@ Exported with the space transform baked (Y up), so the object imports unrotated.
 units, the reward altar's scale).
 
 Usage:
-  blender -b --factory-startup --python Tools/Blender/build_menu_temple.py -- <out.fbx>
+  blender -b --factory-startup --python Tools/Blender/build_menu_temple.py -- <out.fbx> [previewdir|-] [seats.csv]
 """
 import math
+import os
 import sys
 
 import bmesh
@@ -32,42 +35,57 @@ from mathutils import Vector
 
 argv = sys.argv[sys.argv.index("--") + 1:]
 out_path = argv[0]
-preview_dir = argv[1] if len(argv) > 1 else None
+preview_dir = argv[1] if len(argv) > 1 and argv[1] != "-" else None
+layout_path = argv[2] if len(argv) > 2 else None   # where to write the council's seats (CSV) for Unity
 
 TILE = 2.4          # metres per texture repeat
 BEVEL = 0.05
 
 # ---------------------------------------------------------------- dimensions ---
-STYLO_W, STYLO_L, STYLO_Z = 36.0, 70.0, 1.5
+STYLO_W, STYLO_L, STYLO_Z = 44.0, 84.0, 1.5
 STEP_RISE, STEP_TREAD, STEPS = 0.5, 0.7, 3
 STAIR_W, STAIR_STEPS = 12.0, 9
 
-COL_D0, COL_D1 = 1.9, 1.5          # shaft bottom / top diameter
-COL_SHAFT, ECHINUS, ABACUS = 9.3, 0.55, 0.4
-ABACUS_W = 2.3
-COL_FRONT, COL_SIDE = 8, 15
+COL_D0, COL_D1 = 2.2, 1.75          # shaft bottom / top diameter
+COL_SHAFT, ECHINUS, ABACUS = 11.0, 0.65, 0.47
+ABACUS_W = 2.7
+COL_FRONT, COL_SIDE = 10, 18
 COL_X0 = STYLO_W / 2 - COL_D0 / 2 - 0.3     # 16.75
 COL_Y0 = COL_D0 / 2 + 0.3                   # 1.25
 COL_TOP = STYLO_Z + COL_SHAFT + ECHINUS + ABACUS   # 11.75
 
-ARCH_H, FRIEZE_H, CORNICE_H = 1.4, 1.4, 0.55
-PED_H = 4.0
+ARCH_H, FRIEZE_H, CORNICE_H = 1.6, 1.6, 0.63
+PED_H = 5.2
 
-CELLA_X, WALL_T = 12.5, 1.2
-CELLA_Y0, CELLA_Y1 = 10.0, 58.2
-DOOR_W, DOOR_H = 5.5, 9.0
-CELLA_TOP = 16.0
-CEILING_Z = 15.8
+CELLA_X, WALL_T = 16.5, 1.2
+CELLA_Y0, CELLA_Y1 = 10.0, 72.2
+DOOR_W, DOOR_H = 6.0, 10.5
+CELLA_TOP = 18.4
+CEILING_Z = 18.2
 
-DAIS_C = (0.0, 46.0)
-DAIS_R = (11.0, 10.4)
 DAIS_RISE = 0.35
-DAIS_EXT = 4.0          # the dais runs this far forward of its centre as a straight-sided D, for the outer thrones
 
-CLER_Z = (10.5, 14.5)
-CLER_OPENINGS = 5
+# The council: Hades' throne on a high plinth at the back centre, reached by a stair, and the eleven gods on a podium
+# that follows a U round it (a half circle toward the back wall, straight sides running forward), each god on its own
+# segment, the segments rising toward the throne. Seats are laid out by each statue's width (width / height of the
+# Meshy model, measured in Unity); the side with fewer gods spaces them wider so both sides end together.
+COUNCIL_C = (0.0, 55.4)        # centre of the seats' half circle
+COUNCIL_R = 12.8               # radius of the line the gods sit on
+PLINTH_D = 3.6                 # depth of the podium across that line
+SEAT_H = 5.2                   # a god's seated height
+PLINTH_TOP = (3.4, 0.5)        # podium height beside Hades' plinth, and at the ends
+GAP = 0.5                      # space between neighbouring gods (the fuller side)
+HADES_PLINTH = (7.0, 5.0, 4.2) # width, depth, height
+STAIR_W, STAIR_RISE, STAIR_TREAD = 4.6, 0.3, 0.42
+CAP_H, CAP_OUT, BAND_H = 0.28, 0.15, 0.42
+COUNCIL = {-1: [("Zeus", 0.89), ("Hera", 0.77), ("Athena", 0.61), ("Apollo", 0.74), ("Hermes", 0.74),
+                ("Dionysus", 0.70)],
+           1: [("Poseidon", 0.65), ("Demeter", 0.69), ("Aphrodite", 0.66), ("Ares", 0.62), ("Hephaestus", 0.73)]}
 
-PLAZA = (-80.0, 80.0, -70.0, 110.0)
+CLER_Z = (12.6, 16.8)
+CLER_OPENINGS = 7
+
+PLAZA = (-90.0, 90.0, -70.0, 124.0)
 
 
 # ---------------------------------------------------------------- scene ---
@@ -381,10 +399,10 @@ cella.finish(bevel=0.04)
 
 # ---------------------------------------------------------------- interior colonnade ---
 inter = Builder("Interior")
-lower_d0, lower_d1, lower_shaft = 1.3, 1.08, 6.8
-upper_d0, upper_d1, upper_shaft = 0.95, 0.8, 3.7
-row_x = 8.0
-row_ys = [14.5 + 4.0 * i for i in range(7)]
+lower_d0, lower_d1, lower_shaft = 1.45, 1.2, 7.8
+upper_d0, upper_d1, upper_shaft = 1.05, 0.88, 4.4
+row_x = 11.0
+row_ys = [14.5 + 4.0 * i for i in range(8)]
 lower_top = z0 + lower_shaft + 0.4 + 0.3
 for x in (-row_x, row_x):
     for y in row_ys:
@@ -406,41 +424,180 @@ ceil = Builder("Ceiling")
 ceil.face([(-CELLA_X, CELLA_Y0, CEILING_Z), (-CELLA_X, CELLA_Y1, CEILING_Z), (CELLA_X, CELLA_Y1, CEILING_Z),
            (CELLA_X, CELLA_Y0, CEILING_Z)], "TempleDark")
 # heavy beams across, so the ceiling has a shape when the flash catches it
-for i in range(12):
+for i in range(int((CELLA_Y1 - CELLA_Y0 - 4) / 4.0) + 1):
     yb = CELLA_Y0 + 3 + i * 4.0
     ceil.box(-CELLA_X + WALL_T, CELLA_X - WALL_T, yb - 0.35, yb + 0.35, CEILING_Z - 0.6, CEILING_Z, "TempleDark",
              skip=("top",))
 ceil.finish(bevel=0.02)
 
-# ---------------------------------------------------------------- dais ---
+# ---------------------------------------------------------------- council ---
+QUARTER = math.pi * COUNCIL_R / 2
+DAIS_TOP = z0 + DAIS_RISE
+
+
+def seat_point(side, d, off=0.0):
+    """The point d metres along side `side` (-1 / +1) of the seats' line from the back centre, moved `off` metres
+    outward (away from the council's middle), and the inward normal there."""
+    cx, cy = COUNCIL_C
+    if d <= QUARTER:
+        th = d / COUNCIL_R
+        r = COUNCIL_R + off
+        return (cx + side * r * math.sin(th), cy + r * math.cos(th)), (-side * math.sin(th), -math.cos(th))
+    return (cx + side * (COUNCIL_R + off), cy - (d - QUARTER)), (-side, 0.0)
+
+
+def face_toward(b, pts, direction, mat, uvs=None):
+    """Adds a face, flipped if needed so its normal points along `direction`."""
+    a, b1, c = Vector(pts[0]), Vector(pts[1]), Vector(pts[2])
+    if (b1 - a).cross(c - a).dot(Vector(direction)) < 0:
+        pts = pts[::-1]
+        uvs = uvs[::-1] if uvs else uvs
+    return b.face(pts, mat, uvs=uvs)
+
+
+throne_half = HADES_PLINTH[0] / 2
+widths = {s: [r * SEAT_H for (_, r) in gods] for s, gods in COUNCIL.items()}
+side_len = max(throne_half + sum(w) + (len(w) + 0.5) * GAP for w in widths.values())
+seats = []          # (name, side, d centre, width, top)
+segments = []       # (side, d0, d1, top)
+d_lo = throne_half + GAP + 1.7
+d_hi = side_len - GAP - 1.7
+for side, gods in COUNCIL.items():
+    w = widths[side]
+    gap = (side_len - throne_half - sum(w)) / (len(w) + 0.5)
+    d = throne_half + gap
+    bounds = [throne_half]
+    for i, (name, _) in enumerate(gods):
+        dc = d + w[i] / 2
+        t = min(1.0, max(0.0, (dc - d_lo) / (d_hi - d_lo)))
+        top = PLINTH_TOP[0] + (PLINTH_TOP[1] - PLINTH_TOP[0]) * t
+        seats.append((name, side, dc, w[i], top))
+        d += w[i] + gap
+        bounds.append(d - gap / 2 if i < len(gods) - 1 else side_len)
+    for i in range(len(gods)):
+        segments.append((side, bounds[i], bounds[i + 1], seats[-len(gods) + i][4]))
+
+council = Builder("Council")
+
+
+def podium_segment(side, d0, d1, top):
+    """One god's block of the podium: stone, a key band under a moulded cap. 1 cm short at each end so neighbours
+    don't share faces."""
+    d0, d1 = d0 + 0.01, d1 - 0.01
+    n = max(2, int(math.ceil((d1 - d0) / 0.4)))
+    ds = [d0 + (d1 - d0) * k / n for k in range(n + 1)]
+    zb, zband, zcap, zt = DAIS_TOP, DAIS_TOP + top - CAP_H - BAND_H, DAIS_TOP + top - CAP_H, DAIS_TOP + top
+    for (half, z_lo, z_hi, banded) in ((PLINTH_D / 2, zb, zcap, True), (PLINTH_D / 2 + CAP_OUT, zcap, zt, False)):
+        inner = [seat_point(side, d, -half) for d in ds]
+        outer = [seat_point(side, d, half) for d in ds]
+        run = 0.0
+        for k in range(n):
+            (pi0, nrm), (pi1, _) = inner[k], inner[k + 1]
+            (po0, _), (po1, _) = outer[k], outer[k + 1]
+            seg = math.dist(pi0, pi1)
+            # front (toward the middle of the council), with the key band under the cap
+            if banded:
+                face_toward(council, [(pi0[0], pi0[1], z_lo), (pi1[0], pi1[1], z_lo), (pi1[0], pi1[1], zband),
+                                      (pi0[0], pi0[1], zband)], (nrm[0], nrm[1], 0), "TempleStone")
+                u0, u1 = run / (BAND_H * 6), (run + seg) / (BAND_H * 6)
+                face_toward(council, [(pi0[0], pi0[1], zband), (pi1[0], pi1[1], zband), (pi1[0], pi1[1], z_hi),
+                                      (pi0[0], pi0[1], z_hi)], (nrm[0], nrm[1], 0), "TempleTrim",
+                            uvs=[(u0, 0), (u1, 0), (u1, 1), (u0, 1)])
+            else:
+                face_toward(council, [(pi0[0], pi0[1], z_lo), (pi1[0], pi1[1], z_lo), (pi1[0], pi1[1], z_hi),
+                                      (pi0[0], pi0[1], z_hi)], (nrm[0], nrm[1], 0), "TempleStone")
+            run += seg
+            face_toward(council, [(po0[0], po0[1], z_lo), (po1[0], po1[1], z_lo), (po1[0], po1[1], z_hi),
+                                  (po0[0], po0[1], z_hi)], (-nrm[0], -nrm[1], 0), "TempleStone")
+            face_toward(council, [(pi0[0], pi0[1], z_hi), (pi1[0], pi1[1], z_hi), (po1[0], po1[1], z_hi),
+                                  (po0[0], po0[1], z_hi)], (0, 0, 1), "TempleStone")
+            face_toward(council, [(pi0[0], pi0[1], z_lo), (pi1[0], pi1[1], z_lo), (po1[0], po1[1], z_lo),
+                                  (po0[0], po0[1], z_lo)], (0, 0, -1), "TempleStone")
+        # end caps
+        for idx, sgn in ((0, -1), (n, 1)):
+            (pi, _), (po, _) = inner[idx], outer[idx]
+            pa = seat_point(side, ds[idx] + 0.05 * sgn, 0)[0]      # a step along the line, out of this end
+            pb = seat_point(side, ds[idx], 0)[0]
+            face_toward(council, [(pi[0], pi[1], z_lo), (po[0], po[1], z_lo), (po[0], po[1], z_hi),
+                                  (pi[0], pi[1], z_hi)], (pa[0] - pb[0], pa[1] - pb[1], 0), "TempleStone")
+
+
+for (side, d0, d1, top) in segments:
+    podium_segment(side, d0, d1, top)
+
+# Hades' plinth at the back centre, its cap and band like the podium's, and a stair up its front
+hx, hy = COUNCIL_C[0], COUNCIL_C[1] + COUNCIL_R
+pw, pd, ph = HADES_PLINTH
+py0, py1 = hy - pd / 2, hy + pd / 2
+council.box(hx - pw / 2, hx + pw / 2, py0, py1, DAIS_TOP, DAIS_TOP + ph - CAP_H - BAND_H, "TempleStone", skip=("bottom",))
+council.box(hx - pw / 2, hx + pw / 2, py0 + 0.001, py1, DAIS_TOP + ph - CAP_H - BAND_H, DAIS_TOP + ph - CAP_H,
+            "TempleStone", skip=("bottom", "top", "front"))
+council.face([(hx - pw / 2, py0, DAIS_TOP + ph - CAP_H - BAND_H), (hx + pw / 2, py0, DAIS_TOP + ph - CAP_H - BAND_H),
+              (hx + pw / 2, py0, DAIS_TOP + ph - CAP_H), (hx - pw / 2, py0, DAIS_TOP + ph - CAP_H)], "TempleTrim",
+             uvs=[(0, 0), (pw / (BAND_H * 6), 0), (pw / (BAND_H * 6), 1), (0, 1)])
+council.box(hx - pw / 2 - CAP_OUT, hx + pw / 2 + CAP_OUT, py0 - CAP_OUT, py1, DAIS_TOP + ph - CAP_H, DAIS_TOP + ph,
+            "TempleStone")
+steps = int(math.ceil(ph / STAIR_RISE))
+rise = ph / steps
+for k in range(steps):
+    yy0 = py0 - CAP_OUT - (steps - k) * STAIR_TREAD
+    council.box(-STAIR_W / 2, STAIR_W / 2, yy0, py0 - CAP_OUT + 0.01, DAIS_TOP + k * rise, DAIS_TOP + (k + 1) * rise,
+                "TempleStone", skip=("bottom", "back"))
+# cheek walls either side of the stair, sloping with it
+stair_front = py0 - CAP_OUT - steps * STAIR_TREAD
+for sx in (-1, 1):
+    xa, xb = sorted((sx * STAIR_W / 2, sx * (STAIR_W / 2 + 0.55)))
+    prof = [(stair_front - 0.2, DAIS_TOP), (py0 - CAP_OUT + 0.01, DAIS_TOP), (py0 - CAP_OUT + 0.01, DAIS_TOP + ph + 0.35),
+            (stair_front - 0.2, DAIS_TOP + 0.55)]
+    for xx, dirx in ((xa, -1), (xb, 1)):
+        face_toward(council, [(xx, y, z) for (y, z) in prof], (dirx, 0, 0), "TempleStone")
+    for k in range(4):
+        (ya, za_), (yb, zb_) = prof[k], prof[(k + 1) % 4]
+        mid = ((ya + yb) / 2, (za_ + zb_) / 2)
+        cy_, cz_ = sum(p[0] for p in prof) / 4, sum(p[1] for p in prof) / 4
+        face_toward(council, [(xa, ya, za_), (xb, ya, za_), (xb, yb, zb_), (xa, yb, zb_)],
+                    (0, mid[0] - cy_, mid[1] - cz_), "TempleStone")
+council.finish(bevel=0.03, smooth_angle=40)
+
+# ---------------------------------------------------------------- dais under the council ---
+# One low step under the whole U, so the podium stands on its own floor: a half disc toward the back wall and
+# straight sides forward to the podium's ends.
 dais = Builder("Dais")
-cx, cy = DAIS_C
+cx, cy = COUNCIL_C
+r = COUNCIL_R + PLINTH_D / 2 + CAP_OUT + 0.45
+front = cy - (side_len - QUARTER) - 0.6
 seg = 64
-for level, r in enumerate(DAIS_R):
-    zb, zt = z0 + level * DAIS_RISE, z0 + (level + 1) * DAIS_RISE
-    front = cy - DAIS_EXT + level * (DAIS_R[0] - r)      # each step sets back as much at the front as round the arc
-    # half disc toward +Y (the back wall), then straight sides running forward to the front edge
-    arc = [(cx + r * math.cos(math.pi * k / seg), cy + r * math.sin(math.pi * k / seg)) for k in range(seg + 1)]
-    outline = [(cx + r, front)] + arc + [(cx - r, front)]          # +x front, round the back, -x front
-    # top: a fan from the centre over the arc, plus the rectangle in front of the centre
-    centre = (cx, cy, zt)
-    for k in range(seg):
-        a, b2 = arc[k], arc[k + 1]
-        dais.face([centre, (a[0], a[1], zt), (b2[0], b2[1], zt)], "TempleFloor")
-    dais.face([(cx - r, front, zt), (cx + r, front, zt), (cx + r, cy, zt), (cx - r, cy, zt)], "TempleFloor")
-    # risers along the outline (sides and arc), u along the length, v over the rise
-    length = 0.0
-    for k in range(len(outline) - 1):
-        a, b2 = outline[k], outline[k + 1]
-        dl = math.dist(a, b2)
-        u0, u1 = length / (DAIS_RISE * 6), (length + dl) / (DAIS_RISE * 6)
-        dais.face([(a[0], a[1], zb), (b2[0], b2[1], zb), (b2[0], b2[1], zt), (a[0], a[1], zt)], "TempleTrim",
-                  uvs=[(u0, 0), (u1, 0), (u1, 1), (u0, 1)])
-        length += dl
-    # front riser across the D
-    dais.face([(cx - r, front, zb), (cx + r, front, zb), (cx + r, front, zt), (cx - r, front, zt)], "TempleTrim",
-              uvs=[(0, 0), (2 * r / (DAIS_RISE * 6), 0), (2 * r / (DAIS_RISE * 6), 1), (0, 1)])
+zb, zt = z0, DAIS_TOP
+arc = [(cx + r * math.cos(math.pi * k / seg), cy + r * math.sin(math.pi * k / seg)) for k in range(seg + 1)]
+outline = [(cx + r, front)] + arc + [(cx - r, front)]
+centre = (cx, cy, zt)
+for k in range(seg):
+    a, b2 = arc[k], arc[k + 1]
+    dais.face([centre, (a[0], a[1], zt), (b2[0], b2[1], zt)], "TempleFloor")
+dais.face([(cx - r, front, zt), (cx + r, front, zt), (cx + r, cy, zt), (cx - r, cy, zt)], "TempleFloor")
+length = 0.0
+for k in range(len(outline) - 1):
+    a, b2 = outline[k], outline[k + 1]
+    dl = math.dist(a, b2)
+    u0, u1 = length / (DAIS_RISE * 6), (length + dl) / (DAIS_RISE * 6)
+    dais.face([(a[0], a[1], zb), (b2[0], b2[1], zb), (b2[0], b2[1], zt), (a[0], a[1], zt)], "TempleTrim",
+              uvs=[(u0, 0), (u1, 0), (u1, 1), (u0, 1)])
+    length += dl
+dais.face([(cx - r, front, zb), (cx + r, front, zb), (cx + r, front, zt), (cx - r, front, zt)], "TempleTrim",
+          uvs=[(0, 0), (2 * r / (DAIS_RISE * 6), 0), (2 * r / (DAIS_RISE * 6), 1), (0, 1)])
 dais.finish(bevel=0, smooth_angle=50)
+
+# ---------------------------------------------------------------- seats for Unity ---
+if layout_path:
+    os.makedirs(os.path.dirname(layout_path), exist_ok=True)
+    with open(layout_path, "w") as f:
+        f.write("# name, x, y, z (top of its podium, metres, Blender axes), facing x, facing y, width\n")
+        f.write("Hades,%.4f,%.4f,%.4f,0,-1,%.4f\n" % (hx, hy, DAIS_TOP + ph, pw))
+        for (name, side, dc, w, top) in seats:
+            (p, nrm) = seat_point(side, dc)
+            f.write("%s,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f\n" % (name, p[0], p[1], DAIS_TOP + top, nrm[0], nrm[1], w))
+    print("wrote", layout_path)
+print("council: side length %.2f, front of the podium at y %.2f" % (side_len, cy - (side_len - QUARTER)))
 
 # ---------------------------------------------------------------- sky behind the clerestory ---
 sky = Builder("Sky")
