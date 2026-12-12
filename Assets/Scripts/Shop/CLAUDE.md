@@ -14,7 +14,11 @@ price pucks and loom model are inactive, not deleted). The stock hangs on thread
   Change border width/offset in the script and both follow. The border colour is darker than the altar terracotta
   (lit full-size it shouted over the cards). `LoomCarpet.mat`'s base colour is slightly cool to offset the warm
   grade and lights, which turned the charcoal weave maroon.
-- **Structure**: `Crossbar` and two `Upright` cylinders (`LoomPost.mat` black glaze, `LoomBand.mat` key band rings).
+- **Structure**: `Crossbar` and two `Upright` cylinders (black glaze, `LoomBand.mat` key band rings). The bars are
+  weathered the pottery's way (`LoomPostWear.png` from `loom_textures.py`: brownish brushing along the length, fine
+  scratches, bare-clay specks, more wear toward the ends; alpha is smoothness, read from the albedo alpha):
+  `LoomPostWorn.mat` (uprights, tiling 1 x 2) and `LoomBarWorn.mat` (crossbar, 1 x 6), tiled so the specks stay round
+  on each bar's proportions. Plain `LoomPost.mat` stays on the lyre stand, which has no UVs.
 - **Stock layout**: the card placeholders under `ShopItems/CardContainer/Row1` (2, the upper row's outer slots) and
   `Row2` (6) and the three `TrinketContainer` ViewBuffs (scale 0.056, smaller than the altar layout's 0.08) all face
   the camera (rotation 0). Rows are staggered (pitch 0.3115; the lower row sits under the upper row's gaps) so no

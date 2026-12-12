@@ -139,7 +139,82 @@ def warp():
     return img
 
 
+POST_W, POST_H = 512, 2048     # u runs round the bar, v along it (Unity's cylinder UVs)
+
+
+def post_wear():
+    """The loom's bars (LoomPostWear.png): black glaze worn the pottery's way, not new and never grimy: thin brownish
+    brushing along the length, fine scratches, a few specks and nicks of bare terracotta clay, all wearing more towards
+    the ends where hands hold the bars. Alpha is smoothness (glossy glaze 255, worn spots matte), read by the Lit shader
+    from the albedo alpha. Tiles in both directions; the materials' tiling keeps specks round on each bar's shape."""
+    import numpy as np
+    rng = np.random.default_rng(11)
+    W, H = POST_W, POST_H
+    yy = np.arange(H)[:, None] / H
+    # wear rises toward both ends of a tile (the material tiles the texture so a tile end meets a bar end)
+    ends = np.clip(1 - np.minimum(yy, 1 - yy) / 0.12, 0, 1) ** 2
+
+    def blur_axis(a, k, axis):
+        # box blur three times (close to gaussian), wrapping so the texture still tiles
+        for _ in range(3):
+            c = np.cumsum(np.concatenate([np.take(a, range(-k - 1, 0), axis=axis), a, np.take(a, range(0, k), axis=axis)], axis=axis), axis=axis)
+            n = a.shape[axis]
+            a = (np.take(c, range(2 * k + 1, 2 * k + 1 + n), axis=axis) - np.take(c, range(0, n), axis=axis)) / (2 * k + 1)
+        return a
+
+    def wrap_blur(a, k):
+        return blur_axis(blur_axis(a, k, 0), k, 1)
+
+    # glaze thickness: big soft blotches of slightly browner black
+    blot = wrap_blur(rng.random((H, W)), 40)
+    blot = (blot - blot.min()) / (blot.max() - blot.min())
+
+    # brushing: long thin streaks along v, a column of noise stretched lengthwise
+    streak = blur_axis(blur_axis(rng.random((H, W)), 90, 0), 1, 1)
+    streak = (streak - streak.mean()) / streak.std()
+    streak = np.clip((streak - 0.6) / 2.0, 0, 1)
+
+    base = np.array([10, 9, 9], float)
+    brown = np.array([62, 43, 32], float)
+    wear = np.clip(0.25 * blot + 0.9 * streak * (0.3 + 0.7 * blot) + 0.55 * ends * (0.5 + blot), 0, 1)
+    rgb = base + (brown - base) * wear[..., None] * 0.85
+    gloss = 240 - 150 * wear
+
+    img = Image.fromarray(np.dstack([rgb, gloss]).clip(0, 255).astype("uint8"), "RGBA")
+    d = ImageDraw.Draw(img)
+    import random
+    r = random.Random(5)
+
+    def wrapped(draw_fn):
+        for dx in (-W, 0, W):
+            for dy in (-H, 0, H):
+                draw_fn(dx, dy)
+
+    # fine scratches, mostly along the bar, lighter and matte
+    for _ in range(45):
+        y = r.uniform(0, H) if r.random() < 0.4 else (r.uniform(0, H * 0.16) if r.random() < 0.5 else r.uniform(H * 0.84, H))
+        x = r.uniform(0, W)
+        L = r.uniform(12, 70)
+        ang = r.uniform(-1.2, 1.2)
+        x2, y2 = x + L * ang, y + L * r.choice((-1, 1))
+        shade = r.randint(40, 66)
+        col = (shade, int(shade * 0.8), int(shade * 0.68), 70)
+        wrapped(lambda dx, dy: d.line([(x + dx, y + dy), (x2 + dx, y2 + dy)], fill=col, width=1))
+    # specks and small nicks of bare clay; drawn squashed along v, as the tiling stretches them back to round
+    for _ in range(110):
+        x, y = r.uniform(0, W), r.uniform(0, H)
+        near_end = min(y, H - y) < H * 0.15
+        if not near_end and r.random() < 0.55:
+            continue
+        rw = r.uniform(1.2, 3.5) * (1.6 if near_end else 1)
+        rh = rw * 0.5
+        tone = r.choice([(150, 80, 62), (128, 68, 52), (104, 58, 46)])
+        wrapped(lambda dx, dy: d.ellipse([x + dx - rw, y + dy - rh, x + dx + rw, y + dy + rh], fill=tone + (40,)))
+    return img
+
+
 if __name__ == "__main__":
+    post_wear().save(f"{OUT}/LoomPostWear.png")
     carpet().save(f"{OUT}/LoomCarpet.png")
     warp().save(f"{OUT}/LoomWarp.png")
     print("wrote", OUT)
