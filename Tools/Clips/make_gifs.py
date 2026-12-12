@@ -29,27 +29,33 @@ OUT_DIR = os.path.join(ROOT, "Claude", "SteamGifs")
 #            written as extra_<name> instead of a numbered clip). Times are seconds of the raw recording.
 # Numbered clips are in the order a store page would tell the game: start a run, the map, combat, rituals, the
 # fight's end, then the other nodes and the Styx.
+# Busy clips (big effects, full-screen motion) drop to 15 fps and hold more still pixels to stay near 3 MB.
+HEAVY = dict(fps=15, still=16, colours=160)
 CLIPS = {
     "begin_a_run": dict(rec="menu_newrun", start=0.3, end=6.4, cut=[(3.0, 3.64)]),
     "choose_your_path": dict(rec="map_event", start=0.2, end=3.6, crop=(380, 0, 1160, 652)),
     "play_followers": dict(rec="combat_play", start=0.3, end=12.0, speed=1.2),
     "spell_and_attack": dict(rec="combat_attack", start=0.4, end=9.4),
-    "ritual_poseidon": dict(rec="ritual_poseidon", start=0.5, end=7.4),
-    "ritual_old_ones": dict(rec="ritual_oldones", start=0.4, end=10.9, speed=1.15),
-    "victory": dict(rec="combat_victory", start=0.3, end=11.0, speed=1.1),
+    "ritual_poseidon": dict(rec="ritual_poseidon", start=0.5, end=7.4, **HEAVY),
+    "ritual_old_ones": dict(rec="ritual_oldones", start=0.4, end=5.6, fps=15, still=14),
+    "victory": dict(rec="combat_victory", start=0.3, end=11.0, speed=1.1, **HEAVY),
     "event_pandora": dict(rec="event_pandora", start=0.3, end=6.0),
-    "shop": dict(rec="shop_buy", start=0.4, end=11.4, speed=1.2),
+    "shop": dict(rec="shop_buy", start=0.4, end=11.4, speed=1.2, fps=15, still=14),
     "temple_tribute": dict(rec="temple_tribute2", start=3.4, end=9.8),
     "ritual_reward": dict(rec="ritual_choose", start=0.5, end=10.9, speed=1.15),
-    "river_styx": dict(rec="styx_cross", start=1.8, end=9.4),
+    "river_styx": dict(rec="styx_cross", start=1.8, end=9.4, fps=15, still=18, colours=128),
     # Alternates
-    "menu_intro": dict(rec="menu_intro", start=6.5, end=12.5, cut=[(9.72, 10.33)], extra=True),
+    "ritual_zeus": dict(rec="ritual_oldones", start=5.9, end=10.9, fps=15, still=14, extra=True),
+    "menu_intro": dict(rec="menu_intro", start=6.5, end=12.5, cut=[(9.72, 10.33)], extra=True, **HEAVY),
     "enemy_turn": dict(rec="combat_enemy_turn", start=0.3, end=11.5, speed=1.2, extra=True),
-    "temple_tribute_first": dict(rec="temple_tribute", start=0.3, end=6.5, extra=True),
-    "card_reward": dict(rec="card_reward", start=0.3, end=None, extra=True),
+    "temple_tribute_first": dict(rec="temple_tribute", start=0.3, end=6.15, extra=True),
+    "card_reward": dict(rec="card_reward", start=0.3, end=7.9, extra=True, **HEAVY),
 }
-DEFAULTS = dict(start=0.0, end=None, speed=1.0, width=800, fps=20, colours=256, crop=None, still=10,
-                dither="bayer:bayer_scale=4", cut=(), extra=False)
+# GIFs are 780 px, the width of Steam's description column; MP4s 1170 px, Valve's recommendation for that column
+# (780 logical px at 150% scaling). Valve asks for under ~15 MB of screenshots and GIFs on a page in all.
+DEFAULTS = dict(start=0.0, end=None, speed=1.0, width=780, fps=20, colours=256, crop=None, still=10,
+                dither="bayer:bayer_scale=4", cut=(), extra=False, mp4_width=1170, crf=22)
+MAKE_MP4 = True
 
 
 def ffmpeg_exe():
@@ -186,19 +192,23 @@ def encode(key, spec, index):
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
-    # MP4: full 25 fps (or the GIF's rate if higher), 1280 wide, straight from the JPGs.
+    gif_mb = os.path.getsize(base + ".gif") / 1e6
+    if not MAKE_MP4:
+        print(f"{key}: {len(gif_frames)} frames, {len(gif_frames) / fps:.1f}s at {fps} fps, {width} px: gif {gif_mb:.2f} MB")
+        return
+
+    # MP4: full 25 fps (or the GIF's rate if higher), at mp4_width, straight from the JPGs.
     mp4_fps = max(25, fps)
     mp4_frames = resample(stamps, start, end, mp4_fps, speed)
     tmp = stage(mp4_frames)
     try:
         cropf = f"crop={crop[2]}:{crop[3]}:{crop[0]}:{crop[1]}," if crop else ""
-        vf = ("vflip," if flipped else "") + cropf + "scale='min(1280,iw)':-2:flags=lanczos"
+        vf = ("vflip," if flipped else "") + cropf + f"scale='min({spec['mp4_width']},iw)':-2:flags=lanczos"
         subprocess.run([ff, "-y", "-loglevel", "error", "-framerate", str(mp4_fps), "-i", os.path.join(tmp, "%05d.jpg"),
-                        "-vf", vf, "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-pix_fmt", "yuv420p",
+                        "-vf", vf, "-c:v", "libx264", "-preset", "slow", "-crf", str(spec["crf"]), "-pix_fmt", "yuv420p",
                         "-movflags", "+faststart", "-an", base + ".mp4"], check=True)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
-    gif_mb = os.path.getsize(base + ".gif") / 1e6
     mp4_mb = os.path.getsize(base + ".mp4") / 1e6
     print(f"{key}: {len(gif_frames)} frames, {len(gif_frames) / fps:.1f}s at {fps} fps, {width} px: "
           f"gif {gif_mb:.2f} MB, mp4 {mp4_mb:.2f} MB")
