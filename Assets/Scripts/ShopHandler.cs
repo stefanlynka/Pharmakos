@@ -15,6 +15,18 @@ public class ShopHandler : MonoBehaviour
     public int CardCost = 1;
     public int TrinketCost = 2;
 
+    [Header("Loom threads")]
+    [Tooltip("The thread each card slot hangs from, in slot order (Row1's placeholders, then Row2's).")]
+    public HangingString[] CardStrings = new HangingString[CardSlotCount];
+    [Tooltip("The pair of threads each trinket hangs from, in TrinketContainer's order.")]
+    public HangingString[] TrinketStrings = new HangingString[TrinketSlotCount];
+    [Tooltip("A bought item is drawn up its thread out of the frame: how far it rises (world units)...")]
+    public float BuyLift = 1.2f;
+    [Tooltip("...and over how many seconds.")]
+    public float BuyDuration = 0.45f;
+    [Tooltip("How far a bought item slips back toward the carpet as it starts to rise, so it passes behind the items hanging above it.")]
+    public float BuyRecede = 0.06f;
+
     const int CardSlotCount = 8;
     const int TrinketSlotCount = 3;
 
@@ -35,6 +47,19 @@ public class ShopHandler : MonoBehaviour
     readonly Dictionary<ViewCard, int> _cardViewToSlot = new Dictionary<ViewCard, int>();
     readonly HashSet<int> _soldCardSlots = new HashSet<int>();
     readonly HashSet<int> _soldTrinketSlots = new HashSet<int>();
+
+    // Items being drawn up their threads after a purchase
+    class LeavingItem
+    {
+        public Transform Item;
+        public Vector3 StartPosition;
+        public HangingString Thread;
+        public float StartTime;
+        public ViewCard Card;
+        public ViewBuff Buff;
+    }
+
+    readonly List<LeavingItem> _leaving = new List<LeavingItem>();
 
     void Awake()
     {
@@ -60,6 +85,7 @@ public class ShopHandler : MonoBehaviour
         if (!gameObject.activeInHierarchy)
             return;
 
+        UpdateLeavingItems();
         UpdateShopHoverHighlights();
     }
 
@@ -178,6 +204,11 @@ public class ShopHandler : MonoBehaviour
             _cardViewToSlot[viewCard] = i;
         }
 
+        for (int i = 0; i < CardStrings.Length; i++)
+            ResetThread(CardStrings[i], i < _shopCards.Count);
+        for (int i = 0; i < TrinketStrings.Length; i++)
+            ResetThread(TrinketStrings[i], i < _shopTrinkets.Count && i < _trinketSlots.Length && _trinketSlots[i] != null);
+
         for (int i = 0; i < _shopTrinkets.Count && i < _trinketSlots.Length; i++)
         {
             ViewBuff viewBuff = _trinketSlots[i];
@@ -239,9 +270,16 @@ public class ShopHandler : MonoBehaviour
     void MarkCardSold(int slot, ViewCard clicked)
     {
         _soldCardSlots.Add(slot);
-        ReleaseViewCard(clicked);
         _cardViewToSlot.Remove(clicked);
         _cardViews.Remove(clicked);
+
+        // The card can't be hovered or bought again while it rises up its thread
+        clicked.SetHighlight(false);
+        if (clicked.CardCollider != null) clicked.CardCollider.enabled = false;
+        HangingString thread = slot < CardStrings.Length ? CardStrings[slot] : null;
+        if (thread != null)
+            thread.Lit = false;
+        _leaving.Add(new LeavingItem { Item = clicked.transform, StartPosition = clicked.transform.position, Thread = thread, StartTime = Time.time, Card = clicked });
     }
 
     void MarkTrinketSold(int slot)
@@ -251,13 +289,73 @@ public class ShopHandler : MonoBehaviour
         if (viewBuff != null)
         {
             viewBuff.SetOnClick(null);
-            viewBuff.SetVisible(false);
-            // viewBuff.SetSummaryForced(false);
+            viewBuff.SetHighlight(false);
+            HangingString thread = slot < TrinketStrings.Length ? TrinketStrings[slot] : null;
+            if (thread != null)
+                thread.Lit = false;
+            _leaving.Add(new LeavingItem { Item = viewBuff.transform, StartPosition = viewBuff.transform.position, Thread = thread, StartTime = Time.time, Buff = viewBuff });
         }
+    }
+
+    // A bought item is drawn up its thread (easing in, like a pull) and the thread shortens with it, then the item
+    // is gone: cards go back to the pool, trinket slots are hidden and put back where they hang.
+    void UpdateLeavingItems()
+    {
+        for (int i = _leaving.Count - 1; i >= 0; i--)
+        {
+            LeavingItem leaving = _leaving[i];
+            float t = BuyDuration > 0f ? (Time.time - leaving.StartTime) / BuyDuration : 1f;
+            if (t >= 1f || leaving.Item == null)
+            {
+                FinishLeaving(leaving);
+                _leaving.RemoveAt(i);
+                continue;
+            }
+
+            float eased = t * t;
+            Transform frame = leaving.Thread != null ? leaving.Thread.transform : transform;
+            float recede = BuyRecede * Mathf.Clamp01(t * 4f);
+            leaving.Item.position = leaving.StartPosition + frame.up * (BuyLift * eased) + frame.forward * recede;
+            if (leaving.Thread != null && leaving.Thread.Length > 0f)
+                leaving.Thread.Retract = Mathf.Clamp01(BuyLift * eased / leaving.Thread.Length);
+        }
+    }
+
+    void FinishLeaving(LeavingItem leaving)
+    {
+        if (leaving.Card != null)
+            ReleaseViewCard(leaving.Card);
+        if (leaving.Buff != null)
+        {
+            leaving.Buff.SetVisible(false);
+            leaving.Buff.transform.position = leaving.StartPosition;
+        }
+        if (leaving.Thread != null)
+        {
+            leaving.Thread.Hidden = true;
+            leaving.Thread.Retract = 0f;
+        }
+    }
+
+    void FinishAllLeaving()
+    {
+        foreach (LeavingItem leaving in _leaving)
+            FinishLeaving(leaving);
+        _leaving.Clear();
+    }
+
+    static void ResetThread(HangingString thread, bool stocked)
+    {
+        if (thread == null)
+            return;
+        thread.Hidden = !stocked;
+        thread.Retract = 0f;
+        thread.Lit = false;
     }
 
     void ClearDisplayedStock()
     {
+        FinishAllLeaving();
         foreach (ViewCard viewCard in _cardViews)
             ReleaseViewCard(viewCard);
         _cardViews.Clear();
@@ -358,6 +456,8 @@ public class ShopHandler : MonoBehaviour
             ViewCard viewCard = _cardViews[i];
             bool highlight = viewCard == hoveredCard && canAffordCard;
             viewCard.SetHighlight(highlight, HighlightState.Choice);
+            if (_cardViewToSlot.TryGetValue(viewCard, out int cardSlot) && cardSlot < CardStrings.Length && CardStrings[cardSlot] != null)
+                CardStrings[cardSlot].Lit = highlight;
         }
 
         ViewBuff hoveredTrinket = GetHoveredTrinket();
@@ -375,7 +475,10 @@ public class ShopHandler : MonoBehaviour
                 continue;
             }
 
-            viewBuff.SetHighlight(viewBuff == hoveredTrinket && canAffordTrinket);
+            bool lit = viewBuff == hoveredTrinket && canAffordTrinket;
+            viewBuff.SetHighlight(lit);
+            if (i < TrinketStrings.Length && TrinketStrings[i] != null)
+                TrinketStrings[i].Lit = lit;
         }
 
         int hoverHighlightCost = 0;

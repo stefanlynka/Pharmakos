@@ -143,6 +143,22 @@ MonoBehaviour:
   TrinketContainer: {fileID: 995751839352384040}
   CardCost: 1
   TrinketCost: 2
+  CardStrings:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  TrinketStrings:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  BuyLift: 1.2
+  BuyDuration: 0.45
+  BuyRecede: 0.06
 --- !u!1 &462906295934871408
 GameObject:
   m_ObjectHideFlags: 0
