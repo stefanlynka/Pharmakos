@@ -1,0 +1,21 @@
+{
+  // Payoff loop (~9 s): Poseidon's ritual drowns the weakest followers, then Hector kills the Rat.
+  // Footage: takes/poseidon_flood.take.
+  "name": "poseidon_wave",
+  "music": {"track": "SeasideCliffs", "start": 184, "db": -4, "fade_in": 0.3},
+  "shot_defaults": {"clip": "poseidon_flood", "zoom": 1.0},
+  "shots": [
+    {"in": "@ritual minor-1.2", "out": "@flooded-0.1", "zoom": 0.8, "y": 0.75, "follow_amount": 0.35, "punch": [{"at": "@ritual minor+0.4", "amount": 0.1}, "@ritual minor+1.05"]},
+    {"in": "@attack Hector-0.9", "out": "end", "zoom": 0.9, "follow_amount": 0.4, "transition": "flash", "punch": ["@attack Hector+0.55"]}
+  ],
+  "texts": [
+    {"text": "Poseidon drowns the *weak*.", "style": "hook", "at": 0, "until": 4.25},
+    {"text": "Then Hector takes the *Rat*", "style": "caption", "shot": 1, "at": 0.1, "for": 2.3, "per_word": 0.22, "anim": "words", "y": 1210}
+  ],
+  "end": {"duration": 3.0, "style": "overlay", "lines": ["Wishlist on Steam", {"text": "Free demo out now", "style": "small"}]},
+  "post": {
+    "title": "Poseidon drowns the weak #Shorts",
+    "caption": "One ritual, and the weakest followers on the board are gone. Hecatomb is a Greek-myth roguelike deckbuilder: wishlist it on Steam.",
+    "hashtags": ["deckbuilder", "roguelike", "indiegame", "greekmythology", "gamedev"]
+  }
+}

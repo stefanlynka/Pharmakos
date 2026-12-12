@@ -1,0 +1,22 @@
+# Smoke test for the take language: stage a board, play a follower, cast a spell, attack.
+chamber
+board TheGate
+portrait TheGate
+rituals OldOnesMinor ZeusMajor
+row human Hoplite, Achilles
+row ai Cyclops, Sheep, Minotaur
+hand human Hippeis, Lightning, Smite
+load
+ui nobuttons
+music off
+record test_basic
+wait 0.5
+play Hippeis slot 1
+focus ai:Sheep
+cast Smite ai:Sheep
+focus pointer
+attack Achilles ai:Minotaur
+wait 1
+stop
+ui all
+music on

@@ -1,0 +1,185 @@
+# Every take in this folder, one after another (about 4 minutes). Rebuild: see Tools/Shorts/README.md (section 2).
+
+# Poseidon's Minor ritual drowns every follower with 1 Attack or less: the whole enemy row of six, at once.
+# Then Hector attacks one of the new arrivals. Showcase 1 (Cliffs board).
+chamber
+showcase 1
+ui nobuttons
+music off
+teleport pt:0.62,0.62
+record poseidon_flood
+wait 0.8
+mark start
+ritual minor player:human away
+mark flooded
+wait 0.6
+attack Hector ai:Rat away
+wait 0.6
+move pt:0.74,0.58 0.6
+wait 0.8
+stop
+music on
+ui all
+
+# The Old Ones ritual: Typhon and Echidna rise onto your row. Then Zeus' Major strikes the Minotaur with lightning.
+# Showcase 2 (The Gate board).
+chamber
+showcase 2
+ui nobuttons
+music off
+teleport pt:0.62,0.62
+record old_ones_rise
+wait 0.8
+mark start
+ritual minor player:human away
+mark risen
+wait 0.5
+ritual major ai:Minotaur away
+mark struck
+wait 0.5
+move pt:0.74,0.58 0.6
+wait 0.8
+stop
+music on
+ui all
+
+# Aphrodite's Major ritual on the enemy Typhon: it switches sides. Then Paris attacks Agamemnon. Showcase 3 (Troy).
+chamber
+showcase 3
+ui nobuttons
+music off
+teleport pt:0.62,0.62
+record aphrodite_betrayal
+wait 0.8
+mark start
+focus ai:Typhon
+ritual major ai:Typhon away
+mark turned
+focus pointer
+wait 0.6
+attack Paris ai:Agamemnon away
+wait 0.6
+move pt:0.74,0.58 0.6
+wait 0.8
+stop
+music on
+ui all
+
+# Lightning on the enemy row: Sheep, Charon and Keres set each other off and gold flies. Showcase 4 (Hunt).
+chamber
+showcase 4
+ui nobuttons
+music off
+teleport pt:0.62,0.62
+record chain_of_deaths
+wait 0.8
+mark start
+cast Lightning player:ai away
+mark chain
+wait 0.4
+attack Typhon ai:Peltast away
+wait 0.6
+move pt:0.74,0.58 0.6
+wait 0.8
+stop
+music on
+ui all
+
+# The Price Of cards: sacrifice your own followers for power (heartbeat, sacrifice, coda). Showcase 5 (Archiereus).
+chamber
+showcase 5
+ui nobuttons
+music off
+teleport pt:0.62,0.62
+record price_of
+wait 0.8
+mark start
+cast PriceOfReprisal human:Agamemnon away
+mark reprisal
+wait 0.3
+cast PriceOfKnowledge human:Peltast away
+mark knowledge
+wait 0.3
+cast PriceOfLegacy human:Satyr away
+mark legacy
+wait 0.6
+move pt:0.74,0.58 0.6
+wait 0.8
+stop
+music on
+ui all
+
+# Both rows full: Achilles into the Hydra, Cerberus into the Minotaur, Hector at the Gorgon. Showcase 6 (The Gate).
+chamber
+showcase 6
+ui nobuttons
+music off
+teleport pt:0.62,0.62
+record clash_of_heroes
+wait 0.8
+mark start
+attack Achilles ai:Hydra away
+mark hydra
+attack Cerberus ai:Minotaur away
+mark minotaur
+attack Hector ai:Gorgon away
+mark gorgon
+wait 0.6
+move pt:0.74,0.58 0.6
+wait 0.8
+stop
+music on
+ui all
+
+# The enemy casts Twist of Fate as the fight loads: a gold strike and three buffs revealed. Showcase 7 (Fates).
+# Recording starts before the load so the cast is in it.
+chamber
+ui nobuttons
+music off
+teleport pt:0.74,0.58
+record twist_of_fate
+mark start
+showcase 7
+mark loaded
+wait 1.5
+stop
+music on
+ui all
+
+# Achilles and the Cyclops kill each other; Hades' Minor ritual brings the last follower to die back on your side.
+# Showcase 8 (Throne board).
+chamber
+showcase 8
+ui nobuttons
+music off
+teleport pt:0.62,0.62
+record hades_returns
+wait 0.8
+mark start
+attack Achilles ai:Cyclops away
+mark traded
+wait 0.3
+ritual minor player:human away
+mark returned
+wait 0.6
+move pt:0.74,0.58 0.6
+wait 0.8
+stop
+music on
+ui all
+
+# A full exchange: you play and attack, end your turn, the enemy plays and attacks back. Clash of heroes board.
+chamber
+showcase 6
+ui nobuttons
+music off
+teleport pt:0.62,0.62
+record enemy_turn
+wait 0.6
+mark start
+attack Hippeis ai:Siren away
+endturn
+wait 0.8
+stop
+music on
+ui all

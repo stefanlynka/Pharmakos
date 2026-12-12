@@ -1,0 +1,21 @@
+# Achilles and the Cyclops kill each other; Hades' Minor ritual brings the last follower to die back on your side.
+# Showcase 8 (Throne board).
+chamber
+showcase 8
+ui nobuttons
+music off
+teleport pt:0.62,0.62
+record hades_returns
+wait 0.8
+mark start
+attack Achilles ai:Cyclops away
+mark traded
+wait 0.3
+ritual minor player:human away
+mark returned
+wait 0.6
+move pt:0.74,0.58 0.6
+wait 0.8
+stop
+music on
+ui all

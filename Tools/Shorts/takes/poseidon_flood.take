@@ -1,0 +1,20 @@
+# Poseidon's Minor ritual drowns every follower with 1 Attack or less: the whole enemy row of six, at once.
+# Then Hector attacks one of the new arrivals. Showcase 1 (Cliffs board).
+chamber
+showcase 1
+ui nobuttons
+music off
+teleport pt:0.62,0.62
+record poseidon_flood
+wait 0.8
+mark start
+ritual minor player:human away
+mark flooded
+wait 0.6
+attack Hector ai:Rat away
+wait 0.6
+move pt:0.74,0.58 0.6
+wait 0.8
+stop
+music on
+ui all

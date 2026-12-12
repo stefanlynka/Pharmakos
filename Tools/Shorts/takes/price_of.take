@@ -1,0 +1,23 @@
+# The Price Of cards: sacrifice your own followers for power (heartbeat, sacrifice, coda). Showcase 5 (Archiereus).
+chamber
+showcase 5
+ui nobuttons
+music off
+teleport pt:0.62,0.62
+record price_of
+wait 0.8
+mark start
+cast PriceOfReprisal human:Agamemnon away
+mark reprisal
+wait 0.3
+cast PriceOfKnowledge human:Peltast away
+mark knowledge
+wait 0.3
+cast PriceOfLegacy human:Satyr away
+mark legacy
+wait 0.6
+move pt:0.74,0.58 0.6
+wait 0.8
+stop
+music on
+ui all

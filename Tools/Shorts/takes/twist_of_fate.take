@@ -1,0 +1,14 @@
+# The enemy casts Twist of Fate as the fight loads: a gold strike and three buffs revealed. Showcase 7 (Fates).
+# Recording starts before the load so the cast is in it.
+chamber
+ui nobuttons
+music off
+teleport pt:0.74,0.58
+record twist_of_fate
+mark start
+showcase 7
+mark loaded
+wait 1.5
+stop
+music on
+ui all

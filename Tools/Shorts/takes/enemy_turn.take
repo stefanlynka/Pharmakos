@@ -1,0 +1,15 @@
+# A full exchange: you play and attack, end your turn, the enemy plays and attacks back. Clash of heroes board.
+chamber
+showcase 6
+ui nobuttons
+music off
+teleport pt:0.62,0.62
+record enemy_turn
+wait 0.6
+mark start
+attack Hippeis ai:Siren away
+endturn
+wait 0.8
+stop
+music on
+ui all

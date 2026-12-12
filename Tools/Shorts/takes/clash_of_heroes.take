@@ -1,0 +1,21 @@
+# Both rows full: Achilles into the Hydra, Cerberus into the Minotaur, Hector at the Gorgon. Showcase 6 (The Gate).
+chamber
+showcase 6
+ui nobuttons
+music off
+teleport pt:0.62,0.62
+record clash_of_heroes
+wait 0.8
+mark start
+attack Achilles ai:Hydra away
+mark hydra
+attack Cerberus ai:Minotaur away
+mark minotaur
+attack Hector ai:Gorgon away
+mark gorgon
+wait 0.6
+move pt:0.74,0.58 0.6
+wait 0.8
+stop
+music on
+ui all

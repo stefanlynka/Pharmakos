@@ -1,0 +1,17 @@
+{
+  // Pipeline smoke test on the test_basic take.
+  "name": "test_basic",
+  "music": {"track": "Cyclops", "start": 20, "db": -3},
+  "shot_defaults": {"clip": "test_basic", "zoom": 1.0},
+  "shots": [
+    {"in": "@cast Smite-1.6", "out": "@cast Smite+1.8", "focus": "track", "punch": [1.7]},
+    {"in": "@played Hippeis-2.2", "out": "@played Hippeis+1.0", "zoom": 0.45, "y": 0.5, "transition": "flash"},
+    {"in": "@attack Achilles-1.4", "out": "end", "zoom": 0.9, "keys": [{"at": 1.0, "zoom": 1.25, "ease": 0.6}]}
+  ],
+  "texts": [
+    {"text": "Feed the *gods*.", "style": "hook", "at": 0, "for": 2.2},
+    {"text": "Every card has a _price_", "style": "caption", "at": 3.6, "for": 2.0, "anim": "words"}
+  ],
+  "end": {"duration": 3.0, "style": "overlay", "lines": ["Wishlist on Steam", {"text": "Free demo out now", "style": "small"}]},
+  "post": {"title": "Test", "caption": "Test caption", "hashtags": ["deckbuilder", "indiegame"]}
+}

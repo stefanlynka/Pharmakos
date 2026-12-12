@@ -1,0 +1,23 @@
+{
+  // Ritual showcase (~8 s): the Old Ones' ritual summons Typhon and Echidna, then Zeus' ritual strikes the Minotaur.
+  // Footage: takes/old_ones_rise.take.
+  "name": "old_ones",
+  "music": {"track": "Caves", "start": 100, "db": -4, "fade_in": 0.2},
+  "shot_defaults": {"clip": "old_ones_rise"},
+  "shots": [
+    {"in": "@ritual minor-1.1", "out": "@risen+0.4", "zoom": 0.8, "y": 0.75, "follow_amount": 0.35,
+     "punch": [{"at": "@ritual minor+0.8", "amount": 0.08}]},
+    {"in": "@ritual major-0.9", "out": "end", "zoom": 0.9, "follow_amount": 0.4, "transition": "flash",
+     "punch": [{"at": "@ritual major+0.55", "amount": 0.12}], "shake": [{"at": "@ritual major+0.6", "length": 0.35, "amount": 10}]}
+  ],
+  "texts": [
+    {"text": "Summon the *monsters* even gods feared.", "style": "hook", "at": 0, "until": 3.55},
+    {"text": "Then *Zeus* strikes", "style": "caption", "shot": 1, "at": 0.15, "for": 1.8, "anim": "words", "y": 1210}
+  ],
+  "end": {"duration": 2.4, "style": "overlay", "lines": ["Wishlist on Steam", {"text": "Free demo out now", "style": "small"}]},
+  "post": {
+    "title": "Summon the monsters even gods feared #Shorts",
+    "caption": "Typhon and Echidna answer the Old Ones' ritual. Hecatomb is a Greek-myth roguelike deckbuilder: wishlist it on Steam.",
+    "hashtags": ["deckbuilder", "roguelike", "indiegame", "greekmythology", "typhon"]
+  }
+}

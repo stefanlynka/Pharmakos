@@ -1,0 +1,24 @@
+{
+  // Montage (~9 s): three legends take on three monsters, one fast cut each, a label per match-up.
+  // Footage: takes/clash_of_heroes.take.
+  "name": "legends_collide",
+  "music": {"track": "Troy", "start": 32, "db": -3, "fade_in": 0.2},
+  "shot_defaults": {"clip": "clash_of_heroes", "zoom": 0.82, "y": 0.72, "follow_amount": 0.5, "transition": "flash"},
+  "shots": [
+    {"in": "@attack Achilles-0.8", "out": "@hydra+0.1", "transition": "cut", "punch": ["@attack Achilles+0.35"]},
+    {"in": "@attack Cerberus-0.7", "out": "@attack Cerberus+1.5", "punch": ["@attack Cerberus+0.35"]},
+    {"in": "@attack Hector-0.7", "out": "end", "punch": ["@attack Hector+0.35"]}
+  ],
+  "texts": [
+    {"text": "Legends *collide*.", "style": "hook", "y": 380, "at": 0, "until": 2.0},
+    {"text": "Achilles vs the *Hydra*", "style": "caption", "y": 600, "shot": 0, "at": 0.0, "until": 2.0, "anim": "slide"},
+    {"text": "Cerberus vs the *Minotaur*", "style": "caption", "y": 470, "shot": 1, "at": 0.05, "until": 2.15, "anim": "slide"},
+    {"text": "Hector vs the *Gorgon*", "style": "caption", "y": 470, "shot": 2, "at": 0.05, "for": 1.9, "anim": "slide"}
+  ],
+  "end": {"duration": 2.6, "style": "overlay", "lines": ["Wishlist on Steam", {"text": "Free demo out now", "style": "small"}]},
+  "post": {
+    "title": "Legends collide #Shorts",
+    "caption": "Achilles, Cerberus and Hector against the beasts of myth. Hecatomb is a Greek-myth roguelike deckbuilder: wishlist it on Steam.",
+    "hashtags": ["deckbuilder", "roguelike", "indiegame", "greekmythology", "achilles"]
+  }
+}

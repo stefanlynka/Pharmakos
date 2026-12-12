@@ -1,0 +1,21 @@
+# Aphrodite's Major ritual on the enemy Typhon: it switches sides. Then Paris attacks Agamemnon. Showcase 3 (Troy).
+chamber
+showcase 3
+ui nobuttons
+music off
+teleport pt:0.62,0.62
+record aphrodite_betrayal
+wait 0.8
+mark start
+focus ai:Typhon
+ritual major ai:Typhon away
+mark turned
+focus pointer
+wait 0.6
+attack Paris ai:Agamemnon away
+wait 0.6
+move pt:0.74,0.58 0.6
+wait 0.8
+stop
+music on
+ui all

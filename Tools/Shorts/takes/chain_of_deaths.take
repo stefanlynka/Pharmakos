@@ -1,0 +1,19 @@
+# Lightning on the enemy row: Sheep, Charon and Keres set each other off and gold flies. Showcase 4 (Hunt).
+chamber
+showcase 4
+ui nobuttons
+music off
+teleport pt:0.62,0.62
+record chain_of_deaths
+wait 0.8
+mark start
+cast Lightning player:ai away
+mark chain
+wait 0.4
+attack Typhon ai:Peltast away
+wait 0.6
+move pt:0.74,0.58 0.6
+wait 0.8
+stop
+music on
+ui all

@@ -1,0 +1,26 @@
+{
+  // List format (~15 s): the three Price Of spells, each sacrificing one of your own followers for something.
+  // Footage: takes/price_of.take.
+  "name": "every_price",
+  "layout": "band",
+  "music": {"track": "Hades", "start": 112, "db": -4, "fade_in": 0.2},
+  "shot_defaults": {"clip": "price_of", "transition": "flash"},
+  "shots": [
+    {"in": "@cast PriceOfReprisal-1.0", "out": "@reprisal-0.4", "transition": "cut", "punch": ["@cast PriceOfReprisal+0.5"]},
+    {"in": "@cast PriceOfKnowledge-0.9", "out": "@knowledge-0.3", "punch": ["@cast PriceOfKnowledge+0.5"]},
+    {"in": "@cast PriceOfLegacy-0.9", "out": "end", "ramps": [{"from": "@cast PriceOfLegacy+2.6", "to": "@legacy", "speed": 1.6}],
+     "punch": ["@cast PriceOfLegacy+0.5"]}
+  ],
+  "texts": [
+    {"text": "Every card has a *price*.", "style": "hook", "y": 380, "at": 0, "until": 1.9},
+    {"text": "Sacrifice: *10 damage*", "style": "caption", "y": 470, "shot": 0, "at": 1.9, "until": "@reprisal-0.5", "anim": "slide"},
+    {"text": "Sacrifice: _2 cards_", "style": "caption", "y": 470, "shot": 1, "at": 0.1, "until": "@knowledge-0.4", "anim": "slide"},
+    {"text": "Sacrifice: *2 Peltasts*", "style": "caption", "y": 470, "shot": 2, "at": 0.1, "until": "@legacy-0.3", "anim": "slide"}
+  ],
+  "end": {"duration": 2.4, "style": "overlay", "lines": ["Wishlist on Steam", {"text": "Free demo out now", "style": "small"}]},
+  "post": {
+    "title": "Every card has a price #Shorts",
+    "caption": "Sacrifice your own followers for damage, cards or soldiers. What would you give up? Hecatomb, a Greek-myth roguelike deckbuilder: wishlist it on Steam.",
+    "hashtags": ["deckbuilder", "roguelike", "indiegame", "greekmythology", "cardgame"]
+  }
+}

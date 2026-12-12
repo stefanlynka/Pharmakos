@@ -1,0 +1,21 @@
+# The Old Ones ritual: Typhon and Echidna rise onto your row. Then Zeus' Major strikes the Minotaur with lightning.
+# Showcase 2 (The Gate board).
+chamber
+showcase 2
+ui nobuttons
+music off
+teleport pt:0.62,0.62
+record old_ones_rise
+wait 0.8
+mark start
+ritual minor player:human away
+mark risen
+wait 0.5
+ritual major ai:Minotaur away
+mark struck
+wait 0.5
+move pt:0.74,0.58 0.6
+wait 0.8
+stop
+music on
+ui all
