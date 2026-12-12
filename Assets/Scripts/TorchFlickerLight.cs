@@ -69,6 +69,9 @@ public class TorchFlickerLight : MonoBehaviour
     private float _flashFadeDuration;
     private float _flashElapsed;
 
+    /// <summary>The flicker's current multiplier on the base intensity (1 = the base); lets glowing things pulse with it.</summary>
+    public float CurrentMultiplier => _smoothedMultiplier;
+
     /// <summary>
     /// Adds extraIntensity on top of the flickering baseline, then fades that extra back to zero.
     /// </summary>
