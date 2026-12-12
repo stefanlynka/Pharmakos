@@ -71,6 +71,19 @@ public static class ReleaseBuild
             }
         }
 
+        // Testing toggles in game code that players must never get: free movement on the map, forced run content.
+        if (OverworldMapNode.DevMoveAnywhere)
+            fails.Add("FAIL OverworldMapNode.DevMoveAnywhere is true: players could move to any map node.");
+        foreach (string name in new[] { "FORCED_FIRST_EVENT", "FORCED_STARTER_BUNDLE_RITUAL" })
+        {
+            var field = typeof(ProgressionHandler).GetField(name,
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);
+            if (field == null) continue;
+            string value = field.GetValue(null) as string;
+            if (!string.IsNullOrEmpty(value))
+                fails.Add("FAIL ProgressionHandler." + name + " is \"" + value + "\": every run would get it.");
+        }
+
         string defines = PlayerSettings.GetScriptingDefineSymbolsForGroup(BuildTargetGroup.Standalone);
         if (!string.IsNullOrEmpty(defines)) notes.Add("note Scripting define symbols: " + defines);
         if (EditorUserBuildSettings.development) notes.Add("note Development Build is ticked in Build Settings; the release build ignores it.");
