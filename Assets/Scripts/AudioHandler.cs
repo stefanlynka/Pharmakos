@@ -94,6 +94,8 @@ public class AudioHandler : MonoBehaviour
     [Header("Ritual Invocations")]
     [Tooltip("Volume of a ritual's invocation (its 2-3 notes). Still scaled by the SFX slider. Clips: Audio/SFX/Rituals/Invocations.")]
     [Range(0f, 2f)] public float RitualInvocationVolume = 0.45f;
+    [Tooltip("The shop's thread pluck when an item is hovered (ShopHandler).")]
+    [Range(0f, 2f)] public float ThreadPluckVolume = 0.5f;
     [Tooltip("Minor rituals play at this fraction of RitualInvocationVolume, so Majors land harder.")]
     [Range(0f, 1f)] public float MinorRitualVolumeScale = 0.8f;
 
@@ -166,6 +168,11 @@ public class AudioHandler : MonoBehaviour
 
     private readonly Queue<OfferingCollectNote> offeringCollectQueue = new Queue<OfferingCollectNote>();
     private float nextOfferingCollectTime;
+
+    const string ThreadPluckPath = "Audio/SFX/Shop/ThreadPluck_";
+    const int ThreadPluckNotes = 8;
+    AudioClip[] threadPluckClips;
+    float lastThreadPluckTime = -1f;
 
     const string HeartstringStrumPath = "Audio/SFX/HeartstringStrum";
     AudioClip heartstringStrumClip;
@@ -946,6 +953,31 @@ public class AudioHandler : MonoBehaviour
         if (!RitualInvocationVfx.IsMajor(ritual))
             volume *= MinorRitualVolumeScale;
         ritualInvocationSource.PlayOneShot(clip, volume);
+    }
+
+    /// <summary>
+    /// A shop thread lighting under the cursor: a soft harp note in the strum's key (Tools/Audio/build_thread_pluck.py),
+    /// chosen by where the thread hangs (0 = left of the loom, 1 = right), so sweeping along the stock plays up a
+    /// scale. A trinket's pair of threads (count 2) plucks two neighbouring notes. Plucks closer than 50 ms are skipped.
+    /// </summary>
+    public void PlayThreadPluck(float position01, int count = 1)
+    {
+        float now = Time.unscaledTime;
+        if (lastThreadPluckTime >= 0f && now - lastThreadPluckTime < 0.05f)
+            return;
+        lastThreadPluckTime = now;
+
+        if (threadPluckClips == null)
+        {
+            threadPluckClips = new AudioClip[ThreadPluckNotes];
+            for (int i = 0; i < ThreadPluckNotes; i++)
+                threadPluckClips[i] = Resources.Load<AudioClip>(ThreadPluckPath + i);
+        }
+
+        count = Mathf.Clamp(count, 1, ThreadPluckNotes);
+        int first = Mathf.Clamp(Mathf.RoundToInt(Mathf.Clamp01(position01) * (ThreadPluckNotes - count)), 0, ThreadPluckNotes - count);
+        for (int k = 0; k < count; k++)
+            PlayOneShot(threadPluckClips[first + k], ThreadPluckVolume * (k == 0 ? 1f : 0.8f));
     }
 
     public float PlayHeartstringStrum()

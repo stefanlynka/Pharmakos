@@ -29,8 +29,16 @@ public class HangingString : MonoBehaviour
     public Material KnotMaterial;
     public float KnotSize = 0.011f;
 
+    [Header("Sway")]
+    [Tooltip("How far the thread swings either side, in degrees, pivoting at its top (out of frame). The item hanging from it moves with it (ShopHandler).")]
+    public float SwayDegrees = 0.6f;
+    [Tooltip("Seconds for one full swing. Each thread gets its own phase and a slightly different period, so they never swing in step.")]
+    public float SwayPeriod = 6f;
+
     [Header("State (set by ShopHandler)")]
     public bool Lit;
+    [Tooltip("Raises the whole thread (and the item, which follows HangOffset) along its up: the shop lowers its stock in on entry.")]
+    public float Lift;
     [Tooltip("0 = reaching the item, 1 = pulled all the way up out of sight.")]
     [Range(0f, 1f)] public float Retract;
     public bool Hidden;
@@ -74,6 +82,28 @@ public class HangingString : MonoBehaviour
         }
     }
 
+    float Phase => Mathf.Repeat(transform.position.x * 7.31f + transform.position.y * 3.17f, 1f) * Mathf.PI * 2f;
+    float Period => SwayPeriod * (0.85f + 0.3f * Mathf.Repeat(transform.position.x * 13.7f, 1f));
+
+    /// <summary>The swing angle now, in degrees (0 in edit mode, so the scene view stays still).</summary>
+    public float SwayAngle()
+    {
+        if (!Application.isPlaying || SwayDegrees == 0f || Period <= 0f)
+            return 0f;
+        return SwayDegrees * Mathf.Sin(Time.time * Mathf.PI * 2f / Period + Phase);
+    }
+
+    Vector3 Pivot => transform.position + transform.up * (Lift + Length);
+
+    /// <summary>Where the thread's end is now, relative to where it hangs at rest: its lift plus its swing. The item
+    /// hanging from it is placed at its rest position plus this.</summary>
+    public Vector3 HangOffset()
+    {
+        Quaternion swing = Quaternion.AngleAxis(SwayAngle(), transform.forward);
+        Vector3 down = -transform.up * Length;
+        return transform.up * Lift + (swing * down - down);
+    }
+
     void LateUpdate()
     {
         if (Hidden || Retract >= 1f)
@@ -84,8 +114,11 @@ public class HangingString : MonoBehaviour
             return;
 
         float width = Lit ? LitWidth : Width;
-        Quaternion rotation = transform.rotation;
-        Vector3 right = rotation * Vector3.right, up = rotation * Vector3.up;
+        Quaternion swing = Quaternion.AngleAxis(SwayAngle(), transform.forward);
+        Vector3 pivot = Pivot;
+        Quaternion rotation = swing * transform.rotation;
+        Vector3 right = transform.right, up = transform.up;
+        Vector3 anchor = transform.position + up * Lift;
         int layer = gameObject.layer;
 
         for (int i = 0; i < Count; i++)
@@ -95,7 +128,8 @@ public class HangingString : MonoBehaviour
             float drop = outer ? OuterDrop : 0f;
             float length = Length - drop;
             float lift = Retract * length;
-            Vector3 bottom = transform.position + right * offset + up * (drop + lift);
+            Vector3 bottom = anchor + right * offset + up * (drop + lift);
+            bottom = pivot + swing * (bottom - pivot);
 
             Matrix4x4 strand = Matrix4x4.TRS(bottom, rotation, new Vector3(width, length - lift, 1f));
             Graphics.DrawMesh(Quad, strand, material, layer);

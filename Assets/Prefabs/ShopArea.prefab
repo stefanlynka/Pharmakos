@@ -159,6 +159,13 @@ MonoBehaviour:
   BuyLift: 1.2
   BuyDuration: 0.45
   BuyRecede: 0.06
+  CameraPullback: 0.45
+  CameraGlideDuration: 1.8
+  EntranceDelay: 0.1
+  DropHeight: 1.4
+  DropDuration: 0.85
+  DropStagger: 0.45
+  DropSettle: 0.9
 --- !u!1 &462906295934871408
 GameObject:
   m_ObjectHideFlags: 0

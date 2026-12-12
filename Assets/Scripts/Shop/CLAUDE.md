@@ -28,8 +28,23 @@ price pucks and loom model are inactive, not deleted). The stock hangs on thread
 - **Buying**: the item is drawn up its thread (`BuyLift` over `BuyDuration`, easing in) while the thread shortens,
   slipping `BuyRecede` back toward the carpet so it passes behind the items above. Then the card returns to the pool
   / the trinket slot is hidden and put back. Leaving the shop mid-lift finishes it at once (`FinishAllLeaving`).
+- **Entrance** (`ShopHandler` Entrance fields): `BeginShop` runs under the black of the screen change; the camera
+  starts `CameraPullback` back and glides in, and every item starts `DropHeight` up its thread and is lowered in at its
+  own time (dipping past its place and settling). `EndShop` puts the camera and threads back. The camera's rest
+  position is read in `Awake`, so move `ShopCamera` in edit mode, never by code.
+- **Sway and hanging**: each thread swings gently about its top, out of frame (`SwayDegrees`, `SwayPeriod`, own phase
+  per thread), and `HangingString.Lift` raises it for the entrance. Items on display are placed every frame at their
+  rest pose + `HangOffset()`, so **code that moves a displayed item must go through the thread**, not the item.
+- **Pluck**: a thread that lights under the cursor plays `AudioHandler.PlayThreadPluck` (harp notes in the strum's
+  key, rising left to right across the loom; a trinket's pair plucks two neighbouring notes). Rendered by
+  `Tools/Audio/build_thread_pluck.py`; volume `AudioHandler.ThreadPluckVolume`.
+- **Lit strings** share `HeartstringGlowing.mat` with the lyre (warm gold emission ~3.2; at 42 it blew out to white),
+  and the lyre's resting strings are `Heartstring.mat` (soft gold). Both are only used by the lyre and the loom.
 - **Light**: the main spot now faces the loom from in front and above (intensity 4.5, warm); the two torches stand
   below the frame (their braziers filled the bottom corners at first) and light the carpet from below; `LyreLight`
   lights the lyre in the dark right column.
-- **Lyre**: `LyreAndShears` stands in the right column, `PlayerLyre` turned 8 degrees (upright, facing the camera).
+- **Lyre**: `LyreAndShears` stands in the right column (local y 2.61), `PlayerLyre` turned 8 degrees (upright, facing
+  the camera). It rests on `LyreStand` (child of `LyreAndShears`, so they move together): a turned black-glaze column
+  on a tripod with a curved cradle under the soundbox, built by `Tools/Blender/build_lyre_stand.py`
+  (`Resources/Models/Meshes/LyreStand.fbx`, materials `LoomPost` + `LyreStandLine`). Its foot is behind Continue.
 - **Title** (`ShopScreen.prefab/ShopText`): anchored bottom centre at x -170 (under the carpet), scale 0.62.

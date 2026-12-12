@@ -27,6 +27,22 @@ public class ShopHandler : MonoBehaviour
     [Tooltip("How far a bought item slips back toward the carpet as it starts to rise, so it passes behind the items hanging above it.")]
     public float BuyRecede = 0.06f;
 
+    [Header("Entrance")]
+    [Tooltip("The camera starts this far back from its place and glides in as the shop opens (world units, along its view).")]
+    public float CameraPullback = 0.45f;
+    [Tooltip("Seconds for the camera's glide in (eases out).")]
+    public float CameraGlideDuration = 1.8f;
+    [Tooltip("Seconds after the shop opens (under the black of the screen change) before anything moves.")]
+    public float EntranceDelay = 0.1f;
+    [Tooltip("The stock starts this far up its threads, above the frame, and is lowered in.")]
+    public float DropHeight = 1.4f;
+    [Tooltip("Seconds each item takes to come down (it dips a little past its place and settles, like a weight on a thread).")]
+    public float DropDuration = 0.85f;
+    [Tooltip("Items start coming down at different times, spread over this many seconds after the first.")]
+    public float DropStagger = 0.45f;
+    [Tooltip("How far an item dips past its place before settling (0 = no dip).")]
+    public float DropSettle = 0.9f;
+
     const int CardSlotCount = 8;
     const int TrinketSlotCount = 3;
 
@@ -61,6 +77,12 @@ public class ShopHandler : MonoBehaviour
 
     readonly List<LeavingItem> _leaving = new List<LeavingItem>();
 
+    Vector3 _cameraRestLocal;
+    Vector3[] _trinketRestLocal = new Vector3[TrinketSlotCount];
+    float _entranceStart = -1f;
+    readonly bool[] _cardThreadWasLit = new bool[CardSlotCount];
+    readonly bool[] _trinketThreadWasLit = new bool[TrinketSlotCount];
+
     void Awake()
     {
         if (Instance != null && Instance != this)
@@ -71,6 +93,11 @@ public class ShopHandler : MonoBehaviour
         Instance = this;
 
         CacheSlotsFromEditorMarkers();
+        if (ShopCamera != null)
+            _cameraRestLocal = ShopCamera.transform.localPosition;
+        for (int i = 0; i < _trinketSlots.Length && i < _trinketRestLocal.Length; i++)
+            if (_trinketSlots[i] != null)
+                _trinketRestLocal[i] = _trinketSlots[i].transform.localPosition;
         SetShopCameraActive(false);
         SetShopAreaActive(false);
     }
@@ -85,7 +112,9 @@ public class ShopHandler : MonoBehaviour
         if (!gameObject.activeInHierarchy)
             return;
 
+        UpdateEntrance();
         UpdateLeavingItems();
+        UpdateHangingItems();
         UpdateShopHoverHighlights();
     }
 
@@ -119,6 +148,7 @@ public class ShopHandler : MonoBehaviour
             View.Instance.MenuSelectionHandler.Activate(ShopCamera, () => false);
 
         DisplayStock();
+        BeginEntrance();
         if (Controller.Instance != null && Controller.Instance.IsTutorialRun)
             TutorialDirector.Raise(TutorialTrigger.ShopOpened);
     }
@@ -131,6 +161,7 @@ public class ShopHandler : MonoBehaviour
         _soldCardSlots.Clear();
         _soldTrinketSlots.Clear();
 
+        EndEntrance();
         SetShopCameraActive(false);
         SetShopAreaActive(false);
 
@@ -328,7 +359,11 @@ public class ShopHandler : MonoBehaviour
         if (leaving.Buff != null)
         {
             leaving.Buff.SetVisible(false);
-            leaving.Buff.transform.position = leaving.StartPosition;
+            int slot = System.Array.IndexOf(_trinketSlots, leaving.Buff);
+            if (slot >= 0 && slot < _trinketRestLocal.Length)
+                leaving.Buff.transform.localPosition = _trinketRestLocal[slot];
+            else
+                leaving.Buff.transform.position = leaving.StartPosition;
         }
         if (leaving.Thread != null)
         {
@@ -342,6 +377,105 @@ public class ShopHandler : MonoBehaviour
         foreach (LeavingItem leaving in _leaving)
             FinishLeaving(leaving);
         _leaving.Clear();
+    }
+
+    // ---------------------------------------------------------------- entrance and hanging
+
+    // The camera starts back and glides in while the stock is lowered in on its threads, each item at its own time.
+    void BeginEntrance()
+    {
+        _entranceStart = Time.time;
+        System.Array.Clear(_cardThreadWasLit, 0, _cardThreadWasLit.Length);
+        System.Array.Clear(_trinketThreadWasLit, 0, _trinketThreadWasLit.Length);
+        if (ShopCamera != null)
+            ShopCamera.transform.localPosition = _cameraRestLocal + ShopCamera.transform.localRotation * Vector3.back * CameraPullback;
+        ForEachThread((thread, index) => thread.Lift = DropHeight);
+        UpdateHangingItems();
+    }
+
+    void EndEntrance()
+    {
+        _entranceStart = -1f;
+        if (ShopCamera != null)
+            ShopCamera.transform.localPosition = _cameraRestLocal;
+        ForEachThread((thread, index) => thread.Lift = 0f);
+    }
+
+    void UpdateEntrance()
+    {
+        if (_entranceStart < 0f)
+            return;
+
+        float t = Time.time - _entranceStart - EntranceDelay;
+        float glide = CameraGlideDuration > 0f ? Mathf.Clamp01(t / CameraGlideDuration) : 1f;
+        float eased = 1f - Mathf.Pow(1f - glide, 3f);
+        if (ShopCamera != null)
+            ShopCamera.transform.localPosition = _cameraRestLocal + ShopCamera.transform.localRotation * Vector3.back * (CameraPullback * (1f - eased));
+
+        bool settled = glide >= 1f;
+        ForEachThread((thread, index) =>
+        {
+            float delay = DropStagger * Mathf.Repeat(index * 0.618f + 0.1f, 1f);
+            float p = DropDuration > 0f ? Mathf.Clamp01((t - delay) / DropDuration) : 1f;
+            thread.Lift = DropHeight * (1f - EaseOutBack(p, DropSettle));
+            if (p < 1f) settled = false;
+        });
+
+        if (settled)
+            _entranceStart = -1f;
+    }
+
+    static float EaseOutBack(float x, float overshoot)
+    {
+        float c3 = overshoot + 1f;
+        float u = x - 1f;
+        return 1f + c3 * u * u * u + overshoot * u * u;
+    }
+
+    void ForEachThread(System.Action<HangingString, int> action)
+    {
+        for (int i = 0; i < CardStrings.Length; i++)
+            if (CardStrings[i] != null) action(CardStrings[i], i);
+        for (int i = 0; i < TrinketStrings.Length; i++)
+            if (TrinketStrings[i] != null) action(TrinketStrings[i], CardStrings.Length + i);
+    }
+
+    // Every item on display hangs from its thread's end, which sways and is lowered in on entry.
+    void UpdateHangingItems()
+    {
+        for (int i = 0; i < _cardViews.Count; i++)
+        {
+            ViewCard viewCard = _cardViews[i];
+            if (viewCard == null || !_cardViewToSlot.TryGetValue(viewCard, out int slot))
+                continue;
+            if (!TryGetCardSlotPose(slot, out ShopCardSlotPose pose) || pose.RowParent == null)
+                continue;
+            Vector3 offset = slot < CardStrings.Length && CardStrings[slot] != null ? CardStrings[slot].HangOffset() : Vector3.zero;
+            viewCard.transform.position = pose.RowParent.TransformPoint(pose.LocalPosition) + offset;
+        }
+
+        for (int i = 0; i < _trinketSlots.Length && i < _trinketRestLocal.Length; i++)
+        {
+            ViewBuff viewBuff = _trinketSlots[i];
+            if (viewBuff == null || _soldTrinketSlots.Contains(i) || i >= _shopTrinkets.Count)
+                continue;
+            Transform parent = viewBuff.transform.parent;
+            Vector3 rest = parent != null ? parent.TransformPoint(_trinketRestLocal[i]) : _trinketRestLocal[i];
+            Vector3 offset = i < TrinketStrings.Length && TrinketStrings[i] != null ? TrinketStrings[i].HangOffset() : Vector3.zero;
+            viewBuff.transform.position = rest + offset;
+        }
+    }
+
+    // A thread that lights up under the cursor is plucked: a soft harp note, its pitch rising left to right across
+    // the loom; a trinket's pair plucks two neighbouring notes.
+    void PluckIfNewlyLit(HangingString thread, bool lit, ref bool wasLit)
+    {
+        if (lit && !wasLit && thread != null && ShopCamera != null && View.Instance != null && View.Instance.AudioHandler != null)
+        {
+            float x = ShopCamera.WorldToViewportPoint(thread.transform.position).x;
+            View.Instance.AudioHandler.PlayThreadPluck(Mathf.InverseLerp(0.08f, 0.78f, x), thread.Count);
+        }
+        wasLit = lit;
     }
 
     static void ResetThread(HangingString thread, bool stocked)
@@ -457,7 +591,10 @@ public class ShopHandler : MonoBehaviour
             bool highlight = viewCard == hoveredCard && canAffordCard;
             viewCard.SetHighlight(highlight, HighlightState.Choice);
             if (_cardViewToSlot.TryGetValue(viewCard, out int cardSlot) && cardSlot < CardStrings.Length && CardStrings[cardSlot] != null)
+            {
                 CardStrings[cardSlot].Lit = highlight;
+                PluckIfNewlyLit(CardStrings[cardSlot], highlight, ref _cardThreadWasLit[cardSlot]);
+            }
         }
 
         ViewBuff hoveredTrinket = GetHoveredTrinket();
@@ -478,7 +615,10 @@ public class ShopHandler : MonoBehaviour
             bool lit = viewBuff == hoveredTrinket && canAffordTrinket;
             viewBuff.SetHighlight(lit);
             if (i < TrinketStrings.Length && TrinketStrings[i] != null)
+            {
                 TrinketStrings[i].Lit = lit;
+                PluckIfNewlyLit(TrinketStrings[i], lit, ref _trinketThreadWasLit[i]);
+            }
         }
 
         int hoverHighlightCost = 0;
