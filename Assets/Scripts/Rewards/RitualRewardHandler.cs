@@ -352,7 +352,7 @@ public class RitualRewardHandler : MonoBehaviour
 
     void UpdateDrag()
     {
-        if (!Input.GetMouseButton(0))
+        if (!PointerInput.GetButton(0))
         {
             EndDrag();
             return;
@@ -413,7 +413,7 @@ public class RitualRewardHandler : MonoBehaviour
 
         Vector3 liftedRest = holder.RestPosition + holder.transform.TransformVector(new Vector3(0f, 0f, -dragLiftHeight));
         Plane dragPlane = new Plane(holder.transform.forward, liftedRest);
-        Ray ray = camera.ScreenPointToRay(Input.mousePosition);
+        Ray ray = camera.ScreenPointToRay(PointerInput.Position);
         if (!dragPlane.Raycast(ray, out float distance)) return false;
 
         point = ray.GetPoint(distance);

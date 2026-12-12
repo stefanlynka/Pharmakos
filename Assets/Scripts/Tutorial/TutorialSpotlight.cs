@@ -50,7 +50,7 @@ public static class TutorialSpotlight
         if (canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay)
             camera = canvas.worldCamera;
 
-        return RectTransformUtility.RectangleContainsScreenPoint(rect, Input.mousePosition, camera);
+        return RectTransformUtility.RectangleContainsScreenPoint(rect, PointerInput.Position, camera);
     }
 
     static bool IsScreenAcceptingInput(RectTransform rect)

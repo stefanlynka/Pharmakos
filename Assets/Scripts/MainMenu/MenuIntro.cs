@@ -146,7 +146,7 @@ public class MenuIntro : MonoBehaviour
 #if UNITY_EDITOR
         if (DebugTime.HasValue) t = DebugTime.Value;
 #endif
-        if (t > SkipAfter && (Input.anyKeyDown || Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1)))
+        if (t > SkipAfter && (Input.anyKeyDown || PointerInput.GetButtonDown(0) || PointerInput.GetButtonDown(1)))
         {
             Finish();
             return;

@@ -226,7 +226,7 @@ public class ButtonFeedback : MonoBehaviour, IPointerEnterHandler, IPointerExitH
                 cam = root.worldCamera != null ? root.worldCamera : Camera.main;
         }
 
-        return RectTransformUtility.RectangleContainsScreenPoint(rect, Input.mousePosition, cam);
+        return RectTransformUtility.RectangleContainsScreenPoint(rect, PointerInput.Position, cam);
     }
 
     void Apply()

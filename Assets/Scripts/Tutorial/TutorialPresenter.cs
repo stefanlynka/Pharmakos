@@ -282,7 +282,7 @@ public class TutorialPresenter : MonoBehaviour
                 _text.maxVisibleCharacters = visible;
             }
 
-            bool pointerDown = Input.GetMouseButtonDown(0);
+            bool pointerDown = PointerInput.GetButtonDown(0);
             if (pointerDown && typing && visible < textLength)
             {
                 visible = textLength;
@@ -414,7 +414,7 @@ public class TutorialPresenter : MonoBehaviour
 
     bool PointerOverBlockingCover()
     {
-        Vector2 pointer = Input.mousePosition;
+        Vector2 pointer = PointerInput.Position;
         return CoverContains(_coverBottom, pointer)
             || CoverContains(_coverTop, pointer)
             || CoverContains(_coverLeft, pointer)

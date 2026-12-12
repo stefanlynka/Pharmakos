@@ -77,7 +77,7 @@ public class SelectionHandler
 
         Physics.SyncTransforms();
 
-        Ray ray = camera.ScreenPointToRay(Input.mousePosition);
+        Ray ray = camera.ScreenPointToRay(PointerInput.Position);
         if (Physics.Raycast(ray, out RaycastHit hitData, 1000, targetLayer))
         {
             GameObject hitObject = hitData.collider.gameObject;
@@ -96,7 +96,7 @@ public class SelectionHandler
     {
         if (!Controller.Instance.Player1.IsMyTurn) return;
         // Only presses are guarded; releases must still go through so a held card/drag always resolves.
-        if (Input.GetMouseButtonDown(0) && !InputGuard.IsBlocked)
+        if (PointerInput.GetButtonDown(0) && !InputGuard.IsBlocked)
         {
             if (CurrentHover == null)
             {
@@ -107,7 +107,7 @@ public class SelectionHandler
                 CurrentHover.OnClick?.Invoke(CurrentHover);
             }
         }
-        else if (Input.GetMouseButtonUp(0))
+        else if (PointerInput.GetButtonUp(0))
         {
             if (HeldCard != null)
             {
@@ -166,7 +166,7 @@ public class SelectionHandler
             planeNormal = -planeNormal;
 
         Plane dragPlane = new Plane(planeNormal, planePoint);
-        Ray ray = camera.ScreenPointToRay(Input.mousePosition);
+        Ray ray = camera.ScreenPointToRay(PointerInput.Position);
         if (!dragPlane.Raycast(ray, out float distance))
             return false;
 

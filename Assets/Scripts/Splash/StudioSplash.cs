@@ -184,7 +184,7 @@ public class StudioSplash : MonoBehaviour
         {
             InputGuard.BlockFor(0.2f);
             Evaluate(t, craneStart);
-            if (t > 0.3f && (Input.anyKeyDown || Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1)))
+            if (t > 0.3f && (Input.anyKeyDown || PointerInput.GetButtonDown(0) || PointerInput.GetButtonDown(1)))
                 skipRequested = true;
             yield return null;
             t += Step;

@@ -6,7 +6,7 @@ using UnityEngine.UI;
 /// click, so double-clicking Continue / an overworld node can't trigger the action twice.
 ///
 /// UI clicks are swallowed by an invisible top-most overlay. Code that reads the mouse directly
-/// (Input.GetMouseButtonDown + raycasts) must check <see cref="IsBlocked"/> itself.
+/// (PointerInput.GetButtonDown + raycasts) must check <see cref="IsBlocked"/> itself.
 /// A safety cap guarantees the lock always releases, so a transition that never finishes
 /// can't soft-lock input.
 /// </summary>

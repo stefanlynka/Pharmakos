@@ -241,7 +241,7 @@ public class DeckPile : MonoBehaviour
     bool UpdateInput()
     {
         bool over = CanInteract() && IsMouseOver();
-        if (over && Input.GetMouseButtonDown(0) && !InputGuard.IsBlocked)
+        if (over && PointerInput.GetButtonDown(0) && !InputGuard.IsBlocked)
         {
             HidePopup();
             DeckPileScreenHandler.Open(Player);
@@ -280,7 +280,7 @@ public class DeckPile : MonoBehaviour
         if (camera == null || hitBox == null)
             return false;
 
-        Ray ray = camera.ScreenPointToRay(Input.mousePosition);
+        Ray ray = camera.ScreenPointToRay(PointerInput.Position);
         return Physics.Raycast(ray, out RaycastHit hit, 1000f, ClickLayerMask) && hit.collider == hitBox;
     }
 

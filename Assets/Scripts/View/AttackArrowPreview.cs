@@ -934,7 +934,7 @@ public class AttackArrowPreview
     {
         point = default;
         Plane plane = new Plane(planeNormal, planePoint);
-        Vector3 cursor = Input.mousePosition;
+        Vector3 cursor = PointerInput.Position;
 #if UNITY_EDITOR
         if (DebugCursor.HasValue)
             cursor = DebugCursor.Value;

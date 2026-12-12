@@ -255,7 +255,7 @@ public class ContentScrollView : MonoBehaviour
         else if (_activeLayout == CardLayout || _activeLayout == LibraryCardLayout)
             UpdateCardHover();
 
-        if (_selectionEnabled && Input.GetMouseButtonDown(0) && !IsPointerOverButton())
+        if (_selectionEnabled && PointerInput.GetButtonDown(0) && !IsPointerOverButton())
             ToggleCardUnderMouse();
     }
 
@@ -1106,7 +1106,7 @@ public class ContentScrollView : MonoBehaviour
             return false;
 
         return RectTransformUtility.RectangleContainsScreenPoint(
-            (RectTransform)_playHistoryScrollbar.transform, Input.mousePosition, null);
+            (RectTransform)_playHistoryScrollbar.transform, PointerInput.Position, null);
     }
 
     // World bounds seen by ScrollCamera, as screen pixels inside the RawImage that shows them.
@@ -1705,7 +1705,7 @@ public class ContentScrollView : MonoBehaviour
             return false;
 
         _uiHits.Clear();
-        var pointer = new PointerEventData(EventSystem.current) { position = Input.mousePosition };
+        var pointer = new PointerEventData(EventSystem.current) { position = PointerInput.Position };
         EventSystem.current.RaycastAll(pointer, _uiHits);
         if (_uiHits.Count == 0)
             return false;
@@ -1741,7 +1741,7 @@ public class ContentScrollView : MonoBehaviour
         if (screenRect.width <= 0f || screenRect.height <= 0f)
             return false;
 
-        Vector2 mouse = Input.mousePosition;
+        Vector2 mouse = PointerInput.Position;
         viewport = new Vector2((mouse.x - screenRect.xMin) / screenRect.width, (mouse.y - screenRect.yMin) / screenRect.height);
         return viewport.x >= 0f && viewport.x <= 1f && viewport.y >= 0f && viewport.y <= 1f;
     }

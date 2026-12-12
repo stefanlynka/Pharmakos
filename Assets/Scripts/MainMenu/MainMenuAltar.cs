@@ -244,13 +244,13 @@ public class MainMenuAltar : MonoBehaviour
     // Editor-only test seam: lets verification code drive the pointer without a real mouse.
     [System.NonSerialized] public Vector3? DebugPointer;
     [System.NonSerialized] public bool DebugDown, DebugUp;
-    Vector3 PointerPosition => DebugPointer ?? Input.mousePosition;
-    bool PointerDown => DebugDown || Input.GetMouseButtonDown(0);
-    bool PointerUp => DebugUp || Input.GetMouseButtonUp(0);
+    Vector3 PointerPosition => DebugPointer ?? PointerInput.Position;
+    bool PointerDown => DebugDown || PointerInput.GetButtonDown(0);
+    bool PointerUp => DebugUp || PointerInput.GetButtonUp(0);
 #else
-    static Vector3 PointerPosition => Input.mousePosition;
-    static bool PointerDown => Input.GetMouseButtonDown(0);
-    static bool PointerUp => Input.GetMouseButtonUp(0);
+    static Vector3 PointerPosition => PointerInput.Position;
+    static bool PointerDown => PointerInput.GetButtonDown(0);
+    static bool PointerUp => PointerInput.GetButtonUp(0);
 #endif
 
     bool CanInteract()

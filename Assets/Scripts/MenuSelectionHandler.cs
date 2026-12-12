@@ -182,7 +182,7 @@ public class MenuSelectionHandler : MonoBehaviour
 
         Physics.SyncTransforms();
 
-        Ray ray = camera.ScreenPointToRay(Input.mousePosition);
+        Ray ray = camera.ScreenPointToRay(PointerInput.Position);
         if (!Physics.Raycast(ray, out RaycastHit hitData, 1000f, targetLayer))
             return;
 
@@ -204,7 +204,7 @@ public class MenuSelectionHandler : MonoBehaviour
     void HandleMouseInputs()
     {
         if (_blockInput != null && _blockInput()) return;
-        if (!Input.GetMouseButtonDown(0)) return;
+        if (!PointerInput.GetButtonDown(0)) return;
         if (InputGuard.IsBlocked) return;
 
         if (CurrentHover != null)

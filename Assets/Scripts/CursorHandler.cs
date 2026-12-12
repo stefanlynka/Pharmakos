@@ -51,7 +51,7 @@ public class CursorHandler : MonoBehaviour
 
     void Update()
     {
-        bool pressed = Input.GetMouseButton(0);
+        bool pressed = PointerInput.GetButton(0);
         if (pressed == isPressed)
             return;
 
@@ -76,7 +76,7 @@ public class CursorHandler : MonoBehaviour
     /// </summary>
     public bool TryGetCursorImageCenter(out Vector2 screenPosition)
     {
-        screenPosition = Input.mousePosition;
+        screenPosition = PointerInput.Position;
         if (ActiveCursorPixelSize.x <= 0 || ActiveCursorPixelSize.y <= 0)
             return false;
 

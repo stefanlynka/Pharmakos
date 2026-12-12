@@ -213,7 +213,7 @@ namespace Pharmakos.Events
             EventChoiceTablet over = null;
             if (StageCamera != null && HoverGate.CanHoverWorld)
             {
-                Ray ray = StageCamera.ScreenPointToRay(Input.mousePosition);
+                Ray ray = StageCamera.ScreenPointToRay(PointerInput.Position);
                 float best = float.MaxValue;
                 foreach (EventChoiceTablet tablet in Tablets)
                 {
@@ -243,7 +243,7 @@ namespace Pharmakos.Events
                 OptionHovered?.Invoke(option);
             }
 
-            if (over != null && over.Selectable && Input.GetMouseButtonDown(0) && !InputGuard.IsBlocked)
+            if (over != null && over.Selectable && PointerInput.GetButtonDown(0) && !InputGuard.IsBlocked)
             {
                 InputGuard.BlockFor(0.35f);
                 OptionChosen?.Invoke(over.OptionIndex);

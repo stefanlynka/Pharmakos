@@ -158,7 +158,7 @@ public class ViewCardScroller : MonoBehaviour
     {
         if (UnityEngine.Screen.width <= 0 || UnityEngine.Screen.height <= 0) return true;
 
-        Vector2 mouse = Input.mousePosition;
+        Vector2 mouse = PointerInput.Position;
         Vector2 viewport = new Vector2(mouse.x / UnityEngine.Screen.width, mouse.y / UnityEngine.Screen.height);
         return ScrollRegion.Contains(viewport);
     }

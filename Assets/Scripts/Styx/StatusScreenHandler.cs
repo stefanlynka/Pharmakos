@@ -106,7 +106,7 @@ public class StatusScreenHandler : MonoBehaviour
     // The screen stays active while hidden, so clicks only count while it's open
     void Update()
     {
-        if (!isOpen || !canSelectForSacrifice || !Input.GetMouseButtonDown(0) || TutorialPresenter.BlocksGameInput
+        if (!isOpen || !canSelectForSacrifice || !PointerInput.GetButtonDown(0) || TutorialPresenter.BlocksGameInput
             || CompendiumScreen.BlocksGameInput)
             return;
 

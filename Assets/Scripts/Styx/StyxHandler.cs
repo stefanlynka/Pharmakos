@@ -346,7 +346,7 @@ public class StyxHandler : MonoBehaviour
         if (ritualTransforms.Count == 0 || ritualMaxScroll <= 0f) return;
 
         float wheel = Input.mouseScrollDelta.y;
-        if (wheel != 0f && UnityEngine.Screen.width > 0 && Input.mousePosition.x / UnityEngine.Screen.width >= ScrollSplit)
+        if (wheel != 0f && UnityEngine.Screen.width > 0 && PointerInput.Position.x / UnityEngine.Screen.width >= ScrollSplit)
         {
             // Wheel down moves further down the list, matching the card grid
             ritualScrollTarget = Mathf.Clamp(ritualScrollTarget - Mathf.Sign(wheel) * RitualSpacing.y, 0f, ritualMaxScroll);

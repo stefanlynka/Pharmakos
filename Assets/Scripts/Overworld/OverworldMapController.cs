@@ -448,7 +448,7 @@ public class OverworldMapController : MonoBehaviour
         // HoverGate: nothing while the screen is changing, paused, under a full-screen view or under UI.
         if (cam != null && HoverGate.CanHoverWorld)
         {
-            var ray = cam.ScreenPointToRay(Input.mousePosition);
+            var ray = cam.ScreenPointToRay(PointerInput.Position);
             if (Physics.Raycast(ray, out var hit, 1000f))
             {
                 var node = hit.collider.GetComponentInParent<OverworldMapNode>();
@@ -547,7 +547,7 @@ public class OverworldMapController : MonoBehaviour
         UpdateAccessibleHexHover();
 
         // Clicks follow hover: a press on the pause menu or a button over a node must not enter it.
-        if (Input.GetMouseButtonDown(0) && !InputGuard.IsBlocked && HoverGate.CanHoverWorld)
+        if (PointerInput.GetButtonDown(0) && !InputGuard.IsBlocked && HoverGate.CanHoverWorld)
         {
             OverworldMapNode node = GetNodeUnderMouse();
             if (node != null && CanMoveTo(node))
@@ -561,7 +561,7 @@ public class OverworldMapController : MonoBehaviour
     /// </summary>
     private void UpdateViewOnlyClicks()
     {
-        if (!Input.GetMouseButtonDown(0) || InputGuard.IsBlocked || ContentScrollView.BlocksGameInput
+        if (!PointerInput.GetButtonDown(0) || InputGuard.IsBlocked || ContentScrollView.BlocksGameInput
             || CompendiumScreen.BlocksGameInput || TutorialPresenter.BlocksGameInput)
             return;
 
@@ -579,7 +579,7 @@ public class OverworldMapController : MonoBehaviour
         var cam = GetOverworldCamera();
         if (cam == null) return null;
 
-        var ray = cam.ScreenPointToRay(Input.mousePosition);
+        var ray = cam.ScreenPointToRay(PointerInput.Position);
         RaycastHit[] hits = Physics.RaycastAll(ray, 1000f);
         for (int i = 0; i < hits.Length; i++)
         {
@@ -665,7 +665,7 @@ public class OverworldMapController : MonoBehaviour
         if (CameraEdgePanMargin <= 0f || !Application.isFocused)
             return Vector2.zero;
 
-        Vector3 mouse = Input.mousePosition;
+        Vector3 mouse = PointerInput.Position;
         float screenWidth = UnityEngine.Screen.width;
         float screenHeight = UnityEngine.Screen.height;
         if (mouse.x < 0f || mouse.y < 0f || mouse.x > screenWidth || mouse.y > screenHeight)

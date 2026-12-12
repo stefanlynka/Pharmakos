@@ -678,7 +678,7 @@ public class ShopHandler : MonoBehaviour
         if (camera == null)
             return null;
 
-        Ray ray = camera.ScreenPointToRay(Input.mousePosition);
+        Ray ray = camera.ScreenPointToRay(PointerInput.Position);
         if (!Physics.Raycast(ray, out RaycastHit hit, 1000f))
             return null;
 

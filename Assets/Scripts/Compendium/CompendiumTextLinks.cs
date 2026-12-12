@@ -56,7 +56,7 @@ public class CompendiumTextLinks : MonoBehaviour, IPointerClickHandler, IPointer
     void Update()
     {
         if (!hasLinks || !CompendiumScreen.IsOpen) return;
-        int link = TMP_TextUtilities.FindIntersectingLink(text, Input.mousePosition, null);
+        int link = TMP_TextUtilities.FindIntersectingLink(text, PointerInput.Position, null);
         if (link != hoveredLink)
         {
             hoveredLink = link;

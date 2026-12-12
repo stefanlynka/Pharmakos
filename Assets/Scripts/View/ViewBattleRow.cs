@@ -118,7 +118,7 @@ public class ViewBattleRow : MonoBehaviour
             planeNormal = -planeNormal;
 
         Plane dragPlane = new Plane(planeNormal, planePoint);
-        Ray ray = camera.ScreenPointToRay(Input.mousePosition);
+        Ray ray = camera.ScreenPointToRay(PointerInput.Position);
         if (!dragPlane.Raycast(ray, out float distance))
             return false;
 
@@ -236,7 +236,7 @@ public class ViewBattleRow : MonoBehaviour
         if (camera == null)
             return false;
 
-        Ray ray = camera.ScreenPointToRay(Input.mousePosition);
+        Ray ray = camera.ScreenPointToRay(PointerInput.Position);
         if (Physics.Raycast(ray, out RaycastHit hitData, 1000, zoneLayer))
         {
             if (hitData.collider.gameObject == gameObject)

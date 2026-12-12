@@ -88,13 +88,13 @@ public static class HoverGate
         || TutorialPresenter.BlocksGameInput;
 
     /// <summary>The mouse may hover 3D things right now: nothing covers the world and the pointer isn't on UI.</summary>
-    public static bool CanHoverWorld => CanHoverWorldAt(Input.mousePosition);
+    public static bool CanHoverWorld => CanHoverWorldAt(PointerInput.Position);
 
     /// <summary><see cref="CanHoverWorld"/> for a pointer at <paramref name="pointer"/> (screen pixels).</summary>
     public static bool CanHoverWorldAt(Vector2 pointer) => !WorldCovered && TopUIAt(pointer) == null;
 
     /// <summary>A popup anchored to <paramref name="anchor"/> may show right now.</summary>
-    public static bool AllowsPopupFor(Transform anchor) => AllowsPopupFor(anchor, Input.mousePosition);
+    public static bool AllowsPopupFor(Transform anchor) => AllowsPopupFor(anchor, PointerInput.Position);
 
     /// <summary><see cref="AllowsPopupFor(Transform)"/> for a pointer at <paramref name="pointer"/> (screen pixels).</summary>
     public static bool AllowsPopupFor(Transform anchor, Vector2 pointer)
@@ -144,7 +144,7 @@ public static class HoverGate
     /// <see cref="InputGuard"/>'s click blocker (screen changes are handled by <see cref="ScreenChanging"/>, and a
     /// 0.35 s click lock shouldn't hide popups).
     /// </summary>
-    public static GameObject TopUIUnderPointer() => TopUIAt(Input.mousePosition);
+    public static GameObject TopUIUnderPointer() => TopUIAt(PointerInput.Position);
 
     /// <summary><see cref="TopUIUnderPointer"/> for a pointer at <paramref name="pointer"/> (screen pixels).</summary>
     public static GameObject TopUIAt(Vector2 pointer)

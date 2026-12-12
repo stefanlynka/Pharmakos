@@ -32,7 +32,7 @@ public class ViewDiscard : MonoBehaviour
 
     public bool IsMouseOverThis()
     {
-        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+        Ray ray = Camera.main.ScreenPointToRay(PointerInput.Position);
         if (Physics.Raycast(ray, out RaycastHit hitData, 1000, zoneLayer))
         {
             if (hitData.collider.gameObject == gameObject)
