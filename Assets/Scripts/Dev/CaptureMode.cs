@@ -19,8 +19,9 @@ public static class CaptureMode
 
     public static UiLevel Level { get; private set; } = UiLevel.All;
 
-    /// <summary>True while capture mode hides UI, so dev overlays (bench labels) should hide too.</summary>
-    public static bool HideDevOverlays => Level != UiLevel.All;
+    /// <summary>True while capture mode hides UI or a ClipDirector take is playing, so dev overlays (bench labels, the
+    /// test chamber legend) stay out of the shot.</summary>
+    public static bool HideDevOverlays => Level != UiLevel.All || ClipDirector.Busy;
 
     static readonly List<GameObject> hiddenButtons = new List<GameObject>();
     static readonly List<Canvas> hiddenCanvases = new List<Canvas>();
