@@ -4,7 +4,9 @@ The game's release title is **Hecatomb**; "Pharmakos" is only the repo/project n
 
 **Status:** shipping on Steam. A demo is live (released for Steam NextFest) and its bugs have been fixed. **Current priority: visual cohesion, polish and feel**, so the game looks and plays like a professional release. Weigh changes by how much they improve presentation without destabilising gameplay.
 
-**Who does what:** the developer (Stefan) owns game design and most content changes (cards, rituals, trinkets, events, balance). Agents mostly work on visuals, UI, VFX, animation, tooling and code quality. Don't change card text, stats or balance unless asked.
+**The overall goal is a successful marketing and release of a polished, interesting game.** No part of the project is isolated: every task, whatever its scope, should be weighed against that goal, and agents should proactively look for ways to make the game more interesting or more marketable (hooks, shareable moments, store page and trailer material, game feel, design ideas) and raise them. Launch groundwork is in `Claude/LaunchPlan.md` and `Claude/Marketing/`.
+
+**Who does what:** the developer (Stefan) has final say on game design and content (cards, rituals, trinkets, events, balance) and makes most content changes. Agents mostly work on visuals, UI, VFX, animation, tooling, marketing material and code quality, and are welcome to propose and prototype design changes. Don't change card text, stats or balance in the shipping game without the developer's yes: pitch it, or build it as a variant he can try.
 
 **Visual changes** must follow [Docs/StyleGuide.md](Docs/StyleGuide.md) (palette, two typefaces, interaction states, UI components). If a change needs something the guide doesn't cover, propose an addition to the guide.
 
