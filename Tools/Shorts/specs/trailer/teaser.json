@@ -13,7 +13,7 @@
      "shake": [{"at": "@ritual major+1.25", "length": 0.35, "amount": 8}]},
     {"clip": "old_ones_rise", "in": "@ritual minor+0.2", "out": "@risen+0.2", "transition": "flash"},
     {"clip": "aphrodite_betrayal", "in": "@ritual major-0.2", "out": "@turned+0.5"},
-    {"clip": "hades_returns", "in": "@ritual minor-0.2", "out": "@returned+0.6", "transition": "flash"},
+    {"clip": "paris_hades", "in": "@ritual minor+0.5", "out": "@returned+0.6", "transition": "flash"},
     {"clip": "price_of", "in": "@cast PriceOfReprisal-0.4", "out": "@reprisal-0.2", "zoom": 1.4, "punch": ["@cast PriceOfReprisal+0.6"]},
     {"card": 0.7},
     {"clip": "menu_flight_4k", "in": 11.6, "out": 13.25, "zoom": 1.0, "focus": "center", "hold": 3.6, "hold_dim": 0.0, "transition": "fade", "fade_in": 0.4}

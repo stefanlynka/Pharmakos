@@ -1,0 +1,28 @@
+{
+  // Paris kills the enemy's Achilles; Hades' smaller ritual summons a copy of the last follower that died, on your side.
+  "name": "achilles_returns",
+  "layout": "band",
+  "music": {"track": "Hades", "start": 112, "db": -5, "fade_in": 0.05},
+  "shot_defaults": {"clip": "paris_hades"},
+  "shots": [
+    {"in": "@attack Paris-0.1", "out": "@shot+0.2", "punch": ["@attack Paris+0.6"]},
+    {"in": "@shot+0.2", "out": "@ritual minor-0.3", "speed": 2.2},
+    {"in": "@ritual minor-0.3", "out": "end", "punch": ["@ritual minor+0.5"],
+     "ramps": [{"from": "@returned+1.4", "to": "end", "speed": 1.6}]}
+  ],
+  "texts": [
+    {"text": "I let Paris kill *Achilles*. On purpose.", "style": "hook", "shot": 0, "at": 0, "until": 2.0},
+    {"text": "An arrow. Right in the heel.", "style": "caption", "y": 430, "shot": 0, "at": 2.0, "until": "end"},
+    {"text": "Hades: summon the last follower that *died*.", "style": "caption", "y": 430, "shot": 1, "at": 0.0, "until": "end"},
+    {"text": "Mine.", "style": "big", "y": 580, "shot": 2, "at": "@returned-0.2", "until": "end"},
+    {"text": "The dead do not stay dead.", "style": "caption", "y": 430, "shot": 2, "at": "@returned-0.2", "until": "end"},
+    {"text": "HECATOMB · free demo on Steam", "style": "small", "y": 700, "shot": 2, "at": "@returned+0.4", "until": "end"}
+  ],
+  "end": {"duration": 0},
+  "post": {
+    "title": "I let Paris kill Achilles. On purpose. #Shorts",
+    "caption": "Achilles can't be hurt while he attacks, so Paris shoots him from the back row. Then Hades' ritual summons a copy of the last follower that died, on my side. Hecatomb, a Greek-myth roguelike deckbuilder: free demo on Steam.",
+    "hashtags": ["achilles", "hades", "iliad", "greekmythology", "deckbuilder"],
+    "notes": "Myth: Paris kills Achilles with an arrow guided by Apollo (Aethiopis; Iliad 22 foretells it). Comment bait: 'Who would you bring back?'"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "aphrodite_typhon",
+  "layout": "band",
+  "music": {"track": "Troy", "start": 20, "db": -5, "fade_in": 0.05},
+  "shot_defaults": {"clip": "aphrodite_betrayal"},
+  "shots": [
+    {"in": 0.1, "out": "@ritual major-0.3"},
+    {"in": "@ritual major-0.3", "out": "@turned+1.4", "punch": ["@ritual major+0.45"]},
+    {"in": "@attack Paris-0.4", "out": "end", "transition": "flash", "punch": ["@attack Paris+0.5"]}
+  ],
+  "texts": [
+    {"text": "*Typhon* nearly overthrew Zeus. Their side has one.", "style": "hook", "shot": 0, "at": 0, "until": "end"},
+    {"text": "Aphrodite: one ritual.", "style": "caption", "y": 430, "shot": 1, "at": 0.0, "until": "@turned-0.4"},
+    {"text": "Mine now.", "style": "big", "y": 580, "shot": 1, "at": "@turned-0.4", "until": "end"},
+    {"text": "And Paris finally hits *Agamemnon*.", "style": "caption", "y": 430, "shot": 2, "at": 0.2, "until": "end"},
+    {"text": "HECATOMB · free demo on Steam", "style": "small", "y": 700, "shot": 2, "at": 2.0, "until": "end"}
+  ],
+  "end": {"duration": 0},
+  "post": {
+    "title": "Aphrodite stole their Typhon #Shorts",
+    "caption": "Typhon fought Zeus for the sky. In Hecatomb, Aphrodite's ritual turns him to your side for 7 Blood. Greek-myth roguelike deckbuilder, free demo on Steam.",
+    "hashtags": ["aphrodite", "typhon", "greekmythology", "deckbuilder", "roguelike"],
+    "notes": "Myth: Typhon nearly defeated Zeus (Hesiod, Theogony; Apollodorus). Paris owed Aphrodite for Helen."
+  }
+}

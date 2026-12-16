@@ -1,0 +1,29 @@
+{
+  // Template 1 from ShortsHooks.md (rewrite of every_price): Agamemnon sacrificed Iphigenia for a wind to Troy.
+  "name": "agamemnon_price",
+  "layout": "band",
+  "music": {"track": "Hades", "start": 112, "db": -5, "fade_in": 0.05},
+  "shot_defaults": {"clip": "price_of"},
+  "shots": [
+    {"in": "@cast PriceOfReprisal-1.6", "out": "@reprisal+0.6", "punch": ["@cast PriceOfReprisal+0.55"]},
+    {"in": "@cast PriceOfKnowledge-0.4", "out": "@knowledge-0.4", "transition": "flash", "speed": 1.4},
+    {"in": "@cast PriceOfLegacy-0.4", "out": "end", "transition": "flash",
+     "ramps": [{"from": "@cast PriceOfLegacy+2.4", "to": "@legacy", "speed": 1.7}], "punch": ["@cast PriceOfLegacy+0.5"]}
+  ],
+  "texts": [
+    {"text": "Agamemnon sacrificed his own daughter for a fair *wind*.", "style": "hook", "at": 0, "until": 2.5},
+    {"text": "So the gods take *him*.", "style": "caption", "y": 430, "shot": 0, "at": 2.5, "until": "@reprisal-0.8"},
+    {"text": "10 damage", "style": "big", "y": 580, "shot": 0, "at": "@reprisal-0.8", "until": "end"},
+    {"text": "A spearman, for two cards", "style": "caption", "y": 430, "shot": 1, "at": 0.1, "until": "end"},
+    {"text": "A satyr, for two soldiers", "style": "caption", "y": 430, "shot": 2, "at": 0.1, "until": "@legacy-0.6"},
+    {"text": "The gods always take *something*.", "style": "caption", "y": 430, "shot": 2, "at": "@legacy-0.6", "until": "end"},
+    {"text": "HECATOMB · free demo on Steam", "style": "small", "y": 700, "shot": 2, "at": "@legacy-0.4", "until": "end"}
+  ],
+  "end": {"duration": 0},
+  "post": {
+    "title": "Agamemnon sacrificed his daughter for a breeze #Shorts",
+    "caption": "In Hecatomb the Price Of cards sacrifice your own followers: damage, cards or soldiers. Agamemnon goes first. Greek-myth roguelike deckbuilder, free demo on Steam.",
+    "hashtags": ["agamemnon", "greekmythology", "deckbuilder", "roguelike", "indiegame"],
+    "notes": "Price of Reprisal: sacrifice a follower, deal twice its attack to the opponent (Agamemnon 5 -> 10; portrait 25 -> 15). Myth: Iphigenia at Aulis (Euripides). Comment bait: 'Which of these would you sacrifice?'"
+  }
+}

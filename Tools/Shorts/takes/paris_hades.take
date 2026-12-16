@@ -1,0 +1,29 @@
+# Paris shoots the enemy's Achilles (Unstoppable only protects him while he attacks), then Hades' smaller ritual
+# summons a copy of the last follower that died: Achilles, now on your side.
+chamber
+board Troy
+portrait Troy
+rituals HadesMinor HadesMajor
+row human Paris, Hoplite, Hoplite
+row ai Hoplite, Hoplite, Hoplite, Achilles
+load
+ui nobuttons
+music off
+teleport pt:0.62,0.72
+record paris_hades
+wait 0.8
+mark start
+hover ai:Achilles 0.7
+wait 0.8
+mark hero
+attack Paris ai:Achilles away
+mark shot
+wait 1.2
+ritual minor player:human away
+mark returned
+wait 1.6
+move pt:0.74,0.62 0.6
+wait 0.6
+stop
+music on
+ui all
