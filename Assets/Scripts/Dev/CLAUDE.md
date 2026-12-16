@@ -72,4 +72,7 @@ Everything here is wrapped in `#if UNITY_EDITOR || DEVELOPMENT_BUILD`, so releas
 - **Checks:** `ShortsScript.Describe()` lists a staged fight's legal targets; `cast`/`attack`/`ritual` warn (`ClipDirector: warning: ...`) when a target isn't legal, listing the legal ones. A trailing `away` moves the pointer off the target after the release (hover popups are huge at 9:16) and holds the camera focus on the release point until the action settles.
 - **Music:** takes say `music off` (mutes `AudioHandler.MusicSource`) so the edit lays its own track over clean board sound.
 - **MCP:** the first `execute_code` right after entering play mode can come back as an empty failure; call it again.
+- **Batches of takes:** concatenate the `.take` files' text into one `ShortsScript.Run(text)`. `chamber` only starts a test chamber if none is running, so a take that **wins the fight** (the enemy dies) leaves the reward screen up and spoils every take after it: put game-ending takes last, or stop and re-enter play mode before the next one.
+- **Copies in hand:** `Card.2` means the second copy *currently* in hand. After the first copy is cast the other one is just `Card`.
+- **Recheck old takes after balance changes:** a recording only shows what the rules did on the day it was made. `hades_returns` stopped showing a death once Achilles took no damage when attacking (Hades' ritual then summons nothing). Look at a contact sheet before reusing one.
 
