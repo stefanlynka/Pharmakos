@@ -1,0 +1,38 @@
+# Icarus: attack equals his missing health. Smite your own Icarus (0 -> 3 attack), he attacks the Cyclops and takes 3
+# back (6 attack, 1 health), Harpe of Perseus gives +1 and Frenzy, he kills the Minotaur with 7 and dies to its counter.
+chamber
+board Cliffs
+portrait SeasideCliffs
+rituals PoseidonMinor ZeusMajor
+health 20 18
+offerings 6
+row human Hoplite, Icarus, Peltast
+row ai Sheep, Minotaur, Cyclops
+hand human Smite, HarpeOfPerseus, Hippeis
+load
+ui nobuttons
+music off
+teleport pt:0.62,0.70
+record icarus_burns
+wait 0.8
+mark start
+hover human:Icarus 0.7
+wait 0.9
+mark zero
+cast Smite human:Icarus away
+mark burned
+wait 0.5
+attack Icarus ai:Cyclops away
+mark traded
+wait 0.5
+cast HarpeOfPerseus human:Icarus away
+mark frenzy
+wait 0.4
+attack Icarus ai:Minotaur away
+mark fall
+wait 1.0
+move pt:0.74,0.62 0.6
+wait 0.6
+stop
+music on
+ui all

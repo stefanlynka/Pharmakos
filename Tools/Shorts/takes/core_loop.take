@@ -1,0 +1,32 @@
+# The core loop for the trailer: offerings start at 0; play two followers (Crop ticks per summon), cast Smite (Scroll),
+# kill a follower (Bone), Achilles hits the enemy player (Blood = damage dealt).
+chamber
+board Troy
+portrait Troy
+rituals AphroditeMinor ZeusMajor
+health 20 22
+offerings 0
+row human Hector, Achilles
+row ai Hoplite, Peltast
+hand human Hoplite, Hippeis, Smite, Lightning
+load
+ui nobuttons
+music off
+teleport pt:0.55,0.80
+record core_loop
+wait 0.8
+mark start
+play Hoplite
+mark crop1
+play Hippeis
+mark crop2
+cast Smite ai:Peltast away
+mark bone
+attack Achilles player:ai away
+mark blood
+wait 1.2
+move pt:0.74,0.62 0.6
+wait 0.6
+stop
+music on
+ui all

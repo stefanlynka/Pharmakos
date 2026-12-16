@@ -1,0 +1,25 @@
+# Paris (Archer) shoots Achilles from outside melee range: Unstoppable only protects him while he attacks.
+chamber
+board Troy
+portrait Troy
+rituals AphroditeMinor AphroditeMajor
+row human Paris, Hoplite, Hoplite
+row ai Hoplite, Hoplite, Hoplite, Achilles
+load
+ui nobuttons
+music off
+teleport pt:0.62,0.72
+record paris_heel
+wait 0.8
+mark start
+hover ai:Achilles 0.7
+wait 1.0
+mark hero
+attack Paris ai:Achilles away
+mark shot
+wait 1.0
+move pt:0.74,0.62 0.6
+wait 0.6
+stop
+music on
+ui all

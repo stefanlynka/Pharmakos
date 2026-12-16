@@ -1,0 +1,27 @@
+# A 1/1 Peltast elopes with Cerberus (Aphrodite's Minor ritual: target runs away with its closest enemy). Throne board.
+chamber
+board Throne
+portrait Underworld
+rituals AphroditeMinor AphroditeMajor
+row human Peltast
+row ai Keres, Cerberus, Keres
+load
+ui nobuttons
+music off
+teleport pt:0.62,0.72
+record peltast_elopes
+wait 0.8
+mark start
+hover ai:Cerberus 0.6
+wait 0.9
+mark hound
+hover human:Peltast 0.6
+wait 0.5
+ritual minor human:Peltast away
+mark eloped
+wait 1.0
+move pt:0.74,0.62 0.6
+wait 0.6
+stop
+music on
+ui all

@@ -13,10 +13,12 @@ prompt ──> story (hook, beats, payoff) ──> footage: library recording, o
 
 | File | What it is |
 |---|---|
-| `make_short.py` | The renderer, plus helpers: `--plan`, `--list`, `--info`, `--sheet`, `--music` |
+| `make_short.py` | The renderer (9:16 shorts, or 16:9 trailers with `"format": "landscape"`), plus helpers: `--plan`, `--list`, `--info`, `--sheet`, `--music`, `--beats` |
 | `review.py` | A strip of chosen frames from any video, for checking a render |
 | `build_assets.py` | Builds `assets/title.png` (title strip) and `assets/keyart.png` from the key art (git-ignored; the renderer builds them on first use, rerun if the key art changes) |
-| `specs/*.json` | One spec per short (the finished examples are good starting points) |
+
+**Brand images:** the old key art behind `title.png` / `keyart.png` is a one-shot AI image the developer considers outdated: don't use it for new material. The real logo is the carved HECATOMB on the main-menu altar; `Claude/Marketing/Brand/` has it cut out as a wordmark (terracotta, bone, black), copied to `assets/wordmark.png` and `wordmark_clay.png` for `"end": {"image": "wordmark.png"}`. For trailers, end on the menu flight instead (see Landscape below).
+| `specs/*.json` | One spec per short (the finished examples are good starting points); `specs/v2/` are the hook-led shorts, `specs/trailer/` the 16:9 trailer and teaser |
 | `takes/*.take` | Reusable takes: scripted fights that record footage (`library.take` records them all) |
 | `Research.md` | Platform specs, what works for indie game shorts, sources (December 2026) |
 | `Assets/Scripts/Dev/ShortsScript.cs` | The take language (runs in the editor) |
@@ -187,6 +189,9 @@ recording's end; an `out` of `"+2.5"` is 2.5 s after `in`.
 | `background` | `"blur"` | Fill behind a wide shot: `blur` (of the frame itself) or `black`; `background_dim` 0.32 |
 | `audio`, `audio_db` | true, 0 | Use / trim this shot's game sound |
 | `grade` | true | The house vignette |
+| `hold`, `hold_dim` | 0, 0.35 | Freeze the shot's last frame for `hold` seconds (a "what happens next" beat, or a logo held under the end lines); the frozen frame slowly desaturates and dims by `hold_dim`. The recording's sound runs on past the freeze and fades out |
+| `fade_in`, `fade_out` | 8 frames, 0 | Length of a `fade` transition in; `fade_out` dips this shot to black over its last seconds |
+| `card` | | `{"card": 2.3}` is a shot with no recording: black, or `"still": {"clip", "at", "dim", "blur"}` for a dimmed, blurred frame behind a title |
 
 **Texts**: `text` (markup: `*word*` terracotta, `_word_` gold, `~word~` blood red, low contrast on the dark band: prefer terracotta there), `style`, `at`, `until` or `for`
 (default 0.3 s a word + 0.6, at least 1.2), `shot` (makes `at`/`until` relative to that shot, and lets them be
@@ -208,6 +213,21 @@ the music's average level relative to the game sound's (default -3; the tracks d
 balance the same whichever you pick; `gain_db` applies a raw gain instead); `fade_in`, `fade_out` (1.2);
 `duck_db` (5): how far it dips under loud game moments. `--music TRACK [step]` prints a track's loudness over
 time, to start where it has energy (for example Caves 96-150 s, SeasideCliffs 184-220 s, Bacchanalia, Hades).
+
+**Music edits**: instead of one `track`, `"segments": [{"track", "start", "at", "length", "xfade", "fade_out"}]` lays
+pieces of one or more tracks end to end (`at` in output seconds; later pieces crossfade in over `xfade`, 0.25 s;
+`fade_out` ends a piece, e.g. 0.1 s for a hard cut into silence before a logo). `--beats TRACK [start] [end]` prints
+a track's tempo, beat times and strongest hits, to land cuts and impacts on them.
+
+**Sound effects**: `"sfx": [{"file": "Tools/Shorts/assets/logo_hit.wav", "at": 67.5, "db": -3}]` (output seconds).
+`logo_hit.wav` is a low timpani + bass drum + tuba + horn hit with a long tail, built from the game's own instrument
+samples, for a logo landing after silence.
+
+**Landscape (trailers)**: `"format": "landscape"` renders 1920x1080 with its own text styles (`title` for full-screen
+cards, `hook` at the top, `caption` low, `kicker`), safe zone and end card. A 4K recording at zoom 1.0 fills the
+frame; up to ~1.5 stays sharp. The trailer ends on the main menu flight (`menu_flight_4k`, 11.6-13.25 s, held):
+the carved HECATOMB on the altar is the logo, so the end card uses `"image": "none"` and only draws its lines
+from `lines_y`.
 
 **End card**: the last `duration` seconds blur and dim the gameplay behind the title strip and `lines`. `style`
 `overlay` (default, gameplay stays faintly visible) or `card` (full key art). `blur`, `dim`, `logo_y`.

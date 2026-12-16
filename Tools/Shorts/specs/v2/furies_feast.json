@@ -1,0 +1,27 @@
+{
+  "name": "furies_feast",
+  "layout": "band",
+  "music": {"track": "Hades", "start": 112, "db": -5, "fade_in": 0.05},
+  "shot_defaults": {"clip": "furies_feast"},
+  "shots": [
+    {"in": "@cast DragonTeeth-0.6", "out": "@gifted-1.2", "speed": 1.2, "punch": ["@cast DragonTeeth+0.6"]},
+    {"in": "@cast Lightning-0.6", "out": "@buried+1.6", "transition": "flash", "punch": ["@cast Lightning+0.4"],
+     "ramps": [{"from": "@cast Lightning+1.4", "to": "@buried", "speed": 2.2}]}
+  ],
+  "texts": [
+    {"text": "I gave my enemy an army. On *purpose*.", "style": "hook", "at": 0, "until": 2.4},
+    {"text": "Dragon's teeth: three soldiers. For them.", "style": "caption", "y": 430, "shot": 0, "at": 2.4, "until": "end"},
+    {"text": "Then I kill them.", "style": "caption", "y": 430, "shot": 1, "at": 0.0, "until": "@cast Lightning+1.3"},
+    {"text": "My Furies deal 2 for *every* death", "style": "caption", "y": 430, "shot": 1, "at": "@cast Lightning+1.3", "until": "@buried-1.6"},
+    {"text": "-14", "style": "big", "y": 580, "shot": 1, "at": "@buried-1.6", "until": "end"},
+    {"text": "Thanks for the soldiers.", "style": "caption", "y": 430, "shot": 1, "at": "@buried-1.6", "until": "end"},
+    {"text": "HECATOMB · free demo on Steam", "style": "small", "y": 700, "shot": 1, "at": "@buried-0.6", "until": "end"}
+  ],
+  "end": {"duration": 0},
+  "post": {
+    "title": "I gave my enemy an army on purpose #Shorts",
+    "caption": "Dragon Teeth summons three Peltasts for the enemy. Lightning kills them. Each Erinyes deals 2 to the enemy whenever another follower dies. Hecatomb: free demo on Steam.",
+    "hashtags": ["deckbuilder", "roguelike", "greekmythology", "combo", "indiegame"],
+    "notes": "-14 = 2 from Lightning hitting the enemy player + 12 from the two Erinyes (3 deaths x 2 x 2). Myth: Cadmus sowed dragon's teeth and armed men sprang up; the Erinyes (Furies) avenge the dead."
+  }
+}

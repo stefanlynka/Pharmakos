@@ -1,0 +1,27 @@
+# Two Gorgons petrify two Hippeis (attack 0); Poseidon's Minor then drowns every follower tied for the lowest attack: the statues.
+chamber
+board Cliffs
+portrait SeasideCliffs
+rituals PoseidonMinor PoseidonMajor
+row human Gorgon, Gorgon
+row ai Hippeis, Myrmidon, Hippeis
+load
+ui nobuttons
+music off
+teleport pt:0.62,0.72
+record gorgon_flood
+wait 0.8
+mark start
+attack Gorgon ai:Hippeis away
+mark stone1
+attack Gorgon.2 ai:Hippeis.2 away
+mark stone2
+wait 0.4
+ritual minor player:human away
+mark drowned
+wait 1.0
+move pt:0.74,0.62 0.6
+wait 0.6
+stop
+music on
+ui all

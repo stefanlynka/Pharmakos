@@ -1,0 +1,30 @@
+# Gift the enemy an army (Dragon Teeth), then bury it (Lightning): your two Erinyes deal 2 to the enemy per death.
+chamber
+board Throne
+portrait Underworld
+rituals HadesMinor HadesMajor
+offerings 6
+health 20 24
+row human Erinyes, Hoplite, Erinyes
+row ai Hoplite, Hoplite
+hand human DragonTeeth, Lightning
+load
+ui nobuttons
+music off
+teleport pt:0.62,0.72
+record furies_feast
+wait 0.8
+mark start
+cast DragonTeeth player:ai away
+mark gifted
+idle 15
+wait 0.4
+cast Lightning player:ai away
+mark buried
+wait 1.0
+wait 1.0
+move pt:0.74,0.62 0.6
+wait 0.6
+stop
+music on
+ui all

@@ -1,0 +1,33 @@
+# Titanomachy destroys both full rows; River Styx then deals 1 damage to every character per follower that died this turn.
+chamber
+board TheGate
+portrait TheGate
+rituals OldOnesMinor ZeusMajor
+health 30 16
+offerings 6
+row human Myrmidon, Hector, Hoplite, Hoplite, Hippeis, Peltast, Peltast, Sheep
+row ai Cyclops, Minotaur, Sheep, Sheep, Hoplite, Hoplite, Rat, Rat
+hand human Titanomachy, RiverStyx
+load
+ui nobuttons
+music off
+teleport pt:0.62,0.72
+record titanomachy_styx
+wait 0.8
+mark start
+wait 0.4
+cast Titanomachy player:human away
+mark war
+idle 20
+wait 0.4
+hover hand:RiverStyx 0.6
+wait 0.8
+cast RiverStyx player:human away
+mark river
+wait 1.5
+wait 1.0
+move pt:0.74,0.62 0.6
+wait 0.6
+stop
+music on
+ui all

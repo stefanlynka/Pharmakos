@@ -1,0 +1,78 @@
+{
+  // Main Steam trailer, 16:9, ~75 s. Structure from Claude/Marketing/Research/Trailer.md section 7:
+  // hook by 0:05 (the gods answer), genre + loop by 0:20, gods 0:20-0:36, the run 0:36-0:48, climax, silence, the altar logo.
+  // Music: the menu theme from 86 s: build (hits at out 3.0 and 5.1), near-silence (out 7-9.4), drop at out 9.5,
+  // high energy to out 36, calmer 37-48 (the run), high again 49-66.4, hard cut at 152.4 s in the track, 0.8 s of
+  // silence, then the menu flight lands on the carved logo with one low hit (assets/logo_hit.wav).
+  "name": "trailer_main",
+  "format": "landscape",
+  "game_audio_db": 0,
+  "music": {"segments": [{"track": "Menu", "start": 86.0, "at": 0, "length": 66.4, "fade_out": 0.12}], "db": 1, "duck_db": 4, "fade_in": 0.05},
+  "shot_defaults": {"zoom": 1.0, "follow_amount": 0.35},
+  "shots": [
+    // 0:00 Cold open: Poseidon's flood. The pointer drags to the altar, the wave takes the weak, your row stands.
+    {"clip": "poseidon_flood", "in": "@ritual minor-1.9", "out": "@flooded+0.9", "zoom": 1.25,
+     "keys": [{"at": 0, "zoom": 1.4, "focus": [0.5, 0.42]}, {"at": "@ritual minor+0.6", "zoom": 1.12, "focus": [0.5, 0.4], "ease": 1.6}],
+     "punch": ["@ritual minor+1.2"]},
+    // 0:05 Genre card in the near-silence before the drop, over a still of the board.
+    {"card": 3.1, "still": {"clip": "old_ones_rise", "at": 6.0, "dim": 0.75, "blur": 8}},
+    // 0:07.5 The loop: play followers (Crop), Smite (Scroll, Bone), Achilles hits face (Blood).
+    {"clip": "core_loop", "in": "@played Hoplite-0.55", "out": "@crop1+0.5", "zoom": 1.3, "transition": "flash"},
+    {"clip": "core_loop", "in": "@attack Achilles-0.7", "out": "@blood-0.4", "zoom": 1.35, "punch": ["@attack Achilles+0.55"]},
+    // Every death is an offering: Lightning sets off the chain.
+    {"clip": "chain_of_deaths", "in": "@cast Lightning-0.6", "out": "@chain+0.2", "zoom": 1.3,
+     "ramps": [{"from": "@cast Lightning+1.2", "to": "@chain", "speed": 2.6}]},
+    // Pay the gods: Zeus strikes the Minotaur.
+    {"clip": "old_ones_rise", "in": "@ritual major-0.7", "out": "@struck+0.4", "zoom": 1.3, "punch": ["@ritual major+1.2"],
+     "shake": [{"at": "@ritual major+1.25", "length": 0.35, "amount": 8}]},
+    // Sacrifice your own: Price of Reprisal.
+    {"clip": "price_of", "in": "@cast PriceOfReprisal-0.6", "out": "@reprisal", "zoom": 1.35, "punch": ["@cast PriceOfReprisal+0.6"]},
+    // Patroclus falls, Achilles rages.
+    {"clip": "patroclus_rage", "in": "@fallen-0.9", "out": "@two+0.1", "zoom": 1.45, "focus": [0.5, 0.36],
+     "ramps": [{"from": "@fallen", "to": "@two", "speed": 2.4}]},
+    // Love makes traitors: Aphrodite turns the enemy's Typhon.
+    {"clip": "aphrodite_betrayal", "in": "@ritual major-0.6", "out": "@turned+0.8", "zoom": 1.3, "transition": "flash"},
+    // The dead do not stay dead: Hades returns Achilles.
+    {"clip": "hades_returns", "in": "@attack Achilles-0.3", "out": "@returned+0.6", "zoom": 1.3,
+     "ramps": [{"from": "@traded", "to": "@ritual minor", "speed": 2.8}]},
+    // 0:36 The run, calmer: map -> event, temple tribute, the loom, the Styx.
+    {"clip": "map_event", "in": 0.8, "out": 3.5, "zoom": 1.0, "focus": "center", "transition": "fade", "fade_in": 0.3},
+    {"clip": "temple_tribute2", "in": 5.7, "out": 8.7, "zoom": 1.0, "focus": "center"},
+    {"clip": "shop_buy", "in": 0.4, "out": 2.8, "zoom": 1.0, "focus": "center"},
+    {"clip": "styx_cross", "in": 3.2, "out": 7.6, "zoom": 1.0, "focus": "center"},
+    // 0:49 Climax: Titanomachy wipes 16 followers, the River Styx hits everyone for 16 and kills the enemy.
+    {"clip": "titanomachy_styx", "in": "@cast Titanomachy-0.4", "out": "@war-1.2", "zoom": 1.15, "transition": "flash",
+     "ramps": [{"from": "@cast Titanomachy+0.8", "to": "@war", "speed": 1.4}]},
+    {"clip": "titanomachy_styx", "in": "@cast RiverStyx-0.3", "out": "@river-0.45", "zoom": 1.25,
+     "shake": [{"at": "@river-1.15", "length": 0.5, "amount": 10}]},
+    // Montage, ~1.2 s cuts on the beat.
+    {"clip": "peltast_elopes", "in": "@ritual minor+0.4", "out": "@eloped-0.2", "zoom": 1.5, "focus": [0.5, 0.35], "speed": 1.2, "transition": "flash"},
+    {"clip": "paris_heel", "in": "@attack Paris-0.1", "out": "@attack Paris+1.3", "zoom": 1.5, "focus": [0.55, 0.33]},
+    {"clip": "gorgon_flood", "in": "@ritual minor+0.3", "out": "@drowned", "zoom": 1.3, "speed": 1.5},
+    {"clip": "golden_hind", "in": "@attack GoldenHind+0.1", "out": "@hunt", "zoom": 1.3, "speed": 2.0},
+    {"clip": "trojan_gift", "in": "@cast Smite+0.5", "out": "@burned-0.3", "zoom": 1.45, "focus": [0.5, 0.33], "speed": 2.2},
+    {"clip": "icarus_burns", "in": "@fall-2.3", "out": "@fall-1.0", "zoom": 1.5, "focus": [0.48, 0.38]},
+    {"clip": "clash_of_heroes", "in": "@attack Achilles+0.0", "out": "@hydra+0.2", "zoom": 1.35},
+    {"clip": "twist_of_fate", "in": 2.7, "out": "@loaded+0.3", "zoom": 1.2, "speed": 1.4},
+    // Silence, then the altar: the flight's last seconds land on the carved HECATOMB and hold.
+    {"card": 0.8},
+    {"clip": "menu_flight_4k", "in": 11.6, "out": 13.25, "zoom": 1.0, "focus": "center", "hold": 6.0, "hold_dim": 0.0, "transition": "fade", "fade_in": 0.5}
+  ],
+  "texts": [
+    {"text": "The gods answer.", "style": "hook", "shot": 0, "at": 3.0, "until": "end", "anim": "fade", "y": 150},
+    {"text": "A roguelike deckbuilder of Greek myth", "style": "title", "shot": 1, "at": 0.15, "until": "end", "anim": "fade"},
+    {"text": "Every summon, wound, death and spell is an *offering*", "style": "caption", "y": 890, "shot": 2, "at": 0.2, "until": 4.9, "anim": "fade"},
+    {"text": "EVERY DEATH IS AN OFFERING", "style": "hook", "shot": 4, "at": 0.3, "until": "end", "anim": "fade"},
+    {"text": "PAY THE GODS IN ~BLOOD~ AND BONE", "style": "hook", "shot": 5, "at": 0.2, "until": "end", "anim": "fade"},
+    {"text": "SACRIFICE YOUR OWN", "style": "hook", "shot": 6, "at": 0.2, "until": "end", "anim": "fade"},
+    {"text": "Patroclus falls. Achilles *rages*.", "style": "caption", "y": 890, "shot": 7, "at": 0.2, "until": "end", "anim": "fade"},
+    {"text": "LOVE MAKES TRAITORS", "style": "hook", "shot": 8, "at": 0.4, "until": "end", "anim": "fade"},
+    {"text": "THE DEAD DO NOT STAY DEAD", "style": "hook", "shot": 9, "at": 0.4, "until": "end", "anim": "fade"},
+    {"text": "WHAT YOU GIVE THE RIVER, IT GIVES BACK", "style": "hook", "shot": 13, "at": 0.6, "until": "end", "anim": "fade"},
+    {"text": "13 GODS. 22 RITUALS. 90+ CARDS.", "style": "hook", "shot": 18, "at": 0.0, "until": 2.6, "anim": "fade", "y": 150}
+  ],
+  "sfx": [{"file": "Tools/Shorts/assets/logo_hit.wav", "at": 67.55, "db": -3}],
+  "end": {"duration": 5.6, "image": "none", "lines_y": 850, "blur": 0, "dim": 0.15,
+          "lines": [{"text": "Wishlist now on Steam", "style": "cta"}, {"text": "Free demo available", "style": "small"}]},
+  "post": {"title": "Hecatomb: trailer", "caption": "A roguelike deckbuilder of Greek myth. Wishlist on Steam.", "hashtags": ["deckbuilder", "roguelike", "greekmythology"]}
+}

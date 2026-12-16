@@ -1,0 +1,33 @@
+# Patroclus is sacrificed (Price of Reprisal); Achilles beside him gets +2 attack and Frenzy: three unstoppable attacks.
+chamber
+board Troy
+portrait Troy
+rituals AphroditeMinor AphroditeMajor
+offerings 6
+row human Patroclus, Achilles
+row ai Hoplite, Hippeis, Myrmidon
+hand human PriceOfReprisal
+load
+ui nobuttons
+music off
+teleport pt:0.62,0.72
+record patroclus_rage
+wait 0.8
+mark start
+hover human:Patroclus 0.6
+wait 0.6
+cast PriceOfReprisal human:Patroclus away
+mark fallen
+wait 0.3
+attack Achilles ai:Hoplite away
+mark one
+attack Achilles ai:Hippeis away
+mark two
+attack Achilles ai:Myrmidon away
+mark three
+wait 1.0
+move pt:0.74,0.62 0.6
+wait 0.6
+stop
+music on
+ui all

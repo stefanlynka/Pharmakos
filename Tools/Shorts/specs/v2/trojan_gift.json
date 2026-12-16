@@ -1,0 +1,25 @@
+{
+  "name": "trojan_gift",
+  "layout": "band",
+  "music": {"track": "Troy", "start": 20, "db": -5, "fade_in": 0.05},
+  "shot_defaults": {"clip": "trojan_gift"},
+  "shots": [
+    {"in": "@gift-2.2", "out": "@cast Smite-0.3"},
+    {"in": "@cast Smite-0.3", "out": "@cast Smite+0.9", "hold": 0.8},
+    {"in": "@cast Smite+0.9", "out": "end", "transition": "flash", "punch": ["@cast Smite+1.3"]}
+  ],
+  "texts": [
+    {"text": "Rule one of the Trojan War: never kill the *horse*.", "style": "hook", "at": 0, "until": 2.4},
+    {"text": "It's a 0-attack horse. What could go wrong?", "style": "caption", "y": 430, "shot": 0, "at": 2.4, "until": "end"},
+    {"text": "...", "style": "big", "y": 580, "shot": 1, "at": 0.4, "until": "end"},
+    {"text": "The Greeks were *inside*.", "style": "caption", "y": 430, "shot": 2, "at": 0.6, "until": "end"},
+    {"text": "HECATOMB · free demo on Steam", "style": "small", "y": 700, "shot": 2, "at": "@burned-0.6", "until": "end"}
+  ],
+  "end": {"duration": 0},
+  "post": {
+    "title": "Never kill the horse #Shorts",
+    "caption": "Trojan Horse: On Death, summon three Peltasts. Ask Troy how that went. Hecatomb, a Greek-myth roguelike deckbuilder: free demo on Steam.",
+    "hashtags": ["trojanhorse", "greekmythology", "deckbuilder", "indiegame", "roguelike"],
+    "notes": "Loop: ends on a full enemy row; the first frame is the horse alone. Pinned: 'Beware of Greeks bearing gifts.'"
+  }
+}

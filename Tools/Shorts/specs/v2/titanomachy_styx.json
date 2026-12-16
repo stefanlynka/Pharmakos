@@ -1,0 +1,28 @@
+{
+  "name": "titanomachy_styx",
+  "layout": "band",
+  "music": {"track": "Hades", "start": 112, "db": -5, "fade_in": 0.05},
+  "shot_defaults": {"clip": "titanomachy_styx"},
+  "shots": [
+    {"in": "@cast Titanomachy-1.9", "out": "@war-0.6", "punch": ["@cast Titanomachy+1.2"],
+     "ramps": [{"from": "@cast Titanomachy+0.6", "to": "@war", "speed": 1.3}]},
+    {"in": "@cast RiverStyx-1.0", "out": "@cast RiverStyx-0.3", "hold": 0.8},
+    {"in": "@cast RiverStyx-0.3", "out": "@river-0.5", "hold": 1.8, "hold_dim": 0.12, "punch": ["@river-1.2"], "shake": [{"at": "@river-1.15", "length": 0.5, "amount": 14}]}
+  ],
+  "texts": [
+    {"text": "16 followers on the board. *One* spell.", "style": "hook", "at": 0, "until": 2.4},
+    {"text": "Titanomachy: the war of the gods. Everyone dies.", "style": "caption", "y": 430, "shot": 0, "at": 2.4, "until": "end"},
+    {"text": "16 died this turn. Now the *River Styx*:", "style": "caption", "y": 430, "shot": 1, "at": 0, "until": "end"},
+    {"text": "1 damage to *everyone* per death.", "style": "caption", "y": 430, "shot": 2, "at": 0, "until": "@river-1.0"},
+    {"text": "16", "style": "big", "y": 580, "shot": 2, "at": "@river-1.0", "until": "end"},
+    {"text": "They had 16 health.", "style": "caption", "y": 430, "shot": 2, "at": "@river-0.9", "until": "end"},
+    {"text": "HECATOMB · free demo on Steam", "style": "small", "y": 700, "shot": 2, "at": "@river-0.6", "until": "end"}
+  ],
+  "end": {"duration": 0},
+  "post": {
+    "title": "16 followers, one spell, then the River Styx #Shorts",
+    "caption": "Titanomachy destroys every follower. River Styx deals 1 damage to everyone for each one that died. I had 30 health. They had 16. Hecatomb: free demo on Steam.",
+    "hashtags": ["deckbuilder", "roguelike", "greekmythology", "combo", "indiegame"],
+    "notes": "Comment bait: 'Would you have cast it at 14 health?'"
+  }
+}

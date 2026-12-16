@@ -1,0 +1,29 @@
+{
+  // Iliad 18: Patroclus dies, Achilles returns to the war in a rage. Here you kill Patroclus yourself.
+  "name": "patroclus_rage",
+  "layout": "band",
+  "music": {"track": "Troy", "start": 20, "db": -5, "fade_in": 0.05},
+  "shot_defaults": {"clip": "patroclus_rage"},
+  "shots": [
+    {"in": "@start+0.6", "out": "@fallen+0.3", "punch": ["@cast PriceOfReprisal+0.6"],
+     "ramps": [{"from": "@start+0.6", "to": "@cast PriceOfReprisal-0.8", "speed": 1.5}]},
+    {"in": "@fallen+0.3", "out": "@one", "transition": "flash", "speed": 1.15, "punch": ["@attack Achilles+0.5"]},
+    {"in": "@one", "out": "@two", "speed": 1.35},
+    {"in": "@two", "out": "end", "speed": 1.15, "punch": ["@three-1.2"]}
+  ],
+  "texts": [
+    {"text": "In the Iliad, Achilles only fights after Patroclus dies.", "style": "hook", "at": 0, "until": 2.8},
+    {"text": "So I killed Patroclus.", "style": "caption", "y": 430, "shot": 0, "at": 2.8, "until": "end"},
+    {"text": "Achilles: *+2 attack*, three attacks a turn", "style": "caption", "y": 430, "shot": 1, "at": 0.0, "until": "end"},
+    {"text": "He takes no damage when he attacks", "style": "caption", "y": 430, "shot": 2, "at": 0.0, "until": "end"},
+    {"text": "Grief is a *weapon*.", "style": "caption", "y": 430, "shot": 3, "at": 0.3, "until": "end"},
+    {"text": "HECATOMB · free demo on Steam", "style": "small", "y": 700, "shot": 3, "at": "@three-0.4", "until": "end"}
+  ],
+  "end": {"duration": 0},
+  "post": {
+    "title": "Achilles won't fight until Patroclus dies #Shorts",
+    "caption": "So I sacrificed Patroclus myself. Hecatomb is a Greek-myth roguelike deckbuilder where the heroes fight the way their myths say they did. Free demo on Steam.",
+    "hashtags": ["iliad", "achilles", "greekmythology", "deckbuilder", "roguelike"],
+    "notes": "Pinned comment: 'Next: Paris and the heel?' (links to paris_heel)."
+  }
+}

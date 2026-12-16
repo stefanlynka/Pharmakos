@@ -1,0 +1,25 @@
+{
+  "name": "paris_heel",
+  "layout": "band",
+  "music": {"track": "Troy", "start": 44, "db": -5, "fade_in": 0.05},
+  "shot_defaults": {"clip": "paris_heel"},
+  "shots": [
+    {"in": "@start+0.5", "out": "@attack Paris-0.35", "hold": 0.9},
+    {"in": "@attack Paris-0.35", "out": "end", "punch": ["@attack Paris+0.55"],
+     "ramps": [{"from": "@attack Paris+0.2", "to": "@attack Paris+0.9", "speed": 0.55}]}
+  ],
+  "texts": [
+    {"text": "Achilles takes no damage when he attacks.", "style": "hook", "at": 0, "until": 2.4},
+    {"text": "Nobody said anything about *arrows*.", "style": "caption", "y": 430, "shot": 0, "at": 2.4, "until": "end"},
+    {"text": "Paris. From across the field.", "style": "caption", "y": 430, "shot": 1, "at": 0.3, "until": "@shot-0.3"},
+    {"text": "Every. Single. Time.", "style": "caption", "y": 430, "shot": 1, "at": "@shot-0.3", "until": "end"},
+    {"text": "HECATOMB · free demo on Steam", "style": "small", "y": 700, "shot": 1, "at": "@shot", "until": "end"}
+  ],
+  "end": {"duration": 0},
+  "post": {
+    "title": "Achilles is unstoppable. Paris has a bow. #Shorts",
+    "caption": "Achilles takes no damage while attacking. Archers hit from outside melee range. You know how this ends. Hecatomb, a Greek-myth roguelike deckbuilder: free demo on Steam.",
+    "hashtags": ["achilles", "iliad", "greekmythology", "deckbuilder", "indiegame"],
+    "notes": "Pairs with patroclus_rage: post the day after, pinned comment links back."
+  }
+}

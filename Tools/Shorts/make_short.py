@@ -4,6 +4,7 @@
     python Tools/Shorts/make_short.py SPEC --preview                          # half size, fast, for checking
     python Tools/Shorts/make_short.py --plan SPEC                             # the timeline, without rendering
     python Tools/Shorts/make_short.py --music TRACK [step]                    # a music track's loudness over time
+    python Tools/Shorts/make_short.py --beats TRACK [start] [end]             # tempo, beat times and strongest hits
     python Tools/Shorts/make_short.py --list                                  # every recording and its markers
     python Tools/Shorts/make_short.py --info RECORDING                        # a recording's length and markers
     python Tools/Shorts/make_short.py --sheet RECORDING [every] [start] [end] # contact sheet of a recording
@@ -65,6 +66,38 @@ STYLES = {
     "cta": dict(font="alegreya", size=64, y=1060, width=768, stroke=6, spacing=1.1),
     "small": dict(font="alegreya", size=48, y=1230, width=768, stroke=5, spacing=1.05),
 }
+SCRIM_HEIGHT = 520
+END_LOGO = {"card": (1000, 760), "overlay": (980, 700)}  # end card logo width and centre y, per style
+PORTRAIT = True
+
+# "format": "landscape" in a spec renders a 1920x1080 trailer instead: zoom 1 shows the whole 16:9 game frame,
+# text sits inside the 90% title-safe area, and "card" shots (black or still frames with a line of text) are allowed.
+LANDSCAPE = dict(
+    W=1920, H=1080,
+    SAFE=(96, 54, 1824, 1026),
+    SCRIM_HEIGHT=300,
+    END_LOGO={"card": (1150, 470), "overlay": (1100, 450)},
+    STYLES={
+        "title": dict(font="cinzel", size=96, y=540, width=1500, stroke=0, spacing=1.12, max_lines=3),
+        "hook": dict(font="cinzel", size=78, y=150, width=1500, stroke=7, spacing=1.08, max_lines=2),
+        "caption": dict(font="alegreya", size=58, y=930, width=1400, stroke=6, spacing=1.05, max_lines=2),
+        "label": dict(font="alegreya", size=48, y=960, width=1300, stroke=5, spacing=1.05),
+        "big": dict(font="cinzel", size=150, y=540, width=1600, stroke=10, spacing=1.0),
+        "cta": dict(font="alegreya", size=56, y=760, width=1400, stroke=5, spacing=1.1),
+        "small": dict(font="alegreya", size=40, y=980, width=1400, stroke=4, spacing=1.05),
+        "kicker": dict(font="alegreya", size=40, y=430, width=1400, stroke=0, spacing=1.05),
+    },
+)
+
+
+def apply_format(spec):
+    """Switch the module's frame size, safe area and text styles to the spec's format (call before any layout)."""
+    global W, H, SAFE, STYLES, SCRIM_HEIGHT, END_LOGO, PORTRAIT, _vignette
+    if spec.get("format", "portrait") == "landscape":
+        W, H, SAFE = LANDSCAPE["W"], LANDSCAPE["H"], LANDSCAPE["SAFE"]
+        STYLES, SCRIM_HEIGHT, END_LOGO = LANDSCAPE["STYLES"], LANDSCAPE["SCRIM_HEIGHT"], LANDSCAPE["END_LOGO"]
+        PORTRAIT = False
+        _vignette = None
 
 
 def ffmpeg():
@@ -213,6 +246,23 @@ class Shot:
     def __init__(self, spec, index, defaults):
         self.spec = {**defaults, **spec}
         self.index = index
+        if "card" in spec:
+            # A title card: no recording, `card` seconds of Kiln Black (texts go on it with "shot": N).
+            # "still": {"clip": REC, "at": t, "dim": 0.25, "blur": 6} shows a darkened frame behind it instead.
+            self.rec = None
+            self.speed, self.ramps = 1.0, []
+            n = max(1, int(round(float(spec["card"]) * FPS)))
+            self.source_times = np.zeros(n)
+            self.duration = n / FPS
+            self.t_in, self.t_out = 0.0, self.duration
+            self.zooms = np.ones(n)
+            self.focus = np.zeros((n, 2))
+            self.shake = np.zeros((n, 2))
+            self.still = None
+            if spec.get("still"):
+                st = spec["still"]
+                self.still = dict(st, rec=Recording(st["clip"]))
+            return
         self.rec = Recording(self.spec["clip"])
         r = self.rec
         self.t_in = r.resolve_time(self.spec.get("in", 0))
@@ -238,7 +288,9 @@ class Shot:
         if isinstance(value, (int, float)):
             return float(value)
         s = str(value).strip()
-        if s.startswith("@") or s.startswith("rec:"):
+        if s == "end":
+            return self.duration
+        if (s.startswith("@") or s.startswith("rec:")) and self.rec is not None:
             t = self.rec.resolve_time(s[4:] if s.startswith("rec:") else s)
             j = int(np.searchsorted(self.source_times, t))
             return min(j, len(self.source_times) - 1) / FPS
@@ -256,6 +308,10 @@ class Shot:
         while t < self.t_out - 1e-6:
             times.append(t)
             t += self.speed_at(t) / FPS
+        # "hold": seconds frozen on the shot's last frame (a "guess what happens" pause before the next shot pays it off).
+        self.hold_from = len(times)
+        if float(self.spec.get("hold", 0)) > 0 and times:
+            times += [times[-1]] * int(round(float(self.spec["hold"]) * FPS))
         return np.array(times)
 
     def _camera(self):
@@ -488,6 +544,8 @@ class Renderer:
 
     def place(self, shot, local):
         """The gameplay frame for one output frame, laid on the canvas by the shot's camera."""
+        if shot.rec is None:
+            return self.card_background(shot)
         rec = shot.rec
         t = shot.source_times[local]
         j = rec.frame_at(t)
@@ -545,6 +603,24 @@ class Renderer:
                 canvas.paste(region, (int(round(ox)), int(round(oy))))
         return canvas
 
+    def card_background(self, shot):
+        key = ("card", shot.index)
+        if key not in self.art:
+            st = shot.still
+            if not st:
+                self.art[key] = Image.new("RGB", (W, H), KILN)
+            else:
+                rec = st["rec"]
+                src = Image.open(rec.paths[rec.frame_at(rec.resolve_time(st.get("at", 0)))]).convert("RGB")
+                if rec.flipped:
+                    src = src.transpose(Image.FLIP_TOP_BOTTOM)
+                src = src.resize((W, H), Image.LANCZOS)
+                if st.get("blur", 6) > 0:
+                    src = src.filter(ImageFilter.GaussianBlur(float(st.get("blur", 6))))
+                dim = float(st.get("dim", 0.25))
+                self.art[key] = Image.eval(src, lambda v: int(v * dim))
+        return self.art[key].copy()
+
     def text_image(self, item, words):
         key = (item["text"], item.get("style", "caption"), words, tuple(item.get("colour", ())) or None)
         if key not in self.text_cache:
@@ -573,7 +649,7 @@ class Renderer:
             if item.get("scrim", item.get("style") == "hook"):
                 fade = min(1.0, (t - start) / 0.15 if not item.get("frame0") else 1.0, (end - t) / 0.12)
                 cy0 = item.get("y", STYLES.get(item.get("style", "caption"), STYLES["caption"])["y"])
-                self.scrim(canvas, cy0, 520, 0.55 * fade)
+                self.scrim(canvas, cy0, SCRIM_HEIGHT, 0.55 * fade)
             anim = item.get("anim", "pop")
             words = None
             if anim == "words":
@@ -619,15 +695,22 @@ class Renderer:
             canvas = Image.blend(canvas, small.resize((W, H), Image.BILINEAR), min(1.0, k * 1.2))
         dim = Image.new("RGBA", canvas.size, KILN + (int(255 * k * float(end.get("dim", 0.6 if style == "overlay" else 0.92))),))
         canvas.alpha_composite(dim)
-        art = self.brand("keyart.png" if style == "card" else "title.png")
-        width = 1000 if style == "card" else 980
+        if end.get("image") == "none":
+            # The picture already carries the logo (the menu altar): only the lines, from lines_y.
+            y = float(end.get("lines_y", H * 0.82))
+            return self.draw_end_lines(canvas, end, local, y)
+        art = self.brand(end.get("image") or ("keyart.png" if style == "card" else "title.png"))
+        width, default_y = END_LOGO["card" if style == "card" else "overlay"]
+        width = int(end.get("logo_width", width))
         a = art.resize((width, int(art.height * width / art.width)), Image.LANCZOS)
-        s = 0.94 + 0.06 * ease(local / 0.5)
+        s = 0.94 + 0.06 * ease(local / float(end.get("logo_grow", 0.5)))
         a = a.resize((int(a.width * s), int(a.height * s)), Image.LANCZOS)
         a.putalpha(a.getchannel("A").point(lambda v: int(v * k)))
-        cy = end.get("logo_y", 760 if style == "card" else 700)
+        cy = end.get("logo_y", default_y)
         canvas.alpha_composite(a, (int(W / 2 - a.width / 2), int(cy - a.height / 2)))
-        y = cy + a.height / 2 + 70
+        return self.draw_end_lines(canvas, end, local, cy + a.height / 2 + 70)
+
+    def draw_end_lines(self, canvas, end, local, y):
         for i, (line, st) in enumerate(end["_lines"]):
             appear = 0.25 + 0.18 * i
             if local < appear:
@@ -650,8 +733,21 @@ class Renderer:
         if trans == "flash" and start_frame < 5:
             flash = Image.new("RGBA", canvas.size, BONE + (int(255 * (1 - start_frame / 5) * 0.85),))
             canvas.alpha_composite(flash)
-        elif trans in ("fade", "black") and start_frame < 8:
-            canvas.alpha_composite(Image.new("RGBA", canvas.size, KILN + (int(255 * (1 - start_frame / 8)),)))
+        elif trans in ("fade", "black"):
+            span = max(1, int(round(float(shot.spec.get("fade_in", 8 / FPS)) * FPS)))
+            if start_frame < span:
+                canvas.alpha_composite(Image.new("RGBA", canvas.size, KILN + (int(255 * (1 - ease(start_frame / span))),)))
+        # "fade_out": seconds dipping to black at the shot's end (for a beat of darkness before a card or the logo).
+        fade_out = float(shot.spec.get("fade_out", 0))
+        if fade_out > 0:
+            left = (len(shot.source_times) - 1 - local) / FPS
+            if left < fade_out:
+                canvas.alpha_composite(Image.new("RGBA", canvas.size, KILN + (int(255 * ease(1 - left / fade_out)),)))
+        if shot.rec is not None and local >= getattr(shot, "hold_from", 1 << 30) and shot.spec.get("hold_dim", 0.35) > 0:
+            k = min(1.0, (local - shot.hold_from + 1) / 4) * float(shot.spec.get("hold_dim", 0.35))
+            grey = canvas.convert("L").convert("RGBA")
+            canvas = Image.blend(canvas, grey, k * 0.8)
+            canvas.alpha_composite(Image.new("RGBA", canvas.size, KILN + (int(255 * k * 0.6),)))
         if shot.spec.get("grade", True):
             canvas = vignette(canvas)
         self.draw_texts(canvas, t)
@@ -685,6 +781,7 @@ _worker = None
 
 def _init_worker(spec, scale):
     global _worker
+    apply_format(spec)
     timeline = Timeline(spec)
     _worker = Renderer(spec, layout(spec, timeline), scale)
 
@@ -741,7 +838,7 @@ def build_audio(spec, timeline, warnings):
     game = np.zeros((n, 2), np.float32)
     game_db = float(spec.get("game_audio_db", 0.0))
     for shot, start in zip(timeline.shots, timeline.starts):
-        if not shot.spec.get("audio", True):
+        if shot.rec is None or not shot.spec.get("audio", True):
             continue
         samples, _ = shot.rec.audio()
         if samples is None:
@@ -752,10 +849,21 @@ def build_audio(spec, timeline, warnings):
         # Map output time to recording time through the shot's frame times (speed and ramps included).
         frame_t = np.arange(len(shot.source_times)) / FPS
         src_t = np.interp(out_t, frame_t, shot.source_times, right=shot.source_times[-1] + shot.speed / FPS)
+        if 0 < shot.hold_from < len(shot.source_times):
+            hs = shot.hold_from / FPS  # during a freeze the recording's sound runs on (then fades), not one repeated sample
+            late = out_t >= hs
+            src_t[late] = shot.source_times[shot.hold_from - 1] + (out_t[late] - hs)
         pos = (src_t - shot.rec.audio_offset) * rate
         idx = np.arange(len(samples))
         seg = np.stack([np.interp(pos, idx, samples[:, c], left=0, right=0) for c in range(2)], axis=1)
         seg *= 10 ** ((game_db + float(shot.spec.get("audio_db", 0))) / 20)
+        if shot.hold_from < len(shot.source_times):
+            # A frozen frame has no sound of its own: let the game sound ring out over 0.25 s, then silence.
+            h = int(shot.hold_from / FPS * rate)
+            tail = min(len(seg) - h, int(0.25 * rate))
+            if tail > 0:
+                seg[h:h + tail] *= np.linspace(1, 0, tail)[:, None]
+            seg[h + max(tail, 0):] = 0
         fade = min(len(seg) // 2, int(0.012 * rate))  # no clicks at cuts
         ramp = np.linspace(0, 1, fade)[:, None]
         seg[:fade] *= ramp
@@ -767,11 +875,30 @@ def build_audio(spec, timeline, warnings):
     music = np.zeros_like(game)
     m = spec.get("music")
     if m:
-        path = m.get("file") or os.path.join(MUSIC_DIR, m["track"] + ".mp3")
-        track = read_wav(path)
-        a = int(float(m.get("start", 0)) * rate)
-        seg = track[a: a + n]
-        music[: len(seg)] = seg
+        # "music" is one track ({"track", "start"}) or an edit of several pieces laid end to end:
+        # "segments": [{"track", "start", "at": output seconds, "length", "xfade": seconds}] (later pieces crossfade in).
+        segments = m.get("segments") or [dict(m, at=0)]
+        cache = {}
+        for k, sg in enumerate(segments):
+            path = sg.get("file") or os.path.join(MUSIC_DIR, sg.get("track", m.get("track")) + ".mp3")
+            if path not in cache:
+                cache[path] = read_wav(path)
+            track = cache[path]
+            at = int(float(sg.get("at", 0)) * rate)
+            a = int(float(sg.get("start", 0)) * rate)
+            length = int(float(sg["length"]) * rate) if "length" in sg else n - at
+            piece = track[a: a + max(0, min(length, n - at))].copy()
+            xf = int(float(sg.get("xfade", 0.0 if k == 0 else 0.25)) * rate)
+            if xf > 0 and len(piece) > xf:
+                piece[:xf] *= np.linspace(0, 1, xf)[:, None]
+            nxt = segments[k + 1] if k + 1 < len(segments) else None
+            xo = int(float(sg.get("fade_out", 0)) * rate)
+            if nxt is not None:
+                xo = int(float(nxt.get("xfade", 0.25)) * rate)
+            if xo > 0:
+                if xo > 0 and len(piece) > xo:
+                    piece[-xo:] *= np.linspace(1, 0, xo)[:, None]
+            music[at: at + len(piece)] += piece
         # "db" is the music's average level relative to the game sound's (tracks differ by 15 dB, so a raw
         # gain would need retuning per track); "gain_db" instead applies a raw gain.
         def rms_db(x):
@@ -908,8 +1035,8 @@ def contact_sheet(frames_dir, count, out_path, every_frames, label_fps=FPS):
             thumbs.append((i, Image.open(p)))
     if not thumbs:
         return
-    tw, th = 216, 384
-    cols = 8
+    tw, th = (216, 384) if PORTRAIT else (384, 216)
+    cols = 8 if PORTRAIT else 6
     rows = (len(thumbs) + cols - 1) // cols
     sheet = Image.new("RGB", (cols * tw, rows * (th + 22)), (12, 10, 10))
     d = ImageDraw.Draw(sheet)
@@ -922,7 +1049,7 @@ def contact_sheet(frames_dir, count, out_path, every_frames, label_fps=FPS):
 
 def write_post(spec, folder, duration):
     post = spec.get("post", {})
-    lines = [f"# {spec['name']}", "", f"Length {duration:.1f} s, 1080x1920, {FPS} fps, {TARGET_LUFS} LUFS.", ""]
+    lines = [f"# {spec['name']}", "", f"Length {duration:.1f} s, {W}x{H}, {FPS} fps, {TARGET_LUFS} LUFS.", ""]
     if post:
         if post.get("title"):
             lines += ["## Title (YouTube Shorts)", "", post["title"], ""]
@@ -949,17 +1076,20 @@ def render(spec_path, preview=False, workers=None):
     t0 = time.time()
     ensure_assets()
     spec = load_spec(spec_path)
+    apply_format(spec)
     name = spec["name"]
     folder = os.path.join(OUT_ROOT, name)
     os.makedirs(folder, exist_ok=True)
     timeline = Timeline(spec)
     info = layout(spec, timeline)
     warnings = []
-    if timeline.duration > 59:
+    if PORTRAIT and timeline.duration > 59:
         warnings.append(f"{timeline.duration:.1f}s is over 59 s (Shorts with a Content ID claim over 60 s are blocked)")
     check_text_safety(spec, info, warnings)
     for shot in timeline.shots:
-        if shot.rec.width < 2000:
+        if shot.rec is None:
+            continue
+        if shot.rec.width < 2000 and (PORTRAIT or shot.zooms.max() > 1.15):
             warnings.append(f"{shot.rec.name} was recorded at {shot.rec.width}x{shot.rec.height}; record at 3840x2160 (GameViewSize.Set) for a sharp crop")
         up = shot.zooms.max() * H / shot.rec.height
         if up > 1.75:
@@ -1010,7 +1140,7 @@ def render(spec_path, preview=False, workers=None):
               f"rendered in {time.time() - t0:.0f}s",
               f"loudness: {loud.get('output_i', '?')} LUFS integrated, {loud.get('output_tp', '?')} dBTP, "
               f"LRA {loud.get('output_lra', '?')} (input {loud.get('input_i', '?')} LUFS)",
-              "shots: " + "; ".join(f"{s.rec.name} {s.t_in:.2f}-{s.t_out:.2f} ({s.duration:.1f}s at "
+              "shots: " + "; ".join(f"{s.rec.name if s.rec else 'card'} {s.t_in:.2f}-{s.t_out:.2f} ({s.duration:.1f}s at "
                                     f"{timeline.starts[i]:.1f}s)" for i, s in enumerate(timeline.shots))]
     report += ["warning: " + w for w in warnings]
     with open(os.path.join(folder, "render.txt"), "w", encoding="utf-8") as f:
@@ -1025,13 +1155,14 @@ def render(spec_path, preview=False, workers=None):
 def plan(spec_path):
     """The timeline a spec makes, without rendering: shots, texts and the end card in output seconds."""
     spec = load_spec(spec_path)
+    apply_format(spec)
     timeline = Timeline(spec)
     lay = layout(spec, timeline)
     warnings = []
     check_text_safety(spec, lay, warnings)
     print(f"{spec['name']}: {timeline.duration:.2f}s")
     for i, shot in enumerate(timeline.shots):
-        print(f"  {timeline.starts[i]:6.2f}-{timeline.starts[i] + shot.duration:6.2f}  shot {i}: {shot.rec.name} "
+        print(f"  {timeline.starts[i]:6.2f}-{timeline.starts[i] + shot.duration:6.2f}  shot {i}: {shot.rec.name if shot.rec else 'card'} "
               f"{shot.t_in:.2f}-{shot.t_out:.2f} x{shot.speed:g} zoom {shot.zooms.min():.2f}-{shot.zooms.max():.2f}")
     for item in lay["texts"]:
         print(f"  {item['at']:6.2f}-{item['until']:6.2f}  {item.get('style', 'caption')}: {item['text']}")
@@ -1055,6 +1186,43 @@ def music_map(track, step=2.0):
         peak = db if peak is None else max(peak, db)
     for t, db in rows:
         print(f"  {t:6.1f}s {db:6.1f} dB " + "#" * max(0, int((db - peak + 30) / 1.0)))
+
+
+def beats(track, start=0.0, end=None):
+    """Tempo and beat times of a music track (onset-flux autocorrelation), plus its strongest hits, for cutting on the beat."""
+    path = track if os.path.exists(track) else os.path.join(MUSIC_DIR, track + ".mp3")
+    a = read_wav(path).mean(axis=1)
+    rate, hop = 48000, 480  # 100 envelope frames a second
+    a = a[int(start * rate): int(end * rate) if end else None]
+    win = 2048
+    frames = (len(a) - win) // hop
+    if frames < 200:
+        raise SystemExit("too short")
+    idx = np.arange(win)[None, :] + hop * np.arange(frames)[:, None]
+    spec = np.abs(np.fft.rfft(a[idx] * np.hanning(win), axis=1))
+    spec = np.log1p(spec * 10)
+    flux = np.maximum(0, np.diff(spec, axis=0)).sum(axis=1)
+    flux = (flux - flux.mean()) / (flux.std() + 1e-9)
+    # Tempo: autocorrelation peak between 60 and 180 BPM.
+    ac = np.correlate(flux, flux, mode="full")[len(flux) - 1:]
+    lags = np.arange(len(ac))
+    lo, hi = int(100 * 60 / 180), int(100 * 60 / 60)
+    lag = lo + int(np.argmax(ac[lo:hi] * (1 - 0.15 * np.abs(np.log2(lags[lo:hi] / 50.0)))))
+    bpm = 6000.0 / lag
+    # Phase: the offset whose comb over the whole excerpt collects the most flux.
+    scores = [flux[o::lag].sum() for o in range(lag)]
+    phase = int(np.argmax(scores))
+    beat_frames = np.arange(phase, len(flux), lag)
+    print(f"{os.path.basename(path)} {start:.1f}-{(end or len(a) / rate + start):.1f}s: ~{bpm:.1f} BPM (beat {lag / 100:.2f}s)")
+    strong = sorted(range(len(flux)), key=lambda i: -flux[i])
+    picked = []
+    for i in strong:
+        if all(abs(i - j) > 40 for j in picked):
+            picked.append(i)
+        if len(picked) >= 16:
+            break
+    print("  beats: " + " ".join(f"{start + (b + 1) * hop / rate:.2f}" for b in beat_frames))
+    print("  strongest hits: " + " ".join(f"{start + (i + 1) * hop / rate:.2f}" for i in sorted(picked)))
 
 
 def recordings():
@@ -1116,6 +1284,9 @@ def main(argv):
         return
     if argv[0] == "--music":
         music_map(argv[1], *(float(a) for a in argv[2:]))
+        return
+    if argv[0] == "--beats":
+        beats(argv[1], *(float(a) for a in argv[2:]))
         return
     if argv[0] == "--list":
         recordings()

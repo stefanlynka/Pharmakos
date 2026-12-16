@@ -1,0 +1,28 @@
+# Never kill the horse: Smite the enemy's Trojan Horse and three Peltasts pour out onto their row.
+chamber
+board Troy
+portrait Troy
+rituals AphroditeMinor AphroditeMajor
+offerings 6
+row human Hoplite, Achilles, Hoplite
+row ai Hoplite, TrojanHorse, Hoplite
+hand human Smite, Lightning
+load
+ui nobuttons
+music off
+teleport pt:0.62,0.72
+record trojan_gift
+wait 0.8
+mark start
+hover ai:TrojanHorse 0.7
+wait 0.9
+mark gift
+cast Smite ai:TrojanHorse away
+mark burned
+wait 0.6
+wait 1.0
+move pt:0.74,0.62 0.6
+wait 0.6
+stop
+music on
+ui all

@@ -1,0 +1,31 @@
+{
+  // Myth-to-mechanic: Icarus' attack equals his missing health. Hurt him on purpose, then let him fall.
+  "name": "icarus_burns",
+  "layout": "band",
+  "music": {"track": "SeasideCliffs", "start": 184, "db": -5, "fade_in": 0.05},
+  "shot_defaults": {"clip": "icarus_burns"},
+  "shots": [
+    {"in": "@zero-0.6", "out": "@burned+0.7", "punch": ["@cast Smite+0.55"]},
+    {"in": "@attack Icarus-0.3", "out": "@traded", "transition": "flash", "punch": ["@attack Icarus+0.45"]},
+    {"in": "@cast HarpeOfPerseus-0.2", "out": "@frenzy-0.3", "speed": 1.3},
+    {"in": "@fall-2.8", "out": "end", "transition": "flash",
+     "ramps": [{"from": "@fall-2.2", "to": "@fall-1.3", "speed": 0.6}], "punch": ["@fall-1.9"]}
+  ],
+  "texts": [
+    {"text": "The closer Icarus gets to the *sun*, the harder he hits.", "style": "hook", "at": 0, "until": 2.6},
+    {"text": "So I burn him myself.", "style": "caption", "y": 430, "shot": 0, "at": 2.6, "until": "@burned-1.0"},
+    {"text": "*3* attack", "style": "big", "y": 580, "shot": 0, "at": "@burned-1.0", "until": "end", "anim": "pop"},
+    {"text": "Every wound makes him *stronger*", "style": "caption", "y": 430, "shot": 1, "at": 0.1, "until": "end"},
+    {"text": "1 health left. *7* attack.", "style": "caption", "y": 430, "shot": 2, "at": 0.1, "until": "end"},
+    {"text": "One last flight.", "style": "caption", "y": 430, "shot": 3, "at": 0.2, "until": "@fall-0.3"},
+    {"text": "He took the *Minotaur* with him.", "style": "caption", "y": 430, "shot": 3, "at": "@fall-0.3", "until": "end"},
+    {"text": "HECATOMB · free demo on Steam", "style": "small", "y": 700, "shot": 3, "at": "@fall+0.2", "until": "end"}
+  ],
+  "end": {"duration": 0},
+  "post": {
+    "title": "Icarus hits harder the closer he gets to the sun #Shorts",
+    "caption": "In Hecatomb, Icarus' attack equals his missing health. So you hurt him yourself, then send him in. Greek-myth roguelike deckbuilder, free demo on Steam.",
+    "hashtags": ["greekmythology", "icarus", "deckbuilder", "roguelike", "indiegame"],
+    "notes": "Pinned comment: 'Which myth should I turn into a card next?'"
+  }
+}

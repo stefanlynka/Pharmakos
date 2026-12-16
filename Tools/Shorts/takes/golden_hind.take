@@ -1,0 +1,29 @@
+# Golden Hind with two Blessings: one attack damages every enemy follower and the enemy player for 5.
+chamber
+board Hunt
+portrait Hunt
+rituals HadesMinor AresMajor
+offerings 6
+row human GoldenHind
+row ai Boar, Prey1, Hippeis, Prey2
+hand human Blessing, Blessing
+load
+ui nobuttons
+music off
+teleport pt:0.62,0.72
+record golden_hind
+wait 0.8
+mark start
+cast Blessing human:GoldenHind away
+cast Blessing human:GoldenHind away
+mark blessed
+wait 0.3
+attack GoldenHind ai:Hippeis away
+mark hunt
+wait 0.8
+wait 1.0
+move pt:0.74,0.62 0.6
+wait 0.6
+stop
+music on
+ui all
