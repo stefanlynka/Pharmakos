@@ -11,14 +11,14 @@
   "texts": [
     {"text": "Medusa turns them to stone. Poseidon drowns the *statues*.", "style": "hook", "at": 0, "until": 2.8},
     {"text": "Stone has *0* attack", "style": "caption", "y": 430, "shot": 1, "at": 0.0, "until": "end"},
-    {"text": "Poseidon: destroy the weakest on the board", "style": "caption", "y": 430, "shot": 2, "at": 0.0, "until": "@drowned-0.6"},
+    {"text": "Poseidon: destroy everything with the *least attack*", "style": "caption", "y": 430, "shot": 2, "at": 0.0, "until": "@drowned-0.6"},
     {"text": "Sunk.", "style": "big", "y": 580, "shot": 2, "at": "@drowned-0.6", "until": "end"},
     {"text": "HECATOMB · free demo on Steam", "style": "small", "y": 700, "shot": 2, "at": "@drowned", "until": "end"}
   ],
   "end": {"duration": 0},
   "post": {
     "title": "Medusa + Poseidon is a combo #Shorts",
-    "caption": "The Gorgon turns weaker enemies to stone (0 attack). Poseidon's ritual destroys the weakest followers. Medusa would know: Poseidon was always trouble. Hecatomb: free demo on Steam.",
+    "caption": "The Gorgon turns weaker enemies to stone (0 attack). Poseidon's ritual destroys every follower with the least attack, on both sides. Medusa would know: Poseidon was always trouble. Hecatomb: free demo on Steam.",
     "hashtags": ["medusa", "poseidon", "greekmythology", "deckbuilder", "combo"],
     "notes": "Myth note for comments: Medusa became a Gorgon after Poseidon (Ovid, Metamorphoses 4)."
   }
