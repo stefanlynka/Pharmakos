@@ -470,7 +470,7 @@ public static class DuelSim
                     record.RitualSpend += ritualCost;
                     record.Rituals.Add(ritualName);
                 }
-                if (cardName != null && cardName != nameof(TwistOfFate) && cardName != nameof(TheStormGathers))
+                if (cardName != null && cardName != nameof(TwistOfFate))
                 {
                     record.CardsPlayed++;
                     if (cardsPlayed != null)

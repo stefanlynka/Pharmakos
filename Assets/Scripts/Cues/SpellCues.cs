@@ -69,7 +69,6 @@ public static class SpellCues
 
             // The gods favour the foe
             { nameof(TwistOfFate), new SpellCueDef("CastFate") { Vfx = (spell, target) => new TwistOfFateVfx() } },
-            { nameof(TheStormGathers), new SpellCueDef("CastFate") { Vfx = (spell, target) => new TwistOfFateVfx() } },
         };
         return cues;
     }

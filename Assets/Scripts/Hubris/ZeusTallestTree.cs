@@ -4,8 +4,8 @@ using UnityEngine;
 /// <summary>
 /// Zeus's god rule, the Tallest Tree (Docs/Design/HubrisContent.md, Z0): at the start of his turn his bolts strike the
 /// opposing followers with the most attack (ties: the rightmost), one bolt each; a bolt with no follower left strikes
-/// the opposing player. He starts with one bolt and his storm gathers every second turn (The Storm Gathers, his Twist
-/// of Fate, grants a <see cref="GatheringStormTrinket"/>: one more bolt each).
+/// the opposing player. He starts with one bolt and his storm gathers every second turn (his Twist of Fate grants a
+/// <see cref="GatheringStormTrinket"/>: one more bolt each).
 /// HubrisGods.Dress puts it on the god. The storm clouds that mark the targets are view-only (ZeusStormMarker).
 /// </summary>
 public class TallestTreeEffectDef : StaticPlayerEffect
@@ -146,7 +146,7 @@ public class TallestTreeStrikeAction : GameAction
 }
 
 /// <summary>
-/// Gathering Storm: Zeus's only Twist of Fate buff (HubrisGods), granted by The Storm Gathers every second turn of his.
+/// Gathering Storm: Zeus's only Twist of Fate buff (HubrisGods), granted by Twist of Fate every second turn of his.
 /// Each one adds a bolt to the Tallest Tree (TallestTreeEffectDef.Bolts counts them), so it holds no state of its own.
 /// God-only: excluded from the Library (LibrarySettings).
 /// </summary>

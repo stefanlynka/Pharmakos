@@ -55,19 +55,6 @@ public static class ZeusTargeting
     }
 }
 
-// Zeus's Twist of Fate (every second turn of his; AIPlayer makes it through HubrisGods.MakeTwistCard): it grants his
-// one Twist of Fate buff, the Gathering Storm, so the Tallest Tree strikes one more follower.
-public class TheStormGathers : TwistOfFate, IPlaceholderArt
-{
-    public string PlaceholderArt => "TwistOfFate";
-
-    public TheStormGathers() : base()
-    {
-        OverrideName = "The Storm Gathers";
-        Text = "Zeus's storm grows: the Tallest Tree strikes one more Follower";
-    }
-}
-
 // Archer, Sprint
 public class EagleOfZeus : Follower, IPlaceholderArt
 {
@@ -99,38 +86,6 @@ public class EagleOfZeus : Follower, IPlaceholderArt
         base.SetupInnateEffects();
         InnateEffects.Add(new StaticEffectDef(EffectTarget.Self, StaticEffect.RangedAttacker));
         InnateEffects.Add(new StaticEffectDef(EffectTarget.Self, StaticEffect.Sprint));
-    }
-}
-
-// Taunt
-public class Kouretes : Follower, IPlaceholderArt
-{
-    public string PlaceholderArt => "Thureophoros";
-
-    public Kouretes() : base()
-    {
-        Costs = new Dictionary<OfferingType, int>()
-        {
-            { OfferingType.Gold, 1},
-            { OfferingType.Blood, 0},
-            { OfferingType.Bone, 0},
-            { OfferingType.Crop, 0},
-            { OfferingType.Scroll, 0},
-        };
-
-        Type = FollowerType.Mortal;
-        SetBaseStats(1, 3);
-        Text = "Taunt";
-        Icon = IconType.Target;
-        inherentValue = 1;
-
-        SetupInnateEffects();
-    }
-
-    public override void SetupInnateEffects()
-    {
-        base.SetupInnateEffects();
-        InnateEffects.Add(new StaticEffectDef(EffectTarget.Self, StaticEffect.Taunt));
     }
 }
 
@@ -308,40 +263,6 @@ public class StrikeTallestInstance : TriggeredFollowerEffectInstance
     }
 }
 
-// Low Vision. Adjacent Followers have +1 Shield
-public class Arges : Follower, IPlaceholderArt
-{
-    public string PlaceholderArt => "Cyclops";
-
-    public Arges() : base()
-    {
-        Costs = new Dictionary<OfferingType, int>()
-        {
-            { OfferingType.Gold, 3},
-            { OfferingType.Blood, 0},
-            { OfferingType.Bone, 0},
-            { OfferingType.Crop, 0},
-            { OfferingType.Scroll, 0},
-        };
-
-        Type = FollowerType.Monster;
-        SetBaseStats(2, 6);
-        Text = "Low Vision\nAdjacent Followers have +1 Shield";
-        Icon = IconType.Shield;
-        AffectsAdjacent = true;
-        inherentValue = 4;
-
-        SetupInnateEffects();
-    }
-
-    public override void SetupInnateEffects()
-    {
-        base.SetupInnateEffects();
-        InnateEffects.Add(new StaticEffectDef(EffectTarget.Self, StaticEffect.LowVision));
-        InnateEffects.Add(new StaticEffectDef(EffectTarget.AdjacentAllies, StaticEffect.Shield));
-    }
-}
-
 // Sprint. On Death: summon an Eagle of Zeus
 public class WhiteBull : Follower, IPlaceholderArt
 {
@@ -435,44 +356,6 @@ public class Thunderclap : Spell, IPlaceholderArt
         base.Play(target);
         foreach (Follower follower in Struck())
             Owner.GameState.ActionHandler.AddAction(new DealDamageAction(Owner, follower, damage));
-    }
-}
-
-// Give one of your Followers +2 Shield
-public class AmaltheasAegis : Spell, IPlaceholderArt
-{
-    const int shields = 2;
-    public string PlaceholderArt => "ShieldOfAjax";
-
-    public AmaltheasAegis()
-    {
-        Costs = new Dictionary<OfferingType, int>()
-        {
-            { OfferingType.Gold, 1},
-            { OfferingType.Blood, 0},
-            { OfferingType.Bone, 0},
-            { OfferingType.Crop, 0},
-            { OfferingType.Scroll, 0},
-        };
-
-        OverrideName = "Amalthea's Aegis";
-        Text = "Give one of your Followers +2 Shield";
-        HasTargets = true;
-    }
-
-    public override List<ITarget> GetTargets()
-    {
-        return new List<ITarget>(Owner.BattleRow.Followers);
-    }
-
-    public override void Play(ITarget target)
-    {
-        base.Play(target);
-        if (target is Follower)
-        {
-            for (int i = 0; i < shields; i++)
-                Owner.GameState.ActionHandler.AddAction(new GiveFollowerStaticEffectAction(target, StaticEffect.Shield));
-        }
     }
 }
 

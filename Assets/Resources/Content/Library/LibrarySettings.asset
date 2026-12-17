@@ -15,17 +15,13 @@ MonoBehaviour:
   ExcludedCards:
   - DevKill
   - EagleOfZeus
-  - Kouretes
   - Ganymede
   - Nike
   - Brontes
   - Steropes
-  - Arges
   - WhiteBull
   - Thunderclap
-  - AmaltheasAegis
   - Thunderbolt
-  - TheStormGathers
   EnemyCards:
   - Contraption
   - WallOfTroy

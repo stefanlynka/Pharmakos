@@ -161,7 +161,7 @@ public class GodArrivesAction : GameAction
             follower.PlayedThisTurn = false;
         }
 
-        // A god with an opening hand (Zeus: two Lightning) comes down holding it instead of drawing.
+        // A god with an opening hand (Zeus: one Lightning) comes down holding it instead of drawing.
         List<Card> openingHand = HubrisGods.OpeningHand(god);
         if (openingHand.Count == 0)
             enemy.DrawHand();

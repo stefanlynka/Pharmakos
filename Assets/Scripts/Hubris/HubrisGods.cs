@@ -25,14 +25,15 @@ public static class HubrisGods
     }
 
     // Card class names (CardList, ZeusCards). "Name*3" is three copies. Zeus's is his designed deck
-    // (Docs/Design/HubrisContent.md Z2, 16 cards); the others are still placeholders.
+    // (Docs/Design/HubrisContent.md Z2, 16 cards; existing cards wherever one does the job); the others are still
+    // placeholders.
     static readonly Dictionary<string, GodDef> gods = new Dictionary<string, GodDef>
     {
         ["Zeus"] = new GodDef
         {
-            Deck = new[] { "EagleOfZeus*3", "Kouretes*3", "Ganymede", "Brontes", "Steropes", "Arges", "WhiteBull", "Thunderclap*2", "AmaltheasAegis*2", "Lightning" },
+            Deck = new[] { "EagleOfZeus*3", "Thureophoros*3", "Ganymede", "Brontes", "Steropes", "Phalangite", "WhiteBull", "Thunderclap*2", "ShieldOfAjax*2", "Lightning" },
             Entering = new[] { "EagleOfZeus", "Nike", "EagleOfZeus" },
-            OpeningHand = new[] { "Lightning*2" },
+            OpeningHand = new[] { "Lightning" },
             TwistBuffs = new Func<Trinket>[] { () => new GatheringStormTrinket() },
             TwistInterval = 2,
         },
@@ -214,19 +215,6 @@ public static class HubrisGods
             foreach (Func<Trinket> make in def.TwistBuffs)
                 buffs.Add(make());
         return buffs;
-    }
-
-    /// <summary>
-    /// AIPlayer.StartTurn: the Twist of Fate card for this player. A god whose buffs include the Gathering Storm gets
-    /// Zeus's own, The Storm Gathers; everyone else the usual card. Pure model code (runs in AI simulation).
-    /// </summary>
-    public static TwistOfFate MakeTwistCard(Player player)
-    {
-        if (player != null)
-            foreach (Trinket buff in player.TwistOfFateBuffs)
-                if (buff is GatheringStormTrinket)
-                    return new TheStormGathers();
-        return new TwistOfFate();
     }
 
     /// <summary>A god's ritual by class name ("ZeusMajor"), or null if it has none.</summary>

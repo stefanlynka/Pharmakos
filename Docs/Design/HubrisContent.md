@@ -92,25 +92,27 @@ god's hands: his deck makes all four offerings, so he casts them.
 ### Z2. His deck (16 cards)
 
 God-only cards unless marked. All of them want to be played now, because the AI plays everything it can (Audit §8,
-rule 5); only Arges cares about position.
+rule 5); only Phalangite cares about position.
 
 | ID | Card | Type | Gold | Atk/HP | Text | Copies |
 |---|---|---|---|---|---|---|
 | Z2a | Eagle of Zeus | Beast | 2 | 2/2 | Archer. Sprint | 3 |
-| Z2b | Kouretes | Mortal | 1 | 1/3 | Taunt *(they clashed their shields so Cronus wouldn't hear the infant Zeus)* | 2 |
+| Z2b | Thureophoros *(existing; was Kouretes, a 1/3 Taunt)* | Mortal | 1 | 1/4 | Taunt | 3 |
 | Z2c | Ganymede | Mortal | 1 | 1/2 | At the start of your turn, gain 3 life *(Blood for Zeus)* | 1 |
 | Z2d | Nike | Divine | 2 | 2/3 | Your other followers have +1 attack | 1 |
 | Z2e | Brontes | Monster | 3 | 3/5 | Low Vision. At the end of your turn, add a Thunderbolt to your hand | 1 |
 | Z2f | Steropes | Monster | 3 | 3/5 | Low Vision. When you cast a spell, deal 1 damage to your opponent's follower with the highest attack | 1 |
-| Z2g | Arges | Monster | 3 | 2/6 | Low Vision. Adjacent followers have +1 Shield | 1 |
+| Z2g | Phalangite *(existing; was Arges, a 2/6 Cyclops with the same text)* | Mortal | 2 | 2/3 | Adjacent followers have +1 Shield | 1 |
 | Z2h | The White Bull | Beast | 3 | 4/4 | Sprint. On Death: summon an Eagle of Zeus *(Zeus in disguise; Europa)* | 1 |
 | Z2i | Thunderclap | Spell | 1 | | Deal 2 damage to each enemy follower with 3 or more attack | 2 |
-| Z2j | Amalthea's Aegis | Spell | 1 | | Give a follower +2 Shield | 2 |
+| Z2j | Shield of Ajax *(existing; was Amalthea's Aegis, +2 Shield)* | Spell | 1 | | Give a Follower +2 Health and Taunt | 2 |
 | Z2k | Lightning *(existing)* | Spell | 2 | | Deal 2 damage to all enemies | 1 |
 | Z2l | Thunderbolt *(token from Brontes)* | Spell | 0 | | Deal 4 damage to your opponent's follower with the highest attack (or to them, if they have none) | |
 
-- **The three Cyclopes forged Zeus's thunderbolt** (Brontes "Thunder", Steropes "Lightning", Arges "Bright"). In the
-  fight they're a target-priority puzzle: Brontes makes bolts, Steropes aims more at your tallest, Arges shields them.
+- **Existing cards wherever one does the job** (Stefan, 17 Dec: there's a lot of new content to add, so be economical).
+  Kouretes, Arges and Amalthea's Aegis were near-copies of Thureophoros, Phalangite and Shield of Ajax and became them.
+- **Two of the Cyclopes forged Zeus's thunderbolt** (Brontes "Thunder", Steropes "Lightning"). In the fight they're a
+  target-priority puzzle: Brontes makes bolts, Steropes aims more at your tallest.
 - **Zeus Minor copying Brontes** gives him a second forge. That's the moment the player sees their own ritual used
   against them.
 - **Tune it with DuelSim** against the archetype decks, starting from a typical post-Hecatomb board. The limit is pillar
@@ -126,7 +128,7 @@ pitch above, each is a prototype choice for Stefan to keep or change:
   "rightmost" can be read off the board.
 - **Nike gives "Start of your turn: your other followers gain +1 attack"**, not a standing aura (the engine has no
   attack aura yet, and a threat that grows each turn gives the player a clear "kill Nike first" target).
-- **Nike only comes with him, not in his deck too** (a third Kouretes takes the deck slot). With two Nikes, his Eagles
+- **Nike only comes with him, not in his deck too** (a third Thureophoros takes the deck slot). With two Nikes, his Eagles
   were at 5–6 attack by his third turn in the editor test, and the board was gone.
 - **Placeholder paintings** are borrowed from existing cards (Stymphalian Bird for the Eagle, Cyclops for the three
   Cyclopes, Atalanta for Nike, Minotaur for the Bull...): no new art while prototyping.
@@ -171,14 +173,16 @@ first turn after a crossing a puzzle. It just can't be his only answer.
 
 ### Second pass (17 Dec): the gathering storm (Stefan's changes)
 
-- **His storm gathers**, Twist of Fate style: every second turn of his he plays **The Storm Gathers** (his own Twist of
-  Fate card), which grants a **Gathering Storm** buff: the Tallest Tree throws one more bolt. Bolts strike different
+- **His storm gathers**, Twist of Fate style: every second turn of his he gets the usual **Twist of Fate** card, and
+  his only Twist of Fate buff is **Gathering Storm**: the Tallest Tree throws one more bolt. (A card of his own, The
+  Storm Gathers, was tried and dropped: be economical for now.) Bolts strike different
   followers, most attack first; a bolt with no follower left strikes the player (all such bolts land together). So
   it's 1 bolt on his turns 1–2, 2 on turns 3–4, 3 on 5–6...
 - **One cloud per bolt**, and no cloud until he has arrived (during the Ire it read as a mystery). His first bolt
   comes from his portrait as he arrives; from then on the clouds gather on your turn over each target.
-- **He comes down with Eagle, Nike, Eagle and two Lightning in hand**, which he casts on his first turn (2 damage to
-  every enemy, twice).
+- **He comes down with Eagle, Nike, Eagle and one Lightning in hand**, which he casts on his first turn (2 damage to
+  every enemy). The sims below had two; Stefan cut it to one so the turn after a Hecatomb doesn't feel like a
+  punishment.
 
 **DuelSim** (`Claude/Design/Sim/09_zeus_storm`, `10_zeus_nostorm`; same six decks, seed and fight counts as `07_zeus`,
 player win rates; 10 fights each, so a gap under ~25 points may be noise):
@@ -201,16 +205,9 @@ player win rates; 10 fights each, so a gap under ~25 points may be noise):
 - **Limits are as before:** both sides start fresh with the player first; in a run he lands on the board the player
   just built and acts first.
 
-**Open choices for Stefan:**
-1. **Gather sooner** (his first Storm Gathers on his turn 1, so 2 bolts from turn 2). The simplest way to reach the
-   three-turn decks, if they should be reached.
-2. **Prayers feed the storm** (each ritual you use in his fight adds 1 to the next bolt's damage, or a bolt every N
-   uses). Aims at Sacrifice and Engine directly and keeps the Hubris theme inside the fight.
-3. **Keep the two Lightnings?** They answer wide boards well, but they land right after the player's best turn: a
-   4-damage wipe plus a bolt can feel like punishment for the Hecatomb. Worth judging in play; one Lightning plus a
-   follower is the softer version.
-4. **Steropes fires on The Storm Gathers** (it's a spell), 1 damage extra every second turn. Harmless; say if it
-  should only count cards from his hand.
+**Stefan's answers (17 Dec):** one Lightning; keep the three-follower board and the Twist of Fate timing; the plain
+Twist of Fate card; Steropes firing on it is fine. No more sims for moment-to-moment changes: only when he asks for a
+balance test.
 
 ### Z3. Other gods' rules (for later, one line each)
 
