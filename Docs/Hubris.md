@@ -117,7 +117,9 @@ These are the rules every later decision answers to.
   fight of the run.
 - Both are trinkets. **Proposed:** a wrath can be given in tribute at a temple to be rid of it (ties the Hecatomb to the
   Tribute system).
-- Content is the developer's: a pool of blessings per ritual god, one wrath per rival, four multipliers.
+- Content is the developer's: a pool of blessings per ritual god, one wrath per rival, four multipliers. A first pass
+  at all of it (Zeus's fight, blessings, favours, wraths as Tartarus curses, new cards) is pitched in
+  [Design/HubrisContent.md](Design/HubrisContent.md).
 
 ### Sated gods (Decided)
 - After a Hecatomb, the fed god is **sated**: its rituals no longer count toward the line for the rest of the run. The

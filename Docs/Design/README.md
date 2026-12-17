@@ -9,6 +9,7 @@ decision is made, log it below and fix the page it changes.
 | [Audit.md](Audit.md) | The design audit (Dec 2026): what makes the game work, the economy, every content type's roles, enemies and the difficulty curve, the AI, gaps, issues, and pitches for the content still to come. Start here. |
 | [Catalogue.md](Catalogue.md) | Every follower, spell, ritual, trinket and enemy deck, with where players get it and who uses it. Generated from the code; regenerate after content changes. |
 | [../Hubris.md](../Hubris.md) | The Hubris spec (the hook): the line, the Hecatomb, the Ire, god fights. |
+| [HubrisContent.md](HubrisContent.md) | Content pitch for a run with Hubris (Dec 2026): Zeus's god fight, favours, blessings for every ritual god, Tartarus curses, and the cards, rituals and trinkets that let every offering reach the line. Every item has an ID to answer by. |
 | [../StyleGuide.md](../StyleGuide.md) | Visual rules (not design, but every content pitch has to fit it). |
 
 ## How we write these
