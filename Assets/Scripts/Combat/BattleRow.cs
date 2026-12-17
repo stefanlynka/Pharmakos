@@ -198,40 +198,22 @@ public class BattleRow
         return false;
     }
 
+    // Archers shoot over the front line: Taunt doesn't restrict them.
     public List<ITarget> GetTargetsInRangeOfRangedAttack(float attackerPosition)
     {
-        bool foundTargetWithTaunt = false;
         List<ITarget> targets = new List<ITarget>();
 
         float currentPosition = -0.5f * (Followers.Count - 1);
         for (int i = 0; i < Followers.Count; i++)
         {
             if (Mathf.Abs(attackerPosition - currentPosition) > 1)
-            {
                 targets.Add(Followers[i]);
-                if (Followers[i].HasStaticEffect(StaticEffect.Taunt)) foundTargetWithTaunt = true;
-            }
 
             currentPosition++;
         }
 
         // Ranged attackers can always attack the player
         targets.Add(Owner);
-
-        if (foundTargetWithTaunt)
-        {
-            for (int i = targets.Count - 1; i >= 0; i--)
-            {
-                Follower followerTarget = targets[i] as Follower;
-                if (followerTarget == null)
-                {
-                    targets.RemoveAt(i);
-                    continue;
-                }
-
-                if (!followerTarget.HasStaticEffect(StaticEffect.Taunt)) targets.RemoveAt(i);
-            }
-        }
 
         return targets;
     }

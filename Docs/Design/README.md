@@ -58,6 +58,7 @@ Newest first. One line per decision: date, what, who, where it's written.
 
 | Date | Decision | By | Page |
 |---|---|---|---|
+| 2026-12-17 | Archers ignore Taunt: they can shoot any enemy out of melee reach (and the face), Taunt or not. The Archer reminder says so. | Stefan | [Audit.md](Audit.md) §1 |
 | 2026-12-17 | No generated art, audio or models (or anything that costs money) while content is a prototype; placeholders borrow existing art. | Stefan | [HubrisContent.md](HubrisContent.md) §2 |
 | 2026-12-17 | Prototype Zeus's god fight (Z0–Z2) first. Built and simulated; the sim says he needs a rule aimed at engines (options in §2). | Stefan | [HubrisContent.md](HubrisContent.md) §2 |
 | 2026-12-17 | Health is capped at the fight's starting health (shown as current/max on the portrait), so only real health changes make Blood. Built. | Stefan | [Audit.md](Audit.md) §1 |

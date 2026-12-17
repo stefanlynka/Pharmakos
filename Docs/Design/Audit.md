@@ -52,8 +52,8 @@ The numbers here are the shipping (Blitz) rules.
   (Ares Major, Hades Major, Athena Major...) stack when used again.
 - **The row is a geometry puzzle.** Both rows are centred; a follower reaches enemy followers within one step of it, and
   reaches the enemy's face only when the enemy row is too narrow to fill its reach. So **width buys face access**: going
-  wider than the enemy (Crop) is what opens the face (Blood). Taunt closes it, Archers ignore it (they hit anything out
-  of melee reach, always the face, and take no damage). 23 of the 67 player followers (34%) care about neighbours or
+  wider than the enemy (Crop) is what opens the face (Blood). Taunt closes it, Archers ignore both (they hit anything out
+  of melee reach, Taunt or not, always the face, and take no damage). 23 of the 67 player followers (34%) care about neighbours or
   position: Chariot, Phalangite, Maenad, Oracle, Charon, Calchas, Medea, Melpomene, Cassandra, Sphinx, Minotaur,
   Pytho...
 - **Life is a currency.** Health resets each fight; heartstrings are both your lives and the shop's money. Blood counts
