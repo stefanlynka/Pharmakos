@@ -1,0 +1,285 @@
+# The Hecatomb
+
+Design spec for Hecatomb's signature mechanic (working name before: Hubris). Started 17 Dec 2026.
+Each item is marked **Decided** (Stefan said so), **Proposed** (an agent's suggestion, not yet agreed) or **Open**.
+The prototype in the test chamber (see the end) builds the Decided parts and the Proposed parts it needs to be playable.
+
+## The hook
+
+> **Feed one god too much, and another will come for you.**
+> Reddit / Shorts register: *Combo hard enough, and a god comes down to stop you.*
+
+Store short description draft (217 of 300 characters):
+*Chain followers, spells and rituals into one enormous offering. Feed one god too much and a jealous rival comes down
+to stop you. Drive it off, and the god you fed lifts you higher. A Greek-myth roguelike deckbuilder.*
+
+Why it works: in most deckbuilders, power beyond what the fight needs is wasted. A Hecatomb turns that excess into
+content. It is built on the part of Hecatomb that is already the most fun, sequencing a turn so the ball keeps rolling
+(ritual → gold → cards → offerings → ritual), and gives that chain a ceiling worth breaking through. It shows in one
+shot, it is a decision (cross the line now or not), and it is ours: a hecatomb was a sacrifice so large it drew a god's
+attention, so the game's title becomes its biggest moment.
+
+## Pillars
+
+These are the rules every later decision answers to.
+
+1. **Never punish using rituals.** Nothing about the Hecatomb may make a player hesitate to use their altars in a normal
+   turn. Normal play never comes near the line. (Decided in spirit: "we don't want to add a chilling effect".)
+2. **Crossing is always a deliberate click.** The player always knows, before the activation, that it will cross the
+   line. (Decided.)
+3. **The combo finishes.** Nothing interrupts the turn in which the line is crossed. (Decided.)
+4. **The god threatens your board; it doesn't erase it.** Its arrival sets up danger you can answer. Wiping the board the
+   player just built would punish the best turn of their run. (Proposed.)
+5. **Blessings produce, wraths constrain.** A blessing makes resources (offerings, gold, cards) so it feeds the next
+   chain; a wrath changes how you play, never "rituals cost more". (Proposed.)
+6. **Gods relent; they don't die.** Gods are immortal. Beating one means it withdraws, which is true to the myth and
+   explains why gods come back stronger. (Proposed.)
+
+## Terms
+
+- **Hecatomb:** the moment the line is crossed. HECATOMB fills the screen. Also the name of the counter. (Decided.)
+- **The line:** how many offerings you must spend on rituals in one turn to make a Hecatomb.
+- **Ire:** the state between crossing the line and the god's arrival. (Decided, Stefan's word.)
+- **Rival:** the god who comes for you. **Fed god:** the god whose ritual crossed the line.
+- "Hubris" is retired from player-facing text: one new word (Hecatomb) is enough. (Proposed.)
+
+## Rules
+
+### The count (Decided)
+- Counts **offerings spent on rituals** by the player, **this turn only**. It resets at the end of the turn, like
+  offerings themselves. Only a big single turn can cross it; it is never a clock that every run reaches.
+- An offering counts as what was actually paid: the ritual's cost after cost reductions. Gold is not an offering and
+  never counts.
+- Only the player's own activations count. Enemies never make Hecatombs.
+- Rituals of **sated** gods don't count (see below).
+
+### The line (Proposed numbers; Open until playtested)
+- Must sit above any single ritual's cost (Old Ones costs 12), so only a chain crosses it.
+- Starting value around 15. Each Hecatomb raises it (prototype: +5). Real play data should set both numbers: every
+  editor/dev-build turn is logged (see Prototype).
+- Watch for stacked escalation: a rising line, sated gods and stronger gods all make the next Hecatomb harder. Sated
+  gods may already be enough, so the line may only need to rise slowly.
+
+### Crossing (Decided)
+- When an activation would cross the line, the altar shows it before the click: the counter's preview, the rival's sign
+  over the altar, the light shifting.
+- On the click: the ritual resolves as normal, then **HECATOMB** (screen-wide banner, deep brass hit, the counter blazes).
+- The fed god is the god of the ritual that crossed the line. The rival is fixed for each god (table below), so players
+  learn it and can plan ("cross with Aphrodite and Hera comes").
+
+### The Ire (Decided)
+- From the crossing until the turn ends, the rival's Ire looms: lighting, sound and VFX make it unmistakable.
+- The player keeps playing. The rest of the turn is preparation for the god.
+- **Proposed:** show who is coming and what their entrance will do as soon as the Ire begins
+  ("Hera: your two strongest followers are cursed"), so the rest of the turn is a puzzle with full information.
+- **Open:** whether spending past the line during the Ire means anything. Lean: nothing for now. If it ever does, it must
+  improve the blessing, never strengthen the god (that would reward stopping, a chilling effect).
+
+### The arrival (Decided)
+- **If the player kills the enemy during the Ire:** the turn ends at once and the god arrives and replaces them.
+- **Otherwise, at the end of the turn:** the god comes down from above, kills the enemy and takes their place.
+- Either way the god's turn comes next. The player keeps their board, hand, health and heartstrings.
+- The enemy's portrait holder shatters, and its debris stays on the board for the rest of the fight. Gods have their own
+  grander holder. (Decided.)
+- Each god has its own **Enter effect**: summoning followers, affecting the player's (within pillar 4). (Decided.)
+- The enemy's followers go with them. Prototype: they are struck from the board without dying (no death triggers, no
+  Bone), so the god's sweep can't set off the old enemy's death effects. **Open:** whether some gods should instead
+  claim the enemy's followers as their own.
+
+### God fights (Proposed, Decided that they must feel spectacular)
+- **Scale:** followers are small pottery figures; the god is colossal, a towering presence in the world behind the
+  enemy row, with the portrait holder as its seat. That size contrast is the clip.
+- **Signature kill:** each god removes the old enemy its own way (Zeus's bolt, Poseidon's wave, Artemis's arrows).
+- **Divine intents:** each turn the god announces its next act one turn ahead. God fights become their own puzzle, unlike
+  normal AI fights, and read clearly in footage.
+- **Its own rituals:** the god casts its own Major and Minor rituals at a god's power. Cheap, and it shows the player
+  their own tools in a god's hands.
+- **Music:** a god-fight track, or one theme with a motif per god.
+- **Colour:** light each god fight in its god's colour, kept away from the offering colours (red Blood, white Bone,
+  green Crop, blue Scroll), which carry meaning on the board.
+- **Losing:** a killing blow snaps a heartstring as in any fight. Crossing the line on your last heartstring is all-in,
+  which is a good moment, not a problem.
+- **Winning:** "Hera relents." Rewards below. **Open:** whether the original enemy's card reward is also given (lean:
+  the god's reward replaces it).
+
+### Rewards (Decided shape, Open contents)
+- A **blessing** from the fed god: a lasting buff for the run, strong enough to take the engine to new heights. Should
+  push further in the direction that god already goes (pillar 5).
+- A **wrath** from the rival: a lasting debuff, narrow and flavourful (pillar 5).
+- Both are trinkets. **Proposed:** a wrath can be given in tribute at a temple to be rid of it (ties the Hecatomb to the
+  Tribute system).
+- Content is the developer's: one blessing per ritual god, one wrath per rival.
+
+### Sated gods (Decided)
+- After a Hecatomb, the fed god is **sated**: its rituals no longer count toward the line for the rest of the run. The
+  altar stays and works as normal.
+- Effect: the next Hecatomb has to come through the other altar or a new ritual from a temple. Variety without taking
+  anything away. With pillar 5, the blessed god becomes the fuel and the other altar the outlet.
+- Shown on the altar (proposed: grey smoke, no light on the counter).
+- **Open:** sated for the rest of the run, or until the Styx crossing (which already resets the deck).
+
+### Escalation (Decided)
+- Each Hecatomb raises the line and the next god is stronger. Strong players chain Hecatombs across a run; the first may
+  take a newcomer several runs. A difficulty curve the player sets inside the run.
+
+### Special cases (Proposed; Open)
+- **Boss fights (the Fates, the Gate):** the god doesn't replace the boss. It waits until the boss falls, then arrives as
+  an encore.
+- **The Throne:** a Hecatomb there brings Zeus himself as a secret last fight. Secrets like this are what players tell
+  each other about and what streamers chase.
+- **During a god fight:** prototype disallows a second Hecatomb in the same fight. Open: allow it (the next rival
+  replaces the current god) for the pros.
+- **Archiereus and the tutorial:** off, except the scripted first Hecatomb below.
+
+### Rival table (Proposed, placeholder)
+Grounded in myth where possible. Artemis would be the best rival for Aphrodite (Hippolytus honoured only Artemis and
+Aphrodite destroyed him), but Artemis has no ritual yet; rivals with rituals can fight with them.
+
+| Fed god | Rival | Why |
+|---|---|---|
+| Zeus | Hera | jealousy |
+| Hera | Zeus | |
+| Aphrodite | Athena | the Judgement of Paris (Artemis if she gets a ritual) |
+| Ares | Athena | Athena beats Ares at Troy |
+| Athena | Poseidon | the contest for Athens |
+| Poseidon | Athena | |
+| Demeter | Hades | Persephone |
+| Hades | Demeter | |
+| Dionysus | Hera | she drove him mad |
+| Apollo | Hermes | the stolen cattle |
+| Hermes | Apollo | |
+| Hephaestus | Ares | the net |
+| Hestia | Poseidon | he courted her and was refused |
+| Muse | Hera | Hera set the Sirens against the Muses |
+| Old Ones | Zeus | Typhon |
+
+That is nine rival gods (Hera, Zeus, Athena, Poseidon, Hades, Demeter, Hermes, Apollo, Ares). Fewer is fine: four or
+five rivals can cover every god and keep content small.
+
+## The counter (Proposed)
+
+The counter has to give an exact number (pillar 2) and look like it belongs in the world.
+
+- **A frieze of sacrificial bulls**: a band of black-figure bulls on terracotta along the altar plinth or the board's
+  edge, one per offering of the line. Each offering spent lights a bull in that offering's colour. A literal hecatomb,
+  in the game's black-and-terracotta identity, and the lit band records the combo in colour, so the screenshot tells
+  the story.
+- **Preview:** hovering a ritual ghost-fills the bulls it would light (like Slay the Spire's damage preview), and shows
+  the rival's sign when it would cross.
+- **Sound:** each bull lit plays a slightly higher note; under the last few a low drone builds (dread sits low); at the
+  line a deep brass hit.
+- **Sated gods:** their altar smokes grey and lights nothing.
+- **When the line rises:** the frieze grows by the new bulls, visibly.
+- **Hidden until relevant:** for new players the counter can stay hidden until the first turn they reach half the line.
+
+Alternative considered: a column of smoke rising from the altar (the gods' share of a Greek sacrifice was the smoke),
+clouds parting at the line. More diegetic, but needs the sky in frame and reads less exactly. Could be the VFX layer on
+top of the frieze.
+
+## Onboarding: staged runs (Decided in principle, details Open)
+
+The worry: new players already meet an unusual attack system and offerings + rituals. Stefan's plan staggers the rest:
+
+1. **First stage:** one map ending at a boss. Hecatombs are in; the Styx isn't. Tribute at temples exists, and simply
+   looks like giving cards up for rituals.
+2. **Second stage:** further, ending at the Styx, which is explained there. The reveal: the river kept what you gave.
+3. **Third stage:** the full run, including the final boss, with the player now preparing their deck for the crossing
+   all run.
+
+Proposed adjustments:
+- **Don't call the stages Ascensions.** Deckbuilder players read Ascension as harder versions of a run they've beaten;
+  locking the Styx and the Throne behind "Ascension" reads as "the real game is locked". Name them in the fiction
+  ("the river is closed to you until you've proven yourself") and keep Ascension for real difficulty after the full run
+  (the demo's end screen already promises it).
+- **Separate teaching from lengthening.** Today's run is one act (floors 1–10, a boss on 11, the Styx on 12, the Throne on
+  14). A second act is a content expansion on top of the Hecatomb; only add it if playtests say runs feel short. Lighter
+  version: stage 1 ends at the floor-11 boss; stage 2 is today's full run.
+- **Guarantee the first Hecatomb.** The marketing promises gods coming down. If most new players don't cross the line for
+  several runs, they'll feel misled inside the refund window. The tutorial's last fight hands the player a turn that can
+  cross the line, and a short, winnable god fight follows.
+- **Test it on new players.** Watch three to five people who've never played go through the first run without help.
+
+## Marketing uses
+
+- **Trailer, first five seconds:** the frieze lighting bull by bull with rising notes, HECATOMB, the portrait holder
+  shattering, the god coming down.
+- **Biggest offering:** track the largest single-turn ritual spend per run and all-time; show it on the end-of-run screen
+  and in the Library, the way Balatro shows your best hand. A number players compare and post. Natural achievements too
+  ("Anger every god", "Three Hecatombs in one run").
+- **End-of-run vase** (an earlier idea): paints the gods you defied.
+- **The reveal** of the mechanic is itself a marketing beat: a demo update that adds Hecatombs, a reveal trailer built on
+  the arrival, sent to everyone who wishlisted.
+
+## Build order
+
+1. **Find the fun (the prototype).** Counter, line, preview, crossing, Ire, a placeholder god that replaces the enemy.
+   Questions: does crossing feel great, and how often do good decks reach it? Read the turn log.
+2. **One god, fully polished.** Arrival, holder, debris, Enter effect, fight, blessing and wrath. That god is the reveal
+   trailer, so pick the best entrance (Zeus, coming down from above?).
+3. **Breadth.** The other rivals, blessings and wraths; the staged runs; the guaranteed first Hecatomb; boss-fight rules.
+4. **Release work.** Save the run state (crossings, sated gods, line) in `RunSaveData` (new fields only, no version
+   bump), the counter's final art, achievements, store page and trailer.
+
+## The prototype (built 17 Dec 2026)
+
+Step 1 of the build order. It is off until switched on, and only dev builds can switch it on, so the shipping game is
+unchanged.
+
+**Switch it on**
+- **Test chamber:** row 6 of the legend (**Hecatomb**). Left / Right picks off, or on with a starting line of 6, 8, 10,
+  12, 15, 18, 21 or 25 (the low lines are for trying the flow with the test deck's Zeus and Old Ones). While it is on,
+  the test chamber's rituals cost their real price.
+- **Real runs:** **Ctrl+Shift+H** anywhere (editor and dev builds) toggles it with the last starting line (15 unless
+  the row changed it; +5 per Hecatomb). Switching starts a fresh Hecatomb state.
+
+**What is built**
+- **The counter:** a plaque at the top left, above the player's altars. A row of bull skulls (bucrania), one per offering
+  of the line, each lit in the colour of the offering that paid it, the count beside it, and one line of status text.
+- **Preview:** hovering or selecting an altar ghost-fills the skulls it would light and says how much it adds. If it
+  would cross, the last skull and the count pulse and the status names the god who will come. A sated god's altar
+  says it won't count.
+- **HECATOMB:** the ritual resolves, then the banner (the fight banner, reused), a low horn, drum and gong, a screen
+  shake and a pulse in the rival's colour. The counter turns to the Ire.
+- **The Ire:** the screen's edges darken toward the rival's colour and pulse slowly under a low drone until the turn
+  ends. The status says who comes and when.
+- **The arrival**, either way the Decided rules say:
+  1. **Strike:** the edges close in to near black, thunder and gong, and the enemy's portrait burns (if it hasn't
+     already).
+  2. **Sweep:** the enemy's whole row is crushed at once, without death triggers.
+  3. **Reveal:** "{God} descends" over the middle of the board, and the portrait becomes the god's.
+  4. **The god fight:** the god's rituals, deck, health (30, +10 per earlier Hecatomb) and starting followers are set,
+     and the god takes its turn.
+  
+  From the crossing ritual to the god's reveal takes about 6.5 s; the god's turn starts about 11 s after the killing
+  cast (both measured on the animation queue).
+- **Sated gods and escalation:** the fed god is sated for the run (Ctrl+Shift+H or the row starts a fresh run state).
+  The line rises by 5.
+- **No Hecatomb in:** god fights, boss fights, Archiereus and the tutorial (the counter says so).
+- **Winning the god fight** ends the fight as normal. The rewards are still the original enemy's, and the test enemy has
+  none.
+- **Turn log:** every player turn in the editor or a dev build, Hecatomb on or off, appends a line to
+  `Claude/Hecatomb/turn_log.csv`. Each line records the enemy, floor, turn, offerings spent on rituals, rituals used,
+  both altars, whether the prototype was on and the line. HECATOMB, arrival and "enemy fell during the Ire" events are
+  logged too. Play a few normal runs and the log says where the line should sit.
+
+**Placeholders, to be replaced**
+- **God portraits** are the god's ritual painting, in the old holder.
+- **God decks** are lists of existing cards (`HecatombGods.cs`). They exist for Zeus, Hera, Athena, Poseidon, Hades,
+  Demeter, Hermes, Apollo and Ares (every rival in the table); any other god would get Zeus's.
+- **God fights** use the Trials music.
+- **Sounds** are existing samples pitched down.
+- **The rival table** is the one above.
+
+**Not built yet:** the god portrait holder and shattering debris, Enter effects beyond a starting row, signature kills,
+divine intents, blessings and wraths, boss-fight encores, the Throne secret, saving the Hecatomb state in the run save,
+the counter's final art, sated-altar smoke and per-skull notes.
+
+**Questions the prototype should answer**
+1. Does crossing feel great, and is the Ire a good kind of pressure?
+2. How often does a good deck reach 15? Read the turn log after a few runs.
+3. Is the god fight different enough from a normal fight with a placeholder deck, or does it need divine intents first?
+
+**Code:** `Assets/Scripts/Hecatomb/`, with notes in its `CLAUDE.md`. The HUD prefab is
+`Assets/Resources/Hecatomb/HecatombHUD.prefab`. It loads itself from Resources rather than sitting in GameScene, so the
+prototype doesn't touch the scene. It should move into GameScene once the design is kept. The skull and vignette
+sprites come from `Tools/Hecatomb/make_sprites.py`.
