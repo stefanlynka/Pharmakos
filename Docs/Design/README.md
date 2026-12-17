@@ -9,7 +9,7 @@ decision is made, log it below and fix the page it changes.
 | [Audit.md](Audit.md) | The design audit (Dec 2026): what makes the game work, the economy, every content type's roles, enemies and the difficulty curve, the AI, gaps, issues, and pitches for the content still to come. Start here. |
 | [Catalogue.md](Catalogue.md) | Every follower, spell, ritual, trinket and enemy deck, with where players get it and who uses it. Generated from the code; regenerate after content changes. |
 | [../Hubris.md](../Hubris.md) | The Hubris spec (the hook): the line, the Hecatomb, the Ire, god fights. |
-| [HubrisContent.md](HubrisContent.md) | Content pitch for a run with Hubris (Dec 2026): Zeus's god fight, favours, blessings for every ritual god, Tartarus curses, and the cards, rituals and trinkets that let every offering reach the line. Every item has an ID to answer by. |
+| [HubrisContent.md](HubrisContent.md) | Content for a run with Hubris (Dec 2026, second pass): Zeus's god fight, favours, blessings for every ritual god, anathemas (curses), the Acolytes, god pools, and the cards, rituals and trinkets that let every offering reach the line. Every item has an ID and a status. |
 | [../StyleGuide.md](../StyleGuide.md) | Visual rules (not design, but every content pitch has to fit it). |
 
 ## How we write these
@@ -58,6 +58,9 @@ Newest first. One line per decision: date, what, who, where it's written.
 
 | Date | Decision | By | Page |
 |---|---|---|---|
+| 2026-12-17 | Hubris content, second pass: curses are called **anathemas** (choose one of two); each god has a pool that joins the shop once it's beaten; Gold banking becomes a base rule; no Libation keyword (too close to *Slay the Spire 2*'s Sly), Ripens stays; Demeter's rituals stay; blessings mustn't tie you to the ritual you have; trinkets stay passive; Orpheus is the player and never a card; multipliers say "one more" and cost 2. | Stefan | [HubrisContent.md](HubrisContent.md) §1, §3, §9 |
+| 2026-12-17 | Approved for the shipping game (not built yet): Phalangite to enemy decks only; Shield of Ajax draws a card; the Aegis draws next turn; Muse Minor and the three converters (Final Rites, Macabre Festivities, Prophetic Draught) into the pools; Hermes Major costs Sc4; the Blessing spell is renamed. Haunt stays a Styx card; starter cards unchanged for now. | Stefan | [HubrisContent.md](HubrisContent.md) §11 |
+| 2026-12-17 | Zeus trimmed to existing content: one Lightning, the plain Twist of Fate card, Thureophoros, Phalangite and Shield of Ajax instead of near-copies. Sims only when Stefan asks for a balance test. | Stefan | [HubrisContent.md](HubrisContent.md) §2 |
 | 2026-12-17 | Zeus's storm gathers (Twist of Fate style: +1 Tallest Tree bolt every second turn of his), the clouds show only after he arrives, he comes down with Eagle, Nike, Eagle and two Lightning in hand. Built and simulated. | Stefan | [HubrisContent.md](HubrisContent.md) §2, second pass |
 | 2026-12-17 | Archers ignore Taunt: they can shoot any enemy out of melee reach (and the face), Taunt or not. The Archer reminder says so. | Stefan | [Audit.md](Audit.md) §1 |
 | 2026-12-17 | No generated art, audio or models (or anything that costs money) while content is a prototype; placeholders borrow existing art. | Stefan | [HubrisContent.md](HubrisContent.md) §2 |

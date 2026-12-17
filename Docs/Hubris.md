@@ -109,7 +109,9 @@ These are the rules every later decision answers to.
 ### Rewards (Decided shape, Open contents)
 - A **blessing** from the fed god: a lasting buff for the run, strong enough to take the engine to new heights. Should
   push further in the direction that god already goes (pillar 5).
-- A **wrath** from the rival: a lasting debuff, narrow and flavourful (pillar 5).
+- A **wrath** from the rival: a lasting debuff, narrow and flavourful (pillar 5). **Player-facing name: anathema**
+  (Stefan, 17 Dec); the god names two punishments of Tartarus and you choose one. See
+  [Design/HubrisContent.md](Design/HubrisContent.md) §6.
 - **Shape of the reward (Decided 17 Dec):** a random offering multiplier (one of the offerings in the fed god's
   ritual, e.g. "+1 Bone whenever a follower dies") **and** a pick of one of 2–3 blessings drawn from the fed god's pool.
   Each god needs a small pool of blessings, not one, so the predictable first Hecatomb (from the starting devotion)

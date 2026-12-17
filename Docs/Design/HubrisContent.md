@@ -1,9 +1,16 @@
-# Hubris content: a first pass (December 2026)
+# Hubris content (December 2026)
 
 Content for one full run with Hubris in it: Zeus's god fight, blessings for every god with a ritual, the offering
-favours, Tartarus curses, and the cards, rituals and trinkets that let every offering reach a Hecatomb. Everything here
-is **Pitch** unless it says otherwise. Every item has an ID: answer by ID ("yes B2, no T6, B16 but cheaper") and I'll
-update the page.
+favours, the anathemas (curses), and the cards, rituals and trinkets that let every offering reach a Hecatomb. Every
+item has an ID: answer by ID ("yes B2, no T6, B16 but cheaper") and I'll update the page.
+
+**Status words:** **Built** (in the prototype), **Approved** (Stefan said yes; not built yet), **Pitch** (waiting on
+Stefan), **Cut**, **Held** (a good idea kept for later). Anything without a word is a Pitch. Cut items keep their IDs so
+old answers still make sense.
+
+**Second pass, 17 Dec:** Stefan's notes on the first pass are folded in. The new pieces are the **Acolytes** (A), the
+**turn-trigger followers** (Eosphorus and Hesperus), Hestia's big **Crop payoff**, **Hera's Vow** (keep your offerings),
+**Artemis's rituals**, the **god pools**, and pitches that turn the **5–6 Gold cards** into one-card engines.
 
 Read with [Hubris.md](../Hubris.md) (the rules) and [Audit.md](Audit.md) (why: section 9 says only Blood reaches big
 turns today; section 10 has the rules of thumb every item below was checked against).
@@ -12,19 +19,20 @@ turns today; section 10 has the rules of thumb every item below was checked agai
 
 1. [What this content is for](#1-what-this-content-is-for)
 2. [Zeus, the first god](#2-zeus-the-first-god) (Z)
-3. [The reward after a god fight](#3-the-reward-after-a-god-fight)
+3. [The reward after a god fight](#3-the-reward-after-a-god-fight) (and the god pools)
 4. [Favours](#4-favours) (F)
 5. [Blessings](#5-blessings) (B)
-6. [Curses: the punishments of Tartarus](#6-curses-the-punishments-of-tartarus) (T)
-7. [New rituals](#7-new-rituals) (R)
-8. [New cards](#8-new-cards) (C)
-9. [New trinkets](#9-new-trinkets) (K)
-10. [Reworks for content without a home](#10-reworks-for-content-without-a-home) (W)
-11. [Open design space in combat](#11-open-design-space-in-combat) (S)
-12. [Can every offering reach the line?](#12-can-every-offering-reach-the-line)
-13. [Loops and their brakes](#13-loops-and-their-brakes)
-14. [What to build first](#14-what-to-build-first)
-15. [Concerns and open questions](#15-concerns-and-open-questions)
+6. [Anathemas: the punishments of Tartarus](#6-anathemas-the-punishments-of-tartarus) (T)
+7. [Rituals](#7-rituals) (R)
+8. [Acolytes](#8-acolytes) (A)
+9. [New cards](#9-new-cards) (C)
+10. [New trinkets](#10-new-trinkets) (K)
+11. [Reworks and pool changes](#11-reworks-and-pool-changes) (W)
+12. [Open design space in combat](#12-open-design-space-in-combat) (S)
+13. [Can every offering reach the line?](#13-can-every-offering-reach-the-line)
+14. [Loops and their brakes](#14-loops-and-their-brakes)
+15. [What to build next](#15-what-to-build-next)
+16. [Concerns and open questions](#16-concerns-and-open-questions)
 
 ## 1. What this content is for
 
@@ -32,182 +40,96 @@ The hook is the combo turn: chain cards and rituals until a god notices. Today o
 §9), because Crop, Scroll and Bone make one offering per action and Blood makes as much as the number is big. So most
 of this page does one of five jobs:
 
-1. **Multiply** the count-based offerings (two Crop per body, two Scroll per spell, two Bone per death), so a wide,
-   spell or death deck can reach the line too.
+1. **Multiply** the count-based offerings (one more Crop per body, Scroll per spell, Bone per death), so a wide, spell
+   or death deck can reach the line too.
 2. **Bank** across turns, so a player can set up on one turn and go off on the next: cards that grow while held,
-   offerings that keep, health spent now and healed back later.
+   offerings and Gold that keep, health spent now and healed back later.
 3. **Convert** one offering into another, so any engine can feed any altar.
 4. **Amplify** a single turn (the Bacchanal doubles everything for the rest of the turn): the button you press when
    you've decided this is the turn.
-5. **Punish and reward the crossing** (the god, the blessing, the curse) so that a Hecatomb changes the run.
+5. **Punish and reward the crossing** (the god, the blessing, the anathema) so that a Hecatomb changes the run.
 
-Four patterns run through the blessings and are worth naming, because they keep the pool readable:
+**Dense interaction is the goal** (Stefan, 17 Dec). The more systems a card touches, the more decks it can live in and
+the more combos players find themselves. Prefer "when you use a ritual on a friendly follower, its neighbours get
++1/+1" (rituals, positions, Crop and buffs at once) to "your Hestia ritual is stronger". And prefer effects that
+multiply other effects: the cards that make a player think "I wonder what I could pull off with this" (the Bacchanal,
+Eosphorus, Persephone) are the ones worth building first.
+
+Four patterns run through the blessings and keep the pool readable:
 
 | Pattern | What it does | Why |
 |---|---|---|
 | **Tithe** | the god you fed now pays you in another offering | After a Hecatomb the fed god is sated (no longer counts toward the line). A tithe turns its altar into fuel for your other altar, which is the next Hecatomb's outlet (Hubris.md, sated gods). |
-| **Standing rite** | a lasting ritual starts every fight already cast | Saves the setup turn, so the engine runs from turn one. Only for gods whose ritual lasts. |
+| **Standing rite** | a lasting ritual starts every fight already cast | Saves the setup turn, so the engine runs from turn one. Works with whichever of the god's lasting rituals you have (both, if you have both). |
 | **Companion** | the god's sacred animal (or object) joins your row at the start of every fight | Visible, memorable, screenshot material: your run has an eagle in it. |
 | **Rule** | a small change to how something works | The run-defining ones. |
 
-What blessings never do: **discount**. Hubris counts what was paid, so a discount lowers the count (Audit §9: the Wide
-deck with Demeter's Sickle cast Hestia 17 times a fight and never got near a line). A blessing should make more, not
-cost less.
+What blessings never do:
+- **Discount.** Hubris counts what was paid, so a discount lowers the count (Audit §9: the Wide deck with Demeter's
+  Sickle cast Hestia 17 times a fight and never got near a line). A blessing should make more, not cost less.
+- **Tie you to the ritual you have** (Stefan, 17 Dec). One standing rite per god is enough; a blessing that only pays
+  while you keep that god's ritual makes replacing it at a temple feel like losing the blessing too.
+
+**Reuse existing cards** wherever one does the job, in god decks above all (Stefan, 17 Dec: there's a lot of new
+content to add, so be economical).
 
 ## 2. Zeus, the first god
 
-For the one-run slice, **Zeus answers every Hecatomb** (see question 1 in §15). He is the right first god: he's the
-one the myths have punishing hubris (Salmoneus, Prometheus, Ixion, Tantalus, Phaethon, Bellerophon), he comes down from
-above, and the thunderbolt is the most readable act in Greek myth.
+**Zeus answers every Hecatomb** in the one-run slice (Approved; `HubrisSettings.ZeusAnswersEveryHecatomb`). He is the
+right first god: he's the one the myths have punishing hubris (Salmoneus, Prometheus, Ixion, Tantalus, Phaethon,
+Bellerophon), he comes down from above, and the thunderbolt is the most readable act in Greek myth.
 
-### Z0. His rule: the Tallest Tree
+### Z0. His rule: the Tallest Tree (Built)
 
 > *You see how the god strikes the tallest trees and the highest houses with his bolts: he loves to cut down whatever
 > stands out.* (Herodotus, *Histories* 7.10, paraphrased: the classical text on why gods punish pride.)
 
-**At the start of Zeus's turn, his bolt strikes your follower with the highest attack for 5 damage** (ties: the one
-that entered last; if you have no followers, it strikes you). All through your turn a storm cloud hangs over the
-follower it will hit, and moves when attacks change.
+**At the start of Zeus's turn, his bolt strikes your follower with the highest attack for 5 damage** (+1 per earlier
+Hecatomb; ties go to the rightmost; with no follower left it strikes you). **His storm gathers:** every second turn
+he plays the usual Twist of Fate card, and his only Twist of Fate buff, *Gathering Storm*, adds a bolt. Bolts strike
+different followers, most attack first. So it's 1 bolt on his turns 1–2, 2 on turns 3–4, 3 on 5–6...
 
-- It's a **divine intent** in its simplest form: one rule, always visible, so the rest of your turn is a puzzle with full
-  information (Hubris.md proposes intents for every god).
-- It answers the deck that just crossed the line: engines grow tall followers. It doesn't wipe the board (pillar 4).
-- Counterplay: keep attacks level (wide decks shrug it off), sacrifice the marked follower for value before he can,
-  protect it (Pallas's Shield, R3), or raise a decoy.
-- The footage: a cloud over your best follower, and you can see the player deciding what to do about it.
+A storm cloud hangs over each follower the next bolts will hit, all through your turn, and moves when attacks change.
+That's the divine intent in its simplest form: the rest of your turn is a puzzle with full information. Counterplay:
+keep attacks level, sacrifice the marked follower for value first, protect it (Pallas's Shield, R3), or raise a decoy.
 
-### Z1. His arrival
+### Z1. His arrival (Built)
 
-**The storm cloud gathers as soon as the Ire begins**, over your proudest follower, so the rest of the crossing turn
-is the window to answer the first bolt (the spec's proposal to show the god's entrance during the Ire). If the player
-ends the turn by killing the enemy, they've already had that window.
+Zeus descends (strike, sweep, reveal) with **Eagle, Nike, Eagle** in his row and **one Lightning** in hand, which he
+casts on his first turn. There's no cloud until he has arrived: during the Ire it read as a mystery. His first bolt
+falls from his portrait; from then on the clouds gather on your turn.
 
-Then Zeus descends (the strike, sweep and reveal the prototype already has), with **Nike** and an **Eagle of Zeus**.
-No damage on arrival: the first bolt falls at the start of his first turn, on the follower the cloud marked.
+Scaling: 30 health, +10 per earlier Hecatomb. 5 Gold a turn. His altars are Zeus Minor and Zeus Major, the player's own
+tools in a god's hands.
 
-Scaling: 30 health, +10 per earlier Hecatomb (the prototype's settings), and the bolt deals 1 more per earlier
-Hecatomb. 5 Gold a turn. His altars are Zeus Minor (1/1 copy) and Zeus Major (4 damage), the player's own tools in a
-god's hands: his deck makes all four offerings, so he casts them.
-
-### Z2. His deck (16 cards)
-
-God-only cards unless marked. All of them want to be played now, because the AI plays everything it can (Audit §8,
-rule 5); only Phalangite cares about position.
+### Z2. His deck (16 cards, Built)
 
 | ID | Card | Type | Gold | Atk/HP | Text | Copies |
 |---|---|---|---|---|---|---|
 | Z2a | Eagle of Zeus | Beast | 2 | 2/2 | Archer. Sprint | 3 |
-| Z2b | Thureophoros *(existing; was Kouretes, a 1/3 Taunt)* | Mortal | 1 | 1/4 | Taunt | 3 |
-| Z2c | Ganymede | Mortal | 1 | 1/2 | At the start of your turn, gain 3 life *(Blood for Zeus)* | 1 |
-| Z2d | Nike | Divine | 2 | 2/3 | Your other followers have +1 attack | 1 |
+| Z2b | Thureophoros *(existing)* | Mortal | 1 | 1/4 | Taunt | 3 |
+| Z2c | Ganymede | Mortal | 1 | 1/2 | At the start of your turn, gain 3 life | 1 |
+| Z2d | Nike | Divine | 2 | 2/3 | At the start of your turn, your other followers gain +1 attack | arrives with him |
 | Z2e | Brontes | Monster | 3 | 3/5 | Low Vision. At the end of your turn, add a Thunderbolt to your hand | 1 |
 | Z2f | Steropes | Monster | 3 | 3/5 | Low Vision. When you cast a spell, deal 1 damage to your opponent's follower with the highest attack | 1 |
-| Z2g | Phalangite *(existing; was Arges, a 2/6 Cyclops with the same text)* | Mortal | 2 | 2/3 | Adjacent followers have +1 Shield | 1 |
+| Z2g | Phalangite *(existing)* | Mortal | 2 | 2/3 | Adjacent followers have +1 Shield | 1 |
 | Z2h | The White Bull | Beast | 3 | 4/4 | Sprint. On Death: summon an Eagle of Zeus *(Zeus in disguise; Europa)* | 1 |
 | Z2i | Thunderclap | Spell | 1 | | Deal 2 damage to each enemy follower with 3 or more attack | 2 |
-| Z2j | Shield of Ajax *(existing; was Amalthea's Aegis, +2 Shield)* | Spell | 1 | | Give a Follower +2 Health and Taunt | 2 |
+| Z2j | Shield of Ajax *(existing)* | Spell | 1 | | Give a Follower +2 Health and Taunt | 2 |
 | Z2k | Lightning *(existing)* | Spell | 2 | | Deal 2 damage to all enemies | 1 |
 | Z2l | Thunderbolt *(token from Brontes)* | Spell | 0 | | Deal 4 damage to your opponent's follower with the highest attack (or to them, if they have none) | |
 
-- **Existing cards wherever one does the job** (Stefan, 17 Dec: there's a lot of new content to add, so be economical).
-  Kouretes, Arges and Amalthea's Aegis were near-copies of Thureophoros, Phalangite and Shield of Ajax and became them.
-- **Two of the Cyclopes forged Zeus's thunderbolt** (Brontes "Thunder", Steropes "Lightning"). In the fight they're a
-  target-priority puzzle: Brontes makes bolts, Steropes aims more at your tallest.
-- **Zeus Minor copying Brontes** gives him a second forge. That's the moment the player sees their own ritual used
-  against them.
-- **Tune it with DuelSim** against the archetype decks, starting from a typical post-Hecatomb board. The limit is pillar
-  4: about two of your followers lost per Zeus turn, not the board. If it's too much, the bolt drops to 4 first.
+- **Pitch: two Acolytes of Zeus (A1) for two of the Thureophoroi.** Each one hands him two free Smites over its life,
+  which is the Acolytes' job (fuel for whoever holds them) shown to the player first by the god. Watch the total: two
+  Acolytes is up to four Smites on your board over the fight.
+- Placeholder paintings are borrowed from existing cards (no new art while prototyping). The storm cloud needs an art
+  pass once the fight is kept: it reads as "something hangs over this card", not yet as a storm.
 
-### Prototype status (17 Dec): built and simulated
-
-Z0–Z2 are built and playable (`Assets/Scripts/Hubris/Zeus*.cs`; how to switch and test it is in `../Hubris.md`, *The
-prototype*). Every card works in the editor with no errors over three Zeus turns. Where the build differs from the
-pitch above, each is a prototype choice for Stefan to keep or change:
-
-- **Ties go to the rightmost follower**, not the one that entered last: the cloud shows the target either way, and
-  "rightmost" can be read off the board.
-- **Nike gives "Start of your turn: your other followers gain +1 attack"**, not a standing aura (the engine has no
-  attack aura yet, and a threat that grows each turn gives the player a clear "kill Nike first" target).
-- **Nike only comes with him, not in his deck too** (a third Thureophoros takes the deck slot). With two Nikes, his Eagles
-  were at 5–6 attack by his third turn in the editor test, and the board was gone.
-- **Placeholder paintings** are borrowed from existing cards (Stymphalian Bird for the Eagle, Cyclops for the three
-  Cyclopes, Atalanta for Nike, Minotaur for the Bull...): no new art while prototyping.
-- **The storm cloud** is a first pass in the Ink strokes, darkened, with gold glints whose real light flickers on the
-  marked card. It reads as "something hangs over this card"; it doesn't yet read as a storm. It needs an art pass
-  once the fight is kept.
-
-**What DuelSim says** (`Claude/Design/Sim/07_zeus`, `08_zeus_50hp`; the six archetype decks from Audit §9 at fight 7,
-25 health; 10 fights each, so treat the gaps as rough):
-
-| Deck | vs Zeus | vs Zeus, no rule | vs Zeus at 50 health | Turns to win (30 / 50 health) |
-|---|---|---|---|---|
-| Sacrifice (crosses 50) | 100% | 100% | 90% | 4.4 / 5.8 |
-| Engine (crosses 25) | 100% | 100% | 100% | 2.9 / 3.8 |
-| Spells | 70% | 90% | 30% | 4.6 / 6.0 |
-| Aggro | 90% | 70% | | 3.7 |
-| Wide | 30% | 70% | | 6.2 |
-| Old Ones | 0% | 30% | | 3.8 (losses) |
-
-- **The decks that summon him beat him easily.** Sacrifice and Engine won every fight at 30 health, Engine in three
-  turns, and both finished at full health: his whole offence never reached them.
-- **The Tallest Tree punishes the wrong decks.** It barely touches loop decks (their followers are fodder anyway) and
-  costs the decks that never cross: Wide drops from 70% to 30%, Old Ones from 30% to 0%.
-- **More health doesn't fix it.** At 50, Engine still wins every fight at full health, a turn later; the middling Spells
-  deck drops to 30%. Health only makes the fight longer.
-- **Limits:** DuelSim starts both sides fresh, with the player going first. In the game Zeus arrives into the board
-  the player just built and acts first, so the real fight is easier still for the engine decks, and the first bolt
-  lands on a real target.
-
-**So Zeus needs a rule aimed at engines, not more health** (Audit §9 said the same: "a wrath or a rival that taxes
-ritual uses"). Three options, simplest first:
-1. **Zeus hears every prayer** *(my pick)*: each ritual you use in his fight adds 1 to his next bolt. It answers loops
-   directly, it is the Hubris idea again in the fight itself (the more you pray, the harder he strikes), and the cloud
-   can grow with each prayer. Easy to read: one number on the cloud.
-2. **The bolt hits your altar too:** the ritual you used most last turn costs 1 more next turn. Precise, but less
-   visible, and it adds a second kind of target.
-3. **He strikes the tallest and you:** the bolt also hits the player for its damage. Simple, but loop decks heal it
-   back (health is Blood for them), so it may feed the engine it should stop.
-
-The Tallest Tree itself is still worth keeping: it's readable, the cloud is the most shareable piece, and it makes the
-first turn after a crossing a puzzle. It just can't be his only answer.
-
-### Second pass (17 Dec): the gathering storm (Stefan's changes)
-
-- **His storm gathers**, Twist of Fate style: every second turn of his he gets the usual **Twist of Fate** card, and
-  his only Twist of Fate buff is **Gathering Storm**: the Tallest Tree throws one more bolt. (A card of his own, The
-  Storm Gathers, was tried and dropped: be economical for now.) Bolts strike different
-  followers, most attack first; a bolt with no follower left strikes the player (all such bolts land together). So
-  it's 1 bolt on his turns 1–2, 2 on turns 3–4, 3 on 5–6...
-- **One cloud per bolt**, and no cloud until he has arrived (during the Ire it read as a mystery). His first bolt
-  comes from his portrait as he arrives; from then on the clouds gather on your turn over each target.
-- **He comes down with Eagle, Nike, Eagle and one Lightning in hand**, which he casts on his first turn (2 damage to
-  every enemy). The sims below had two; Stefan cut it to one so the turn after a Hecatomb doesn't feel like a
-  punishment.
-
-**DuelSim** (`Claude/Design/Sim/09_zeus_storm`, `10_zeus_nostorm`; same six decks, seed and fight counts as `07_zeus`,
-player win rates; 10 fights each, so a gap under ~25 points may be noise):
-
-| Deck | First Zeus (07) | New start, no storm (10) | New start + storm (09) | Turns (09) | Health left when winning (09) |
-|---|---|---|---|---|---|
-| Sacrifice | 100% | 90% | 90% | 3.3 | 25 / 25 |
-| Engine | 100% | 100% | 70% | 3.3 | 24 / 25 |
-| Spells | 70% | 80% | 40% | 4.5 | 20 / 25 |
-| Aggro | 90% | 30% | 50% | 3.9 | 6 / 25 |
-| Wide | 30% | 30% | 30% | 3.3 | 15 / 25 |
-| Old Ones | 0% | 10% | 0% | 3.6 | |
-
-- **The storm is what reaches engines.** Engine goes from 100% to 70% only once the storm is on; Spells from 80% to
-  40%. Decks with few followers take the spare bolts in the face.
-- **The two Lightnings are what reach wide boards.** Aggro drops from 90% to 30–50% with the new start: 4 damage to
-  every follower clears its small creatures.
-- **The fastest Hecatomb deck still walks through.** Sacrifice wins 90% in about three turns at full health. The
-  second bolt only arrives on his third turn, and most of its wins are over by then.
-- **Limits are as before:** both sides start fresh with the player first; in a run he lands on the board the player
-  just built and acts first.
-
-**Stefan's answers (17 Dec):** one Lightning; keep the three-follower board and the Twist of Fate timing; the plain
-Twist of Fate card; Steropes firing on it is fine. No more sims for moment-to-moment changes: only when he asks for a
-balance test.
+**What we learned from DuelSim** (`Claude/Design/Sim/07`–`10`; 10 fights each, so rough): the decks that summon him beat
+the first version easily, and more health only made the fight longer. The gathering storm is what reached engine decks
+(Engine 100% → 70%); the opening Lightning is what reached wide boards. The fastest Hecatomb deck (Sacrifice) still won
+90% in about three turns. Stefan then cut the opening to one Lightning so the turn after a Hecatomb doesn't feel like
+a punishment. No more sims for moment-to-moment changes: only when Stefan asks for a balance test.
 
 ### Z3. Other gods' rules (for later, one line each)
 
@@ -215,136 +137,157 @@ So the pattern is known before more gods are built. Each is one rule shown on yo
 
 | God | Rule |
 |---|---|
-| Hera | *Jealousy:* at the start of her turn, your follower with the most attack above its printed attack loses its buffs |
+| Hera | *Jealousy:* at the start of her turn, your follower with the most attack above its printed attack loses the buffs it was given *(auras such as Chariot's or Nike's aren't buffs it was given, so they stay)* |
 | Poseidon | *The Tide:* at the start of his turn, your follower with the lowest attack is drowned |
 | Hades | *None Leave:* at the end of his turn, the last follower that died this fight rises on his side |
-| Demeter | *Famine:* you make no Crop while she's here |
-| Hermes | *Thief:* at the start of his turn, he copies the most expensive card in your hand |
+| Demeter | *Grief:* when a follower dies, a random follower of hers gains +1 attack *(was Famine, no Crop at all: too devastating for some builds)* |
+| Hermes | *Thief:* at the start of his turn, he steals a random card from your hand |
 | Apollo | *Plague Arrows:* at the start of his turn, 1 damage to each of your followers |
 | Athena | *Strategy:* her followers take no damage from followers with less attack |
-| Ares | *Bloodlust:* his followers attack twice the turn they enter |
+| Ares | *Bloodlust:* his followers have Frenzy *(an extra attack each turn, always)* |
 
 ## 3. The reward after a god fight
 
-Decided (17 Dec): a random offering favour from the fed god's ritual, and a pick of one blessing from 2–3 drawn from
-that god's pool. This page adds the curse:
+Decided: a random offering favour from the fed god's ritual, a pick of one blessing from the fed god's pool, and an
+anathema chosen from two.
 
 1. **"Zeus relents."** The fight ends.
 2. **Favour:** one of the fed god's offerings at random (F1–F4), shown and given.
 3. **Blessing:** pick one of up to three from the fed god's pool (§5).
-4. **Sentence:** the rival names two punishments of Tartarus; you choose one (§6). Choosing your own punishment is a
-   good moment, and it means a curse is never a pure feel-bad after the hardest fight of the run.
+4. **Anathema:** the god names two punishments of Tartarus; you choose one (§6). Choosing your own punishment is a good
+   moment, and it means an anathema is never a pure feel-bad after the hardest fight of the run.
+5. **His pool opens** (below).
 
-The god's reward replaces the original enemy's card reward (the spec's lean).
+The god's reward replaces the original enemy's card reward.
 
-**Naming clash:** the game already has a spell called **Blessing** (+2 attack; Melpomene makes free ones). If the god
-reward is a *blessing*, the spell needs another player-facing name (the class can stay `Blessing`, so saves are safe).
-Candidates: *Anointing*, *Strength of Heracles*, *Bless*. **Open.**
+**"Anathema" is the player-facing word for a curse** (Stefan, 17 Dec). It's a find for this game in particular: in
+Greek, an *anathema* was first an offering set up in a temple, a thing devoted to a god, and only later a thing
+accursed. A game about offerings whose curses are literally "things given to the gods" is the kind of detail people
+quote in reviews. The screen can say "Zeus sentences you" and the item "Anathema of Sisyphus".
 
-## 4. Favours
+**The Blessing spell is renamed** (Approved; W11). My pick: **Paean**, the hymn Greek armies sang before battle (+2
+attack). It's also a Muse's song, which fits Melpomene, who makes them. Other options: *Anointing*, *Battle Hymn*.
+The class stays `Blessing`, so saves are safe; only `OverrideName`, Melpomene's text and the tutorial's lines change.
+
+### God pools (Approved in principle)
+
+Each god has a small select pool of cards. **After you beat a god, its pool joins the shop for the rest of the run**:
+the god fight becomes collectible, and a run with three Hecatombs has a shop no other run has.
+
+| God | Pool |
+|---|---|
+| Zeus | Acolyte of Zeus, Eagle of Zeus, Ganymede, Nike, Brontes, Steropes, The White Bull, Thunderclap |
+
+Later gods get theirs when they're built: their Acolyte, their god-only cards, and an existing card or two that suits
+them. God-only cards then move from `LibrarySettings.ExcludedCards` to the pools.
+
+## 4. Favours (Approved)
 
 One per offering. Each stacks with itself. Named for the god who gave it ("Hestia's Favour").
 
 | ID | Offering | Text |
 |---|---|---|
-| F1 | Crop | Followers entering a row on your turn make 1 more Crop |
-| F2 | Scroll | Your spells make 1 more Scroll |
-| F3 | Bone | Followers dying on your turn make 1 more Bone |
-| F4 | Blood | Each change to a life total on your turn makes 1 more Blood |
+| F1 | Crop | Followers entering a row on your turn make one more Crop |
+| F2 | Scroll | Your spells make one more Scroll |
+| F3 | Bone | Followers dying on your turn make one more Bone |
+| F4 | Blood | Each change to a life total on your turn makes one more Blood |
 
 This is the evener the audit asked for (rule 4): it doubles the count-based offerings, and adds only a little to Blood,
 which already scales. Hestia always gives F1, Hades F3, Aphrodite F4, Hermes F2; Zeus can give any of the four.
 
 ## 5. Blessings
 
-Two or three per god with a ritual. The reward shows up to three, so gods with two show both. Starter-bundle gods
-(Zeus, Hestia, Aphrodite, Hades, Hermes) get three each: they're fed most often, because the first Hecatomb usually
-comes from the starting ritual.
+Two or three per god with a ritual. The reward shows up to three. Starter-bundle gods (Zeus, Hestia, Aphrodite, Hades,
+Hermes) get three each: they're fed most often, because the first Hecatomb usually comes from the starting ritual.
 
 | ID | God | Blessing | Pattern | Text |
 |---|---|---|---|---|
-| B1 | Zeus | The Golden Scales | Rule | You may pay any offering a ritual is missing with 2 of another *(each 2 paid counts toward the line)* |
+| B1 | Zeus | **Keraunos** *(replaces The Golden Scales: too confusing)* | Rule | When you cast a spell, deal 1 damage to a random enemy |
 | B2 | Zeus | Aetos Dios | Companion | Each fight starts with Zeus's Eagle in your row: 2/2 Archer. Whenever you use a ritual, it gains +1 attack |
 | B3 | Zeus | The Four Winds | Rule | The first time each turn you've made all four offerings, gain 1 of each |
-| B4 | Hera | Queen of Heaven | Standing rite | Hera's ritual starts every fight already cast |
-| B5 | Hera | The Milky Way | Rule | Healing you is doubled *(healing only counts below your maximum, so it doubles the Blood healing makes)* |
+| B4 | Hera | Queen of Heaven | Standing rite | Your Hera ritual starts every fight already cast |
+| B5 | Hera | The Milky Way | Rule | When you gain life, you gain it again *(two heals, not one bigger heal: two Blood triggers, two Hera Major triggers; the second doesn't repeat)* |
 | B6 | Hera | Argus's Eyes | Tithe | Whenever your life changes on your turn, gain 1 Scroll |
-| B7 | Athena | The Owl's Eyes | Rule | Spells that cost 0 Gold make 2 Scroll *(Athena's own ritual makes free spells)* |
+| B7 | Athena | The Owl's Eyes | Rule | Spells that cost 0 Gold make one more Scroll |
 | B8 | Athena | The Olive Branch | Rule | The first spell you cast each turn: add a copy of it to your hand that costs 0 Gold |
-| B9 | Athena | Pallas's Counsel | Standing rite | Athena's ritual starts every fight already cast |
+| B9 | Athena | Pallas's Counsel | Standing rite | Your Athena ritual starts every fight already cast |
 | B10 | Ares | Phobos and Deimos | Companion | Each fight starts with Fear and Terror in your row: two 2/1 followers with Sprint and "On Death: your opponent loses 2 life" |
-| B11 | Ares | Spoils of War | Tithe | When one of your followers kills an enemy follower, gain 1 Gold |
-| B12 | Ares | The War-Cry | Standing rite | Your Ares ritual starts every fight already cast |
+| B11 | Ares | Spoils of War | Tithe | The first time each turn one of your followers kills an enemy follower, gain 1 Gold |
+| B12 | Ares | The War-Cry | Standing rite | Your Ares ritual starts every fight already cast *(whichever you have, both if you have both)* |
 | B13 | Aphrodite | Eros | Companion | When a follower runs away with another or switches sides, summon a 1/1 Eros (Archer) in your row |
-| B14 | Aphrodite | Aphrodite's Girdle | Tithe | When an enemy follower runs away or switches sides, gain Blood equal to its attack |
+| B14 | Aphrodite | **Aphrodite's Girdle** *(new text: the old one paid only through her rituals)* | Rule | When you damage your opponent, gain 1 life *(two life changes per hit: double Blood from face damage, below your maximum)* |
 | B15 | Aphrodite | The Golden Apple | Rule | At the start of your turn, the enemy follower with the highest attack attacks its neighbour *(deaths then are on your turn: your Bone)* |
-| B16 | Apollo | Laurel of Delphi | Rule | Your "next turn" effects happen twice *(Apollo Minor, Oracle of Delphi, Cassandra, Hera's Vow, the Descent...)* |
+| B16 | Apollo | Laurel of Delphi | Rule | Your "next turn" effects happen one more time *(Apollo Minor, Oracle of Delphi, Cassandra, A5...)* |
 | B17 | Apollo | The Pythia's Tripod | Rule | At the start of your turn, gain 1 Scroll for each card you kept in hand (up to 5) |
 | B18 | Hermes | Caduceus | Rule | When you discard a card, gain 1 Scroll (the first 3 each turn) |
-| B19 | Hermes | The Stolen Cattle | Rule | Cards Hermes copies for you cost 0 Gold |
+| B19 | Hermes | **The Stolen Cattle** *(new text: the old one paid only through his ritual)* | Rule | At the start of each fight, add a copy of a random card from your opponent's deck to your hand |
 | B20 | Hermes | Herald of the Gods | Tithe | When you use a Hermes ritual, add a Herald to your hand *(0 Gold: draw a card)* |
 | B21 | Demeter | Eleusinian Mysteries | Tithe | When one of your followers dies on your turn, gain 1 Crop |
 | B22 | Demeter | Triptolemus's Chariot | Rule | The first follower you play each turn is summoned twice (the copy is 1/1) |
 | B23 | Demeter | The Two Goddesses | Standing rite | Your Demeter ritual starts every fight already cast |
-| B24 | Hades | Charon's Obol | Tithe | When one of your followers dies on your turn, gain 1 Gold |
+| B24 | Hades | Charon's Obol | Tithe | The first time each turn one of your followers dies on your turn, gain 1 Gold |
 | B25 | Hades | Asphodel | Rule | Followers you bring back from the dead have Sprint |
-| B26 | Hades | Lord of the Dead | Standing rite | Hades's Major starts every fight already cast *(strong: test first)* |
-| B27 | Hephaestus | The Anvil | Rule | Spells you cast on your own followers make 2 Scroll |
+| B26 | Hades | Lord of the Dead | Standing rite | Your Hades ritual starts every fight already cast *(Hades Major from turn one is strong: test first)* |
+| B27 | Hephaestus | The Anvil | Rule | Spells you cast on your own followers make one more Scroll |
 | B28 | Hephaestus | Talos | Companion | Each fight starts with Talos in your row: 2/6 Object, Taunt. When you cast a spell on Talos, it gains +2 attack |
-| B29 | Hephaestus | The Forge Fire | Standing rite | Hephaestus's ritual starts every fight already cast |
+| B29 | Hephaestus | The Forge Fire | Standing rite | Your Hephaestus ritual starts every fight already cast |
 | B30 | Poseidon | The Trident | Tithe | Whenever a follower dies on your turn, your opponent loses 1 life *(Bone becomes Blood)* |
 | B31 | Poseidon | Low Tide | Rule | At the start of your turn, the follower with the lowest attack on each side is drowned |
-| B32 | Poseidon | Earth-Shaker | Standing rite | Poseidon's Major starts every fight already cast |
+| B32 | Poseidon | Earth-Shaker | Standing rite | Your Poseidon ritual starts every fight already cast |
 | B33 | Dionysus | The Endless Krater | Tithe | When you sacrifice a follower, gain 2 Crop |
 | B34 | Dionysus | Thyrsus | Rule | When you sacrifice a follower, summon a 2/1 Satyr (the first 3 times each turn) |
-| B35 | Hestia | The Hearth | Companion | Each fight starts with the Hearth in your row: 0/6 Object, Immobile. At the start of your turn, gain 1 Crop for each turn it has burned |
+| B35 | Hestia | The Hearth | Companion | Each fight starts with the Hearth in your row: 0/6 Object, Immobile. At the start of your turn, gain 1 Crop for each turn it has stayed alive |
 | B36 | Hestia | First Portion | Tithe | The first time each turn you use a ritual, gain 2 Crop *(Hestia was given the first portion of every sacrifice)* |
-| B37 | Hestia | Hearth-Warmth | Rule | Hestia's ritual also gives +1/+1 to the target's neighbours |
-| B38 | Muse | Calliope's Stylus | Rule | When you cast your fifth spell in a turn, draw 3 cards |
-| B39 | Muse | Mnemosyne | Rule | Your hand refills to 7 |
-| B40 | Old Ones | Gaia's Brood | Rule | Your followers that cost 5 or more Gold cost 2 less *(the one discount here: it's Gold, not offerings, so the count is safe; it pays off Typhon, Helios, Echidna, Scylla, Pan)* |
+| B37 | Hestia | **Hearth-Warmth** *(new text)* | Rule | When you use a ritual on a friendly follower, give its neighbours +1/+1 |
+| B38 | Muse | Calliope's Stylus | Rule | When you cast your third spell each turn, draw 3 cards |
+| B39 | Muse | Mnemosyne | Rule | Your hand refills to one more card |
+| B40 | Old Ones | Gaia's Brood | Rule | Your followers that cost 5 or more Gold cost 2 less *(Gold, not offerings, so the count is safe)* |
 | B41 | Old Ones | Titan Blood | Rule | Monsters you play have +1/+1 and Sprint |
+| B42 | Artemis | The Silver Bow | Rule | Your Archers have +1 attack |
+| B43 | Artemis | Actaeon's Stag | Companion | Each fight starts with a 0/4 Stag (Beast) in your row. On Death: summon three 1/1 Hounds with Sprint |
+| B44 | Prometheus | Fennel Stalk | Rule | When you gain life on your turn, deal 1 damage to a random enemy |
+| B45 | Hecate | Torchbearer | Rule | When you discard a card, draw a card (the first 2 each turn) |
+| B46 | Hecate | Keys of Hades | Rule | The first follower you discard each turn is summoned instead |
 
 Notes:
 
-- **Companions are the marketing pick.** A run with an eagle in it, or Fear and Terror at your side, is a run with an
-  identity you can see in a screenshot. B2's eagle grows with every ritual, which makes it the scoreboard of your engine
-  ("my eagle had 40 attack").
-- **Standing rites** only work for lasting rituals. A god with two rituals gets it for whichever lasting one is on your
-  altar.
-- **B26 and B12 may be too strong.** Hades Major every turn from turn one, or every follower with Sprint (that's the Ares
-  Minor trinket that makes Bacchanalia's pool 2 the run's biggest spike, Audit §7). Sim them before keeping them.
-- New gods in §7 (Prometheus, Hecate) need blessings too; drafts are in their entries.
+- **Companions are the marketing pick.** A run with an eagle in it, or Fear and Terror at your side, has an identity you
+  can see in a screenshot. B2's eagle grows with every ritual, which makes it the scoreboard of your engine ("my eagle
+  had 40 attack").
+- **B14 and B19 were rewritten** so that no blessing besides the standing rites ties you to the ritual you have. B13
+  (Eros) still pays only through Aphrodite's rituals: say if it should change too.
+- **B12 and B26 may be too strong.** Test them in play before keeping them.
+- **Counted "one more"** wherever a blessing adds to something, so it reads as stacking with other effects.
 
-## 6. Curses: the punishments of Tartarus
+## 6. Anathemas: the punishments of Tartarus
 
 The Tartarus sinners were mostly punished for hubris, which is exactly our theme: you overreached, a god came down, and
-it sentences you. There are ten canonical ones, which is enough for the pool.
+it sentences you. The god names two and you choose one (Approved).
 
-Rules for every curse (pillar 5 and the audit's rules of thumb):
+Rules for every anathema:
 
 - It **changes how you play**; it never makes rituals cost more and never punishes using rituals.
 - It's **narrow**: some decks barely notice it.
-- **Some deck can turn it into fuel.** "My curse became my engine" is a story players tell, and it keeps the curse
+- **Some deck can turn it into fuel.** "My curse became my engine" is a story players tell, and it keeps the anathema
   inside the combo game instead of outside it.
-- It can be **given in tribute** at a temple to be rid of it (the spec's proposal).
+- It can be **given in tribute** at a temple to be rid of it.
 
-Curses stack: by the third Hecatomb you carry three, which is the difficulty the player chose.
+They stack: by the third Hecatomb you carry three, which is the difficulty the player chose.
 
 | ID | Sinner | Punishment | Text | Who can use it | Counterplay |
 |---|---|---|---|---|---|
-| T1 | Sisyphus *(cheated death twice)* | The Boulder | A card in your deck: 2 Gold spell. Can't be discarded. Put it on top of your deck | It's a spell: Scroll, spell triggers (Nereid, Apollo Major, Orpheus) | Carry it (one hand slot fewer) or pay 2 Gold a turn to push it; it always comes back |
-| T2 | Tantalus *(served his son to the gods)* | Out of Reach | At the start of your turn, the most expensive card in your hand can't be played or discarded this turn | Cheap decks barely notice | Keep your hand cheap |
+| T1 | Sisyphus *(cheated death twice)* | The Boulder | A card in your deck: 2 Gold spell, "Put this on top of your deck". When you discard it, it goes on top of your deck too | It's a spell: Scroll, spell triggers (Nereid, Apollo Major, Thamyris) | Carry it (one hand slot fewer) or pay 2 Gold a turn to push it; it always comes back |
+| T2 | Tantalus *(served his son to the gods)* | Out of Reach | At the start of your turn, your most or least expensive card in hand (at random) can't be played or discarded this turn | Cheap decks barely notice the first half | Keep a spare card |
 | T3 | Ixion *(tried to seduce Hera)* | The Wheel | At the start of your turn, your row turns: your leftmost follower moves to the right end and takes 1 damage | Bone decks (1-health tokens die on your turn); you can use the move | Plan positions a turn ahead |
-| T4 | Tityos *(a giant who attacked Leto)* | The Vultures | At the start of your turn, lose 2 life | Blood decks: 2 Blood a turn, and healing it back makes more | Heal; win fast |
-| T5 | The Danaids *(killed their husbands)* | The Sieve | Your hand refills to 5, not 6 | Nobody: a tax on assembling combos | Draw cards |
-| T6 | Salmoneus *(faked Zeus's thunder)* | False Thunder | When you damage your opponent with a spell, you take 1 damage | Blood decks (your life change is Blood too) | Hit with followers instead |
+| T4 | Tityos *(a giant who attacked Leto)* | The Vultures | At the start of your turn, lose 2 life | Blood decks: 2 Blood a turn, and healing it back makes more (Eosphorus doubles it) | Heal; win fast |
+| T5 | The Danaids *(killed their husbands)* | The Sieve | Hand size −1 *(works with anything else that changes hand size)* | Nobody: a tax on assembling combos | Draw cards |
+| T6 | Salmoneus *(faked Zeus's thunder)* | False Thunder | When you damage your opponent or their followers with a spell, you take 1 damage | Blood decks (your life change is Blood too) | Hit with followers instead |
 | T7 | Phlegyas *(burned Apollo's temple)* | The Hanging Rock | At the start of your turn, the follower in the middle of your row takes 2 damage | Put fodder in the middle (a Sheep: Gold and Bone) | Keep the middle for something sturdy; Pytho hates it |
-| T8 | Ocnus *(his rope is eaten as fast as he plaits it)* | The Rope | At the end of your turn, discard a random card from your hand | Discard decks (Libations, Lethe, §8–9) | Empty your hand |
+| T8 | Ocnus *(his rope is eaten as fast as he plaits it)* | The Rope | At the end of your turn, discard a random card from your hand | Discard decks (Sibyl, the discard trinkets, Hecate) | Empty your hand |
 | T9 | The Aloadae *(piled Ossa on Pelion to storm Olympus)* | Ossa on Pelion | Your followers can't have more than 6 attack | Wide decks don't care | Go wide, not tall |
-| T10 | Cronus *(swallowed his children)* | The Devoured | At the end of your turn, the last follower you played this turn is sacrificed | Sacrifice payoffs (Tunic of Nessus, Medea's Potion copies it back, Poseidon Major's Drown) | Play a token last |
+| T10 | Cronus *(swallowed his children)* | The Devoured | At the end of your turn, the last follower you played this turn is sacrificed | Sacrifice payoffs, and the Acolytes (their On Death) | Play a token last |
 
-Later, god-specific punishments (not Tartarus, but famous punishments of hubris), if rivals each want their own:
+Later, god-specific punishments (famous punishments of hubris), if rivals each want their own:
 
 | ID | God | Sinner | Text |
 |---|---|---|---|
@@ -354,93 +297,177 @@ Later, god-specific punishments (not Tartarus, but famous punishments of hubris)
 | T14 | Poseidon | Cassiopeia | Every fight starts with Cetus (a 3/5 sea monster) on the enemy's side |
 | T15 | Hera | Echo | You can't cast the same spell twice in a turn |
 | T16 | Dionysus | Midas | At the start of your turn, a random card in your hand turns to gold: it becomes "0 Gold: gain 1 Gold" |
+| T17 | Artemis | Actaeon | At the start of your turn, a random follower of yours is a stag: your other followers attack it if it's in front of them |
 
-## 7. New rituals
+## 7. Rituals
 
-The gods with one ritual get a second, each built to set up or finish a combo turn. Two existing weak rituals are
-reworked (Demeter's: 0.2 uses a fight and no measurable value in *02_rituals_f4*). Two new gods are proposed, each for a
-reason.
+### Each god's offerings
+
+Each god's rituals cost the same offerings (Stefan, 17 Dec: the first pass broke this). New gods share a scheme with an
+old one where the myth fits, as Hermes and the Muse already share Scroll.
+
+| God | Offerings | Rituals today | New here |
+|---|---|---|---|
+| Aphrodite | Blood | Minor, Major | |
+| Hades | Bone | Minor, Major | |
+| Hestia | Crop | Minor | Major (R1) |
+| Hermes, Muse | Scroll | Hermes both, Muse Minor | Muse Major (R6) |
+| Ares | Blood, Bone | Minor, Major | |
+| Athena | Blood, Scroll | Major | Minor (R3) |
+| Dionysus | Blood, Crop | Minor | Major (R5) |
+| Demeter | Bone, Crop | Minor, Major | |
+| Hephaestus | Bone, Scroll | Major | Minor (R4) |
+| Apollo | Crop, Scroll | Minor, Major | |
+| Hera | Blood, Crop, Scroll | Major | Minor (R2) |
+| Poseidon | Blood, Bone, Scroll | Minor, Major | |
+| Zeus, Old Ones | all four | Zeus both, Old Ones one | |
+| **Artemis** *(new)* | Blood, Bone, Crop *(the hunt: blood, bones and the wild; the one three-offering mix not taken)* | | Minor, Major (R12, R13) |
+| **Prometheus** *(new)* | Blood, Scroll *(the liver and forethought; Athena's mix, and Athena helped him)* | | Minor (R9) |
+| **Hecate** *(new)* | Bone, Scroll *(the dead and witchcraft; Hephaestus's mix)* | | Minor, Major (R10, R11) |
+
+### New rituals
 
 | ID | Ritual | Cost | Text | Job |
 |---|---|---|---|---|
-| R1 | **Hestia Major: Kindle the Hearth** | Cr4 | Lasting: at the start of your turn, gain 1 Crop for each of your followers | The big Crop payoff the audit asked for; a bank that starts every turn with fuel |
-| R2 | **Hera Minor: Hera's Vow** | Bl2 | Lose 3 life. At the start of your next turn, gain 6 life | A health battery: Blood now, Blood again next turn (the cap only lets the heal count below max) |
-| R3 | **Athena Minor: Pallas's Shield** | Bl1 Sc2 | A follower can't be damaged or destroyed until your next turn | Protect what you're building (Pithos, a multiplier follower, Zeus's target) |
-| R4 | **Hephaestus Minor: Forge a Tool** | Bo2 Sc1 | Add a random tool to your hand (Harpe of Perseus, Shield of Ajax, Talaria or Contraption). It costs 0 Gold | A battery in your hand: free spells you can hold for the big turn |
+| R1 | **Hestia Major: The Common Hearth** *(the town's shared fire, the prytaneion)* | Cr6 | Give a follower +1/+1 for each follower you have | **The big Crop payoff** (Stefan's design). Wide boards become one tall threat, and Zeus's bolt has a target worth fearing. *(Replaces Kindle the Hearth, which was Crop fuel, not a payoff; the Hearth companion B35 does that job.)* |
+| R2 | **Hera Minor: Hera's Vow** | Bl1 Cr1 Sc1 | Your offerings don't disappear at the end of this turn | **Bank a Hecatomb** (Stefan's design). Two turns of offerings spent in one. Hera keeps vows. *(Replaces the health-battery version, now C29.)* |
+| R3 | **Athena Minor: Pallas's Shield** | Bl1 Sc2 | A follower can't be damaged or destroyed until your next turn | Protect what you're building (Pithos, a multiplier, Zeus's target) |
+| R4 | **Hephaestus Minor: Forge a Tool** | Bo2 Sc1 | Add a random tool to your hand (Harpe of Perseus, Shield of Ajax, Talaria or Contraption). It costs 0 Gold | A battery in your hand: free spells to hold for the big turn |
 | R5 | **Dionysus Major: The Bacchanal** | Bl5 Cr5 | For the rest of this turn, every offering you make is doubled (Gold isn't an offering; doesn't stack) | **The go button.** You set up, you decide this is the turn, you press it |
-| R6 | **Muse Major: Calliope's Epic** | Sc4 | Deal damage to your opponent equal to the number of spells you've cast this turn | A spell-count finisher; with it, put Muse Minor in the temple pool (it's in none today) |
-| R7 | **Demeter Minor rework: The Descent** | Bo2 Cr2 | Sacrifice a follower. At the start of your next turn, summon it again with +2/+2 | Persephone: bury it now (Bone, sacrifice triggers), it returns stronger (Crop, On Enter again) |
-| R8 | **Demeter Major rework: The Granary** | Cr3 | Keep your unspent Gold and Crop for your next turn | Store the harvest: a planned Hecatomb, and a home for the 5–6 Gold cards |
-| R9 | **Prometheus Minor: Stolen Fire** *(new god)* | Cr1 Sc1 | Lose 2 life: add a First Flame to your hand *(0 Gold: deal 3 damage, restore 3 life)* | Blood, Scroll and reach. **Rival: Zeus.** Feeding Prometheus brings Zeus down, the oldest story of hubris there is |
-| R10 | **Hecate Minor: Hecate's Supper** *(new god)* | Bo1 Sc1 | Discard your hand, then draw that many cards | The discard engine (§11). Suppers for Hecate were food left at crossroads: an offering thrown away |
+| R6 | **Muse Major: Calliope's Epic** | Sc4 | Deal damage to your opponent equal to the number of spells you've cast this turn | A spell-count finisher, with Muse Minor now in the temple pool (W7) |
+| R7 | ~~Demeter Minor rework~~ | | **Cut:** Stefan likes Demeter's rituals (Minor is a win condition, Major is fuel) | |
+| R8 | ~~Demeter Major rework: The Granary~~ | | **Cut** (as R7); Gold banking is now a base rule (W12) and Hera's Vow banks offerings | |
+| R9 | **Prometheus Minor: Stolen Fire** *(new god)* | Bl1 Sc1 | Lose 2 life. Add a First Flame to your hand *(0 Gold: deal 3 damage, restore 3 life)* | Blood, Scroll and reach. **Rival: Zeus.** Feeding Prometheus brings Zeus down, the oldest story of hubris there is |
+| R10 | **Hecate Minor: Hecate's Supper** *(new god)* | Bo1 Sc1 | Discard your hand, then draw that many cards | The discard engine. Suppers for Hecate were food left at crossroads: an offering thrown away |
 | R11 | **Hecate Major: Dark of the Moon** *(new god)* | Bo3 Sc3 | Lasting: when you discard a card, gain 1 Bone (the first 4 each turn) | Discard as fuel |
+| R12 | **Artemis Minor: Loose the Hounds** *(new god)* | Bl1 Bo1 Cr1 | Summon two 1/1 Hounds (Beast, Sprint) | Bodies now: two Crop, two attacks, two deaths to come |
+| R13 | **Artemis Major: Mistress of Beasts** *(Potnia Theron)* | Bl2 Bo2 Cr3 | Lasting: when one of your Beasts kills an enemy follower, summon a 1/1 Hound (Beast, Sprint) | **A chain inside one turn:** each Hound can attack at once, and its kill makes the next Hound. Crop, Bone and face-hit Blood together. The brake is the enemy row and yours |
 
-Blessings for the new gods (drafts): Prometheus, *Fennel Stalk*: "When you gain life on your turn, deal 1 damage to a
-random enemy." Hecate, *Torchbearer*: "When you discard a card, draw a card (the first 2 each turn)"; *Keys of Hades*:
-"Followers you discard are summoned instead (the first each turn)."
+Artemis's rival is Aphrodite (Hippolytus honoured one and scorned the other), for when rivals return. Her Acolyte is A16.
 
-R7 and R8 change shipping rituals, so they're yours to approve. The class names stay (`DemeterMinor`, `DemeterMajor`),
-so saves keep working; only the effect changes.
+## 8. Acolytes
 
-## 8. New cards
+**Stefan's series (17 Dec).** One per god: a cheap follower whose effect fires **both when it enters and when it dies**.
+They're offering engines in a body: entering makes Crop and dying makes Bone on top of whatever the effect makes, and
+everything that copies, resummons or sacrifices a follower doubles them up (Zeus Minor's copy, Hades Minor and Major,
+Price of cards, Medea's Potion, Persephone C33). Each one's effect makes its god's offerings, so an Acolyte also says
+which altar it feeds. They also fill the god fights: a god's deck gets its Acolyte.
 
-Grouped by job. All Gold costs assume the flat 4 Gold a turn.
+All are **Mortal, 1 Gold, 1/1** unless noted, and every text reads *"On Enter and On Death: ..."*. Existing cards and
+tokens wherever possible.
+
+| ID | Acolyte of | Feeds | On Enter and On Death: | Notes |
+|---|---|---|---|---|
+| A1 | **Zeus** | all four | Add a free Smite to your hand | Stefan's example. Scroll from the Smite, Bone from what it kills |
+| A2 | **Hera** | Blood, Crop, Scroll | Lose 2 life, then gain 2 life | Two life changes each time: 4 Blood at no cost, and two Hera Major triggers. Milky Way (B5) makes it three changes |
+| A3 | **Aphrodite** | Blood | Your opponent loses 2 life | 2 Blood and reach |
+| A4 | **Ares** | Blood, Bone | Add a free Harpe of Perseus to your hand *(+1 attack and Frenzy)* | More attacks: kills (Bone) and face hits (Blood). Gives Harpe a home |
+| A5 | **Apollo** | Crop, Scroll | Next turn, draw a card and gain 1 Gold | Banking, like a small Apollo Minor. Laurel of Delphi (B16) doubles it |
+| A6 | **Athena** | Blood, Scroll | Add a free Shield of Ajax to your hand | With W2 it also draws. Protection that pays |
+| A7 | **Demeter** | Bone, Crop | Summon a Sheep *(0/1, On Death: gain 1 Gold)* | Bodies that die for Gold: Crop, then Bone |
+| A8 | **Dionysus** | Blood, Crop | Summon a Satyr *(On Death: draw a card)* | Fodder for his sacrifice ritual, which pays Blood |
+| A9 | **Hades** | Bone | Deal 1 damage to each other follower with 1 health | **The cascade.** Every 1-health follower dies at once, both sides, and every dying Acolyte fires its own On Death. A row of Acolytes plus one Hades Acolyte is a pop-off |
+| A10 | **Hephaestus** | Bone, Scroll | Add a free Contraption to your hand *(+1/+0)* | Cast it on the Acolyte: when it dies, Hephaestus Major gives the Contraption back too |
+| A11 | **Hermes** | Scroll | Add a Herald to your hand *(0 Gold: draw a card)* | Scroll and cards |
+| A12 | **Hestia** | Crop | Summon a 1/1 Peltast | Pure Crop: a body for a body. Targets for her rituals and Hearth-Warmth |
+| A13 | **the Muse** | Scroll | Add a free Paean to your hand *(the renamed Blessing: +2 attack)* | Melpomene already makes them |
+| A14 | **Poseidon** | Blood, Bone, Scroll | Add a free Drown to your hand | Removal that makes Scroll and Bone |
+| A15 | **the Old Ones** | all four | Summon a random 1-Gold Monster | Random bodies (Rat, Siren, Lamia, Keres...). The surprise is the point |
+| A16 | **Artemis** | Blood, Bone, Crop | Summon a 1/1 Hound (Beast, Sprint) | Feeds Mistress of Beasts |
+| A17 | **Hecate** | Bone, Scroll | Draw a card, then discard a card | Two discard triggers a life |
+
+Where they live (my pitch; Q2 in §16):
+- **In each god's deck,** when the god is built (A1 for Zeus now: Z2).
+- **In the god's pool** (§3), so beating a god puts its Acolyte in the shop.
+- **In the shop while you have that god's ritual.** Your altars then shape your shop: take Hades at a temple and
+  Acolytes of Hades start turning up. It's one rule, and it makes temples a deckbuilding choice, not only an altar
+  choice.
+
+Power check: A1 is a 1/1 and two Smites for 1 Gold, far above the curve on purpose. They're build-arounds whose payoff
+is the offerings, not the board. The AI needs to value their deaths (their `inherentValue`), or it will kill them for
+free and hand the player the second trigger.
+
+## 9. New cards
+
+All Gold costs assume the flat 4 Gold a turn (plus banked Gold, W12).
+
+### Turn-trigger followers
+
+**Stefan's request (17 Dec).** The morning star and the evening star were once thought to be two gods, Eosphorus and
+Hesperus, before the Greeks learned they were the same planet. Two cards that each double one end of the turn:
+
+| ID | Card | Type | Gold | Atk/HP | Text |
+|---|---|---|---|---|---|
+| C30 | **Eosphorus** *(the morning star)* | Divine | 2 | 1/3 | Your start-of-turn effects happen one more time |
+| C31 | **Hesperus** *(the evening star)* | Divine | 2 | 1/3 | Your end-of-turn effects happen one more time |
+| C33 | **Persephone** *(half the year below, half above)* | Divine | 3 | 1/4 | Your On Enter and On Death effects happen one more time |
+
+- **What they double:** your followers' (Strix, Hygieia, Helios, Scylla, Brontes-style), your lasting rituals'
+  (Hades Major, the Hearth), your trinkets' and blessings', and your anathemas' too (Tityos becomes 4 Blood a turn).
+  Not the god's or the enemy's.
+- **"One more time" stacks:** two Eosphoruses are three times. The brake is that they're followers: the enemy can kill
+  them, and Zeus's bolt goes for whatever got tall.
+- **Persephone is the Acolytes' card.** Every Acolyte trigger twice, and the Hades cascade twice. She's 3 Gold because
+  of it. *(My addition, not Stefan's ask: cut her if two doublers are enough.)*
+- **Open:** do "next turn" effects count as start of turn? I'd say yes (they resolve then), which overlaps Laurel of
+  Delphi (B16); then B16 becomes a whole-run Eosphorus for "next turn" effects only, which is fine.
+
+### Multipliers (Approved: "one more", 2 Gold each)
+
+The heart of making Hubris more than a Blood mechanic. They're the first thing the enemy should kill, so the AI must
+value them, and protecting them is part of the game (R3).
+
+| ID | Card | Type | Gold | Atk/HP | Text |
+|---|---|---|---|---|---|
+| C10 | Triptolemus *(Demeter's prince who carried grain to the world)* | Mortal | 2 | 1/3 | Followers entering your row on your turn make one more Crop |
+| C11 | **Thamyris** *(renamed from Orpheus, the player's own character; Thamyris was the bard who boasted he could out-sing the Muses, and they took his voice)* | Mortal | 2 | 1/3 | Your spells make one more Scroll |
+| C12 | Thanatos | Divine | 2 | 1/3 | Followers that die on your turn make one more Bone |
 
 ### Health as a cost (Blood, and healing it back)
 
 The health cap made this family work: paying life makes Blood, and healing it back makes Blood again. The best healing
-happens **at the start of your turn**: the enemy's attacks on their turn made room under the cap, and a start-of-turn
-heal turns that room into your Blood. Being hit becomes setup.
+happens **at the start of your turn**: the enemy's attacks made room under the cap, and a start-of-turn heal turns that
+room into your Blood. Being hit becomes setup.
 
 | ID | Card | Type | Gold | Atk/HP | Text |
 |---|---|---|---|---|---|
 | C1 | Blood Oath | Spell | 0 | | Lose 2 life. Draw a card |
 | C2 | Machaira *(the sacrificial knife)* | Spell | 0 | | Lose 2 life. Deal 3 damage to a follower |
-| C3 | Nekyia *(Odysseus's blood-filled trench, where the shades came to drink)* | Spell | 1 | | Lose 3 life. Summon two Shades *(1/1, On Enter: draw a card)* |
+| C3 | Nekyia *(Odysseus's blood-filled trench, where the shades came to drink)* | Spell | 1 | | Lose 3 life. Summon two Shades *(existing: 1/1, On Enter: draw a card)* |
 | C4 | Ichor | Spell | 1 | | Lose 4 life. Give a follower +3/+3 |
 | C5 | Strix | Monster | 1 | 2/2 | At the start of your turn, lose 1 life and this gains +1/+1 |
 | C6 | Korybant | Mortal | 2 | 2/3 | Whenever you lose life on your turn, this gains +1 attack |
-| C7 | Prometheus | Divine | 3 | 2/6 | At the start of your turn, lose 3 life. At the end of your turn, gain 3 life *(the eagle eats, the liver regrows: 3 Blood a turn at no net cost)* |
+| C7 | Prometheus | Divine | 3 | 2/6 | At the start of your turn, lose 3 life. At the end of your turn, gain 3 life *(the eagle eats, the liver regrows)*. **Only from his event** (Stefan, 17 Dec), not the shop |
 | C8 | Hygieia | Divine | 2 | 1/4 | At the start of your turn, gain 2 life |
-| C9 | Nepenthe | Spell | 1 | | Gain back all the life you've lost this turn *(doubles a turn's self-damage Blood)* |
+| C9 | ~~Nepenthe~~ | | | | **Cut** |
+| C29 | **Blood Debt** *(was Hera's Vow, R2's first version)* | Spell | 1 | | Lose 3 life. At the start of your next turn, gain 6 life |
 
-### Multipliers (two offerings per action)
-
-The heart of making Hubris more than a Blood mechanic. They're the first thing the enemy should kill, so the AI must
-value them (their `inherentValue`), and protecting them is part of the game (R3).
-
-| ID | Card | Type | Gold | Atk/HP | Text |
-|---|---|---|---|---|---|
-| C10 | Triptolemus *(Demeter's prince who carried grain to the world)* | Mortal | 2 | 1/3 | Your followers make 2 Crop when they enter |
-| C11 | Orpheus | Mortal | 2 | 1/3 | Your spells make 2 Scroll |
-| C12 | Thanatos | Divine | 3 | 2/4 | Followers that die on your turn make 2 Bone |
+C7 with both stars (Eosphorus, Hesperus) is 12 Blood a turn at no net cost: the kind of discovery the page is for.
 
 ### Pop-off pieces for Crop, Scroll and Bone
 
 | ID | Card | Type | Gold | Text |
 |---|---|---|---|---|
-| C13 | Aeacus's Prayer *(Zeus turned ants into the Myrmidons)* | Spell | 1 | Summon a 1/1 Myrmidon for each follower you have |
+| C13 | Aeacus's Prayer *(Zeus turned ants into the Myrmidons)* | Spell | 1 | Summon a 1/1 Peltast for each follower you have *(Peltasts, not a new Myrmidon token)* |
 | C14 | Sibylline Leaves | Spell | 1 | Add 3 Heralds to your hand *(0 Gold: draw a card)* |
 | C15 | Echo | Spell | 0 | Add a copy of the last spell you cast this turn (not an Echo) to your hand. It costs 0 Gold |
 | C16 | Apollo's Plague *(the arrows of Iliad book 1)* | Spell | 2 | Deal 1 damage to all followers. Repeat while any follower died |
 | C17 | Pyre of Patroclus | Spell | 1 | Sacrifice all your followers with 2 or less attack. Draw a card for each |
 
-### Discard: Libations
+### Discard
 
-New keyword **Libation**: *when you discard this card, ...* Pouring wine out for the gods is throwing it away as an
-offering, so the theme carries the rule. Every Libation card is fine to play and fine to pour out, which makes each one
-a decision.
+**Libations are cut** (C18–C22): too close, one to one, to the Sly keyword in *Slay the Spire 2*, which is very popular
+right now. Discarding stays as a space (Sibyl, the discard trinkets K1–K3, Hecate), with these two cards:
 
 | ID | Card | Type | Gold | Atk/HP | Text |
 |---|---|---|---|---|---|
-| C18 | Kykeon *(the barley drink of the Eleusinian Mysteries)* | Spell | 1 | | Gain 4 life. Libation: gain 2 Crop |
-| C19 | Burnt Offering *(Prometheus's trick: the gods got the bones)* | Spell | 0 | | Draw a card. Libation: gain 2 Bone |
-| C20 | Votive Tablet | Spell | 1 | | Draw 2 cards. Libation: draw a card |
-| C21 | Honey Cake *(the cake that put Cerberus to sleep)* | Spell | 1 | | An enemy follower can't attack on its next turn. Libation: draw a card |
-| C22 | Restless Shade | Mortal | 1 | 2/1 | Libation: summon it |
 | C23 | Sibyl of Cumae *(her prophecies were leaves the wind scattered)* | Mortal | 2 | 1/4 | When you discard a card, draw a card (the first 2 each turn) |
+| C32 | **Penelope** *(she unpicked her weaving every night to keep the suitors waiting)* | Mortal | 2 | 1/4 | When you discard a card, summon a 1/1 Suitor (the first 2 each turn) |
 
-### Ripening: cards that grow while you hold them
+C32 turns discards into bodies (Crop now, Bone later). The Suitor can be a renamed Peltast. There's already a Penelope
+event about her waiting: she could be its reward, as Prometheus is his.
+
+### Ripening: cards that grow while you hold them (Approved)
 
 New keyword **Ripens**: *gets better for each turn it stays in your hand.* The hand is already kept between turns; this
 makes holding a plan, not a leftover.
@@ -451,153 +478,170 @@ makes holding a plan, not a leftover.
 | C25 | Pomegranate | Spell | 0 | Summon a 0/1 Seed. Ripens: one more Seed |
 | C26 | Sealed Prophecy | Spell | 1 | Draw a card. Ripens: +1 card |
 
-### Banking and grudges
+### Banking
 
 | ID | Card | Type | Gold | Atk/HP | Text |
 |---|---|---|---|---|---|
-| C27 | **Pithos** *(the storage jar; Pandora's "box" was one)* | Object | 2 | 0/4 | Immobile. At the end of your turn, it stores up to 6 of your unspent offerings. On Death: whoever's turn it is gains them |
-| C28 | Nemesis | Divine | 2 | 1/4 | At the start of your turn, deal damage to your opponent equal to the life you lost on their turn (up to 5) |
+| C27 | **Pithos** *(the storage jar; Pandora's "box" was one)* | Object | 1 | 0/4 | Immobile. At the end of your turn, it fills with your unspent offerings, evenly, until it holds 8. On Death: whoever's turn it is gains them |
+| C28 | ~~Nemesis~~ | | | | **Cut** |
 
-The Pithos is my favourite card on this page. You can watch it fill with coloured offerings over two or three turns,
-then break it yourself on the big turn (sacrifice: Bone too). But if the enemy breaks it on *their* turn, the offerings
-are theirs. Setup, payoff and risk in one card.
+**Pithos (Stefan's numbers):** "evenly" means one of each kind in turn, skipping kinds you've run out of. With 5 Blood,
+8 Crop and 2 Bone unspent it takes 2 Bone, 3 Blood and 3 Crop. You can watch it fill with coloured offerings over two
+or three turns, then break it yourself on the big turn (sacrifice: Bone too). But if the enemy breaks it on *their*
+turn, the offerings are theirs. Setup, payoff and risk in one card.
 
-## 9. New trinkets
+## 10. New trinkets
 
-| ID | Trinket | Text | Job |
+All passive (Stefan, 17 Dec: no trinkets you activate, for now).
+
+| ID | Trinket | Text | Status |
 |---|---|---|---|
-| K1 | Waters of Lethe | When you discard a card, gain 1 Scroll (the first 3 each turn) | Discard as fuel |
-| K2 | Hecate's Torch | When you discard a card, deal 1 damage to a random enemy (the first 3 each turn) | Discard as reach (face hits are Blood) |
-| K3 | Crossroads Offering | For each card you discard this turn, gain 1 Gold next turn (up to 3) | Discard as banking |
-| K4 | Thymiaterion *(incense burner)* | At the end of your turn, every 3 unspent offerings become 1 Gold next turn (up to 3) | Nothing wasted (77–90% of offerings go unspent with one altar, Audit §3) |
-| K5 | Kernos *(a vessel with many cups, for many offerings at once)* | The first time each turn you use both your altars, gain 2 Gold | Rewards fuel altar + outlet altar |
-| K6 | Treasury of Atreus | Unspent Gold carries over to your next turn (up to 3) | Gold banking as a trinket, if not as a base rule (Audit §5) |
-| K7 | Castalian Spring | At the start of your turn, gain 3 life | Turns the enemy's damage into your Blood |
-| K8 | **Shears of Atropos** | Once a run: cut one of your heartstrings to gain 5 of each offering this turn | A Hecatomb bought with a life. Rare (a Styx unlock or a Fates reward) |
-| K9 | Phiale *(libation bowl)* | Your Libations happen twice | Libation payoff |
+| K1 | Waters of Lethe | When you discard a card, gain 1 Scroll (the first 3 each turn) | |
+| K2 | Hecate's Torch | When you discard a card, deal 1 damage to a random enemy (the first 3 each turn) | |
+| K3 | Crossroads Offering | For each card you discard this turn, gain 1 Gold next turn (up to 3) | |
+| K4 | ~~Thymiaterion~~ | | **Cut:** it rewarded waste |
+| K5 | Kernos *(a vessel with many cups)* | The first time each turn you use both your altars, gain 2 Gold | |
+| K6 | ~~Treasury of Atreus~~ | | **Cut:** Gold banking is now a base rule (W12) |
+| K7 | Castalian Spring | At the start of your turn, gain 3 life | |
+| K8 | Shears of Atropos | Once a run: cut one of your heartstrings to gain 5 of each offering this turn | **Held:** you'd activate it, a new kind of interaction. Keep for a boss trinket |
+| K9 | ~~Phiale~~ | | **Cut** with the Libations |
 
-## 10. Reworks for content without a home
+## 11. Reworks and pool changes
 
-The shared problem: defensive cards (Phalangite, Shield of Ajax, Aegis, vanilla bodies) make no offering beyond their
-Crop and do nothing in a four-turn fight (Audit §5). One fix covers most of them: **defence banks fuel for your next
-turn.** What happens on the enemy's turn pays you on yours, which turns defending into setting up.
+| ID | Card | Today | Change | Status |
+|---|---|---|---|---|
+| W1 | Phalangite | in player pools | Enemy and god decks only | **Approved** |
+| W2 | Shield of Ajax | +2 health and Taunt (1 Gold) | Add "Draw a card" | **Approved** |
+| W3 | Aegis (trinket) | Taunt followers have +2 Shield | Add "When one is attacked, draw a card next turn" | **Approved** |
+| W4 | Myrmidon (starter) | 3 Gold vanilla 3/5 | No change for now: the starter deck gets its own conversation | **Held** |
+| W5 | The 5–6 Gold cards | sit in hand | One-card engines (below), with Gold banking (W12) to save up for them | Pitch |
+| W6 | Demeter Minor and Major | | No change | **Decided** |
+| W7 | Muse Minor | in no pool | Temple pool | **Approved** |
+| W8 | Haunt | no way in | Stays a Styx card for now | **Decided** |
+| W9 | Final Rites, Macabre Festivities, Prophetic Draught | only from the Demeter event | Shop and reward pools: they're the converters that let any engine feed any altar | **Approved** |
+| W10 | Hermes Major | Sc5, cast 0.1 times a fight | Sc4 | **Approved** |
+| W11 | Blessing (spell) | name clashes with the god reward | Rename (Paean? §3) | **Approved** |
+| W12 | **Gold banking** | Gold resets every turn | **A base rule:** unspent Gold carries over to your next turn, up to 5 *(my number: a saved turn reaches 9, Helios plus change)* | **Approved** (the cap is a pitch) |
 
-| ID | Card | Today | Pitch |
+### W5: the expensive cards as one-card engines
+
+Stefan (17 Dec): cards you save up for or earn are good, and with banked Gold and the Gold makers they're viable. They
+should mostly be **one-card engine builders**. Typhon already is. Pitches for the rest:
+
+| Card | Today | Pitch | Why |
 |---|---|---|---|
-| W1 | Phalangite | Adjacent followers have +1 Shield | Add: "When an adjacent follower is attacked, gain 1 Gold next turn." Or move it to enemy and god decks only (Athena, Ares), where an on-curve aura is the right kind of card |
-| W2 | Shield of Ajax | +2 health and Taunt (1 Gold) | Add "Draw a card": it becomes Scroll fuel that doesn't cost a hand slot |
-| W3 | Aegis (trinket) | Taunt followers have +2 Shield | Add: "When one is attacked, draw a card next turn" |
-| W4 | Myrmidon (starter) | 3 Gold vanilla 3/5 | "On Enter: summon a 1/1 Peltast" (two bodies, two Crop), or cost 2 |
-| W5 | Typhon, Helios, Echidna, Scylla, Pan | 5–6 Gold, score below nothing | Add "Ripens: costs 1 less Gold" (C24's keyword), or Gold banking (R8, K6, or the base rule) |
-| W6 | Demeter Minor and Major | Bo4 Cr4 each, almost never cast | R7 and R8 |
-| W7 | Muse Minor | in no pool | Temple pool, with R6 |
-| W8 | Haunt | no way in | Shop and the Hades/Hecate pools (it draws: discard fodder) |
-| W9 | Final Rites, Macabre Festivities, Prophetic Draught | only from the Demeter event | Shop and reward pools. They're converters (Scroll to Bone and Gold, Bone to bodies, Blood to Heralds): exactly the pieces that let any engine feed any altar. Lasting Gift is already in the shop |
-| W10 | Hermes Major | Sc5, cast 0.1 times a fight | Leave it: Orpheus, F2 and B18 make Sc5 reachable. If it stays dead, Sc4 |
-| W11 | Blessing (spell) | name clashes with the god reward | Rename (§3) |
+| Pan | 5 Gold 5/5. Sprint. On Attack: draw 2 cards and gain 3 life | Sprint. **At the start of your turn, add a Panic to your hand** *(0 Gold: make a follower attack)* | "Panic" comes from Pan. An extra attack every turn, with a free spell's Scroll; Eosphorus makes it two |
+| Scylla | 5 Gold 0/6. At the end of your turn, deal 1 damage to an adjacent enemy 6 times | At the end of your turn, deal 1 damage to **a random enemy** 6 times | Six heads over the whole board: kills (Bone) and face hits (Blood). Hesperus makes it twelve |
+| Echidna | 5 Gold 4/6. On Kill: summon a Monster | **At the end of your turn,** summon a random Monster | The Mother of Monsters makes one every turn, not only on a kill: Crop every turn, bodies for sacrifice. Hesperus makes it two |
+| Helios | 6 Gold 6/6. Start of turn: destroy the rightmost enemy. End of turn: destroy the leftmost | No change | Already a one-card engine; with Eosphorus and Hesperus he clears four a turn, the run's best screenshot |
+| Typhon | 5 Gold 4/6 | No change | Stefan: already quite cool |
 
-Starter vanillas (Hoplite, Hippeis, Peltast, Thureophoros) stay as they are: they teach the board.
-
-## 11. Open design space in combat
-
-Places where the game has room for new mechanics, most already used above.
+## 12. Open design space in combat
 
 | ID | Space | Where it's used | What it opens |
 |---|---|---|---|
-| S1 | **Discard** | Libations (C18–C23), K1–K3, K9, Hecate (R10–R11), B18, T8 | Discarding is free today (drag a card to the pile). Payoffs make it fuel, and that gives draw a context: more cards means more to pour out. **Every discard payoff needs a per-turn cap** ("the first 3 each turn"): discards are free and the deck reshuffles, so an uncapped "discard: gain an offering" next to any draw is an infinite loop (§13). |
-| S2 | **Holding** | Ripens (C24–C26), B17 | The kept hand becomes a plan. It also pulls against discarding: hold it to ripen, or pour it out now. |
-| S3 | **Banking** | Pithos, the Granary, Hera's Vow, K3–K6, the Hearth | Offerings and Gold that cross turns, so a Hecatomb can be planned, not only found. |
-| S4 | **The enemy's turn pays you** | Start-of-turn heals (C8, K7), Nemesis (C28), W1–W3 | Damage taken becomes Blood room; defence becomes setup. |
+| S1 | **Discard** | Sibyl, Penelope, K1–K3, Hecate (R10, R11, A17), B18, B45, B46, T8 | Discarding is free today (drag a card to the pile). Payoffs make it fuel, which gives draw a context. **Every discard payoff needs a per-turn cap** ("the first 3 each turn"): discards are free and the deck reshuffles, so an uncapped "discard: gain an offering" next to any draw is an infinite loop. |
+| S2 | **Holding** | Ripens (C24–C26), B17 | The kept hand becomes a plan. It also pulls against discarding: hold it to ripen, or throw it now. |
+| S3 | **Banking** | Gold banking (W12), Hera's Vow (R2), Pithos, Blood Debt, K3, the Hearth, A5 | Offerings and Gold that cross turns, so a Hecatomb can be planned, not only found. |
+| S4 | **The enemy's turn pays you** | Start-of-turn heals (C8, K7), W2–W3 | Damage taken becomes Blood room; defence becomes setup. |
 | S5 | **Turn amplifiers** | The Bacchanal (R5) | A button that says "this is the turn". The Balatro-style spike. |
-| S6 | **Multiplier followers** | Triptolemus, Orpheus, Thanatos | Kill priorities on both sides; protection matters. |
-| S7 | **Companions** | B2, B10, B28, B35 | Your run's identity, on the board, every fight. |
-| S8 | **Intents** | Zeus's storm cloud (Z0), the rules in Z3 | One rule per god, shown on your board. Later: Oracle or Cassandra could reveal a normal enemy's next card. |
-| S9 | **Heartstrings as stakes** | Shears of Atropos (K8) | Your lives are already the shop's money; spending one for power is the purest hubris. |
-| S10 | **Follower types** | Mostly unused | Beast, Monster, Mortal, Divine and Object rarely matter. Artemis (Beasts and Archers, the right rival for Aphrodite), Old Ones (Monsters), Hephaestus (Objects). |
+| S6 | **Multiplier followers** | Triptolemus, Thamyris, Thanatos | Kill priorities on both sides; protection matters. |
+| S7 | **Companions** | B2, B10, B28, B35, B43 | Your run's identity, on the board, every fight. |
+| S8 | **Intents** | Zeus's storm clouds (Z0), the rules in Z3 | One rule per god, shown on your board. |
+| S9 | **Heartstrings as stakes** | Shears of Atropos (K8, held) | Your lives are already the shop's money; spending one for power is the purest hubris. |
+| S10 | **Follower types** | Artemis (Beasts: R13, A16, B42), Old Ones (Monsters), Hephaestus (Objects) | Beast, Monster, Mortal, Divine and Object rarely matter today. |
+| S11 | **Trigger timing** *(new)* | Acolytes (enter and death), Eosphorus, Hesperus, Persephone | Doubling *when* things happen rather than *what*: every follower, ritual, trinket and anathema with that timing becomes a combo piece. |
+| S12 | **Altars shape the shop** *(new)* | Acolytes in the shop while you hold their god's ritual; god pools (§3) | Temples become deckbuilding choices, and no two runs' shops look alike. |
 
-## 12. Can every offering reach the line?
+## 13. Can every offering reach the line?
 
-A rough check by hand against a first line of 20 (Stefan's "about 20/30/40/50, rising"). Sim it before trusting it.
+A rough check by hand against a first line of 20. Not simulated.
 
 | Offering | A turn that crosses 20 | Pieces it needs |
 |---|---|---|
-| **Crop** | Kindle the Hearth with 4–6 followers at the start of the turn (4–6) + Dragon Teeth (6 with Triptolemus) + Endymion and his two Sheep (6) + two cheap followers (4) = 20–22 Crop, spent on Hestia Minor 10 times. With Peltast Trumpet each cast makes its own 1/1 (2 Crop), so it runs until the row is full | Triptolemus, Kindle the Hearth, a token card or two |
-| **Scroll** | 8 spells with Orpheus = 16, one of them Sibylline Leaves, whose 3 Heralds add 6 more = 22 Scroll, spent on Hermes or Muse Minor and Calliope's Epic | Orpheus, free spells, Muse in the pool |
-| **Bone** | Poseidon Minor kills 4 (8 Bone with Thanatos), Pyre of Patroclus sacrifices 3 more (6), a second Poseidon Minor clears the Peltasts a Trojan Horse left (6) = 20 Bone, spent on Hades | Thanatos, a sweeper, a sacrifice outlet |
-| **Blood** | Already crosses (Audit §9). New: Hera's Vow, Nepenthe, the Bacchanal | |
-| **Any** | The Bacchanal doubles the rest of the turn; Golden Scales (B1) lets one engine feed both altars | |
+| **Crop** | Bank last turn's Crop with Hera's Vow (6), then Acolytes of Hestia and Demeter (4 with Triptolemus, 8 with Persephone), Dragon Teeth (6 with Triptolemus), a cheap follower or two (4) = 20+ Crop, spent on Hestia Minor until the row is right, then **The Common Hearth** on the tallest | Triptolemus, Hera's Vow, the Common Hearth, token makers |
+| **Scroll** | 8 spells with Thamyris = 16, one of them Sibylline Leaves, whose 3 Heralds add 6 = 22 Scroll, spent on Hermes (Sc4) or Muse Minor and Calliope's Epic | Thamyris, free spells (Acolytes of Zeus, Hermes, Poseidon), Muse in the pool |
+| **Bone** | A row of Acolytes and tokens, then an **Acolyte of Hades**: the cascade kills every 1-health follower on both sides (6–8 deaths, double with Thanatos), and each dying Acolyte's trigger adds more = 20 Bone, spent on Hades | Thanatos, Acolyte of Hades, token makers |
+| **Blood** | Already crosses (Audit §9). New: Acolytes of Hera and Aphrodite, Blood Debt, Aphrodite's Girdle, the Milky Way, Prometheus with the stars, the Bacchanal | |
+| **Any** | The Bacchanal doubles the rest of the turn; Hera's Vow and banked Gold turn two turns into one | |
 
-With these, a Crop, Scroll or Bone deck needs one multiplier, one payoff ritual and a few token or free cards: about
-what the Blood loop needs today (one ritual plus two or three trinkets).
+## 14. Loops and their brakes
 
-## 13. Loops and their brakes
-
-Rule 3: a "when X, gain Y" where Y pays for X needs a brake. Every loop this page creates:
+Rule 3: a "when X, gain Y" where Y pays for X needs a brake.
 
 | Loop | Brake |
 |---|---|
 | Triptolemus + Peltast Trumpet + Hestia Minor | The row (8 followers) |
 | Hecate's Supper + Waters of Lethe + Dark of the Moon | Per-turn caps (3 and 4) |
-| Aphrodite's Girdle + Aphrodite Minor | Enemy followers run out |
-| Hera's Vow, cast many times | Your health; next turn's heal stops at your maximum |
+| Hera's Vow every turn | Its cost every turn; the bank only grows by what you didn't spend |
 | The Bacchanal + Dionysus Minor + Endless Krater | Your followers run out |
-| Echo + Orpheus | Echo can't copy an Echo; Echo cards in hand |
-| Golden Scales | Paying 2 for 1 is an outlet, not a source |
+| Echo + Thamyris | Echo can't copy an Echo |
 | Aetos Dios (eagle grows per ritual) | It attacks once a turn; growth isn't income |
-| Restless Shade + Sibyl of Cumae | Sibyl's cap (2) |
-| Lord of the Dead + Charon's Obol | Bodies |
+| Sibyl or Penelope + discarding | Their caps (2) |
+| Lord of the Dead + Charon's Obol | Bodies; Obol once a turn |
+| **Acolyte of Hades + a row of Acolytes** | Each 1-health follower dies once; the row refills only by playing cards |
+| **Persephone + Acolytes + Hades Minor** | Hades Minor's cost per copy; Persephone dies like anyone |
+| **Aphrodite's Girdle + Hera Major** (heal → 2 damage → heal...) | Your maximum health: a heal at full life changes nothing, so it stops. Bounded by your missing life |
+| **The Milky Way + Hera Major** | The second heal doesn't repeat; your maximum |
+| **Eosphorus or Hesperus, stacked** | They're bodies on the board: the enemy (and Zeus's bolt) can kill them |
+| **Mistress of Beasts** (kill → Hound → kill) | The enemy row and yours |
 
-## 14. What to build first
+## 15. What to build next
 
 **Tier 1: one run with Hubris in it.**
 
-| What | Size | Notes |
+| What | Size | Status |
 |---|---|---|
-| Zeus: the Tallest Tree (Z0) with its storm cloud | M | A start-of-turn effect on the god plus a marker in the view |
-| Zeus's deck: 10 new cards and the Thunderbolt token (Z2) | M | Placeholder art first |
-| Zeus answers every Hecatomb | S | One line in the rival table |
-| The reward flow: relents, favour, blessing pick, sentence pick (§3) | M | Reuse the trinket reward screen |
+| Zeus: the Tallest Tree, the storm, his arrival and deck (Z0–Z2) | M | **Built** |
+| Acolyte of Zeus in his deck, and his pool in the shop after he's beaten | S | Pitch |
+| The reward flow: relents, favour, blessing pick, anathema pick (§3) | M | Reuse the trinket reward screen |
 | Favours F1–F4 | S | Four hooks at the four places offerings are made |
-| Blessings for every god a player can feed (B1–B37, B40–B41; Muse's wait until Muse is in a pool) | L | Many are small: tithes and standing rites share code. Or half of them first (§15) |
-| Curses: six of the ten (T1, T3, T4, T8, T9, T10 are the clearest) | M | |
+| Blessings for every god a player can feed (half first: the starter gods' and a few others) | L | Tithes and standing rites share code |
+| Anathemas: six of the ten (T1, T3, T4, T8, T9, T10 are the clearest) | M | |
 
-**Tier 2: Hecatombs beyond Blood.** Triptolemus, Orpheus, Thanatos (C10–C12); Kindle the Hearth (R1); the converters
-into the pools (W9); the Bacchanal (R5); Hera's Vow (R2); Pallas's Shield (R3).
+**Tier 2: Hecatombs beyond Blood.** The multipliers (C10–C12); Eosphorus and Hesperus; the Acolytes of the starter
+gods (Zeus, Hestia, Aphrodite, Hades, Hermes); the Common Hearth (R1); Hera's Vow (R2); the Bacchanal (R5). Plus the
+approved shipping changes (W1–W3, W7, W9–W12), which are small.
 
-**Tier 3: new systems.** Libations and discard payoffs, Ripens, the Pithos, Nemesis and the start-of-turn heals,
-Prometheus and Hecate, the Shears.
+**Tier 3: new systems.** Ripens, the Pithos, Persephone and the rest of the Acolytes, the W5 reworks, Artemis,
+Prometheus and Hecate, the discard pieces.
 
-Then test: DuelSim the archetype decks with the Tier 2 pieces (does each offering reach 20?), and DuelSim Zeus against
-a post-Hecatomb board (does he take about two followers a turn?).
+## 16. Concerns and open questions
 
-## 15. Concerns and open questions
+My worries:
 
-My honest worries first:
-
-- **This is a lot of content before the fun is proven.** About 40 blessings, 16 curses, 10 god cards, 11 rituals, 28
-  cards and 9 trinkets. The Hubris build order says prove the fun first. I'd build Tier 1 with **half** the blessings
-  (the starter gods' and a few others) and six curses, play it, then fill in. Content written now can wait on a page.
-- **The god fight comes right after the best turn of the run.** If Zeus's first turn wipes the board the player just
-  built, it'll feel like punishment for playing well. The Tallest Tree is one follower a turn on purpose; watch the rest
-  of his deck doesn't add up to a wipe.
-- **Discounts fight Hubris.** Nothing here discounts offerings; the existing discount trinkets still do. Worth deciding
-  whether to keep them in the pool once Hubris ships, or have them reduce Gold instead.
-- **Text length.** Caps like "the first 3 each turn" cost a line. I kept them to the discard family, where they're
-  needed.
+- **Still a lot of content before the fun is proven.** Tier 1 with half the blessings and six anathemas, played, tells
+  us more than any page.
+- **The Acolytes are strong on purpose,** and the first one players meet is in Zeus's hands. Two of them in his deck is
+  up to four Smites on your board over the fight. If his fight starts feeling like a wipe, that's the first thing to
+  take out.
+- **Timing doublers and the AI.** Eosphorus, Hesperus and Persephone make some boards worth far more than their stats.
+  The AI needs to value them as kill targets, or they'll never die.
+- **Discounts fight Hubris.** Nothing here discounts offerings; the existing discount trinkets (Ares' Whetstone and
+  co.) still do. Worth deciding whether they stay once Hubris ships, or reduce Gold instead.
 - **Positional cards stay weak for enemies** until the AI learns placement (Audit §8). Zeus's deck avoids them.
 
-Questions (my recommendation in brackets):
+Answered (17 Dec):
 
-1. **Who comes in the slice?** Zeus for every Hecatomb, including when Zeus's own ritual crosses? [Yes for the slice: "You
-   presume to command the king of the gods?" Hera is the second god to build, and takes over when Zeus is fed.]
-2. **Curses: fixed per rival, or choose one of two from the Tartarus pool?** [Choose one of two. Zeus judged most of
-   Tartarus's sinners, so every punishment fits him.]
-3. **"Curse" for the player-facing word**, and the spec's *wrath* renamed to match? [Yes; the screen can say "Zeus
-   sentences you".]
-4. **The Blessing spell's name** (§3).
-5. **Keywords:** *Libation* (discard) and *Ripens* (held)? Or other words.
-6. **Gold banking:** a base rule (the audit's pitch), a ritual (R8), a trinket (K6), or none?
-7. **Demeter reworks (R7, R8)?** They replace two shipping rituals.
-8. **New gods:** Prometheus (whose ritual brings Zeus) and Hecate (discard)? Artemis later, as Aphrodite's rival?
-9. **God cards as rewards:** after beating Zeus, could one of his cards (an Eagle, Brontes) be offered later? [Later; it
-   would make god fights collectible.]
+1. **Who comes in the slice?** Zeus for every Hecatomb.
+2. **Anathemas:** choose one of two from the Tartarus pool.
+3. **The word for a curse:** *anathema*.
+4. **The Blessing spell:** renamed (the name is Q1 below).
+5. **Keywords:** no Libation; yes Ripens.
+6. **Gold banking:** a base rule.
+7. **Demeter:** her rituals stay as they are.
+8. **New gods:** yes to Prometheus and Hecate; Artemis needs rituals (now R12, R13).
+9. **God cards as rewards:** each god has a pool that joins the shop for the rest of the run.
+
+Open (my recommendation in brackets):
+
+1. **The Blessing spell's new name.** [Paean.]
+2. **Where Acolytes live.** God decks and pools for sure; also the shop while you hold that god's ritual? [Yes: it makes
+   temples a deckbuilding choice.]
+3. **Gold banking's cap,** and does the enemy bank too? [Up to 5; the enemy doesn't, since the AI spends everything
+   anyway.]
+4. **"Next turn" effects and Eosphorus:** does he double them? [Yes.]
+5. **Persephone:** keep the third doubler, or is it one too many with the Acolytes? [Keep, at 3 Gold, and watch it.]
+6. **Acolyte of Hades hits both sides.** Fine, or your side only? [Both: it's also removal against wide enemies.]
+7. **Eros (B13)** still pays only through Aphrodite's rituals. Rewrite it too? [Leave it: it's a companion, and it
+   reads as hers.]
