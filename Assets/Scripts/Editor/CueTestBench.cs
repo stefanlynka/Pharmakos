@@ -36,6 +36,7 @@ public static class CueTestBench
         foreach (Player player in new[] { State.Human, State.AI })
         {
             player.Health = 60;
+            player.StartingHealth = Mathf.Max(player.StartingHealth, 60); // health is capped at StartingHealth
             ViewPlayer view = View.Instance.GetViewPlayer(player);
             if (view != null)
                 view.SetHealth(60);

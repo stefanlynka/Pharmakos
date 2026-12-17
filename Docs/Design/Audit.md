@@ -44,7 +44,7 @@ The numbers here are the shipping (Blitz) rules.
   | **Crop** | any follower entering any row (yours or theirs: Release Prey, Dragon Teeth on the enemy still pay you) | bodies, so cards and tokens | Hestia (Cr2) |
   | **Scroll** | each spell you cast (free spells too) | spells cast | Hermes (Sc2 / Sc5), Muse (Sc2, not obtainable) |
   | **Bone** | any follower dying on your turn, on either side | deaths: trades, sacrifices, sweepers | Hades (Bo3 / Bo5) |
-  | **Blood** | any change in either player's life on your turn: damage, self-damage and healing all count, with no cap | **the size of the numbers** | Aphrodite (Bl2 / Bl7) |
+  | **Blood** | any change in either player's life on your turn: damage, self-damage and healing all count (healing stops at max health since 17 Dec, so only real changes count) | **the size of the numbers** | Aphrodite (Bl2 / Bl7) |
 
 - **Everything is this turn.** Offerings vanish at end of turn; the hand is kept and refills to 6; Gold resets to 4.
   Every turn is a self-contained puzzle with a budget of about 4 Gold and 6 cards.
@@ -86,7 +86,8 @@ And where it can break:
   expensive ritual is easier for Blood decks. In the strong decks of *05_hubris_archetypes*, Blood is 47–71% of
   all offerings made (64% in turns that spent 30 or more on rituals); only the Old Ones deck, which pays all four
   evenly, falls to 28%.
-- **Loops have no brake.** Life has no cap and healing makes Blood, so "ritual → gain life" trinkets (Vial of Ambrosia:
+- **Loops have no brake** *(fixed 17 Dec: health is now capped at the fight's starting health, so healing only makes
+  Blood after you've lost health; the numbers below were measured before the cap)*. Life had no cap and healing makes Blood, so "ritual → gain life" trinkets (Vial of Ambrosia:
   +3 life per ritual) refund Blood-priced rituals: with Vial, Aphrodite Minor (Bl2) pays for itself plus one, limited
   only by targets. Fine while targets run out; worth watching as content grows (section 6).
 - **The enemy can't play the geometry.** The shipping AI always puts followers on the right end (section 8), so a third
@@ -369,7 +370,7 @@ to, drawn from sections 2–9. All **Pitch**.
 2. **Name the verb.** A god's content plays its verb: the offerings its rituals ask for. A blessing feeds that verb, a
    rival's deck plays its own verb against you, a wrath taxes a verb.
 3. **Loops need a brake.** A new "when X, gain Y" where Y can pay for X needs a limit (once a turn, a target that runs
-   out, a cost that grows). Blood refunds are the riskiest, because life has no cap.
+   out, a cost that grows). Blood refunds were the riskiest while life had no cap (capped since 17 Dec); health costs next to heals still need one.
 4. **Count-based offerings need multipliers to reach big turns.** If Hubris should be reachable by non-Blood decks, some
    payoffs must make 2+ Crop, Scroll or Bone from one action (section 9).
 5. **Enemies can't hold, so enemy cards should want to be played now.** Give enemies effects that are good on curve

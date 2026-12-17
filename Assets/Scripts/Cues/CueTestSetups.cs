@@ -196,6 +196,9 @@ public static class CueTestSetups
 
         human.Health = setup.HumanHealth;
         ai.Health = setup.AiHealth;
+        // Health is capped at StartingHealth; keep the cap at least as high as the staged health.
+        human.StartingHealth = Mathf.Max(human.StartingHealth, setup.HumanHealth);
+        ai.StartingHealth = Mathf.Max(ai.StartingHealth, setup.AiHealth);
 
         var humanDelayed = new HashSet<DelayedGameAction>(human.StartOfTurnActions);
         var aiDelayed = new HashSet<DelayedGameAction>(ai.StartOfTurnActions);

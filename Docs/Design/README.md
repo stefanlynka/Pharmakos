@@ -57,7 +57,11 @@ Newest first. One line per decision: date, what, who, where it's written.
 
 | Date | Decision | By | Page |
 |---|---|---|---|
-| 2026-12-17 | Each offering keeps one simple rule with no exceptions; balance comes from content or from a rule that stays that simple. Leaning (not decided): cap health at its maximum so only real health changes make Blood. | Stefan | [Audit.md](Audit.md) §10 |
+| 2026-12-17 | Health is capped at the fight's starting health (shown as current/max on the portrait), so only real health changes make Blood. Built. | Stefan | [Audit.md](Audit.md) §1 |
+| 2026-12-17 | God-fight reward: a random offering multiplier from the fed god's ritual **and** a pick of one of 2–3 blessings from that god's pool. | Stefan | [Hubris.md](../Hubris.md) |
+| 2026-12-17 | Starting devotions: eventually one per Minor ritual; a run offers 3 at random from the unlocked pool. Zeus Major gets a nerf at some point. | Stefan | [Audit.md](Audit.md) §4 |
+| 2026-12-17 | Hubris is worth delaying launch for: the missing hook was the game's biggest problem, and playtesters twice named chaining effects as their favourite part. | Stefan | [Hubris.md](../Hubris.md) |
+| 2026-12-17 | Each offering keeps one simple rule with no exceptions; balance comes from content or from a rule that stays that simple. | Stefan | [Audit.md](Audit.md) §10 |
 | 2026-12-17 | Direction: much more content that costs health. | Stefan | [Audit.md](Audit.md) §10 |
 | 2026-12-17 | The system is **Hubris**; its moment is a **Hecatomb** (the player-facing word for now). | Stefan | [Hubris.md](../Hubris.md) |
 | 2026-12-17 | The Hubris line is 50 for now, on in every editor and dev-build run, to measure real turns before tuning. | Stefan | [Hubris.md](../Hubris.md) |

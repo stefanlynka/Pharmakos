@@ -54,6 +54,8 @@ public class Player : ITarget
 
     public int Health = 20;
     public int StartingHealth = 5;
+    /// <summary>Health can't be raised above this (the health the fight started with), so healing at full makes no Blood.</summary>
+    public int MaxHealth => StartingHealth;
     public int CurrentHeartStrings = 3;
     public string Name { get { return IsHuman ? "Human" : "AI"; } }
     public bool IsHuman = false;
@@ -269,6 +271,7 @@ public class Player : ITarget
         copy.AttachToGameState(newGameState);
 
         copy.Health = Health;
+        copy.StartingHealth = StartingHealth;
         copy.CurrentHeartStrings = CurrentHeartStrings;
         copy.IsHuman = IsHuman;
         copy.CardsPerTurn = CardsPerTurn;
@@ -784,6 +787,13 @@ public class Player : ITarget
 
     public void ChangeHealth(ITarget source, int value)
     {
+        // Healing stops at MaxHealth (and never lowers health already above it), so only real changes make Blood.
+        if (value > 0)
+        {
+            value = Mathf.Clamp(MaxHealth - Health, 0, value);
+            if (value == 0) return;
+        }
+
         if (TryConsumeHeartStringInsteadOfLethalDamage(source, value))
         {
             return;

@@ -40,6 +40,7 @@ public class ViewPlayerPortrait : MonoBehaviour
         this.player = player;
 
         SetHealthVisible(true);
+        UpdateHealthText();
 
         PortraitRenderer.sprite = Resources.Load<Sprite>("Images/Portraits/" + player.PlayerDetails.PortraitName);
         SyncColorOverlay();
@@ -73,12 +74,22 @@ public class ViewPlayerPortrait : MonoBehaviour
     public void ChangeHealth(int change)
     {
         health += change;
-        HealthText.text = health.ToString();
+        UpdateHealthText();
     }
     public void SetHealth(int newHealth)
     {
         health = newHealth;
-        HealthText.text = health.ToString();
+        UpdateHealthText();
+    }
+
+    /// <summary>Current health, with the maximum small after it: healing stops at the maximum (Player.MaxHealth).</summary>
+    void UpdateHealthText()
+    {
+        int max = player != null ? player.MaxHealth : 0;
+        // Three-digit pairs don't fit the seal (they wrap), so very high health shows only the current number.
+        HealthText.text = max > 0 && health <= max && max < 100
+            ? $"{health}<size=55%><alpha=#B0>/{max}</size>"
+            : health.ToString();
     }
     public int GetHealth()
     {
