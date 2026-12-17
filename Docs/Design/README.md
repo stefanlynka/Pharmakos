@@ -1,0 +1,64 @@
+# Design notes
+
+Shared design reference for Hecatomb: how the game works, what the content does, what the data says, and what we've
+decided. Stefan has final say on design and content; agents analyse, pitch and prototype. Keep these current: when a
+decision is made, log it below and fix the page it changes.
+
+| Page | What it is |
+|---|---|
+| [Audit.md](Audit.md) | The design audit (Dec 2026): what makes the game work, the economy, every content type's roles, enemies and the difficulty curve, the AI, gaps, issues, and pitches for the content still to come. Start here. |
+| [Catalogue.md](Catalogue.md) | Every follower, spell, ritual, trinket and enemy deck, with where players get it and who uses it. Generated from the code; regenerate after content changes. |
+| [../Hubris.md](../Hubris.md) | The Hubris spec (the hook): the line, the Hecatomb, the Ire, god fights. |
+| [../StyleGuide.md](../StyleGuide.md) | Visual rules (not design, but every content pitch has to fit it). |
+
+## How we write these
+
+- Every claim that came from a simulation names its batch (for example *02_rituals_f4*), so it can be rerun after a
+  change. Numbers without a batch are from reading the code.
+- Proposals are marked **Pitch** (an agent's idea, not agreed), **Decided** (Stefan said so) or **Open** (a question for
+  Stefan). The Hubris spec uses the same marks.
+- Sim results are evidence, not verdicts: the simulated player is a search AI, not a person (see *Limits* below).
+
+## Tools
+
+- **DuelSim** (`Assets/Scripts/Dev/DuelSim.cs`, editor and dev builds only): fights whole combats headless, on worker
+  threads, with the game's real rules, cards and AI. About one fight a second.
+  - Each side is a deck, two altars, trinkets, a starting row, health, gold and a policy: `Ai` (the shipping enemy AI's
+    order: cards, then the altars, then attacks) or `Combo` (the same search, but altars can be used at any point and
+    followers can go on either end, closer to how a person plays a turn).
+  - `DuelSim.Starter(fight)` is the run's starting deck with the player's health for that fight; `DuelSim.Enemy(deck,
+    floor)` is an enemy exactly as the run builds it on that floor (pool, altars, trinkets, row, Twist of Fate, health,
+    gold).
+  - `DuelSim.Start(batch, matchups, seed)` runs a batch and writes `Claude/Design/Sim/<batch>_fights.csv`, `_turns.csv`
+    and `_summary.md`. Seeds are paired: fight *i* against an enemy has the same seed in every matchup, so two player
+    variants meet the same enemy draws.
+  - Run it from MCP `execute_code` in play mode after `Controller.Instance.StartTestChamber()`. The batches used in the
+    audit are listed in its appendix with their code.
+- **`python Tools/Design/sim_report.py <batch> --group-by variant --baseline "<variant>"`**: win rate, margin (how
+  decisively a fight was won or lost), turns, ritual uses and best ritual turn per variant, and each variant against a
+  baseline fight for fight.
+- **`DesignCatalogue.Write()`** (`Assets/Scripts/Dev/DesignCatalogue.cs`, or Tools → Design Catalogue, in play mode):
+  regenerates [Catalogue.md](Catalogue.md).
+- **`python Tools/Hubris/hubris_report.py`**: what real runs spend on rituals per turn (from the Hubris turn log).
+
+### Limits of the simulation
+
+- The simulated player is a search AI. It plans one turn at a time with a bounded search (about 2,000 state copies a
+  plan), never discards, and doesn't plan across turns (holding cards, setting up next turn). People play better
+  turns than it does, and worse ones; compare variants with each other, not with real win rates.
+- Followers go on the right end (`Ai`) or either end (`Combo`), never in the middle, so adjacency cards are
+  undervalued.
+- No heartstrings, no run map: each fight starts fresh. Card value is measured in a fixed deck, not in the deck a run
+  would build around it.
+
+## Decision log
+
+Newest first. One line per decision: date, what, who, where it's written.
+
+| Date | Decision | By | Page |
+|---|---|---|---|
+| 2026-12-17 | The system is **Hubris**; its moment is a **Hecatomb** (the player-facing word for now). | Stefan | [Hubris.md](../Hubris.md) |
+| 2026-12-17 | The Hubris line is 50 for now, on in every editor and dev-build run, to measure real turns before tuning. | Stefan | [Hubris.md](../Hubris.md) |
+| 2026-12-17 | Art, animation and music for Hubris wait until god content is designed and tested. | Stefan | [Hubris.md](../Hubris.md) |
+| 2026-12-17 | Before more content: a design audit of what exists, kept here as a living reference. | Stefan | [Audit.md](Audit.md) |
+| 2026-12-16 | Hubris counts offerings spent on rituals per turn; crossing is deliberate; the Ire lasts until end of turn; a sated god no longer counts; staged runs (A1–A3) for onboarding; willing to move the release date. | Stefan | [Hubris.md](../Hubris.md) |

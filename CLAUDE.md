@@ -10,6 +10,8 @@ The game's release title is **Hecatomb**; "Pharmakos" is only the repo/project n
 
 **Visual changes** must follow [Docs/StyleGuide.md](Docs/StyleGuide.md) (palette, two typefaces, interaction states, UI components). If a change needs something the guide doesn't cover, propose an addition to the guide.
 
+**Design work** starts from [Docs/Design/README.md](Docs/Design/README.md): the design audit, the generated content catalogue, the fight simulator and the decision log. Log design decisions there and keep the pages current.
+
 ## Working with the editor (MCP for Unity)
 
 - The Unity editor is reachable through the `UnityMCP` server (`http://127.0.0.1:8080/mcp`). It only works while the editor is open with MCP for Unity started; if the tools are missing, ask the user to open Unity / start the server and reconnect.
