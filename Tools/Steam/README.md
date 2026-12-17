@@ -4,7 +4,7 @@ Say **"push a build to Steam"** to Claude: the `steam-push` skill (`.claude/skil
 
 | Step | How |
 |---|---|
-| Pre-flight checks | `ReleaseBuild.Preflight()` (also **Tools → Steam → Pre-flight Check**): compiles, scene saved, only GameScene in the build, no active Test Chamber button, no testing toggles left on (`OverworldMapNode.DevMoveAnywhere`, `ProgressionHandler.FORCED_FIRST_EVENT` / `FORCED_STARTER_BUNDLE_RITUAL`), bug-report webhook file present |
+| Pre-flight checks | `ReleaseBuild.Preflight()` (also **Tools → Steam → Pre-flight Check**): compiles, scene saved, only GameScene in the build, no active Test Chamber button, no testing toggles left on (`OverworldMapNode.DevMoveAnywhere`, `ProgressionHandler.FORCED_FIRST_EVENT` / `FORCED_STARTER_BUNDLE_RITUAL` / `HUBRIS_OVERRIDE`), bug-report webhook file present |
 | Version | `ReleaseBuild.BumpVersion()`: +0.01, committed as "Version X.XX for Steam" |
 | Build | `ReleaseBuild.Build()` (also **Tools → Steam → Build Release (Windows)**): clean release build into `Builds/Steam/Windows`, `*_DoNotShip` removed |
 | Smoke test | `Tools/Steam/smoke.ps1`: runs the build for 25 s with its own log and fails on crashes or exceptions |

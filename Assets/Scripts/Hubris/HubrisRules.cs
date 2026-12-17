@@ -81,12 +81,12 @@ public static class HubrisRules
         if (testChamber)
         {
             Enabled = chamberLine > 0;
-            StartingLine = chamberLine > 0 ? chamberLine : settings.StartingLine;
+            StartingLine = chamberLine > 0 ? chamberLine : RunLine(settings);
         }
         else
         {
             Enabled = settings.OnInThisBuild;
-            StartingLine = settings.StartingLine;
+            StartingLine = RunLine(settings);
         }
         ResetRun();
         if (Enabled)
@@ -99,7 +99,7 @@ public static class HubrisRules
     {
         HubrisSettings settings = ReadSettings();
         Enabled = settings.OnInThisBuild;
-        StartingLine = settings.StartingLine;
+        StartingLine = RunLine(settings);
         ResetRun();
         if (save != null)
         {
@@ -122,6 +122,10 @@ public static class HubrisRules
         save.hubrisSatedGods = new List<string>(satedGods);
         save.hubrisBestTurn = BestTurnThisRun;
     }
+
+    /// <summary>A run's starting line: ProgressionHandler.HUBRIS_OVERRIDE when it's set (testing), else the settings'.</summary>
+    static int RunLine(HubrisSettings settings) =>
+        ProgressionHandler.HUBRIS_OVERRIDE > 0 ? ProgressionHandler.HUBRIS_OVERRIDE : settings.StartingLine;
 
     static HubrisSettings ReadSettings()
     {

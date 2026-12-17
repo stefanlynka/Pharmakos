@@ -101,11 +101,14 @@ These are the only places outside this folder that know about it:
 - **Weigh a god headless:** `DuelSim.God("Zeus", crossingsBefore, withRule)` is the god as it comes down; matchups
   against the archetype decks are in `Claude/Design/Sim/07_zeus_*`.
 - **The kill path:** make the second cast `MajorRitual.Play(Player2)`. The test enemy has 1 health.
+- **A lower line in runs:** set `ProgressionHandler.HUBRIS_OVERRIDE` (offerings spent in one turn, -1 = off). It
+  replaces `HubrisSettings.StartingLine` at run start and on Continue; the line still rises by `LineStep` after each
+  Hecatomb. The test chamber row keeps its own line. The Steam pre-flight fails while it's set.
 - **A run:** `Controller.Instance.StartGame()` gives line 50; enter a node with
   `BeginEncounterFromOverworldNode(node)` (find a `Combat` node at `R == 1`). The counter is hidden until you have a
   ritual.
-- **The soak bot** logs as mode `soak`. To make it cross, lower `HubrisSettings.StartingLine` (to about 8) before
-  `SoakBot.Begin`, and set it back to 50 afterwards.
+- **The soak bot** logs as mode `soak`. To make it cross, set `HUBRIS_OVERRIDE` to about 8 (or lower
+  `HubrisSettings.StartingLine` and set it back to 50 afterwards).
 - **Time animations from `View.Instance.AnimationHandler.AnimationActionQueue` transitions.** A loop of
   `ScreenCapture.CaptureScreenshot` calls runs well behind its `WaitForSecondsRealtime`, so contact sheets overstate
   the gaps.

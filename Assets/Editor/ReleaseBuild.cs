@@ -83,6 +83,8 @@ public static class ReleaseBuild
             if (!string.IsNullOrEmpty(value))
                 fails.Add("FAIL ProgressionHandler." + name + " is \"" + value + "\": every run would get it.");
         }
+        if (ProgressionHandler.HUBRIS_OVERRIDE > 0)
+            fails.Add("FAIL ProgressionHandler.HUBRIS_OVERRIDE is " + ProgressionHandler.HUBRIS_OVERRIDE + ": every run's Hecatomb line would be that.");
 
         string defines = PlayerSettings.GetScriptingDefineSymbolsForGroup(BuildTargetGroup.Standalone);
         if (!string.IsNullOrEmpty(defines)) notes.Add("note Scripting define symbols: " + defines);
