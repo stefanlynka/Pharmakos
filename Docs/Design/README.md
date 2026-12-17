@@ -57,6 +57,8 @@ Newest first. One line per decision: date, what, who, where it's written.
 
 | Date | Decision | By | Page |
 |---|---|---|---|
+| 2026-12-17 | Each offering keeps one simple rule with no exceptions; balance comes from content or from a rule that stays that simple. Leaning (not decided): cap health at its maximum so only real health changes make Blood. | Stefan | [Audit.md](Audit.md) §10 |
+| 2026-12-17 | Direction: much more content that costs health. | Stefan | [Audit.md](Audit.md) §10 |
 | 2026-12-17 | The system is **Hubris**; its moment is a **Hecatomb** (the player-facing word for now). | Stefan | [Hubris.md](../Hubris.md) |
 | 2026-12-17 | The Hubris line is 50 for now, on in every editor and dev-build run, to measure real turns before tuning. | Stefan | [Hubris.md](../Hubris.md) |
 | 2026-12-17 | Art, animation and music for Hubris wait until god content is designed and tested. | Stefan | [Hubris.md](../Hubris.md) |

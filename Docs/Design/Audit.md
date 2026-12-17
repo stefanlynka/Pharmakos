@@ -374,6 +374,12 @@ to, drawn from sections 2–9. All **Pitch**.
    payoffs must make 2+ Crop, Scroll or Bone from one action (section 9).
 5. **Enemies can't hold, so enemy cards should want to be played now.** Give enemies effects that are good on curve
    (bodies, auras, on-enter, start-of-turn) and leave timing tricks to the player.
+6. **One rule per offering, no exceptions** (Stefan, 17 Dec). Players track four offerings already; each must stay one
+   sentence they never have to reread. Balance them with content, or with a rule change that keeps the rule that
+   simple (a health cap passes; "sacrifices pay by size, other deaths pay 1" doesn't).
+7. **Health is a cost** (Stefan, 17 Dec: direction). Much more content should cost health: it makes Blood, makes Blood
+   again when healed back, and fits the sacrifice tone. Health costs belong on cards; on a repeatable altar effect
+   next to a per-ritual heal (Vial of Ambrosia) they'd loop.
 
 ### Gods: verbs and what each piece should do
 
