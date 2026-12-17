@@ -1,0 +1,212 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+/// <summary>
+/// The gods who come down after a Hecatomb (prototype placeholders: decks, health and entering followers are a first
+/// guess for playtesting, not designed content; see Docs/Hecatomb.md). A god fights with its own rituals, from
+/// RitualList by name ("HeraMajor"; a god without one leaves that altar empty). <see cref="Dress"/> turns the enemy
+/// player into the god in place, so the fight, the player's board and every ID the view holds stay as they are.
+/// </summary>
+public static class HecatombGods
+{
+    /// <summary>A god's health: 30, and 10 more for every god already come down this run (placeholder).</summary>
+    public static int Health(int crossingsBefore) => 30 + 10 * crossingsBefore;
+
+    class GodDef
+    {
+        public string[] Deck;
+        public string[] Entering;
+    }
+
+    // Card class names (CardList). "Name*3" is three copies.
+    static readonly Dictionary<string, GodDef> gods = new Dictionary<string, GodDef>
+    {
+        ["Zeus"] = new GodDef
+        {
+            Deck = new[] { "Lightning*3", "Smite*2", "Pegasus*2", "Cyclops*2", "Hoplite*3", "Phalangite*2", "Helios", "Blessing*2" },
+            Entering = new[] { "Cyclops", "Pegasus" },
+        },
+        ["Hera"] = new GodDef
+        {
+            Deck = new[] { "Hydra", "NemeanLion", "Lamia*2", "Peltast*3", "Hoplite*3", "Smite*2", "Blessing*3", "Confusion*2", "Vengeance" },
+            Entering = new[] { "NemeanLion", "Lamia" },
+        },
+        ["Athena"] = new GodDef
+        {
+            Deck = new[] { "Hoplite*3", "Phalangite*3", "ShieldOfAjax*2", "Odysseus", "Diomedes", "Gorgon", "Thureophoros*2", "Scry*2", "Blessing*2", "Smite" },
+            Entering = new[] { "Gorgon", "Hoplite" },
+        },
+        ["Poseidon"] = new GodDef
+        {
+            Deck = new[] { "Nereid*3", "Scylla", "Charybdis", "Drown*2", "Cyclops*2", "Pegasus", "Peltast*3", "Scry*2", "Smite*2" },
+            Entering = new[] { "Scylla", "Nereid" },
+        },
+        ["Hades"] = new GodDef
+        {
+            Deck = new[] { "Shade*3", "Charon", "Cerberus", "Keres*2", "Erinyes*2", "Haunt*3", "StygianPact*2", "Ataphoi*2", "Phantasma*2" },
+            Entering = new[] { "Cerberus", "Shade" },
+        },
+        ["Demeter"] = new GodDef
+        {
+            Deck = new[] { "Satyr*3", "Boar*3", "Pan", "Maenad*2", "Restoration*3", "Blessing*2", "Sheep*2", "Endymion" },
+            Entering = new[] { "Boar", "Pan" },
+        },
+        ["Hermes"] = new GodDef
+        {
+            Deck = new[] { "Ekdromos*3", "Hippeis*3", "Talaria*3", "Herald*3", "Pegasus*2", "Peltast*3", "Confusion*2" },
+            Entering = new[] { "Hippeis", "Ekdromos" },
+        },
+        ["Apollo"] = new GodDef
+        {
+            Deck = new[] { "Toxotes*3", "OracleOfDelphi", "Pytho", "Asclepius", "Cassandra", "Calchas", "Melpomene", "Podalirius", "Scry*3", "Blessing*2", "Smite*2", "PropheticDraught*2" },
+            Entering = new[] { "Pytho", "Toxotes" },
+        },
+        ["Ares"] = new GodDef
+        {
+            Deck = new[] { "Myrmidon*3", "Hippeis*2", "Phalangite*3", "Amazon*2", "Hippolyta", "DragonTeeth*2", "Roar*2", "Smite*2", "Achilles" },
+            Entering = new[] { "Achilles", "Myrmidon" },
+        },
+    };
+
+    /// <summary>
+    /// Turns the live enemy player into the god, in place (its ID and view stay): its lasting effects, delayed actions,
+    /// hand, deck and discard go; the god's health, rituals and deck come in. Returns the god's entering followers
+    /// (not yet initialised or summoned) and the old hand (for the view to remove).
+    /// </summary>
+    public static void Dress(Player enemy, string god, int crossingsBefore, out List<Follower> entering, out List<Card> removedHand)
+    {
+        GameState state = enemy.GameState;
+
+        // The old enemy's lasting effects (its rituals' buffs, its trinkets) go with it. Unapply isn't relied on
+        // elsewhere in the game, so a failure here is logged, not fatal.
+        foreach (PlayerEffect effect in new List<PlayerEffect>(enemy.PlayerEffects))
+        {
+            try { effect.Unapply(); }
+            catch (Exception e) { Debug.LogWarning("Hecatomb: couldn't unapply " + effect.GetType().Name + ": " + e.Message); }
+        }
+        enemy.PlayerEffects.Clear();
+        enemy.StartOfTurnActions.Clear();
+        enemy.EndOfTurnActions.Clear();
+        enemy.StartOfEveryTurnActions.Clear();
+        enemy.EndOfEveryTurnActions.Clear();
+
+        removedHand = new List<Card>(enemy.Hand);
+        foreach (Card card in enemy.Hand) state.TargetsByID.Remove(card.ID);
+        foreach (Card card in enemy.Deck) state.TargetsByID.Remove(card.ID);
+        foreach (Card card in enemy.Graveyard) state.TargetsByID.Remove(card.ID);
+        enemy.Hand.Clear();
+        enemy.Deck.Clear();
+        enemy.Graveyard.Clear();
+        if (enemy.MinorRitual != null) state.TargetsByID.Remove(enemy.MinorRitual.ID);
+        if (enemy.MajorRitual != null) state.TargetsByID.Remove(enemy.MajorRitual.ID);
+
+        enemy.LoadDetails(Build(god, crossingsBefore), 1);
+        enemy.MinorRitual?.Init(enemy);
+        enemy.MajorRitual?.Init(enemy);
+        enemy.LoadDeck(enemy.DeckBlueprint);
+
+        foreach (OfferingType type in new List<OfferingType>(enemy.Offerings.Keys))
+            enemy.Offerings[type] = 0;
+        enemy.Offerings[OfferingType.Gold] = enemy.GoldPerTurn;
+        foreach (OfferingType type in new List<OfferingType>(enemy.FollowerCostReductions.Keys))
+            enemy.FollowerCostReductions[type] = 0;
+        foreach (OfferingType type in new List<OfferingType>(enemy.RitualCostReductions.Keys))
+            enemy.RitualCostReductions[type] = 0;
+        enemy.TurnNumber = 0;
+        enemy.CurrentHeartStrings = 0;
+        enemy.ApplyTrinketBuffs();
+
+        entering = new List<Follower>(enemy.StartingBattleRow);
+    }
+
+    static PlayerDetails Build(string god, int crossingsBefore)
+    {
+        if (!gods.TryGetValue(god, out GodDef def))
+        {
+            Debug.LogWarning("Hecatomb: no placeholder deck for " + god + "; using Zeus's.");
+            def = gods["Zeus"];
+        }
+
+        var details = new PlayerDetails
+        {
+            IsEnemy = true,
+            IsFightableEnemy = false,
+            IsBoss = true,
+            BaseHealth = Health(crossingsBefore),
+            CardsPerTurn = 5,
+            GoldPerTurn = 5,
+            PortraitName = "",
+            FightDisplayName = HecatombRules.DisplayName(god),
+            Pool = 1,
+        };
+        details.DeckBlueprint[1] = MakeCards(def.Deck);
+        details.MinorRituals[1] = MakeRitual(god + "Minor");
+        details.MajorRituals[1] = MakeRitual(god + "Major");
+        details.Trinkets[1] = new List<Trinket>();
+        details.TwistOfFateBuffs[1] = new List<Trinket>();
+        details.TwistOfFateIntervals[1] = 99;
+
+        var row = new List<Follower>();
+        foreach (Card card in MakeCards(def.Entering))
+            if (card is Follower follower)
+                row.Add(follower);
+        details.StartingBattleRow[1] = row;
+        return details;
+    }
+
+    static List<Card> MakeCards(string[] entries)
+    {
+        var cards = new List<Card>();
+        foreach (string entry in entries)
+        {
+            string name = entry;
+            int copies = 1;
+            int star = entry.IndexOf('*');
+            if (star > 0)
+            {
+                name = entry.Substring(0, star);
+                int.TryParse(entry.Substring(star + 1), out copies);
+            }
+
+            Type type = typeof(Card).Assembly.GetType(name);
+            if (type == null || !typeof(Card).IsAssignableFrom(type))
+            {
+                Debug.LogWarning("Hecatomb: no card class " + name);
+                continue;
+            }
+            for (int i = 0; i < copies; i++)
+                cards.Add((Card)Activator.CreateInstance(type));
+        }
+        return cards;
+    }
+
+    static Ritual MakeRitual(string className)
+    {
+        Type type = typeof(Ritual).Assembly.GetType(className);
+        if (type == null || !typeof(Ritual).IsAssignableFrom(type))
+            return null;
+        return (Ritual)Activator.CreateInstance(type);
+    }
+
+    /// <summary>
+    /// The god's face for the enemy portrait, sized to worldSize units across (the old portrait's size): its ritual's
+    /// painting (Images/Rituals/{God}Major, else Minor), else its sigil. A placeholder until gods have portraits.
+    /// </summary>
+    public static Sprite Portrait(string god, float worldSize)
+    {
+        Sprite art = Resources.Load<Sprite>("Images/Rituals/" + god + "Major");
+        if (art == null)
+            art = Resources.Load<Sprite>("Images/Rituals/" + god + "Minor");
+        Texture2D texture = art != null ? art.texture : null;
+        if (texture == null)
+        {
+            RitualTheme theme = Resources.Load<RitualTheme>("Content/RitualThemes/" + god);
+            texture = theme != null ? theme.Sigil : null;
+        }
+        if (texture == null)
+            return null;
+        float pixelsPerUnit = texture.width / Mathf.Max(0.01f, worldSize);
+        return Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(0.5f, 0.5f), pixelsPerUnit);
+    }
+}

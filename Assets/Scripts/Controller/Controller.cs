@@ -202,8 +202,8 @@ public class Controller : MonoBehaviour
     {
         HandleLibraryDevHotkeys();
 
-        // In the test chamber: the legend's rows (cue setups, showcase moments, board, rituals, volume), F1 to show
-        // or hide it, arrows / 1-5 to pick and change (TestChamberControls).
+        // In the test chamber: the legend's rows (cue setups, showcase moments, board, rituals, volume, Hecatomb), F1 to show
+        // or hide it, arrows / 1-6 to pick and change (TestChamberControls).
         TestChamberControls.HandleKeys(this, CurrentScreen == ScreenName.Game);
 
         // F11 anywhere: show / hide the loudness meter (LUFS of the final mix). Showing it restarts the reading.
@@ -249,6 +249,11 @@ public class Controller : MonoBehaviour
             MenuIntro intro = FindObjectOfType<MenuIntro>();
             if (intro != null) intro.Replay();
         }
+
+        // Ctrl+Shift+H anywhere: switch the Hecatomb prototype on / off for runs and the test chamber (HecatombRules;
+        // the test chamber's legend has a Hecatomb row too). Switching starts a fresh Hecatomb run state.
+        if (Input.GetKeyDown(KeyCode.H))
+            HecatombRules.SetEnabled(!HecatombRules.Enabled);
     }
 
     /// <summary>Rebuilds the test chamber fight as the next / previous cue setup or showcase moment (CueTestSetups).</summary>
@@ -479,6 +484,7 @@ public class Controller : MonoBehaviour
 
         Player1.LoadDetails(HumanPlayerDetails, 0);
         Player1.FreeRituals = IsTestChamber;
+        HecatombRules.OnFightStart(Player1);
 
         Player1.Init(0);
 
@@ -1254,7 +1260,7 @@ public class Controller : MonoBehaviour
             Player1.Health = 1;
             return true;
         }
-        else if (Player2.Health <= 0)
+        else if (Player2.Health <= 0 && !HecatombRules.HoldsEnemyDeath)
         {
             BeginOpponentDefeatFade();
             return true;
@@ -1267,6 +1273,9 @@ public class Controller : MonoBehaviour
     public void HoldCombatCardsForDefeat()
     {
         if (opponentDefeatCompleted || CurrentScreen != ScreenName.Game)
+            return;
+        // A Hecatomb's god is coming to take the enemy's place: no defeat yet (HecatombRules).
+        if (HecatombRules.HoldsEnemyDeath)
             return;
         if (Player1 != null && Player1.Health <= 0)
             return;
@@ -1293,6 +1302,8 @@ public class Controller : MonoBehaviour
     public void BeginOpponentDefeatFade()
     {
         if (opponentDefeatFadeStarted || CurrentScreen != ScreenName.Game)
+            return;
+        if (HecatombRules.HoldsEnemyDeath)
             return;
         if (Player1 != null && Player1.Health <= 0)
             return;

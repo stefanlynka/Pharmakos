@@ -1,8 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using static Unity.VisualScripting.Member;
-using static UnityEngine.GraphicsBuffer;
 
 public class EndTurnAction : GameAction
 {
@@ -23,6 +21,11 @@ public class EndTurnAction : GameAction
 
     public override void Execute(bool simulated = false, bool successful = true)
     {
+        // A Hecatomb's god comes down as the player's turn ends (prototype, HecatombRules): its arrival is queued with
+        // a fresh EndTurnAction after it, and this one stops here.
+        if (!simulated && owner.Health > 0 && HecatombRules.TryQueueArrival(owner, simulated))
+            return;
+
         // Check if either player has died
         if (Controller.Instance.CheckForPlayerDeath())
         {

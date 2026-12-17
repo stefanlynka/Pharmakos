@@ -5,14 +5,15 @@ using UnityEngine;
 
 /// <summary>
 /// The test chamber's dev controls and their legend (top left; dev builds only). One row per thing you can switch,
-/// each changed on its own: pick a row with Up / Down (or 1-5) and change it with Left / Right. F1 shows or hides the
+/// each changed on its own: pick a row with Up / Down (or 1-6) and change it with Left / Right. F1 shows or hides the
 /// legend. Rows: cue setups (CueTestSetups), showcase moments (ShowcaseSetups), the board, the player's two rituals
-/// (one god's pair at a time) and the cue / cast volume. Called from Controller.HandleDevHotkeys and OnGUI.
+/// (one god's pair at a time), the cue / cast volume and the Hecatomb prototype (off, or on with a line; HecatombRules).
+/// Called from Controller.HandleDevHotkeys and OnGUI.
 /// </summary>
 public static class TestChamberControls
 {
-    enum Row { Setup, Showcase, Board, Rituals, Audio }
-    static readonly string[] RowNames = { "Setup", "Showcase", "Board", "Rituals", "Audio" };
+    enum Row { Setup, Showcase, Board, Rituals, Audio, Hecatomb }
+    static readonly string[] RowNames = { "Setup", "Showcase", "Board", "Rituals", "Audio", "Hecatomb" };
 
     const string ShownPref = "Dev.TestChamberLegend";
     static Row selected;
@@ -59,7 +60,21 @@ public static class TestChamberControls
             case Row.Board: StepBoard(step); break;
             case Row.Rituals: StepRituals(controller, step); break;
             case Row.Audio: CueTestSetups.StepVolume(step); break;
+            case Row.Hecatomb: StepHecatomb(step); break;
         }
+    }
+
+    // ----------------------------------------------------------------------------------------- hecatomb ---
+    // Off, or on with this line (offerings spent on rituals in one turn). The low lines are for testing the flow.
+    static readonly int[] HecatombLines = { 0, 6, 8, 10, 12, 15, 18, 21, 25 };
+
+    static void StepHecatomb(int step)
+    {
+        int index = System.Array.IndexOf(HecatombLines, HecatombRules.Enabled ? HecatombRules.StartingLine : 0);
+        if (index < 0) index = 0;
+        index = ((index + step) % HecatombLines.Length + HecatombLines.Length) % HecatombLines.Length;
+        int line = HecatombLines[index];
+        HecatombRules.SetEnabled(line > 0, line);
     }
 
     // ------------------------------------------------------------------------------------------- boards ---
@@ -150,6 +165,11 @@ public static class TestChamberControls
                 string major = human?.MajorRitual != null ? Spaced(human.MajorRitual.GetType().Name) : "none";
                 return minor + "  +  " + major;
             }
+            case Row.Hecatomb:
+                return HecatombRules.Enabled
+                    ? "on, line " + HecatombRules.Line + (HecatombRules.Crossings > 0 ? "  (" + HecatombRules.Crossings + " come down)" : "")
+                        + ",  best turn " + HecatombRules.BestTurnThisFight
+                    : "off  (Ctrl+Shift+H anywhere)";
             default:
             {
                 AudioHandler audio = View.Instance != null ? View.Instance.AudioHandler : null;
@@ -190,7 +210,7 @@ public static class TestChamberControls
         float x = 14f, y = 10f;
         CueTestSetups.Setup setup = CueTestSetups.Active;
         string hint = setup != null ? setup.Hint : "Pick Setup (1) or Showcase (2) and press Right to load one.";
-        string keys = "Up / Down or 1-5  pick a row      Left / Right  change it      F1  hide\n"
+        string keys = "Up / Down or 1-6  pick a row      Left / Right  change it      F1  hide\n"
             + "Capture: F5 push-in   F6 slow   F7 hide UI   F8 still      F11 loudness meter";
         float hintHeight = faint.CalcHeight(new GUIContent(hint), width - 8f);
         float keysHeight = faint.CalcHeight(new GUIContent(keys), width - 8f);

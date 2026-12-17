@@ -432,6 +432,9 @@ public class Player : ITarget
     {
         if (!IsMyTurn) return;
 
+        if (IsHuman && !GameState.IsSimulated)
+            HecatombRules.OnHumanTurnEnded(this);
+
         if (Controller.BlitzMode)
         {
             // In BlitzMode: Don't discard cards, draw 6 cards, get 4 gold, reset non-gold offerings
@@ -808,6 +811,7 @@ public class Player : ITarget
         // Copies used by the AI are not the live opponent, so this does not freeze cards during a search.
         if (Controller.Instance != null && ReferenceEquals(this, Controller.Instance.Player2))
         {
+            HecatombRules.OnEnemyHealthChanged(this);
             if (Health <= 0)
                 Controller.Instance.HoldCombatCardsForDefeat();
             else
