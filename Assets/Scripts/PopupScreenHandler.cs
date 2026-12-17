@@ -37,6 +37,9 @@ public class PopupScreenHandler : MonoBehaviour
     [Tooltip("Used when ShowTextPopup is called without an explicit position.")]
     public PopupPosition DefaultPosition = PopupPosition.Above;
 
+    [Tooltip("In combat, a hovered follower's card popup is pinned to the top right corner of the screen (over the status and map buttons), with its keyword reminders to its left and the card it names below it. Off: the popup sits beside the follower.")]
+    public bool CombatFollowerPopupsInCorner = true;
+
     TextPopup _activePopup;
     Transform _hoverAnchor;
     RitualPopup _activeRitualPopup;
@@ -789,53 +792,7 @@ public class PopupScreenHandler : MonoBehaviour
     /// </summary>
     public void ShowFollowerReferencedCard(Follower follower, Transform anchor, PopupSlot primarySlot, Camera worldCamera = null)
     {
-        if (HoverGate.ScreenChanging || anchor == null)
-            return;
-
-        if (_followerReferenceAnchor != null && _followerReferenceAnchor != anchor)
-            HideFollowerReferencedCard(_followerReferenceAnchor);
-
-        _followerReferenceCards.Clear();
-        if (follower != null)
-            follower.CollectReferencedCards(_followerReferenceCards);
-
-        Card preview = null;
-        for (int i = 0; i < _followerReferenceCards.Count; i++)
-        {
-            if (_followerReferenceCards[i] != null)
-            {
-                preview = _followerReferenceCards[i];
-                break;
-            }
-        }
-
-        if (preview == null)
-        {
-            HideFollowerReferencedCard(anchor);
-            return;
-        }
-
-        PopupSlot referenceSlot = primarySlot == PopupSlot.One ? PopupSlot.Two : PopupSlot.One;
-        int key = preview.GetType().GetHashCode();
-        if (preview.Costs != null && preview.Costs.TryGetValue(OfferingType.Gold, out int gold))
-            key = key * 31 + gold;
-
-        RectTransform existing = GetImagePopup(referenceSlot);
-        bool reuse = key == _followerReferenceKey
-            && _followerReferenceAnchor == anchor
-            && GetImageAnchor(referenceSlot) == anchor
-            && existing != null
-            && existing.gameObject.activeSelf;
-
-        _followerReferenceAnchor = anchor;
-        _followerReferenceSlot = referenceSlot;
-        _followerReferenceKey = key;
-
-        if (!reuse)
-            ShowCardPopup(preview, anchor, PopupPosition.Right, referenceSlot, worldCamera);
-
-        RectTransform popup = GetImagePopup(referenceSlot);
-        if (popup == null || !popup.gameObject.activeSelf)
+        if (!TryShowFollowerReferencePopup(follower, anchor, primarySlot, worldCamera, out PopupSlot referenceSlot))
             return;
 
         worldCamera = ResolveWorldCamera(worldCamera);
@@ -869,6 +826,154 @@ public class PopupScreenHandler : MonoBehaviour
         }
 
         LayoutFollowerReferenceGroup(referenceSlot, primarySlot, blocked, alignTo, preferRight, host, anchorRect, sourceReminders);
+    }
+
+    /// <summary>
+    /// A follower hovered on the combat board. With <see cref="CombatFollowerPopupsInCorner"/> its popup is pinned
+    /// to the top right corner of the screen (keyword reminders to the card's left, the card it names below it);
+    /// otherwise it sits beside the follower, <paramref name="lowerByWorld"/> down and <paramref name="sideGapWorld"/> out.
+    /// </summary>
+    public void ShowCombatFollowerPopup(Follower follower, Transform anchor, PopupSlot slot, float lowerByWorld = 0f, float sideGapWorld = 0f)
+    {
+        if (!CombatFollowerPopupsInCorner)
+        {
+            ShowCardPopup(follower, anchor, PopupPosition.Right, slot, null, lowerByWorld, sideGapWorld);
+            ShowFollowerReferencedCard(follower, anchor, slot);
+            return;
+        }
+
+        ShowCardPopup(follower, anchor, PopupPosition.Right, slot);
+        bool hasReference = TryShowFollowerReferencePopup(follower, anchor, slot, null, out PopupSlot referenceSlot);
+        if (GetImageAnchor(slot) == anchor)
+            LayoutCornerColumn(slot, hasReference ? referenceSlot : (PopupSlot?)null, anchor);
+    }
+
+    /// <summary>
+    /// Pins a card popup to the top right corner of the screen with its keyword reminders stacked to its left,
+    /// and the card it names (if any) below it, with that card's reminders to its left too.
+    /// </summary>
+    void LayoutCornerColumn(PopupSlot slot, PopupSlot? referenceSlot, Transform anchor)
+    {
+        Rect screenBounds = GetContainerLocalScreenBounds();
+        PopupCardUnit main = GetCardUnit(slot);
+        if (screenBounds.width <= 0f || !TryMeasureCardUnit(slot, main))
+            return;
+
+        // The reminders reach over the right end of the rows; they must not hide the follower being hovered.
+        Rect hovered = GetAnchorRectInContainer(anchor, ResolveWorldCamera(null));
+        float faceBottom = PlaceCornerUnit(main, screenBounds.xMax, screenBounds.yMax, screenBounds.yMax, hovered, screenBounds.xMin, out float remindersBottom);
+
+        if (referenceSlot.HasValue)
+        {
+            PopupCardUnit reference = GetCardUnit(referenceSlot.Value);
+            if (TryMeasureCardUnit(referenceSlot.Value, reference))
+            {
+                float top = faceBottom - KeywordReminderPopupGap;
+                float reminderTop = Mathf.Min(top, remindersBottom - KeywordReminderGap);
+                PlaceCornerUnit(reference, screenBounds.xMax, top, reminderTop, hovered, screenBounds.xMin, out _);
+            }
+        }
+
+        BringRemindersToFront(slot);
+    }
+
+    // Card face with its top right corner at (right, top); its reminders right-aligned to its left, stacking down
+    // from reminderTop. A reminder that would cover `avoid` starts a new column further left, from reminderTop again.
+    // Returns the face's bottom edge; remindersBottom is the lowest reminder edge (reminderTop if none).
+    float PlaceCornerUnit(PopupCardUnit unit, float right, float top, float reminderTop, Rect avoid, float leftLimit, out float remindersBottom)
+    {
+        Rect face = new Rect(right - unit.FaceSize.x, top - unit.FaceSize.y, unit.FaceSize.x, unit.FaceSize.y);
+        MovePopupToContainerPoint(unit.Popup, face.center - unit.FaceOffset);
+        unit.Popup.SetAsLastSibling();
+
+        float columnRight = face.xMin - KeywordReminderPopupGap;
+        float columnLeft = columnRight;
+        float y = reminderTop;
+        remindersBottom = reminderTop;
+        for (int r = 0; r < unit.ReminderCount; r++)
+        {
+            RectTransform rect = unit.Reminders[r].RectTransform;
+            Vector2 size = rect.rect.size;
+            Rect placed = new Rect(columnRight - size.x, y - size.y, size.x, size.y);
+            while (OverlapArea(placed, avoid) > 0f)
+            {
+                // New column left of everything placed so far (and of this blocked spot), from the top again.
+                float nextRight = Mathf.Min(columnLeft, placed.xMin) - KeywordReminderPopupGap;
+                if (nextRight - size.x < leftLimit)
+                    break;
+
+                columnRight = nextRight;
+                columnLeft = nextRight;
+                y = reminderTop;
+                placed = new Rect(columnRight - size.x, y - size.y, size.x, size.y);
+            }
+
+            rect.anchorMin = new Vector2(0.5f, 0.5f);
+            rect.anchorMax = new Vector2(0.5f, 0.5f);
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.anchoredPosition = placed.center;
+            rect.SetAsLastSibling();
+            columnLeft = Mathf.Min(columnLeft, placed.xMin);
+            remindersBottom = Mathf.Min(remindersBottom, placed.yMin);
+            y = placed.yMin - KeywordReminderGap;
+        }
+
+        return face.yMin;
+    }
+
+    /// <summary>
+    /// Shows the card a follower names in the popup slot that isn't showing the follower (placed beside
+    /// <paramref name="anchor"/> until the caller lays it out). False, with that slot cleared, when it names none.
+    /// </summary>
+    bool TryShowFollowerReferencePopup(Follower follower, Transform anchor, PopupSlot primarySlot, Camera worldCamera, out PopupSlot referenceSlot)
+    {
+        referenceSlot = primarySlot == PopupSlot.One ? PopupSlot.Two : PopupSlot.One;
+        if (HoverGate.ScreenChanging || anchor == null)
+            return false;
+
+        if (_followerReferenceAnchor != null && _followerReferenceAnchor != anchor)
+            HideFollowerReferencedCard(_followerReferenceAnchor);
+
+        _followerReferenceCards.Clear();
+        if (follower != null)
+            follower.CollectReferencedCards(_followerReferenceCards);
+
+        Card preview = null;
+        for (int i = 0; i < _followerReferenceCards.Count; i++)
+        {
+            if (_followerReferenceCards[i] != null)
+            {
+                preview = _followerReferenceCards[i];
+                break;
+            }
+        }
+
+        if (preview == null)
+        {
+            HideFollowerReferencedCard(anchor);
+            return false;
+        }
+
+        int key = preview.GetType().GetHashCode();
+        if (preview.Costs != null && preview.Costs.TryGetValue(OfferingType.Gold, out int gold))
+            key = key * 31 + gold;
+
+        RectTransform existing = GetImagePopup(referenceSlot);
+        bool reuse = key == _followerReferenceKey
+            && _followerReferenceAnchor == anchor
+            && GetImageAnchor(referenceSlot) == anchor
+            && existing != null
+            && existing.gameObject.activeSelf;
+
+        _followerReferenceAnchor = anchor;
+        _followerReferenceSlot = referenceSlot;
+        _followerReferenceKey = key;
+
+        if (!reuse)
+            ShowCardPopup(preview, anchor, PopupPosition.Right, referenceSlot, worldCamera);
+
+        RectTransform popup = GetImagePopup(referenceSlot);
+        return popup != null && popup.gameObject.activeSelf;
     }
 
     /// <summary>

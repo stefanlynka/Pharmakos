@@ -26,10 +26,10 @@ public class ViewBattleRow : MonoBehaviour
     public float CardZ = 0;
     public float CardZOffset = 1;
 
-    [Tooltip("How far a follower hover popup sits below the card, in world units.")]
+    [Tooltip("How far a follower hover popup sits below the card, in world units. Unused while PopupScreenHandler pins combat follower popups to the corner.")]
     public float FollowerPopupLower = 2f;
 
-    [Tooltip("Extra space between the card and a hover popup shown to its left or right, in world units.")]
+    [Tooltip("Extra space between the card and a hover popup shown to its left or right, in world units. Unused while PopupScreenHandler pins combat follower popups to the corner.")]
     public float FollowerPopupSideGap = 2f;
 
 
@@ -185,18 +185,12 @@ public class ViewBattleRow : MonoBehaviour
                 !View.Instance.SelectionHandler.IsAimingSpell() &&
                 View.Instance.SelectionHandler.IsHoveringOverThisCard(viewFollower))
             {
-                PopupScreenHandler.Instance?.ShowCardPopup(
+                PopupScreenHandler.Instance?.ShowCombatFollowerPopup(
                     viewFollower.Follower,
                     viewFollower.transform,
-                    PopupPosition.Right,
                     GetPopupSlot(),
-                    null,
                     FollowerPopupLower,
                     FollowerPopupSideGap);
-                PopupScreenHandler.Instance?.ShowFollowerReferencedCard(
-                    viewFollower.Follower,
-                    viewFollower.transform,
-                    GetPopupSlot());
             }
         }
         
