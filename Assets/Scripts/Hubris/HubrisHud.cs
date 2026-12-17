@@ -90,6 +90,10 @@ public class HubrisHud : MonoBehaviour
     bool ireShown;
     /// <summary>The god's arrival has played (the rules move on before the animations do).</summary>
     bool godShown = true;
+    /// <summary>The HECATOMB moment has played and the god hasn't arrived yet (animation time, not rules time).</summary>
+    public bool IreShown => ireShown;
+    /// <summary>False from the HECATOMB moment until the god's arrival has played.</summary>
+    public bool GodShown => godShown;
     /// <summary>The god's strike has played and its reveal hasn't yet.</summary>
     bool descending;
     Color ireColour = Color.white;
@@ -109,6 +113,7 @@ public class HubrisHud : MonoBehaviour
             return;
         }
         Instantiate(prefab).name = prefab.name;
+        ZeusStormMarker.Ensure();
     }
 
     public static void OnHecatomb(string fedGod, string rival)
@@ -206,7 +211,7 @@ public class HubrisHud : MonoBehaviour
         return human != null && (human.MinorRitual != null || human.MajorRitual != null);
     }
 
-    static bool InCombat()
+    public static bool InCombat()
     {
         Controller controller = Controller.Instance;
         return controller != null && controller.GameRunning && controller.PlaceScreen == ScreenName.Game

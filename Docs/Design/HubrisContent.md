@@ -116,6 +116,59 @@ rule 5); only Arges cares about position.
 - **Tune it with DuelSim** against the archetype decks, starting from a typical post-Hecatomb board. The limit is pillar
   4: about two of your followers lost per Zeus turn, not the board. If it's too much, the bolt drops to 4 first.
 
+### Prototype status (17 Dec): built and simulated
+
+Z0–Z2 are built and playable (`Assets/Scripts/Hubris/Zeus*.cs`; how to switch and test it is in `../Hubris.md`, *The
+prototype*). Every card works in the editor with no errors over three Zeus turns. Where the build differs from the
+pitch above, each is a prototype choice for Stefan to keep or change:
+
+- **Ties go to the rightmost follower**, not the one that entered last: the cloud shows the target either way, and
+  "rightmost" can be read off the board.
+- **Nike gives "Start of your turn: your other followers gain +1 attack"**, not a standing aura (the engine has no
+  attack aura yet, and a threat that grows each turn gives the player a clear "kill Nike first" target).
+- **Nike only comes with him, not in his deck too** (a third Kouretes takes the deck slot). With two Nikes, his Eagles
+  were at 5–6 attack by his third turn in the editor test, and the board was gone.
+- **Placeholder paintings** are borrowed from existing cards (Stymphalian Bird for the Eagle, Cyclops for the three
+  Cyclopes, Atalanta for Nike, Minotaur for the Bull...): no new art while prototyping.
+- **The storm cloud** is a first pass in the Ink strokes, darkened, with gold glints whose real light flickers on the
+  marked card. It reads as "something hangs over this card"; it doesn't yet read as a storm. It needs an art pass
+  once the fight is kept.
+
+**What DuelSim says** (`Claude/Design/Sim/07_zeus`, `08_zeus_50hp`; the six archetype decks from Audit §9 at fight 7,
+25 health; 10 fights each, so treat the gaps as rough):
+
+| Deck | vs Zeus | vs Zeus, no rule | vs Zeus at 50 health | Turns to win (30 / 50 health) |
+|---|---|---|---|---|
+| Sacrifice (crosses 50) | 100% | 100% | 90% | 4.4 / 5.8 |
+| Engine (crosses 25) | 100% | 100% | 100% | 2.9 / 3.8 |
+| Spells | 70% | 90% | 30% | 4.6 / 6.0 |
+| Aggro | 90% | 70% | | 3.7 |
+| Wide | 30% | 70% | | 6.2 |
+| Old Ones | 0% | 30% | | 3.8 (losses) |
+
+- **The decks that summon him beat him easily.** Sacrifice and Engine won every fight at 30 health, Engine in three
+  turns, and both finished at full health: his whole offence never reached them.
+- **The Tallest Tree punishes the wrong decks.** It barely touches loop decks (their followers are fodder anyway) and
+  costs the decks that never cross: Wide drops from 70% to 30%, Old Ones from 30% to 0%.
+- **More health doesn't fix it.** At 50, Engine still wins every fight at full health, a turn later; the middling Spells
+  deck drops to 30%. Health only makes the fight longer.
+- **Limits:** DuelSim starts both sides fresh, with the player going first. In the game Zeus arrives into the board
+  the player just built and acts first, so the real fight is easier still for the engine decks, and the first bolt
+  lands on a real target.
+
+**So Zeus needs a rule aimed at engines, not more health** (Audit §9 said the same: "a wrath or a rival that taxes
+ritual uses"). Three options, simplest first:
+1. **Zeus hears every prayer** *(my pick)*: each ritual you use in his fight adds 1 to his next bolt. It answers loops
+   directly, it is the Hubris idea again in the fight itself (the more you pray, the harder he strikes), and the cloud
+   can grow with each prayer. Easy to read: one number on the cloud.
+2. **The bolt hits your altar too:** the ritual you used most last turn costs 1 more next turn. Precise, but less
+   visible, and it adds a second kind of target.
+3. **He strikes the tallest and you:** the bolt also hits the player for its damage. Simple, but loop decks heal it
+   back (health is Blood for them), so it may feed the engine it should stop.
+
+The Tallest Tree itself is still worth keeping: it's readable, the cloud is the most shareable piece, and it makes the
+first turn after a crossing a puzzle. It just can't be his only answer.
+
 ### Z3. Other gods' rules (for later, one line each)
 
 So the pattern is known before more gods are built. Each is one rule shown on your board.

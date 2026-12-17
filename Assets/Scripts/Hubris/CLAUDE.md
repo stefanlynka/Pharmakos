@@ -15,7 +15,10 @@ release builds unless `HubrisSettings.InReleaseBuilds` is ticked.
 | `HubrisRules.cs` | Static rules and state: the count, line, sated gods, Ire, arrival, rival table, god colours; run start, save and fight-end hooks. |
 | `HubrisActions.cs` | `HecatombCrossAction`, `GodStrikesAction`, `GodSweepAction`, `GodArrivesAction`. |
 | `HubrisAnimations.cs` | Their animations, the shared banner, `HubrisSounds`, and `TogetherAnimation`. |
-| `HubrisGods.cs` | Placeholder god decks and entering followers; `Dress` turns the enemy into the god; portraits. |
+| `HubrisGods.cs` | God decks and entering followers (Zeus's designed, the rest placeholders); `Dress` turns the enemy into the god and adds its rule (`GodRule`); portraits. Public `DeckCards` / `EnteringFollowers` / `GodRitual` / `GodRule` feed `DuelSim.God`. |
+| `ZeusCards.cs` | Zeus's god-only cards (Docs/Design/HubrisContent.md Z2) and `ZeusTargeting.Tallest` (most attack, ties rightmost). Each borrows an existing painting (`IPlaceholderArt`). |
+| `ZeusTallestTree.cs` | His rule: `TallestTreeEffectDef` (a start-of-turn delayed action on the god) and `TallestTreeStrikeAction`, which picks its target when it runs. |
+| `ZeusStormMarker.cs` | The storm cloud over the follower the bolt will hit (view only), and `TallestTreeStrikeVfx` (the bolt falls from the cloud). Prefab `Resources/Hubris/ZeusStorm` (Ink cloud, Gold glints, a glint light; material `Resources/Hubris/BrushStrokeStorm`), loaded by `HubrisHud.Ensure`. |
 | `HubrisHud.cs` | The counter and the Ire tint. Prefab `Resources/Hubris/HubrisHUD`, loaded by `Ensure()`. |
 | `HubrisLog.cs` | Dev-only CSV of every player turn and Hubris event at `Claude/Hubris/hubris_log.csv`. |
 
@@ -69,6 +72,17 @@ These are the only places outside this folder that know about it:
   death counts.
 - **`TogetherAnimation` plays its children directly, not through the queue.** The queue moves on after `handOver`
   seconds even while they finish. Don't put animations that must block in it.
+- **Zeus answers every Hecatomb** while `HubrisSettings.ZeusAnswersEveryHecatomb` is on (cached as
+  `HubrisRules.ZeusAnswersAll`; `Cross` uses it instead of `RivalOf`). Untick it to get the rival table back.
+- **God rules go on in `Dress` without `View.UpdatePlayerBuffs`** (the model runs ahead of the arrival); the arrival
+  animation refreshes the buff icons. A rule must reset with the god: `Dress` clears `PlayerEffects` and the delayed
+  actions first.
+- **The storm marker reads the model, so it only retargets on the player's turn with the animation queue empty**
+  (`PlayersTurnSettled`). On Zeus's turn it holds still, or it would jump to the next target before the bolt is drawn.
+  Visibility follows the HUD's animation-time flags (`HubrisHud.IreShown` / `GodShown`), not the rules.
+- **God-only cards are excluded from the Library** (`LibrarySettings.ExcludedCards`), because it lists every card class
+  by reflection and Hubris is off in release builds. When a god's fight ships, move its cards to `EnemyCards`.
+- **Thunderbolts are tokens:** made by Brontes, never in a deck blueprint, so `RefreshDeck` drops them after use.
 - **The counter's layout:** the plaque sits above the upper altar because popups open to the right of followers and
   altars; on the right side, the end followers' popups covered it. Above 15 the marks become pips (`maxSkulls`,
   `pipsPerRow`); empty pips are dimmed by `emptyPipAlpha` because the canvas blends in linear space and faint fills
@@ -79,6 +93,13 @@ These are the only places outside this folder that know about it:
 - **Cross:** in play mode, `Controller.Instance.StartTestChamber()`, then `HubrisRules.SetEnabled(true, 8)` and set
   Player1's four offerings to 10. Cast `Player1.MajorRitual.Play(Player2.BattleRow.Followers[0])` twice: Zeus costs 4,
   so the second cast crosses.
+- **Zeus's fight:** the cross above gets Zeus (he answers every Hecatomb). The test chamber's human has almost no
+  health, so set `Player1.StartingHealth` and `Health` to 40 first (the portrait keeps counting from its old number,
+  a staging artefact), and summon a follower or two with `SummonFollowerAction` so the Tallest Tree has a choice. End
+  the turn with `Controller.Instance.TryEndTurn()`. The cloud's private `glintAge` / `nextGlint` can be set by
+  reflection to hold a glint for a still.
+- **Weigh a god headless:** `DuelSim.God("Zeus", crossingsBefore, withRule)` is the god as it comes down; matchups
+  against the archetype decks are in `Claude/Design/Sim/07_zeus_*`.
 - **The kill path:** make the second cast `MajorRitual.Play(Player2)`. The test enemy has 1 health.
 - **A run:** `Controller.Instance.StartGame()` gives line 50; enter a node with
   `BeginEncounterFromOverworldNode(node)` (find a `Combat` node at `R == 1`). The counter is hidden until you have a

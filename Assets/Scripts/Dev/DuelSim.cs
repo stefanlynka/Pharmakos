@@ -43,6 +43,8 @@ public static class DuelSim
         public int GoldPerTurn = 3;
         public int CardsPerTurn = 5;
         public Policy Policy = Policy.Ai;
+        /// <summary>A lasting rule put on this side's player when the fight is built (a god's rule, e.g. Zeus's Tallest Tree).</summary>
+        public Func<Player, StaticPlayerEffect> Rule;
 
         public Side Clone(string label = null)
         {
@@ -157,6 +159,30 @@ public static class DuelSim
         if (details.TwistOfFateIntervals.TryGetValue(pool, out int interval)) side.TwistInterval = interval;
         if (details.StartingBattleRow.TryGetValue(pool, out List<Follower> row))
             foreach (Follower follower in row) side.StartingRow.Add((Follower)follower.MakeBaseCopy());
+        return side;
+    }
+
+    /// <summary>
+    /// A Hubris god as it comes down (HubrisGods): its deck, entering row, rituals, rule, health and gold.
+    /// crossingsBefore is how many gods came down earlier this run. withRule false leaves the rule off (to weigh it).
+    /// </summary>
+    public static Side God(string god, int crossingsBefore = 0, bool withRule = true)
+    {
+        Side side = new Side
+        {
+            Label = god + (withRule ? "" : " (no rule)") + (crossingsBefore > 0 ? " +" + crossingsBefore : ""),
+            Policy = Policy.Ai,
+            Health = HubrisGods.Health(crossingsBefore),
+            GoldPerTurn = 5,
+            CardsPerTurn = 5,
+            TwistInterval = 99,
+        };
+        side.Deck.AddRange(HubrisGods.DeckCards(god));
+        side.StartingRow.AddRange(HubrisGods.EnteringFollowers(god));
+        side.Minor = HubrisGods.GodRitual(god + "Minor");
+        side.Major = HubrisGods.GodRitual(god + "Major");
+        if (withRule)
+            side.Rule = player => HubrisGods.GodRule(player, god, crossingsBefore);
         return side;
     }
 
@@ -336,6 +362,8 @@ public static class DuelSim
 
         human.ApplyTrinketBuffs();
         ai.ApplyTrinketBuffs();
+        ApplyRule(human, playerSide);
+        ApplyRule(ai, enemySide);
 
         foreach (Player player in new Player[] { human, ai })
         {
@@ -351,6 +379,14 @@ public static class DuelSim
         ai.DrawHand();
         gs.CurrentPlayer.StartTurn();
         return gs;
+    }
+
+    static void ApplyRule(Player player, Side side)
+    {
+        StaticPlayerEffect rule = side.Rule?.Invoke(player);
+        if (rule == null) return;
+        player.PlayerEffects.Add(rule);
+        rule.Apply();
     }
 
     static void Load(Player player, Side side)

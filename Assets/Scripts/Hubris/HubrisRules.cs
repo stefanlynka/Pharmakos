@@ -24,6 +24,8 @@ public static class HubrisRules
     /// <summary>A god's health, and what each earlier god adds (HubrisSettings; read here so simulation never loads it).</summary>
     public static int GodHealth { get; private set; } = 30;
     public static int GodHealthStep { get; private set; } = 10;
+    /// <summary>Zeus comes for every Hecatomb, whoever was fed (HubrisSettings.ZeusAnswersEveryHecatomb).</summary>
+    public static bool ZeusAnswersAll { get; private set; } = true;
     /// <summary>The test chamber row's line (0 = off). Kept across test chamber restarts.</summary>
     static int chamberLine;
 
@@ -127,6 +129,7 @@ public static class HubrisRules
         LineStep = settings.LineStep;
         GodHealth = settings.GodHealth;
         GodHealthStep = settings.GodHealthStep;
+        ZeusAnswersAll = settings.ZeusAnswersEveryHecatomb;
         return settings;
     }
 
@@ -320,7 +323,7 @@ public static class HubrisRules
     static void Cross(Ritual ritual)
     {
         FedGod = ritual.God;
-        Rival = RivalOf(FedGod);
+        Rival = ZeusAnswersAll ? "Zeus" : RivalOf(FedGod);
         IrePending = true;
         if (!satedGods.Contains(FedGod))
             satedGods.Add(FedGod);

@@ -189,7 +189,13 @@ public static class CardHandler
     public static Sprite GetSprite(Card card)
     {
         string cardName = card.GetType().Name;
-        return Resources.Load<Sprite>("Images/Cards/" + cardName);
+        Sprite sprite = Resources.Load<Sprite>("Images/Cards/" + cardName);
+
+        // Prototype cards borrow another card's painting until they have their own (a file named after the class wins).
+        if (sprite == null && card is IPlaceholderArt placeholder && !string.IsNullOrEmpty(placeholder.PlaceholderArt))
+            sprite = Resources.Load<Sprite>("Images/Cards/" + placeholder.PlaceholderArt);
+
+        return sprite;
     }
 
     public static Sprite GetSummaryIcon(Card card)
@@ -251,4 +257,13 @@ public static class CardHandler
 
         return monsters;
     }
+}
+
+/// <summary>
+/// A card without a painting of its own yet: <see cref="CardHandler.GetSprite"/> shows the named card's
+/// (Images/Cards/{PlaceholderArt}) until a file named after the class exists.
+/// </summary>
+public interface IPlaceholderArt
+{
+    string PlaceholderArt { get; }
 }

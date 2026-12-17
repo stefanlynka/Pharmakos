@@ -19,13 +19,14 @@ public static class HubrisGods
         public string[] Entering;
     }
 
-    // Card class names (CardList). "Name*3" is three copies.
+    // Card class names (CardList, ZeusCards). "Name*3" is three copies. Zeus's is his designed deck
+    // (Docs/Design/HubrisContent.md Z2, 16 cards); the others are still placeholders.
     static readonly Dictionary<string, GodDef> gods = new Dictionary<string, GodDef>
     {
         ["Zeus"] = new GodDef
         {
-            Deck = new[] { "Lightning*3", "Smite*2", "Pegasus*2", "Cyclops*2", "Hoplite*3", "Phalangite*2", "Helios", "Blessing*2" },
-            Entering = new[] { "Cyclops", "Pegasus" },
+            Deck = new[] { "EagleOfZeus*3", "Kouretes*3", "Ganymede", "Brontes", "Steropes", "Arges", "WhiteBull", "Thunderclap*2", "AmaltheasAegis*2", "Lightning" },
+            Entering = new[] { "Nike", "EagleOfZeus" },
         },
         ["Hera"] = new GodDef
         {
@@ -117,8 +118,30 @@ public static class HubrisGods
         enemy.CurrentHeartStrings = 0;
         enemy.ApplyTrinketBuffs();
 
+        // The god's own rule. Added without View.UpdatePlayerBuffs: the model runs ahead of the arrival, and the
+        // arrival animation refreshes the buff icons once the god is on screen.
+        StaticPlayerEffect rule = GodRule(enemy, god, crossingsBefore);
+        if (rule != null)
+        {
+            enemy.PlayerEffects.Add(rule);
+            rule.Apply();
+        }
+
         entering = new List<Follower>(enemy.StartingBattleRow);
     }
+
+    /// <summary>The rule a god fights with (Z0, Z3), or null. Zeus: the Tallest Tree, +1 damage per earlier Hecatomb.</summary>
+    public static StaticPlayerEffect GodRule(Player god, string name, int crossingsBefore)
+    {
+        switch (name)
+        {
+            case "Zeus": return new TallestTreeEffectDef(god, TallestTreeDamage(crossingsBefore));
+            default: return null;
+        }
+    }
+
+    /// <summary>The Tallest Tree's damage: 5, +1 for every god already come down this run.</summary>
+    public static int TallestTreeDamage(int crossingsBefore) => 5 + crossingsBefore;
 
     static PlayerDetails Build(string god, int crossingsBefore)
     {
@@ -154,6 +177,24 @@ public static class HubrisGods
         details.StartingBattleRow[1] = row;
         return details;
     }
+
+    /// <summary>A fresh copy of the god's deck (DuelSim builds god fights from it).</summary>
+    public static List<Card> DeckCards(string god) => MakeCards(Def(god).Deck);
+
+    /// <summary>Fresh copies of the followers the god comes down with.</summary>
+    public static List<Follower> EnteringFollowers(string god)
+    {
+        var row = new List<Follower>();
+        foreach (Card card in MakeCards(Def(god).Entering))
+            if (card is Follower follower)
+                row.Add(follower);
+        return row;
+    }
+
+    /// <summary>A god's ritual by class name ("ZeusMajor"), or null if it has none.</summary>
+    public static Ritual GodRitual(string className) => MakeRitual(className);
+
+    static GodDef Def(string god) => gods.TryGetValue(god, out GodDef def) ? def : gods["Zeus"];
 
     static List<Card> MakeCards(string[] entries)
     {

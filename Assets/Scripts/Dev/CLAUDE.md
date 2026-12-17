@@ -98,6 +98,9 @@ Everything here is wrapped in `#if UNITY_EDITOR || DEVELOPMENT_BUILD`, so releas
   - Don't recompile or let Unity refresh during a batch: it reloads the domain and the batch is lost. Writing `.cs`
     files while one runs is safe only while the editor isn't focused.
   - A ritual in either slot works: `Minor` / `Major` are just the two altars.
+- **Hubris gods:** `DuelSim.God("Zeus", crossingsBefore, withRule)` builds a god as it comes down (deck, entering row,
+  rituals, health, 5 Gold) from `HubrisGods`. A side's `Rule` (a `Func<Player, StaticPlayerEffect>`) is put on its
+  player when the fight is built, which is how the Tallest Tree runs headless.
 - **`DesignCatalogue.Write()`** (same setup, or Tools → Design Catalogue in play mode) regenerates
   `Docs/Design/Catalogue.md` from the code: every card, ritual and trinket with where players get it and which enemies
   use it, then every enemy deck by pool. Run it after content changes.

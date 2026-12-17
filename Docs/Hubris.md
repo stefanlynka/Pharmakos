@@ -271,6 +271,13 @@ see how big turns get) and **off in release builds**. All its numbers are in
 
   From the crossing ritual to the god's reveal takes about 6.5 s; the god's turn starts about 11 s after the killing
   cast (both measured on the animation queue).
+- **Zeus's fight** (17 Dec; design in `Design/HubrisContent.md` §2, Z0–Z2). Zeus answers every Hecatomb
+  (`ZeusAnswersEveryHecatomb` in the settings, on). He comes down with Nike and an Eagle of Zeus and fights with his
+  own 16-card deck (`ZeusCards.cs`, placeholder paintings borrowed from existing cards) and his rule, **the Tallest
+  Tree**: at the start of his turn his bolt strikes your follower with the most attack (ties: the rightmost; you, if
+  your row is empty) for 5, +1 per earlier Hecatomb. A painted storm cloud hangs over that follower from the HECATOMB
+  moment on and moves with it during your turn; the glints inside it flicker real light on the card. The bolt falls
+  from the cloud, and the cloud re-forms on your next turn.
 - **Sated gods and escalation:** the fed god is sated for the run. The line rises by `LineStep`.
 - **Saved:** a run save keeps the Hecatomb count, the sated gods and the run's best turn (three additive
   `RunSaveData` fields; older saves load with none).
@@ -290,13 +297,15 @@ the ten biggest turns with their rituals. It counts only real runs unless `--mod
 
 **Placeholders, to be replaced** (Stefan, 17 Dec: art, animation and music wait until god content is designed)
 - **God portraits** are the god's ritual painting, in the old holder.
-- **God decks** are lists of existing cards (`HubrisGods.cs`). They exist for Zeus, Hera, Athena, Poseidon, Hades,
-  Demeter, Hermes, Apollo and Ares (every rival in the table); any other god would get Zeus's.
+- **God decks** other than Zeus's are lists of existing cards (`HubrisGods.cs`). They exist for Hera, Athena,
+  Poseidon, Hades, Demeter, Hermes, Apollo and Ares (every rival in the table); any other god would get Zeus's.
+- **Zeus's cards and his rule's icon** borrow existing art (no new art while prototyping); the storm cloud is a first
+  pass with the Ink strokes, darkened.
 - **God fights** use the Trials music.
 - **The rival table** is the one above.
 
 **Not built yet:** the god portrait holder and shattering debris, Enter effects beyond a starting row, signature kills,
-divine intents, blessings and wraths, boss-fight encores, the Throne secret, the counter's final art, sated-altar smoke
+divine intents for gods other than Zeus, blessings and wraths, boss-fight encores, the Throne secret, the counter's final art, sated-altar smoke
 and per-skull notes.
 
 **Questions the prototype should answer**

@@ -26,6 +26,8 @@ public class HubrisSettings : ScriptableObject
     [Min(1)] public int GodHealth = 30;
     [Tooltip("Added to a god's health for every god already come down this run.")]
     [Min(0)] public int GodHealthStep = 10;
+    [Tooltip("Zeus comes for every Hecatomb, even one made with his own rituals (the first playable slice has only his fight). Off: each fed god's rival comes (HubrisRules.RivalOf).")]
+    public bool ZeusAnswersEveryHecatomb = true;
 
     [Header("Sound")]
     [Tooltip("The HECATOMB sting (Audio/SFX/Hubris/Hecatomb, on the SFX source).")]
