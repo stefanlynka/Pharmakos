@@ -3,24 +3,29 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// The Hecatomb (prototype; design in Docs/Hecatomb.md). Offerings the player spends on rituals in one turn count
-/// toward a line. The activation that crosses it makes a Hecatomb: the fed god (that ritual's) is sated and its rival's
-/// Ire looms until the turn ends, or until the enemy falls, which ends the turn. Then the rival comes down and replaces
-/// the enemy (HecatombActions, HecatombGods), and the fight goes on against the god.
+/// The Hubris system (design in Docs/Hubris.md). Offerings the player spends on rituals in one turn count toward a line.
+/// The activation that crosses it makes a Hecatomb: the fed god (that ritual's) is sated and its rival's Ire looms until
+/// the turn ends, or until the enemy falls, which ends the turn. Then the rival comes down and replaces the enemy
+/// (HubrisActions, HubrisGods), and the fight goes on against the god.
 ///
-/// Dev-only for now: <see cref="Enabled"/> is only ever set from dev code (TestChamberControls, the Ctrl+Shift+H
-/// hotkey in Controller.HandleDevHotkeys), so in release builds every hook below returns at once. Run state (crossings,
-/// sated gods) is static and not saved; it resets whenever the prototype is switched on.
+/// On in every run when HubrisSettings says so (by default: editor and development builds only, line 50); the test
+/// chamber's Hubris row and the Ctrl+Shift+H hotkey switch it by hand. When it's off every hook below returns at once.
+/// Run state (crossings, sated gods, the best turn) is saved with the run (RunSaveData.hubris*).
 /// </summary>
-public static class HecatombRules
+public static class HubrisRules
 {
     // ------------------------------------------------------------------------------- switches & numbers ---
-    /// <summary>The prototype is on. Set only by dev code.</summary>
+    /// <summary>Hubris is on for this run (HubrisSettings, or switched by hand in dev builds).</summary>
     public static bool Enabled { get; private set; }
-    /// <summary>The line before any Hecatomb this run (placeholder; read Claude/Hecatomb/turn_log.csv to set it).</summary>
-    public static int StartingLine { get; private set; } = 15;
-    /// <summary>How much the line rises after each Hecatomb (placeholder).</summary>
-    public const int LineStep = 5;
+    /// <summary>The line before any Hecatomb this run (HubrisSettings.StartingLine; the test chamber row's own).</summary>
+    public static int StartingLine { get; private set; } = 50;
+    /// <summary>How much the line rises after each Hecatomb (HubrisSettings.LineStep).</summary>
+    public static int LineStep { get; private set; } = 5;
+    /// <summary>A god's health, and what each earlier god adds (HubrisSettings; read here so simulation never loads it).</summary>
+    public static int GodHealth { get; private set; } = 30;
+    public static int GodHealthStep { get; private set; } = 10;
+    /// <summary>The test chamber row's line (0 = off). Kept across test chamber restarts.</summary>
+    static int chamberLine;
 
     // ---------------------------------------------------------------------------------------- run state ---
     /// <summary>Gods that have come down this run.</summary>
@@ -34,12 +39,16 @@ public static class HecatombRules
     public static int Count { get; private set; }
     /// <summary>The type of each offering in <see cref="Count"/>, in the order spent (the counter colours its marks).</summary>
     public static readonly List<OfferingType> CountedOfferings = new List<OfferingType>();
-    /// <summary>Every offering spent on rituals this turn, sated or not (the turn log).</summary>
+    /// <summary>Every offering spent on rituals this turn, sated or not, counted or not (the turn log, the best turns).</summary>
     public static int SpentThisTurn { get; private set; }
-    public static int RitualsThisTurn { get; private set; }
-    /// <summary>Most offerings spent on rituals in one turn this fight / since the prototype was switched on.</summary>
+    /// <summary>The type of each offering in <see cref="SpentThisTurn"/>.</summary>
+    public static readonly List<OfferingType> SpentOfferings = new List<OfferingType>();
+    /// <summary>The rituals activated this turn, by class name, in order (the turn log).</summary>
+    public static readonly List<string> RitualsUsed = new List<string>();
+    public static int RitualsThisTurn => RitualsUsed.Count;
+    /// <summary>Most offerings spent on rituals in one turn this fight / this run (saved with the run).</summary>
     public static int BestTurnThisFight { get; private set; }
-    public static int BestTurnEver { get; private set; }
+    public static int BestTurnThisRun { get; private set; }
 
     // -------------------------------------------------------------------------------------------- Ire ---
     /// <summary>The line was crossed this turn; the rival arrives when the turn ends.</summary>
@@ -48,7 +57,7 @@ public static class HecatombRules
     public static string Rival { get; private set; }
     /// <summary>From the end of the Ire turn until the god is in place.</summary>
     public static bool ArrivalUnderway { get; private set; }
-    /// <summary>This fight's enemy is now a god. No second Hecatomb in a god fight (prototype rule).</summary>
+    /// <summary>This fight's enemy is now a god. No second Hecatomb in a god fight (for now).</summary>
     public static bool GodFight { get; private set; }
     public static string CurrentGod { get; private set; }
     static bool endTurnRequested;
@@ -59,22 +68,94 @@ public static class HecatombRules
     public static event Action Changed;
     static void Raise() => Changed?.Invoke();
 
+    // ------------------------------------------------------------------------------------- run start ---
+    /// <summary>
+    /// Controller.StartGame and LoadTutorialNew: a fresh run. Runs (and the tutorial run) follow HubrisSettings; the test
+    /// chamber follows its Hubris row (off until it's switched on there).
+    /// </summary>
+    public static void OnRunStart(bool testChamber)
+    {
+        HubrisSettings settings = ReadSettings();
+        if (testChamber)
+        {
+            Enabled = chamberLine > 0;
+            StartingLine = chamberLine > 0 ? chamberLine : settings.StartingLine;
+        }
+        else
+        {
+            Enabled = settings.OnInThisBuild;
+            StartingLine = settings.StartingLine;
+        }
+        ResetRun();
+        if (Enabled)
+            HubrisHud.Ensure();
+        Raise();
+    }
+
+    /// <summary>RunSave.Apply (Continue): the saved run's Hubris state, with today's settings.</summary>
+    public static void ApplySave(RunSaveData save)
+    {
+        HubrisSettings settings = ReadSettings();
+        Enabled = settings.OnInThisBuild;
+        StartingLine = settings.StartingLine;
+        ResetRun();
+        if (save != null)
+        {
+            Crossings = Mathf.Max(0, save.hubrisCrossings);
+            if (save.hubrisSatedGods != null)
+                satedGods.AddRange(save.hubrisSatedGods);
+            BestTurnThisRun = Mathf.Max(0, save.hubrisBestTurn);
+        }
+        if (Enabled)
+            HubrisHud.Ensure();
+        Raise();
+    }
+
+    /// <summary>RunSave.Capture.</summary>
+    public static void WriteSave(RunSaveData save)
+    {
+        if (save == null)
+            return;
+        save.hubrisCrossings = Crossings;
+        save.hubrisSatedGods = new List<string>(satedGods);
+        save.hubrisBestTurn = BestTurnThisRun;
+    }
+
+    static HubrisSettings ReadSettings()
+    {
+        HubrisSettings settings = HubrisSettings.Get();
+        LineStep = settings.LineStep;
+        GodHealth = settings.GodHealth;
+        GodHealthStep = settings.GodHealthStep;
+        return settings;
+    }
+
     // ------------------------------------------------------------------------------------- dev switch ---
-    /// <summary>Dev code only. Switching on (or changing the line) starts a fresh run state.</summary>
+    /// <summary>
+    /// Dev code only (the test chamber row, Ctrl+Shift+H). In the test chamber this starts a fresh run state at the given
+    /// line and is remembered across test chamber restarts; in a run it switches Hubris on or off and keeps the run's
+    /// state (crossings, sated gods).
+    /// </summary>
     public static void SetEnabled(bool on, int startingLine = -1)
     {
+        ReadSettings();
         Enabled = on;
         if (startingLine > 0)
             StartingLine = startingLine;
-        ResetRun();
 
         Controller controller = Controller.Instance;
-        if (controller != null && controller.IsTestChamber && controller.Player1 != null)
-            controller.Player1.FreeRituals = !on;
+        bool chamber = controller != null && controller.IsTestChamber;
+        if (chamber)
+        {
+            chamberLine = on ? StartingLine : 0;
+            ResetRun();
+            if (controller.Player1 != null)
+                controller.Player1.FreeRituals = !on;
+        }
 
-        Debug.Log(on ? "Hecatomb prototype ON, line " + Line : "Hecatomb prototype OFF");
+        Debug.Log(on ? "Hubris ON, line " + Line : "Hubris OFF");
         if (on)
-            HecatombHud.Ensure();
+            HubrisHud.Ensure();
         Raise();
     }
 
@@ -82,7 +163,7 @@ public static class HecatombRules
     {
         Crossings = 0;
         satedGods.Clear();
-        BestTurnEver = 0;
+        BestTurnThisRun = 0;
         ResetFight();
     }
 
@@ -105,7 +186,8 @@ public static class HecatombRules
         Count = 0;
         CountedOfferings.Clear();
         SpentThisTurn = 0;
-        RitualsThisTurn = 0;
+        SpentOfferings.Clear();
+        RitualsUsed.Clear();
     }
 
     // ------------------------------------------------------------------------------- hooks from the game ---
@@ -114,15 +196,15 @@ public static class HecatombRules
     {
         ResetFight();
         if (Enabled)
-            HecatombHud.Ensure();
-        // The test chamber's free rituals would make the count meaningless: real prices while the prototype is on.
+            HubrisHud.Ensure();
+        // The test chamber's free rituals would make the count meaningless: real prices while Hubris is on.
         if (Enabled && human != null && Controller.Instance != null && Controller.Instance.IsTestChamber)
             human.FreeRituals = false;
         Raise();
     }
 
     /// <summary>
-    /// Hecatombs can be made in this fight: the prototype is on, the fight isn't already a god fight, and it isn't a boss,
+    /// Hecatombs can be made in this fight: Hubris is on, the fight isn't already a god fight, and it isn't a boss,
     /// Archiereus or the tutorial (those are open design questions; see the spec).
     /// </summary>
     public static bool ActiveThisFight
@@ -178,8 +260,9 @@ public static class HecatombRules
 
     /// <summary>
     /// Ritual.Play, after paying and before the ritual's effect is queued. cost is what was paid (taken before paying).
-    /// Counts the player's real (non-simulated) activations only. Returns true when this activation makes the Hecatomb:
-    /// the Ire starts now, so an enemy killed by this very ritual is already caught, and the caller queues the moment
+    /// Counts the player's real (non-simulated) activations only, whether Hubris is on or not (the turn log and the
+    /// best turns record every run). Returns true when this activation makes the Hecatomb: the Ire starts now, so an
+    /// enemy killed by this very ritual is already caught, and the caller queues the moment
     /// (<see cref="QueueHecatombMoment"/>) after the ritual, so HECATOMB plays once its effect has.
     /// </summary>
     public static bool OnRitualPaid(Ritual ritual, int cost)
@@ -191,9 +274,10 @@ public static class HecatombRules
             return false;
 
         SpentThisTurn += cost;
-        RitualsThisTurn++;
+        AddOfferingTypes(ritual, owner, SpentOfferings);
+        RitualsUsed.Add(ritual.GetType().Name);
         BestTurnThisFight = Mathf.Max(BestTurnThisFight, SpentThisTurn);
-        BestTurnEver = Mathf.Max(BestTurnEver, SpentThisTurn);
+        BestTurnThisRun = Mathf.Max(BestTurnThisRun, SpentThisTurn);
 
         if (!ActiveThisFight || IrePending || IsSated(ritual.God))
         {
@@ -244,7 +328,7 @@ public static class HecatombRules
         string message = "Hecatomb: " + Count + "/" + Line + " offerings, " + FedGod + " fed, " + Rival + " comes";
         Debug.Log(message);
         BugReport.Step(message);
-        HecatombLog.Event("hecatomb", FedGod + " fed, " + Rival + " comes, " + Count + "/" + Line);
+        HubrisLog.Event("hecatomb", FedGod + " fed, " + Rival + " comes, " + Count + "/" + Line);
     }
 
     /// <summary>Player.DoEndOfTurnActions for the human (real game only). Logs the turn and resets the count.</summary>
@@ -253,8 +337,25 @@ public static class HecatombRules
         if (human == null || human.GameState == null || human.GameState.IsSimulated)
             return;
         humanTurnEnding = true;
-        HecatombLog.Turn(human, SpentThisTurn, RitualsThisTurn);
+        HubrisLog.Turn(human);
         ResetTurn();
+        Raise();
+    }
+
+    /// <summary>
+    /// Controller, as a fight is won (the defeat fade starts) or lost. A fight won on the player's turn never reaches the
+    /// end of that turn, and it's often the biggest turn of the fight, so it's logged here.
+    /// </summary>
+    public static void OnFightEnded(bool won)
+    {
+        Controller controller = Controller.Instance;
+        Player human = controller != null ? controller.Player1 : null;
+        if (won && human != null && human.GameState != null && !human.GameState.IsSimulated && human.IsMyTurn)
+        {
+            HubrisLog.Turn(human);
+            ResetTurn();
+        }
+        HubrisLog.Event(won ? "won" : "lost", "best turn " + BestTurnThisFight + " this fight, " + BestTurnThisRun + " this run");
         Raise();
     }
 
@@ -275,7 +376,7 @@ public static class HecatombRules
             return;
 
         endTurnRequested = true;
-        HecatombLog.Event("enemy fell", "during " + Rival + "'s Ire; the turn ends");
+        HubrisLog.Event("enemy fell", "during " + Rival + "'s Ire; the turn ends");
         Controller.Instance.TryEndTurn();
     }
 
@@ -313,12 +414,12 @@ public static class HecatombRules
         GodFight = true;
         CurrentGod = god;
         Crossings++;
-        HecatombLog.Event("arrival", god + " replaces the enemy; line now " + Line);
+        HubrisLog.Event("arrival", god + " replaces the enemy; line now " + Line);
         Raise();
     }
 
     // ---------------------------------------------------------------------------------------- rivals ---
-    /// <summary>The god who comes when this god is fed too much (placeholder table, Docs/Hecatomb.md).</summary>
+    /// <summary>The god who comes when this god is fed too much (placeholder table, Docs/Hubris.md).</summary>
     public static string RivalOf(string god)
     {
         switch (god)

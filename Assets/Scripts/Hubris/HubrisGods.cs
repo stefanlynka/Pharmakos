@@ -4,14 +4,14 @@ using UnityEngine;
 
 /// <summary>
 /// The gods who come down after a Hecatomb (prototype placeholders: decks, health and entering followers are a first
-/// guess for playtesting, not designed content; see Docs/Hecatomb.md). A god fights with its own rituals, from
+/// guess for playtesting, not designed content; see Docs/Hubris.md). A god fights with its own rituals, from
 /// RitualList by name ("HeraMajor"; a god without one leaves that altar empty). <see cref="Dress"/> turns the enemy
 /// player into the god in place, so the fight, the player's board and every ID the view holds stay as they are.
 /// </summary>
-public static class HecatombGods
+public static class HubrisGods
 {
-    /// <summary>A god's health: 30, and 10 more for every god already come down this run (placeholder).</summary>
-    public static int Health(int crossingsBefore) => 30 + 10 * crossingsBefore;
+    /// <summary>A god's health: HubrisSettings.GodHealth, plus GodHealthStep for every god already come down this run.</summary>
+    public static int Health(int crossingsBefore) => HubrisRules.GodHealth + HubrisRules.GodHealthStep * crossingsBefore;
 
     class GodDef
     {
@@ -83,7 +83,7 @@ public static class HecatombGods
         foreach (PlayerEffect effect in new List<PlayerEffect>(enemy.PlayerEffects))
         {
             try { effect.Unapply(); }
-            catch (Exception e) { Debug.LogWarning("Hecatomb: couldn't unapply " + effect.GetType().Name + ": " + e.Message); }
+            catch (Exception e) { Debug.LogWarning("Hubris: couldn't unapply " + effect.GetType().Name + ": " + e.Message); }
         }
         enemy.PlayerEffects.Clear();
         enemy.StartOfTurnActions.Clear();
@@ -124,7 +124,7 @@ public static class HecatombGods
     {
         if (!gods.TryGetValue(god, out GodDef def))
         {
-            Debug.LogWarning("Hecatomb: no placeholder deck for " + god + "; using Zeus's.");
+            Debug.LogWarning("Hubris: no placeholder deck for " + god + "; using Zeus's.");
             def = gods["Zeus"];
         }
 
@@ -137,7 +137,7 @@ public static class HecatombGods
             CardsPerTurn = 5,
             GoldPerTurn = 5,
             PortraitName = "",
-            FightDisplayName = HecatombRules.DisplayName(god),
+            FightDisplayName = HubrisRules.DisplayName(god),
             Pool = 1,
         };
         details.DeckBlueprint[1] = MakeCards(def.Deck);
@@ -172,7 +172,7 @@ public static class HecatombGods
             Type type = typeof(Card).Assembly.GetType(name);
             if (type == null || !typeof(Card).IsAssignableFrom(type))
             {
-                Debug.LogWarning("Hecatomb: no card class " + name);
+                Debug.LogWarning("Hubris: no card class " + name);
                 continue;
             }
             for (int i = 0; i < copies; i++)

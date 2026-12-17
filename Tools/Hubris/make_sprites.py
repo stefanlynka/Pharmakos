@@ -1,12 +1,12 @@
-"""Sprites for the Hecatomb prototype's counter (HecatombHud).
+"""Sprites for the Hubris counter (HubrisHud).
 
-Writes, into Assets/Resources/Hecatomb/:
+Writes, into Assets/Resources/Hubris/:
   Bucranium.png   - an ox skull with its horns, white on transparent: one mark of the counter's frieze (tinted per
                     offering in the HUD). The bucranium is the Greek emblem of sacrifice, carved on altars and friezes.
   IreVignette.png - a soft white frame, clear in the middle and dense at the edges: the Ire's tint (tinted per god).
 
 Drawn at 4x and downsampled for clean edges. Edit the shapes here and rerun rather than painting the PNGs:
-  python Tools/Hecatomb/make_sprites.py
+  python Tools/Hubris/make_sprites.py
 """
 import math
 import os
@@ -14,7 +14,7 @@ import os
 from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-OUT = os.path.join(ROOT, "Assets", "Resources", "Hecatomb")
+OUT = os.path.join(ROOT, "Assets", "Resources", "Hubris")
 
 
 def mirror(points, width):

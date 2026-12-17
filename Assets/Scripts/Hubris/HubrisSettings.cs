@@ -1,0 +1,55 @@
+using UnityEngine;
+
+/// <summary>
+/// The Hubris system's tuning (Resources/Content/Hubris/HubrisSettings). Read when a run starts or continues, so a
+/// change applies from the next run (or the next Continue). The test chamber's Hubris row sets its own line.
+/// </summary>
+[CreateAssetMenu(fileName = "HubrisSettings", menuName = "Hecatomb/Hubris Settings")]
+public class HubrisSettings : ScriptableObject
+{
+    const string ResourcePath = "Content/Hubris/HubrisSettings";
+
+    [Header("Where it's on")]
+    [Tooltip("Hubris is part of every run in the editor and in development builds.")]
+    public bool InRuns = true;
+    [Tooltip("Also in release builds (what Steam players get). Leave off until the system is ready to ship.")]
+    public bool InReleaseBuilds = false;
+
+    [Header("The line")]
+    [Tooltip("Offerings spent on rituals in one turn that make a Hecatomb, before any Hecatomb this run.")]
+    [Min(1)] public int StartingLine = 50;
+    [Tooltip("How much the line rises after each Hecatomb this run.")]
+    [Min(0)] public int LineStep = 5;
+
+    [Header("The gods (placeholders)")]
+    [Tooltip("A god's health when it comes down, before any other god this run.")]
+    [Min(1)] public int GodHealth = 30;
+    [Tooltip("Added to a god's health for every god already come down this run.")]
+    [Min(0)] public int GodHealthStep = 10;
+
+    [Header("Sound")]
+    [Tooltip("The HECATOMB sting (Audio/SFX/Hubris/Hecatomb, on the SFX source).")]
+    [Range(0f, 1f)] public float HecatombVolume = 0.5f;
+    [Tooltip("The sting as the god's face is revealed (Audio/SFX/Hubris/GodArrives).")]
+    [Range(0f, 1f)] public float ArrivalVolume = 0.5f;
+
+    /// <summary>On in runs for this build: InRuns, and either a debug build (editor, development) or InReleaseBuilds.</summary>
+    public bool OnInThisBuild => InRuns && (Debug.isDebugBuild || InReleaseBuilds);
+
+    static HubrisSettings loaded;
+
+    /// <summary>The asset, or the defaults above if it's missing. Main thread only (Resources.Load).</summary>
+    public static HubrisSettings Get()
+    {
+        if (loaded == null)
+        {
+            loaded = Resources.Load<HubrisSettings>(ResourcePath);
+            if (loaded == null)
+            {
+                Debug.LogWarning("HubrisSettings: no asset at Resources/" + ResourcePath + "; using defaults");
+                loaded = CreateInstance<HubrisSettings>();
+            }
+        }
+        return loaded;
+    }
+}

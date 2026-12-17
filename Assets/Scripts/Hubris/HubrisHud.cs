@@ -4,20 +4,21 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// The Hecatomb counter and the Ire's tint (prototype; see HecatombRules and Docs/Hecatomb.md). A frieze of bucrania
-/// (ox skulls, the Greek emblem of sacrifice), one per offering up to the line: each fills in its offering's colour as
-/// rituals spend it, hovering or aiming a ritual previews what it would add, and the line's last skull blazes when a
-/// ritual would cross it. While a god's Ire looms the screen's edges glow in that god's colour.
+/// The Hubris counter and the Ire's tint (see HubrisRules and Docs/Hubris.md). One mark per offering up to the line:
+/// each fills in its offering's colour as rituals spend it, hovering or aiming a ritual previews what it would add, and
+/// the line's last mark blazes when a ritual would cross it. Short lines are a frieze of bucrania (ox skulls, the Greek
+/// emblem of sacrifice); longer ones are rows of pips in fives. While a god's Ire looms the screen's edges darken toward
+/// that god's colour. Under the count: the best turn this fight and this run (for finding where the line belongs).
 ///
-/// Prefab: Resources/Hecatomb/HecatombHUD (an overlay canvas that never takes clicks). It isn't in GameScene: the
-/// prototype loads it the first time it's switched on, so the shipping scene is untouched. Layout, colours and copy are
-/// on the prefab; code only fills in the count.
+/// Prefab: Resources/Hubris/HubrisHUD (an overlay canvas that never takes clicks), on the board's right, clear of the
+/// altars' popups. It isn't in GameScene (it loads the first time Hubris is on), so the scene is untouched. Layout,
+/// colours and copy are on the prefab; code only fills in the count.
 /// </summary>
-public class HecatombHud : MonoBehaviour
+public class HubrisHud : MonoBehaviour
 {
-    const string PrefabPath = "Hecatomb/HecatombHUD";
+    const string PrefabPath = "Hubris/HubrisHUD";
 
-    public static HecatombHud Instance { get; private set; }
+    public static HubrisHud Instance { get; private set; }
 
     [Header("Counter")]
     [SerializeField] CanvasGroup counterGroup;
@@ -25,12 +26,26 @@ public class HecatombHud : MonoBehaviour
     [SerializeField] TMP_Text title;
     [SerializeField] TMP_Text countText;
     [SerializeField] TMP_Text statusText;
+    [Tooltip("The best turn this fight and this run (optional).")]
+    [SerializeField] TMP_Text bestText;
+    [Tooltip("The marks fill this rect's width and height.")]
     [SerializeField] RectTransform marks;
     [Tooltip("One bucranium; copied once per offering up to the line.")]
     [SerializeField] Image markTemplate;
-    [SerializeField] float maxMarksWidth = 400f;
     [SerializeField] float maxMarkSize = 30f;
     [SerializeField] float markSpacing = 3f;
+    [Tooltip("Lines longer than this are drawn as pips (rows of small bars in fives) instead of bucrania.")]
+    [SerializeField] int maxSkulls = 15;
+    [Tooltip("Most pips in one row.")]
+    [SerializeField] int pipsPerRow = 25;
+    [SerializeField] float pipSpacing = 2f;
+    [Tooltip("The gap after every fifth pip.")]
+    [SerializeField] float pipGroupGap = 6f;
+    [SerializeField] float pipRowGap = 4f;
+    [Tooltip("Pip sprite (empty: a plain bar).")]
+    [SerializeField] Sprite pipSprite;
+    [Tooltip("Empty pips are solid bars, so they read much brighter than an empty skull: their Empty Mark alpha is scaled by this.")]
+    [SerializeField, Range(0f, 1f)] float emptyPipAlpha = 0.35f;
 
     [Header("Mark colours")]
     [SerializeField] Color emptyMark = new Color(0.91f, 0.86f, 0.76f, 0.18f);
@@ -53,6 +68,10 @@ public class HecatombHud : MonoBehaviour
     [SerializeField] string descendingStatus = "{0} descends";
     [SerializeField] string godFightStatus = "{0} has come down";
     [SerializeField] string inactiveStatus = "No Hecatomb in this fight";
+    [Tooltip("{0} best turn this fight, {1} this run.")]
+    [SerializeField] string bestStatus = "Best turn  {0} this fight  ·  {1} this run";
+    [Tooltip("Strength of the marks in a fight without Hecatombs (they still show what rituals took).")]
+    [SerializeField, Range(0f, 1f)] float inactiveAlpha = 0.45f;
 
     [Header("Ire")]
     [Tooltip("The screen's edges, darkened toward the angry god's colour while its Ire looms.")]
@@ -67,6 +86,7 @@ public class HecatombHud : MonoBehaviour
 
     readonly List<Image> markImages = new List<Image>();
     int builtLine = -1;
+    bool pipMode;
     bool ireShown;
     /// <summary>The god's arrival has played (the rules move on before the animations do).</summary>
     bool godShown = true;
@@ -77,15 +97,15 @@ public class HecatombHud : MonoBehaviour
     float punch;
 
     // ------------------------------------------------------------------------------------- static API ---
-    /// <summary>Loads the HUD the first time the prototype is on.</summary>
+    /// <summary>Loads the HUD the first time Hubris is on.</summary>
     public static void Ensure()
     {
-        if (Instance != null || !HecatombRules.Enabled)
+        if (Instance != null || !HubrisRules.Enabled)
             return;
         GameObject prefab = Resources.Load<GameObject>(PrefabPath);
         if (prefab == null)
         {
-            Debug.LogWarning("HecatombHud: no prefab at Resources/" + PrefabPath);
+            Debug.LogWarning("HubrisHud: no prefab at Resources/" + PrefabPath);
             return;
         }
         Instantiate(prefab).name = prefab.name;
@@ -97,7 +117,7 @@ public class HecatombHud : MonoBehaviour
         if (Instance == null) return;
         Instance.ireShown = true;
         Instance.godShown = false;
-        Instance.ireColour = HecatombRules.ColourOf(rival);
+        Instance.ireColour = HubrisRules.ColourOf(rival);
         Instance.flare = 1f;
         Instance.punch = 1f;
     }
@@ -108,7 +128,7 @@ public class HecatombHud : MonoBehaviour
         Instance.ireShown = true;
         Instance.godShown = false;
         Instance.descending = true;
-        Instance.ireColour = HecatombRules.ColourOf(god);
+        Instance.ireColour = HubrisRules.ColourOf(god);
         Instance.flare = 1f;
     }
 
@@ -120,7 +140,7 @@ public class HecatombHud : MonoBehaviour
         Instance.descending = false;
     }
 
-    /// <summary>The god's face on the enemy portrait (HecatombGods.Portrait), the size of the enemy's own portrait.</summary>
+    /// <summary>The god's face on the enemy portrait (HubrisGods.Portrait), the size of the enemy's own portrait.</summary>
     public static void DressPortrait(ViewPlayerPortrait portrait, string god)
     {
         SpriteRenderer renderer = portrait != null ? portrait.PortraitRenderer : null;
@@ -128,7 +148,7 @@ public class HecatombHud : MonoBehaviour
             return;
         Sprite reference = renderer.sprite != null ? renderer.sprite : Resources.Load<Sprite>("Images/Portraits/Archiereus");
         float size = reference != null ? Mathf.Min(reference.bounds.size.x, reference.bounds.size.y) : 1f;
-        Sprite face = HecatombGods.Portrait(god, size);
+        Sprite face = HubrisGods.Portrait(god, size);
         if (face != null)
             renderer.sprite = face;
     }
@@ -158,11 +178,11 @@ public class HecatombHud : MonoBehaviour
 
     void Update()
     {
-        bool show = HecatombRules.Enabled && InCombat();
+        bool show = HubrisRules.Enabled && InCombat() && (HasAltar() || HubrisRules.GodFight || HubrisRules.IrePending);
 
-        if (!HecatombRules.IrePending && !HecatombRules.ArrivalUnderway && godShown)
+        if (!HubrisRules.IrePending && !HubrisRules.ArrivalUnderway && godShown)
             ireShown = false;
-        if (!HecatombRules.GodFight && !HecatombRules.ArrivalUnderway && !HecatombRules.IrePending)
+        if (!HubrisRules.GodFight && !HubrisRules.ArrivalUnderway && !HubrisRules.IrePending)
             godShown = true;
 
         float dt = Time.unscaledDeltaTime;
@@ -177,6 +197,13 @@ public class HecatombHud : MonoBehaviour
         UpdateIre(show);
         if (show)
             UpdateCounter();
+    }
+
+    /// <summary>The counter means nothing until the player has a ritual (a fresh run starts with none).</summary>
+    static bool HasAltar()
+    {
+        Player human = Controller.Instance != null ? Controller.Instance.Player1 : null;
+        return human != null && (human.MinorRitual != null || human.MajorRitual != null);
     }
 
     static bool InCombat()
@@ -204,16 +231,16 @@ public class HecatombHud : MonoBehaviour
     // -------------------------------------------------------------------------------------- counter ---
     void UpdateCounter()
     {
-        int line = HecatombRules.Line;
+        int line = HubrisRules.Line;
         if (line != builtLine)
             BuildMarks(line);
 
         Ritual preview = PreviewRitual();
-        int countAfter = HecatombRules.Count;
+        int countAfter = HubrisRules.Count;
         bool crosses = false;
         bool sated = false;
-        if (preview != null && HecatombRules.Preview(preview, out countAfter, out crosses))
-            sated = HecatombRules.IsSated(preview.God);
+        if (preview != null && HubrisRules.Preview(preview, out countAfter, out crosses))
+            sated = HubrisRules.IsSated(preview.God);
         else
             preview = null;
 
@@ -222,31 +249,44 @@ public class HecatombHud : MonoBehaviour
         // The rules run ahead of the animations: from the paying click until HECATOMB plays the line is crossed
         // but not yet shown (filled marks, no Ire); from HECATOMB until the god's reveal the Ire shows.
         bool angry = ireShown;
-        bool godHere = HecatombRules.GodFight && godShown;
+        bool godHere = HubrisRules.GodFight && godShown;
         bool crossedUnseen = !angry && !godHere
-            && (HecatombRules.IrePending || HecatombRules.ArrivalUnderway || HecatombRules.GodFight);
+            && (HubrisRules.IrePending || HubrisRules.ArrivalUnderway || HubrisRules.GodFight);
 
-        int counted = HecatombRules.CountedOfferings.Count;
+        // A fight without Hecatombs (a boss, the tutorial) still shows what rituals took this turn, faintly.
+        bool inactive = !HubrisRules.ActiveThisFight && !HubrisRules.GodFight && !HubrisRules.IrePending
+            && !HubrisRules.ArrivalUnderway && !angry;
+        List<OfferingType> filled = inactive ? HubrisRules.SpentOfferings : HubrisRules.CountedOfferings;
+        int counted = filled.Count;
         float blink = 0.6f + 0.4f * Mathf.Sin(Time.unscaledTime * 6f);
+        Color empty = emptyMark;
+        if (pipMode)
+            empty.a *= emptyPipAlpha;
         for (int i = 0; i < markImages.Count; i++)
         {
             Image mark = markImages[i];
             Color c;
             if (godHere)
-                c = emptyMark;
+                c = empty;
             else if (angry)
                 c = Color.Lerp(ireColour, crossingColor, 0.5f);
             else if (crossedUnseen)
-                c = i < counted ? MarkColour(HecatombRules.CountedOfferings[i]) : crossingColor;
+                c = i < counted ? MarkColour(filled[i]) : crossingColor;
+            else if (inactive)
+            {
+                c = i < counted ? MarkColour(filled[i]) : empty;
+                if (i < counted)
+                    c.a *= inactiveAlpha;
+            }
             else if (i < counted)
-                c = MarkColour(HecatombRules.CountedOfferings[i]);
+                c = MarkColour(filled[i]);
             else if (previewTypes != null && i - counted < previewTypes.Count)
             {
                 c = MarkColour(previewTypes[i - counted]);
                 c.a *= previewAlpha * (crosses ? blink + 0.3f : 1f);
             }
             else
-                c = emptyMark;
+                c = empty;
             mark.color = c;
             bool last = i == markImages.Count - 1;
             mark.rectTransform.localScale = Vector3.one * (last && crosses ? 1.15f + 0.1f * blink : 1f);
@@ -256,40 +296,44 @@ public class HecatombHud : MonoBehaviour
         {
             if (angry || godHere)
                 countText.text = "";
+            else if (inactive)
+                countText.text = HubrisRules.SpentThisTurn + " / " + line;
             else if (crossedUnseen)
-                countText.text = Mathf.Max(HecatombRules.Count, line) + " / " + line;
-            else if (preview != null && !sated && countAfter > HecatombRules.Count)
-                countText.text = HecatombRules.Count + " <size=70%>+" + (countAfter - HecatombRules.Count) + "</size> / " + line;
+                countText.text = Mathf.Max(HubrisRules.Count, line) + " / " + line;
+            else if (preview != null && !sated && countAfter > HubrisRules.Count)
+                countText.text = HubrisRules.Count + " <size=70%>+" + (countAfter - HubrisRules.Count) + "</size> / " + line;
             else
-                countText.text = HecatombRules.Count + " / " + line;
+                countText.text = HubrisRules.Count + " / " + line;
             countText.color = crosses ? Color.Lerp(countColor, crossingColor, blink) : countColor;
         }
         if (statusText != null)
             statusText.text = crossedUnseen ? "" : Status(preview, countAfter, crosses, sated, line, godHere);
+        if (bestText != null)
+            bestText.text = angry || godHere ? "" : string.Format(bestStatus, HubrisRules.BestTurnThisFight, HubrisRules.BestTurnThisRun);
     }
 
     string Status(Ritual preview, int countAfter, bool crosses, bool sated, int line, bool godHere)
     {
         if (godHere)
-            return string.Format(godFightStatus, HecatombRules.DisplayName(HecatombRules.CurrentGod));
-        if (HecatombRules.GodFight || HecatombRules.ArrivalUnderway || descending)
-            return string.Format(descendingStatus, HecatombRules.DisplayName(HecatombRules.Rival));
-        if (HecatombRules.IrePending)
-            return string.Format(ireStatus, HecatombRules.DisplayName(HecatombRules.Rival));
-        if (!HecatombRules.ActiveThisFight)
+            return string.Format(godFightStatus, HubrisRules.DisplayName(HubrisRules.CurrentGod));
+        if (HubrisRules.GodFight || HubrisRules.ArrivalUnderway || descending)
+            return string.Format(descendingStatus, HubrisRules.DisplayName(HubrisRules.Rival));
+        if (HubrisRules.IrePending)
+            return string.Format(ireStatus, HubrisRules.DisplayName(HubrisRules.Rival));
+        if (!HubrisRules.ActiveThisFight)
             return inactiveStatus;
         if (preview != null)
         {
-            string god = HecatombRules.DisplayName(preview.God);
+            string god = HubrisRules.DisplayName(preview.God);
             if (sated)
                 return string.Format(satedStatus, god);
             if (crosses)
-                return string.Format(crossingStatus, god, HecatombRules.DisplayName(HecatombRules.RivalOf(preview.God)));
-            return string.Format(previewStatus, god, countAfter - HecatombRules.Count);
+                return string.Format(crossingStatus, god, HubrisRules.DisplayName(HubrisRules.RivalOf(preview.God)));
+            return string.Format(previewStatus, god, countAfter - HubrisRules.Count);
         }
-        if (HecatombRules.Count == 0)
+        if (HubrisRules.Count == 0)
             return string.Format(idleStatus, line);
-        return string.Format(progressStatus, Mathf.Max(0, line - HecatombRules.Count));
+        return string.Format(progressStatus, Mathf.Max(0, line - HubrisRules.Count));
     }
 
     static Ritual PreviewRitual()
@@ -342,17 +386,48 @@ public class HecatombHud : MonoBehaviour
         if (markTemplate == null || marks == null || line <= 0)
             return;
 
-        float size = Mathf.Min(maxMarkSize, (maxMarksWidth - markSpacing * (line - 1)) / line);
+        float width = marks.rect.width;
+        float height = marks.rect.height;
+        bool pips = line > maxSkulls;
+        pipMode = pips;
+        int rows = pips ? Mathf.CeilToInt(line / (float)Mathf.Max(1, pipsPerRow)) : 1;
+        int perRow = Mathf.CeilToInt(line / (float)rows);
+        int groups = pips ? Mathf.CeilToInt(perRow / 5f) : 1;
+
+        float markWidth, markHeight;
+        if (pips)
+        {
+            float gaps = pipSpacing * (perRow - 1) + (pipGroupGap - pipSpacing) * (groups - 1);
+            markWidth = Mathf.Min(maxMarkSize * 0.5f, (width - gaps) / perRow);
+            markHeight = Mathf.Min(maxMarkSize * 0.8f, (height - pipRowGap * (rows - 1)) / rows);
+        }
+        else
+        {
+            markWidth = markHeight = Mathf.Min(maxMarkSize, (width - markSpacing * (line - 1)) / line, height);
+        }
+        float rowsHeight = rows * markHeight + (rows - 1) * pipRowGap;
+
         for (int i = 0; i < line; i++)
         {
+            int row = i / perRow;
+            int column = i % perRow;
             Image mark = Instantiate(markTemplate, marks);
             mark.gameObject.SetActive(true);
             mark.name = "Mark " + (i + 1);
+            if (pips)
+            {
+                mark.sprite = pipSprite;
+                mark.preserveAspect = false;
+            }
             RectTransform rect = mark.rectTransform;
             rect.anchorMin = rect.anchorMax = new Vector2(0f, 0.5f);
             rect.pivot = new Vector2(0.5f, 0.5f);
-            rect.sizeDelta = new Vector2(size, size);
-            rect.anchoredPosition = new Vector2(size * 0.5f + i * (size + markSpacing), 0f);
+            rect.sizeDelta = new Vector2(markWidth, markHeight);
+            float x = pips
+                ? markWidth * 0.5f + column * (markWidth + pipSpacing) + (column / 5) * (pipGroupGap - pipSpacing)
+                : markWidth * 0.5f + i * (markWidth + markSpacing);
+            float y = rowsHeight * 0.5f - markHeight * 0.5f - row * (markHeight + pipRowGap);
+            rect.anchoredPosition = new Vector2(x, y);
             markImages.Add(mark);
         }
     }

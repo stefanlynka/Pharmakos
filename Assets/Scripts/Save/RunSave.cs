@@ -103,6 +103,7 @@ public static class RunSave
         ApplyEncounteredEvents(controller, save);
         controller.IsTutorialRun = save.isTutorialRun;
         controller.ProgressionHandler.ReadRunProgress(save);
+        HubrisRules.ApplySave(save);
 
         if (controller.OverworldMapController != null)
             controller.OverworldMapController.ApplySavedMap(save);
@@ -156,6 +157,7 @@ public static class RunSave
 
         controller.ProgressionHandler?.WriteRunProgress(save);
         controller.OverworldMapController?.WriteMap(save);
+        HubrisRules.WriteSave(save);
         return save;
     }
 

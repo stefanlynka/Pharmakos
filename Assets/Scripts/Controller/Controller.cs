@@ -202,7 +202,7 @@ public class Controller : MonoBehaviour
     {
         HandleLibraryDevHotkeys();
 
-        // In the test chamber: the legend's rows (cue setups, showcase moments, board, rituals, volume, Hecatomb), F1 to show
+        // In the test chamber: the legend's rows (cue setups, showcase moments, board, rituals, volume, Hubris), F1 to show
         // or hide it, arrows / 1-6 to pick and change (TestChamberControls).
         TestChamberControls.HandleKeys(this, CurrentScreen == ScreenName.Game);
 
@@ -250,10 +250,10 @@ public class Controller : MonoBehaviour
             if (intro != null) intro.Replay();
         }
 
-        // Ctrl+Shift+H anywhere: switch the Hecatomb prototype on / off for runs and the test chamber (HecatombRules;
-        // the test chamber's legend has a Hecatomb row too). Switching starts a fresh Hecatomb run state.
+        // Ctrl+Shift+H anywhere: switch Hubris on / off for this run or the test chamber (HubrisRules; runs follow
+        // HubrisSettings, and the test chamber's legend has a Hubris row too).
         if (Input.GetKeyDown(KeyCode.H))
-            HecatombRules.SetEnabled(!HecatombRules.Enabled);
+            HubrisRules.SetEnabled(!HubrisRules.Enabled);
     }
 
     /// <summary>Rebuilds the test chamber fight as the next / previous cue setup or showcase moment (CueTestSetups).</summary>
@@ -484,7 +484,7 @@ public class Controller : MonoBehaviour
 
         Player1.LoadDetails(HumanPlayerDetails, 0);
         Player1.FreeRituals = IsTestChamber;
-        HecatombRules.OnFightStart(Player1);
+        HubrisRules.OnFightStart(Player1);
 
         Player1.Init(0);
 
@@ -1008,6 +1008,7 @@ public class Controller : MonoBehaviour
         StyxRunState.Reset();
         EncounteredEventsThisRun.Clear();
         SacrificedFollowers.Clear();
+        HubrisRules.OnRunStart(IsTestChamber);
         FirstTimeSetup();
 
         if (!IsTestChamber && OverworldMapController != null)
@@ -1252,6 +1253,7 @@ public class Controller : MonoBehaviour
 
         if (Player1.Health <= 0)
         {
+            HubrisRules.OnFightEnded(won: false);
             ClearLevel();
             GameRunning = false;
             FadeOutCombatMusic();
@@ -1260,7 +1262,7 @@ public class Controller : MonoBehaviour
             Player1.Health = 1;
             return true;
         }
-        else if (Player2.Health <= 0 && !HecatombRules.HoldsEnemyDeath)
+        else if (Player2.Health <= 0 && !HubrisRules.HoldsEnemyDeath)
         {
             BeginOpponentDefeatFade();
             return true;
@@ -1274,8 +1276,8 @@ public class Controller : MonoBehaviour
     {
         if (opponentDefeatCompleted || CurrentScreen != ScreenName.Game)
             return;
-        // A Hecatomb's god is coming to take the enemy's place: no defeat yet (HecatombRules).
-        if (HecatombRules.HoldsEnemyDeath)
+        // A Hecatomb's god is coming to take the enemy's place: no defeat yet (HubrisRules).
+        if (HubrisRules.HoldsEnemyDeath)
             return;
         if (Player1 != null && Player1.Health <= 0)
             return;
@@ -1303,7 +1305,7 @@ public class Controller : MonoBehaviour
     {
         if (opponentDefeatFadeStarted || CurrentScreen != ScreenName.Game)
             return;
-        if (HecatombRules.HoldsEnemyDeath)
+        if (HubrisRules.HoldsEnemyDeath)
             return;
         if (Player1 != null && Player1.Health <= 0)
             return;
@@ -1313,6 +1315,7 @@ public class Controller : MonoBehaviour
             return;
 
         opponentDefeatFadeStarted = true;
+        HubrisRules.OnFightEnded(won: true);
         HoldCombatCardRemoval = true;
         GameRunning = false;
         FadeOutCombatMusic();
@@ -1689,6 +1692,7 @@ public class Controller : MonoBehaviour
         StyxRunState.Reset();
         EncounteredEventsThisRun.Clear();
         SacrificedFollowers.Clear();
+        HubrisRules.OnRunStart(testChamber: false);
 
         if (OverworldMapController != null)
             OverworldMapController.SetupOverworldForTutorialRun();

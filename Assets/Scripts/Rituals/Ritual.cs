@@ -116,17 +116,18 @@ public abstract class Ritual : ITarget
 
     public virtual void Play(ITarget target)
     {
-        // The Hecatomb prototype (dev only, off by default) counts what the player's rituals take; see HecatombRules.
-        int hecatombCost = HecatombRules.Enabled ? HecatombRules.OfferingCost(this, Owner) : 0;
+        // Hubris counts what the player's rituals take (on or off: the turn log records every run); see HubrisRules.
+        // OnRitualPaid ignores the AI and simulated copies.
+        int hubrisCost = Owner != null && Owner.IsHuman ? HubrisRules.OfferingCost(this, Owner) : 0;
         Owner.PayRitualCosts(this);
-        bool hecatomb = HecatombRules.Enabled && HecatombRules.OnRitualPaid(this, hecatombCost);
+        bool hecatomb = Owner != null && Owner.IsHuman && HubrisRules.OnRitualPaid(this, hubrisCost);
 
         GameAction action = new PlayRitualAction(this, target);
         if (hecatomb)
         {
             // HECATOMB plays straight after this ritual, ahead of anything its effect sets off (an end of turn).
             Owner.GameState.ActionHandler.AddAction(action, startEvaluating: false);
-            HecatombRules.QueueHecatombMoment(Owner.GameState);
+            HubrisRules.QueueHecatombMoment(Owner.GameState);
             return;
         }
         Owner.GameState.ActionHandler.AddAction(action);

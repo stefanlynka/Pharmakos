@@ -287,9 +287,14 @@ public class LoudnessMeter : MonoBehaviour
         if (audio != null)
             text += "\n\n" + audio.DevTuningLabel();
 
+        // Laid out at 1080p and scaled with the screen, so it reads the same at 4K.
+        float scale = Mathf.Max(1f, UnityEngine.Screen.height / 1080f);
+        Matrix4x4 matrix = GUI.matrix;
+        GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
         float width = 320;
         float height = style.CalcHeight(new GUIContent(text), width);
-        GUI.Box(new Rect(UnityEngine.Screen.width - width - 10, 10, width, height), text, style);
+        GUI.Box(new Rect(UnityEngine.Screen.width / scale - width - 10, 10, width, height), text, style);
+        GUI.matrix = matrix;
     }
 
     static string FormatTime(float seconds)

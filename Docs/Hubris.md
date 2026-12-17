@@ -1,6 +1,8 @@
-# The Hecatomb
+# Hubris
 
-Design spec for Hecatomb's signature mechanic (working name before: Hubris). Started 17 Dec 2026.
+Design spec for Hecatomb's signature mechanic. The system is called **Hubris** (Stefan, 17 Dec 2026: "evocative and
+explanatory"); its moment, when a turn crosses the line, is a **Hecatomb**, and that is the player-facing word for now
+(whether "hubris" itself appears in the game is Open). Started 17 Dec 2026.
 Each item is marked **Decided** (Stefan said so), **Proposed** (an agent's suggestion, not yet agreed) or **Open**.
 The prototype in the test chamber (see the end) builds the Decided parts and the Proposed parts it needs to be playable.
 
@@ -41,7 +43,8 @@ These are the rules every later decision answers to.
 - **The line:** how many offerings you must spend on rituals in one turn to make a Hecatomb.
 - **Ire:** the state between crossing the line and the god's arrival. (Decided, Stefan's word.)
 - **Rival:** the god who comes for you. **Fed god:** the god whose ritual crossed the line.
-- "Hubris" is retired from player-facing text: one new word (Hecatomb) is enough. (Proposed.)
+- **Hubris:** the system as a whole (the count, the line, the Ire, god fights). Whether the word is player-facing is
+  Open; Hecatomb is. (Decided 17 Dec.)
 
 ## Rules
 
@@ -55,8 +58,9 @@ These are the rules every later decision answers to.
 
 ### The line (Proposed numbers; Open until playtested)
 - Must sit above any single ritual's cost (Old Ones costs 12), so only a chain crosses it.
-- Starting value around 15. Each Hecatomb raises it (prototype: +5). Real play data should set both numbers: every
-  editor/dev-build turn is logged (see Prototype).
+- **Set to 50 for now** (Stefan, 17 Dec), high on purpose, so normal runs show what typical turns spend before the line
+  is tuned. Each Hecatomb raises it (prototype: +5). Real play data should set both numbers: every editor/dev-build
+  turn is logged (see Prototype), and `Tools/Hubris/hubris_report.py` summarises the log.
 - Watch for stacked escalation: a rising line, sated gods and stronger gods all make the next Hecatomb harder. Sated
   gods may already be enough, so the line may only need to rise slowly.
 
@@ -220,66 +224,80 @@ Proposed adjustments:
 4. **Release work.** Save the run state (crossings, sated gods, line) in `RunSaveData` (new fields only, no version
    bump), the counter's final art, achievements, store page and trailer.
 
-## The prototype (built 17 Dec 2026)
+## The prototype (built 17 Dec 2026; in runs since 17 Dec)
 
-Step 1 of the build order. It is off until switched on, and only dev builds can switch it on, so the shipping game is
-unchanged.
+Step 1 of the build order. It is **on in every run in the editor and dev builds** (so Stefan can play normal runs and
+see how big turns get) and **off in release builds**. All its numbers are in
+`Assets/Resources/Content/Hubris/HubrisSettings.asset`:
+- `InRuns` (on), `InReleaseBuilds` (off: release builds never run it until this is ticked);
+- `StartingLine` (50), `LineStep` (+5 per Hecatomb);
+- `GodHealth` (30), `GodHealthStep` (+10 per earlier Hecatomb);
+- the two stings' volumes.
 
-**Switch it on**
-- **Test chamber:** row 6 of the legend (**Hecatomb**). Left / Right picks off, or on with a starting line of 6, 8, 10,
-  12, 15, 18, 21 or 25 (the low lines are for trying the flow with the test deck's Zeus and Old Ones). While it is on,
-  the test chamber's rituals cost their real price.
-- **Real runs:** **Ctrl+Shift+H** anywhere (editor and dev builds) toggles it with the last starting line (15 unless
-  the row changed it; +5 per Hecatomb). Switching starts a fresh Hecatomb state.
+**Switching it**
+- **Runs:** on from the first fight with a ritual (the counter stays hidden until you have one). **Ctrl+Shift+H**
+  toggles it for the rest of the run without resetting the run's Hubris state.
+- **Test chamber:** off by default. Row 6 of the legend (**Hubris**): Left / Right picks off, or on with a line of 6, 8,
+  10, 12, 15, 20, 25, 30, 40 or 50 (the low lines are for trying the flow with the test deck's Zeus and Old Ones).
+  While it is on, the chamber's rituals cost their real price.
 
 **What is built**
-- **The counter:** a plaque at the top left, above the player's altars. A row of bull skulls (bucrania), one per offering
-  of the line, each lit in the colour of the offering that paid it, the count beside it, and one line of status text.
+- **The counter:** a plaque at the top left, above the player's altars (clear of the altar and follower popups). Up to
+  15 bull skulls (bucrania), one per offering of the line; longer lines show small pips in rows of 25, in groups of
+  five. Each lights in the colour of the offering that paid it. The count, one line of status text, and the best turn
+  this fight and this run. In fights with no Hecatomb (god fights, bosses, Archiereus, the tutorial) it dims and still
+  counts what you spend.
 - **Preview:** hovering or selecting an altar ghost-fills the skulls it would light and says how much it adds. If it
   would cross, the last skull and the count pulse and the status names the god who will come. A sated god's altar
   says it won't count.
-- **HECATOMB:** the ritual resolves, then the banner (the fight banner, reused), a low horn, drum and gong, a screen
-  shake and a pulse in the rival's colour. The counter turns to the Ire.
+- **HECATOMB:** the ritual resolves, then the banner (the fight banner, reused), a short brass call and a brief low
+  choir (`Audio/SFX/Hubris/Hecatomb`), a screen shake and a pulse in the rival's colour. The counter turns to the Ire.
 - **The Ire:** the screen's edges darken toward the rival's colour and pulse slowly under a low drone until the turn
   ends. The status says who comes and when.
 - **The arrival**, either way the Decided rules say:
   1. **Strike:** the edges close in to near black, thunder and gong, and the enemy's portrait burns (if it hasn't
      already).
   2. **Sweep:** the enemy's whole row is crushed at once, without death triggers.
-  3. **Reveal:** "{God} descends" over the middle of the board, and the portrait becomes the god's.
-  4. **The god fight:** the god's rituals, deck, health (30, +10 per earlier Hecatomb) and starting followers are set,
-     and the god takes its turn.
-  
+  3. **Reveal:** "{God} descends" over the middle of the board, a brass chord with choir (`GodArrives`), and the
+     portrait becomes the god's.
+  4. **The god fight:** the god's rituals, deck, health and starting followers are set, and the god takes its turn.
+
   From the crossing ritual to the god's reveal takes about 6.5 s; the god's turn starts about 11 s after the killing
   cast (both measured on the animation queue).
-- **Sated gods and escalation:** the fed god is sated for the run (Ctrl+Shift+H or the row starts a fresh run state).
-  The line rises by 5.
-- **No Hecatomb in:** god fights, boss fights, Archiereus and the tutorial (the counter says so).
+- **Sated gods and escalation:** the fed god is sated for the run. The line rises by `LineStep`.
+- **Saved:** a run save keeps the Hecatomb count, the sated gods and the run's best turn (three additive
+  `RunSaveData` fields; older saves load with none).
 - **Winning the god fight** ends the fight as normal. The rewards are still the original enemy's, and the test enemy has
   none.
-- **Turn log:** every player turn in the editor or a dev build, Hecatomb on or off, appends a line to
-  `Claude/Hecatomb/turn_log.csv`. Each line records the enemy, floor, turn, offerings spent on rituals, rituals used,
-  both altars, whether the prototype was on and the line. HECATOMB, arrival and "enemy fell during the Ire" events are
-  logged too. Play a few normal runs and the log says where the line should sit.
 
-**Placeholders, to be replaced**
+**The turn log** (`HubrisLog`, editor and dev builds): every player turn appends a line to
+`Claude/Hubris/hubris_log.csv` (dev builds: `hubris_log.csv` in the persistent data folder), Hubris on or off. Columns:
+time, kind (`turn`, or an event: `hecatomb`, `arrival`, `enemy fell`, `won`, `lost`), mode (`run`, `tutorial`,
+`chamber`, `soak`, `clip`), run seed, act, fight, enemy, turn, what counted, offerings spent on rituals and by type,
+rituals used, offerings left unspent, both altars, whether Hubris was on, the line. A fight won on your own turn logs
+that last turn too.
+
+**Reading it:** `python Tools/Hubris/hubris_report.py` writes `Claude/Hubris/hubris_report.md`: the spread of
+offerings spent per ritual turn, how many fights would reach each candidate line, best turns by act and per run, and
+the ten biggest turns with their rituals. It counts only real runs unless `--modes` says otherwise.
+
+**Placeholders, to be replaced** (Stefan, 17 Dec: art, animation and music wait until god content is designed)
 - **God portraits** are the god's ritual painting, in the old holder.
-- **God decks** are lists of existing cards (`HecatombGods.cs`). They exist for Zeus, Hera, Athena, Poseidon, Hades,
+- **God decks** are lists of existing cards (`HubrisGods.cs`). They exist for Zeus, Hera, Athena, Poseidon, Hades,
   Demeter, Hermes, Apollo and Ares (every rival in the table); any other god would get Zeus's.
 - **God fights** use the Trials music.
-- **Sounds** are existing samples pitched down.
 - **The rival table** is the one above.
 
 **Not built yet:** the god portrait holder and shattering debris, Enter effects beyond a starting row, signature kills,
-divine intents, blessings and wraths, boss-fight encores, the Throne secret, saving the Hecatomb state in the run save,
-the counter's final art, sated-altar smoke and per-skull notes.
+divine intents, blessings and wraths, boss-fight encores, the Throne secret, the counter's final art, sated-altar smoke
+and per-skull notes.
 
 **Questions the prototype should answer**
 1. Does crossing feel great, and is the Ire a good kind of pressure?
-2. How often does a good deck reach 15? Read the turn log after a few runs.
+2. How big do good turns get in normal runs? Read the report after a few runs; it sets the line.
 3. Is the god fight different enough from a normal fight with a placeholder deck, or does it need divine intents first?
 
-**Code:** `Assets/Scripts/Hecatomb/`, with notes in its `CLAUDE.md`. The HUD prefab is
-`Assets/Resources/Hecatomb/HecatombHUD.prefab`. It loads itself from Resources rather than sitting in GameScene, so the
+**Code:** `Assets/Scripts/Hubris/`, with notes in its `CLAUDE.md`. The HUD prefab is
+`Assets/Resources/Hubris/HubrisHUD.prefab`. It loads itself from Resources rather than sitting in GameScene, so the
 prototype doesn't touch the scene. It should move into GameScene once the design is kept. The skull and vignette
-sprites come from `Tools/Hecatomb/make_sprites.py`.
+sprites come from `Tools/Hubris/make_sprites.py`; the stings from `Tools/Audio/build_hubris_sounds.py`.

@@ -2,14 +2,14 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// The Hecatomb's view side (prototype; see HecatombRules). Placeholder presentation built from what the game already
-// has: the fight banner, darkness, post-FX pulse, portrait wash, death flames and existing samples. The counter and the
-// Ire's tint live in HecatombHud, which these animations drive.
+// The Hubris system's view side (see HubrisRules). Presentation built mostly from what the game already has: the fight
+// banner, darkness, post-FX pulse, portrait wash and death flames, plus two stings of its own
+// (Tools/Audio/build_hubris_sounds.py). The counter and the Ire's tint live in HubrisHud, which these animations drive.
 
-static class HecatombSounds
+static class HubrisSounds
 {
-    const string Horn = "Audio/Instruments/Brass/F Horn/sus/MOHorn_sus_A0_v1_1";
-    const string LowHorn = "Audio/Instruments/Brass/F Horn/sus/MOHorn_sus_C1_v1_1";
+    const string HecatombSting = "Audio/SFX/Hubris/Hecatomb";
+    const string ArrivalSting = "Audio/SFX/Hubris/GodArrives";
     const string Drum = "Audio/Instruments/Percussion/BDrumNewhit_v7_rr1_Sum";
     const string Gong = "Audio/Instruments/Percussion/gongHit_fff";
     const string Thunder = "Audio/SFX/Thunder";
@@ -28,16 +28,14 @@ static class HecatombSounds
             audio.PlayPitched(clip, volume, pitch);
     }
 
-    /// <summary>HECATOMB: a low horn over a drum and a deep gong, and the Ire's drone (the temple refusal rumble) begins.</summary>
+    /// <summary>HECATOMB: the brass call (D, D, a long Eb) with a brief low choir, and the Ire's drone (the temple refusal rumble) begins.</summary>
     public static void Hecatomb()
     {
-        Play(Horn, 0.9f);
-        Play(Drum, 1f);
-        Play(Gong, 0.55f, 0.62f);
+        Play(HecatombSting, HubrisSettings.Get().HecatombVolume);
         Audio?.PlayRefusalRumble();
     }
 
-    /// <summary>The god comes down: thunder and the gong again, lower.</summary>
+    /// <summary>The god comes down: thunder, a low gong and a drum.</summary>
     public static void Strike()
     {
         Play(Thunder, 0.9f, 0.8f);
@@ -45,12 +43,11 @@ static class HecatombSounds
         Play(Drum, 1f, 0.85f);
     }
 
-    /// <summary>The god's face is revealed: the drone stops, a low horn and the gong under the new music.</summary>
+    /// <summary>The god's face is revealed: the drone stops and the Eb falls to D minor in brass and choir.</summary>
     public static void Arrived()
     {
         Audio?.FadeOutRumble();
-        Play(LowHorn, 0.8f);
-        Play(Gong, 0.5f, 0.75f);
+        Play(ArrivalSting, HubrisSettings.Get().ArrivalVolume);
     }
 }
 
@@ -58,7 +55,7 @@ static class HecatombSounds
 /// Moves the fight banner in, holds it with the board darkened, and moves it out (StartFightAnimation's motion). The
 /// darkness eases from wherever it is; onShown runs once the banner is in (the moment to change what's under it).
 /// </summary>
-static class HecatombBanner
+static class HubrisBanner
 {
     static readonly Vector3 hidden = new Vector3(0, 205, 0);
     /// <summary>The fight banner's place, over the enemy's portrait.</summary>
@@ -119,12 +116,12 @@ public class HecatombMomentAnimation : AnimationAction
     {
         base.Play(onFinish);
 
-        HecatombHud.OnHecatomb(fedGod, rival);
-        HecatombSounds.Hecatomb();
+        HubrisHud.OnHecatomb(fedGod, rival);
+        HubrisSounds.Hecatomb();
         ScreenShakeHandler.Shake(1.2f, 0.6f);
-        PostFXPulse.Ritual(HecatombRules.ColourOf(rival), 1f, 1.6f);
+        PostFXPulse.Ritual(HubrisRules.ColourOf(rival), 1f, 1.6f);
 
-        HecatombBanner.Show("Hecatomb", 0.6f, 1.1f, null, CallCallback);
+        HubrisBanner.Show("Hecatomb", 0.6f, 1.1f, null, CallCallback);
     }
 
     protected override void Log() => Debug.LogWarning("HecatombMomentAnimation: " + fedGod + " fed, " + rival + " comes");
@@ -150,10 +147,10 @@ public class GodStrikeAnimation : AnimationAction
     {
         base.Play(onFinish);
 
-        HecatombHud.OnGodDescends(god);
-        HecatombSounds.Strike();
+        HubrisHud.OnGodDescends(god);
+        HubrisSounds.Strike();
         ScreenShakeHandler.Shake(1.6f, 0.8f);
-        Color colour = HecatombRules.ColourOf(god);
+        Color colour = HubrisRules.ColourOf(god);
         PostFXPulse.Ritual(colour, 1f, 2f);
 
         pending = 1;
@@ -170,9 +167,9 @@ public class GodStrikeAnimation : AnimationAction
             }
         }
 
-        float from = HecatombBanner.Darkness;
+        float from = HubrisBanner.Darkness;
         Sequence darken = new Sequence();
-        darken.Add(new Tween(p => HecatombBanner.SetDarkness(Mathf.Lerp(from, 0.55f, p)), 0, 1, 0.25f));
+        darken.Add(new Tween(p => HubrisBanner.SetDarkness(Mathf.Lerp(from, 0.55f, p)), 0, 1, 0.25f));
         darken.Add(new Tween(_ => { }, 0, 1, 0.45f));
         darken.Add(new SequenceAction(FinishOne));
         darken.Start();
@@ -252,20 +249,20 @@ public class GodArrivalAnimation : AnimationAction
     public override void Play(Action onFinish = null)
     {
         base.Play(onFinish);
-        HecatombBanner.Show(HecatombRules.DisplayName(god) + " descends", 0.6f, 1f, Reveal, CallCallback, HecatombBanner.Middle);
+        HubrisBanner.Show(HubrisRules.DisplayName(god) + " descends", 0.6f, 1f, Reveal, CallCallback, HubrisBanner.Middle);
     }
 
     void Reveal()
     {
         ViewPlayer viewPlayer = View.Instance.GetViewPlayer(enemy);
-        Color colour = HecatombRules.ColourOf(god);
+        Color colour = HubrisRules.ColourOf(god);
         if (viewPlayer != null)
         {
             viewPlayer.ViewMinorRitual.Init(enemy.MinorRitual);
             viewPlayer.ViewMajorRitual.Init(enemy.MajorRitual);
             viewPlayer.SetHealth(health);
             viewPlayer.SetHeartStrings(0, Player.MaxHeartStrings);
-            HecatombHud.DressPortrait(viewPlayer.ViewPlayerPortrait, god);
+            HubrisHud.DressPortrait(viewPlayer.ViewPlayerPortrait, god);
             // A brief hit of the god's light, not a wash: the painting must read at once.
             Color hit = colour;
             hit.a *= 0.5f;
@@ -274,13 +271,13 @@ public class GodArrivalAnimation : AnimationAction
         }
         View.Instance.UpdatePlayerBuffs();
 
-        HecatombSounds.Arrived();
+        HubrisSounds.Arrived();
         ScreenShakeHandler.Shake(0.8f, 0.5f);
         PostFXPulse.Ritual(colour, 1f, 1.5f);
         AudioHandler audio = View.Instance.AudioHandler;
         if (audio != null)
             audio.PlayMusic(ProgressionHandler.DeckName.Trials);
-        HecatombHud.OnGodArrived(god);
+        HubrisHud.OnGodArrived(god);
     }
 
     protected override void Log() => Debug.LogWarning("GodArrivalAnimation: " + god);

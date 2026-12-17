@@ -21,9 +21,9 @@ public class EndTurnAction : GameAction
 
     public override void Execute(bool simulated = false, bool successful = true)
     {
-        // A Hecatomb's god comes down as the player's turn ends (prototype, HecatombRules): its arrival is queued with
+        // A Hecatomb's god comes down as the player's turn ends (prototype, HubrisRules): its arrival is queued with
         // a fresh EndTurnAction after it, and this one stops here.
-        if (!simulated && owner.Health > 0 && HecatombRules.TryQueueArrival(owner, simulated))
+        if (!simulated && owner.Health > 0 && HubrisRules.TryQueueArrival(owner, simulated))
             return;
 
         // Check if either player has died

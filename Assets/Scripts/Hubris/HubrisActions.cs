@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// The Hecatomb's game actions (prototype; see HecatombRules and Docs/Hecatomb.md). The Ire itself is state in
-// HecatombRules; these only exist in the real game, never in an AI simulation (the human makes Hecatombs, and the
+// The Hubris system's game actions (see HubrisRules and Docs/Hubris.md). The Ire itself is state in
+// HubrisRules; these only exist in the real game, never in an AI simulation (the human makes Hecatombs, and the
 // arrival runs between the human's turn and the god's).
 
-/// <summary>HECATOMB: the line is crossed. Changes nothing (HecatombRules already holds the Ire); its animation is the moment.</summary>
+/// <summary>HECATOMB: the line is crossed. Changes nothing (HubrisRules already holds the Ire); its animation is the moment.</summary>
 public class HecatombCrossAction : GameAction
 {
     readonly string fedGod;
@@ -115,7 +115,7 @@ public class GodSweepAction : GameAction
 }
 
 /// <summary>
-/// The god takes the enemy's place: the enemy player is re-dressed as the god (HecatombGods.Dress: health, deck,
+/// The god takes the enemy's place: the enemy player is re-dressed as the god (HubrisGods.Dress: health, deck,
 /// rituals; the old hand and lasting effects go), the god's followers enter, it draws its hand, and the human's turn
 /// finally ends (a fresh EndTurnAction, queued last), so the god's turn comes next.
 /// </summary>
@@ -146,8 +146,8 @@ public class GodArrivesAction : GameAction
 
     public override void Execute(bool simulated = false, bool successful = true)
     {
-        HecatombGods.Dress(enemy, god, crossingsBefore, out List<Follower> entering, out removedHand);
-        HecatombRules.OnArrivalDone(god);
+        HubrisGods.Dress(enemy, god, crossingsBefore, out List<Follower> entering, out removedHand);
+        HubrisRules.OnArrivalDone(god);
 
         // This action's animation (the new face, altars and health) goes in the queue before what follows.
         base.Execute(simulated);

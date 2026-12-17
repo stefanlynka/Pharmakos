@@ -48,4 +48,8 @@ public class RunSaveData
     public List<MapNodeSave> nodes = new List<MapNodeSave>();
     public bool isTutorialRun;
     public List<int> tutorialBeatsPlayed = new List<int>();
+    // Added after v1; absent in older saves (0 / empty -> no god has come down, none sated, no best turn yet).
+    public int hubrisCrossings;
+    public List<string> hubrisSatedGods = new List<string>();
+    public int hubrisBestTurn;
 }

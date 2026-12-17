@@ -7,13 +7,14 @@ using UnityEngine;
 /// The test chamber's dev controls and their legend (top left; dev builds only). One row per thing you can switch,
 /// each changed on its own: pick a row with Up / Down (or 1-6) and change it with Left / Right. F1 shows or hides the
 /// legend. Rows: cue setups (CueTestSetups), showcase moments (ShowcaseSetups), the board, the player's two rituals
-/// (one god's pair at a time), the cue / cast volume and the Hecatomb prototype (off, or on with a line; HecatombRules).
+/// (one god's pair at a time), the cue / cast volume and Hubris (off, or on with a line; HubrisRules). The legend is
+/// drawn at 1080p size and scaled up with the screen, so it reads the same at 4K.
 /// Called from Controller.HandleDevHotkeys and OnGUI.
 /// </summary>
 public static class TestChamberControls
 {
-    enum Row { Setup, Showcase, Board, Rituals, Audio, Hecatomb }
-    static readonly string[] RowNames = { "Setup", "Showcase", "Board", "Rituals", "Audio", "Hecatomb" };
+    enum Row { Setup, Showcase, Board, Rituals, Audio, Hubris }
+    static readonly string[] RowNames = { "Setup", "Showcase", "Board", "Rituals", "Audio", "Hubris" };
 
     const string ShownPref = "Dev.TestChamberLegend";
     static Row selected;
@@ -60,21 +61,21 @@ public static class TestChamberControls
             case Row.Board: StepBoard(step); break;
             case Row.Rituals: StepRituals(controller, step); break;
             case Row.Audio: CueTestSetups.StepVolume(step); break;
-            case Row.Hecatomb: StepHecatomb(step); break;
+            case Row.Hubris: StepHubris(step); break;
         }
     }
 
-    // ----------------------------------------------------------------------------------------- hecatomb ---
+    // ------------------------------------------------------------------------------------------- hubris ---
     // Off, or on with this line (offerings spent on rituals in one turn). The low lines are for testing the flow.
-    static readonly int[] HecatombLines = { 0, 6, 8, 10, 12, 15, 18, 21, 25 };
+    static readonly int[] HubrisLines = { 0, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50 };
 
-    static void StepHecatomb(int step)
+    static void StepHubris(int step)
     {
-        int index = System.Array.IndexOf(HecatombLines, HecatombRules.Enabled ? HecatombRules.StartingLine : 0);
+        int index = System.Array.IndexOf(HubrisLines, HubrisRules.Enabled ? HubrisRules.StartingLine : 0);
         if (index < 0) index = 0;
-        index = ((index + step) % HecatombLines.Length + HecatombLines.Length) % HecatombLines.Length;
-        int line = HecatombLines[index];
-        HecatombRules.SetEnabled(line > 0, line);
+        index = ((index + step) % HubrisLines.Length + HubrisLines.Length) % HubrisLines.Length;
+        int line = HubrisLines[index];
+        HubrisRules.SetEnabled(line > 0, line);
     }
 
     // ------------------------------------------------------------------------------------------- boards ---
@@ -165,10 +166,10 @@ public static class TestChamberControls
                 string major = human?.MajorRitual != null ? Spaced(human.MajorRitual.GetType().Name) : "none";
                 return minor + "  +  " + major;
             }
-            case Row.Hecatomb:
-                return HecatombRules.Enabled
-                    ? "on, line " + HecatombRules.Line + (HecatombRules.Crossings > 0 ? "  (" + HecatombRules.Crossings + " come down)" : "")
-                        + ",  best turn " + HecatombRules.BestTurnThisFight
+            case Row.Hubris:
+                return HubrisRules.Enabled
+                    ? "on, line " + HubrisRules.Line + (HubrisRules.Crossings > 0 ? "  (" + HubrisRules.Crossings + " come down)" : "")
+                        + ",  best turn " + HubrisRules.BestTurnThisFight
                     : "off  (Ctrl+Shift+H anywhere)";
             default:
             {
@@ -197,17 +198,27 @@ public static class TestChamberControls
         if (!controller.IsTestChamber || !controller.GameRunning || !fightScreen || CaptureMode.HideDevOverlays)
             return;
         MakeStyles();
+        // Laid out at 1080p and scaled with the screen (at 4K, 15 px text is unreadable).
+        Matrix4x4 matrix = GUI.matrix;
+        float scale = Mathf.Max(1f, UnityEngine.Screen.height / 1080f);
+        GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
+        DrawLegend(controller);
+        GUI.matrix = matrix;
+    }
 
+    static void DrawLegend(Controller controller)
+    {
         if (!Shown)
         {
-            Rect tag = new Rect(12, 8, 220, 22);
-            Panel(tag, 0.35f);
-            GUI.Label(tag, "  F1  test chamber controls", faint);
+            Rect tag = new Rect(12, 8, 230, 24);
+            Panel(tag, 0.5f);
+            GUI.Label(tag, "  F1  test chamber controls", text);
             return;
         }
 
         const float width = 620f, line = 22f, nameWidth = 110f;
-        float x = 14f, y = 10f;
+        // Hubris's counter sits top left (HubrisHud): the open legend moves right of it.
+        float x = HubrisRules.Enabled ? 316f : 14f, y = 10f;
         CueTestSetups.Setup setup = CueTestSetups.Active;
         string hint = setup != null ? setup.Hint : "Pick Setup (1) or Showcase (2) and press Right to load one.";
         string keys = "Up / Down or 1-6  pick a row      Left / Right  change it      F1  hide\n"

@@ -433,7 +433,7 @@ public class Player : ITarget
         if (!IsMyTurn) return;
 
         if (IsHuman && !GameState.IsSimulated)
-            HecatombRules.OnHumanTurnEnded(this);
+            HubrisRules.OnHumanTurnEnded(this);
 
         if (Controller.BlitzMode)
         {
@@ -811,7 +811,7 @@ public class Player : ITarget
         // Copies used by the AI are not the live opponent, so this does not freeze cards during a search.
         if (Controller.Instance != null && ReferenceEquals(this, Controller.Instance.Player2))
         {
-            HecatombRules.OnEnemyHealthChanged(this);
+            HubrisRules.OnEnemyHealthChanged(this);
             if (Health <= 0)
                 Controller.Instance.HoldCombatCardsForDefeat();
             else
