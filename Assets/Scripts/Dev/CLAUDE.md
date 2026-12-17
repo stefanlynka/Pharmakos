@@ -76,3 +76,28 @@ Everything here is wrapped in `#if UNITY_EDITOR || DEVELOPMENT_BUILD`, so releas
 - **Copies in hand:** `Card.2` means the second copy *currently* in hand. After the first copy is cast the other one is just `Card`.
 - **Recheck old takes after balance changes:** a recording only shows what the rules did on the day it was made. `hades_returns` stopped showing a death once Achilles took no damage when attacking (Hades' ritual then summons nothing). Look at a contact sheet before reusing one.
 
+
+## Fight simulator (`DuelSim.cs`) and design catalogue (`DesignCatalogue.cs`)
+
+- **What it is:** headless combats with the real rules, cards and AI, for design questions ("what does this ritual add
+  at floor 4?"). Results and how to read them: `Docs/Design/README.md`; the audit built on them: `Docs/Design/Audit.md`.
+- **Run it** from MCP `execute_code` in play mode, after `Controller.Instance.StartTestChamber()` (it reads decks from
+  the `ProgressionHandler`): build `DuelSim.Matchup`s from `DuelSim.Starter(fight)` (plus `.With(cards)`, `Minor`,
+  `Major`, `Trinkets`) and `DuelSim.Enemy(deckName, floor)`, then `DuelSim.Start("batch", matchups, seed)`. Poll
+  `DuelSim.Status`; `DuelSim.Stop()` ends it early. Output: `Claude/Design/Sim/<batch>_fights.csv`, `_turns.csv`,
+  `_summary.md`; `python Tools/Design/sim_report.py <batch> --baseline "<variant>"` compares variants.
+- **Speed:** about one fight a second (floor 1 fights are faster, ritual-heavy ones slower). The search allocates a
+  `GameState` per option and Unity's GC stops every thread, so more threads barely help: 4 (the default) is about 1.3x
+  one thread, and 14 is slower than one. `CopyCap` (state copies per plan, 2000) trades quality for speed.
+- **Chaining batches:** subscribe an `EditorApplication.update` callback from `execute_code` that calls `Start` for the
+  next batch when `!DuelSim.Busy`. Leaving play mode stops everything.
+- **Gotchas:**
+  - Matchup names must be `<variant> vs <enemy>` for `sim_report.py` to group them.
+  - Seeds are paired by enemy label and fight index (`PairedSeeds`), so variants meet the same enemy draws; keep the
+    same `Fights` count and seed across variants you compare.
+  - Don't recompile or let Unity refresh during a batch: it reloads the domain and the batch is lost. Writing `.cs`
+    files while one runs is safe only while the editor isn't focused.
+  - A ritual in either slot works: `Minor` / `Major` are just the two altars.
+- **`DesignCatalogue.Write()`** (same setup, or Tools → Design Catalogue in play mode) regenerates
+  `Docs/Design/Catalogue.md` from the code: every card, ritual and trinket with where players get it and which enemies
+  use it, then every enemy deck by pool. Run it after content changes.
