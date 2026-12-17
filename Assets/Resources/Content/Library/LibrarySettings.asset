@@ -25,6 +25,7 @@ MonoBehaviour:
   - Thunderclap
   - AmaltheasAegis
   - Thunderbolt
+  - TheStormGathers
   EnemyCards:
   - Contraption
   - WallOfTroy
@@ -40,7 +41,8 @@ MonoBehaviour:
   ExcludedRituals:
   - MuseMinor
   EnemyRituals: []
-  ExcludedTrinkets: []
+  ExcludedTrinkets:
+  - GatheringStormTrinket
   EnemyTrinkets:
   - AresMinorTrinket
   - AresMajorTrinket

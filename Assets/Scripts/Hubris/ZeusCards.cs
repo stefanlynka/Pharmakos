@@ -29,6 +29,43 @@ public static class ZeusTargeting
         }
         return tallest;
     }
+
+    /// <summary>
+    /// The followers the Tallest Tree's bolts strike: one bolt each, most attack first (ties: the rightmost first), at
+    /// most <paramref name="bolts"/>. Returns how many bolts are left over with no follower to strike (they strike the
+    /// player). Pure model code.
+    /// </summary>
+    public static int Struck(Player player, int bolts, List<Follower> into)
+    {
+        into.Clear();
+        if (player?.BattleRow != null)
+        {
+            List<Follower> row = player.BattleRow.Followers;
+            var order = new List<int>(row.Count);
+            for (int i = 0; i < row.Count; i++) order.Add(i);
+            order.Sort((a, b) =>
+            {
+                int attack = row[b].GetCurrentAttack().CompareTo(row[a].GetCurrentAttack());
+                return attack != 0 ? attack : b.CompareTo(a);
+            });
+            for (int i = 0; i < order.Count && into.Count < bolts; i++)
+                into.Add(row[order[i]]);
+        }
+        return bolts - into.Count;
+    }
+}
+
+// Zeus's Twist of Fate (every second turn of his; AIPlayer makes it through HubrisGods.MakeTwistCard): it grants his
+// one Twist of Fate buff, the Gathering Storm, so the Tallest Tree strikes one more follower.
+public class TheStormGathers : TwistOfFate, IPlaceholderArt
+{
+    public string PlaceholderArt => "TwistOfFate";
+
+    public TheStormGathers() : base()
+    {
+        OverrideName = "The Storm Gathers";
+        Text = "Zeus's storm grows: the Tallest Tree strikes one more Follower";
+    }
 }
 
 // Archer, Sprint

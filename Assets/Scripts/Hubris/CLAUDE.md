@@ -15,10 +15,10 @@ release builds unless `HubrisSettings.InReleaseBuilds` is ticked.
 | `HubrisRules.cs` | Static rules and state: the count, line, sated gods, Ire, arrival, rival table, god colours; run start, save and fight-end hooks. |
 | `HubrisActions.cs` | `HecatombCrossAction`, `GodStrikesAction`, `GodSweepAction`, `GodArrivesAction`. |
 | `HubrisAnimations.cs` | Their animations, the shared banner, `HubrisSounds`, and `TogetherAnimation`. |
-| `HubrisGods.cs` | God decks and entering followers (Zeus's designed, the rest placeholders); `Dress` turns the enemy into the god and adds its rule (`GodRule`); portraits. Public `DeckCards` / `EnteringFollowers` / `GodRitual` / `GodRule` feed `DuelSim.God`. |
-| `ZeusCards.cs` | Zeus's god-only cards (Docs/Design/HubrisContent.md Z2) and `ZeusTargeting.Tallest` (most attack, ties rightmost). Each borrows an existing painting (`IPlaceholderArt`). |
-| `ZeusTallestTree.cs` | His rule: `TallestTreeEffectDef` (a start-of-turn delayed action on the god) and `TallestTreeStrikeAction`, which picks its target when it runs. |
-| `ZeusStormMarker.cs` | The storm cloud over the follower the bolt will hit (view only), and `TallestTreeStrikeVfx` (the bolt falls from the cloud). Prefab `Resources/Hubris/ZeusStorm` (Ink cloud, Gold glints, a glint light; material `Resources/Hubris/BrushStrokeStorm`), loaded by `HubrisHud.Ensure`. |
+| `HubrisGods.cs` | God decks, entering followers, opening hands and Twist of Fate buffs (Zeus's designed, the rest placeholders); `Dress` turns the enemy into the god and adds its rule (`GodRule`); portraits. Public `DeckCards` / `EnteringFollowers` / `OpeningHand` / `TwistBuffs` / `TwistInterval` / `GodRitual` / `GodRule` feed `DuelSim.God`; `MakeTwistCard` gives Zeus his own Twist of Fate card. |
+| `ZeusCards.cs` | Zeus's god-only cards (Docs/Design/HubrisContent.md Z2), `TheStormGathers` (his Twist of Fate, a subclass so every `is TwistOfFate` path treats it the same) and `ZeusTargeting` (`Tallest`; `Struck`: the N tallest, ties rightmost). Each borrows an existing painting (`IPlaceholderArt`). |
+| `ZeusTallestTree.cs` | His rule: `TallestTreeEffectDef` (a start-of-turn delayed action on the god; `Bolts(god)` = 1 + his Gathering Storms) and `TallestTreeStrikeAction`, which picks its targets when it runs (`ZeusTargeting.Struck`). Also `GatheringStormTrinket`, his only Twist of Fate buff (+1 bolt, no state of its own). |
+| `ZeusStormMarker.cs` | The storm clouds, one over each follower (or the player) the next bolts will hit (view only), and `TallestTreeStrikeVfx` (each bolt falls from its cloud). `Instance` is the first cloud and spawns one more from the prefab per extra bolt. Prefab `Resources/Hubris/ZeusStorm` (Ink cloud, Gold glints, a glint light; material `Resources/Hubris/BrushStrokeStorm`), loaded by `HubrisHud.Ensure`. |
 | `HubrisHud.cs` | The counter and the Ire tint. Prefab `Resources/Hubris/HubrisHUD`, loaded by `Ensure()`. |
 | `HubrisLog.cs` | Dev-only CSV of every player turn and Hubris event at `Claude/Hubris/hubris_log.csv`. |
 
@@ -48,6 +48,9 @@ These are the only places outside this folder that know about it:
 - **`EndTurnAction.Execute`:** on the human's end turn with the Ire pending, `TryQueueArrival` queues strike → sweep →
   arrival and returns before the turn ends. `GodArrivesAction` adds a fresh `EndTurnAction(human)` last, so the god's
   turn comes next.
+- **`AIPlayer.StartTurn`:** makes its Twist of Fate card with `HubrisGods.MakeTwistCard` (Zeus's is The Storm Gathers,
+  picked because his Twist of Fate buffs hold a `GatheringStormTrinket`; everyone else gets the usual card).
+- **`GodArrivesAction`:** a god with an `OpeningHand` (Zeus: two Lightning) gets those cards instead of its first draw.
 - **`Controller.HandleDevHotkeys`:** Ctrl+Shift+H. **`TestChamberControls`:** the Hubris row; the expanded legend moves
   right of the counter while Hubris is on.
 
@@ -77,9 +80,16 @@ These are the only places outside this folder that know about it:
 - **God rules go on in `Dress` without `View.UpdatePlayerBuffs`** (the model runs ahead of the arrival); the arrival
   animation refreshes the buff icons. A rule must reset with the god: `Dress` clears `PlayerEffects` and the delayed
   actions first.
-- **The storm marker reads the model, so it only retargets on the player's turn with the animation queue empty**
-  (`PlayersTurnSettled`). On Zeus's turn it holds still, or it would jump to the next target before the bolt is drawn.
-  Visibility follows the HUD's animation-time flags (`HubrisHud.IreShown` / `GodShown`), not the rules.
+- **The storm clouds read the model, so they only gather and retarget on the player's turn with the animation queue
+  empty** (`PlayersTurnSettled`). On Zeus's turn they hold still, or they would jump to the next targets before the
+  bolts are drawn. They show only once his arrival has played (`HubrisHud.GodShown`), not during the Ire: a cloud
+  before he was on screen read as a mystery. So his first bolt, at the start of his first turn, has no cloud and falls
+  from his portrait (the base `LightningStrikeVfx`).
+- **Extra clouds are spawned from the prefab, not cloned from a live cloud:** `AmbientStrokes` paints its strokes as
+  runtime children, which `Instantiate(liveCloud)` would copy as orphans. They're kept for the fight and fade when
+  there are fewer targets.
+- **Zeus's Twist of Fate is a `TwistOfFate` subclass**, so the AI always plays it first and `PlaySpellAction` reveals
+  the buff, as for any Twist of Fate. It's a spell, so Steropes ("whenever Zeus casts a spell") fires on it too.
 - **God-only cards are excluded from the Library** (`LibrarySettings.ExcludedCards`), because it lists every card class
   by reflection and Hubris is off in release builds. When a god's fight ships, move its cards to `EnemyCards`.
 - **Thunderbolts are tokens:** made by Brontes, never in a deck blueprint, so `RefreshDeck` drops them after use.
@@ -93,7 +103,8 @@ These are the only places outside this folder that know about it:
 - **Cross:** in play mode, `Controller.Instance.StartTestChamber()`, then `HubrisRules.SetEnabled(true, 8)` and set
   Player1's four offerings to 10. Cast `Player1.MajorRitual.Play(Player2.BattleRow.Followers[0])` twice: Zeus costs 4,
   so the second cast crosses.
-- **Zeus's fight:** the cross above gets Zeus (he answers every Hecatomb). The test chamber's human has almost no
+- **Zeus's fight:** the cross above gets Zeus (he answers every Hecatomb). `Controller.BlitzMode` is on, so hands
+  refill to 6 rather than draw 5. The test chamber's human has almost no
   health, so set `Player1.StartingHealth` and `Health` to 40 first (the portrait keeps counting from its old number,
   a staging artefact), and summon a follower or two with `SummonFollowerAction` so the Tallest Tree has a choice. End
   the turn with `Controller.Instance.TryEndTurn()`. The cloud's private `glintAge` / `nextGlint` can be set by

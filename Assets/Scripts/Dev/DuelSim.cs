@@ -39,6 +39,8 @@ public static class DuelSim
         public List<Follower> StartingRow = new List<Follower>();
         public List<Trinket> TwistBuffs = new List<Trinket>();
         public int TwistInterval = 99;
+        /// <summary>Cards the side starts with instead of its first draw (a god's opening hand).</summary>
+        public List<Card> OpeningHand = new List<Card>();
         public int Health = 20;
         public int GoldPerTurn = 3;
         public int CardsPerTurn = 5;
@@ -54,6 +56,7 @@ public static class DuelSim
             copy.Trinkets = new List<Trinket>(Trinkets);
             copy.StartingRow = new List<Follower>(StartingRow);
             copy.TwistBuffs = new List<Trinket>(TwistBuffs);
+            copy.OpeningHand = new List<Card>(OpeningHand);
             return copy;
         }
 
@@ -175,8 +178,10 @@ public static class DuelSim
             Health = HubrisGods.Health(crossingsBefore),
             GoldPerTurn = 5,
             CardsPerTurn = 5,
-            TwistInterval = 99,
+            TwistInterval = HubrisGods.TwistInterval(god),
         };
+        side.TwistBuffs.AddRange(HubrisGods.TwistBuffs(god));
+        side.OpeningHand.AddRange(HubrisGods.OpeningHand(god));
         side.Deck.AddRange(HubrisGods.DeckCards(god));
         side.StartingRow.AddRange(HubrisGods.EnteringFollowers(god));
         side.Minor = HubrisGods.GodRitual(god + "Minor");
@@ -375,10 +380,26 @@ public static class DuelSim
             }
         }
 
-        human.DrawHand();
-        ai.DrawHand();
+        Deal(human, playerSide);
+        Deal(ai, enemySide);
         gs.CurrentPlayer.StartTurn();
         return gs;
+    }
+
+    /// <summary>The first hand: the side's opening hand if it has one (a god's), else the usual draw.</summary>
+    static void Deal(Player player, Side side)
+    {
+        if (side.OpeningHand.Count == 0)
+        {
+            player.DrawHand();
+            return;
+        }
+        foreach (Card card in side.OpeningHand)
+        {
+            Card copy = card.MakeBaseCopy();
+            copy.Init(player);
+            player.GameState.ActionHandler.AddAction(new AddCardCopyToHandAction(copy));
+        }
     }
 
     static void ApplyRule(Player player, Side side)
@@ -449,7 +470,7 @@ public static class DuelSim
                     record.RitualSpend += ritualCost;
                     record.Rituals.Add(ritualName);
                 }
-                if (cardName != null && cardName != nameof(TwistOfFate))
+                if (cardName != null && cardName != nameof(TwistOfFate) && cardName != nameof(TheStormGathers))
                 {
                     record.CardsPlayed++;
                     if (cardsPlayed != null)

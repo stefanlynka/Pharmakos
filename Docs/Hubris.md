@@ -272,12 +272,14 @@ see how big turns get) and **off in release builds**. All its numbers are in
   From the crossing ritual to the god's reveal takes about 6.5 s; the god's turn starts about 11 s after the killing
   cast (both measured on the animation queue).
 - **Zeus's fight** (17 Dec; design in `Design/HubrisContent.md` §2, Z0–Z2). Zeus answers every Hecatomb
-  (`ZeusAnswersEveryHecatomb` in the settings, on). He comes down with Nike and an Eagle of Zeus and fights with his
-  own 16-card deck (`ZeusCards.cs`, placeholder paintings borrowed from existing cards) and his rule, **the Tallest
-  Tree**: at the start of his turn his bolt strikes your follower with the most attack (ties: the rightmost; you, if
-  your row is empty) for 5, +1 per earlier Hecatomb. A painted storm cloud hangs over that follower from the HECATOMB
-  moment on and moves with it during your turn; the glints inside it flicker real light on the card. The bolt falls
-  from the cloud, and the cloud re-forms on your next turn.
+  (`ZeusAnswersEveryHecatomb` in the settings, on). He comes down with Eagle, Nike, Eagle and two Lightning in hand
+  (he casts both on his first turn), and fights with his own 16-card deck (`ZeusCards.cs`, placeholder paintings
+  borrowed from existing cards) and his rule, **the Tallest Tree**: at the start of his turn his bolts strike your
+  followers with the most attack (ties: the rightmost), one each, for 5 (+1 per earlier Hecatomb); a bolt with no
+  follower left strikes you. He starts with one bolt, and **his storm gathers**: every second turn of his he plays
+  The Storm Gathers (his Twist of Fate), which adds a bolt. A painted storm cloud hangs over each target during your
+  turn, from his arrival on, and moves with it; the glints inside flicker real light on the card. The bolts fall
+  from the clouds (his first, as he arrives, from his portrait), and the clouds re-form on your next turn.
 - **Sated gods and escalation:** the fed god is sated for the run. The line rises by `LineStep`.
 - **Saved:** a run save keeps the Hecatomb count, the sated gods and the run's best turn (three additive
   `RunSaveData` fields; older saves load with none).

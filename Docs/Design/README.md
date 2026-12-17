@@ -58,6 +58,7 @@ Newest first. One line per decision: date, what, who, where it's written.
 
 | Date | Decision | By | Page |
 |---|---|---|---|
+| 2026-12-17 | Zeus's storm gathers (Twist of Fate style: +1 Tallest Tree bolt every second turn of his), the clouds show only after he arrives, he comes down with Eagle, Nike, Eagle and two Lightning in hand. Built and simulated. | Stefan | [HubrisContent.md](HubrisContent.md) §2, second pass |
 | 2026-12-17 | Archers ignore Taunt: they can shoot any enemy out of melee reach (and the face), Taunt or not. The Archer reminder says so. | Stefan | [Audit.md](Audit.md) §1 |
 | 2026-12-17 | No generated art, audio or models (or anything that costs money) while content is a prototype; placeholders borrow existing art. | Stefan | [HubrisContent.md](HubrisContent.md) §2 |
 | 2026-12-17 | Prototype Zeus's god fight (Z0–Z2) first. Built and simulated; the sim says he needs a rule aimed at engines (options in §2). | Stefan | [HubrisContent.md](HubrisContent.md) §2 |

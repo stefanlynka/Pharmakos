@@ -36,7 +36,8 @@ public class AIPlayer : Player
         if (TurnNumber % TwistOfFateInterval == 0 && TwistOfFateBuffs.Count > 0)
         {
             // Create a TwistOfFate card and add it to hand
-            TwistOfFate twistOfFateCard = new TwistOfFate();
+            // A Hubris god may have its own (Zeus: The Storm Gathers).
+            TwistOfFate twistOfFateCard = HubrisGods.MakeTwistCard(this);
             twistOfFateCard.Init(this);
             AddCardCopyToHandAction addCardAction = new AddCardCopyToHandAction(twistOfFateCard);
             GameState.ActionHandler.AddAction(addCardAction);

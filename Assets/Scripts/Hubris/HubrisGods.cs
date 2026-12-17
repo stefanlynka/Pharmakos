@@ -17,6 +17,11 @@ public static class HubrisGods
     {
         public string[] Deck;
         public string[] Entering;
+        /// <summary>The hand the god comes down with instead of a draw (card class names; null = draw as usual).</summary>
+        public string[] OpeningHand;
+        /// <summary>Its Twist of Fate buffs and how often (in its own turns) the card comes; none by default.</summary>
+        public Func<Trinket>[] TwistBuffs;
+        public int TwistInterval = 99;
     }
 
     // Card class names (CardList, ZeusCards). "Name*3" is three copies. Zeus's is his designed deck
@@ -26,7 +31,10 @@ public static class HubrisGods
         ["Zeus"] = new GodDef
         {
             Deck = new[] { "EagleOfZeus*3", "Kouretes*3", "Ganymede", "Brontes", "Steropes", "Arges", "WhiteBull", "Thunderclap*2", "AmaltheasAegis*2", "Lightning" },
-            Entering = new[] { "Nike", "EagleOfZeus" },
+            Entering = new[] { "EagleOfZeus", "Nike", "EagleOfZeus" },
+            OpeningHand = new[] { "Lightning*2" },
+            TwistBuffs = new Func<Trinket>[] { () => new GatheringStormTrinket() },
+            TwistInterval = 2,
         },
         ["Hera"] = new GodDef
         {
@@ -167,8 +175,8 @@ public static class HubrisGods
         details.MinorRituals[1] = MakeRitual(god + "Minor");
         details.MajorRituals[1] = MakeRitual(god + "Major");
         details.Trinkets[1] = new List<Trinket>();
-        details.TwistOfFateBuffs[1] = new List<Trinket>();
-        details.TwistOfFateIntervals[1] = 99;
+        details.TwistOfFateBuffs[1] = TwistBuffs(def);
+        details.TwistOfFateIntervals[1] = def.TwistInterval;
 
         var row = new List<Follower>();
         foreach (Card card in MakeCards(def.Entering))
@@ -189,6 +197,36 @@ public static class HubrisGods
             if (card is Follower follower)
                 row.Add(follower);
         return row;
+    }
+
+    /// <summary>Fresh copies of the hand the god comes down with, or an empty list if it draws as usual.</summary>
+    public static List<Card> OpeningHand(string god) =>
+        Def(god).OpeningHand != null ? MakeCards(Def(god).OpeningHand) : new List<Card>();
+
+    /// <summary>The god's Twist of Fate buffs (fresh) and how often its Twist of Fate comes.</summary>
+    public static List<Trinket> TwistBuffs(string god) => TwistBuffs(Def(god));
+    public static int TwistInterval(string god) => Def(god).TwistInterval;
+
+    static List<Trinket> TwistBuffs(GodDef def)
+    {
+        var buffs = new List<Trinket>();
+        if (def.TwistBuffs != null)
+            foreach (Func<Trinket> make in def.TwistBuffs)
+                buffs.Add(make());
+        return buffs;
+    }
+
+    /// <summary>
+    /// AIPlayer.StartTurn: the Twist of Fate card for this player. A god whose buffs include the Gathering Storm gets
+    /// Zeus's own, The Storm Gathers; everyone else the usual card. Pure model code (runs in AI simulation).
+    /// </summary>
+    public static TwistOfFate MakeTwistCard(Player player)
+    {
+        if (player != null)
+            foreach (Trinket buff in player.TwistOfFateBuffs)
+                if (buff is GatheringStormTrinket)
+                    return new TheStormGathers();
+        return new TwistOfFate();
     }
 
     /// <summary>A god's ritual by class name ("ZeusMajor"), or null if it has none.</summary>

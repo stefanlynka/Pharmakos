@@ -169,6 +169,49 @@ ritual uses"). Three options, simplest first:
 The Tallest Tree itself is still worth keeping: it's readable, the cloud is the most shareable piece, and it makes the
 first turn after a crossing a puzzle. It just can't be his only answer.
 
+### Second pass (17 Dec): the gathering storm (Stefan's changes)
+
+- **His storm gathers**, Twist of Fate style: every second turn of his he plays **The Storm Gathers** (his own Twist of
+  Fate card), which grants a **Gathering Storm** buff: the Tallest Tree throws one more bolt. Bolts strike different
+  followers, most attack first; a bolt with no follower left strikes the player (all such bolts land together). So
+  it's 1 bolt on his turns 1–2, 2 on turns 3–4, 3 on 5–6...
+- **One cloud per bolt**, and no cloud until he has arrived (during the Ire it read as a mystery). His first bolt
+  comes from his portrait as he arrives; from then on the clouds gather on your turn over each target.
+- **He comes down with Eagle, Nike, Eagle and two Lightning in hand**, which he casts on his first turn (2 damage to
+  every enemy, twice).
+
+**DuelSim** (`Claude/Design/Sim/09_zeus_storm`, `10_zeus_nostorm`; same six decks, seed and fight counts as `07_zeus`,
+player win rates; 10 fights each, so a gap under ~25 points may be noise):
+
+| Deck | First Zeus (07) | New start, no storm (10) | New start + storm (09) | Turns (09) | Health left when winning (09) |
+|---|---|---|---|---|---|
+| Sacrifice | 100% | 90% | 90% | 3.3 | 25 / 25 |
+| Engine | 100% | 100% | 70% | 3.3 | 24 / 25 |
+| Spells | 70% | 80% | 40% | 4.5 | 20 / 25 |
+| Aggro | 90% | 30% | 50% | 3.9 | 6 / 25 |
+| Wide | 30% | 30% | 30% | 3.3 | 15 / 25 |
+| Old Ones | 0% | 10% | 0% | 3.6 | |
+
+- **The storm is what reaches engines.** Engine goes from 100% to 70% only once the storm is on; Spells from 80% to
+  40%. Decks with few followers take the spare bolts in the face.
+- **The two Lightnings are what reach wide boards.** Aggro drops from 90% to 30–50% with the new start: 4 damage to
+  every follower clears its small creatures.
+- **The fastest Hecatomb deck still walks through.** Sacrifice wins 90% in about three turns at full health. The
+  second bolt only arrives on his third turn, and most of its wins are over by then.
+- **Limits are as before:** both sides start fresh with the player first; in a run he lands on the board the player
+  just built and acts first.
+
+**Open choices for Stefan:**
+1. **Gather sooner** (his first Storm Gathers on his turn 1, so 2 bolts from turn 2). The simplest way to reach the
+   three-turn decks, if they should be reached.
+2. **Prayers feed the storm** (each ritual you use in his fight adds 1 to the next bolt's damage, or a bolt every N
+   uses). Aims at Sacrifice and Engine directly and keeps the Hubris theme inside the fight.
+3. **Keep the two Lightnings?** They answer wide boards well, but they land right after the player's best turn: a
+   4-damage wipe plus a bolt can feel like punishment for the Hecatomb. Worth judging in play; one Lightning plus a
+   follower is the softer version.
+4. **Steropes fires on The Storm Gathers** (it's a spell), 1 damage extra every second turn. Harmless; say if it
+  should only count cards from his hand.
+
 ### Z3. Other gods' rules (for later, one line each)
 
 So the pattern is known before more gods are built. Each is one rule shown on your board.

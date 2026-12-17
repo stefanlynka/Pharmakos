@@ -3,13 +3,17 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// The storm over the Tallest Tree (Zeus's god rule, TallestTreeEffectDef): a painted cloud that hangs over the
-/// follower Zeus will strike next, so the player can see the rule and play around it. View only.
+/// The storm over the Tallest Tree (Zeus's god rule, TallestTreeEffectDef): a painted cloud over each follower Zeus
+/// will strike next (or over the player, for bolts with no follower to strike), so the player can see the rule and
+/// play around it. View only.
 ///
-/// It gathers when the HECATOMB moment has played with Zeus coming, and stays for his fight. On the player's turn it
-/// follows their follower with the most attack (once the animation queue is idle, so it moves when a play lands); on
-/// Zeus's turn it holds still, because the model runs ahead of the animations. The strike's bolt comes down from it
-/// (TallestTreeStrikeVfx), then the cloud is spent until the player's next turn.
+/// The clouds only gather once Zeus has arrived, and only on the player's turn: once the animation queue is idle they
+/// follow the player's followers with the most attack (so they move when a play lands). On Zeus's turn they hold still,
+/// because the model runs ahead of the animations. The bolts come down from them (TallestTreeStrikeVfx), then they are
+/// spent until the player's next turn. His first bolt, as he arrives, comes from his portrait instead.
+///
+/// <see cref="Instance"/> is the first cloud; it makes one more copy of itself (from the same prefab) for every extra
+/// bolt the storm has gathered (TallestTreeEffectDef.Bolts). Each copy follows its own target in order of attack.
 ///
 /// Prefab: Resources/Hubris/ZeusStorm (two AmbientStrokes layers: an Ink cloud and Gold glints), loaded by
 /// HubrisHud.Ensure.
@@ -17,7 +21,10 @@ using UnityEngine;
 public class ZeusStormMarker : MonoBehaviour
 {
     const string PrefabPath = "Hubris/ZeusStorm";
+    /// <summary>The first cloud (it spawns the others).</summary>
     public static ZeusStormMarker Instance { get; private set; }
+    static readonly List<ZeusStormMarker> clouds = new List<ZeusStormMarker>();
+    static bool spawningExtra;
 
     [Header("Layers")]
     [Tooltip("The cloud itself (Ink strokes)")]
@@ -31,7 +38,7 @@ public class ZeusStormMarker : MonoBehaviour
     [Header("Placement")]
     [Tooltip("From the marked follower's centre, in world units (a card on the board is about 6.6 wide and 9.1 tall)")]
     public Vector3 FollowerOffset = new Vector3(0f, 5.6f, -1.5f);
-    [Tooltip("From the player's portrait, when their row is empty and the bolt will strike them")]
+    [Tooltip("From the player's portrait, when bolts are left over with no follower to strike")]
     public Vector3 PlayerOffset = new Vector3(0f, 4.5f, -1.5f);
     [Tooltip("Seconds the cloud takes to drift to a new target")]
     public float FollowTime = 0.35f;
@@ -44,6 +51,10 @@ public class ZeusStormMarker : MonoBehaviour
     [Tooltip("Seconds one glint (a double flicker) lasts")]
     public float GlintLength = 0.45f;
 
+    /// <summary>Which bolt this cloud marks: 0 for the first (the tallest follower), 1 for the next...</summary>
+    int index;
+    /// <summary>The ID of the follower (or player) this cloud is over, -1 for none.</summary>
+    int targetID = -1;
     float strength;
     Vector3 velocity;
     bool placed;
@@ -67,29 +78,59 @@ public class ZeusStormMarker : MonoBehaviour
         Instantiate(prefab).name = prefab.name;
     }
 
-    /// <summary>The Tallest Tree's bolt has come down: the cloud is spent until the player's next turn.</summary>
+    /// <summary>The Tallest Tree's bolts have come down: every cloud is spent until the player's next turn.</summary>
     public static void OnStrike()
     {
-        if (Instance != null)
-            Instance.spent = true;
+        foreach (ZeusStormMarker cloud in clouds)
+            cloud.spent = true;
+    }
+
+    /// <summary>The showing cloud over this target (by ID), else any showing cloud, else null.</summary>
+    public static ZeusStormMarker CloudOver(int id)
+    {
+        ZeusStormMarker any = null;
+        foreach (ZeusStormMarker cloud in clouds)
+        {
+            if (!cloud.Visible) continue;
+            if (cloud.targetID == id) return cloud;
+            if (any == null) any = cloud;
+        }
+        return any;
     }
 
     void Awake()
     {
-        if (Instance != null && Instance != this)
+        if (spawningExtra)
         {
-            Destroy(gameObject);
-            return;
+            index = clouds.Count;
+            clouds.Add(this);
         }
-        Instance = this;
+        else
+        {
+            if (Instance != null && Instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+            Instance = this;
+            index = 0;
+            clouds.Insert(0, this);
+        }
         if (GlintLight != null) glintLightPeak = GlintLight.intensity;
         ApplyStrength(0f, 0f);
     }
 
     void OnDestroy()
     {
-        if (Instance == this)
-            Instance = null;
+        clouds.Remove(this);
+        if (Instance != this)
+            return;
+        Instance = null;
+        // The extra clouds go with the first one.
+        foreach (ZeusStormMarker cloud in new List<ZeusStormMarker>(clouds))
+            if (cloud != null)
+                Destroy(cloud.gameObject);
+        clouds.Clear();
     }
 
     void LateUpdate()
@@ -98,14 +139,33 @@ public class ZeusStormMarker : MonoBehaviour
         bool zeus = ZeusThreatens();
         bool playersTurn = zeus && PlayersTurnSettled();
 
-        // A new turn of the player's re-forms the cloud.
+        // One cloud per target: the first cloud makes more as the storm gathers (they're kept, and fade when unused).
+        if (this == Instance && playersTurn)
+        {
+            int needed = Targets(null);
+            for (int i = clouds.Count; i < needed; i++)
+                SpawnExtra();
+        }
+
+        // A new turn of the player's re-forms the clouds.
         if (spent && playersTurn)
             spent = false;
 
         bool hasTarget = false;
         Vector3 target = transform.position;
-        if (zeus && (playersTurn || !placed))
-            hasTarget = TryTarget(out target);
+        if (playersTurn)
+        {
+            hasTarget = TryTarget(out target, out int id);
+            if (hasTarget)
+                targetID = id;
+            else
+                placed = false;
+        }
+        if (!zeus)
+        {
+            placed = false;
+            targetID = -1;
+        }
 
         bool want = zeus && !spent && (hasTarget || placed);
         strength = Mathf.MoveTowards(strength, want ? 1f : 0f, dt / Mathf.Max(0.01f, want ? FadeIn : FadeOut));
@@ -123,8 +183,6 @@ public class ZeusStormMarker : MonoBehaviour
                 transform.position = Vector3.SmoothDamp(transform.position, target, ref velocity, FollowTime);
             }
         }
-        if (!zeus)
-            placed = false;
 
         glintAge += dt;
         if (want && Time.time >= nextGlint)
@@ -134,6 +192,24 @@ public class ZeusStormMarker : MonoBehaviour
         }
 
         ApplyStrength(Mathf.SmoothStep(0f, 1f, strength), Glint(glintAge / Mathf.Max(0.01f, GlintLength)));
+    }
+
+    void SpawnExtra()
+    {
+        // From the prefab, not this object: its painted strokes are runtime children that a copy would duplicate.
+        GameObject prefab = Resources.Load<GameObject>(PrefabPath);
+        if (prefab == null)
+            return;
+        spawningExtra = true;
+        try
+        {
+            GameObject extra = Instantiate(prefab);
+            extra.name = prefab.name + " " + (clouds.Count - 1);
+        }
+        finally
+        {
+            spawningExtra = false;
+        }
     }
 
     void ApplyStrength(float cloud, float glint)
@@ -159,15 +235,13 @@ public class ZeusStormMarker : MonoBehaviour
         return 1f - (u - 0.3f) / 0.7f;
     }
 
-    /// <summary>Zeus is coming (the HECATOMB moment has played) or is the one fighting (his arrival has played).</summary>
+    /// <summary>Zeus is the one fighting and his arrival has played. (Not while he's only coming: a cloud before he's
+    /// on screen read as a mystery.)</summary>
     static bool ZeusThreatens()
     {
         if (!HubrisRules.Enabled || !HubrisHud.InCombat())
             return false;
         HubrisHud hud = HubrisHud.Instance;
-        bool comingShown = hud != null ? hud.IreShown : HubrisRules.IrePending;
-        if (comingShown && HubrisRules.Rival == "Zeus")
-            return true;
         bool arrivedShown = hud == null || hud.GodShown;
         return arrivedShown && HubrisRules.GodFight && HubrisRules.CurrentGod == "Zeus";
     }
@@ -182,17 +256,42 @@ public class ZeusStormMarker : MonoBehaviour
         return animations == null || (animations.AnimationActionQueue.Count == 0 && !AnimationHandler.IsAnimating);
     }
 
-    bool TryTarget(out Vector3 position)
+    /// <summary>
+    /// What Zeus's next bolts strike, in order (the followers with the most attack, then the player if bolts are left
+    /// over), into <paramref name="into"/> if given. Returns how many targets there are.
+    /// </summary>
+    static int Targets(List<ITarget> into)
+    {
+        GameState state = Controller.Instance.CanonGameState;
+        var followers = new List<Follower>();
+        int leftover = ZeusTargeting.Struck(state.Human, TallestTreeEffectDef.Bolts(state.AI), followers);
+        if (into != null)
+        {
+            into.Clear();
+            into.AddRange(followers);
+            if (leftover > 0)
+                into.Add(state.Human);
+        }
+        return followers.Count + (leftover > 0 ? 1 : 0);
+    }
+
+    bool TryTarget(out Vector3 position, out int id)
     {
         position = transform.position;
+        id = -1;
         if (View.Instance == null)
             return false;
 
-        Player human = Controller.Instance.CanonGameState.Human;
-        Follower tallest = ZeusTargeting.Tallest(human);
-        if (tallest != null)
+        var targets = new List<ITarget>();
+        Targets(targets);
+        if (index >= targets.Count)
+            return false;
+
+        ITarget target = targets[index];
+        id = target.GetID();
+        if (target is Follower follower)
         {
-            if (!View.Instance.TryGetViewFollower(tallest, out ViewFollower view) || view == null)
+            if (!View.Instance.TryGetViewFollower(follower, out ViewFollower view) || view == null)
                 return false;
             position = view.transform.position + FollowerOffset;
             return true;
@@ -204,31 +303,34 @@ public class ZeusStormMarker : MonoBehaviour
     }
 }
 
-/// <summary>The Tallest Tree's bolt: from Zeus's storm cloud when it's showing, and the cloud is spent.</summary>
+/// <summary>
+/// The Tallest Tree's bolts: each from the storm cloud over its target when one is showing; when none is (his first
+/// bolt, as he arrives), from his portrait like any Lightning. Then the clouds are spent.
+/// </summary>
 public class TallestTreeStrikeVfx : LightningStrikeVfx
 {
     public override void Play(VfxContext context, Action onComplete)
     {
-        ZeusStormMarker storm = ZeusStormMarker.Instance;
-        if (storm != null && storm.Visible && LightningStrikes.Instance != null && TargetIDs.Count > 0)
+        bool fromClouds = false;
+        if (LightningStrikes.Instance != null)
         {
-            Vector3 origin = storm.transform.position;
-            origin.z = OriginZ;
-            List<Vector3> points = new List<Vector3>();
             foreach (int id in TargetIDs)
             {
+                ZeusStormMarker cloud = ZeusStormMarker.CloudOver(id);
                 ViewTarget view = View.Instance.GetViewTargetByID(id);
-                if (view != null)
-                    points.Add(view.transform.position);
+                if (cloud == null || view == null)
+                    continue;
+                Vector3 origin = cloud.transform.position;
+                origin.z = OriginZ;
+                LightningStrikes.Instance.Strike(origin, new List<Vector3> { view.transform.position });
+                fromClouds = true;
             }
-            if (points.Count > 0)
-                LightningStrikes.Instance.Strike(origin, points);
-            ZeusStormMarker.OnStrike();
-            CompleteAfterHold(onComplete);
-            return;
         }
 
         ZeusStormMarker.OnStrike();
-        base.Play(context, onComplete);
+        if (fromClouds)
+            CompleteAfterHold(onComplete);
+        else
+            base.Play(context, onComplete);
     }
 }
