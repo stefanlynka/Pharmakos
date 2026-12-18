@@ -1,0 +1,95 @@
+# Art generation (ComfyUI)
+
+`hecatomb_art.py` makes Hecatomb art on the local ComfyUI server (Ubuntu drive, `~/comfyui`) in the game's locked
+style, and saves a sidecar JSON with every setting next to each image so any image can be remade exactly.
+
+| File | What it is |
+|---|---|
+| `hecatomb_art.py` | The generator: `gen` (one subject), `batch` (a spec), `finish` (full render of picked drafts), `edit` (Kontext), `sheet` (contact sheet), `rerun` (remake from a PNG's metadata) |
+| `styles.json` | The locked style: model, LoRAs, sampler, and one entry per kind of art (`god`, `card`, `event`, `particle`) |
+| `specs/*.json` | Batch specs: `consistency` (first style test), `cardstyle` (June vs black-start card recipes), `speed` and `steps` (benchmarks) |
+
+Output is git-ignored: `Claude/Art/<run>/<name>_<seed>.png` + `.json`. ComfyUI keeps a copy in
+`output/Hecatomb_Claude/<run>/`. Images that already exist are skipped, so an interrupted batch just reruns.
+
+```
+python3 Tools/Art/hecatomb_art.py gen --kind god --name PanMinor --static "deep green" --count 4 \
+    --subject "an ancient greek god, pan, he has curling goat horns ... the background is dark tangled trees"
+python3 Tools/Art/hecatomb_art.py gen --kind card --name Thunderclap --no-guard --seeds 101,202 --subject "..."
+python3 Tools/Art/hecatomb_art.py batch Tools/Art/specs/consistency.json
+python3 Tools/Art/hecatomb_art.py sheet Claude/Art/consistency
+python3 Tools/Art/hecatomb_art.py rerun Assets/Resources/Images/Rituals/AphroditeMinor.png
+```
+
+`--dry-run` prints the assembled prompts without queueing anything.
+
+## Fast workflow: draft, pick, finish
+
+```
+python3 Tools/Art/hecatomb_art.py gen --kind card --name Shade2 --draft --count 12 --run shade --subject "..."
+python3 Tools/Art/hecatomb_art.py sheet Claude/Art/shade
+python3 Tools/Art/hecatomb_art.py finish Claude/Art/shade/Shade2_draft_<seed>.png [more drafts...]
+```
+
+- **Drafts** (`--draft`, on `gen` and `batch`): Flux Q8_0 at 6 steps, ~11 s a card (the full recipe takes 41 s).
+  Composition is clear enough to pick from; detail is soft.
+- **Finish** repaints the picked draft with the full recipe at denoise 0.55 (11 of the 20 steps, ~18 s), so the
+  final keeps the composition you picked. `--fresh` re-renders the seed from scratch instead, which drifted to a
+  different composition on 1 of 4 test seeds.
+- Measured 2026-12-18 at 512x768 (`Claude/Art/speed*`, `steps`, `finish*`):
+
+| Setup | Time | Notes |
+|---|---|---|
+| Q5, 20 steps (shipped recipe) | 41 s (2.0 s/step) | reproduces shipped art exactly |
+| Q8, 20 steps | 32 s (1.57 s/step) | Q8 is *faster* than Q5 on ROCm, and closer to full Flux; same look, but not seed-identical to Q5 |
+| Q8, 6 steps (draft) | 11 s | composition holds; 4 steps smears |
+| EasyCache (`--cache 0.2`) | ~2x | adds grain; not worth it |
+| finish (repaint 0.55, 11 steps) | 18 s | same quality as 20 steps |
+
+- Tried and reverted: `--use-pytorch-cross-attention` + `TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1` in
+  `~/comfyui/webui.sh`. No speed change at any size (cards, 768 gods, Kontext), and it broke exact reproduction.
+- ComfyUI's `BasicScheduler` always runs `steps` steps even when denoise < 1, so a partial repaint needs fewer
+  steps set explicitly (`finish` does this).
+
+## Editing: Flux Kontext (`edit`)
+
+`edit <png> --name X -i "instruction"` changes an image by instruction (flux1-kontext-dev Q8_0, ~105 s at ~1 MP,
+scaled back to the source's size). Good at local swaps: clothing (dressed a nude seed), held objects and robe
+colours (Acolyte of Zeus to Demeter/Poseidon), recolouring paint. Bad at inventing stylised motifs: the god's eye
+static came out as neon glow, a cyclops eye as a cartoon sticker. Whatever it repaints comes out smoother and more
+realistic than the source, so composite the changed area back and/or repaint at low denoise (`gen --init`).
+
+## The style (read from the shipped art's own metadata)
+
+All shipped god and card art is **one text-to-image pass**: Flux-dev Q5_K_S GGUF (+ clip_l, T5 Q5 GGUF, Flux VAE),
+LoRA `Flux/gopFLUX` 0.8/0.8, then `Pharmakos/impasto_flux_1` (model strength per kind, clip 0.5), Euler, simple,
+20 steps. The "upscale" second pass in the old ComfyUI workflows was never wired up, so it never ran.
+
+| Kind | Size | Guidance | Impasto (model) | Prompt shape |
+|---|---|---|---|---|
+| `god` (Rituals) | 768x768 | 3.0 | 0 | "an impasto oil painting of {subject}, {eyes hidden by static}, {clothing guard}, heavy thick brushstrokes" |
+| `card` | 512x768 | 1.8 | 0.2 (shipped 0-0.4) | "{subject}, {guard}, {style}" |
+| `event` | 768x512 (x2 in game) | 1.8 | 0 | "{style} {subject}" |
+| `particle` | 256x256 on white | 2.7 | 0 | "{subject} on a white background" |
+
+`{style}` = "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto". The
+CLIP-L prompt is the style plus the job's short `tags`.
+
+- **Card prompts:** the target is Stefan's favourite cards (Ataphoi, FinalRites, Gnaw, Phantasma, Shade,
+  TwistOfFate): dark, rough, not realistic, none of the usual AI gloss. Write one dark subject with few props and
+  end with "dark background, dark scene" (`specs/cardstyle.json` has examples). Lit, detailed scenes drift to
+  glossy realism. TwistOfFate itself started from a black frame (`--black-init`, impasto 0.5) for extra roughness.
+- **Gods' eyes are always hidden**, usually by a band of static in the god's colour (`--static "deep green"`). If
+  the subject hides them another way (blindfold, hand, back turned), pass `--no-eyes`.
+- **Clothing guard:** Flux runs here without a negative prompt, so the only way to keep figures clothed is to say so.
+  Seed 20261218 on the AphroditeMinor prompt came out topless without it. The guard sentence is on by default for
+  `god`, `card` and `event`; `--no-guard` (or `"guard": false` in a spec) for beasts, objects and scenes.
+- **Reproducible:** `rerun` of AphroditeMinor, and `gen` with its verbatim prompts and seed, both give a
+  pixel-identical copy of the in-game image (checked 2026-12-18).
+
+## Server etiquette
+
+The tool finds the server at `$COMFYUI_URL`, `192.168.1.73:8188` (where `~/comfyui/webui.sh` listens), then
+`127.0.0.1:8188`, and stops at once if none answers. It refuses to queue while ComfyUI has jobs queued or the GPU
+is over 50% busy (median of five readings, because the open Unity editor alone spikes it to ~30%). `--allow-busy`
+overrides that. Images take ~35-50 s each; the first one after the server starts takes longer while models load.
