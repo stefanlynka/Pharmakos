@@ -66,6 +66,10 @@
     {
      "subject": "a proud bard with a cloth tied over his eyes, playing a small ancient greek lyre with two curved horns and a tortoise-shell body, scrolls scattered at his feet, candlelight, dark background, dark scene",
      "note": "auto: round 1 drew lutes and guitars; spelled out the lyre"
+    },
+    {
+     "subject": "a proud blind bard with a cloth tied over his eyes, plucking the strings of a small ancient greek harp: a U-shaped wooden frame with two curved arms joined by a crossbar, the strings stretched up and down between them, scrolls scattered at his feet, candlelight, dark background, dark scene",
+     "note": "auto: round 2 still drew lutes; the harp is described by its shape, without the word lyre"
     }
    ]
   },
@@ -182,6 +186,10 @@
     {
      "subject": "the nymph echo, a pale fading young woman wrapped in a grey hooded cloak, her body dissolving into the rock of a cave wall, her mouth open in a call, dark background, dark scene",
      "note": "auto: round 1 drifted to nudity, so she is now cloaked"
+    },
+    {
+     "subject": "the weeping stone face of a young woman emerging from a cave wall, only her face and one pale hand come out of the rock, her mouth open in a call, the rest of her is rough grey stone, dark background, dark scene",
+     "note": "auto: round 2 still showed bare torsos under the cloak, so only her face and hand emerge from the rock"
     }
    ]
   },
@@ -260,6 +268,10 @@
     {
      "subject": "a single lean black hunting hound running alone at full speed, teeth bared, no people, a dark forest, dark scene",
      "note": "auto: round 1 kept adding hunters"
+    },
+    {
+     "subject": "close-up of a lean black greyhound running at full speed through a dark forest, teeth bared, ears back, only the dog, dark scene",
+     "note": "auto: round 2 still added hunters; no hunting words, only the dog"
     }
    ]
   },
