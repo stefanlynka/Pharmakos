@@ -401,7 +401,7 @@ public class LibraryScreen : MonoBehaviour
             if (last ? gold < wanted : gold != wanted) return false;
         }
 
-        // Yours: cards a run can give you (starting deck and bundles, fight rewards, shop) and the Hubris draft cards.
+        // Yours: cards a run can give you (starting deck and bundles, fight rewards, shop) and Hubris drafts, not tokens.
         int side = FilterIndex(CardSideFilter);
         if (side == 1 && !LibraryCatalog.IsCollectible(card)) return false;
         if (side == 2 && !settings.IsEnemy(LibraryRecord.Kind.Card, card.GetType().Name)) return false;

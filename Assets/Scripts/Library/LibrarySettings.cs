@@ -14,6 +14,9 @@ public class LibrarySettings : ScriptableObject
     public List<string> ExcludedCards = new List<string> { "DevKill" };
     [Tooltip("Card classes only enemies use. Shown under the Enemy filter.")]
     public List<string> EnemyCards = new List<string>();
+    [Tooltip("Tokens and companions: card classes that other cards or effects summon or create, never put in a deck "
+        + "directly. Never listed under Yours, even as Hubris drafts.")]
+    public List<string> TokenCards = new List<string>();
 
     [Header("Rituals")]
     public List<string> ExcludedRituals = new List<string> { "MuseMinor" };
@@ -51,6 +54,8 @@ public class LibrarySettings : ScriptableObject
             default: return ExcludedTrinkets.Contains(className);
         }
     }
+
+    public bool IsToken(string cardClassName) => TokenCards.Contains(cardClassName);
 
     public bool IsEnemy(LibraryRecord.Kind kind, string className)
     {
