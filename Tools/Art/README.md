@@ -113,3 +113,11 @@ The tool finds the server at `$COMFYUI_URL`, `192.168.1.73:8188` (where `~/comfy
 `127.0.0.1:8188`, and stops at once if none answers. It refuses to queue while ComfyUI has jobs queued or the GPU
 is over 50% busy (median of five readings, because the open Unity editor alone spikes it to ~30%). `--allow-busy`
 overrides that. Images take ~35-50 s each; the first one after the server starts takes longer while models load.
+
+### Long draft runs: `supervise_drafts.sh`
+
+`Tools/Art/supervise_drafts.sh <log> <spec>[+<spec>...] ...` drafts each step in turn and reruns a step
+after a ComfyUI crash (drafting skips images that exist, so it resumes). ROCm sometimes aborts with
+"Memory access fault by GPU"; `webui.sh` restarts ComfyUI after that, but an abort can also hang the
+process, so after 3 silent minutes the supervisor kills it and starts `webui.sh` in the background
+(log in `Claude/Art/comfyui.log`).
