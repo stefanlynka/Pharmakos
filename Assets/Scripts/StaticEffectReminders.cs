@@ -14,6 +14,9 @@ public static class StaticEffectReminders
     // The same idea in a sentence ("When one of your Followers draws blood", Athena's ritual).
     const string DrawsBloodText = "<b>Draw Blood</b>\nA follower draws blood when it deals damage to the enemy player.";
     static readonly Regex DrawsBloodPattern = new Regex(@"\bdraws\s+blood\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+    // A draft keyword from the Hubris design pass (Aged Wine, Pomegranate, Sealed Prophecy), not yet in the compendium.
+    const string RipensText = "<b>Ripens</b>\nGets better for each turn it stays in your hand.";
+    static readonly Regex RipensPattern = new Regex(@"\bripens\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
     static readonly StaticEffect[] AllEffects = (StaticEffect[])Enum.GetValues(typeof(StaticEffect));
     static readonly KeywordMention[] Mentions;
@@ -58,6 +61,12 @@ public static class StaticEffectReminders
         {
             Pattern = DrawsBloodPattern,
             Reminder = DrawsBloodText,
+        });
+
+        mentions.Add(new KeywordMention
+        {
+            Pattern = RipensPattern,
+            Reminder = RipensText,
         });
 
         Mentions = mentions.ToArray();

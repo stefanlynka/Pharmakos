@@ -21,6 +21,7 @@ release builds unless `HubrisSettings.InReleaseBuilds` is ticked.
 | `ZeusStormMarker.cs` | The storm clouds, one over each follower (or the player) the next bolts will hit (view only), and `TallestTreeStrikeVfx` (each bolt falls from its cloud). `Instance` is the first cloud and spawns one more from the prefab per extra bolt. Prefab `Resources/Hubris/ZeusStorm` (Ink cloud, Gold glints, a glint light; material `Resources/Hubris/BrushStrokeStorm`), loaded by `HubrisHud.Ensure`. |
 | `HubrisHud.cs` | The counter and the Ire tint. Prefab `Resources/Hubris/HubrisHUD`, loaded by `Ensure()`. |
 | `HubrisLog.cs` | Dev-only CSV of every player turn and Hubris event at `Claude/Hubris/hubris_log.csv`. |
+| `Content/` | Every other item from `Docs/Design/HubrisContent.md` as a **draft**: name, cost, stats, text and a borrowed painting or icon, no effect. `DraftContent.cs` has the bases (`DraftFollower`, `DraftSpell`, `DraftRitual` (can't be used), `DraftTrinket` for favours, blessings, anathemas and trinkets) and the markers `IHubrisContent` / `IDraftContent` / `IReferencesCards`. `AcolyteCards.cs`, `HubrisCards.cs` (cards, tokens, companions), `HubrisRituals.cs`, `HubrisRewards.cs`. |
 
 Tools: `Tools/Hubris/hubris_report.py` (summarises the log), `Tools/Hubris/make_sprites.py` (skull, pip and vignette
 sprites), `Tools/Audio/build_hubris_sounds.py` (the two stings, with a synthesised formant choir; `--no-choir` builds
@@ -88,8 +89,15 @@ These are the only places outside this folder that know about it:
   there are fewer targets.
 - **Zeus's storm gathers through the plain Twist of Fate card:** his `TwistOfFateBuffs` hold only a
   `GatheringStormTrinket` and his interval is 2 (`HubrisGods`), so the AI plays it first, as always.
-- **God-only cards are excluded from the Library** (`LibrarySettings.ExcludedCards`), because it lists every card class
-  by reflection and Hubris is off in release builds. When a god's fight ships, move its cards to `EnemyCards`.
+- **Hubris content is in the Library only where Hubris can be on.** Zeus's cards, his storm buff and every draft
+  implement `IHubrisContent`; `LibraryCatalog` drops them unless `HubrisContent.ShownInThisBuild` (editor, dev builds,
+  or `InReleaseBuilds`). The Library's Side (cards, trinkets) and God (rituals) filters get a last option, **Hubris**,
+  that shows them alone. Mark any new Hubris class the same way.
+- **Drafts never reach a run:** card, ritual and trinket pools are explicit lists, and no draft is in one. To build a
+  draft, give it real behaviour and drop the Draft base, **keeping the class name** (saves store content by class
+  name). Draft rituals take their god from the class name like any ritual; Artemis, Prometheus and Hecate have no
+  `AltarStyle` yet, so their altars use Default. Draft class names (`HestiaMajor`, `HeraMinor`, `Echo`, `Hound`...)
+  are taken: don't add another class with the same name.
 - **Thunderbolts are tokens:** made by Brontes, never in a deck blueprint, so `RefreshDeck` drops them after use.
 - **The counter's layout:** the plaque sits above the upper altar because popups open to the right of followers and
   altars; on the right side, the end followers' popups covered it. Above 15 the marks become pips (`maxSkulls`,

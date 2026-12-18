@@ -56,7 +56,7 @@ public static class ZeusTargeting
 }
 
 // Archer, Sprint
-public class EagleOfZeus : Follower, IPlaceholderArt
+public class EagleOfZeus : Follower, IPlaceholderArt, IHubrisContent
 {
     public string PlaceholderArt => "StymphalianBird";
 
@@ -90,7 +90,7 @@ public class EagleOfZeus : Follower, IPlaceholderArt
 }
 
 // Start of your turn: restore 3 life
-public class Ganymede : Follower, IPlaceholderArt
+public class Ganymede : Follower, IPlaceholderArt, IHubrisContent
 {
     const int lifeRestored = 3;
     public string PlaceholderArt => "Endymion";
@@ -123,7 +123,7 @@ public class Ganymede : Follower, IPlaceholderArt
 }
 
 // Start of your turn: your other Followers gain +1 Attack
-public class Nike : Follower, IPlaceholderArt
+public class Nike : Follower, IPlaceholderArt, IHubrisContent
 {
     public string PlaceholderArt => "Atalanta";
 
@@ -159,7 +159,7 @@ public class Nike : Follower, IPlaceholderArt
 }
 
 // Low Vision. End of your turn: add a Thunderbolt to your hand
-public class Brontes : Follower, IPlaceholderArt
+public class Brontes : Follower, IPlaceholderArt, IHubrisContent
 {
     public string PlaceholderArt => "Cyclops";
 
@@ -199,7 +199,7 @@ public class Brontes : Follower, IPlaceholderArt
 }
 
 // Low Vision. When you cast a spell: deal 1 damage to the enemy Follower with the most Attack
-public class Steropes : Follower, IPlaceholderArt
+public class Steropes : Follower, IPlaceholderArt, IHubrisContent
 {
     public string PlaceholderArt => "Cyclops";
 
@@ -264,7 +264,7 @@ public class StrikeTallestInstance : TriggeredFollowerEffectInstance
 }
 
 // Sprint. On Death: summon an Eagle of Zeus
-public class WhiteBull : Follower, IPlaceholderArt
+public class WhiteBull : Follower, IPlaceholderArt, IHubrisContent
 {
     public string PlaceholderArt => "Minotaur";
 
@@ -308,7 +308,7 @@ public class WhiteBull : Follower, IPlaceholderArt
 }
 
 // Deal 2 damage to each enemy Follower with 3 or more Attack
-public class Thunderclap : Spell, IPlaceholderArt
+public class Thunderclap : Spell, IPlaceholderArt, IHubrisContent
 {
     const int damage = 2;
     const int minAttack = 3;
@@ -361,7 +361,7 @@ public class Thunderclap : Spell, IPlaceholderArt
 
 // Token (Brontes): deal 4 damage to the enemy Follower with the most Attack, or to the enemy if they have none.
 // Never in a deck blueprint, so it's gone once cast.
-public class Thunderbolt : Spell, IPlaceholderArt
+public class Thunderbolt : Spell, IPlaceholderArt, IHubrisContent
 {
     const int damage = 4;
     public string PlaceholderArt => "Smite";

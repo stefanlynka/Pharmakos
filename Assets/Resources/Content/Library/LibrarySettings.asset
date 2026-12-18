@@ -14,14 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ExcludedCards:
   - DevKill
-  - EagleOfZeus
-  - Ganymede
-  - Nike
-  - Brontes
-  - Steropes
-  - WhiteBull
-  - Thunderclap
-  - Thunderbolt
   EnemyCards:
   - Contraption
   - WallOfTroy

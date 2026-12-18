@@ -262,6 +262,13 @@ public class Follower : Card, ITarget
 
     void BuildReferencedPreviewCards(List<Card> cards)
     {
+        // Draft content names its cards directly: it has no effects to read them from.
+        if (this is IReferencesCards references)
+        {
+            references.AddReferencedCards(cards);
+            return;
+        }
+
         if (InnateEffects == null)
             return;
 

@@ -12,6 +12,13 @@ old answers still make sense.
 **turn-trigger followers** (Eosphorus and Hesperus), Hestia's big **Crop payoff**, **Hera's Vow** (keep your offerings),
 **Artemis's rituals**, the **god pools**, and pitches that turn the **5–6 Gold cards** into one-card engines.
 
+**In the Library (17 Dec):** every item on this page that isn't Cut, Held or a change to an existing card is in the game
+as a **draft**: its name, cost, stats and text, with a borrowed painting or icon, and **no effect yet**. Open the Library
+in the editor or a dev build and set **Side** (Cards, Trinkets) or **God** (Rituals) to **Hubris** to see only this
+content. Favours, blessings and anathemas are listed as trinkets, after yours. Ctrl+Shift+F9 reveals undiscovered
+entries. Drafts never reach a run (every pool is an explicit list) and the Library hides them in release builds. Code:
+`Assets/Scripts/Hubris/Content/`.
+
 Read with [Hubris.md](../Hubris.md) (the rules) and [Audit.md](Audit.md) (why: section 9 says only Blood reaches big
 turns today; section 10 has the rules of thumb every item below was checked against).
 
@@ -203,7 +210,7 @@ Hermes) get three each: they're fed most often, because the first Hecatomb usual
 | ID | God | Blessing | Pattern | Text |
 |---|---|---|---|---|
 | B1 | Zeus | **Keraunos** *(replaces The Golden Scales: too confusing)* | Rule | When you cast a spell, deal 1 damage to a random enemy |
-| B2 | Zeus | Aetos Dios | Companion | Each fight starts with Zeus's Eagle in your row: 2/2 Archer. Whenever you use a ritual, it gains +1 attack |
+| B2 | Zeus | Aetos Dios | Companion | Each fight starts with an Eagle of Zeus in your row *(his card: 2/2 Archer, Sprint; no new token)*. Whenever you use a ritual, it gains +1 attack |
 | B3 | Zeus | The Four Winds | Rule | The first time each turn you've made all four offerings, gain 1 of each |
 | B4 | Hera | Queen of Heaven | Standing rite | Your Hera ritual starts every fight already cast |
 | B5 | Hera | The Milky Way | Rule | When you gain life, you gain it again *(two heals, not one bigger heal: two Blood triggers, two Hera Major triggers; the second doesn't repeat)* |
@@ -350,7 +357,7 @@ Artemis's rival is Aphrodite (Hippolytus honoured one and scorned the other), fo
 **Stefan's series (17 Dec).** One per god: a cheap follower whose effect fires **both when it enters and when it dies**.
 They're offering engines in a body: entering makes Crop and dying makes Bone on top of whatever the effect makes, and
 everything that copies, resummons or sacrifices a follower doubles them up (Zeus Minor's copy, Hades Minor and Major,
-Price of cards, Medea's Potion, Persephone C33). Each one's effect makes its god's offerings, so an Acolyte also says
+Price of cards, Medea's Potion, Persephone C33 and Eileithyia C34). Each one's effect makes its god's offerings, so an Acolyte also says
 which altar it feeds. They also fill the god fights: a god's deck gets its Acolyte.
 
 All are **Mortal, 1 Gold, 1/1** unless noted, and every text reads *"On Enter and On Death: ..."*. Existing cards and
@@ -376,7 +383,7 @@ tokens wherever possible.
 | A16 | **Artemis** | Blood, Bone, Crop | Summon a 1/1 Hound (Beast, Sprint) | Feeds Mistress of Beasts |
 | A17 | **Hecate** | Bone, Scroll | Draw a card, then discard a card | Two discard triggers a life |
 
-Where they live (my pitch; Q2 in §16):
+Where they live (Approved, 17 Dec):
 - **In each god's deck,** when the god is built (A1 for Zeus now: Z2).
 - **In the god's pool** (§3), so beating a god puts its Acolyte in the shop.
 - **In the shop while you have that god's ritual.** Your altars then shape your shop: take Hades at a temple and
@@ -394,23 +401,25 @@ All Gold costs assume the flat 4 Gold a turn (plus banked Gold, W12).
 ### Turn-trigger followers
 
 **Stefan's request (17 Dec).** The morning star and the evening star were once thought to be two gods, Eosphorus and
-Hesperus, before the Greeks learned they were the same planet. Two cards that each double one end of the turn:
+Hesperus, before the Greeks learned they were the same planet. Two cards that each double one end of the turn, and two
+that each double one trigger (Stefan, 17 Dec: Persephone doubles On Death only, someone else On Enter):
 
 | ID | Card | Type | Gold | Atk/HP | Text |
 |---|---|---|---|---|---|
 | C30 | **Eosphorus** *(the morning star)* | Divine | 2 | 1/3 | Your start-of-turn effects happen one more time |
 | C31 | **Hesperus** *(the evening star)* | Divine | 2 | 1/3 | Your end-of-turn effects happen one more time |
-| C33 | **Persephone** *(half the year below, half above)* | Divine | 3 | 1/4 | Your On Enter and On Death effects happen one more time |
+| C33 | **Persephone** *(queen of the dead)* | Divine | 2 | 1/3 | Your On Death effects happen one more time |
+| C34 | **Eileithyia** *(goddess of childbirth: everything that enters, twice)* | Divine | 2 | 1/3 | Your On Enter effects happen one more time |
 
 - **What they double:** your followers' (Strix, Hygieia, Helios, Scylla, Brontes-style), your lasting rituals'
   (Hades Major, the Hearth), your trinkets' and blessings', and your anathemas' too (Tityos becomes 4 Blood a turn).
   Not the god's or the enemy's.
 - **"One more time" stacks:** two Eosphoruses are three times. The brake is that they're followers: the enemy can kill
   them, and Zeus's bolt goes for whatever got tall.
-- **Persephone is the Acolytes' card.** Every Acolyte trigger twice, and the Hades cascade twice. She's 3 Gold because
-  of it. *(My addition, not Stefan's ask: cut her if two doublers are enough.)*
-- **Open:** do "next turn" effects count as start of turn? I'd say yes (they resolve then), which overlaps Laurel of
-  Delphi (B16); then B16 becomes a whole-run Eosphorus for "next turn" effects only, which is fine.
+- **Persephone and Eileithyia are the Acolytes' cards,** one for each half of an Acolyte. With both, every Acolyte
+  triggers twice and the Hades cascade runs twice. Split, each is 2 Gold 1/3 like the stars.
+- **"Next turn" effects count as start of turn** (Approved, 17 Dec): Eosphorus doubles them. Laurel of Delphi (B16) is
+  then a whole-run Eosphorus for "next turn" effects only.
 
 ### Multipliers (Approved: "one more", 2 Gold each)
 
@@ -462,10 +471,10 @@ right now. Discarding stays as a space (Sibyl, the discard trinkets K1–K3, Hec
 | ID | Card | Type | Gold | Atk/HP | Text |
 |---|---|---|---|---|---|
 | C23 | Sibyl of Cumae *(her prophecies were leaves the wind scattered)* | Mortal | 2 | 1/4 | When you discard a card, draw a card (the first 2 each turn) |
-| C32 | **Penelope** *(she unpicked her weaving every night to keep the suitors waiting)* | Mortal | 2 | 1/4 | When you discard a card, summon a 1/1 Suitor (the first 2 each turn) |
+| C32 | **Penelope** *(she unpicked her weaving every night to keep the suitors waiting)* | Mortal | 2 | 1/4 | When you discard a card, summon a 1/1 Peltast (the first 2 each turn) |
 
-C32 turns discards into bodies (Crop now, Bone later). The Suitor can be a renamed Peltast. There's already a Penelope
-event about her waiting: she could be its reward, as Prometheus is his.
+C32 turns discards into bodies (Crop now, Bone later). Her suitors are **Peltasts** (a 1/1 Suitor would be a Peltast
+with another name). There's already a Penelope event about her waiting: she could be its reward, as Prometheus is his.
 
 ### Ripening: cards that grow while you hold them (Approved)
 
@@ -520,8 +529,8 @@ All passive (Stefan, 17 Dec: no trinkets you activate, for now).
 | W8 | Haunt | no way in | Stays a Styx card for now | **Decided** |
 | W9 | Final Rites, Macabre Festivities, Prophetic Draught | only from the Demeter event | Shop and reward pools: they're the converters that let any engine feed any altar | **Approved** |
 | W10 | Hermes Major | Sc5, cast 0.1 times a fight | Sc4 | **Approved** |
-| W11 | Blessing (spell) | name clashes with the god reward | Rename (Paean? §3) | **Approved** |
-| W12 | **Gold banking** | Gold resets every turn | **A base rule:** unspent Gold carries over to your next turn, up to 5 *(my number: a saved turn reaches 9, Helios plus change)* | **Approved** (the cap is a pitch) |
+| W11 | Blessing (spell) | name clashes with the god reward | Rename to **Paean** (§3) | **Approved** (name confirmed 17 Dec) |
+| W12 | **Gold banking** | Gold resets every turn | **A base rule:** unspent Gold carries over to your next turn, **up to 10** (Stefan, 17 Dec) | **Approved** |
 
 ### W5: the expensive cards as one-card engines
 
@@ -550,7 +559,7 @@ should mostly be **one-card engine builders**. Typhon already is. Pitches for th
 | S8 | **Intents** | Zeus's storm clouds (Z0), the rules in Z3 | One rule per god, shown on your board. |
 | S9 | **Heartstrings as stakes** | Shears of Atropos (K8, held) | Your lives are already the shop's money; spending one for power is the purest hubris. |
 | S10 | **Follower types** | Artemis (Beasts: R13, A16, B42), Old Ones (Monsters), Hephaestus (Objects) | Beast, Monster, Mortal, Divine and Object rarely matter today. |
-| S11 | **Trigger timing** *(new)* | Acolytes (enter and death), Eosphorus, Hesperus, Persephone | Doubling *when* things happen rather than *what*: every follower, ritual, trinket and anathema with that timing becomes a combo piece. |
+| S11 | **Trigger timing** *(new)* | Acolytes (enter and death), Eosphorus, Hesperus, Persephone, Eileithyia | Doubling *when* things happen rather than *what*: every follower, ritual, trinket and anathema with that timing becomes a combo piece. |
 | S12 | **Altars shape the shop** *(new)* | Acolytes in the shop while you hold their god's ritual; god pools (§3) | Temples become deckbuilding choices, and no two runs' shops look alike. |
 
 ## 13. Can every offering reach the line?
@@ -559,7 +568,7 @@ A rough check by hand against a first line of 20. Not simulated.
 
 | Offering | A turn that crosses 20 | Pieces it needs |
 |---|---|---|
-| **Crop** | Bank last turn's Crop with Hera's Vow (6), then Acolytes of Hestia and Demeter (4 with Triptolemus, 8 with Persephone), Dragon Teeth (6 with Triptolemus), a cheap follower or two (4) = 20+ Crop, spent on Hestia Minor until the row is right, then **The Common Hearth** on the tallest | Triptolemus, Hera's Vow, the Common Hearth, token makers |
+| **Crop** | Bank last turn's Crop with Hera's Vow (6), then Acolytes of Hestia and Demeter (4 with Triptolemus, 8 with Eileithyia), Dragon Teeth (6 with Triptolemus), a cheap follower or two (4) = 20+ Crop, spent on Hestia Minor until the row is right, then **The Common Hearth** on the tallest | Triptolemus, Hera's Vow, the Common Hearth, token makers |
 | **Scroll** | 8 spells with Thamyris = 16, one of them Sibylline Leaves, whose 3 Heralds add 6 = 22 Scroll, spent on Hermes (Sc4) or Muse Minor and Calliope's Epic | Thamyris, free spells (Acolytes of Zeus, Hermes, Poseidon), Muse in the pool |
 | **Bone** | A row of Acolytes and tokens, then an **Acolyte of Hades**: the cascade kills every 1-health follower on both sides (6–8 deaths, double with Thanatos), and each dying Acolyte's trigger adds more = 20 Bone, spent on Hades | Thanatos, Acolyte of Hades, token makers |
 | **Blood** | Already crosses (Audit §9). New: Acolytes of Hera and Aphrodite, Blood Debt, Aphrodite's Girdle, the Milky Way, Prometheus with the stars, the Bacchanal | |
@@ -580,7 +589,7 @@ Rule 3: a "when X, gain Y" where Y pays for X needs a brake.
 | Sibyl or Penelope + discarding | Their caps (2) |
 | Lord of the Dead + Charon's Obol | Bodies; Obol once a turn |
 | **Acolyte of Hades + a row of Acolytes** | Each 1-health follower dies once; the row refills only by playing cards |
-| **Persephone + Acolytes + Hades Minor** | Hades Minor's cost per copy; Persephone dies like anyone |
+| **Persephone or Eileithyia + Acolytes + Hades Minor** | Hades Minor's cost per copy; they die like anyone |
 | **Aphrodite's Girdle + Hera Major** (heal → 2 damage → heal...) | Your maximum health: a heal at full life changes nothing, so it stops. Bounded by your missing life |
 | **The Milky Way + Hera Major** | The second heal doesn't repeat; your maximum |
 | **Eosphorus or Hesperus, stacked** | They're bodies on the board: the enemy (and Zeus's bolt) can kill them |
@@ -603,7 +612,7 @@ Rule 3: a "when X, gain Y" where Y pays for X needs a brake.
 gods (Zeus, Hestia, Aphrodite, Hades, Hermes); the Common Hearth (R1); Hera's Vow (R2); the Bacchanal (R5). Plus the
 approved shipping changes (W1–W3, W7, W9–W12), which are small.
 
-**Tier 3: new systems.** Ripens, the Pithos, Persephone and the rest of the Acolytes, the W5 reworks, Artemis,
+**Tier 3: new systems.** Ripens, the Pithos, Persephone, Eileithyia and the rest of the Acolytes, the W5 reworks, Artemis,
 Prometheus and Hecate, the discard pieces.
 
 ## 16. Concerns and open questions
@@ -615,7 +624,7 @@ My worries:
 - **The Acolytes are strong on purpose,** and the first one players meet is in Zeus's hands. Two of them in his deck is
   up to four Smites on your board over the fight. If his fight starts feeling like a wipe, that's the first thing to
   take out.
-- **Timing doublers and the AI.** Eosphorus, Hesperus and Persephone make some boards worth far more than their stats.
+- **Timing doublers and the AI.** Eosphorus, Hesperus, Persephone and Eileithyia make some boards worth far more than their stats.
   The AI needs to value them as kill targets, or they'll never die.
 - **Discounts fight Hubris.** Nothing here discounts offerings; the existing discount trinkets (Ares' Whetstone and
   co.) still do. Worth deciding whether they stay once Hubris ships, or reduce Gold instead.
@@ -633,15 +642,16 @@ Answered (17 Dec):
 8. **New gods:** yes to Prometheus and Hecate; Artemis needs rituals (now R12, R13).
 9. **God cards as rewards:** each god has a pool that joins the shop for the rest of the run.
 
-Open (my recommendation in brackets):
+Answered (17 Dec):
 
-1. **The Blessing spell's new name.** [Paean.]
-2. **Where Acolytes live.** God decks and pools for sure; also the shop while you hold that god's ritual? [Yes: it makes
-   temples a deckbuilding choice.]
-3. **Gold banking's cap,** and does the enemy bank too? [Up to 5; the enemy doesn't, since the AI spends everything
-   anyway.]
-4. **"Next turn" effects and Eosphorus:** does he double them? [Yes.]
-5. **Persephone:** keep the third doubler, or is it one too many with the Acolytes? [Keep, at 3 Gold, and watch it.]
-6. **Acolyte of Hades hits both sides.** Fine, or your side only? [Both: it's also removal against wide enemies.]
-7. **Eros (B13)** still pays only through Aphrodite's rituals. Rewrite it too? [Leave it: it's a companion, and it
-   reads as hers.]
+1. **The Blessing spell's new name:** Paean.
+2. **Where Acolytes live:** god decks, god pools, and the shop while you hold that god's ritual.
+3. **Gold banking's cap:** 10.
+4. **"Next turn" effects:** Eosphorus doubles them.
+5. **Persephone:** doubles On Death only; Eileithyia (C34) doubles On Enter.
+6. **Acolyte of Hades:** hits both sides.
+7. **Eros (B13):** left as it is.
+
+Open:
+
+1. **Does the enemy bank Gold too?** [No: the AI spends everything anyway, so it would only matter for the god fights.]

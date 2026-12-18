@@ -72,7 +72,10 @@ public static class LibraryCatalog
     static List<T> Build<T>(LibraryRecord.Kind kind, Comparison<T> order) where T : class
     {
         LibrarySettings settings = LibrarySettings.Instance;
-        List<T> all = CreateAll<T>().Where(x => !settings.IsExcluded(kind, x.GetType().Name)).ToList();
+        bool hubris = HubrisContent.ShownInThisBuild;
+        List<T> all = CreateAll<T>()
+            .Where(x => !settings.IsExcluded(kind, x.GetType().Name) && (hubris || !(x is IHubrisContent)))
+            .ToList();
         all.Sort(order);
         return all;
     }
@@ -100,13 +103,29 @@ public static class LibraryCatalog
 
     public static bool IsMajor(Ritual ritual) => ritual.GetType().Name.EndsWith("Major");
 
-    // The player's trinkets first, then the enemies', each by name.
+    // The player's trinkets first, then Hubris's favours, blessings and anathemas (each in design-page order), then the
+    // enemies'; otherwise by name.
     static int CompareTrinkets(Trinket a, Trinket b)
     {
-        LibrarySettings settings = LibrarySettings.Instance;
-        bool aEnemy = settings.IsEnemy(LibraryRecord.Kind.Trinket, a.GetType().Name);
-        bool bEnemy = settings.IsEnemy(LibraryRecord.Kind.Trinket, b.GetType().Name);
-        if (aEnemy != bEnemy) return aEnemy ? 1 : -1;
+        int group = TrinketGroup(a).CompareTo(TrinketGroup(b));
+        if (group != 0) return group;
+        if (a is DraftTrinket draftA && b is DraftTrinket draftB && draftA.Kind != DraftTrinketKind.Trinket)
+            return string.CompareOrdinal(draftA.SortKey, draftB.SortKey);
         return string.CompareOrdinal(a.Name, b.Name);
+    }
+
+    static int TrinketGroup(Trinket trinket)
+    {
+        if (LibrarySettings.Instance.IsEnemy(LibraryRecord.Kind.Trinket, trinket.GetType().Name)) return 4;
+        if (trinket is DraftTrinket draft)
+        {
+            switch (draft.Kind)
+            {
+                case DraftTrinketKind.Favour: return 1;
+                case DraftTrinketKind.Blessing: return 2;
+                case DraftTrinketKind.Anathema: return 3;
+            }
+        }
+        return 0;
     }
 }

@@ -100,6 +100,9 @@ public class LibraryScreen : MonoBehaviour
     [Tooltip("{0} = the names of cards this one creates or summons.")]
     public string DetailSeeAlso = "<b>Creates:</b> {0}";
     public List<string> AltarOptions = new List<string> { "Major", "Minor" };
+    [Tooltip("Added to the Side and God filters where Hubris content is listed (editor and dev builds): shows it alone.")]
+    public string HubrisOption = "Hubris";
+    public string DetailDraftNote = "Draft: in the Library to look at; no effect yet.";
 
     [Header("Tab Colors")]
     public Color TabColor = new Color(0.64f, 0.64f, 0.64f, 1f);
@@ -199,13 +202,11 @@ public class LibraryScreen : MonoBehaviour
                 lines.Add("<b>" + match.Groups[1].Value + ":</b> " + match.Groups[2].Value.Trim());
             }
 
-            if (card is Follower f)
-            {
-                var referenced = new List<Card>();
-                f.CollectReferencedCards(referenced);
-                var names = referenced.Where(c => c != null).Select(c => c.GetName()).Distinct().ToList();
-                if (names.Count > 0) lines.Add(string.Format(DetailSeeAlso, string.Join(", ", names)));
-            }
+            var referenced = new List<Card>();
+            if (card is Follower f) f.CollectReferencedCards(referenced);
+            else if (card is IReferencesCards references) references.AddReferencedCards(referenced);
+            var names = referenced.Where(c => c != null).Select(c => c.GetName()).Distinct().ToList();
+            if (names.Count > 0) lines.Add(string.Format(DetailSeeAlso, string.Join(", ", names)));
         }
         catch (Exception e)
         {
@@ -214,6 +215,8 @@ public class LibraryScreen : MonoBehaviour
 
         if (LibrarySettings.Instance.IsEnemy(LibraryRecord.Kind.Card, card.GetType().Name))
             lines.Add("<i>" + DetailEnemyNote + "</i>");
+        if (card is IDraftContent)
+            lines.Add("<i>" + DetailDraftNote + "</i>");
         return string.Join("\n", lines);
     }
 
@@ -264,10 +267,12 @@ public class LibraryScreen : MonoBehaviour
             SetOptions(TypeFilter, AllOption, TypeOptions);
             SetOptions(CostFilter, AllOption, CostOptions);
             SetOptions(KeywordFilter, AnyOption, keywordNames);
-            SetOptions(CardSideFilter, AllOption, SideOptions);
-            SetOptions(GodFilter, AllOption, godNames.Select(SplitWords));
+            // Hubris content (listed only where Hubris can be on) gets its own option, after the authored ones.
+            IEnumerable<string> hubris = HubrisContent.ShownInThisBuild ? new[] { HubrisOption } : new string[0];
+            SetOptions(CardSideFilter, AllOption, SideOptions.Concat(hubris));
+            SetOptions(GodFilter, AllOption, godNames.Select(SplitWords).Concat(hubris));
             SetOptions(AltarFilter, AllOption, AltarOptions);
-            SetOptions(TrinketSideFilter, AllOption, SideOptions);
+            SetOptions(TrinketSideFilter, AllOption, SideOptions.Concat(hubris));
         }
     }
 
@@ -400,6 +405,7 @@ public class LibraryScreen : MonoBehaviour
         bool enemy = settings.IsEnemy(LibraryRecord.Kind.Card, card.GetType().Name);
         if (side == 1 && enemy) return false;
         if (side == 2 && !enemy) return false;
+        if (side == SideOptions.Count + 1 && !(card is IHubrisContent)) return false;
 
         // A keyword filter lists only cards the player has found: an undiscovered card's keywords stay secret.
         int keyword = FilterIndex(KeywordFilter);
@@ -443,7 +449,8 @@ public class LibraryScreen : MonoBehaviour
     bool RitualMatches(Ritual ritual)
     {
         int god = FilterIndex(GodFilter);
-        if (god > 0 && ritual.God != godNames[god - 1]) return false;
+        if (god == godNames.Count + 1) { if (!(ritual is IHubrisContent)) return false; }
+        else if (god > 0 && ritual.God != godNames[god - 1]) return false;
         int altar = FilterIndex(AltarFilter);
         if (altar == 1 && !LibraryCatalog.IsMajor(ritual)) return false;
         if (altar == 2 && LibraryCatalog.IsMajor(ritual)) return false;
@@ -456,6 +463,7 @@ public class LibraryScreen : MonoBehaviour
         bool enemy = LibrarySettings.Instance.IsEnemy(LibraryRecord.Kind.Trinket, trinket.GetType().Name);
         if (side == 1 && enemy) return false;
         if (side == 2 && !enemy) return false;
+        if (side == SideOptions.Count + 1 && !(trinket is IHubrisContent)) return false;
         return true;
     }
 }

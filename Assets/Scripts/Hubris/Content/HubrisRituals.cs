@@ -1,0 +1,77 @@
+// New rituals from the Hubris design pass (Docs/Design/HubrisContent.md §7, R1-R13). Each god keeps its offerings:
+// Hestia Crop; Hera Blood, Crop, Scroll; Athena Blood, Scroll; Hephaestus Bone, Scroll; Dionysus Blood, Crop; the Muse
+// Scroll; and the new gods Prometheus (Blood, Scroll), Hecate (Bone, Scroll) and Artemis (Blood, Bone, Crop).
+// Drafts: text and cost only, no effect, and they can't be used (see DraftContent.cs). New gods have no altar style yet,
+// so their altars use the Default one.
+
+// R1, The Common Hearth: the big Crop payoff.
+public class HestiaMajor : DraftRitual
+{
+    public HestiaMajor() : base("Hestia\nMajor", "Give a Follower +1/+1 for each Follower you have", crop: 6) { }
+}
+
+// R2, Hera's Vow: bank a Hecatomb.
+public class HeraMinor : DraftRitual
+{
+    public HeraMinor() : base("Hera\nMinor", "Your offerings don't disappear at the end of this turn",
+        blood: 1, crop: 1, scroll: 1) { }
+}
+
+// R3, Pallas's Shield.
+public class AthenaMinor : DraftRitual
+{
+    public AthenaMinor() : base("Athena\nMinor", "A Follower can't be damaged or destroyed until your next turn",
+        blood: 1, scroll: 2) { }
+}
+
+// R4, Forge a Tool: Harpe of Perseus, Shield of Ajax, Talaria or Contraption.
+public class HephaestusMinor : DraftRitual
+{
+    public HephaestusMinor() : base("Hephaestus\nMinor", "Add a random free tool spell to your hand",
+        bone: 2, scroll: 1) { }
+}
+
+// R5, The Bacchanal: the go button. Gold isn't an offering; it doesn't stack with itself.
+public class DionysusMajor : DraftRitual
+{
+    public DionysusMajor() : base("Dionysus\nMajor", "For the rest of this turn, every offering you make is doubled",
+        blood: 5, crop: 5) { }
+}
+
+// R6, Calliope's Epic.
+public class MuseMajor : DraftRitual
+{
+    public MuseMajor() : base("Muse\nMajor", "Deal damage to your opponent equal to the number of spells you've cast this turn",
+        scroll: 4) { }
+}
+
+// R9, Stolen Fire. First Flame: 0 Gold, deal 3 damage, restore 3 life.
+public class PrometheusMinor : DraftRitual
+{
+    public PrometheusMinor() : base("Prometheus\nMinor", "Lose 2 life. Add a First Flame to your hand", blood: 1, scroll: 1) { }
+}
+
+// R10, Hecate's Supper: food left at the crossroads, an offering thrown away.
+public class HecateMinor : DraftRitual
+{
+    public HecateMinor() : base("Hecate\nMinor", "Discard your hand, then draw that many cards", bone: 1, scroll: 1) { }
+}
+
+// R11, Dark of the Moon.
+public class HecateMajor : DraftRitual
+{
+    public HecateMajor() : base("Hecate\nMajor", "When you discard a card, gain 1 Bone (4 times a turn)", bone: 3, scroll: 3) { }
+}
+
+// R12, Loose the Hounds.
+public class ArtemisMinor : DraftRitual
+{
+    public ArtemisMinor() : base("Artemis\nMinor", "Summon two 1/1 Hounds with Sprint", blood: 1, bone: 1, crop: 1) { }
+}
+
+// R13, Mistress of Beasts (Potnia Theron): a chain inside one turn, each Hound's kill making the next.
+public class ArtemisMajor : DraftRitual
+{
+    public ArtemisMajor() : base("Artemis\nMajor", "When one of your Beasts kills an enemy, summon a 1/1 Hound with Sprint",
+        blood: 2, bone: 2, crop: 3) { }
+}

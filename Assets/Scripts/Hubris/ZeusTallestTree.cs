@@ -150,7 +150,7 @@ public class TallestTreeStrikeAction : GameAction
 /// Each one adds a bolt to the Tallest Tree (TallestTreeEffectDef.Bolts counts them), so it holds no state of its own.
 /// God-only: excluded from the Library (LibrarySettings).
 /// </summary>
-public class GatheringStormTrinket : Trinket<GatheringStormTrinketEffectDef>
+public class GatheringStormTrinket : Trinket<GatheringStormTrinketEffectDef>, IHubrisContent
 {
     public GatheringStormTrinket()
     {
