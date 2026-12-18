@@ -33,7 +33,7 @@ public class Persephone : DraftFollower
 public class Triptolemus : DraftFollower
 {
     public Triptolemus() : base("Triptolemus", 2, FollowerType.Mortal, 1, 3,
-        "Followers entering your row on your turn make one more Crop", "Chariot", IconType.Star) { }
+        "Followers that enter a row on your turn make one more Crop", "Chariot", IconType.Star) { }
 }
 
 // Renamed from Orpheus, who is the player.
@@ -159,10 +159,11 @@ public class AgedWine : DraftSpell
     public AgedWine() : base("Aged Wine", 0, "Gain 1 Gold\nRipens: +1 Gold", "MacabreFestivities") { }
 }
 
+// Persephone ate its seeds in the underworld, and that bound her to it.
 public class Pomegranate : DraftSpell
 {
-    public Pomegranate() : base("Pomegranate", 0, "Summon a 0/1 Seed\nRipens: one more Seed", "Restoration",
-        () => new Seed()) { }
+    public Pomegranate() : base("Pomegranate", 0, "Summon a Doomed\nRipens: one more Doomed", "Restoration",
+        () => new Doomed()) { }
 }
 
 public class SealedProphecy : DraftSpell
@@ -186,11 +187,6 @@ public class Hound : DraftFollower
 {
     public Hound() : base("Hound", 0, FollowerType.Beast, 1, 1, "Sprint", "Boar", IconType.Bolt,
         new[] { StaticEffect.Sprint }) { }
-}
-
-public class Seed : DraftFollower
-{
-    public Seed() : base("Seed", 0, FollowerType.Object, 0, 1, "", "Prey1") { }
 }
 
 // Ares's sons, Fear and Terror (blessing B10).

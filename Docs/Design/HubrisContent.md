@@ -73,8 +73,8 @@ Four patterns run through the blessings and keep the pool readable:
 | **Rule** | a small change to how something works | The run-defining ones. |
 
 What blessings never do:
-- **Discount.** Hubris counts what was paid, so a discount lowers the count (Audit §9: the Wide deck with Demeter's
-  Sickle cast Hestia 17 times a fight and never got near a line). A blessing should make more, not cost less.
+- **Discount**, as a matter of taste: a blessing should make more, not cost less. (Discount trinkets are fine as they
+  are: Stefan, 18 Dec, §16.)
 - **Tie you to the ritual you have** (Stefan, 17 Dec). One standing rite per god is enough; a blessing that only pays
   while you keep that god's ritual makes replacing it at a temple feel like losing the blessing too.
 
@@ -195,9 +195,9 @@ One per offering. Each stacks with itself. Named for the god who gave it ("Hesti
 
 | ID | Offering | Text |
 |---|---|---|
-| F1 | Crop | Followers entering a row on your turn make one more Crop |
+| F1 | Crop | Followers that enter a row on your turn make one more Crop |
 | F2 | Scroll | Your spells make one more Scroll |
-| F3 | Bone | Followers dying on your turn make one more Bone |
+| F3 | Bone | Followers that die on your turn make one more Bone |
 | F4 | Blood | Each change to a life total on your turn makes one more Blood |
 
 This is the evener the audit asked for (rule 4): it doubles the count-based offerings, and adds only a little to Blood,
@@ -288,7 +288,7 @@ They stack: by the third Hecatomb you carry three, which is the difficulty the p
 | T2 | Tantalus *(served his son to the gods)* | Out of Reach | At the start of your turn, your most or least expensive card in hand (at random) can't be played or discarded this turn | Cheap decks barely notice the first half | Keep a spare card |
 | T3 | Ixion *(tried to seduce Hera)* | The Wheel | At the start of your turn, your row turns: your leftmost follower moves to the right end and takes 1 damage | Bone decks (1-health tokens die on your turn); you can use the move | Plan positions a turn ahead |
 | T4 | Tityos *(a giant who attacked Leto)* | The Vultures | At the start of your turn, lose 2 life | Blood decks: 2 Blood a turn, and healing it back makes more (Eosphorus doubles it) | Heal; win fast |
-| T5 | The Danaids *(killed their husbands)* | The Sieve | Hand size −1 *(works with anything else that changes hand size)* | Nobody: a tax on assembling combos | Draw cards |
+| T5 | ~~The Danaids: The Sieve~~ | | **Cut** (18 Dec): hand size −1 is a tax no deck can turn into fuel | | |
 | T6 | Salmoneus *(faked Zeus's thunder)* | False Thunder | When you damage your opponent or their followers with a spell, you take 1 damage | Blood decks (your life change is Blood too) | Hit with followers instead |
 | T7 | Phlegyas *(burned Apollo's temple)* | The Hanging Rock | At the start of your turn, the follower in the middle of your row takes 2 damage | Put fodder in the middle (a Sheep: Gold and Bone) | Keep the middle for something sturdy; Pytho hates it |
 | T8 | Ocnus *(his rope is eaten as fast as he plaits it)* | The Rope | At the end of your turn, discard a random card from your hand | Discard decks (Sibyl, the discard trinkets, Hecate) | Empty your hand |
@@ -338,7 +338,7 @@ old one where the myth fits, as Hermes and the Muse already share Scroll.
 | ID | Ritual | Cost | Text | Job |
 |---|---|---|---|---|
 | R1 | **Hestia Major: The Common Hearth** *(the town's shared fire, the prytaneion)* | Cr6 | Give a follower +1/+1 for each follower you have | **The big Crop payoff** (Stefan's design). Wide boards become one tall threat, and Zeus's bolt has a target worth fearing. *(Replaces Kindle the Hearth, which was Crop fuel, not a payoff; the Hearth companion B35 does that job.)* |
-| R2 | **Hera Minor: Hera's Vow** | Bl1 Cr1 Sc1 | Your offerings don't disappear at the end of this turn | **Bank a Hecatomb** (Stefan's design). Two turns of offerings spent in one. Hera keeps vows. *(Replaces the health-battery version, now C29.)* |
+| R2 | **Hera Minor: Hera's Vow** | Bl1 Cr1 Sc1 | Up to 5 of each offering don't disappear at the end of this turn *(18 Dec: capped, or recasting it every turn banked without limit and a Hecatomb came from stalling)* | **Bank a Hecatomb** (Stefan's design). Two turns of offerings spent in one. Hera keeps vows. *(Replaces the health-battery version, now C29.)* |
 | R3 | **Athena Minor: Pallas's Shield** | Bl1 Sc2 | A follower can't be damaged or destroyed until your next turn | Protect what you're building (Pithos, a multiplier, Zeus's target) |
 | R4 | **Hephaestus Minor: Forge a Tool** | Bo2 Sc1 | Add a random tool to your hand (Harpe of Perseus, Shield of Ajax, Talaria or Contraption). It costs 0 Gold | A battery in your hand: free spells to hold for the big turn |
 | R5 | **Dionysus Major: The Bacchanal** | Bl5 Cr5 | For the rest of this turn, every offering you make is doubled (Gold isn't an offering; doesn't stack) | **The go button.** You set up, you decide this is the turn, you press it |
@@ -391,7 +391,9 @@ Where they live (Stefan, 18 Dec; replaces the 17 Dec answer that tied them to yo
   (§3).
 
 Power check: A1 is a 1/1 and two Smites for 1 Gold, far above the curve on purpose. They're build-arounds whose payoff
-is the offerings, not the board. The AI needs to value their deaths (their `inherentValue`), or it will kill them for
+is the offerings, not the board. **They're rare** (Stefan, 18 Dec): all of them stay in the general pool, because any
+god's Acolyte can open a new direction (Blood fuel in a Bone deck leads to Ares), but each turns up less often than a
+common card. The AI needs to value their deaths (their `inherentValue`), or it will kill them for
 free and hand the player the second trigger.
 
 ## 9. New cards
@@ -428,7 +430,7 @@ value them, and protecting them is part of the game (R3).
 
 | ID | Card | Type | Gold | Atk/HP | Text |
 |---|---|---|---|---|---|
-| C10 | Triptolemus *(Demeter's prince who carried grain to the world)* | Mortal | 2 | 1/3 | Followers entering your row on your turn make one more Crop |
+| C10 | Triptolemus *(Demeter's prince who carried grain to the world)* | Mortal | 2 | 1/3 | Followers that enter a row on your turn make one more Crop *(the same words as the Crop Favour, as Thamyris and Thanatos share theirs)* |
 | C11 | **Thamyris** *(renamed from Orpheus, the player's own character; Thamyris was the bard who boasted he could out-sing the Muses, and they took his voice)* | Mortal | 2 | 1/3 | Your spells make one more Scroll |
 | C12 | Thanatos | Divine | 2 | 1/3 | Followers that die on your turn make one more Bone |
 
@@ -484,7 +486,7 @@ makes holding a plan, not a leftover.
 | ID | Card | Type | Gold | Text |
 |---|---|---|---|---|
 | C24 | Aged Wine | Spell | 0 | Gain 1 Gold. Ripens: +1 Gold |
-| C25 | Pomegranate | Spell | 0 | Summon a 0/1 Seed. Ripens: one more Seed |
+| C25 | Pomegranate *(Persephone ate its seeds in the underworld, and that bound her to it)* | Spell | 0 | Summon a Doomed. Ripens: one more Doomed *(18 Dec: was a 0/1 Seed, a token that did less than Sheep and Peltast)* |
 | C26 | Sealed Prophecy | Spell | 1 | Draw a card. Ripens: +1 card |
 
 ### Banking
@@ -582,7 +584,7 @@ Rule 3: a "when X, gain Y" where Y pays for X needs a brake.
 |---|---|
 | Triptolemus + Peltast Trumpet + Hestia Minor | The row (8 followers) |
 | Hecate's Supper + Waters of Lethe + Dark of the Moon | Per-turn caps (3 times a turn) |
-| Hera's Vow every turn | Its cost every turn; the bank only grows by what you didn't spend |
+| Hera's Vow every turn | It keeps up to 5 of each offering; its cost every turn |
 | The Bacchanal + Dionysus Minor + Endless Krater | Your followers run out |
 | Echo + Thamyris | Echo can't copy an Echo |
 | Aetos Dios (eagle grows per ritual) | It attacks once a turn; growth isn't income |
@@ -667,6 +669,13 @@ Answered (18 Dec):
 4. **A trigger works once, three times or without limit.** No caps of 2 or 4: players shouldn't have to remember which
    number a card uses. Caps read "(3 times a turn)"; once reads "the first time each turn". Sibyl, Penelope,
    Torchbearer (B45) and Dark of the Moon (R11) moved to 3. Caps on an amount ("up to 5 Scroll") aren't trigger counts.
+5. **Acolytes and the "happen one more time" cards are rare;** all of them stay in (§8, §17.9).
+6. **Hera's Vow keeps up to 5 of each offering** (R2).
+7. **Paying life can cost a heartstring.** A life cost that would be lethal takes a heartstring, as any lethal damage
+   does. Players may make that mistake: heartstrings are second chances.
+8. **Pomegranate makes Doomed;** the Seed token is gone. **The Sieve (T5) is cut.** Ixion's Wheel stays (it moves one
+   follower, the leftmost, to the right end).
+9. **Identical effects read identically:** Triptolemus and the Crop Favour, Thanatos and the Bone Favour.
 
 Open: none.
 
@@ -822,6 +831,9 @@ Everything a run with Hubris needs. **Bold** is new in this pass; the rest are e
 5. A beaten god's unique cards join the shop (Zeus's pool, §3).
 6. The AI values multipliers, timing doublers, Acolytes and the Pithos as kill targets.
 7. Run-save fields for any new run state (additive, no version bump).
+8. **Rarity** (new, 18 Dec): card rewards and the shop weight cards, so some turn up less often. Rare: every Acolyte
+   and the four "happen one more time" cards (Eosphorus, Hesperus, Persephone, Eileithyia). Today every card in a pool
+   is equally likely.
 
 **Content**
 
@@ -830,7 +842,7 @@ Everything a run with Hubris needs. **Bold** is new in this pass; the rest are e
 | Tokens | **Doomed**; Hound; Herald, Peltast, Satyr and Sheep already exist |
 | Multipliers and timing | C10–C12; C30, C31, C33, C34 |
 | Life as a cost | C1–C6, C8, C29 (C7 from his event) |
-| Pop-off | C13–C17; **C39 Polyandrion** |
+| Pop-off | C13–C17; **C39 Polyandrion**; C25 Pomegranate now makes Doomed |
 | Crop and Bone engines | **C35 Adonis, C36 Atropos, C37 Cadmus, C38 Moros** |
 | Discard | C23, C32 |
 | Holding and banking | C24–C26, C27 |
@@ -840,7 +852,8 @@ Everything a run with Hubris needs. **Bold** is new in this pass; the rest are e
 | Blessings | B1–B46 with **B25 reworked**; **B47, B48** |
 | Reworks and cuts | W5 (Scylla, Echidna); **§17.8** |
 
-**Suggested order: one playable slice first.** Systems 1–5; blessings for the five starter gods; Doomed with Lekythos,
+**Suggested order: one playable slice first.** Systems 1–5 and 8; blessings for the five starter gods; Doomed with Lekythos,
 Atropos and Polyandrion; the three multipliers; the starter gods' Acolytes (A1, A3, A9, A11, A12); Pan Minor; the cuts.
+A Hecatomb fed by a god whose blessings aren't built yet offers Zeus's instead.
 That's a run where Crop, Bone, Blood and Scroll can each build toward a Hecatomb. The
 rest follows by god.

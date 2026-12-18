@@ -13,7 +13,7 @@ public class HestiaMajor : DraftRitual
 // R2, Hera's Vow: bank a Hecatomb.
 public class HeraMinor : DraftRitual
 {
-    public HeraMinor() : base("Hera\nMinor", "Your offerings don't disappear at the end of this turn",
+    public HeraMinor() : base("Hera\nMinor", "Up to 5 of each offering don't disappear at the end of this turn",
         blood: 1, crop: 1, scroll: 1) { }
 }
 

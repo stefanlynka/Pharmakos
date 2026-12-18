@@ -56,7 +56,7 @@ public abstract class DraftFavour : DraftTrinket
 
 public class CropFavour : DraftFavour
 {
-    public CropFavour() : base("F1", "Crop Favour", "Followers entering a row on your turn make one more Crop", DraftIcons.Crop) { }
+    public CropFavour() : base("F1", "Crop Favour", "Followers that enter a row on your turn make one more Crop", DraftIcons.Crop) { }
 }
 
 public class ScrollFavour : DraftFavour
@@ -66,7 +66,7 @@ public class ScrollFavour : DraftFavour
 
 public class BoneFavour : DraftFavour
 {
-    public BoneFavour() : base("F3", "Bone Favour", "Followers dying on your turn make one more Bone", DraftIcons.Bone) { }
+    public BoneFavour() : base("F3", "Bone Favour", "Followers that die on your turn make one more Bone", DraftIcons.Bone) { }
 }
 
 public class BloodFavour : DraftFavour
@@ -392,11 +392,6 @@ public class IxionAnathema : DraftAnathema
 public class TityosAnathema : DraftAnathema
 {
     public TityosAnathema() : base("T04", "Tityos", "The Vultures", "At the start of your turn, lose 2 life") { }
-}
-
-public class DanaidsAnathema : DraftAnathema
-{
-    public DanaidsAnathema() : base("T05", "the Danaids", "The Sieve", "Hand size -1") { }
 }
 
 public class SalmoneusAnathema : DraftAnathema
