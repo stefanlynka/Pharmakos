@@ -103,8 +103,8 @@ These are the rules every later decision answers to.
   green Crop, blue Scroll), which carry meaning on the board.
 - **Losing:** a killing blow snaps a heartstring as in any fight. Crossing the line on your last heartstring is all-in,
   which is a good moment, not a problem.
-- **Winning:** "Hera relents." Rewards below. **Open:** whether the original enemy's card reward is also given (lean:
-  the god's reward replaces it).
+- **Winning:** "Hera relents." Rewards below. The god's reward replaces the original enemy's card reward (as
+  prototyped, 18 Dec).
 
 ### Rewards (Decided shape, Open contents)
 - A **blessing** from the fed god: a lasting buff for the run, strong enough to take the engine to new heights. Should
@@ -285,8 +285,10 @@ see how big turns get) and **off in release builds**. All its numbers are in
 - **Sated gods and escalation:** the fed god is sated for the run. The line rises by `LineStep`.
 - **Saved:** a run save keeps the Hecatomb count, the sated gods and the run's best turn (three additive
   `RunSaveData` fields; older saves load with none).
-- **Winning the god fight** ends the fight as normal. The rewards are still the original enemy's, and the test enemy has
-  none.
+- **Winning the god fight:** "{God} relents" over the board, then the god's reward replaces the enemy's card reward:
+  a favour, a pick of the fed god's blessings and a pick of two anathemas, on the trinket reward screen in stages
+  (Docs/Design/HubrisContent.md §3–§6). A beaten god's cards join the shop for the rest of the run, and beaten gods
+  are saved (`hubrisBeatenGods`).
 
 **The turn log** (`HubrisLog`, editor and dev builds): every player turn appends a line to
 `Claude/Hubris/hubris_log.csv` (dev builds: `hubris_log.csv` in the persistent data folder), Hubris on or off. Columns:

@@ -21,6 +21,7 @@ release builds unless `HubrisSettings.InReleaseBuilds` is ticked.
 | `ZeusStormMarker.cs` | The storm clouds, one over each follower (or the player) the next bolts will hit (view only), and `TallestTreeStrikeVfx` (each bolt falls from its cloud). `Instance` is the first cloud and spawns one more from the prefab per extra bolt. Prefab `Resources/Hubris/ZeusStorm` (Ink cloud, Gold glints, a glint light; material `Resources/Hubris/BrushStrokeStorm`), loaded by `HubrisHud.Ensure`. |
 | `HubrisHud.cs` | The counter and the Ire tint. Prefab `Resources/Hubris/HubrisHUD`, loaded by `Ensure()`. |
 | `HubrisLog.cs` | Dev-only CSV of every player turn and Hubris event at `Claude/Hubris/hubris_log.csv`. |
+| `Rewards/` | Beating a god: `GodRewards` (what a win offers, beaten gods, the "relents" banner), `HubrisTrinket<T>` / `HubrisRewardEffect` (built favours, blessings, anathemas), `RewardEffects.cs`, `RewardActions.cs` (The Boulder, `PutCardOnDeckAction`, `WheelTurnAction`). See "God rewards" below. |
 | `Content/` | Every other item from `Docs/Design/HubrisContent.md` as a **draft**: name, cost, stats, text and a borrowed painting or icon, no effect. `DraftContent.cs` has the bases (`DraftFollower`, `DraftSpell`, `DraftRitual` (can't be used), `DraftTrinket` for favours, blessings, anathemas and trinkets) and the markers `IHubrisContent` / `IDraftContent` / `IReferencesCards`. `AcolyteCards.cs`, `HubrisCards.cs` (cards, tokens, companions), `HubrisRituals.cs`, `HubrisRewards.cs`. |
 
 Tools: `Tools/Hubris/hubris_report.py` (summarises the log), `Tools/Hubris/make_sprites.py` (skull, pip and vignette
@@ -68,8 +69,8 @@ These are the only places outside this folder that know about it:
   run start and on load, because simulation (AI planning, DuelSim) runs on worker threads and must not load assets.
 - **Changing the settings asset in play mode changes the asset.** It's a ScriptableObject: a value set from code in
   play mode stays after play mode ends. Set it back.
-- **Rewards after a god fight are the original enemy's.** `CurrentEnemy` never changes. The test enemy has none, so the
-  reward screen is empty in the test chamber.
+- **A won god fight replaces the enemy's card reward** with the god's (see "God rewards" below). `CurrentEnemy` never
+  changes, so anything else keyed on the enemy (the Throne, the boss check) still sees the original one.
 - **The sweep is not a death.** `GodSweepAction` removes followers like an elopement: no On Death effects, no Bone, no
   death counts.
 - **`TogetherAnimation` plays its children directly, not through the queue.** The queue moves on after `handOver`
@@ -155,3 +156,43 @@ These are the only places outside this folder that know about it:
   `CanOffer` decides whether a built card counts as "Yours" in the Library.
 - **`CustomRandom.NextDouble` is broken** (a 31-bit value over `long.MaxValue`, so always about 0). Use `Next` with
   whole-number weights, as `HubrisPools.PickIndex` does.
+
+## God rewards (beating a god)
+
+- **Flow.** `HubrisRules.OnFightEnded(won)` in a god fight calls `GodRewards.OnGodFightWon(god, FedGod, FedOfferings)`,
+  which marks the god beaten and rolls `GodRewards.Pending` on `MetaRNG`: a favour (one of the fed ritual's non-Gold
+  offerings, recorded in `Cross`), up to 3 blessings of the fed god (none built → Zeus's) and 2 anathemas, all unowned.
+  `Controller.BeginOpponentDefeatFade` plays "{God} relents" (`GodRewards.PlayRelents`, no altar drop) and
+  `ApplyPostEncounterProgressionCore` sends a Pending reward to `GoToGodReward` instead of the card pack.
+- **The screen is the trinket reward screen in stages.** `TrinketRewardHandler.LoadStages` shows one stage per pick
+  (empty stages skipped); the title label and the three title formats (`FavourTitle`, `BlessingTitle`,
+  `AnathemaTitle`) are inspector fields; 1 trinket sits in the middle slot, 2 in the outer slots. `Load()`/`Hide()`
+  put the authored title back.
+- **Favours, blessings and anathemas are trinkets** (`Rewards/HubrisTrinket.cs`): `HubrisTrinket<T>` keeps the draft's
+  kind/sort key/source/text (`IHubrisTrinket`, which the Library sorts by) and its effect derives from
+  `HubrisRewardEffect` (`OnApply`/`Subscribe`/`StartOfTurn`/`OnFightStart`/`OnFirstTurn`, helpers `Gain`, `Queue`,
+  `RandomEnemy`). `ApplyEffect` sets the effect's name and icon before queueing `ApplyTrinketAction`, because the
+  board's buff icon is read when that action runs. Favours repeat, so they stack. Aetos Dios's Eagle lands at the
+  first turn (after the fight banner), not as the trinket applies. Effects are in `Rewards/RewardEffects.cs`; The Boulder,
+  `PutCardOnDeckAction` and `WheelTurnAction` in `Rewards/RewardActions.cs`.
+- **Hooks they use:** GameState events `OfferingMade`, `PlayerHealthChanged`, `RitualCast` (fired by
+  `PlayRitualAction` before its effect), `FollowerPlayed`, `FollowerSwitchedSides` and `TurnEnding` (fired in
+  `Player.DoEndOfTurnActions` before gold banking and the Blitz refill, so The Rope's discard is refilled).
+  `Player.AttackCap` (The Aloadae) caps `Follower.GetCurrentAttack` through `CapAttack`, and `ViewFollower` shows its
+  attack text through it (the view keeps the raw number, since stat animations add deltas). Icarus and Pytho override
+  `GetCurrentAttack` in `CardList.cs` and skip the cap.
+- **First-turn and start-of-turn work goes through `HubrisTurnHookAction`**, a delayed action whose `DeepCopy` is null:
+  the effect's own `Apply` adds a fresh one on every copy, so a copied hook would fire twice.
+- **Beaten gods** are saved as `RunSaveData.hubrisBeatenGods`; `HubrisPools.AdjustShop` adds their card pools
+  (`GodRewards.cardPools`, Zeus's seven, not his Acolyte) and `CanOffer` counts them for the Library.
+- **After the reward** `ContinueFromGodReward` calls `StartNextLevel()` like the card reward does (its own transition;
+  wrapping it in a second one left the board dark). In the test chamber `ShowNextLevel` takes the reward screen down
+  and lifts the darkness itself, because the test chamber has no fight banner to do it.
+- **Test it:** cross in the test chamber as above and end the turn; on your turn in Zeus's fight queue
+  `new ChangePlayerHealthAction(AI, Human, -AI.Health)` (`CanonGameState.Human` / `.AI`). Then call
+  `FindObjectOfType<TrinketRewardHandler>().Continue()` once per stage; the next test fight has the picks. To test one
+  effect without the god, `new XBlessing().ApplyEffect(human, false)` mid-fight: `OnFightStart` runs at once, the
+  first-turn hook at your next turn. A second Hecatomb with the same rituals won't cross: a sated god's rituals stop
+  counting.
+- **Catching the banner on screen:** the editor out of focus runs a few frames a second (game time steps 0.33 s), so
+  timed captures miss it. Hook `Application.onBeforeRender` and capture when the fight banner's text says "relents".

@@ -189,7 +189,7 @@ the god fight becomes collectible, and a run with three Hecatombs has a shop no 
 Later gods get theirs when they're built: their Acolyte, their god-only cards, and an existing card or two that suits
 them. God-only cards then move from `LibrarySettings.ExcludedCards` to the pools.
 
-## 4. Favours (Approved)
+## 4. Favours (Approved, **Built**)
 
 One per offering. Each stacks with itself. Named for the god who gave it ("Hestia's Favour").
 
@@ -257,6 +257,10 @@ Hermes) get three each: they're fed most often, because the first Hecatomb usual
 | B45 | Hecate | Torchbearer | Rule | When you discard a card, draw a card (3 times a turn) |
 | B46 | Hecate | Keys of Hades | Rule | The first follower you discard each turn is summoned instead |
 
+**Built** (18 Dec, borrowed icons, Hubris runs only): Zeus B1–B3; Aphrodite B14, B15; Hermes B18–B20; Hades B24–B26;
+Hestia B36, B37. Eros (B13) and The Hearth (B35) wait on their companion tokens. A god without built blessings offers
+Zeus's.
+
 Notes:
 
 - **Companions are the marketing pick.** A run with an eagle in it, or Fear and Terror at your side, has an identity you
@@ -294,6 +298,8 @@ They stack: by the third Hecatomb you carry three, which is the difficulty the p
 | T8 | Ocnus *(his rope is eaten as fast as he plaits it)* | The Rope | At the end of your turn, discard a random card from your hand | Discard decks (Sibyl, the discard trinkets, Hecate) | Empty your hand |
 | T9 | The Aloadae *(piled Ossa on Pelion to storm Olympus)* | Ossa on Pelion | Your followers can't have more than 6 attack | Wide decks don't care | Go wide, not tall |
 | T10 | Cronus *(swallowed his children)* | The Devoured | At the end of your turn, the last follower you played this turn is sacrificed | Sacrifice payoffs, and the Acolytes (their On Death) | Play a token last |
+
+**Built** (18 Dec): T1, T3, T4, T8, T9, T10. A won god fight offers two of them.
 
 Later, god-specific punishments (famous punishments of hubris), if rivals each want their own:
 
@@ -606,11 +612,11 @@ Rule 3: a "when X, gain Y" where Y pays for X needs a brake.
 | What | Size | Status |
 |---|---|---|
 | Zeus: the Tallest Tree, the storm, his arrival and deck (Z0–Z2) | M | **Built** |
-| Acolyte of Zeus in his deck, and his pool in the shop after he's beaten | S | Pitch |
-| The reward flow: relents, favour, blessing pick, anathema pick (§3) | M | Reuse the trinket reward screen |
-| Favours F1–F4 | S | Four hooks at the four places offerings are made |
-| Blessings for every god a player can feed (half first: the starter gods' and a few others) | L | Tithes and standing rites share code |
-| Anathemas: six of the ten (T1, T3, T4, T8, T9, T10 are the clearest) | M | |
+| Acolyte of Zeus in his deck, and his pool in the shop after he's beaten | S | **Built** (pool in the shop) |
+| The reward flow: relents, favour, blessing pick, anathema pick (§3) | M | **Built** (the trinket reward screen, in stages) |
+| Favours F1–F4 | S | **Built** |
+| Blessings for every god a player can feed (half first: the starter gods' and a few others) | L | **Starter gods built** (13 of 15; Eros and the Hearth wait on their tokens) |
+| Anathemas: six of the ten (T1, T3, T4, T8, T9, T10 are the clearest) | M | **Built** |
 
 **Tier 2: Hecatombs beyond Blood.** The multipliers (C10–C12); Eosphorus and Hesperus; the Acolytes of the starter
 gods (Zeus, Hestia, Aphrodite, Hades, Hermes); the Common Hearth (R1); Hera's Vow (R2); the Bacchanal (R5). Plus the
@@ -862,8 +868,10 @@ rest follows by god.
 
 **Built** (playable, borrowed art; only in runs with Hubris on): Doomed; C10 Triptolemus, C11 Thamyris, C12 Thanatos;
 C36 Atropos; C39 Polyandrion; K10 Lekythos; A1 Zeus, A3 Aphrodite, A9 Hades, A11 Hermes and A12 Hestia's Acolytes;
-R14 Pan Minor; the §17.8 cuts; rarity (system 8). The god-fight reward, favours, blessings and anathemas (systems 1-5)
-are built in a separate session.
+R14 Pan Minor; the §17.8 cuts; rarity (system 8). Systems 1–5 and 7 are built too: beating a god shows "{God} relents", then
+one favour (one of the fed ritual's offerings), a pick of up to three of the fed god's blessings and a pick of one of
+two anathemas, on the trinket reward screen in stages; F1–F4; the blessings in §5; the six anathemas in §6; beaten
+gods' cards (Zeus's seven, not his Acolyte) join the shop; beaten gods are saved (`hubrisBeatenGods`).
 
 Calls made while building (Stefan was away; each is easy to change):
 - **Everything waits for Hubris.** The cuts, the new cards' homes, the Acolytes and rarity apply only while Hubris is
