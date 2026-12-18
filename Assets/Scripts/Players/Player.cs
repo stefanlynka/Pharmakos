@@ -62,6 +62,8 @@ public class Player : ITarget
 
     public int CardsPerTurn = 5;
     public int GoldPerTurn = 3;
+    /// <summary>Gold banking: the human's unspent Gold carries over to their next turn, up to this much (on top of GoldPerTurn).</summary>
+    public const int MaxBankedGold = 10;
 
     public bool DoneWithPlayingCards = false; // For AI only 
 
@@ -438,11 +440,14 @@ public class Player : ITarget
         if (IsHuman && !GameState.IsSimulated)
             HubrisRules.OnHumanTurnEnded(this);
 
+        // Gold banking: the human keeps unspent Gold for next turn, up to MaxBankedGold. The AI doesn't bank.
+        int bankedGold = IsHuman ? Mathf.Clamp(Offerings[OfferingType.Gold], 0, MaxBankedGold) : 0;
+
         if (Controller.BlitzMode)
         {
             // In BlitzMode: Don't discard cards, draw 6 cards, get 4 gold, reset non-gold offerings
             DrawHand();
-            Offerings[OfferingType.Gold] = GoldPerTurn;
+            Offerings[OfferingType.Gold] = GoldPerTurn + bankedGold;
             Offerings[OfferingType.Blood] = 0;
             Offerings[OfferingType.Bone] = 0;
             Offerings[OfferingType.Crop] = 0;
@@ -453,7 +458,7 @@ public class Player : ITarget
             // Normal mode: Discard hand, draw normal amount, get normal gold
             DiscardHand();
             DrawHand();
-            Offerings[OfferingType.Gold] = GoldPerTurn;
+            Offerings[OfferingType.Gold] = GoldPerTurn + bankedGold;
         }
         // Resource labels sync when the next turn banner appears (ShowBannerAnimation).
 

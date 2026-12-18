@@ -471,7 +471,6 @@ public class ProgressionHandler
                 new Cyclops(),
                 new PriceOfReprisal(),
                 new ThrowStone(),
-                new Phalangite(),
                 new Endymion(),
             }
         };
@@ -624,6 +623,7 @@ public class ProgressionHandler
                 new PriceOfInspiration(),
                 new PriceOfRenewal(),
                 new LastingGift(),
+                new MacabreFestivities(),
             }
         };
         DetailsByDeckName[DeckName.Labyrinth] = new PlayerDetails
@@ -909,6 +909,7 @@ public class ProgressionHandler
                 new Pyrrhus(),
                 new Diomedes(),
                 new ShieldOfAjax(),
+                new FinalRites(),
             }
         };
         DetailsByDeckName[DeckName.Hunt] = new PlayerDetails
@@ -1590,6 +1591,7 @@ public class ProgressionHandler
                 new Talaria(),
                 new Smite(),
                 new Reflection(),
+                new PropheticDraught(),
             }
         };
 
@@ -2109,6 +2111,7 @@ public class ProgressionHandler
             ritualRewards.Add(new DemeterMinor());
             ritualRewards.Add(new PoseidonMinor());
             ritualRewards.Add(new ZeusMinor());
+            ritualRewards.Add(new MuseMinor());
 
             ritualRewards.Add(new AphroditeMajor());
             ritualRewards.Add(new AresMajor());

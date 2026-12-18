@@ -610,7 +610,7 @@ public static class TutorialScript
         {
             new PriceOfKnowledge(),
             new Drown(),
-            new Phalangite(),
+            new Chariot(),
             new NemeanLion(),
             new Ekdromos(),
             new ThrowStone(),

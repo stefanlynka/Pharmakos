@@ -650,13 +650,13 @@ public class ResetHermesSandalsFlagAction : GameAction
     }
 }
 
-// Aegis: Your followers with Taunt have Shield +2
+// Aegis: Your followers with Taunt have Shield +2. When one is attacked, draw a card next turn
 public class TheAegisTrinket : Trinket<TheAegisTrinketEffectDef>
 {
     public TheAegisTrinket()
     {
         Name = "Aegis";
-        Description = "Your followers with Taunt have Shield +2";
+        Description = "Your followers with Taunt have Shield +2. When one is attacked, draw a card next turn";
     }
 }
 public class TheAegisTrinketEffectDef : TrinketPlayerEffect
@@ -670,6 +670,7 @@ public class TheAegisTrinketEffectDef : TrinketPlayerEffect
     public override void Apply()
     {
         Owner.GameState.FollowerEnters += OnFollowerEnters;
+        Owner.GameState.FollowerIsAttacked += OnFollowerIsAttacked;
         // Also apply to existing followers
         foreach (Follower follower in Owner.BattleRow.Followers)
         {
@@ -683,6 +684,17 @@ public class TheAegisTrinketEffectDef : TrinketPlayerEffect
     public override void Unapply()
     {
         Owner.GameState.FollowerEnters -= OnFollowerEnters;
+        Owner.GameState.FollowerIsAttacked -= OnFollowerIsAttacked;
+    }
+
+    // When one of your Taunt followers is attacked, draw a card at the start of your next turn.
+    private void OnFollowerIsAttacked(Follower defender, Follower attacker)
+    {
+        if (defender == null || defender.Owner != TargetPlayer || !defender.HasStaticEffect(StaticEffect.Taunt)) return;
+
+        DrawCardAction drawAction = new DrawCardAction(Owner, TargetPlayer, 1);
+        TargetPlayer.StartOfTurnActions.Add(new DelayedGameAction(drawAction));
+        MarkTriggered();
     }
 
     private void OnFollowerEnters(Follower follower)
@@ -717,7 +729,7 @@ public class TheAegisTrinketEffectDef : TrinketPlayerEffect
 
     protected override string GetDescription()
     {
-        return "Your followers with Taunt have Shield +2";
+        return "Your followers with Taunt have Shield +2. When one is attacked, draw a card next turn";
     }
 }
 

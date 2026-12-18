@@ -60,8 +60,8 @@ MonoBehaviour:
       ImageHeight: 0
     - Type: 0
       Text: Cards cost <b>Gold</b>, shown on the large dial in the corner. You have
-        <b>4 Gold</b> to spend every turn. It refills when your turn ends, and any
-        you didn't spend is lost.
+        <b>4 Gold</b> to spend every turn. It refills when your turn ends, and up
+        to 10 Gold you didn't spend carries over to your next turn.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0

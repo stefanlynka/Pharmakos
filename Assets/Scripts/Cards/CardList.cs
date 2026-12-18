@@ -1729,7 +1729,7 @@ public class Asclepius : Follower
     }
 }
 
-// When an adjacent Follower dies: Add the spell Blessing to your hand
+// When an adjacent Follower dies: Add the spell Paean to your hand
 public class Melpomene : Follower
 {
     public Melpomene() : base()
@@ -1748,7 +1748,7 @@ public class Melpomene : Follower
         SetBaseStats(2, 4);
         inherentValue = 2;
 
-        Text = "When an adjacent Follower dies:\nAdd a free Blessing spell to your hand";
+        Text = "When an adjacent Follower dies:\nAdd a free Paean spell to your hand";
         Icon = IconType.Skull;
         AffectsAdjacent = true;
 
@@ -3269,7 +3269,7 @@ public class Scry : Spell
     }
 }
 
-// Give a Follower +2/+0
+// Paean (class Blessing, kept for saves): give a Follower +2/+0
 public class Blessing : Spell
 {
     private int attackGained = 2;
@@ -3285,6 +3285,7 @@ public class Blessing : Spell
             { OfferingType.Scroll, 0},
         };
 
+        OverrideName = "Paean";
         Text = "Give a Follower +2 Attack";
         HasTargets = true;
     }
@@ -3787,7 +3788,7 @@ public class HarpeOfPerseus : Spell
     }
 }
 
-// Give a Follower +2 Health and Taunt
+// Give a Follower +2 Health and Taunt. Draw a card
 public class ShieldOfAjax : Spell
 {
     private int attackGained = 0;
@@ -3805,7 +3806,7 @@ public class ShieldOfAjax : Spell
         };
 
         OverrideName = "Shield of Ajax";
-        Text = "Give a Follower +2 Health and Taunt";
+        Text = "Give a Follower +2 Health and Taunt\nDraw a card";
         HasTargets = true;
     }
 
@@ -3830,6 +3831,8 @@ public class ShieldOfAjax : Spell
             ChangeStatsAction newAction2 = new ChangeStatsAction(target, attackGained, healthGained);
             Owner.GameState.ActionHandler.AddAction(newAction2);
         }
+
+        Owner.GameState.ActionHandler.AddAction(new DrawCardAction(Owner, Owner, 1));
     }
 }
 

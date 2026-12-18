@@ -174,7 +174,7 @@ quote in reviews. The screen can say "Zeus sentences you" and the item "Anathema
 
 **The Blessing spell is renamed** (Approved; W11). My pick: **Paean**, the hymn Greek armies sang before battle (+2
 attack). It's also a Muse's song, which fits Melpomene, who makes them. Other options: *Anointing*, *Battle Hymn*.
-The class stays `Blessing`, so saves are safe; only `OverrideName`, Melpomene's text and the tutorial's lines change.
+The class stays `Blessing`, so saves are safe; only `OverrideName` and Melpomene's text changed (the tutorial never names it).
 
 ### God pools (Approved in principle)
 
@@ -519,18 +519,18 @@ All passive (Stefan, 17 Dec: no trinkets you activate, for now).
 
 | ID | Card | Today | Change | Status |
 |---|---|---|---|---|
-| W1 | Phalangite | in player pools | Enemy and god decks only | **Approved** |
-| W2 | Shield of Ajax | +2 health and Taunt (1 Gold) | Add "Draw a card" | **Approved** |
-| W3 | Aegis (trinket) | Taunt followers have +2 Shield | Add "When one is attacked, draw a card next turn" | **Approved** |
+| W1 | Phalangite | in player pools | Enemy and god decks only | **Built:** out of the Cyclops rewards (and so the shop) and the tutorial market (Chariot instead); an enemy card in the Library |
+| W2 | Shield of Ajax | +2 health and Taunt (1 Gold) | Add "Draw a card" | **Built** |
+| W3 | Aegis (trinket) | Taunt followers have +2 Shield | Add "When one is attacked, draw a card next turn" | **Built:** each attack on one queues a draw, with no limit |
 | W4 | Myrmidon (starter) | 3 Gold vanilla 3/5 | No change for now: the starter deck gets its own conversation | **Held** |
 | W5 | The 5–6 Gold cards | sit in hand | One-card engines (below), with Gold banking (W12) to save up for them | Pitch |
 | W6 | Demeter Minor and Major | | No change | **Decided** |
-| W7 | Muse Minor | in no pool | Temple pool | **Approved** |
+| W7 | Muse Minor | in no pool | Temple pool | **Built** (and in the Library) |
 | W8 | Haunt | no way in | Stays a Styx card for now | **Decided** |
-| W9 | Final Rites, Macabre Festivities, Prophetic Draught | only from the Demeter event | Shop and reward pools: they're the converters that let any engine feed any altar | **Approved** |
-| W10 | Hermes Major | Sc5, cast 0.1 times a fight | Sc4 | **Approved** |
-| W11 | Blessing (spell) | name clashes with the god reward | Rename to **Paean** (§3) | **Approved** (name confirmed 17 Dec) |
-| W12 | **Gold banking** | Gold resets every turn | **A base rule:** unspent Gold carries over to your next turn, **up to 10** (Stefan, 17 Dec) | **Approved** |
+| W9 | Final Rites, Macabre Festivities, Prophetic Draught | only from the Demeter event | Shop and reward pools: they're the converters that let any engine feed any altar | **Built:** Macabre Festivities in the Bacchanalia's rewards, Final Rites in Troy's (Hector's funeral), Prophetic Draught in Delphi's; all three reach the shop |
+| W10 | Hermes Major | Sc5, cast 0.1 times a fight | Sc4 | **Built** |
+| W11 | Blessing (spell) | name clashes with the god reward | Rename to **Paean** (§3) | **Built:** the class stays `Blessing` (saves); Melpomene's text says Paean |
+| W12 | **Gold banking** | Gold resets every turn | **A base rule:** unspent Gold carries over to your next turn, **up to 10** (Stefan, 17 Dec) | **Built:** up to 10 banked on top of each turn's Gold (`Player.MaxBankedGold`); the player only until open question 1 is answered; the Compendium's Combat chapter says so |
 
 ### W5: the expensive cards as one-card engines
 
@@ -655,3 +655,7 @@ Answered (17 Dec):
 Open:
 
 1. **Does the enemy bank Gold too?** [No: the AI spends everything anyway, so it would only matter for the god fights.]
+   Built that way for now: `IsHuman` in `Player.DoEndOfTurnActions`.
+2. **The Gold dial reads "15/5"** once Gold is banked (current / per turn). Players may read it as a bug. Show the
+   banked part apart (a second number or a gold rim), or show only the current Gold? [Show only the current Gold,
+   with the per-turn amount in its tooltip.]

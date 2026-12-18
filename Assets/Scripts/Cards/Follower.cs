@@ -567,6 +567,7 @@ public class Follower : Card, ITarget
 
         if (defendingFollower != null)
         {
+            Owner.GameState.FireFollowerIsAttacked(defendingFollower, this);
             defendingFollower.ApplyOnAttackedEffects(this);
 
             if (CurrentHealth > 0 && defendingFollower.CurrentHealth > 0)

@@ -56,7 +56,7 @@ Hephaestus Major
   Effect: When one of target Player's Followers dies, get a copy of every spell that Player cast on on it. The copies cost 1 less.
 
 Hermes Major
-  Blitz cost: Scroll 5
+  Blitz cost: Scroll 4
   Effect: Whenever a follower attacks the turn it entered, gain a Herald spell
 
 Hermes Minor

@@ -27,6 +27,9 @@ public class GameState
     public Action<Follower> FollowerSacrificed;
     public void FireFollowerAttacked(Follower attacker) { if (FollowerAttacked != null) FollowerAttacked(attacker); }
     public Action<Follower> FollowerAttacked;
+    // A follower is attacked by another (fired as the attack is declared, before On Attacked effects resolve).
+    public void FireFollowerIsAttacked(Follower defender, Follower attacker) { if (FollowerIsAttacked != null) FollowerIsAttacked(defender, attacker); }
+    public Action<Follower, Follower> FollowerIsAttacked;
     public void FireFollowerHealthChanges(Follower follower, int change) { if (FollowerHealthChanges != null) FollowerHealthChanges(follower); }
     public Action<Follower> FollowerHealthChanges;
 
@@ -205,6 +208,7 @@ public class GameState
         FollowerLeaves = null;
         FollowerSacrificed = null;
         FollowerAttacked = null;
+        FollowerIsAttacked = null;
         SpellPlayed = null;
         RitualUsed = null;
         CardDiscarded = null;

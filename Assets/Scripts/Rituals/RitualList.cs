@@ -1114,7 +1114,7 @@ public class HermesMajor : Ritual
                 {OfferingType.Blood, 0 },
                 {OfferingType.Bone, 0 },
                 {OfferingType.Crop, 0 },
-                {OfferingType.Scroll, 5 },
+                {OfferingType.Scroll, 4 },
             };
         }
         else
@@ -1124,7 +1124,7 @@ public class HermesMajor : Ritual
                 {OfferingType.Blood, 0 },
                 {OfferingType.Bone, 0 },
                 {OfferingType.Crop, 0 },
-                {OfferingType.Scroll, 5 },
+                {OfferingType.Scroll, 4 },
             };
         }
     }
