@@ -857,3 +857,27 @@ Atropos and Polyandrion; the three multipliers; the starter gods' Acolytes (A1, 
 A Hecatomb fed by a god whose blessings aren't built yet offers Zeus's instead.
 That's a run where Crop, Bone, Blood and Scroll can each build toward a Hecatomb. The
 rest follows by god.
+
+### 17.10 Built: the first slice (cards and pools, 18 Dec)
+
+**Built** (playable, borrowed art; only in runs with Hubris on): Doomed; C10 Triptolemus, C11 Thamyris, C12 Thanatos;
+C36 Atropos; C39 Polyandrion; K10 Lekythos; A1 Zeus, A3 Aphrodite, A9 Hades, A11 Hermes and A12 Hestia's Acolytes;
+R14 Pan Minor; the §17.8 cuts; rarity (system 8). The god-fight reward, favours, blessings and anathemas (systems 1-5)
+are built in a separate session.
+
+Calls made while building (Stefan was away; each is easy to change):
+- **Everything waits for Hubris.** The cuts, the new cards' homes, the Acolytes and rarity apply only while Hubris is
+  on (editor and dev-build runs). Release builds offer exactly what they did. To ship them, tick
+  `HubrisSettings.InReleaseBuilds`.
+- **Homes for the multipliers** (the page gave none): Thamyris at Delphi (the Muses' bard; Scroll), Triptolemus at the
+  Bacchanalia (Demeter's prince; Crop), Thanatos at the Throne (Bone). Atropos and Polyandrion are where §17.8 put them.
+- **The general pool** is every fight's card rewards plus the shop: the five built Acolytes join each fight's choices,
+  weighted down as rare. Rarity uses one weight, `HubrisSettings.RareCardWeight` (1/3), in the inspector.
+- **A multiplier counts the follower that brings it in**: Triptolemus entering makes 2 Crop. It's in the row when
+  its own Crop is made, and the text ("Followers that enter a row") covers it.
+- **Pan Minor isn't in the temples yet**; the test chamber's Rituals row reaches it. Pan Major stays a draft.
+- **The AI** values a multiplier in a row at +3 (it protects its own and goes for yours). Acolytes get no extra
+  value: the AI's search already plays out their death triggers.
+- **Doomed dies with the ordinary death animation.** The pitch's own short death moment is still to do.
+- **The cut cards still count as "Yours" in the Library**, because release runs still offer them.
+

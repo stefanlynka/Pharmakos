@@ -35,7 +35,13 @@ public class Triptolemus : BuiltFollower, IOneMoreOffering
     public OfferingType OneMoreOf => OfferingType.Crop;
 
     public Triptolemus() : base("Triptolemus", 2, FollowerType.Mortal, 1, 3,
-        "Followers that enter a row on your turn make one more Crop", "Chariot", IconType.Star) { }
+        "Followers that enter a row on your turn make one more Crop", "Chariot", IconType.Star)
+    {
+        inherentValue = MultiplierValue;
+    }
+
+    /// <summary>The AI's extra value on a multiplier in a row (Follower.GetUtility), so it protects its own and kills the player's.</summary>
+    public const int MultiplierValue = 3;
 }
 
 // Renamed from Orpheus, who is the player.
@@ -44,7 +50,10 @@ public class Thamyris : BuiltFollower, IOneMoreOffering
     public OfferingType OneMoreOf => OfferingType.Scroll;
 
     public Thamyris() : base("Thamyris", 2, FollowerType.Mortal, 1, 3,
-        "Your spells make one more Scroll", "Patroclus", IconType.Star) { }
+        "Your spells make one more Scroll", "Patroclus", IconType.Star)
+    {
+        inherentValue = Triptolemus.MultiplierValue;
+    }
 }
 
 public class Thanatos : BuiltFollower, IOneMoreOffering
@@ -52,7 +61,10 @@ public class Thanatos : BuiltFollower, IOneMoreOffering
     public OfferingType OneMoreOf => OfferingType.Bone;
 
     public Thanatos() : base("Thanatos", 2, FollowerType.Divine, 1, 3,
-        "Followers that die on your turn make one more Bone", "Keres", IconType.Star) { }
+        "Followers that die on your turn make one more Bone", "Keres", IconType.Star)
+    {
+        inherentValue = Triptolemus.MultiplierValue;
+    }
 }
 
 // ---- Health as a cost (C1-C8, C29) ----

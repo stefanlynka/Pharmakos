@@ -131,3 +131,27 @@ These are the only places outside this folder that know about it:
   the gaps.
 - **Don't restart the test chamber while the god (or any AI) is mid-turn.** Its leftover animations throw in
   `ViewHandHandler.RemoveCard`. Wait for your turn, or restart play mode.
+
+## Built content and Hubris pools (first slice)
+
+- **Built vs draft.** `DraftContent.cs` also has `BuiltFollower` / `BuiltSpell` (real behaviour, borrowed painting,
+  `IHubrisContent` but not `IDraftContent`) and `Content/BuiltTrinkets.cs` has `BuiltTrinket<T>`. Turning a draft into
+  a built card keeps its class name (saves). Built so far: Doomed, Atropos, Polyandrion, Triptolemus, Thamyris,
+  Thanatos, Lekythos, Pan Minor, and the Acolytes of Zeus, Aphrodite, Hades, Hermes and Hestia (`BuiltAcolyte`: one
+  `MakeTrigger` registered for both On Enter and On Death).
+- **"One more" offerings:** the four places that make offerings add `OneMore.Extra(player, type)` (`OfferingBonus.cs`).
+  It sums `Player.OfferingBonus[type]` (a counter player effects raise in Apply and lower in Unapply; not deep-copied,
+  because copies reapply effects), player effects that implement `IOneMoreOffering`, and followers in the row that do
+  (the multipliers, read live so a stolen one helps its new owner). Offerings go to the player whose turn it is, so
+  only that player's bonuses count.
+- **"3 times a turn":** a `PerTurnCap` struct field (on the card or the effect) keyed on `GameState.TurnIndex`, which
+  `Player.DoEndOfTurnActions` increments and the GameState copy constructors copy. Being a struct field, it rides
+  along with `MemberwiseClone` into the AI's copies.
+- **Doomed** dies through an On Enter `KillFollowerAction`, so "when a follower enters" effects see it before it dies.
+  `Doomed.Summon(owner, sourceEffect)` puts one at the end of the row (it fails quietly when the row is full).
+- **`HubrisPools`** changes what a run offers, only while `HubrisRules.Enabled` (release builds draw exactly as before,
+  RNG calls included): cuts, homes for built cards, the general pool (built Acolytes), extra trinkets, and rarity
+  (`IRareCard`, weighted by `HubrisSettings.RareCardWeight`). Add a card there when it's built; never add a draft.
+  `CanOffer` decides whether a built card counts as "Yours" in the Library.
+- **`CustomRandom.NextDouble` is broken** (a 31-bit value over `long.MaxValue`, so always about 0). Use `Next` with
+  whole-number weights, as `HubrisPools.PickIndex` does.
