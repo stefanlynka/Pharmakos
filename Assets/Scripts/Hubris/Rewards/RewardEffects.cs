@@ -132,6 +132,39 @@ public class TheFourWindsEffectDef : HubrisRewardEffect
 
 // ================================================================================== Blessings: Aphrodite ===
 
+/// <summary>
+/// B13 Eros: when a follower (either side's) runs away with another or switches sides, summon a 1/1 Eros (Archer) in
+/// your row. One Eros per elopement, not one per follower that left.
+/// </summary>
+public class ErosEffectDef : HubrisRewardEffect
+{
+    public ErosEffectDef(Player owner) : base(owner) { }
+
+    protected override void Subscribe()
+    {
+        State.FollowerEloped += OnEloped;
+        State.FollowerSwitchedSides += OnSwitched;
+    }
+
+    protected override void Unsubscribe()
+    {
+        State.FollowerEloped -= OnEloped;
+        State.FollowerSwitchedSides -= OnSwitched;
+    }
+
+    void OnEloped(Follower follower, Follower partner) => SummonEros();
+    void OnSwitched(Follower follower) => SummonEros();
+
+    void SummonEros()
+    {
+        Eros eros = new Eros();
+        eros.Init(Owner);
+        SummonFollowerAction summon = new SummonFollowerAction(eros);
+        summon.SourceEffect = this;
+        Queue(summon);
+    }
+}
+
 /// <summary>B14 Aphrodite's Girdle: when you damage your opponent, gain 1 life.</summary>
 public class AphroditesGirdleEffectDef : HubrisRewardEffect
 {
@@ -270,6 +303,24 @@ public class LordOfTheDeadEffectDef : HubrisRewardEffect
 }
 
 // ===================================================================================== Blessings: Hestia ===
+
+/// <summary>
+/// B35 The Hearth: each fight starts with the Hearth (a 0/6 Immobile Object) in your row. Its Crop is its own start of
+/// turn effect (HubrisCards.cs). It lands at the first turn, like Aetos Dios's Eagle, and makes no Crop for entering.
+/// </summary>
+public class TheHearthEffectDef : HubrisRewardEffect
+{
+    public TheHearthEffectDef(Player owner) : base(owner) { }
+
+    public override void OnFirstTurn()
+    {
+        TheHearth hearth = new TheHearth();
+        hearth.Init(Owner);
+        SummonFollowerAction summon = new SummonFollowerAction(hearth, -1, createCrops: false);
+        summon.SourceEffect = this;
+        Queue(summon);
+    }
+}
 
 /// <summary>B36 First Portion: the first time each turn you use a ritual, gain 2 Crop.</summary>
 public class FirstPortionEffectDef : HubrisRewardEffect

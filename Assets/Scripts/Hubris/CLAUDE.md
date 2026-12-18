@@ -172,11 +172,12 @@ These are the only places outside this folder that know about it:
   kind/sort key/source/text (`IHubrisTrinket`, which the Library sorts by) and its effect derives from
   `HubrisRewardEffect` (`OnApply`/`Subscribe`/`StartOfTurn`/`OnFightStart`/`OnFirstTurn`, helpers `Gain`, `Queue`,
   `RandomEnemy`). `ApplyEffect` sets the effect's name and icon before queueing `ApplyTrinketAction`, because the
-  board's buff icon is read when that action runs. Favours repeat, so they stack. Aetos Dios's Eagle lands at the
-  first turn (after the fight banner), not as the trinket applies. Effects are in `Rewards/RewardEffects.cs`; The Boulder,
+  board's buff icon is read when that action runs. Favours repeat, so they stack. Aetos Dios's Eagle and The Hearth land
+  at the first turn (after the fight banner, after start-of-turn effects), not as the trinket applies. Effects are in `Rewards/RewardEffects.cs`; The Boulder,
   `PutCardOnDeckAction` and `WheelTurnAction` in `Rewards/RewardActions.cs`.
 - **Hooks they use:** GameState events `OfferingMade`, `PlayerHealthChanged`, `RitualCast` (fired by
-  `PlayRitualAction` before its effect), `FollowerPlayed`, `FollowerSwitchedSides` and `TurnEnding` (fired in
+  `PlayRitualAction` before its effect), `FollowerPlayed`, `FollowerSwitchedSides`, `FollowerEloped` (fired by `FollowerElopesAction` once both have left) and
+  `TurnEnding` (fired in
   `Player.DoEndOfTurnActions` before gold banking and the Blitz refill, so The Rope's discard is refilled).
   `Player.AttackCap` (The Aloadae) caps `Follower.GetCurrentAttack` through `CapAttack`, and `ViewFollower` shows its
   attack text through it (the view keeps the raw number, since stat animations add deltas). Icarus and Pytho override

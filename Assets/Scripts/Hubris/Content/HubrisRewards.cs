@@ -1,7 +1,7 @@
 // The god fight's rewards and the new trinkets from the Hubris design pass (Docs/Design/HubrisContent.md): favours
 // (§4, F1-F4), blessings (§5, B1-B46; §17, B47-B48), anathemas (§6, T1-T17) and trinkets (§10, K1-K7; §17, K10-K12).
 // Built (HubrisTrinket<T>, effects in Hubris/Rewards/RewardEffects.cs): the four favours, the starter gods' blessings
-// (B1-B3, B14-B15, B18-B20, B24-B26, B36-B37) and six anathemas (T1, T3, T4, T8-T10). The rest are drafts: text and
+// (B1-B3, B13-B15, B18-B20, B24-B26, B35-B37) and six anathemas (T1, T3, T4, T8-T10). The rest are drafts: text and
 // borrowed icons only, no effect yet (see DraftContent.cs). Each blessing borrows one icon per god, and every anathema the
 // Tunic of Nessus, so the groups read at a glance in the Library.
 
@@ -152,9 +152,9 @@ public class TheWarCryBlessing : DraftBlessing
         "Your Ares rituals start every fight already cast", DraftIcons.Ares) { }
 }
 
-public class ErosBlessing : DraftBlessing
+public class ErosBlessing : HubrisTrinket<ErosEffectDef>
 {
-    public ErosBlessing() : base("B13", "Aphrodite", "Eros",
+    public ErosBlessing() : base(DraftTrinketKind.Blessing, "B13", "Aphrodite", "Eros",
         "When a Follower runs away with another or switches sides, summon a 1/1 Eros (Archer) in your row", DraftIcons.Aphrodite) { }
 }
 
@@ -285,9 +285,9 @@ public class ThyrsusBlessing : DraftBlessing
         "When you sacrifice a Follower, summon a Satyr (3 times a turn)", DraftIcons.Dionysus) { }
 }
 
-public class TheHearthBlessing : DraftBlessing
+public class TheHearthBlessing : HubrisTrinket<TheHearthEffectDef>
 {
-    public TheHearthBlessing() : base("B35", "Hestia", "The Hearth",
+    public TheHearthBlessing() : base(DraftTrinketKind.Blessing, "B35", "Hestia", "The Hearth",
         "Each fight starts with the Hearth in your row (0/6 Object, Immobile). Start of your turn: gain 1 Crop for each turn it has stayed alive",
         DraftIcons.Hestia) { }
 }

@@ -257,9 +257,10 @@ Hermes) get three each: they're fed most often, because the first Hecatomb usual
 | B45 | Hecate | Torchbearer | Rule | When you discard a card, draw a card (3 times a turn) |
 | B46 | Hecate | Keys of Hades | Rule | The first follower you discard each turn is summoned instead |
 
-**Built** (18 Dec, borrowed icons, Hubris runs only): Zeus B1–B3; Aphrodite B14, B15; Hermes B18–B20; Hades B24–B26;
-Hestia B36, B37. Eros (B13) and The Hearth (B35) wait on their companion tokens. A god without built blessings offers
-Zeus's.
+**Built** (18 Dec, borrowed icons, Hubris runs only): Zeus B1–B3; Aphrodite B13–B15; Hermes B18–B20; Hades B24–B26;
+Hestia B35–B37. Eros comes once per elopement (not per follower that left) and once per follower that switches sides,
+on either side. The Hearth lands at your first turn, so it pays its first Crop on your second turn. A god without
+built blessings offers Zeus's.
 
 Notes:
 
@@ -615,7 +616,7 @@ Rule 3: a "when X, gain Y" where Y pays for X needs a brake.
 | Acolyte of Zeus in his deck, and his pool in the shop after he's beaten | S | **Built** (pool in the shop) |
 | The reward flow: relents, favour, blessing pick, anathema pick (§3) | M | **Built** (the trinket reward screen, in stages) |
 | Favours F1–F4 | S | **Built** |
-| Blessings for every god a player can feed (half first: the starter gods' and a few others) | L | **Starter gods built** (13 of 15; Eros and the Hearth wait on their tokens) |
+| Blessings for every god a player can feed (half first: the starter gods' and a few others) | L | **Starter gods built** (all 15) |
 | Anathemas: six of the ten (T1, T3, T4, T8, T9, T10 are the clearest) | M | **Built** |
 
 **Tier 2: Hecatombs beyond Blood.** The multipliers (C10–C12); Eosphorus and Hesperus; the Acolytes of the starter

@@ -18,10 +18,10 @@ public static class GodRewards
     static readonly Dictionary<string, Func<Trinket>[]> blessingsByGod = new Dictionary<string, Func<Trinket>[]>
     {
         { "Zeus", new Func<Trinket>[] { () => new KeraunosBlessing(), () => new AetosDiosBlessing(), () => new TheFourWindsBlessing() } },
-        { "Aphrodite", new Func<Trinket>[] { () => new AphroditesGirdleBlessing(), () => new TheGoldenAppleBlessing() } },
+        { "Aphrodite", new Func<Trinket>[] { () => new ErosBlessing(), () => new AphroditesGirdleBlessing(), () => new TheGoldenAppleBlessing() } },
         { "Hermes", new Func<Trinket>[] { () => new CaduceusBlessing(), () => new TheStolenCattleBlessing(), () => new HeraldOfTheGodsBlessing() } },
         { "Hades", new Func<Trinket>[] { () => new CharonsObolBlessing(), () => new AsphodelBlessing(), () => new LordOfTheDeadBlessing() } },
-        { "Hestia", new Func<Trinket>[] { () => new FirstPortionBlessing(), () => new HearthWarmthBlessing() } },
+        { "Hestia", new Func<Trinket>[] { () => new TheHearthBlessing(), () => new FirstPortionBlessing(), () => new HearthWarmthBlessing() } },
     };
 
     /// <summary>The anathemas a god can name (§6: the first six).</summary>

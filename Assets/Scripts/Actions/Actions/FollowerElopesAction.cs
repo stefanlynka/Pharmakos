@@ -41,6 +41,7 @@ public class FollowerElopesAction : GameAction
             Partner = target;
             Leave(Follower);
             Leave(target);
+            Follower.Owner.GameState.FireFollowerEloped(Follower, target);
         }
 
         base.Execute(simulated);

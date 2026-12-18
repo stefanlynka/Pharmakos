@@ -52,6 +52,9 @@ public class GameState
     public Action<Follower> FollowerPlayed;
     public void FireFollowerSwitchedSides(Follower follower) { FollowerSwitchedSides?.Invoke(follower); }
     public Action<Follower> FollowerSwitchedSides;
+    // A follower ran away with another (Aphrodite Minor), after both have left the board.
+    public void FireFollowerEloped(Follower follower, Follower partner) { FollowerEloped?.Invoke(follower, partner); }
+    public Action<Follower, Follower> FollowerEloped;
     // A player's end of turn begins, before their hand is discarded or refilled and before end-of-turn effects.
     public void FireTurnEnding(Player player) { TurnEnding?.Invoke(player); }
     public Action<Player> TurnEnding;
@@ -237,6 +240,7 @@ public class GameState
         RitualCast = null;
         FollowerPlayed = null;
         FollowerSwitchedSides = null;
+        FollowerEloped = null;
         TurnEnding = null;
         // Reset other fields as needed
         FollowerDeathsThisTurn = 0;
