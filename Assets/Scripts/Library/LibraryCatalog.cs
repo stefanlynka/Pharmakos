@@ -29,10 +29,16 @@ public static class LibraryCatalog
     /// <summary>
     /// Whether a run can put this card in the player's deck: the starting deck, the starting devotion bundles, a won
     /// fight's card reward (every non-boss enemy's rewards; the Archiereus fight leads to trinkets instead) or the
-    /// shop's pool. Event cards and tokens don't count, and Hubris content never does. The Library's "Yours" side.
+    /// shop's pool. Event cards and tokens don't count. Of the Hubris content, only the draft cards
+    /// (<see cref="IDraftContent"/>, the design pass's planned player cards) count; built Hubris cards are the gods'.
+    /// The Library's "Yours" side.
     /// </summary>
-    public static bool IsCollectible(Card card) =>
-        card != null && !(card is IHubrisContent) && CollectibleCards().Contains(card.GetType().Name);
+    public static bool IsCollectible(Card card)
+    {
+        if (card == null) return false;
+        if (card is IDraftContent) return true;
+        return !(card is IHubrisContent) && CollectibleCards().Contains(card.GetType().Name);
+    }
 
     /// <summary>
     /// Whether the player can own this trinket: the pool that trinket rewards, the shop and the starting bundles draw
