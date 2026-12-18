@@ -12,7 +12,7 @@
   {
    "name": "Eosphorus",
    "title": "Eosphorus",
-   "text": "Divine \u00b7 1/3\nYour start-of-turn effects happen one more time",
+   "text": "Divine · 1/3\nYour start-of-turn effects happen one more time",
    "current": "Assets/Resources/Images/Cards/Helios.png",
    "subject": "a young winged god carrying a blazing torch, rising over the edge of the world at dawn, a single bright morning star above him, a pale sky of gold and rose",
    "tags": "morning star, dawn, torch"
@@ -20,7 +20,7 @@
   {
    "name": "Hesperus",
    "title": "Hesperus",
-   "text": "Divine \u00b7 1/3\nYour end-of-turn effects happen one more time",
+   "text": "Divine · 1/3\nYour end-of-turn effects happen one more time",
    "current": "Assets/Resources/Images/Cards/Endymion.png",
    "subject": "a young god holding a small lantern, walking into the dusk, a single bright evening star above him, a sky of deep violet and orange fading into night",
    "tags": "evening star, dusk, lantern"
@@ -28,7 +28,7 @@
   {
    "name": "Eileithyia",
    "title": "Eileithyia",
-   "text": "Divine \u00b7 1/3\nYour On Enter effects happen one more time",
+   "text": "Divine · 1/3\nYour On Enter effects happen one more time",
    "current": "Assets/Resources/Images/Cards/Atalanta.png",
    "subject": "a gentle goddess of childbirth in deep red robes, holding a burning torch in one hand and raising the other in blessing, warm firelight on her face, dark background, dark scene",
    "tags": "goddess, torch, red robes"
@@ -36,15 +36,21 @@
   {
    "name": "Persephone",
    "title": "Persephone",
-   "text": "Divine \u00b7 1/3\nYour On Death effects happen one more time",
+   "text": "Divine · 1/3\nYour On Death effects happen one more time",
    "current": "Assets/Resources/Images/Cards/Phantasma.png",
    "subject": "the young queen of the underworld, pale and solemn, crowned with dark flowers, holding a split pomegranate with glistening red seeds, dark background, dark scene",
-   "tags": "underworld queen, pomegranate"
+   "tags": "underworld queen, pomegranate",
+   "rounds": [
+    {
+     "subject": "the young queen of the underworld, pale and solemn, crowned with dark flowers, wearing a high-necked black gown with long sleeves that covers her completely, holding a split pomegranate with glistening red seeds, dark background, dark scene",
+     "note": "auto: round 1 drifted to bare skin, so she now wears a high-necked gown"
+    }
+   ]
   },
   {
    "name": "Triptolemus",
    "title": "Triptolemus",
-   "text": "Mortal \u00b7 1/3\nFollowers that enter a row on your turn make one more Crop",
+   "text": "Mortal · 1/3\nFollowers that enter a row on your turn make one more Crop",
    "current": "Assets/Resources/Images/Cards/Chariot.png",
    "subject": "a young man in a winged chariot drawn by serpents, scattering golden grain from a basket over the fields below, a bright golden sky",
    "tags": "chariot, grain, serpents"
@@ -52,15 +58,21 @@
   {
    "name": "Thamyris",
    "title": "Thamyris",
-   "text": "Mortal \u00b7 1/3\nYour spells make one more Scroll",
+   "text": "Mortal · 1/3\nYour spells make one more Scroll",
    "current": "Assets/Resources/Images/Cards/Patroclus.png",
    "subject": "a proud bard with a cloth tied over his eyes, playing a lyre, scrolls scattered at his feet, candlelight, dark background, dark scene",
-   "tags": "bard, lyre, blindfold, scrolls"
+   "tags": "bard, lyre, blindfold, scrolls",
+   "rounds": [
+    {
+     "subject": "a proud bard with a cloth tied over his eyes, playing a small ancient greek lyre with two curved horns and a tortoise-shell body, scrolls scattered at his feet, candlelight, dark background, dark scene",
+     "note": "auto: round 1 drew lutes and guitars; spelled out the lyre"
+    }
+   ]
   },
   {
    "name": "Thanatos",
    "title": "Thanatos",
-   "text": "Divine \u00b7 1/3\nFollowers that die on your turn make one more Bone",
+   "text": "Divine · 1/3\nFollowers that die on your turn make one more Bone",
    "current": "Assets/Resources/Images/Cards/Keres.png",
    "subject": "the god of death, a solemn pale youth with great black wings, holding an extinguished torch pointed at the ground, dark background, dark scene",
    "tags": "death, black wings, torch"
@@ -79,7 +91,13 @@
    "text": "Spell\nLose 2 life. Deal 3 damage to a Follower",
    "current": "Assets/Resources/Images/Cards/Vengeance.png",
    "subject": "a curved bronze sacrificial knife lying on a stone altar, its blade wet with blood, a single candle, dark background, dark scene",
-   "tags": "sacrificial knife, altar, blood"
+   "tags": "sacrificial knife, altar, blood",
+   "rounds": [
+    {
+     "subject": "close-up of a curved bronze sacrificial knife lying alone on a stone altar, its blade wet with blood, a single candle, nobody in the scene, dark background, dark scene",
+     "note": "auto: round 1 added crowds of priests"
+    }
+   ]
   },
   {
    "name": "Nekyia",
@@ -100,7 +118,7 @@
   {
    "name": "Strix",
    "title": "Strix",
-   "text": "Monster \u00b7 2/2\nStart of your turn: Lose 1 life and this gains +1/+1",
+   "text": "Monster · 2/2\nStart of your turn: Lose 1 life and this gains +1/+1",
    "current": "Assets/Resources/Images/Cards/Siren.png",
    "subject": "a monstrous owl with a cruel woman's face, ragged feathers, talons dripping with blood, glowing eyes, perched in the night, dark background, dark scene",
    "tags": "strix, owl monster"
@@ -108,7 +126,7 @@
   {
    "name": "Korybant",
    "title": "Korybant",
-   "text": "Mortal \u00b7 2/3\nWhenever you lose life on your turn, this gains +1 Attack",
+   "text": "Mortal · 2/3\nWhenever you lose life on your turn, this gains +1 Attack",
    "current": "Assets/Resources/Images/Cards/Sarpedon.jpg",
    "subject": "a frenzied armed dancer in a crested helmet, beating his spear against his shield, blood on his arms, wild motion, firelight, dark background, dark scene",
    "tags": "frenzied dancer, shield, spear"
@@ -116,7 +134,7 @@
   {
    "name": "Prometheus",
    "title": "Prometheus",
-   "text": "Divine \u00b7 2/6\nStart of your turn: Lose 3 life\nEnd of your turn: Gain 3 life",
+   "text": "Divine · 2/6\nStart of your turn: Lose 3 life\nEnd of your turn: Gain 3 life",
    "current": "Assets/Resources/Images/Cards/Chiron.png",
    "subject": "the titan prometheus chained to a cliff on a mountain, an eagle tearing at his side, a stolen flame burning in his raised hand, a stormy sky",
    "tags": "titan, chains, eagle, fire"
@@ -124,7 +142,7 @@
   {
    "name": "Hygieia",
    "title": "Hygieia",
-   "text": "Divine \u00b7 1/4\nStart of your turn: Gain 2 life",
+   "text": "Divine · 1/4\nStart of your turn: Gain 2 life",
    "current": "Assets/Resources/Images/Cards/Asclepius.png",
    "subject": "the goddess of health, a calm woman in white robes feeding a serpent from a shallow bowl, soft clean light, a pale background",
    "tags": "goddess of health, serpent, bowl"
@@ -159,7 +177,13 @@
    "text": "Spell\nAdd a copy of the last spell you cast this turn (not an Echo) to your hand. It costs 0 Gold",
    "current": "Assets/Resources/Images/Cards/Reflection.png",
    "subject": "the nymph echo, a pale fading woman whose body dissolves into the rock of a cave wall, her mouth open in a call, dark background, dark scene",
-   "tags": "nymph, fading, cave"
+   "tags": "nymph, fading, cave",
+   "rounds": [
+    {
+     "subject": "the nymph echo, a pale fading young woman wrapped in a grey hooded cloak, her body dissolving into the rock of a cave wall, her mouth open in a call, dark background, dark scene",
+     "note": "auto: round 1 drifted to nudity, so she is now cloaked"
+    }
+   ]
   },
   {
    "name": "ApollosPlague",
@@ -180,7 +204,7 @@
   {
    "name": "SibylOfCumae",
    "title": "Sibyl of Cumae",
-   "text": "Mortal \u00b7 1/4\nWhen you discard a card, draw a card (3 times a turn)",
+   "text": "Mortal · 1/4\nWhen you discard a card, draw a card (3 times a turn)",
    "current": "Assets/Resources/Images/Cards/OracleOfDelphi.png",
    "subject": "an ancient withered prophetess in a dark cave, holding a dim oil lamp, writing on oak leaves, dark background, dark scene",
    "tags": "prophetess, cave, lamp"
@@ -188,7 +212,7 @@
   {
    "name": "Penelope",
    "title": "Penelope",
-   "text": "Mortal \u00b7 1/4\nWhen you discard a card, summon a 1/1 Peltast (3 times a turn)",
+   "text": "Mortal · 1/4\nWhen you discard a card, summon a 1/1 Peltast (3 times a turn)",
    "current": "Assets/Resources/Images/Cards/Reverie.jpg",
    "subject": "a patient queen at a loom at night, unpicking the threads of a shroud by candlelight, dark background, dark scene",
    "tags": "queen, loom, weaving"
@@ -220,7 +244,7 @@
   {
    "name": "Pithos",
    "title": "Pithos",
-   "text": "Object \u00b7 0/4\nImmobile\nEnd of your turn: Store your unspent offerings, evenly, up to 8\nOn Death: Whoever's turn it is gains them",
+   "text": "Object · 0/4\nImmobile\nEnd of your turn: Store your unspent offerings, evenly, up to 8\nOn Death: Whoever's turn it is gains them",
    "current": "Assets/Resources/Images/Cards/TrojanHorse.jpg",
    "subject": "a huge clay storage jar sealed with a lid and painted with a black band of figures, grain and bones heaped around its foot, dark background, dark scene",
    "tags": "storage jar, pithos"
@@ -228,15 +252,21 @@
   {
    "name": "Hound",
    "title": "Hound",
-   "text": "Beast \u00b7 1/1\nSprint",
+   "text": "Beast · 1/1\nSprint",
    "current": "Assets/Resources/Images/Cards/Boar.jpg",
    "subject": "a lean black hunting hound running at full speed, teeth bared, a dark forest, dark scene",
-   "tags": "hound, hunting dog"
+   "tags": "hound, hunting dog",
+   "rounds": [
+    {
+     "subject": "a single lean black hunting hound running alone at full speed, teeth bared, no people, a dark forest, dark scene",
+     "note": "auto: round 1 kept adding hunters"
+    }
+   ]
   },
   {
    "name": "Phobos",
    "title": "Phobos",
-   "text": "Divine \u00b7 2/1\nSprint\nOn Death: Your opponent loses 2 life",
+   "text": "Divine · 2/1\nSprint\nOn Death: Your opponent loses 2 life",
    "current": "Assets/Resources/Images/Cards/Fury.png",
    "subject": "the young god of fear with wild hair and a lion's skin helmet, his eyes wide and blazing, screaming as he charges, red light, dark background, dark scene",
    "tags": "god of fear, screaming"
@@ -244,7 +274,7 @@
   {
    "name": "Deimos",
    "title": "Deimos",
-   "text": "Divine \u00b7 2/1\nSprint\nOn Death: Your opponent loses 2 life",
+   "text": "Divine · 2/1\nSprint\nOn Death: Your opponent loses 2 life",
    "current": "Assets/Resources/Images/Cards/Erinyes.jpg",
    "subject": "the young god of dread, gaunt, with hollow shadowed eyes and a dark cloak, a grim terrible stare, cold blue light, dark background, dark scene",
    "tags": "god of dread, cloak"
@@ -252,15 +282,21 @@
   {
    "name": "Talos",
    "title": "Talos",
-   "text": "Object \u00b7 2/6\nTaunt\nWhen you cast a spell on Talos, it gains +2 Attack",
+   "text": "Object · 2/6\nTaunt\nWhen you cast a spell on Talos, it gains +2 Attack",
    "current": "Assets/Resources/Images/Cards/Cyclops.jpg",
    "subject": "a giant man of bronze striding along a rocky shore, his metal body gleaming, a single vein of glowing molten ichor at his ankle, a sunset sea",
-   "tags": "bronze giant, automaton"
+   "tags": "bronze giant, automaton",
+   "rounds": [
+    {
+     "subject": "a giant automaton of riveted bronze plates, a metal man with a blank bronze face, striding along a rocky shore, a single vein of glowing molten ichor at his ankle, a sunset sea",
+     "note": "auto: round 1 looked like ordinary men, not a bronze giant"
+    }
+   ]
   },
   {
    "name": "TheHearth",
    "title": "The Hearth",
-   "text": "Object \u00b7 0/6\nImmobile\nStart of your turn: Gain 1 Crop for each turn this has stayed alive",
+   "text": "Object · 0/6\nImmobile\nStart of your turn: Gain 1 Crop for each turn this has stayed alive",
    "current": "Assets/Resources/Images/Cards/Corridor.jpg",
    "subject": "a round stone hearth with a low steady fire, bread and a cup of wine laid beside it, a warm glow, dark background, dark scene",
    "tags": "hearth, fire"
@@ -268,15 +304,21 @@
   {
    "name": "ActaeonsStag",
    "title": "Actaeon's Stag",
-   "text": "Beast \u00b7 0/4\nOn Death: Summon three 1/1 Hounds with Sprint",
+   "text": "Beast · 0/4\nOn Death: Summon three 1/1 Hounds with Sprint",
    "current": "Assets/Resources/Images/Cards/GoldenHind.jpg",
    "subject": "a great stag with a man's anguished eyes, cornered and bleeding, hunting hounds leaping at it, a dark forest",
-   "tags": "stag, hounds"
+   "tags": "stag, hounds",
+   "rounds": [
+    {
+     "subject": "a great stag with a man's anguished eyes, cornered and bleeding, hounds leaping at it, no people, a dark forest, dark scene",
+     "note": "auto: round 1 was crowded with hunters"
+    }
+   ]
   },
   {
    "name": "Eros",
    "title": "Eros",
-   "text": "Divine \u00b7 1/1\nArcher",
+   "text": "Divine · 1/1\nArcher",
    "current": "Assets/Resources/Images/Cards/Icarus.png",
    "subject": "the young winged god of love, a mischievous boy with small white wings drawing a golden bow, warm rosy light",
    "tags": "eros, bow, wings"
@@ -284,7 +326,7 @@
   {
    "name": "Cetus",
    "title": "Cetus",
-   "text": "Monster \u00b7 3/5",
+   "text": "Monster · 3/5",
    "current": "Assets/Resources/Images/Cards/Charybdis.png",
    "subject": "a colossal sea monster rising out of a black stormy sea, scales and fins, jaws open wide, waves crashing, dark scene",
    "tags": "sea monster, cetus"
@@ -300,7 +342,7 @@
   {
    "name": "Doomed",
    "title": "Doomed",
-   "text": "Mortal \u00b7 0/0\nDies as it enters",
+   "text": "Mortal · 0/0\nDies as it enters",
    "current": "Assets/Resources/Images/Cards/Ataphoi.png",
    "subject": "a pale gaunt man in rags kneeling with his head bowed, a cord noose around his neck, dark background, dark scene",
    "tags": "doomed man, kneeling"
@@ -308,23 +350,35 @@
   {
    "name": "Adonis",
    "title": "Adonis",
-   "text": "Mortal \u00b7 1/3\nWhen another of your Followers dies on your turn, summon a 1/1 Peltast (3 times a turn)",
+   "text": "Mortal · 1/3\nWhen another of your Followers dies on your turn, summon a 1/1 Peltast (3 times a turn)",
    "current": "Assets/Resources/Images/Cards/Podalirius.png",
    "subject": "a beautiful young hunter lying in the grass, wounded in the thigh, red anemone flowers springing up where his blood falls, soft light",
-   "tags": "young hunter, anemones"
+   "tags": "young hunter, anemones",
+   "rounds": [
+    {
+     "subject": "a beautiful bare-headed young hunter in a short greek tunic lying in the grass, wounded in the thigh, red anemone flowers springing up where his blood falls, soft light",
+     "note": "auto: round 1 gave him modern hats and shirts"
+    }
+   ]
   },
   {
    "name": "Atropos",
    "title": "Atropos",
-   "text": "Divine \u00b7 1/4\nWhen you cast a spell, summon a Doomed (3 times a turn)",
+   "text": "Divine · 1/4\nWhen you cast a spell, summon a Doomed (3 times a turn)",
    "current": "Assets/Resources/Images/Cards/Melpomene.png",
    "subject": "an old fate in dark robes holding open shears about to cut a single glowing thread, dark background, dark scene",
-   "tags": "fate, shears, thread"
+   "tags": "fate, shears, thread",
+   "rounds": [
+    {
+     "subject": "an old grey-haired woman, the eldest of the three fates, in dark robes, holding open shears about to cut a single glowing thread, dark background, dark scene",
+     "note": "auto: round 1 drew bearded old men; Atropos is a woman"
+    }
+   ]
   },
   {
    "name": "Cadmus",
    "title": "Cadmus",
-   "text": "Mortal \u00b7 1/4\nWhen you lose life on your turn, summon a 1/1 Peltast (3 times a turn)",
+   "text": "Mortal · 1/4\nWhen you lose life on your turn, summon a 1/1 Peltast (3 times a turn)",
    "current": "Assets/Resources/Images/Cards/Menelaus.png",
    "subject": "a warrior king sowing dragon's teeth into a ploughed field, armed men rising out of the furrows behind him, dusk",
    "tags": "dragon's teeth, warriors"
@@ -332,7 +386,7 @@
   {
    "name": "Moros",
    "title": "Moros",
-   "text": "Divine \u00b7 1/4\nWhen your opponent loses life on your turn, summon a Doomed (3 times a turn)",
+   "text": "Divine · 1/4\nWhen your opponent loses life on your turn, summon a Doomed (3 times a turn)",
    "current": "Assets/Resources/Images/Cards/Charon.png",
    "subject": "a faceless hooded figure of doom, darker than the darkness around it, a broken chain hanging from its hand, dark background, dark scene",
    "tags": "doom, hooded figure"
