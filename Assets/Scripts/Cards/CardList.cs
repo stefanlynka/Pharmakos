@@ -835,7 +835,7 @@ public class Pegasus : Follower
         InnateEffects.Add(new StaticEffectDef(EffectTarget.AllAllies, StaticEffect.Sprint));
     }
 }
-// Adjacent Followers have Shield +1
+// Adjacent Followers have +1 Shield
 public class Phalangite : Follower
 {
     public Phalangite() : base()
@@ -853,7 +853,7 @@ public class Phalangite : Follower
 
         SetBaseStats(2, 3);
 
-        Text = "Adjacent Followers have Shield +1";
+        Text = "Adjacent Followers have +1 Shield";
         Icon = IconType.Shield;
         AffectsAdjacent = true;
         inherentValue = 2;
@@ -2553,7 +2553,7 @@ public class Cyclops : Follower
 
         SetBaseStats(3, 4);
 
-        Text = "Can only attack Followers directly in front of it";
+        Text = "Low Vision";
         Icon = IconType.Star;
 
         SetupInnateEffects();

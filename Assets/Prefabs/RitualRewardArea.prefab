@@ -20669,6 +20669,9 @@ MonoBehaviour:
   BottomRitualReward: {fileID: 6355639739854827527}
   dragLiftHeight: 2
   dragFollowSharpness: 25
+  tributeHideDelay: 1.1
+  tributeLeaveDelay: 1.35
+  cardWidthForFire: 5.4
 --- !u!1 &7146623321095884275
 GameObject:
   m_ObjectHideFlags: 0

@@ -650,13 +650,13 @@ public class ResetHermesSandalsFlagAction : GameAction
     }
 }
 
-// Aegis: Your followers with Taunt have Shield +2. When one is attacked, draw a card next turn
+// Aegis: Your followers with Taunt +2 Shield. When one is attacked, draw a card next turn
 public class TheAegisTrinket : Trinket<TheAegisTrinketEffectDef>
 {
     public TheAegisTrinket()
     {
         Name = "Aegis";
-        Description = "Your followers with Taunt have Shield +2. When one is attacked, draw a card next turn";
+        Description = "Your followers with Taunt have +2 Shield. When one is attacked, draw a card next turn";
     }
 }
 public class TheAegisTrinketEffectDef : TrinketPlayerEffect
@@ -729,7 +729,7 @@ public class TheAegisTrinketEffectDef : TrinketPlayerEffect
 
     protected override string GetDescription()
     {
-        return "Your followers with Taunt have Shield +2. When one is attacked, draw a card next turn";
+        return "Your followers with Taunt have +2 Shield. When one is attacked, draw a card next turn";
     }
 }
 
