@@ -245,8 +245,7 @@ public static class HubrisRules
         {
             if (cost.Key == OfferingType.Gold)
                 continue;
-            int reduction = owner.RitualCostReductions.TryGetValue(cost.Key, out int r) ? r : 0;
-            total += Mathf.Max(0, cost.Value - reduction);
+            total += ritual.GetCost(cost.Key, owner);
         }
         return total;
     }
@@ -255,10 +254,8 @@ public static class HubrisRules
     {
         foreach (OfferingType type in new[] { OfferingType.Blood, OfferingType.Bone, OfferingType.Crop, OfferingType.Scroll })
         {
-            if (!ritual.Costs.TryGetValue(type, out int value))
-                continue;
-            int reduction = owner.RitualCostReductions.TryGetValue(type, out int r) ? r : 0;
-            for (int i = 0; i < Mathf.Max(0, value - reduction); i++)
+            int paid = ritual.GetCost(type, owner);
+            for (int i = 0; i < paid; i++)
                 into.Add(type);
         }
     }

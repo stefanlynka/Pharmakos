@@ -176,8 +176,43 @@ public abstract class Ritual : ITarget
 
     public int GetCost(OfferingType offeringType)
     {
-        if (Owner == null) return Costs[offeringType];
+        return GetCost(offeringType, Owner);
+    }
 
-        return Math.Max(0, Costs[offeringType] - Owner.RitualCostReductions[offeringType]);
+    static readonly OfferingType[] offeringOrder = { OfferingType.Blood, OfferingType.Bone, OfferingType.Crop, OfferingType.Scroll };
+
+    /// <summary>
+    /// What this ritual takes of one offering after the owner's cost reductions. Any single offering may drop to 0
+    /// (a Blood discount can make Zeus Minor cost no Blood), but a ritual that costs offerings never becomes entirely
+    /// free: if every offering it costs would drop to 0, the one it costs most of (ties: Blood, Bone, Crop, Scroll)
+    /// stays at 1. Every place that pays, checks or shows a ritual's cost reads it from here.
+    /// </summary>
+    public int GetCost(OfferingType offeringType, Player owner)
+    {
+        if (!Costs.TryGetValue(offeringType, out int printed)) return 0;
+        if (owner == null) return printed;
+
+        int reduced = Math.Max(0, printed - Reduction(owner, offeringType));
+        if (reduced > 0 || printed <= 0 || offeringType == OfferingType.Gold) return reduced;
+
+        // This offering is reduced to 0. It only matters if all the others are too.
+        OfferingType kept = OfferingType.Gold;
+        int keptPrinted = 0;
+        foreach (OfferingType type in offeringOrder)
+        {
+            if (!Costs.TryGetValue(type, out int value) || value <= 0) continue;
+            if (value - Reduction(owner, type) > 0) return 0; // something else still costs
+            if (value > keptPrinted)
+            {
+                kept = type;
+                keptPrinted = value;
+            }
+        }
+        return kept == offeringType ? 1 : 0;
+    }
+
+    static int Reduction(Player owner, OfferingType type)
+    {
+        return owner.RitualCostReductions != null && owner.RitualCostReductions.TryGetValue(type, out int r) ? r : 0;
     }
 }

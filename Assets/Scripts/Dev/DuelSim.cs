@@ -493,8 +493,8 @@ public static class DuelSim
         // Only called after the ritual was paid; read its cost the way PayRitualCosts takes it.
         UseRitualDecision use = (UseRitualDecision)decision;
         if (!gs.TargetsByID.TryGetValue(use.RitualID, out ITarget target) || target is not Ritual ritual) return 0;
-        if (actor.FreeRituals || !ritual.Costs.TryGetValue(kind, out int cost)) return 0;
-        return Mathf.Max(0, cost - actor.RitualCostReductions[kind]);
+        if (actor.FreeRituals) return 0;
+        return ritual.GetCost(kind, actor);
     }
 
     static void Add(TurnRecord record, int kind, int amount)

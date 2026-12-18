@@ -383,12 +383,11 @@ tokens wherever possible.
 | A16 | **Artemis** | Blood, Bone, Crop | Summon a 1/1 Hound (Beast, Sprint) | Feeds Mistress of Beasts |
 | A17 | **Hecate** | Bone, Scroll | Draw a card, then discard a card | Two discard triggers a life |
 
-Where they live (Approved, 17 Dec):
+Where they live (Stefan, 18 Dec; replaces the 17 Dec answer that tied them to your altars):
+- **In the general card pool,** as good fuel for any deck.
 - **In each god's deck,** when the god is built (A1 for Zeus now: Z2).
-- **In the god's pool** (§3), so beating a god puts its Acolyte in the shop.
-- **In the shop while you have that god's ritual.** Your altars then shape your shop: take Hades at a temple and
-  Acolytes of Hades start turning up. It's one rule, and it makes temples a deckbuilding choice, not only an altar
-  choice.
+- A god's **unique** cards (Zeus's Eagle, Brontes...) are different: they join the shop only once that god is beaten
+  (§3).
 
 Power check: A1 is a 1/1 and two Smites for 1 Gold, far above the curve on purpose. They're build-arounds whose payoff
 is the offerings, not the board. The AI needs to value their deaths (their `inherentValue`), or it will kill them for
@@ -626,8 +625,6 @@ My worries:
   take out.
 - **Timing doublers and the AI.** Eosphorus, Hesperus, Persephone and Eileithyia make some boards worth far more than their stats.
   The AI needs to value them as kill targets, or they'll never die.
-- **Discounts fight Hubris.** Nothing here discounts offerings; the existing discount trinkets (Ares' Whetstone and
-  co.) still do. Worth deciding whether they stay once Hubris ships, or reduce Gold instead.
 - **Positional cards stay weak for enemies** until the AI learns placement (Audit §8). Zeus's deck avoids them.
 
 Answered (17 Dec):
@@ -654,5 +651,13 @@ Answered (17 Dec):
 8. **Does the enemy bank Gold too?** Yes, both sides bank.
 9. **The Gold dial reads "15/5"** once Gold is banked (current / per turn), which players may read as a bug. Left
    as it is for now. If it confuses playtesters: show only the current Gold, with the per-turn amount in its tooltip.
+
+Answered (18 Dec):
+
+1. **Discount trinkets stay as they are.** A discount loses no offerings: a ritual going from 2 to 1 is one you can cast
+   twice. A spam deck that falls short of the line lacks recurring offerings, which is the thing to add. One rule
+   instead: **a ritual is never entirely free.** Any one offering may drop to 0, but if every offering a ritual costs
+   would, the one it costs most of stays at 1 (built: `Ritual.GetCost`).
+2. **Acolytes go in the general pool** as fuel; a god's unique cards wait for its defeat (§8).
 
 Open: none.

@@ -359,10 +359,8 @@ public class HubrisHud : MonoBehaviour
         var types = new List<OfferingType>();
         foreach (OfferingType type in new[] { OfferingType.Blood, OfferingType.Bone, OfferingType.Crop, OfferingType.Scroll })
         {
-            if (!ritual.Costs.TryGetValue(type, out int value))
-                continue;
-            int reduction = ritual.Owner.RitualCostReductions.TryGetValue(type, out int r) ? r : 0;
-            for (int i = 0; i < Mathf.Max(0, value - reduction); i++)
+            int paid = ritual.GetCost(type, ritual.Owner);
+            for (int i = 0; i < paid; i++)
                 types.Add(type);
         }
         return types;

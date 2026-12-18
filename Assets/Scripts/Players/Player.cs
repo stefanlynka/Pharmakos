@@ -749,7 +749,7 @@ public class Player : ITarget
 
         foreach (KeyValuePair<OfferingType, int> cost in ritual.Costs)
         {
-            int offeringCost = Mathf.Max(0, cost.Value - RitualCostReductions[cost.Key]);
+            int offeringCost = ritual.GetCost(cost.Key, this);
             if (Offerings[cost.Key] < offeringCost) return false;
         }
 
@@ -761,7 +761,7 @@ public class Player : ITarget
 
         foreach (KeyValuePair<OfferingType, int> cost in ritual.Costs)
         {
-            int offeringCost = Mathf.Max(0, cost.Value - RitualCostReductions[cost.Key]);
+            int offeringCost = ritual.GetCost(cost.Key, this);
             if (Offerings[cost.Key] < offeringCost) return;
             Offerings[cost.Key] -= offeringCost;
         }
