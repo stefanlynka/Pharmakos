@@ -228,11 +228,23 @@ public class Talos : DraftFollower
 }
 
 // Hestia's companion (blessing B35).
-public class TheHearth : DraftFollower
+// Built (token for B35). Its count is a plain int on the card, so the AI's copies (MemberwiseClone) carry it.
+public class TheHearth : BuiltFollower
 {
+    /// <summary>Your turns it has seen start; each start of your turn adds one, then gains that much Crop (1, 2, 3...).</summary>
+    public int TurnsAlive;
+
     public TheHearth() : base("The Hearth", 0, FollowerType.Object, 0, 6,
         "Immobile\nStart of your turn: Gain 1 Crop for each turn this has stayed alive", "Corridor", IconType.Sundial,
         new[] { StaticEffect.Immobile }) { }
+
+    public override void DoStartOfMyTurnEffects()
+    {
+        base.DoStartOfMyTurnEffects();
+        if (!Alive) return;
+        TurnsAlive++;
+        Owner.GameState.ActionHandler.AddAction(new CreateOfferingAction(Owner, OfferingType.Crop, TurnsAlive, ID, Owner.ITargetID));
+    }
 }
 
 // Actaeon, turned into a stag by Artemis and torn apart by his own hounds (blessing B43).
@@ -243,7 +255,8 @@ public class ActaeonsStag : DraftFollower
 }
 
 // Aphrodite's companion (blessing B13).
-public class Eros : DraftFollower
+// Built (token for B13).
+public class Eros : BuiltFollower
 {
     public Eros() : base("Eros", 0, FollowerType.Divine, 1, 1, "Archer", "Icarus", IconType.Bow,
         new[] { StaticEffect.RangedAttacker }) { }
