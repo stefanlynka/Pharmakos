@@ -146,24 +146,31 @@ def cmd_finish(args):
             src = os.path.join(os.path.dirname(src), "raw", os.path.basename(src))
         final = os.path.join(ROOT, it["name"], "final.png")
         stamp = os.path.join(ROOT, it["name"], "final.from")
-        if os.path.exists(final) and open(stamp).read().strip() == p["pick"]:
+        if os.path.exists(final) and os.path.exists(stamp) and open(stamp).read().strip() == p["pick"]:
             done = True
         else:
             url = url or ha.preflight(args)
             d = json.load(open(os.path.splitext(src)[0] + ".json"))
-            job = {k: d[k] for k in ("kind", "t5", "clip_l", "guidance", "impasto", "size", "subject", "tags",
-                                     "static", "guard", "unet") if k in d}
-            job.update(init_kind=src, denoise=args.denoise, cache=None,
-                       steps=max(4, round(st["model"]["steps"] * args.denoise)))
-            made = ha.generate(url, st, job, "final", [d["seed"]], "hubris/%s" % it["name"], 1, args.dry_run)
-            if args.dry_run:
-                continue
-            if icon:
-                frame_icon(made[0], final)
+            if d.get("finished"):  # already full quality (a hand fix, like a painted-in eye): install as it is
+                shutil.copyfile(src, final)
+                open(stamp, "w").write(p["pick"])
+                done = True
+                job = None
             else:
-                shutil.copyfile(made[0], final)
-            open(stamp, "w").write(p["pick"])
-            done = True
+                job = {k: d[k] for k in ("kind", "t5", "clip_l", "guidance", "impasto", "size", "subject", "tags",
+                                         "static", "guard", "unet") if k in d}
+            if job is not None:
+                job.update(init_kind=src, denoise=args.denoise, cache=None,
+                           steps=max(4, round(st["model"]["steps"] * args.denoise)))
+                made = ha.generate(url, st, job, "final", [d["seed"]], "hubris/%s" % it["name"], 1, args.dry_run)
+                if args.dry_run:
+                    continue
+                if icon:
+                    frame_icon(made[0], final)
+                else:
+                    shutil.copyfile(made[0], final)
+                open(stamp, "w").write(p["pick"])
+                done = True
         if done and args.install and it.get("install"):
             # the game's lookup: cards and rituals by class name, trinket icons by class name minus "Trinket"
             stem = it["name"][:-len("Trinket")] if it["install"] == "Icons/Trinkets" and it["name"].endswith("Trinket") else it["name"]
