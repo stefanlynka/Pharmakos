@@ -85,7 +85,7 @@ header h1 { font-size:22px; margin:0; font-weight:normal; letter-spacing:.5px; }
 .nav button, .actions button { background:#2d251d; color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:6px 12px; font:inherit; cursor:pointer; }
 .nav button:hover, .actions button:hover { border-color:var(--gold); }
 main { flex:1; display:flex; min-height:0; }
-#grid { flex:1; display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; padding:14px; align-content:start; overflow:auto; }
+#grid { flex:1; display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; padding:14px; align-content:center; justify-content:center; overflow:auto; min-width:0; }
 .draft { position:relative; border:2px solid transparent; border-radius:6px; cursor:pointer; background:#000; }
 .draft img { width:100%; display:block; border-radius:4px; aspect-ratio:var(--ar, 2/3); object-fit:contain; }
 .draft .n { position:absolute; top:6px; left:8px; font-size:15px; color:#fff; text-shadow:0 0 4px #000, 0 0 2px #000; }
@@ -184,7 +184,6 @@ function render(reset) {
     if (rd && r.round === rd.round) b.className = "on"; b.onclick = () => { viewRound = r.round; sel = null; render(false); }; $("rounds").appendChild(b); });
   const g = $("grid"); g.innerHTML = "";
   g.style.setProperty("--ar", it.aspect || "2/3");
-  g.style.gridTemplateColumns = it.kind === "ritual" || it.kind === "icon" ? "repeat(4, 1fr)" : "repeat(4, 1fr)";
   if (!rd || !rd.files.length) { g.innerHTML = '<div class="empty">Drafts for this one are still being painted. This page refreshes by itself.</div>'; }
   else rd.files.forEach((f, i) => {
     const d = document.createElement("div"); d.className = "draft";
@@ -196,10 +195,27 @@ function render(reset) {
     d.ondblclick = () => { sel = i; zoom(); };
     g.appendChild(d);
   });
+  fit();
   $("list").innerHTML = "";
   S.items.forEach((x, i) => { const s = document.createElement("span"); s.className = (status(x) || "") + (i === idx ? " cur" : "");
     s.title = x.title || x.name; s.onclick = () => go(i); $("list").appendChild(s); });
 }
+// Size the drafts so every one is fully visible: try each column count and keep the one with
+// the biggest tiles that still fit the grid's width and height.
+function fit() {
+  const g = $("grid"), n = g.querySelectorAll(".draft").length;
+  if (!n) { g.style.gridTemplateColumns = ""; return; }
+  const [aw, ah] = (getComputedStyle(g).getPropertyValue("--ar") || "2/3").split("/").map(Number), ar = aw / ah;
+  const gap = 12, pad = 28, W = g.clientWidth - pad, H = g.clientHeight - pad;
+  let best = 0, bestCols = 4;
+  for (let cols = 1; cols <= n; cols++) {
+    const rows = Math.ceil(n / cols);
+    const w = Math.min((W - gap * (cols - 1)) / cols - 4, ((H - gap * (rows - 1)) / rows - 4) * ar);
+    if (w > best) { best = w; bestCols = cols; }
+  }
+  g.style.gridTemplateColumns = `repeat(${bestCols}, ${Math.max(40, Math.floor(best))}px)`;
+}
+window.addEventListener("resize", fit);
 function go(i) { idx = (i + S.items.length) % S.items.length; render(true); }
 function toast(t) { const e = $("toast"); e.textContent = t; e.style.display = "block"; clearTimeout(e._t); e._t = setTimeout(() => e.style.display = "none", 1600); }
 async function decide(body) {
