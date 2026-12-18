@@ -141,14 +141,14 @@ public class PyreOfPatroclus : DraftSpell
 public class SibylOfCumae : DraftFollower
 {
     public SibylOfCumae() : base("Sibyl of Cumae", 2, FollowerType.Mortal, 1, 4,
-        "When you discard a card, draw a card (twice a turn)", "OracleOfDelphi", IconType.Star) { }
+        "When you discard a card, draw a card (3 times a turn)", "OracleOfDelphi", IconType.Star) { }
 }
 
 // She unpicked her weaving every night to keep the suitors waiting. Her suitors are Peltasts.
 public class Penelope : DraftFollower
 {
     public Penelope() : base("Penelope", 2, FollowerType.Mortal, 1, 4,
-        "When you discard a card, summon a 1/1 Peltast (twice a turn)", "Reverie", IconType.Star, null,
+        "When you discard a card, summon a 1/1 Peltast (3 times a turn)", "Reverie", IconType.Star, null,
         () => new Peltast()) { }
 }
 
@@ -246,4 +246,50 @@ public class TheBoulder : DraftSpell
 {
     public TheBoulder() : base("The Boulder", 2,
         "Put this on top of your deck\nWhen you discard it, it goes on top of your deck too", "ThrowStone") { }
+}
+
+// ---- Third pass (§17, C35-C39): Crop and Bone made on triggers, and the Doomed token ----
+
+// Stefan's token: it enters (Crop) and dies at once (Bone), setting off enter and death effects without keeping a place.
+public class Doomed : DraftFollower
+{
+    public Doomed() : base("Doomed", 0, FollowerType.Mortal, 0, 0, "Dies as it enters", "Ataphoi", IconType.Skull) { }
+}
+
+// Killed, mourned, back every spring.
+public class Adonis : DraftFollower
+{
+    public Adonis() : base("Adonis", 2, FollowerType.Mortal, 1, 3,
+        "When another of your Followers dies on your turn, summon a 1/1 Peltast (3 times a turn)", "Podalirius",
+        IconType.Skull, null, () => new Peltast()) { }
+}
+
+// The Fate who cuts the thread.
+public class Atropos : DraftFollower
+{
+    public Atropos() : base("Atropos", 2, FollowerType.Divine, 1, 4,
+        "When you cast a spell, summon a Doomed (3 times a turn)", "Melpomene", IconType.Scroll, null,
+        () => new Doomed()) { }
+}
+
+// He sowed the dragon's teeth.
+public class Cadmus : DraftFollower
+{
+    public Cadmus() : base("Cadmus", 2, FollowerType.Mortal, 1, 4,
+        "When you lose life on your turn, summon a 1/1 Peltast (3 times a turn)", "Menelaus", IconType.Star, null,
+        () => new Peltast()) { }
+}
+
+// Doom itself, a son of Night.
+public class Moros : DraftFollower
+{
+    public Moros() : base("Moros", 2, FollowerType.Divine, 1, 4,
+        "When your opponent loses life on your turn, summon a Doomed (3 times a turn)", "Charon", IconType.Skull, null,
+        () => new Doomed()) { }
+}
+
+// The common grave of the war dead. Dragon Teeth's twin.
+public class Polyandrion : DraftSpell
+{
+    public Polyandrion() : base("Polyandrion", 1, "Summon 3 Doomed", "RiverStyx", () => new Doomed()) { }
 }

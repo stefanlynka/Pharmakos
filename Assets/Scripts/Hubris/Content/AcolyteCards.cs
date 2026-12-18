@@ -107,3 +107,10 @@ public class AcolyteOfHecate : DraftFollower
     public AcolyteOfHecate() : base("Acolyte of Hecate", 1, FollowerType.Mortal, 1, 1,
         "On Enter and On Death: Draw a card, then discard a card", "Circe", IconType.Horn) { }
 }
+
+// Third pass (§17, A18): Pan becomes a ritual god.
+public class AcolyteOfPan : DraftFollower
+{
+    public AcolyteOfPan() : base("Acolyte of Pan", 1, FollowerType.Mortal, 1, 1,
+        "On Enter and On Death: Add a Panic to your hand", "Maenad", IconType.Horn, null, () => new Panic()) { }
+}

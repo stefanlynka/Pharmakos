@@ -1,5 +1,5 @@
 // The god fight's rewards and the new trinkets from the Hubris design pass (Docs/Design/HubrisContent.md): favours
-// (§4, F1-F4), blessings (§5, B1-B46), anathemas (§6, T1-T17) and trinkets (§10, K1-K7). Drafts: text and borrowed
+// (§4, F1-F4), blessings (§5, B1-B46; §17, B47-B48), anathemas (§6, T1-T17) and trinkets (§10, K1-K7; §17, K10-K12). Drafts: text and borrowed
 // icons only, no effect yet (see DraftContent.cs). Each blessing borrows one icon per god, and every anathema the
 // Tunic of Nessus, so the groups read at a glance in the Library.
 
@@ -27,6 +27,7 @@ static class DraftIcons
     public const string Artemis = Trinkets + "TheGreatHunt";
     public const string Prometheus = Trinkets + "PandorasBox";
     public const string Hecate = Trinkets + "TwistingCorridors";
+    public const string Pan = Trinkets + "WingsOfIcarus";
 
     public const string Anathema = Trinkets + "TunicOfNessus";
 
@@ -40,6 +41,9 @@ static class DraftIcons
     public const string Crossroads = Trinkets + "GatesBeyond";
     public const string Kernos = Trinkets + "FuneralAmphora";
     public const string Spring = Trinkets + "VialOfAmbrosia";
+    public const string Lekythos = Trinkets + "RodOfAsclepius";
+    public const string Horn = Trinkets + "PeltastTrumpet";
+    public const string Knisa = Trinkets + "CreakingOpen";
 }
 
 // ---- Favours (F1-F4): one of the fed god's offerings, at random. Each stacks with itself ----
@@ -226,8 +230,8 @@ public class CharonsObolBlessing : DraftBlessing
 
 public class AsphodelBlessing : DraftBlessing
 {
-    public AsphodelBlessing() : base("B25", "Hades", "Asphodel",
-        "Followers you bring back from the dead have Sprint", DraftIcons.Hades) { }
+    public AsphodelBlessing() : base("B25", "Hades", "Asphodel Meadows",
+        "At the start of your turn, summon a Doomed", DraftIcons.Hades) { }
 }
 
 public class LordOfTheDeadBlessing : DraftBlessing
@@ -350,7 +354,7 @@ public class FennelStalkBlessing : DraftBlessing
 public class TorchbearerBlessing : DraftBlessing
 {
     public TorchbearerBlessing() : base("B45", "Hecate", "Torchbearer",
-        "When you discard a card, draw a card (twice a turn)", DraftIcons.Hecate) { }
+        "When you discard a card, draw a card (3 times a turn)", DraftIcons.Hecate) { }
 }
 
 public class KeysOfHadesBlessing : DraftBlessing
@@ -502,4 +506,38 @@ public class KernosTrinket : DraftNewTrinket
 public class CastalianSpringTrinket : DraftNewTrinket
 {
     public CastalianSpringTrinket() : base("K7", "Castalian Spring", "At the start of your turn, gain 3 life", DraftIcons.Spring) { }
+}
+
+// ---- Third pass (§17): Pan's blessings (B47-B48) and three trinkets (K10-K12) ----
+
+public class PanicInTheRanksBlessing : DraftBlessing
+{
+    public PanicInTheRanksBlessing() : base("B47", "Pan", "Panic in the Ranks",
+        "Your Pan ritual starts every fight already cast", DraftIcons.Pan) { }
+}
+
+public class EchoOfThePipesBlessing : DraftBlessing
+{
+    public EchoOfThePipesBlessing() : base("B48", "Pan", "Echo of the Pipes",
+        "Your On Attack effects happen one more time", DraftIcons.Pan) { }
+}
+
+// The oil flask left at graves. Peltast Trumpet's Bone twin; capped because a Doomed never fills the row.
+public class LekythosTrinket : DraftNewTrinket
+{
+    public LekythosTrinket() : base("K10", "Lekythos", "When you use a ritual, summon a Doomed (3 times a turn)",
+        DraftIcons.Lekythos) { }
+}
+
+// The cornucopia.
+public class AmaltheasHornTrinket : DraftNewTrinket
+{
+    public AmaltheasHornTrinket() : base("K11", "Amalthea's Horn", "At the start of your turn, summon a 1/1 Peltast",
+        DraftIcons.Horn) { }
+}
+
+// The savour of the burnt offering, the gods' share.
+public class KnisaTrinket : DraftNewTrinket
+{
+    public KnisaTrinket() : base("K12", "Knisa", "When you use a ritual, deal 1 damage to a random enemy", DraftIcons.Knisa) { }
 }

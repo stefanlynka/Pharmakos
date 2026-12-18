@@ -60,13 +60,14 @@ public class HecateMinor : DraftRitual
 // R11, Dark of the Moon.
 public class HecateMajor : DraftRitual
 {
-    public HecateMajor() : base("Hecate\nMajor", "When you discard a card, gain 1 Bone (4 times a turn)", bone: 3, scroll: 3) { }
+    public HecateMajor() : base("Hecate\nMajor", "When you discard a card, gain 1 Bone (3 times a turn)", bone: 3, scroll: 3) { }
 }
 
 // R12, Loose the Hounds.
 public class ArtemisMinor : DraftRitual
 {
-    public ArtemisMinor() : base("Artemis\nMinor", "Summon two 1/1 Hounds with Sprint", blood: 1, bone: 1, crop: 1) { }
+    public ArtemisMinor() : base("Artemis\nMinor", "Sacrifice a Follower, then summon a 1/1 Hound with Sprint in its place",
+        blood: 1, bone: 1, crop: 1) { }
 }
 
 // R13, Mistress of Beasts (Potnia Theron): a chain inside one turn, each Hound's kill making the next.
@@ -74,4 +75,16 @@ public class ArtemisMajor : DraftRitual
 {
     public ArtemisMajor() : base("Artemis\nMajor", "When one of your Beasts kills an enemy, summon a 1/1 Hound with Sprint",
         blood: 2, bone: 2, crop: 3) { }
+}
+
+// Third pass (§17, R14-R15): Pan, sharing Dionysus's offerings (Blood, Crop). Rival: Apollo (the music contest).
+public class PanMinor : DraftRitual
+{
+    public PanMinor() : base("Pan\nMinor", "Add a Panic to your hand", blood: 1, crop: 1) { }
+}
+
+// Panic Fear (panikon deima): the attack deck's engine.
+public class PanMajor : DraftRitual
+{
+    public PanMajor() : base("Pan\nMajor", "At the start of your turn, add two Panics to your hand", blood: 3, crop: 3) { }
 }
