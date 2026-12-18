@@ -29,7 +29,7 @@
    "name": "AcolyteOfAphrodite",
    "title": "Acolyte of Aphrodite",
    "text": "Mortal \u00b7 1/1\nOn Enter and On Death: Your opponent loses 2 life",
-   "current": "Assets/Resources/Images/Cards/Paris.png",
+   "current": "Assets/Resources/Images/Cards/Paris.jpg",
    "subject": "a young hooded acolyte in rose pink robes, the face half hidden in the shadow of the hood, holding a red rose in both hands before an altar flame, dark background, dark scene",
    "tags": "acolyte, hooded, temple servant, red rose"
   },
@@ -45,7 +45,7 @@
    "name": "AcolyteOfApollo",
    "title": "Acolyte of Apollo",
    "text": "Mortal \u00b7 1/1\nOn Enter and On Death: Next turn, draw a card and gain 1 Gold",
-   "current": "Assets/Resources/Images/Cards/Cassandra.png",
+   "current": "Assets/Resources/Images/Cards/Cassandra.jpg",
    "subject": "a young hooded acolyte in golden yellow robes, the face half hidden in the shadow of the hood, holding a small lyre in both hands before an altar flame, dark background, dark scene",
    "tags": "acolyte, hooded, temple servant, small lyre"
   },
@@ -69,7 +69,7 @@
    "name": "AcolyteOfDionysus",
    "title": "Acolyte of Dionysus",
    "text": "Mortal \u00b7 1/1\nOn Enter and On Death: Summon a Satyr",
-   "current": "Assets/Resources/Images/Cards/Maenad.png",
+   "current": "Assets/Resources/Images/Cards/Maenad.jpg",
    "subject": "a young hooded acolyte in deep purple robes, the face half hidden in the shadow of the hood, holding a cup of wine wreathed in ivy in both hands before an altar flame, dark background, dark scene",
    "tags": "acolyte, hooded, temple servant, cup of wine wreathed in ivy"
   },
@@ -101,7 +101,7 @@
    "name": "AcolyteOfHestia",
    "title": "Acolyte of Hestia",
    "text": "Mortal \u00b7 1/1\nOn Enter and On Death: Summon a 1/1 Peltast",
-   "current": "Assets/Resources/Images/Cards/Hector.png",
+   "current": "Assets/Resources/Images/Cards/Hector.jpg",
    "subject": "a young hooded acolyte in warm amber robes, the face half hidden in the shadow of the hood, holding a small bowl of fire in both hands before an altar flame, dark background, dark scene",
    "tags": "acolyte, hooded, temple servant, small bowl of fire"
   },
@@ -117,7 +117,7 @@
    "name": "AcolyteOfPoseidon",
    "title": "Acolyte of Poseidon",
    "text": "Mortal \u00b7 1/1\nOn Enter and On Death: Add a free Drown to your hand",
-   "current": "Assets/Resources/Images/Cards/Nereid.png",
+   "current": "Assets/Resources/Images/Cards/Nereid.jpg",
    "subject": "a young hooded acolyte in sea green robes, the face half hidden in the shadow of the hood, holding a small trident in both hands before an altar flame, dark background, dark scene",
    "tags": "acolyte, hooded, temple servant, small trident"
   },
@@ -149,7 +149,7 @@
    "name": "AcolyteOfPan",
    "title": "Acolyte of Pan",
    "text": "Mortal \u00b7 1/1\nOn Enter and On Death: Add a Panic to your hand",
-   "current": "Assets/Resources/Images/Cards/Maenad.png",
+   "current": "Assets/Resources/Images/Cards/Maenad.jpg",
    "subject": "a young hooded acolyte in earthy brown robes, the face half hidden in the shadow of the hood, holding a set of reed pan pipes in both hands before an altar flame, dark background, dark scene",
    "tags": "acolyte, hooded, temple servant, set of reed pan pipes"
   }

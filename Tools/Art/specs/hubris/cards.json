@@ -109,7 +109,7 @@
    "name": "Korybant",
    "title": "Korybant",
    "text": "Mortal \u00b7 2/3\nWhenever you lose life on your turn, this gains +1 Attack",
-   "current": "Assets/Resources/Images/Cards/Sarpedon.png",
+   "current": "Assets/Resources/Images/Cards/Sarpedon.jpg",
    "subject": "a frenzied armed dancer in a crested helmet, beating his spear against his shield, blood on his arms, wild motion, firelight, dark background, dark scene",
    "tags": "frenzied dancer, shield, spear"
   },
@@ -165,7 +165,7 @@
    "name": "ApollosPlague",
    "title": "Apollo's Plague",
    "text": "Spell\nDeal 1 damage to all Followers. Repeat while any Follower died",
-   "current": "Assets/Resources/Images/Cards/CreateFilth.png",
+   "current": "Assets/Resources/Images/Cards/CreateFilth.jpg",
    "subject": "a rain of glowing arrows falling from the night sky on a sleeping city, a sickly golden light, bodies in the streets, dark scene",
    "tags": "plague, arrows, city"
   },
@@ -189,7 +189,7 @@
    "name": "Penelope",
    "title": "Penelope",
    "text": "Mortal \u00b7 1/4\nWhen you discard a card, summon a 1/1 Peltast (3 times a turn)",
-   "current": "Assets/Resources/Images/Cards/Reverie.png",
+   "current": "Assets/Resources/Images/Cards/Reverie.jpg",
    "subject": "a patient queen at a loom at night, unpicking the threads of a shroud by candlelight, dark background, dark scene",
    "tags": "queen, loom, weaving"
   },
@@ -221,7 +221,7 @@
    "name": "Pithos",
    "title": "Pithos",
    "text": "Object \u00b7 0/4\nImmobile\nEnd of your turn: Store your unspent offerings, evenly, up to 8\nOn Death: Whoever's turn it is gains them",
-   "current": "Assets/Resources/Images/Cards/TrojanHorse.png",
+   "current": "Assets/Resources/Images/Cards/TrojanHorse.jpg",
    "subject": "a huge clay storage jar sealed with a lid and painted with a black band of figures, grain and bones heaped around its foot, dark background, dark scene",
    "tags": "storage jar, pithos"
   },
@@ -229,7 +229,7 @@
    "name": "Hound",
    "title": "Hound",
    "text": "Beast \u00b7 1/1\nSprint",
-   "current": "Assets/Resources/Images/Cards/Boar.png",
+   "current": "Assets/Resources/Images/Cards/Boar.jpg",
    "subject": "a lean black hunting hound running at full speed, teeth bared, a dark forest, dark scene",
    "tags": "hound, hunting dog"
   },
@@ -245,7 +245,7 @@
    "name": "Deimos",
    "title": "Deimos",
    "text": "Divine \u00b7 2/1\nSprint\nOn Death: Your opponent loses 2 life",
-   "current": "Assets/Resources/Images/Cards/Erinyes.png",
+   "current": "Assets/Resources/Images/Cards/Erinyes.jpg",
    "subject": "the young god of dread, gaunt, with hollow shadowed eyes and a dark cloak, a grim terrible stare, cold blue light, dark background, dark scene",
    "tags": "god of dread, cloak"
   },
@@ -253,7 +253,7 @@
    "name": "Talos",
    "title": "Talos",
    "text": "Object \u00b7 2/6\nTaunt\nWhen you cast a spell on Talos, it gains +2 Attack",
-   "current": "Assets/Resources/Images/Cards/Cyclops.png",
+   "current": "Assets/Resources/Images/Cards/Cyclops.jpg",
    "subject": "a giant man of bronze striding along a rocky shore, his metal body gleaming, a single vein of glowing molten ichor at his ankle, a sunset sea",
    "tags": "bronze giant, automaton"
   },
@@ -261,7 +261,7 @@
    "name": "TheHearth",
    "title": "The Hearth",
    "text": "Object \u00b7 0/6\nImmobile\nStart of your turn: Gain 1 Crop for each turn this has stayed alive",
-   "current": "Assets/Resources/Images/Cards/Corridor.png",
+   "current": "Assets/Resources/Images/Cards/Corridor.jpg",
    "subject": "a round stone hearth with a low steady fire, bread and a cup of wine laid beside it, a warm glow, dark background, dark scene",
    "tags": "hearth, fire"
   },
@@ -269,7 +269,7 @@
    "name": "ActaeonsStag",
    "title": "Actaeon's Stag",
    "text": "Beast \u00b7 0/4\nOn Death: Summon three 1/1 Hounds with Sprint",
-   "current": "Assets/Resources/Images/Cards/GoldenHind.png",
+   "current": "Assets/Resources/Images/Cards/GoldenHind.jpg",
    "subject": "a great stag with a man's anguished eyes, cornered and bleeding, hunting hounds leaping at it, a dark forest",
    "tags": "stag, hounds"
   },
@@ -293,7 +293,7 @@
    "name": "TheBoulder",
    "title": "The Boulder",
    "text": "Spell\nPut this on top of your deck\nWhen you discard it, it goes on top of your deck too",
-   "current": "Assets/Resources/Images/Cards/ThrowStone.png",
+   "current": "Assets/Resources/Images/Cards/ThrowStone.jpg",
    "subject": "a huge round boulder on a steep dark hillside, a man straining with his shoulder against it, a dark sky, dark scene",
    "tags": "boulder, sisyphus"
   },

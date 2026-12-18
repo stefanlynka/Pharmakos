@@ -25,6 +25,36 @@ import hecatomb_art as ha  # noqa: E402
 
 ROOT = os.path.join(ha.REPO, "Claude", "Art", "hubris")
 IMAGES = os.path.join(ha.REPO, "Assets", "Resources", "Images")
+FRAME = os.path.join(IMAGES, "Icons", "Rituals", "RitualFrame.png")
+DISC = (174.0, 174.0, 143.0)  # centre x, y and radius of the frame's marble disc
+
+
+def frame_icon(raw_path, out_path):
+    """Cut the object out of its white background (only the white touching the edges, so white parts of the object
+    stay) and set it on the marble disc of the icon frame, as the shipped icons are."""
+    from PIL import Image, ImageChops, ImageDraw, ImageFilter
+    raw = Image.open(raw_path).convert("RGB")
+    key = (255, 0, 255)
+    flood = raw.copy()
+    w, h = flood.size
+    for xy in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1), (w // 2, 0), (w // 2, h - 1), (0, h // 2), (w - 1, h // 2)):
+        if min(flood.getpixel(xy)) > 200:
+            ImageDraw.floodfill(flood, xy, key, thresh=40)
+    diff = ImageChops.difference(flood, Image.new("RGB", flood.size, key)).convert("L")
+    alpha = diff.point(lambda v: 0 if v < 8 else 255).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1))
+    obj = raw.convert("RGBA")
+    obj.putalpha(alpha)
+    box = alpha.getbbox() or (0, 0, w, h)
+    obj = obj.crop(box)
+    frame = Image.open(FRAME).convert("RGBA")
+    cx, cy, r = DISC
+    side = r * 1.5  # the object's longer side, as on the shipped icons
+    scale = side / max(obj.size)
+    obj = obj.resize((max(1, round(obj.width * scale)), max(1, round(obj.height * scale))), Image.LANCZOS)
+    frame.alpha_composite(obj, (round(cx - obj.width / 2), round(cy - obj.height / 2)))
+    frame.save(out_path)
+
+
 JOB_KEYS = ("kind", "subject", "tags", "static", "guard", "eyes", "guidance", "impasto", "size", "t5", "clip_l",
             "init", "denoise")
 
@@ -57,7 +87,7 @@ def register(spec):
     d = spec.get("defaults", {})
     for item in spec["items"]:
         rs = rounds_of(item, d)
-        entry = {"name": item["name"], "title": item.get("title", item["name"]), "group": spec.get("group", ""),
+        entry = {"name": item["name"], "title": item.get("title", item["name"]), "group": item.get("group", spec.get("group", "")),
                  "kind": item.get("kind", d.get("kind", "card")), "text": item.get("text", ""),
                  "current": item.get("current"), "install": item.get("install", d.get("install")),
                  "aspect": item.get("aspect", d.get("aspect")),
@@ -91,7 +121,14 @@ def cmd_draft(args):
                 n = r.get("count", args.count)
                 seeds = [r["round"] * 1000 + i for i in range(1, n + 1)]
                 print("== %s round %d" % (item["name"], r["round"]), flush=True)
-                ha.generate(url, st, job, item["name"] + "_draft", seeds, run, 1, args.dry_run)
+                icon = r.get("kind") == "icon"
+                made = ha.generate(url, st, job, item["name"] + "_draft", seeds, run + ("/raw" if icon else ""), 1,
+                                   args.dry_run)
+                for m in (made if icon and not args.dry_run else []):
+                    out = os.path.join(ROOT, item["name"], "r%d" % r["round"], os.path.basename(m))
+                    if not os.path.exists(out):
+                        frame_icon(m, out)
+                        shutil.copyfile(os.path.splitext(m)[0] + ".json", os.path.splitext(out)[0] + ".json")
 
 
 def cmd_finish(args):
@@ -104,6 +141,9 @@ def cmd_finish(args):
         if not p or p.get("status") != "locked" or not p.get("pick"):
             continue
         src = os.path.join(ha.REPO, p["pick"])
+        icon = it.get("kind") == "icon"
+        if icon:  # icons are picked framed; the repaint works on the raw painting and is framed again
+            src = os.path.join(os.path.dirname(src), "raw", os.path.basename(src))
         final = os.path.join(ROOT, it["name"], "final.png")
         stamp = os.path.join(ROOT, it["name"], "final.from")
         if os.path.exists(final) and open(stamp).read().strip() == p["pick"]:
@@ -118,11 +158,16 @@ def cmd_finish(args):
             made = ha.generate(url, st, job, "final", [d["seed"]], "hubris/%s" % it["name"], 1, args.dry_run)
             if args.dry_run:
                 continue
-            shutil.copyfile(made[0], final)
+            if icon:
+                frame_icon(made[0], final)
+            else:
+                shutil.copyfile(made[0], final)
             open(stamp, "w").write(p["pick"])
             done = True
         if done and args.install and it.get("install"):
-            dest = os.path.join(IMAGES, it["install"], it["name"] + ".png")
+            # the game's lookup: cards and rituals by class name, trinket icons by class name minus "Trinket"
+            stem = it["name"][:-len("Trinket")] if it["install"] == "Icons/Trinkets" and it["name"].endswith("Trinket") else it["name"]
+            dest = os.path.join(IMAGES, it["install"], stem + ".png")
             if not os.path.exists(dest) or open(dest, "rb").read() != open(final, "rb").read():
                 shutil.copyfile(final, dest)
                 print("installed %s" % os.path.relpath(dest, ha.REPO), flush=True)

@@ -13,7 +13,7 @@
    "name": "EagleOfZeus",
    "title": "Eagle of Zeus",
    "text": "Beast \u00b7 2/2\nArcher\nSprint",
-   "current": "Assets/Resources/Images/Cards/StymphalianBird.png",
+   "current": "Assets/Resources/Images/Cards/StymphalianBird.jpg",
    "subject": "a great golden eagle diving out of a storm with its wings swept back and talons reaching forward, a jagged bolt of lightning gripped in its claws, dark storm clouds lit by flashes of white light",
    "tags": "eagle, lightning, storm"
   },
@@ -37,7 +37,7 @@
    "name": "Brontes",
    "title": "Brontes",
    "text": "Monster \u00b7 3/5\nLow Vision\nEnd of your turn: add a Thunderbolt to your hand",
-   "current": "Assets/Resources/Images/Cards/Cyclops.png",
+   "current": "Assets/Resources/Images/Cards/Cyclops.jpg",
    "subject": "a hulking cyclops blacksmith with one single huge eye in the middle of his forehead, hammering a glowing thunderbolt on an anvil, sparks flying around him, the red glow of a forge in the dark",
    "tags": "cyclops, one eye, forge, anvil, thunderbolt"
   },
@@ -45,7 +45,7 @@
    "name": "Steropes",
    "title": "Steropes",
    "text": "Monster \u00b7 3/5\nLow Vision\nWhen you cast a spell: deal 1 damage to the enemy Follower with the most Attack",
-   "current": "Assets/Resources/Images/Cards/Cyclops.png",
+   "current": "Assets/Resources/Images/Cards/Cyclops.jpg",
    "subject": "a hulking cyclops with one single huge eye in the middle of his forehead, holding up a crackling bolt of lightning that lights his face with cold white light from below, dark background, dark scene",
    "tags": "cyclops, one eye, lightning"
   },
@@ -53,7 +53,7 @@
    "name": "WhiteBull",
    "title": "The White Bull",
    "text": "Beast \u00b7 4/4\nSprint\nOn Death: Summon an Eagle of Zeus",
-   "current": "Assets/Resources/Images/Cards/Minotaur.png",
+   "current": "Assets/Resources/Images/Cards/Minotaur.jpg",
    "subject": "a magnificent pure white bull with gilded horns charging through the surf of a deep blue sea, foam and spray flying around its legs, a garland of flowers around its neck",
    "tags": "white bull, sea, surf"
   },
@@ -61,7 +61,7 @@
    "name": "Thunderclap",
    "title": "Thunderclap",
    "text": "Spell\nDeal 2 Damage to each enemy Follower with 3+ Attack",
-   "current": "Assets/Resources/Images/Cards/Lightning.png",
+   "current": "Assets/Resources/Images/Cards/Lightning.jpg",
    "subject": "a deafening clap of thunder, a blinding fork of lightning splitting a black storm sky, a ring-shaped shockwave rippling outward through the clouds, tiny warriors below thrown off their feet",
    "tags": "thunder, lightning, storm, shockwave"
   },

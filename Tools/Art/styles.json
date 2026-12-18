@@ -1,30 +1,36 @@
 {
   "_about": "Locked Hecatomb art styles for hecatomb_art.py. Each kind is read from the shipped art's own ComfyUI metadata (Assets/Resources/Images/Rituals and Cards, ~/comfyui/ComfyUI/output/0_Archive_Pharmakos). Change a kind here and it changes for every job. {subject} is the job's description; {guard} and {eyes} are filled from the blocks below (empty when switched off).",
-
   "model": {
     "unet": "flux1-dev-Q5_K_S.gguf",
     "clip_l": "clip_l.safetensors",
     "t5": "t5-v1_1-xxl-encoder-Q5_K_S.gguf",
     "vae": "flux1DevVAE_safetensors.safetensors",
     "loras": [
-      {"name": "Flux/gopFLUX.safetensors", "model": 0.8, "clip": 0.8},
-      {"name": "Pharmakos/impasto_flux_1.safetensors", "model": "impasto", "clip": 0.5}
+      {
+        "name": "Flux/gopFLUX.safetensors",
+        "model": 0.8,
+        "clip": 0.8
+      },
+      {
+        "name": "Pharmakos/impasto_flux_1.safetensors",
+        "model": "impasto",
+        "clip": 0.5
+      }
     ],
     "sampler": "euler",
     "scheduler": "simple",
     "steps": 20
   },
-
   "style": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,",
-
   "guard": "every figure is fully clothed in long robes that cover the chest,",
-
   "eyes": "the eyes are hidden behind a horizontal band of {static} and black static,",
-
   "kinds": {
     "god": {
       "about": "Ritual art (Assets/Resources/Images/Rituals). A god or goddess whose eyes are hidden: --static <colour> for the usual band of static, or describe another cover (blindfold, hand, turned away) in the subject and pass --no-eyes.",
-      "size": [768, 768],
+      "size": [
+        768,
+        768
+      ],
       "guidance": 3.0,
       "impasto": 0.0,
       "guard": true,
@@ -34,7 +40,10 @@
     },
     "card": {
       "about": "Card art (Assets/Resources/Images/Cards). Target look = Stefan's favourites Ataphoi, FinalRites, Gnaw, Phantasma, Shade, TwistOfFate: dark, rough, not realistic, no AI gloss. Write the subject in their voice: ONE dark subject, few props, no lit scenery, ending 'dark background, dark scene'. Lit, detailed scenes (temples, forges, golden light) drift to glossy realism. For extra roughness use TwistOfFate's recipe: init black, impasto 0.5.",
-      "size": [512, 768],
+      "size": [
+        512,
+        768
+      ],
       "guidance": 1.8,
       "impasto": 0.2,
       "guard": true,
@@ -44,7 +53,10 @@
     },
     "event": {
       "about": "Event art (Assets/Resources/Images/Events, 1536x1024 in game). Generated at 768x512; --upscale 2 enlarges it (Lanczos, no second diffusion pass).",
-      "size": [768, 512],
+      "size": [
+        768,
+        512
+      ],
       "guidance": 1.8,
       "impasto": 0.0,
       "guard": true,
@@ -54,13 +66,29 @@
     },
     "particle": {
       "about": "Particle and brushstroke sprites (Assets/Resources/Images/Particles), 256x256 on white for cutting out.",
-      "size": [256, 256],
+      "size": [
+        256,
+        256
+      ],
       "guidance": 2.7,
       "impasto": 0.0,
       "guard": false,
       "eyes": false,
       "t5": "{subject} on a white background",
       "clip_l": "oil painting, impasto, white background, {tags}"
+    },
+    "icon": {
+      "about": "Trinket / blessing / anathema icons (Images/Icons, 349x349): one object painted on white, cut out and placed on the marble disc of Icons/Rituals/RitualFrame.png (board.py does the framing). Recipe read from the archived icon PNGs.",
+      "size": [
+        512,
+        512
+      ],
+      "guidance": 3.0,
+      "impasto": 0.0,
+      "guard": false,
+      "eyes": false,
+      "t5": "detailed digital art of {subject} on a white background, there are no shadows,",
+      "clip_l": "painting, detailed, digital art, oil painting, {tags}"
     }
   }
 }
