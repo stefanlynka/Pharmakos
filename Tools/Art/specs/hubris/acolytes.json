@@ -1,0 +1,157 @@
+{
+ "group": "Acolytes",
+ "about": "The 18 Acolytes (AcolyteCards.cs): one series look, same seeds, only robe colour and symbol change.",
+ "defaults": {
+  "kind": "card",
+  "install": "Cards",
+  "aspect": "2/3",
+  "impasto": 0.5,
+  "guidance": 1.8
+ },
+ "items": [
+  {
+   "name": "AcolyteOfZeus",
+   "title": "Acolyte of Zeus",
+   "text": "Mortal \u00b7 1/1\nOn Enter and On Death: Add a free Smite to your hand",
+   "current": "Assets/Resources/Images/Cards/Calchas.png",
+   "subject": "a young hooded acolyte in deep blue robes, the face half hidden in the shadow of the hood, holding a small crackling bolt of lightning in both hands before an altar flame, dark background, dark scene",
+   "tags": "acolyte, hooded, temple servant, small crackling bolt of lightning"
+  },
+  {
+   "name": "AcolyteOfHera",
+   "title": "Acolyte of Hera",
+   "text": "Mortal \u00b7 1/1\nOn Enter and On Death: Lose 2 life, then gain 2 life",
+   "current": "Assets/Resources/Images/Cards/Medea.png",
+   "subject": "a young hooded acolyte in white and gold robes, the face half hidden in the shadow of the hood, holding a peacock feather in both hands before an altar flame, dark background, dark scene",
+   "tags": "acolyte, hooded, temple servant, peacock feather"
+  },
+  {
+   "name": "AcolyteOfAphrodite",
+   "title": "Acolyte of Aphrodite",
+   "text": "Mortal \u00b7 1/1\nOn Enter and On Death: Your opponent loses 2 life",
+   "current": "Assets/Resources/Images/Cards/Paris.png",
+   "subject": "a young hooded acolyte in rose pink robes, the face half hidden in the shadow of the hood, holding a red rose in both hands before an altar flame, dark background, dark scene",
+   "tags": "acolyte, hooded, temple servant, red rose"
+  },
+  {
+   "name": "AcolyteOfAres",
+   "title": "Acolyte of Ares",
+   "text": "Mortal \u00b7 1/1\nOn Enter and On Death: Add a free Harpe of Perseus to your hand",
+   "current": "Assets/Resources/Images/Cards/Ekdromos.png",
+   "subject": "a young hooded acolyte in blood red robes, the face half hidden in the shadow of the hood, holding a bronze sword in both hands before an altar flame, dark background, dark scene",
+   "tags": "acolyte, hooded, temple servant, bronze sword"
+  },
+  {
+   "name": "AcolyteOfApollo",
+   "title": "Acolyte of Apollo",
+   "text": "Mortal \u00b7 1/1\nOn Enter and On Death: Next turn, draw a card and gain 1 Gold",
+   "current": "Assets/Resources/Images/Cards/Cassandra.png",
+   "subject": "a young hooded acolyte in golden yellow robes, the face half hidden in the shadow of the hood, holding a small lyre in both hands before an altar flame, dark background, dark scene",
+   "tags": "acolyte, hooded, temple servant, small lyre"
+  },
+  {
+   "name": "AcolyteOfAthena",
+   "title": "Acolyte of Athena",
+   "text": "Mortal \u00b7 1/1\nOn Enter and On Death: Add a free Shield of Ajax to your hand",
+   "current": "Assets/Resources/Images/Cards/Diomedes.png",
+   "subject": "a young hooded acolyte in grey robes, the face half hidden in the shadow of the hood, holding a small owl in both hands before an altar flame, dark background, dark scene",
+   "tags": "acolyte, hooded, temple servant, small owl"
+  },
+  {
+   "name": "AcolyteOfDemeter",
+   "title": "Acolyte of Demeter",
+   "text": "Mortal \u00b7 1/1\nOn Enter and On Death: Summon a Sheep",
+   "current": "Assets/Resources/Images/Cards/Podalirius.png",
+   "subject": "a young hooded acolyte in green robes, the face half hidden in the shadow of the hood, holding a sheaf of wheat in both hands before an altar flame, dark background, dark scene",
+   "tags": "acolyte, hooded, temple servant, sheaf of wheat"
+  },
+  {
+   "name": "AcolyteOfDionysus",
+   "title": "Acolyte of Dionysus",
+   "text": "Mortal \u00b7 1/1\nOn Enter and On Death: Summon a Satyr",
+   "current": "Assets/Resources/Images/Cards/Maenad.png",
+   "subject": "a young hooded acolyte in deep purple robes, the face half hidden in the shadow of the hood, holding a cup of wine wreathed in ivy in both hands before an altar flame, dark background, dark scene",
+   "tags": "acolyte, hooded, temple servant, cup of wine wreathed in ivy"
+  },
+  {
+   "name": "AcolyteOfHades",
+   "title": "Acolyte of Hades",
+   "text": "Mortal \u00b7 1/1\nOn Enter and On Death: Deal 1 damage to each other Follower with 1 health",
+   "current": "Assets/Resources/Images/Cards/Charon.png",
+   "subject": "a young hooded acolyte in black robes, the face half hidden in the shadow of the hood, holding a skull in both hands before an altar flame, dark background, dark scene",
+   "tags": "acolyte, hooded, temple servant, skull"
+  },
+  {
+   "name": "AcolyteOfHephaestus",
+   "title": "Acolyte of Hephaestus",
+   "text": "Mortal \u00b7 1/1\nOn Enter and On Death: Add a free Contraption to your hand",
+   "current": "Assets/Resources/Images/Cards/Menelaus.png",
+   "subject": "a young hooded acolyte in burnt orange robes, the face half hidden in the shadow of the hood, holding a smith's hammer glowing with heat in both hands before an altar flame, dark background, dark scene",
+   "tags": "acolyte, hooded, temple servant, smith's hammer glowing with heat"
+  },
+  {
+   "name": "AcolyteOfHermes",
+   "title": "Acolyte of Hermes",
+   "text": "Mortal \u00b7 1/1\nOn Enter and On Death: Add a Herald to your hand",
+   "current": "Assets/Resources/Images/Cards/Odysseus.png",
+   "subject": "a young hooded acolyte in sky blue robes, the face half hidden in the shadow of the hood, holding a small caduceus staff in both hands before an altar flame, dark background, dark scene",
+   "tags": "acolyte, hooded, temple servant, small caduceus staff"
+  },
+  {
+   "name": "AcolyteOfHestia",
+   "title": "Acolyte of Hestia",
+   "text": "Mortal \u00b7 1/1\nOn Enter and On Death: Summon a 1/1 Peltast",
+   "current": "Assets/Resources/Images/Cards/Hector.png",
+   "subject": "a young hooded acolyte in warm amber robes, the face half hidden in the shadow of the hood, holding a small bowl of fire in both hands before an altar flame, dark background, dark scene",
+   "tags": "acolyte, hooded, temple servant, small bowl of fire"
+  },
+  {
+   "name": "AcolyteOfTheMuse",
+   "title": "Acolyte of the Muse",
+   "text": "Mortal \u00b7 1/1\nOn Enter and On Death: Add a free Paean to your hand",
+   "current": "Assets/Resources/Images/Cards/Melpomene.png",
+   "subject": "a young hooded acolyte in ivory white robes, the face half hidden in the shadow of the hood, holding a rolled scroll in both hands before an altar flame, dark background, dark scene",
+   "tags": "acolyte, hooded, temple servant, rolled scroll"
+  },
+  {
+   "name": "AcolyteOfPoseidon",
+   "title": "Acolyte of Poseidon",
+   "text": "Mortal \u00b7 1/1\nOn Enter and On Death: Add a free Drown to your hand",
+   "current": "Assets/Resources/Images/Cards/Nereid.png",
+   "subject": "a young hooded acolyte in sea green robes, the face half hidden in the shadow of the hood, holding a small trident in both hands before an altar flame, dark background, dark scene",
+   "tags": "acolyte, hooded, temple servant, small trident"
+  },
+  {
+   "name": "AcolyteOfTheOldOnes",
+   "title": "Acolyte of the Old Ones",
+   "text": "Mortal \u00b7 1/1\nOn Enter and On Death: Summon a random 1 Gold Monster",
+   "current": "Assets/Resources/Images/Cards/Empusa.png",
+   "subject": "a young hooded acolyte in ragged grey green robes, the face half hidden in the shadow of the hood, holding a strange stone idol of a many-armed monster in both hands before an altar flame, dark background, dark scene",
+   "tags": "acolyte, hooded, temple servant, strange stone idol of a many-armed monster"
+  },
+  {
+   "name": "AcolyteOfArtemis",
+   "title": "Acolyte of Artemis",
+   "text": "Mortal \u00b7 1/1\nOn Enter and On Death: Summon a 1/1 Hound with Sprint",
+   "current": "Assets/Resources/Images/Cards/Toxotes.png",
+   "subject": "a young hooded acolyte in silver robes, the face half hidden in the shadow of the hood, holding a hunting bow in both hands before an altar flame, dark background, dark scene",
+   "tags": "acolyte, hooded, temple servant, hunting bow"
+  },
+  {
+   "name": "AcolyteOfHecate",
+   "title": "Acolyte of Hecate",
+   "text": "Mortal \u00b7 1/1\nOn Enter and On Death: Draw a card, then discard a card",
+   "current": "Assets/Resources/Images/Cards/Circe.png",
+   "subject": "a young hooded acolyte in black and silver robes, the face half hidden in the shadow of the hood, holding a burning torch and a key in both hands before an altar flame, dark background, dark scene",
+   "tags": "acolyte, hooded, temple servant, burning torch and a key"
+  },
+  {
+   "name": "AcolyteOfPan",
+   "title": "Acolyte of Pan",
+   "text": "Mortal \u00b7 1/1\nOn Enter and On Death: Add a Panic to your hand",
+   "current": "Assets/Resources/Images/Cards/Maenad.png",
+   "subject": "a young hooded acolyte in earthy brown robes, the face half hidden in the shadow of the hood, holding a set of reed pan pipes in both hands before an altar flame, dark background, dark scene",
+   "tags": "acolyte, hooded, temple servant, set of reed pan pipes"
+  }
+ ]
+}
