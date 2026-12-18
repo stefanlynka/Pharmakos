@@ -459,9 +459,10 @@ public class LibraryScreen : MonoBehaviour
 
     bool TrinketMatches(Trinket trinket)
     {
+        // Yours: the player's trinkets, not the enemies' and not Hubris's (which has its own option).
         int side = FilterIndex(TrinketSideFilter);
         bool enemy = LibrarySettings.Instance.IsEnemy(LibraryRecord.Kind.Trinket, trinket.GetType().Name);
-        if (side == 1 && enemy) return false;
+        if (side == 1 && (enemy || trinket is IHubrisContent)) return false;
         if (side == 2 && !enemy) return false;
         if (side == SideOptions.Count + 1 && !(trinket is IHubrisContent)) return false;
         return true;
