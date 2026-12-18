@@ -21,6 +21,7 @@ public static class LibraryRecord
     static HashSet<string>[] seen;
     static int suppressDepth;
     static Dictionary<Type, string> trinketByEffect;
+    static bool devRevealHidden;
 
     /// <summary>Raised when something is seen for the first time.</summary>
     public static event Action<Kind, string> Discovered;
@@ -31,13 +32,36 @@ public static class LibraryRecord
         seen = null;
         suppressDepth = 0;
         trinketByEffect = null;
+        devRevealHidden = false;
         Discovered = null;
     }
 
+    /// <summary>
+    /// Editor only: everything counts as seen (Library entries and enemy pages) while
+    /// <see cref="LibrarySettings.RevealAllInEditor"/> is on, unless <see cref="SetDevReveal"/> hid it for the session.
+    /// Always false in builds. The saved record underneath is unaffected.
+    /// </summary>
+    public static bool DevRevealAll
+    {
+        get
+        {
+#if UNITY_EDITOR
+            return !devRevealHidden && LibrarySettings.Instance.RevealAllInEditor;
+#else
+            return false;
+#endif
+        }
+    }
+
+    /// <summary>Dev: show (true) or hide (false) the editor's reveal-all for the rest of the session.</summary>
+    public static void SetDevReveal(bool shown) => devRevealHidden = !shown;
+
     public static bool IsSeen(Kind kind, string className)
     {
+        if (string.IsNullOrEmpty(className)) return false;
+        if (DevRevealAll) return true;
         EnsureLoaded();
-        return !string.IsNullOrEmpty(className) && seen[(int)kind].Contains(className);
+        return seen[(int)kind].Contains(className);
     }
 
     public static int SeenCount(Kind kind)

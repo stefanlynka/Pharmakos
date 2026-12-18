@@ -23,6 +23,13 @@ public class LibrarySettings : ScriptableObject
     public List<string> ExcludedTrinkets = new List<string>();
     public List<string> EnemyTrinkets = new List<string>();
 
+    [Header("Dev")]
+    [Tooltip("Editor only: every card, ritual and trinket in the Library and every enemy page in the compendium "
+        + "shows as discovered. The saved record is untouched and keeps counting what you really see. Builds "
+        + "(development and release) always use the real record. Ctrl+Shift+F10 hides it for the session to see the "
+        + "undiscovered look; Ctrl+Shift+F9 brings it back.")]
+    public bool RevealAllInEditor = true;
+
     static LibrarySettings instance;
 
     public static LibrarySettings Instance

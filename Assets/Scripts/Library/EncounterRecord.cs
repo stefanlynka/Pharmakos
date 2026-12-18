@@ -29,8 +29,10 @@ public static class EncounterRecord
 
     public static bool IsSeen(string deckName)
     {
+        if (string.IsNullOrEmpty(deckName)) return false;
+        if (LibraryRecord.DevRevealAll) return true;
         EnsureLoaded();
-        return !string.IsNullOrEmpty(deckName) && seen.Contains(deckName);
+        return seen.Contains(deckName);
     }
 
     public static void Note(DeckName deck)

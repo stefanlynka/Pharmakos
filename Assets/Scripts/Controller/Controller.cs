@@ -296,6 +296,8 @@ public class Controller : MonoBehaviour
     }
 
     // Ctrl+Shift+F9 / Ctrl+Shift+F10: mark every Library entry discovered / forget them all (refreshes an open Library).
+    // In the editor they also show / hide LibrarySettings.RevealAllInEditor for the session, so F10 shows the
+    // undiscovered look even while that setting is on.
     private void HandleLibraryDevHotkeys()
     {
         bool chord = (Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl))
@@ -306,6 +308,7 @@ public class Controller : MonoBehaviour
 
         LibraryRecord.SetAll(reveal);
         EncounterRecord.SetAll(reveal);
+        LibraryRecord.SetDevReveal(reveal);
         Debug.Log(reveal ? "Library: everything discovered." : "Library: discoveries cleared.");
         if (LibraryScreen.IsOpen) LibraryScreen.Instance.Refresh();
     }
