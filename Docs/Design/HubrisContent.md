@@ -652,9 +652,7 @@ Answered (17 Dec):
 6. **Acolyte of Hades:** hits both sides.
 7. **Eros (B13):** left as it is.
 8. **Does the enemy bank Gold too?** Yes, both sides bank.
+9. **The Gold dial reads "15/5"** once Gold is banked (current / per turn), which players may read as a bug. Left
+   as it is for now. If it confuses playtesters: show only the current Gold, with the per-turn amount in its tooltip.
 
-Open:
-
-1. **The Gold dial reads "15/5"** once Gold is banked (current / per turn). Players may read it as a bug. Show the
-   banked part apart (a second number or a gold rim), or show only the current Gold? [Show only the current Gold,
-   with the per-turn amount in its tooltip.]
+Open: none.
