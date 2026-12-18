@@ -40,6 +40,7 @@ turns today; section 10 has the rules of thumb every item below was checked agai
 14. [Loops and their brakes](#14-loops-and-their-brakes)
 15. [What to build next](#15-what-to-build-next)
 16. [Concerns and open questions](#16-concerns-and-open-questions)
+17. [Third pass: Crop and Bone triggers, Doomed, Panic, and the run list](#17-third-pass-18-dec-crop-and-bone-triggers-doomed-panic-and-the-run-list) (C35–C39, R12, R14–R15, K10–K12, B25, B47–B48, A18)
 
 ## 1. What this content is for
 
@@ -596,6 +597,8 @@ Rule 3: a "when X, gain Y" where Y pays for X needs a brake.
 
 ## 15. What to build next
 
+*Superseded by the run list in §17.9 (18 Dec), which adds this pass and a suggested first slice.*
+
 **Tier 1: one run with Hubris in it.**
 
 | What | Size | Status |
@@ -661,3 +664,176 @@ Answered (18 Dec):
 2. **Acolytes go in the general pool** as fuel; a god's unique cards wait for its defeat (§8).
 
 Open: none.
+
+## 17. Third pass (18 Dec): Crop and Bone triggers, Doomed, Panic, and the run list
+
+Stefan's brief: fill the gaps where nothing makes Crop or Bone on a trigger, add content that summons **Doomed** on a
+trigger, pitch a **Panic ritual**, and reach a full list of what a run with Hubris needs, cutting dead weight from the
+reward and shop pools. The direction is combo and synergy: the offering events are the building blocks, and the player
+explores what chains off them.
+
+One idea runs through it: **new pieces listen to an event the player already knows** (a ritual, a spell, a death, a
+life change, the start of the turn, a discard) **and answer with a body.** A Peltast is Crop now and a Bone later; a
+Doomed is both at once. Two tokens carry most of the new content, so the player learns two things, not twenty.
+
+### 17.1 What makes Crop and Bone on a trigger
+
+New pieces in bold. Bone also comes from every kill on your turn; this table is what makes bodies or deaths on its own.
+
+| When... | makes Crop (a body) | makes Bone (a death) |
+|---|---|---|
+| you use a ritual | Peltast Trumpet | **K10 Lekythos** |
+| you cast a spell | (Atropos's Doomed) | **C36 Atropos** |
+| a follower attacks | Agamemnon | kills; Ares Major |
+| a follower is damaged | Menelaus | |
+| one of yours dies | Trojan Horse, Corridor (their own death); **C35 Adonis** (any) | it is the death |
+| you lose life | **C37 Cadmus** | |
+| your opponent loses life | | **C38 Moros** |
+| the start of your turn | the Hearth (B35, Crop); **K11 Amalthea's Horn** | **B25 Asphodel Meadows** (rework) |
+| you discard | Penelope (C32) | Dark of the Moon (R11) |
+| a follower enters | | none, on purpose: a Doomed enters, so "enters → Doomed" would loop |
+
+### 17.2 Doomed (Stefan's token)
+
+| Token | Type | Gold | Atk/HP | Text |
+|---|---|---|---|---|
+| **Doomed** | Mortal | 0 | 0/0 | Dies as it enters |
+
+- **What one Doomed does:** it enters (1 Crop, and On Enter and "when a follower enters" effects) and dies (1 Bone on
+  your turn, and every death effect). It needs a free place in the row, but doesn't keep it.
+- **What it works with** (existing): Triptolemus and Thanatos (one more of each); Demeter Major (each Doomed is a life
+  and a card); Sphinx, Cassandra and the Oracle of Delphi when it enters beside them; Charon, Melpomene, Keres and
+  Erinyes when it dies beside them. Summons enter at the **right end of the row**, so who stands there is a choice.
+- **A trap worth knowing:** Hades Minor and Major copy the last follower that died. After a Doomed, that's a Doomed.
+- **Brakes:** every source that makes Doomed on a trigger has a per-turn cap; a full row stops it; Doomed made on the
+  enemy's turn make them the Bone, so every source fires on your turn.
+- **It has to read.** A 0/0 that vanishes looks like a bug. It needs its own short death: a shade that crumbles into a
+  Bone mote. Done well, a turn of Doomed is one of the run's best clips.
+
+Sources:
+
+| ID | Name | Kind | Text | Job |
+|---|---|---|---|---|
+| K10 | **Lekythos** *(the oil flask left at graves)* | Trinket | When you use a ritual, summon a Doomed (the first 3 each turn) | Peltast Trumpet's Bone twin, for the ritual deck. Capped because a Doomed doesn't fill the row (below) |
+| C36 | **Atropos** *(the Fate who cuts the thread)* | Divine, 2 Gold, 1/4 | When you cast a spell, summon a Doomed (the first 3 each turn) | Scroll into Crop and Bone |
+| C38 | **Moros** *(Doom itself, son of Night)* | Divine, 2 Gold, 1/4 | When your opponent loses life on your turn, summon a Doomed (the first 3 each turn) | Blood into Bone, a crossing nothing made before. Attacks, Hera Major, Acolyte of Aphrodite |
+| C39 | **Polyandrion** *(the common grave of the war dead)* | Spell, 1 Gold | Summon 3 Doomed | Dragon Teeth's twin: three Crop, three Bone, three deaths |
+| B25 | Hades: **Asphodel Meadows** *(replaces Asphodel, "revived followers have Sprint")* | Blessing | At the start of your turn, summon a Doomed | Steady Bone from turn one; Eosphorus makes two |
+
+### 17.3 Crop pieces
+
+| ID | Name | Kind | Text | Job |
+|---|---|---|---|---|
+| C35 | **Adonis** *(killed, mourned, back every spring)* | Mortal, 2 Gold, 1/3 | When another of your followers dies on your turn, summon a 1/1 Peltast (the first 3 each turn) | Bone into Crop as a body. Each Doomed leaves a Peltast behind |
+| C37 | **Cadmus** *(sowed the dragon's teeth)* | Mortal, 2 Gold, 1/4 | When you lose life on your turn, summon a 1/1 Peltast (the first 3 each turn) | Blood into Crop: the life-cost cards make bodies. A second way out of Blood |
+| K11 | **Amalthea's Horn** *(the cornucopia)* | Trinket | At the start of your turn, summon a 1/1 Peltast | Steady Crop and a body to spend; Eosphorus makes two |
+
+### 17.4 The third recurring sacrifice: Artemis Minor, reworked
+
+Stefan has Hephaestus's and Dionysus's rituals and wants one more. Artemis has the myth for it: at Aulis Agamemnon
+sacrificed Iphigenia to her, and in the oldest version she put a deer on the altar in the girl's place.
+
+| ID | Ritual | Cost | Text | Job |
+|---|---|---|---|---|
+| R12 | **Artemis Minor: The Hind at Aulis** *(replaces Loose the Hounds)* | Bl1 Bo1 Cr1 | Sacrifice a follower, then summon a 1/1 Hound (Beast, Sprint) in its place | A sacrifice outlet you can use every turn: Bone, death and sacrifice payoffs (Poseidon Major, Medea's Potion, Tunic of Nessus, the Endless Krater), and a body back in the same place (Crop, an attack now). Hounds feed Mistress of Beasts (R13). Cheap enough for the ritual deck |
+
+### 17.5 Panic: Pan's rituals
+
+Pan as a ritual god, sharing Dionysus's offerings (Blood and Crop): he's in Dionysus's train, as the Muse shares
+Hermes's Scroll. Each Panic is a 0-Gold spell (Scroll) that makes an attack (On Attack effects, kills, face Blood), so
+Pan feeds the attack deck and the spell deck at once.
+
+| ID | Ritual | Cost | Text | Job |
+|---|---|---|---|---|
+| R14 | **Pan Minor: The Syrinx** | Bl1 Cr1 | Add a Panic to your hand | Cheap and repeatable: a ritual trigger and a spell together |
+| R15 | **Pan Major: Panic Fear** *(panikon deima)* | Bl3 Cr3 | Lasting: at the start of your turn, add two Panics to your hand | The attack deck's engine. Eosphorus makes it four |
+
+- **Rival: Apollo.** Pan challenged him at music and lost; Midas disagreed with the verdict and got ass's ears.
+- **Blessings:** B47 **Panic in the Ranks** (Standing rite: your Pan ritual starts every fight already cast) and B48
+  **Echo of the Pipes** (Rule: your On Attack effects happen one more time; Agamemnon, Sarpedon, the Golden Hind,
+  Odysseus and Pan become two each, the same family as Eosphorus).
+- **Acolyte:** A18 **Acolyte of Pan**: On Enter and On Death: add a Panic to your hand.
+- **Lighter option:** only R14, or R15 as Dionysus Major if the Bacchanal (R5) moves to another god.
+- **Pan the card:** if R15 ships, keep his current text; the W5 rework would repeat what R15 does.
+
+### 17.6 Ritual triggers
+
+The ritual deck (cheap rituals, discount trinkets, ritual triggers) has Peltast Trumpet, Golden Fleece Tuft, Lyre of
+Apollo, Vial of Ambrosia and Kernos (K5). Two more, so it can lean on Bone and Blood too:
+
+| ID | Trinket | Text |
+|---|---|---|
+| K10 | Lekythos | (above) When you use a ritual, summon a Doomed (the first 3 each turn) |
+| K12 | **Knisa** *(the savour of the burnt offering, the gods' share)* | When you use a ritual, deal 1 damage to a random enemy |
+
+### 17.7 Loops and brakes for this pass
+
+| Loop | Brake |
+|---|---|
+| Lekythos + Hestia Minor with a Sickle (costs 1; each Doomed makes 1 Crop) | Lekythos's cap of 3. Without it this runs forever: a Doomed never fills the row |
+| Lekythos + Triptolemus + any 2-Crop ritual | The same cap |
+| Moros + Erinyes (opponent loses life → Doomed dies → Erinyes hits → ...) | Moros's cap of 3 |
+| Adonis + Doomed sources (death → Peltast) | Adonis's cap of 3; Peltasts fill the row |
+| Peltast Trumpet + Triptolemus + Hestia Minor | The row (8), as before |
+
+### 17.8 Pool cuts
+
+Not a judgement of strength. A card leaves the **player's** pools (rewards and shop) when it makes nothing beyond the
+baseline, sets off nothing, is set off by nothing, and isn't cheap fuel. These stay in enemy decks and in the Library as
+enemy cards, as Phalangite did.
+
+| Card | Why |
+|---|---|
+| Cyclops | a 3/4 with a drawback |
+| Hector | a big wall: better in an enemy's hands |
+| Nemean Lion | the same |
+| Minotaur | heals itself; touches nothing else |
+| Hydra | heals and grows itself; touches nothing else |
+| Rat | shrinks what it hits; filler defence |
+| Nereid | reacts to spells, but only to grow its own health |
+| Podalirius | moves health between followers; no link to an offering |
+
+Kept, though they look weak: **Reverie, Stygian Pact, Lasting Gift, Price of Renewal** are the healing half of the
+life-cost plan (spend life now, heal it back under the cap). **Wild Mares, Ekdromos, Toxotes**: cheap bodies are fuel.
+Every enemy keeps at least four rewards after the cuts.
+
+Homes for the new cards (rewards, and so the shop): Atropos in Delphi's, Moros and Polyandrion in Troy's, Adonis in the
+Bacchanalia's, Cadmus in the Labyrinth's. Lekythos, Amalthea's Horn and Knisa join the trinket pool. Acolytes go in the
+general pool (§16).
+
+### 17.9 The run list
+
+Everything a run with Hubris needs. **Bold** is new in this pass; the rest are earlier pitches or approved items.
+
+**Systems**
+
+1. The reward after a god fight: relents, favour, blessing pick, anathema pick (§3).
+2. Favours F1–F4.
+3. Blessings: two or three for every god a player can feed, which is every god with a ritual in the temples (15) plus
+   any new god that ships (Pan, Artemis, Prometheus, Hecate).
+4. Anathemas: six to start (T1, T3, T4, T8, T9, T10).
+5. A beaten god's unique cards join the shop (Zeus's pool, §3).
+6. The AI values multipliers, timing doublers, Acolytes and the Pithos as kill targets.
+7. Run-save fields for any new run state (additive, no version bump).
+
+**Content**
+
+| Kind | Items |
+|---|---|
+| Tokens | **Doomed**; Hound; Herald, Peltast, Satyr and Sheep already exist |
+| Multipliers and timing | C10–C12; C30, C31, C33, C34 |
+| Life as a cost | C1–C6, C8, C29 (C7 from his event) |
+| Pop-off | C13–C17; **C39 Polyandrion** |
+| Crop and Bone engines | **C35 Adonis, C36 Atropos, C37 Cadmus, C38 Moros** |
+| Discard | C23, C32 |
+| Holding and banking | C24–C26, C27 |
+| Acolytes | A1–A17 for the gods that ship; **A18 Pan** |
+| Rituals | R1–R6, R9–R11, **R12 (reworked)**, R13, **R14, R15** |
+| Trinkets | K1–K3, K5, K7; **K10 Lekythos, K11 Amalthea's Horn, K12 Knisa** |
+| Blessings | B1–B46 with **B25 reworked**; **B47, B48** |
+| Reworks and cuts | W5 (Scylla, Echidna); **§17.8** |
+
+**Suggested order: one playable slice first.** Systems 1–5; blessings for the five starter gods; Doomed with Lekythos,
+Atropos and Polyandrion; the three multipliers; the starter gods' Acolytes (A1, A3, A9, A11, A12); Pan Minor; the cuts.
+That's a run where Crop, Bone, Blood and Scroll can each build toward a Hecatomb. The
+rest follows by god.
