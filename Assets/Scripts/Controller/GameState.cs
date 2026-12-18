@@ -42,6 +42,8 @@ public class GameState
 
     public Follower LastFollowerThatDied = null;
     public int FollowerDeathsThisTurn = 0;
+    /// <summary>Counts turns (both players') this fight; per-turn caps ("3 times a turn") compare against it.</summary>
+    public int TurnIndex = 0;
     public bool IsSimulated = false;
 
     public CustomRandom RNG;
@@ -103,6 +105,7 @@ public class GameState
         //int newResult = RNG.Next(0, 2);
 
         FollowerDeathsThisTurn = original.FollowerDeathsThisTurn;
+        TurnIndex = original.TurnIndex;
         LastFollowerThatDied = original.LastFollowerThatDied;
     }
 
@@ -189,6 +192,7 @@ public class GameState
         RNG.SetSeed(original.RNG.CurrentSeed); // = new CustomRandom(original.RNG);
 
         FollowerDeathsThisTurn = original.FollowerDeathsThisTurn;
+        TurnIndex = original.TurnIndex;
         LastFollowerThatDied = original.LastFollowerThatDied;
     }
 
@@ -214,6 +218,7 @@ public class GameState
         CardDiscarded = null;
         // Reset other fields as needed
         FollowerDeathsThisTurn = 0;
+        TurnIndex = 0;
         CurrentTeamID = 0;
         HighestTargetID = 0;
         IsSimulated = false;

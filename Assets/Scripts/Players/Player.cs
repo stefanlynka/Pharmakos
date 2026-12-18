@@ -497,6 +497,7 @@ public class Player : ITarget
         SummoningSicknessCleared = true;
 
         GameState.FollowerDeathsThisTurn = 0;
+        GameState.TurnIndex++;
     }
 
     private void DoEndOfTurnPlayerActions()
@@ -706,7 +707,8 @@ public class Player : ITarget
         // Trigger Offerings
         if (createCrop)
         {
-            GameAction newAction = new CreateOfferingAction(GameState.CurrentPlayer, OfferingType.Crop, 1, follower.ID, GameState.CurrentPlayer.ITargetID);
+            int crop = 1 + OfferingBonus.Extra(GameState.CurrentPlayer, OfferingType.Crop);
+            GameAction newAction = new CreateOfferingAction(GameState.CurrentPlayer, OfferingType.Crop, crop, follower.ID, GameState.CurrentPlayer.ITargetID);
             GameState.ActionHandler.AddAction(newAction);
             //if (createCrop) GameState.CurrentPlayer.ChangeOffering(OfferingType.Crop, 1);
         }
@@ -819,7 +821,8 @@ public class Player : ITarget
         {
             // The fight ends on a killing blow, so don't fly blood tokens out of the dying player.
             bool animateBlood = value > 0 || Health > 0;
-            GameAction newAction = new CreateOfferingAction(GameState.CurrentPlayer, OfferingType.Blood, Mathf.Abs(value), ITargetID, GameState.CurrentPlayer.ITargetID, animateBlood);
+            int blood = Mathf.Abs(value) + OfferingBonus.Extra(GameState.CurrentPlayer, OfferingType.Blood);
+            GameAction newAction = new CreateOfferingAction(GameState.CurrentPlayer, OfferingType.Blood, blood, ITargetID, GameState.CurrentPlayer.ITargetID, animateBlood);
             GameState.ActionHandler.AddAction(newAction);
         }
 

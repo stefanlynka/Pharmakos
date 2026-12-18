@@ -77,6 +77,97 @@ public abstract class DraftFollower : Follower, IDraftContent, IPlaceholderArt, 
     }
 }
 
+/// <summary>
+/// A built Hubris follower: real behaviour, its painting still borrowed. Each card adds its effects in
+/// <see cref="Follower.SetupInnateEffects"/> after calling base. Not a draft, so the Library treats it as Hubris content
+/// without the draft note; nothing puts it into a run until a pool lists it.
+/// </summary>
+public abstract class BuiltFollower : Follower, IHubrisContent, IPlaceholderArt, IReferencesCards
+{
+    readonly StaticEffect[] keywords;
+    readonly System.Func<Card>[] references;
+
+    public string PlaceholderArt { get; }
+
+    protected BuiltFollower(string name, int gold, FollowerType type, int attack, int health, string text, string art,
+        IconType icon = IconType.None, StaticEffect[] keywords = null, params System.Func<Card>[] references) : base()
+    {
+        Costs = HubrisContent.GoldCost(gold);
+        OverrideName = name;
+        Type = type;
+        SetBaseStats(attack, health);
+        Text = text;
+        Icon = icon;
+        PlaceholderArt = art;
+        this.keywords = keywords;
+        this.references = references;
+        SetupInnateEffects();
+    }
+
+    public override void SetupInnateEffects()
+    {
+        base.SetupInnateEffects();
+        if (keywords == null) return;
+        foreach (StaticEffect keyword in keywords)
+            InnateEffects.Add(new StaticEffectDef(EffectTarget.Self, keyword));
+    }
+
+    public void AddReferencedCards(List<Card> cards)
+    {
+        if (references == null) return;
+        foreach (System.Func<Card> make in references) cards.Add(make());
+    }
+}
+
+/// <summary>A built Hubris spell (see <see cref="BuiltFollower"/>). Override <see cref="Spell.Play"/> and call base first.</summary>
+public abstract class BuiltSpell : Spell, IHubrisContent, IPlaceholderArt, IReferencesCards
+{
+    readonly System.Func<Card>[] references;
+
+    public string PlaceholderArt { get; }
+
+    protected BuiltSpell(string name, int gold, string text, string art, params System.Func<Card>[] references)
+    {
+        Costs = HubrisContent.GoldCost(gold);
+        OverrideName = name;
+        Text = text;
+        PlaceholderArt = art;
+        HasTargets = false;
+        this.references = references;
+    }
+
+    public void AddReferencedCards(List<Card> cards)
+    {
+        if (references == null) return;
+        foreach (System.Func<Card> make in references) cards.Add(make());
+    }
+}
+
+/// <summary>
+/// "3 times a turn": a counter that starts over each turn (<see cref="GameState.TurnIndex"/>). A plain struct, so an
+/// effect's MemberwiseClone copy carries it into the AI's state copies.
+/// </summary>
+public struct PerTurnCap
+{
+    public const int Times = 3;
+
+    int turn;
+    int used;
+
+    /// <summary>True (and counts it) if this turn still has a use left.</summary>
+    public bool TryUse(GameState gameState, int times = Times)
+    {
+        if (turn != gameState.TurnIndex)
+        {
+            turn = gameState.TurnIndex;
+            used = 0;
+        }
+        if (used >= times) return false;
+        used++;
+        return true;
+    }
+}
+
 /// <summary>A spell with its cost and text, and no effect.</summary>
 public abstract class DraftSpell : Spell, IDraftContent, IPlaceholderArt, IReferencesCards
 {

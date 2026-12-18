@@ -28,23 +28,29 @@ public class Persephone : DraftFollower
         "Your On Death effects happen one more time", "Phantasma", IconType.Skull) { }
 }
 
-// ---- Multipliers (C10-C12) ----
+// ---- Multipliers (C10-C12): built. OfferingBonus.Extra counts them live from the row ----
 
-public class Triptolemus : DraftFollower
+public class Triptolemus : BuiltFollower, IOneMoreOffering
 {
+    public OfferingType OneMoreOf => OfferingType.Crop;
+
     public Triptolemus() : base("Triptolemus", 2, FollowerType.Mortal, 1, 3,
         "Followers that enter a row on your turn make one more Crop", "Chariot", IconType.Star) { }
 }
 
 // Renamed from Orpheus, who is the player.
-public class Thamyris : DraftFollower
+public class Thamyris : BuiltFollower, IOneMoreOffering
 {
+    public OfferingType OneMoreOf => OfferingType.Scroll;
+
     public Thamyris() : base("Thamyris", 2, FollowerType.Mortal, 1, 3,
         "Your spells make one more Scroll", "Patroclus", IconType.Star) { }
 }
 
-public class Thanatos : DraftFollower
+public class Thanatos : BuiltFollower, IOneMoreOffering
 {
+    public OfferingType OneMoreOf => OfferingType.Bone;
+
     public Thanatos() : base("Thanatos", 2, FollowerType.Divine, 1, 3,
         "Followers that die on your turn make one more Bone", "Keres", IconType.Star) { }
 }
@@ -246,10 +252,42 @@ public class TheBoulder : DraftSpell
 
 // ---- Third pass (§17, C35-C39): Crop and Bone made on triggers, and the Doomed token ----
 
-// Stefan's token: it enters (Crop) and dies at once (Bone), setting off enter and death effects without keeping a place.
-public class Doomed : DraftFollower
+// Stefan's token, built: it enters (Crop) and dies at once (Bone), setting off enter and death effects without keeping
+// a place. Its On Enter queues its own death, so "when a follower enters" effects see it first.
+public class Doomed : BuiltFollower
 {
     public Doomed() : base("Doomed", 0, FollowerType.Mortal, 0, 0, "Dies as it enters", "Ataphoi", IconType.Skull) { }
+
+    public override void SetupInnateEffects()
+    {
+        base.SetupInnateEffects();
+        CustomEffectDef dies = new CustomEffectDef(EffectTarget.Self);
+        dies.ApplyInstanceAction = (def, follower, offset) =>
+            def.EffectInstances.Add(new DiesOnEnterInstance(def, follower, offset, 0, EffectTrigger.OnEnter));
+        InnateEffects.Add(dies);
+    }
+
+    /// <summary>Summons a Doomed at the end of a player's row (it fails quietly if the row is full).</summary>
+    public static void Summon(Player owner, StaticPlayerEffect source = null)
+    {
+        Doomed doomed = new Doomed();
+        doomed.Init(owner);
+        SummonFollowerAction summon = new SummonFollowerAction(doomed);
+        summon.SourceEffect = source;
+        owner.GameState.ActionHandler.AddAction(summon);
+    }
+}
+
+/// <summary>Doomed's On Enter: it dies.</summary>
+public class DiesOnEnterInstance : TriggeredFollowerEffectInstance
+{
+    public DiesOnEnterInstance(FollowerEffect def, Follower affectedFollower, int offsetFromOwner = 0, int effectNum = 0,
+        EffectTrigger effectTrigger = EffectTrigger.None) : base(def, affectedFollower, offsetFromOwner, effectNum, effectTrigger) { }
+
+    public override void Trigger(ITarget target = null, int amount = 0)
+    {
+        AffectedFollower.Owner.GameState.ActionHandler.AddAction(new KillFollowerAction(AffectedFollower, AffectedFollower));
+    }
 }
 
 // Killed, mourned, back every spring.
@@ -260,12 +298,37 @@ public class Adonis : DraftFollower
         IconType.Skull, null, () => new Peltast()) { }
 }
 
-// The Fate who cuts the thread.
-public class Atropos : DraftFollower
+// The Fate who cuts the thread. Built.
+public class Atropos : BuiltFollower
 {
+    /// <summary>Its "3 times a turn"; on the card so state copies keep it.</summary>
+    public PerTurnCap Cap;
+
     public Atropos() : base("Atropos", 2, FollowerType.Divine, 1, 4,
         "When you cast a spell, summon a Doomed (3 times a turn)", "Melpomene", IconType.Scroll, null,
         () => new Doomed()) { }
+
+    public override void SetupInnateEffects()
+    {
+        base.SetupInnateEffects();
+        CustomEffectDef onSpell = new CustomEffectDef(EffectTarget.Self);
+        onSpell.ApplyInstanceAction = (def, follower, offset) =>
+            def.EffectInstances.Add(new AtroposInstance(def, follower, offset, 0, EffectTrigger.OnAnySpellCast));
+        InnateEffects.Add(onSpell);
+    }
+}
+
+public class AtroposInstance : TriggeredFollowerEffectInstance
+{
+    public AtroposInstance(FollowerEffect def, Follower affectedFollower, int offsetFromOwner = 0, int effectNum = 0,
+        EffectTrigger effectTrigger = EffectTrigger.None) : base(def, affectedFollower, offsetFromOwner, effectNum, effectTrigger) { }
+
+    public override void Trigger(ITarget target = null, int amount = 0)
+    {
+        if (!(AffectedFollower is Atropos atropos) || !atropos.Alive) return;
+        if (!atropos.Cap.TryUse(atropos.Owner.GameState)) return;
+        Doomed.Summon(atropos.Owner);
+    }
 }
 
 // He sowed the dragon's teeth.
@@ -284,8 +347,15 @@ public class Moros : DraftFollower
         () => new Doomed()) { }
 }
 
-// The common grave of the war dead. Dragon Teeth's twin.
-public class Polyandrion : DraftSpell
+// The common grave of the war dead. Dragon Teeth's twin. Built.
+public class Polyandrion : BuiltSpell
 {
     public Polyandrion() : base("Polyandrion", 1, "Summon 3 Doomed", "RiverStyx", () => new Doomed()) { }
+
+    public override void Play(ITarget target)
+    {
+        base.Play(target);
+        for (int i = 0; i < 3; i++)
+            Doomed.Summon(Owner);
+    }
 }

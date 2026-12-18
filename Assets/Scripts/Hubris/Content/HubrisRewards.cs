@@ -517,12 +517,7 @@ public class EchoOfThePipesBlessing : DraftBlessing
         "Your On Attack effects happen one more time", DraftIcons.Pan) { }
 }
 
-// The oil flask left at graves. Peltast Trumpet's Bone twin; capped because a Doomed never fills the row.
-public class LekythosTrinket : DraftNewTrinket
-{
-    public LekythosTrinket() : base("K10", "Lekythos", "When you use a ritual, summon a Doomed (3 times a turn)",
-        DraftIcons.Lekythos) { }
-}
+// K10 Lekythos is built: Content/BuiltTrinkets.cs.
 
 // The cornucopia.
 public class AmaltheasHornTrinket : DraftNewTrinket

@@ -24,7 +24,8 @@ public class FollowerDeathAction : GameAction
         if (!simulated)
             PlayHistoryHandler.For(Owner.GameState)?.RecordDeath(this, Follower);
 
-        GameAction newAction = new CreateOfferingAction(Owner.GameState.CurrentPlayer, OfferingType.Bone, 1, Follower.ID, Owner.GameState.CurrentPlayer.ITargetID);
+        int bone = 1 + OfferingBonus.Extra(Owner.GameState.CurrentPlayer, OfferingType.Bone);
+        GameAction newAction = new CreateOfferingAction(Owner.GameState.CurrentPlayer, OfferingType.Bone, bone, Follower.ID, Owner.GameState.CurrentPlayer.ITargetID);
         Owner.GameState.ActionHandler.AddAction(newAction);
 
         Owner.FollowerDied(Follower);
