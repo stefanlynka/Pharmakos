@@ -85,9 +85,12 @@ public static class CompendiumEncounter
         }
     }
 
-    // The game's own definitions when a run has made them; otherwise a private copy, built without touching the
-    // run's random numbers (ProgressionHandler rolls starting devotions on construction).
-    static ProgressionHandler Definitions()
+    /// <summary>
+    /// The game's own definitions when a run has made them; otherwise a private copy, built without touching the
+    /// run's random numbers (ProgressionHandler rolls starting devotions on construction). Null before the Controller
+    /// exists. Also read by the Library (<see cref="LibraryCatalog.IsCollectible"/>).
+    /// </summary>
+    public static ProgressionHandler Definitions()
     {
         Controller controller = Controller.Instance;
         if (controller != null && controller.ProgressionHandler != null) return controller.ProgressionHandler;

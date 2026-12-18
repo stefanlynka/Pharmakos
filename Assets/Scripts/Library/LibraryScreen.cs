@@ -401,10 +401,10 @@ public class LibraryScreen : MonoBehaviour
             if (last ? gold < wanted : gold != wanted) return false;
         }
 
+        // Yours: cards a run can hand you from a won fight or the shop (not starting cards, tokens or Hubris drafts).
         int side = FilterIndex(CardSideFilter);
-        bool enemy = settings.IsEnemy(LibraryRecord.Kind.Card, card.GetType().Name);
-        if (side == 1 && enemy) return false;
-        if (side == 2 && !enemy) return false;
+        if (side == 1 && !LibraryCatalog.IsCollectible(card)) return false;
+        if (side == 2 && !settings.IsEnemy(LibraryRecord.Kind.Card, card.GetType().Name)) return false;
         if (side == SideOptions.Count + 1 && !(card is IHubrisContent)) return false;
 
         // A keyword filter lists only cards the player has found: an undiscovered card's keywords stay secret.

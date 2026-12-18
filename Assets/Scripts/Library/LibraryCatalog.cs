@@ -13,6 +13,7 @@ public static class LibraryCatalog
     static List<Card> cards;
     static List<Ritual> rituals;
     static List<Trinket> trinkets;
+    static HashSet<string> collectibleCards;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetStatics()
@@ -20,6 +21,36 @@ public static class LibraryCatalog
         cards = null;
         rituals = null;
         trinkets = null;
+        collectibleCards = null;
+    }
+
+    /// <summary>
+    /// Whether a player can add this card to their deck from a won fight or the shop: every non-boss enemy's card
+    /// rewards (what the card reward screen offers; the Archiereus fight leads to trinkets instead) and the shop's pool.
+    /// Starting decks, starter bundles, events and tokens don't count, and Hubris content never does. The Library's
+    /// "Yours" side.
+    /// </summary>
+    public static bool IsCollectible(Card card) =>
+        card != null && !(card is IHubrisContent) && CollectibleCards().Contains(card.GetType().Name);
+
+    static HashSet<string> CollectibleCards()
+    {
+        if (collectibleCards != null) return collectibleCards;
+        ProgressionHandler definitions = CompendiumEncounter.Definitions();
+        if (definitions == null) return new HashSet<string>(); // no Controller yet: build it next time
+
+        var names = new HashSet<string>();
+        foreach (KeyValuePair<ProgressionHandler.DeckName, PlayerDetails> pair in definitions.DetailsByDeckName)
+        {
+            PlayerDetails details = pair.Value;
+            if (details == null || details.IsBoss || details.Rewards == null) continue;
+            if (pair.Key == ProgressionHandler.DeckName.Archiereus) continue;
+            foreach (Card card in details.Rewards)
+                if (card != null) names.Add(card.GetType().Name);
+        }
+        foreach (Card card in definitions.GetShopCardPool())
+            if (card != null) names.Add(card.GetType().Name);
+        return collectibleCards = names;
     }
 
     public static IReadOnlyList<Card> Cards => cards ??= Build<Card>(LibraryRecord.Kind.Card, CompareCards);
