@@ -2049,6 +2049,15 @@ public class ProgressionHandler
         };
     }
 
+    /// <summary>
+    /// Every trinket the trinket rewards, the shop and the starting bundles can hand out, before a run draws from it
+    /// (the run's own pool shrinks as it hands trinkets out). Fresh instances.
+    /// </summary>
+    public List<Trinket> FullTrinketPool() => CreateFullTrinketPool();
+
+    /// <summary>Every starting devotion bundle; a run offers three of them (<see cref="GetStarterBundles"/>).</summary>
+    public IReadOnlyList<StarterBundle> AllStarterBundles => starterBundles;
+
     private void SetupTrinkets()
     {
         availableTrinkets = CreateFullTrinketPool();

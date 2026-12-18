@@ -401,7 +401,7 @@ public class LibraryScreen : MonoBehaviour
             if (last ? gold < wanted : gold != wanted) return false;
         }
 
-        // Yours: cards a run can hand you from a won fight or the shop (not starting cards, tokens or Hubris drafts).
+        // Yours: cards a run can give you (starting deck and bundles, fight rewards, shop), never tokens or Hubris drafts.
         int side = FilterIndex(CardSideFilter);
         if (side == 1 && !LibraryCatalog.IsCollectible(card)) return false;
         if (side == 2 && !settings.IsEnemy(LibraryRecord.Kind.Card, card.GetType().Name)) return false;
@@ -459,11 +459,10 @@ public class LibraryScreen : MonoBehaviour
 
     bool TrinketMatches(Trinket trinket)
     {
-        // Yours: the player's trinkets, not the enemies' and not Hubris's (which has its own option).
+        // Yours: trinkets a run can give you (rewards, shop, starting bundles, Styx unlocks), never Hubris's.
         int side = FilterIndex(TrinketSideFilter);
-        bool enemy = LibrarySettings.Instance.IsEnemy(LibraryRecord.Kind.Trinket, trinket.GetType().Name);
-        if (side == 1 && (enemy || trinket is IHubrisContent)) return false;
-        if (side == 2 && !enemy) return false;
+        if (side == 1 && !LibraryCatalog.IsCollectible(trinket)) return false;
+        if (side == 2 && !LibrarySettings.Instance.IsEnemy(LibraryRecord.Kind.Trinket, trinket.GetType().Name)) return false;
         if (side == SideOptions.Count + 1 && !(trinket is IHubrisContent)) return false;
         return true;
     }

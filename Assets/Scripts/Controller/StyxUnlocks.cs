@@ -40,6 +40,10 @@ public static class StyxUnlocks
         PlayerPrefs.Save();
     }
 
+    /// <summary>Every trinket the Styx can unlock, unlocked yet or not.</summary>
+    public static List<Trinket> GetUnlockableTrinkets() =>
+        new List<Trinket> { new StringsOfFateTrinket(), new GatesBeyondTrinket() };
+
     public static List<Trinket> GetUnlockedTrinkets()
     {
         List<Trinket> trinkets = new List<Trinket>();

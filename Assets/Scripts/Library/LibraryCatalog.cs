@@ -14,6 +14,7 @@ public static class LibraryCatalog
     static List<Ritual> rituals;
     static List<Trinket> trinkets;
     static HashSet<string> collectibleCards;
+    static HashSet<string> collectibleTrinkets;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetStatics()
@@ -22,16 +23,24 @@ public static class LibraryCatalog
         rituals = null;
         trinkets = null;
         collectibleCards = null;
+        collectibleTrinkets = null;
     }
 
     /// <summary>
-    /// Whether a player can add this card to their deck from a won fight or the shop: every non-boss enemy's card
-    /// rewards (what the card reward screen offers; the Archiereus fight leads to trinkets instead) and the shop's pool.
-    /// Starting decks, starter bundles, events and tokens don't count, and Hubris content never does. The Library's
-    /// "Yours" side.
+    /// Whether a run can put this card in the player's deck: the starting deck, the starting devotion bundles, a won
+    /// fight's card reward (every non-boss enemy's rewards; the Archiereus fight leads to trinkets instead) or the
+    /// shop's pool. Event cards and tokens don't count, and Hubris content never does. The Library's "Yours" side.
     /// </summary>
     public static bool IsCollectible(Card card) =>
         card != null && !(card is IHubrisContent) && CollectibleCards().Contains(card.GetType().Name);
+
+    /// <summary>
+    /// Whether the player can own this trinket: the pool that trinket rewards, the shop and the starting bundles draw
+    /// from, and the trinkets the Styx unlocks (taken at the start of a run). Event-only trinkets don't count, and
+    /// Hubris content never does. The Library's "Yours" side.
+    /// </summary>
+    public static bool IsCollectible(Trinket trinket) =>
+        trinket != null && !(trinket is IHubrisContent) && CollectibleTrinkets().Contains(trinket.GetType().Name);
 
     static HashSet<string> CollectibleCards()
     {
@@ -43,14 +52,39 @@ public static class LibraryCatalog
         foreach (KeyValuePair<ProgressionHandler.DeckName, PlayerDetails> pair in definitions.DetailsByDeckName)
         {
             PlayerDetails details = pair.Value;
-            if (details == null || details.IsBoss || details.Rewards == null) continue;
-            if (pair.Key == ProgressionHandler.DeckName.Archiereus) continue;
-            foreach (Card card in details.Rewards)
-                if (card != null) names.Add(card.GetType().Name);
+            if (details == null) continue;
+            if (pair.Key == ProgressionHandler.DeckName.PlayerStarterDeck)
+            {
+                foreach (List<Card> deck in details.DeckBlueprint.Values)
+                    AddNames(names, deck);
+                continue;
+            }
+            if (details.IsBoss || pair.Key == ProgressionHandler.DeckName.Archiereus) continue;
+            AddNames(names, details.Rewards);
         }
-        foreach (Card card in definitions.GetShopCardPool())
-            if (card != null) names.Add(card.GetType().Name);
+        foreach (StarterBundle bundle in definitions.AllStarterBundles)
+            if (bundle != null) AddNames(names, bundle.Cards);
+        AddNames(names, definitions.GetShopCardPool());
         return collectibleCards = names;
+    }
+
+    static HashSet<string> CollectibleTrinkets()
+    {
+        if (collectibleTrinkets != null) return collectibleTrinkets;
+        ProgressionHandler definitions = CompendiumEncounter.Definitions();
+        if (definitions == null) return new HashSet<string>(); // no Controller yet: build it next time
+
+        var names = new HashSet<string>();
+        AddNames(names, definitions.FullTrinketPool());
+        AddNames(names, StyxUnlocks.GetUnlockableTrinkets());
+        return collectibleTrinkets = names;
+    }
+
+    static void AddNames<T>(HashSet<string> names, IEnumerable<T> items) where T : class
+    {
+        if (items == null) return;
+        foreach (T item in items)
+            if (item != null) names.Add(item.GetType().Name);
     }
 
     public static IReadOnlyList<Card> Cards => cards ??= Build<Card>(LibraryRecord.Kind.Card, CompareCards);
