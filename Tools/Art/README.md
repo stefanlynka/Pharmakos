@@ -51,6 +51,26 @@ python3 Tools/Art/hecatomb_art.py finish Claude/Art/shade/Shade2_draft_<seed>.pn
 - ComfyUI's `BasicScheduler` always runs `steps` steps even when denoise < 1, so a partial repaint needs fewer
   steps set explicitly (`finish` does this).
 
+## Picking drafts: board and picker
+
+For a big content push (the Hubris update), `board.py` drafts 8 options per item from specs in `specs/hubris/`
+(`zeus`, `cards`, `acolytes`, `rituals`, `icons`) into `Claude/Art/hubris/<Name>/r<round>/`, and `picker.py` serves a
+page (http://127.0.0.1:8765) showing them with the card text and the art in game now. Lock one in (1-8, Enter) or
+flag a redraft with a note (R, Ctrl+Enter); arrows move between items. Decisions land in `Claude/Art/hubris/_picks.json`.
+
+```
+python3 Tools/Art/picker.py &
+python3 Tools/Art/board.py draft Tools/Art/specs/hubris/zeus.json   # draft what isn't drawn yet
+python3 Tools/Art/board.py status                                   # locked / flagged / waiting
+python3 Tools/Art/board.py finish --install                         # repaint picks at full quality, copy into Assets
+```
+
+- A redraft is a new entry in the item's `rounds` list in its spec (note + changed subject); `draft` then draws round 2.
+- Installs go where the game looks: `Images/Cards/<Class>.png`, `Images/Rituals/<Class>.png`,
+  `Images/Icons/Trinkets/<Class minus "Trinket">.png`. New PNGs there import as sprites (`Assets/Editor/ArtImportDefaults.cs`).
+- Icons (`kind: icon`) are painted on white with the shipped icon recipe, then cut out and framed on the marble disc
+  (`board.frame_icon`); the picker shows them framed, and `finish` repaints the raw painting and frames it again.
+
 ## Editing: Flux Kontext (`edit`)
 
 `edit <png> --name X -i "instruction"` changes an image by instruction (flux1-kontext-dev Q8_0, ~105 s at ~1 MP,
