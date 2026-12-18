@@ -24,7 +24,13 @@
    "current": "Assets/Resources/Images/Rituals/HeraMajor.png",
    "subject": "an ancient greek goddess, hera, the queen of the gods, she has long curly brown hair, she wears a golden crown, she is wearing a teal blue traditional greek robe with gold embroidery and a golden bodice, she is standing, she is holding a golden pomegranate to her chest with both hands, a peacock stands beside her, her eyes are covered by a burst of red static, the background is black, she is fully clothed,",
    "t5": "an impasto oil painting of an ancient greek goddess, hera, the queen of the gods, she has long curly brown hair, she wears a golden crown, she is wearing a teal blue traditional greek robe with gold embroidery and a golden bodice, she is standing, she is holding a golden pomegranate to her chest with both hands, a peacock stands beside her, her eyes are covered by a burst of red static, the background is black, she is fully clothed, heavy thick brushstrokes,",
-   "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, static covering eyes, dark background,"
+   "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, static covering eyes, dark background,",
+   "rounds": [
+    {
+     "t5": "an impasto oil painting of an ancient greek goddess, hera, the queen of the gods, she has long curly brown hair, she wears a golden crown, she is wearing a teal blue traditional greek robe with gold embroidery that covers her from neck to ankle, with long sleeves, her chest and stomach are covered, she is standing, she is holding a golden pomegranate to her chest with both hands, a peacock stands beside her, her eyes are covered by a burst of red static, the background is black, she is fully clothed, heavy thick brushstrokes,",
+     "note": "auto: round 1 turned the golden bodice into bare midriffs and bra tops"
+    }
+   ]
   },
   {
    "name": "AthenaMinor",
@@ -33,7 +39,13 @@
    "current": "Assets/Resources/Images/Rituals/AthenaMajor.png",
    "subject": "a greek goddess, athena, she has short black hair, she is wearing dark blue traditional greek armor with dark red traditional greek robes, she is kneeling behind a large round bronze shield, she is holding the shield up, arrows are breaking against the shield, her eyes are covered by a horizontal line of dark blue and black static, the background is light grey stone, she is fully clothed,",
    "t5": "an impasto oil painting of a greek goddess, athena, she has short black hair, she is wearing dark blue traditional greek armor with dark red traditional greek robes, she is kneeling behind a large round bronze shield, she is holding the shield up, arrows are breaking against the shield, her eyes are covered by a horizontal line of dark blue and black static, the background is light grey stone, she is fully clothed, heavy thick brushstrokes,",
-   "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, static covering eyes, dark background,"
+   "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, static covering eyes, dark background,",
+   "rounds": [
+    {
+     "t5": "an impasto oil painting of a greek goddess, athena, she has short black hair, she is wearing a dark blue bronze breastplate over long dark red traditional greek robes that cover her from neck to ankle, she is kneeling behind a large round bronze shield, she is holding the shield up, arrows are breaking against the shield, her eyes are covered by a horizontal line of dark blue and black static, the background is light grey stone, she is fully clothed, heavy thick brushstrokes,",
+     "note": "auto: round 1 turned the armour into bra-like tops"
+    }
+   ]
   },
   {
    "name": "HephaestusMinor",
@@ -96,7 +108,13 @@
    "current": null,
    "subject": "an ancient greek goddess, artemis, the huntress, she has long auburn hair tied back, she is wearing a silver grey hunting chiton with a deer skin over her shoulder, she is unleashing two lean black hunting hounds, the hounds are bounding forward, her eyes are covered by a horizontal line of silver and black static, the background is a dark forest under moonlight, she is fully clothed,",
    "t5": "an impasto oil painting of an ancient greek goddess, artemis, the huntress, she has long auburn hair tied back, she is wearing a silver grey hunting chiton with a deer skin over her shoulder, she is unleashing two lean black hunting hounds, the hounds are bounding forward, her eyes are covered by a horizontal line of silver and black static, the background is a dark forest under moonlight, she is fully clothed, heavy thick brushstrokes,",
-   "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, static covering eyes, dark background,"
+   "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, static covering eyes, dark background,",
+   "rounds": [
+    {
+     "t5": "an impasto oil painting of an ancient greek goddess, artemis, the huntress, she has long auburn hair tied back, she is wearing a long silver grey hunting chiton that covers her from neck to knee, with a deer skin cloak over her shoulders, her chest and stomach are covered, she is unleashing two lean black hunting hounds, the hounds are bounding forward, her eyes are covered by a horizontal line of silver and black static, the background is a dark forest under moonlight, she is fully clothed, heavy thick brushstrokes,",
+     "note": "auto: round 1 drifted to low-cut tops and bare midriffs"
+    }
+   ]
   },
   {
    "name": "ArtemisMajor",
@@ -105,7 +123,13 @@
    "current": null,
    "subject": "an ancient greek goddess, artemis, the mistress of beasts, she has long auburn hair tied back, she is wearing a silver grey hunting chiton with a deer skin over her shoulder, she is standing with her arms spread, she holds a stag by its antlers in one hand and a lion by its mane in the other, wild animals gather around her, her eyes are covered by a horizontal line of silver and black static, the background is a dark forest under moonlight, she is fully clothed,",
    "t5": "an impasto oil painting of an ancient greek goddess, artemis, the mistress of beasts, she has long auburn hair tied back, she is wearing a silver grey hunting chiton with a deer skin over her shoulder, she is standing with her arms spread, she holds a stag by its antlers in one hand and a lion by its mane in the other, wild animals gather around her, her eyes are covered by a horizontal line of silver and black static, the background is a dark forest under moonlight, she is fully clothed, heavy thick brushstrokes,",
-   "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, static covering eyes, dark background,"
+   "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, static covering eyes, dark background,",
+   "rounds": [
+    {
+     "t5": "an impasto oil painting of an ancient greek goddess, artemis, the mistress of beasts, she has long auburn hair tied back, she is wearing a long silver grey hunting chiton that covers her from neck to knee, with a deer skin cloak over her shoulders, her chest and stomach are covered, she is standing with her arms spread, she holds a stag by its antlers in one hand and a lion by its mane in the other, wild animals gather around her, her eyes are covered by a horizontal line of silver and black static, the background is a dark forest under moonlight, she is fully clothed, heavy thick brushstrokes,",
+     "note": "auto: round 1 drifted to low-cut tops and bare midriffs"
+    }
+   ]
   },
   {
    "name": "PanMinor",
