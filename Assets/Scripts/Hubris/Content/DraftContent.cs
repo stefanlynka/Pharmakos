@@ -215,18 +215,28 @@ public abstract class DraftRitual : Ritual, IDraftContent
     public override bool CanPlay() => false;
 }
 
-/// <summary>What a draft trinket is: its group in the Library (trinkets with the player's, then favours, blessings and anathemas).</summary>
+/// <summary>What a Hubris trinket is: its group in the Library (trinkets with the player's, then favours, blessings and anathemas).</summary>
 public enum DraftTrinketKind { Trinket, Favour, Blessing, Anathema }
+
+/// <summary>
+/// A Hubris trinket, draft or built (<see cref="DraftTrinket"/>, <see cref="HubrisTrinket{T}"/>): its Library group and
+/// its design-page ID, which orders it within the group.
+/// </summary>
+public interface IHubrisTrinket : IHubrisContent
+{
+    DraftTrinketKind Kind { get; }
+    string SortKey { get; }
+}
 
 /// <summary>
 /// A trinket, favour, blessing or anathema with its text and a borrowed icon, and no effect. The Library shows a
 /// trinket's description only, so a draft's starts with its name and where it comes from.
 /// </summary>
-public abstract class DraftTrinket : Trinket<DraftTrinketEffectDef>, IDraftContent
+public abstract class DraftTrinket : Trinket<DraftTrinketEffectDef>, IDraftContent, IHubrisTrinket
 {
-    public readonly DraftTrinketKind Kind;
+    public DraftTrinketKind Kind { get; }
     /// <summary>The design page's ID (B01, T05...): the Library's order within a group.</summary>
-    public readonly string SortKey;
+    public string SortKey { get; }
     readonly string iconPath;
 
     /// <param name="source">The god (blessings) or sinner (anathemas) it belongs to, or null. Shown after its name.</param>

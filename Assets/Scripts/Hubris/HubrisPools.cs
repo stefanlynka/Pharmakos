@@ -48,7 +48,7 @@ public static class HubrisPools
                 if (make().GetType() == cardType) return true;
         foreach (Func<Card> make in General)
             if (make().GetType() == cardType) return true;
-        return false;
+        return GodRewards.CanOffer(cardType);
     }
 
     /// <summary>One fight's card rewards.</summary>
@@ -67,6 +67,7 @@ public static class HubrisPools
         pool.RemoveAll(card => card == null || Cut.Contains(card.GetType()));
         foreach (Func<Card>[] home in Homes.Values) AddMissing(pool, home);
         AddMissing(pool, General);
+        GodRewards.AddBeatenGodCards(pool);
     }
 
     /// <summary>The run's trinket pool, at run start.</summary>

@@ -841,7 +841,17 @@ public class Controller : MonoBehaviour
 
     private void ShowNextLevel()
     {
+        // A god's reward continues straight into the next fight (in runs the overworld teardown does this).
+        if (TrinketRewardHandler != null && TrinketRewardHandler.gameObject.activeInHierarchy)
+        {
+            TrinketRewardHandler.Hide();
+            ScreenHandler.Instance.HideScreen(ScreenName.TrinketRewardScreen, true);
+        }
+
         LoadLevel();
+        // The test chamber has no fight banner to lift the darkness StartNextLevel set (as StartTestChamber does).
+        if (IsTestChamber)
+            View.Instance.DarknessHandler.SetDarkness(0);
 
         CurrentScreen = ScreenName.Game;
 
@@ -1327,6 +1337,14 @@ public class Controller : MonoBehaviour
         View.Instance.WaitingForTurnBanner = false;
         View.Instance.DoingEndOfTurnActions = false;
 
+        // A god beaten (Hubris): "{God} relents" over the board, then the fade to its reward (GodRewards).
+        if (GodRewards.Pending != null)
+        {
+            GodRewards.PlayRelents(GodRewards.Pending.God, () =>
+                View.Instance.AnimationHandler.PlayAlongsideCurrent(new ScreenTransitionAnimation(null, FinishOpponentDefeat)));
+            return;
+        }
+
         if (AltarDrop != null && AltarDrop.CanPlay && WillOfferCardRewardAfterFight())
         {
             AltarDrop.Play(CompleteOpponentDefeat);
@@ -1457,6 +1475,13 @@ public class Controller : MonoBehaviour
                 View.Instance.AudioHandler.StopMusic();
                 View.Instance.AudioHandler.PlaySoundEffect(AudioHandler.SoundEffectType.VictoryFanfare);
             }
+            return;
+        }
+
+        // A god fight's reward replaces the enemy's card reward.
+        if (offerCardPackReward && GodRewards.Pending != null)
+        {
+            GoToGodReward();
             return;
         }
 
@@ -2033,6 +2058,43 @@ public class Controller : MonoBehaviour
         ScreenHandler.Instance.HideScreen(ScreenName.PlayHistoryButton, true);
         ScreenHandler.Instance.ShowScreen(ScreenName.TrinketRewardScreen);
         ShowStatusButton();
+    }
+
+    /// <summary>
+    /// The reward for beating a god (Hubris, GodRewards): the favour, the blessing pick and the anathema pick, as stages of
+    /// the trinket reward screen. Its titles are inspector fields on TrinketRewardHandler.
+    /// </summary>
+    void GoToGodReward()
+    {
+        GodRewards.Reward reward = GodRewards.Pending;
+        CurrentScreen = ScreenName.TrinketRewardScreen;
+
+        GameField.SetActive(false);
+        if (View.Instance != null)
+            View.Instance.Clear();
+
+        TrinketRewardHandler handler = TrinketRewardHandler;
+        string fed = HubrisRules.DisplayName(reward.FedGod);
+        List<TrinketRewardHandler.Stage> stages = new List<TrinketRewardHandler.Stage>();
+        if (reward.Favour != null)
+            stages.Add(new TrinketRewardHandler.Stage { Title = string.Format(handler.FavourTitle, fed), Trinkets = new List<Trinket> { reward.Favour } });
+        stages.Add(new TrinketRewardHandler.Stage { Title = string.Format(handler.BlessingTitle, HubrisRules.DisplayName(reward.BlessingGod)), Trinkets = reward.Blessings });
+        stages.Add(new TrinketRewardHandler.Stage { Title = string.Format(handler.AnathemaTitle, HubrisRules.DisplayName(reward.God)), Trinkets = reward.Anathemas });
+
+        handler.gameObject.SetActive(true);
+        ScreenHandler.Instance.HideScreen(ScreenName.PlayHistoryButton, true);
+        ScreenHandler.Instance.ShowScreen(ScreenName.TrinketRewardScreen);
+        ShowStatusButton();
+        BugReport.Step("God reward shown");
+        handler.LoadStages(stages, ContinueFromGodReward);
+    }
+
+    // Like the card reward's Continue: StartNextLevel's own transition takes the screen down (TearDownOverworldEncounter
+    // in runs, ShowNextLevel in the test chamber). Wrapping it in a second transition left the next fight's board dark.
+    void ContinueFromGodReward()
+    {
+        GodRewards.ClearPending();
+        StartNextLevel();
     }
 
     public void ContinueFromTrinketReward()

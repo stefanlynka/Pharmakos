@@ -52,4 +52,6 @@ public class RunSaveData
     public int hubrisCrossings;
     public List<string> hubrisSatedGods = new List<string>();
     public int hubrisBestTurn;
+    // Added after v1; absent in older saves (empty -> no god beaten, so no god's cards in the shop).
+    public List<string> hubrisBeatenGods = new List<string>();
 }

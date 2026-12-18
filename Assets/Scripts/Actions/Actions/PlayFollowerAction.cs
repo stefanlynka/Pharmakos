@@ -26,6 +26,7 @@ public class PlayFollowerAction : GameAction
     public override void Execute(bool simulated = false, bool success = true)
     {
         Follower.Owner.PlayCard(Follower);
+        Follower.GameState.FireFollowerPlayed(Follower);
 
         GameAction newAction = new SummonFollowerAction(Follower, Index);
         Follower.GameState.ActionHandler.AddAction(newAction);

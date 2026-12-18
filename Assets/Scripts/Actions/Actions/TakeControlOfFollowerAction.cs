@@ -26,6 +26,9 @@ public class TakeControlOfFollowerAction : GameAction
     {
         TakeControlOfFollowerAction copy = (TakeControlOfFollowerAction)MemberwiseClone();
         copy.Follower = newOwner.GameState.GetTargetByID<Follower>(Follower.GetID());
+        // Remap the players too, or a simulated copy would move its follower into the live player's row.
+        copy.NewOwner = NewOwner != null ? newOwner.GameState.GetTargetByID<Player>(NewOwner.GetID()) : null;
+        copy.OldOwner = OldOwner != null ? newOwner.GameState.GetTargetByID<Player>(OldOwner.GetID()) : null;
 
         return copy;
     }
@@ -47,6 +50,7 @@ public class TakeControlOfFollowerAction : GameAction
         targetIndex = Mathf.Min(Follower.Owner.BattleRow.Followers.Count);
         NewOwner.BattleRow.AddFollower(Follower);
         //NewOwner.BattleRow.ReapplyAllEffects();
+        NewOwner.GameState.FireFollowerSwitchedSides(Follower);
 
         base.Execute(simulated);
     }

@@ -56,6 +56,8 @@ public static class HubrisRules
     /// <summary>The line was crossed this turn; the rival arrives when the turn ends.</summary>
     public static bool IrePending { get; private set; }
     public static string FedGod { get; private set; }
+    /// <summary>The offerings the ritual that made the Hecatomb costs (its printed cost): the favour is one of them.</summary>
+    public static readonly List<OfferingType> FedOfferings = new List<OfferingType>();
     public static string Rival { get; private set; }
     /// <summary>From the end of the Ire turn until the god is in place.</summary>
     public static bool ArrivalUnderway { get; private set; }
@@ -107,6 +109,7 @@ public static class HubrisRules
             if (save.hubrisSatedGods != null)
                 satedGods.AddRange(save.hubrisSatedGods);
             BestTurnThisRun = Mathf.Max(0, save.hubrisBestTurn);
+            GodRewards.ApplySave(save);
         }
         if (Enabled)
             HubrisHud.Ensure();
@@ -121,6 +124,7 @@ public static class HubrisRules
         save.hubrisCrossings = Crossings;
         save.hubrisSatedGods = new List<string>(satedGods);
         save.hubrisBestTurn = BestTurnThisRun;
+        GodRewards.WriteSave(save);
     }
 
     /// <summary>A run's starting line: ProgressionHandler.HUBRIS_OVERRIDE when it's set (testing), else the settings'.</summary>
@@ -171,6 +175,7 @@ public static class HubrisRules
         Crossings = 0;
         satedGods.Clear();
         BestTurnThisRun = 0;
+        GodRewards.ResetRun();
         ResetFight();
     }
 
@@ -182,6 +187,7 @@ public static class HubrisRules
         GodFight = false;
         CurrentGod = null;
         FedGod = null;
+        FedOfferings.Clear();
         Rival = null;
         endTurnRequested = false;
         humanTurnEnding = false;
@@ -324,6 +330,10 @@ public static class HubrisRules
     static void Cross(Ritual ritual)
     {
         FedGod = ritual.God;
+        FedOfferings.Clear();
+        foreach (KeyValuePair<OfferingType, int> cost in ritual.Costs)
+            if (cost.Key != OfferingType.Gold && cost.Value > 0)
+                FedOfferings.Add(cost.Key);
         Rival = ZeusAnswersAll ? "Zeus" : RivalOf(FedGod);
         IrePending = true;
         if (!satedGods.Contains(FedGod))
@@ -360,6 +370,9 @@ public static class HubrisRules
             ResetTurn();
         }
         HubrisLog.Event(won ? "won" : "lost", "best turn " + BestTurnThisFight + " this fight, " + BestTurnThisRun + " this run");
+        // A god beaten: its reward replaces the enemy's (GodRewards; Controller shows it after the fade).
+        if (won && GodFight)
+            GodRewards.OnGodFightWon(CurrentGod, FedGod, FedOfferings);
         Raise();
     }
 

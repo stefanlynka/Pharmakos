@@ -43,6 +43,14 @@ static class HubrisSounds
         Play(Drum, 1f, 0.85f);
     }
 
+    /// <summary>The god relents: a low gong as its portrait burns (any drone still running stops).</summary>
+    public static void Relents()
+    {
+        Audio?.FadeOutRumble();
+        Play(Gong, 0.55f, 0.45f);
+        Play(Drum, 0.7f, 0.7f);
+    }
+
     /// <summary>The god's face is revealed: the drone stops and the Eb falls to D minor in brass and choir.</summary>
     public static void Arrived()
     {

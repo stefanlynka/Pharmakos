@@ -414,7 +414,14 @@ public class Follower : Card, ITarget
 
     public virtual int GetCurrentAttack()
     {
-        return CurrentAttack;
+        return CapAttack(CurrentAttack);
+    }
+
+    /// <summary>Ossa on Pelion (a Hubris anathema): the owner's <see cref="Player.AttackCap"/>, if any. Overrides of GetCurrentAttack should pass their result through this; the card view shows its text through it too.</summary>
+    public int CapAttack(int attack)
+    {
+        int cap = Owner != null ? Owner.AttackCap : 0;
+        return cap > 0 ? Mathf.Min(attack, cap) : attack;
     }
 
     public virtual int GetUtility()

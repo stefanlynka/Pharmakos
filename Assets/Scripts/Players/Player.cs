@@ -57,6 +57,11 @@ public class Player : ITarget
     public Ritual MajorRitual;
     // Test chamber only: rituals cost nothing (CanPayForRitual / PayRitualCosts ignore offerings).
     public bool FreeRituals;
+    /// <summary>
+    /// The most Attack this player's followers can have (0 = no limit): Ossa on Pelion, a Hubris anathema. Set by the
+    /// effect's Apply, so a deep copy (which reapplies player effects) rebuilds it; not copied.
+    /// </summary>
+    public int AttackCap;
 
     public List<Trinket> Trinkets = new List<Trinket>();
 
@@ -454,6 +459,9 @@ public class Player : ITarget
         if (IsHuman && !GameState.IsSimulated)
             HubrisRules.OnHumanTurnEnded(this);
 
+        // Before the hand is discarded or refilled (Hubris anathemas: The Rope discards here, so the refill replaces it).
+        GameState.FireTurnEnding(this);
+
         // Gold banking: unspent Gold carries over to next turn, up to MaxBankedGold (both sides).
         int bankedGold = Mathf.Clamp(Offerings[OfferingType.Gold], 0, MaxBankedGold);
 
@@ -830,6 +838,8 @@ public class Player : ITarget
             sourceFollower.ApplyOnDrawBloodEffects(this, -value);
         }
         OnHealthChange?.Invoke(value);
+        if (value != 0)
+            GameState?.FirePlayerHealthChanged(this, source, value);
 
         if (value != 0)
         {
@@ -857,6 +867,8 @@ public class Player : ITarget
         Offerings[offeringType] += amount;
 
         OnOfferingsChange?.Invoke();
+        if (amount > 0)
+            GameState?.FireOfferingMade(this, offeringType, amount);
     }
 
     public List<Card> GetPlayableCards()

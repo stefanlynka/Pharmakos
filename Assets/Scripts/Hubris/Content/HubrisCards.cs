@@ -255,12 +255,7 @@ public class Cetus : DraftFollower
     public Cetus() : base("Cetus", 0, FollowerType.Monster, 3, 5, "", "Charybdis") { }
 }
 
-// Sisyphus's anathema (T1): a card in your deck that always comes back.
-public class TheBoulder : DraftSpell
-{
-    public TheBoulder() : base("The Boulder", 2,
-        "Put this on top of your deck\nWhen you discard it, it goes on top of your deck too", "ThrowStone") { }
-}
+// The Boulder (Sisyphus's anathema, T1) is built: Hubris/Rewards/RewardActions.cs.
 
 // ---- Third pass (§17, C35-C39): Crop and Bone made on triggers, and the Doomed token ----
 

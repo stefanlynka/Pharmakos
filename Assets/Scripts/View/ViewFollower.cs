@@ -236,8 +236,10 @@ public class ViewFollower : ViewCard
 
         if (AttackText != null)
         {
-            AttackText.text = attack.ToString();
-            AttackText.color = StatColor(attack, baseAttack);
+            // The view tracks the raw attack (stat animations add deltas to it); the text shows it under any attack cap.
+            int shownAttack = Follower != null ? Follower.CapAttack(attack) : attack;
+            AttackText.text = shownAttack.ToString();
+            AttackText.color = StatColor(shownAttack, baseAttack);
         }
 
         if (HealthText != null)

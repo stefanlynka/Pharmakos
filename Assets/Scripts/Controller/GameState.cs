@@ -39,6 +39,22 @@ public class GameState
     public Action<Ritual> RitualUsed;
     public void FireCardDiscarded(Player player, Card card) { if (CardDiscarded != null) CardDiscarded(player, card); }
     public Action<Player, Card> CardDiscarded;
+    // Hubris rewards (Assets/Scripts/Hubris/Rewards): an offering was made (amount > 0), a player's life changed (after the
+    // change; source as given to ChangeHealth), a ritual is about to resolve on its target, a follower was played from
+    // hand (not summoned), a follower switched sides.
+    public void FireOfferingMade(Player player, OfferingType type, int amount) { OfferingMade?.Invoke(player, type, amount); }
+    public Action<Player, OfferingType, int> OfferingMade;
+    public void FirePlayerHealthChanged(Player player, ITarget source, int change) { PlayerHealthChanged?.Invoke(player, source, change); }
+    public Action<Player, ITarget, int> PlayerHealthChanged;
+    public void FireRitualCast(Ritual ritual, ITarget target) { RitualCast?.Invoke(ritual, target); }
+    public Action<Ritual, ITarget> RitualCast;
+    public void FireFollowerPlayed(Follower follower) { FollowerPlayed?.Invoke(follower); }
+    public Action<Follower> FollowerPlayed;
+    public void FireFollowerSwitchedSides(Follower follower) { FollowerSwitchedSides?.Invoke(follower); }
+    public Action<Follower> FollowerSwitchedSides;
+    // A player's end of turn begins, before their hand is discarded or refilled and before end-of-turn effects.
+    public void FireTurnEnding(Player player) { TurnEnding?.Invoke(player); }
+    public Action<Player> TurnEnding;
 
     public Follower LastFollowerThatDied = null;
     public int FollowerDeathsThisTurn = 0;
@@ -216,6 +232,12 @@ public class GameState
         SpellPlayed = null;
         RitualUsed = null;
         CardDiscarded = null;
+        OfferingMade = null;
+        PlayerHealthChanged = null;
+        RitualCast = null;
+        FollowerPlayed = null;
+        FollowerSwitchedSides = null;
+        TurnEnding = null;
         // Reset other fields as needed
         FollowerDeathsThisTurn = 0;
         TurnIndex = 0;

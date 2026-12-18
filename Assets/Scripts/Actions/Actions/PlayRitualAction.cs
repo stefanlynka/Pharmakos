@@ -32,6 +32,8 @@ public class PlayRitualAction : GameAction
 
     public override void Execute(bool simulated = false, bool success = true)
     {
+        // Hubris blessings that answer a ritual's target (Hearth-Warmth) read the row before the effect changes it.
+        ritual.Owner?.GameState?.FireRitualCast(ritual, target);
         ritual.ExecuteEffect(target);
         
         if (ritual.Owner != null && ritual.Owner.GameState != null)

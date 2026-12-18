@@ -182,7 +182,7 @@ public static class LibraryCatalog
     {
         int group = TrinketGroup(a).CompareTo(TrinketGroup(b));
         if (group != 0) return group;
-        if (a is DraftTrinket draftA && b is DraftTrinket draftB && draftA.Kind != DraftTrinketKind.Trinket)
+        if (a is IHubrisTrinket draftA && b is IHubrisTrinket draftB && draftA.Kind != DraftTrinketKind.Trinket)
             return string.CompareOrdinal(draftA.SortKey, draftB.SortKey);
         return string.CompareOrdinal(a.Name, b.Name);
     }
@@ -190,7 +190,7 @@ public static class LibraryCatalog
     static int TrinketGroup(Trinket trinket)
     {
         if (LibrarySettings.Instance.IsEnemy(LibraryRecord.Kind.Trinket, trinket.GetType().Name)) return 4;
-        if (trinket is DraftTrinket draft)
+        if (trinket is IHubrisTrinket draft)
         {
             switch (draft.Kind)
             {
