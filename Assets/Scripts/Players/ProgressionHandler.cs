@@ -2061,6 +2061,7 @@ public class ProgressionHandler
     private void SetupTrinkets()
     {
         availableTrinkets = CreateFullTrinketPool();
+        HubrisPools.AdjustTrinkets(availableTrinkets);
     }
 
     // Get a random trinket that's viable with the given ritual
@@ -2164,6 +2165,7 @@ public class ProgressionHandler
             rewards.Add(card.MakeBaseCopy());
         }
 
+        HubrisPools.AdjustRewards(rewards, CurrentEnemy);
         return rewards;
     }
 
@@ -2387,6 +2389,7 @@ public class ProgressionHandler
             }
         }
 
+        HubrisPools.AdjustShop(pool);
         return pool;
     }
 

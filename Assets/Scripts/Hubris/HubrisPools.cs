@@ -1,0 +1,116 @@
+using System;
+using System.Collections.Generic;
+
+/// <summary>A card that turns up less often in card rewards and the shop (HubrisSettings.RareCardWeight).</summary>
+public interface IRareCard { }
+
+/// <summary>
+/// How the Hubris prototype changes what a run can offer (Docs/Design/HubrisContent.md §17.8, §17.9). Only while
+/// <see cref="HubrisRules.Enabled"/>: release builds (Hubris off) keep today's pools and draws exactly, RNG calls included.
+/// - Cuts: cards that make nothing extra and trigger nothing leave the player's rewards and the shop (enemies keep them).
+/// - Homes: built Hubris cards join one fight's rewards (and so the shop).
+/// - General: built Acolytes join every fight's rewards and the shop.
+/// - Rarity: IRareCard cards weigh HubrisSettings.RareCardWeight against 1 for the rest.
+/// Add a card here once it's built (a draft has no effect and must never reach a run).
+/// </summary>
+public static class HubrisPools
+{
+    static readonly HashSet<Type> Cut = new HashSet<Type>
+    {
+        typeof(Cyclops), typeof(Hector), typeof(NemeanLion), typeof(Minotaur),
+        typeof(Hydra), typeof(Rat), typeof(Nereid), typeof(Podalirius),
+    };
+
+    static readonly Dictionary<ProgressionHandler.DeckName, Func<Card>[]> Homes =
+        new Dictionary<ProgressionHandler.DeckName, Func<Card>[]>
+    {
+        [ProgressionHandler.DeckName.Delphi] = new Func<Card>[] { () => new Atropos(), () => new Thamyris() },
+        [ProgressionHandler.DeckName.Troy] = new Func<Card>[] { () => new Polyandrion() },
+        [ProgressionHandler.DeckName.Bacchanalia] = new Func<Card>[] { () => new Triptolemus() },
+        [ProgressionHandler.DeckName.Throne] = new Func<Card>[] { () => new Thanatos() },
+    };
+
+    static readonly Func<Card>[] General =
+    {
+        () => new AcolyteOfZeus(), () => new AcolyteOfAphrodite(), () => new AcolyteOfHades(),
+        () => new AcolyteOfHermes(), () => new AcolyteOfHestia(),
+    };
+
+    static readonly Func<Trinket>[] Trinkets = { () => new LekythosTrinket() };
+
+    public static bool Active => HubrisRules.Enabled;
+
+    /// <summary>Whether a Hubris run can offer this card (in a fight's rewards or the shop), whatever Hubris is now.</summary>
+    public static bool CanOffer(Type cardType)
+    {
+        foreach (Func<Card>[] home in Homes.Values)
+            foreach (Func<Card> make in home)
+                if (make().GetType() == cardType) return true;
+        foreach (Func<Card> make in General)
+            if (make().GetType() == cardType) return true;
+        return false;
+    }
+
+    /// <summary>One fight's card rewards.</summary>
+    public static void AdjustRewards(List<Card> pool, ProgressionHandler.DeckName deck)
+    {
+        if (!Active) return;
+        pool.RemoveAll(card => card == null || Cut.Contains(card.GetType()));
+        if (Homes.TryGetValue(deck, out Func<Card>[] home)) AddMissing(pool, home);
+        AddMissing(pool, General);
+    }
+
+    /// <summary>The shop's card pool (every fight's rewards).</summary>
+    public static void AdjustShop(List<Card> pool)
+    {
+        if (!Active) return;
+        pool.RemoveAll(card => card == null || Cut.Contains(card.GetType()));
+        foreach (Func<Card>[] home in Homes.Values) AddMissing(pool, home);
+        AddMissing(pool, General);
+    }
+
+    /// <summary>The run's trinket pool, at run start.</summary>
+    public static void AdjustTrinkets(List<Trinket> pool)
+    {
+        if (!Active) return;
+        foreach (Func<Trinket> make in Trinkets)
+        {
+            Trinket trinket = make();
+            if (!pool.Exists(t => t != null && t.GetType() == trinket.GetType())) pool.Add(trinket);
+        }
+    }
+
+    /// <summary>
+    /// An index into the pool for the next card offered. With Hubris off it's the old uniform draw (one rng.Next);
+    /// with it on, rare cards are weighted down.
+    /// </summary>
+    public static int PickIndex(List<Card> pool, CustomRandom rng)
+    {
+        if (!Active) return rng.Next(0, pool.Count);
+
+        // Whole-number weights (a common card is 300) drawn with rng.Next: CustomRandom.NextDouble only reaches ~1e-9.
+        int rareWeight = Math.Max(1, (int)Math.Round(HubrisSettings.Get().RareCardWeight * CommonWeight));
+        int total = 0;
+        foreach (Card card in pool) total += Weight(card, rareWeight);
+        int roll = rng.Next(0, total);
+        for (int i = 0; i < pool.Count; i++)
+        {
+            roll -= Weight(pool[i], rareWeight);
+            if (roll < 0) return i;
+        }
+        return pool.Count - 1;
+    }
+
+    const int CommonWeight = 300;
+
+    static int Weight(Card card, int rareWeight) => card is IRareCard ? rareWeight : CommonWeight;
+
+    static void AddMissing(List<Card> pool, Func<Card>[] makers)
+    {
+        foreach (Func<Card> make in makers)
+        {
+            Card card = make();
+            if (!pool.Exists(c => c != null && c.GetType() == card.GetType())) pool.Add(card);
+        }
+    }
+}

@@ -37,7 +37,9 @@ public static class LibraryCatalog
     {
         if (card == null) return false;
         if (card is IDraftContent) return !LibrarySettings.Instance.IsToken(card.GetType().Name);
-        return !(card is IHubrisContent) && CollectibleCards().Contains(card.GetType().Name);
+        // Built Hubris cards count once a Hubris run can offer them (HubrisPools); tokens and a god's own cards don't.
+        if (card is IHubrisContent) return HubrisPools.CanOffer(card.GetType());
+        return CollectibleCards().Contains(card.GetType().Name);
     }
 
     /// <summary>

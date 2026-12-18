@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 // New rituals from the Hubris design pass (Docs/Design/HubrisContent.md §7, R1-R13). Each god keeps its offerings:
 // Hestia Crop; Hera Blood, Crop, Scroll; Athena Blood, Scroll; Hephaestus Bone, Scroll; Dionysus Blood, Crop; the Muse
 // Scroll; and the new gods Prometheus (Blood, Scroll), Hecate (Bone, Scroll) and Artemis (Blood, Bone, Crop).
@@ -78,9 +80,31 @@ public class ArtemisMajor : DraftRitual
 }
 
 // Third pass (§17, R14-R15): Pan, sharing Dionysus's offerings (Blood, Crop). Rival: Apollo (the music contest).
-public class PanMinor : DraftRitual
+// Built (first Hubris slice). Not in the temples' pool yet: HubrisPools has no ritual list, so it's reached in the test
+// chamber's Rituals row.
+public class PanMinor : Ritual, IHubrisContent
 {
-    public PanMinor() : base("Pan\nMinor", "Add a Panic to your hand", blood: 1, crop: 1) { }
+    public PanMinor()
+    {
+        Name = "Pan\nMinor";
+        Description = "Add a Panic to your hand";
+        Costs = new Dictionary<OfferingType, int>()
+        {
+            { OfferingType.Blood, 1 },
+            { OfferingType.Bone, 0 },
+            { OfferingType.Crop, 1 },
+            { OfferingType.Scroll, 0 },
+        };
+    }
+
+    public override List<ITarget> GetTargets() => new List<ITarget> { Owner };
+
+    public override void ExecuteEffect(ITarget target)
+    {
+        Panic panic = new Panic();
+        panic.Init(Owner);
+        Owner.GameState.ActionHandler.AddAction(new AddCardCopyToHandAction(panic), true);
+    }
 }
 
 // Panic Fear (panikon deima): the attack deck's engine.

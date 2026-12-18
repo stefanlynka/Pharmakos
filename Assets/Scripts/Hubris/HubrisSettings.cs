@@ -29,6 +29,10 @@ public class HubrisSettings : ScriptableObject
     [Tooltip("Zeus comes for every Hecatomb, even one made with his own rituals (the first playable slice has only his fight). Off: each fed god's rival comes (HubrisRules.RivalOf).")]
     public bool ZeusAnswersEveryHecatomb = true;
 
+    [Header("Card pools")]
+    [Tooltip("How likely a rare card (every Acolyte; Eosphorus, Hesperus, Persephone, Eileithyia) is to fill a card reward or shop slot, against 1 for any other card. 1/3: a third as likely.")]
+    [Range(0.05f, 1f)] public float RareCardWeight = 1f / 3f;
+
     [Header("Sound")]
     [Tooltip("The HECATOMB sting (Audio/SFX/Hubris/Hecatomb, on the SFX source).")]
     [Range(0f, 1f)] public float HecatombVolume = 0.5f;

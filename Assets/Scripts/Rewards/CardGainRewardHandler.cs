@@ -57,7 +57,7 @@ public class CardGainRewardHandler : MonoBehaviour
             List<Card> open = pool.FindAll(card => !copies.TryGetValue(card.GetType(), out int n) || n < MaxCopiesOffered);
             if (open.Count == 0)
                 break;
-            Card picked = open[Controller.Instance.MetaRNG.Next(0, open.Count)];
+            Card picked = open[HubrisPools.PickIndex(open, Controller.Instance.MetaRNG)];
             copies[picked.GetType()] = copies.TryGetValue(picked.GetType(), out int had) ? had + 1 : 1;
             offer.Add(picked.MakeBaseCopy());
         }

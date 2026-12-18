@@ -3,32 +3,32 @@
 
 // ---- Turn-trigger doublers (C30, C31, C33, C34): each makes one timing happen one more time ----
 
-public class Eosphorus : DraftFollower
+public class Eosphorus : DraftFollower, IRareCard
 {
     public Eosphorus() : base("Eosphorus", 2, FollowerType.Divine, 1, 3,
         "Your start-of-turn effects happen one more time", "Helios", IconType.Sundial) { }
 }
 
-public class Hesperus : DraftFollower
+public class Hesperus : DraftFollower, IRareCard
 {
     public Hesperus() : base("Hesperus", 2, FollowerType.Divine, 1, 3,
         "Your end-of-turn effects happen one more time", "Endymion", IconType.Sundial) { }
 }
 
 // Goddess of childbirth: everything that enters happens twice.
-public class Eileithyia : DraftFollower
+public class Eileithyia : DraftFollower, IRareCard
 {
     public Eileithyia() : base("Eileithyia", 2, FollowerType.Divine, 1, 3,
         "Your On Enter effects happen one more time", "Atalanta", IconType.Horn) { }
 }
 
-public class Persephone : DraftFollower
+public class Persephone : DraftFollower, IRareCard
 {
     public Persephone() : base("Persephone", 2, FollowerType.Divine, 1, 3,
         "Your On Death effects happen one more time", "Phantasma", IconType.Skull) { }
 }
 
-// ---- Multipliers (C10-C12): built. OfferingBonus.Extra counts them live from the row ----
+// ---- Multipliers (C10-C12): built. OneMore.Extra counts them live from the row ----
 
 public class Triptolemus : BuiltFollower, IOneMoreOffering
 {

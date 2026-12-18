@@ -13,9 +13,10 @@ public interface IOneMoreOffering
 /// <summary>
 /// The four places that make offerings (Player.SummonFollower, Spell.Play, FollowerDeathAction, Player.ChangeHealth)
 /// ask here how many more the player making it gets. Pure model code: it reads the player's effects and row live, so
-/// deep copies need nothing of their own, and a multiplier that switches sides helps its new owner.
+/// deep copies need nothing of their own, and a multiplier that switches sides helps its new owner. Effects may instead
+/// raise <see cref="Player.OfferingBonus"/> in Apply and lower it in Unapply (the favours do); it's added in here too.
 /// </summary>
-public static class OfferingBonus
+public static class OneMore
 {
     /// <summary>
     /// How many more of this offering the player gets each time the base rule makes it. Player effects that add to it
@@ -27,6 +28,9 @@ public static class OfferingBonus
             return 0;
 
         int extra = 0;
+        if (player.OfferingBonus != null && player.OfferingBonus.TryGetValue(type, out int counted))
+            extra += System.Math.Max(0, counted);
+
         foreach (PlayerEffect effect in player.PlayerEffects)
         {
             if (effect is IOneMoreOffering more && more.OneMoreOf == type)

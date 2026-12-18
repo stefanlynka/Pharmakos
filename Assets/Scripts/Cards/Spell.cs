@@ -31,7 +31,7 @@ public class Spell : Card, ITarget
         GameAction newAction = new PlaySpellAction(Owner, this, target);
         Owner.GameState.ActionHandler.AddAction(newAction);
 
-        GameAction offeringAction = new CreateOfferingAction(Owner, OfferingType.Scroll, 1 + OfferingBonus.Extra(Owner, OfferingType.Scroll), Owner.ITargetID, GameState.CurrentPlayer.ITargetID);
+        GameAction offeringAction = new CreateOfferingAction(Owner, OfferingType.Scroll, 1 + OneMore.Extra(Owner, OfferingType.Scroll), Owner.ITargetID, GameState.CurrentPlayer.ITargetID);
         GameState.ActionHandler.AddAction(offeringAction);
 
     }

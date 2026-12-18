@@ -22,6 +22,20 @@ public class Player : ITarget
 
     public Dictionary<OfferingType, int> Offerings = new Dictionary<OfferingType, int>();
     public Dictionary<OfferingType, int> FollowerCostReductions = new Dictionary<OfferingType, int>();
+    /// <summary>
+    /// "One more" offering from player effects (the Hubris favours raise it in Apply and lower it in Unapply): added by
+    /// <see cref="OneMore.Extra"/> to each offering this player makes. Not copied: a deep copy reapplies the player's
+    /// effects, which rebuild it.
+    /// </summary>
+    public Dictionary<OfferingType, int> OfferingBonus = new Dictionary<OfferingType, int>()
+        {
+            { OfferingType.Gold, 0},
+            { OfferingType.Blood, 0},
+            { OfferingType.Bone, 0},
+            { OfferingType.Crop, 0},
+            { OfferingType.Scroll, 0},
+        };
+
     public Dictionary<OfferingType, int> RitualCostReductions = new Dictionary<OfferingType, int>()
         {
             { OfferingType.Gold, 0},
@@ -707,7 +721,7 @@ public class Player : ITarget
         // Trigger Offerings
         if (createCrop)
         {
-            int crop = 1 + OfferingBonus.Extra(GameState.CurrentPlayer, OfferingType.Crop);
+            int crop = 1 + OneMore.Extra(GameState.CurrentPlayer, OfferingType.Crop);
             GameAction newAction = new CreateOfferingAction(GameState.CurrentPlayer, OfferingType.Crop, crop, follower.ID, GameState.CurrentPlayer.ITargetID);
             GameState.ActionHandler.AddAction(newAction);
             //if (createCrop) GameState.CurrentPlayer.ChangeOffering(OfferingType.Crop, 1);
@@ -821,7 +835,7 @@ public class Player : ITarget
         {
             // The fight ends on a killing blow, so don't fly blood tokens out of the dying player.
             bool animateBlood = value > 0 || Health > 0;
-            int blood = Mathf.Abs(value) + OfferingBonus.Extra(GameState.CurrentPlayer, OfferingType.Blood);
+            int blood = Mathf.Abs(value) + OneMore.Extra(GameState.CurrentPlayer, OfferingType.Blood);
             GameAction newAction = new CreateOfferingAction(GameState.CurrentPlayer, OfferingType.Blood, blood, ITargetID, GameState.CurrentPlayer.ITargetID, animateBlood);
             GameState.ActionHandler.AddAction(newAction);
         }

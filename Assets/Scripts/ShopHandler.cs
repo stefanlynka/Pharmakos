@@ -178,7 +178,7 @@ public class ShopHandler : MonoBehaviour
         int cardCount = Mathf.Min(CardSlotCount, cardPool.Count);
         for (int i = 0; i < cardCount; i++)
         {
-            int idx = Controller.Instance.MetaRNG.Next(0, cardPool.Count);
+            int idx = HubrisPools.PickIndex(cardPool, Controller.Instance.MetaRNG);
             _shopCards.Add(cardPool[idx]);
             cardPool.RemoveAt(idx);
         }
