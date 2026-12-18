@@ -530,7 +530,7 @@ All passive (Stefan, 17 Dec: no trinkets you activate, for now).
 | W9 | Final Rites, Macabre Festivities, Prophetic Draught | only from the Demeter event | Shop and reward pools: they're the converters that let any engine feed any altar | **Built:** Macabre Festivities in the Bacchanalia's rewards, Final Rites in Troy's (Hector's funeral), Prophetic Draught in Delphi's; all three reach the shop |
 | W10 | Hermes Major | Sc5, cast 0.1 times a fight | Sc4 | **Built** |
 | W11 | Blessing (spell) | name clashes with the god reward | Rename to **Paean** (§3) | **Built:** the class stays `Blessing` (saves); Melpomene's text says Paean |
-| W12 | **Gold banking** | Gold resets every turn | **A base rule:** unspent Gold carries over to your next turn, **up to 10** (Stefan, 17 Dec) | **Built:** up to 10 banked on top of each turn's Gold (`Player.MaxBankedGold`); the player only until open question 1 is answered; the Compendium's Combat chapter says so |
+| W12 | **Gold banking** | Gold resets every turn | **A base rule:** unspent Gold carries over to your next turn, **up to 10** (Stefan, 17 Dec) | **Built:** up to 10 banked on top of each turn's Gold (`Player.MaxBankedGold`), both sides (Stefan, 17 Dec); each fight starts fresh; the Compendium's Combat chapter says so |
 
 ### W5: the expensive cards as one-card engines
 
@@ -651,11 +651,10 @@ Answered (17 Dec):
 5. **Persephone:** doubles On Death only; Eileithyia (C34) doubles On Enter.
 6. **Acolyte of Hades:** hits both sides.
 7. **Eros (B13):** left as it is.
+8. **Does the enemy bank Gold too?** Yes, both sides bank.
 
 Open:
 
-1. **Does the enemy bank Gold too?** [No: the AI spends everything anyway, so it would only matter for the god fights.]
-   Built that way for now: `IsHuman` in `Player.DoEndOfTurnActions`.
-2. **The Gold dial reads "15/5"** once Gold is banked (current / per turn). Players may read it as a bug. Show the
+1. **The Gold dial reads "15/5"** once Gold is banked (current / per turn). Players may read it as a bug. Show the
    banked part apart (a second number or a gold rim), or show only the current Gold? [Show only the current Gold,
    with the per-turn amount in its tooltip.]
