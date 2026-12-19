@@ -48,10 +48,6 @@
     {
      "t5": "an impasto oil painting of a greek goddess, athena, she has short black hair, she is wearing a dark blue bronze breastplate over long dark red traditional greek robes that cover her from neck to ankle, she is kneeling behind a large round bronze shield, she is holding the shield up, arrows are breaking against the shield, her eyes are covered by a horizontal line of dark blue and black static, the background is light grey stone, she is fully clothed, heavy thick brushstrokes,",
      "note": "auto: round 1 turned the armour into bra-like tops"
-    },
-    {
-     "t5": "an impasto oil painting of a greek goddess, athena, she has short black hair, she is wearing a full dark blue bronze cuirass that covers her whole torso from collarbones to hips, over a heavy long-sleeved dark red gown, no skin shows below her neck, she is kneeling behind a large round bronze shield, she is holding the shield up, arrows are breaking against the shield, her eyes are covered by a horizontal line of dark blue and black static, the background is light grey stone, she is fully clothed, modestly dressed, heavy thick brushstrokes,",
-     "note": "auto: round 2 still drew a bra-like breastplate; now a full cuirass"
     }
    ]
   },
@@ -62,7 +58,13 @@
    "current": "Assets/Resources/Images/Rituals/HephaestusMajor.png",
    "subject": "an ancient greek god, he has medium curly black hair, he is wearing white traditional greek robes, he is sitting at a workbench, he is holding up a curved bronze blade he has just forged, tools hang on the wall behind him, sparks drift in the air, his eyes are covered in a cloud of dark blue static, the background is a dark cave lit by the glow of a forge, he is fully clothed,",
    "t5": "an impasto oil painting of an ancient greek god, he has medium curly black hair, he is wearing white traditional greek robes, he is sitting at a workbench, he is holding up a curved bronze blade he has just forged, tools hang on the wall behind him, sparks drift in the air, his eyes are covered in a cloud of dark blue static, the background is a dark cave lit by the glow of a forge, he is fully clothed, heavy thick brushstrokes,",
-   "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, static covering eyes, dark background,"
+   "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, static covering eyes, dark background,",
+   "rounds": [
+    {
+     "t5": "an impasto oil painting of an ancient greek god, he has medium curly black hair, he is wearing white traditional greek robes, he is sitting at a workbench, he is holding up a curved bronze blade he has just forged, tools hang on the wall behind him, sparks drift in the air, a thick band of dark blue static completely hides his eyes and the top of his nose, no eyes are visible, the background is a dark cave lit by the glow of a forge, he is fully clothed, heavy thick brushstrokes,",
+     "note": "Stefan: needs the eyes better obscured. A thicker band that hides the eyes and the top of the nose."
+    }
+   ]
   },
   {
    "name": "DionysusMajor",
@@ -71,7 +73,13 @@
    "current": "Assets/Resources/Images/Rituals/DionysusMinor.png",
    "subject": "an ancient greek god, he has medium curly brown hair, he has a short beard, he is wearing dark green traditional greek robes, he is standing with his arms raised, he is laughing, he is holding a wooden cup overflowing with wine above his head, wine is splashing, dancing revellers surround him in the firelight, a dark red line of static covers his eyes, the background is dark grapevines, he is fully clothed,",
    "t5": "an impasto oil painting of an ancient greek god, he has medium curly brown hair, he has a short beard, he is wearing dark green traditional greek robes, he is standing with his arms raised, he is laughing, he is holding a wooden cup overflowing with wine above his head, wine is splashing, dancing revellers surround him in the firelight, a dark red line of static covers his eyes, the background is dark grapevines, he is fully clothed, heavy thick brushstrokes,",
-   "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, static covering eyes, dark background,"
+   "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, static covering eyes, dark background,",
+   "rounds": [
+    {
+     "t5": "an impasto oil painting of an ancient greek god, he has medium curly brown hair, he has a short beard, he is wearing dark green traditional greek robes, he is standing with his arms raised, he is laughing, he is holding a wooden cup overflowing with wine above his head, wine is splashing, dancing revellers surround him in the firelight, a thick band of dark red static completely hides his eyes and the top of his nose, no eyes are visible, the background is dark grapevines, he is fully clothed, heavy thick brushstrokes,",
+     "note": "Stefan: needs the eyes better obscured. A thicker band that hides the eyes and the top of the nose."
+    }
+   ]
   },
   {
    "name": "MuseMajor",
@@ -121,10 +129,6 @@
     {
      "t5": "an impasto oil painting of an ancient greek goddess, artemis, the huntress, she has long auburn hair tied back, she is wearing a long silver grey hunting chiton that covers her from neck to knee, with a deer skin cloak over her shoulders, her chest and stomach are covered, she is unleashing two lean black hunting hounds, the hounds are bounding forward, her eyes are covered by a horizontal line of silver and black static, the background is a dark forest under moonlight, she is fully clothed, heavy thick brushstrokes,",
      "note": "auto: round 1 drifted to low-cut tops and bare midriffs"
-    },
-    {
-     "t5": "an impasto oil painting of an ancient greek goddess, artemis, the huntress, she has long auburn hair tied back, she is wearing a heavy long-sleeved silver grey hunting tunic laced up to her throat, leather belt, a deer skin cloak over her shoulders, no skin shows below her neck, she is unleashing two lean black hunting hounds, the hounds are bounding forward, her eyes are covered by a horizontal line of silver and black static, the background is a dark forest under moonlight, she is fully clothed, modestly dressed, heavy thick brushstrokes,",
-     "note": "auto: round 2 still showed bare midriffs; now a tunic laced to the throat"
     }
    ]
   },
@@ -140,10 +144,6 @@
     {
      "t5": "an impasto oil painting of an ancient greek goddess, artemis, the mistress of beasts, she has long auburn hair tied back, she is wearing a long silver grey hunting chiton that covers her from neck to knee, with a deer skin cloak over her shoulders, her chest and stomach are covered, she is standing with her arms spread, she holds a stag by its antlers in one hand and a lion by its mane in the other, wild animals gather around her, her eyes are covered by a horizontal line of silver and black static, the background is a dark forest under moonlight, she is fully clothed, heavy thick brushstrokes,",
      "note": "auto: round 1 drifted to low-cut tops and bare midriffs"
-    },
-    {
-     "t5": "an impasto oil painting of an ancient greek goddess, artemis, the mistress of beasts, she has long auburn hair tied back, she is wearing a heavy long-sleeved silver grey hunting tunic laced up to her throat, leather belt, a deer skin cloak over her shoulders, no skin shows below her neck, she is standing with her arms spread, she holds a stag by its antlers in one hand and a lion by its mane in the other, wild animals gather around her, her eyes are covered by a horizontal line of silver and black static, the background is a dark forest under moonlight, she is fully clothed, modestly dressed, heavy thick brushstrokes,",
-     "note": "auto: round 2 still showed bare midriffs; now a tunic laced to the throat"
     }
    ]
   },

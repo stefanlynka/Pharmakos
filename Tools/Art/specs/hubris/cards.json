@@ -149,7 +149,13 @@
    "text": "Divine · 1/4\nStart of your turn: Gain 2 life",
    "current": "Assets/Resources/Images/Cards/Asclepius.png",
    "subject": "the goddess of health, a calm woman in white robes feeding a serpent from a shallow bowl, soft clean light, a pale background",
-   "tags": "goddess of health, serpent, bowl"
+   "tags": "goddess of health, serpent, bowl",
+   "rounds": [
+    {
+     "subject": "the goddess of health, a calm woman in long white robes feeding a large serpent from a shallow bronze bowl, standing in a temple courtyard of marble columns with a garden of cypress trees behind her, warm evening light",
+     "note": "Stefan: the background was pure white, not a real place. Now a temple courtyard with a garden"
+    }
+   ]
   },
   {
    "name": "BloodDebt",
@@ -165,7 +171,13 @@
    "text": "Spell\nAdd 3 Heralds to your hand",
    "current": "Assets/Resources/Images/Cards/Scry.png",
    "subject": "oak leaves written with prophecies, swirling in the wind out of the mouth of a cave, dim golden light, dark background, dark scene",
-   "tags": "prophecy, oak leaves, cave"
+   "tags": "prophecy, oak leaves, cave",
+   "rounds": [
+    {
+     "subject": "oak leaves written with prophecies swirling in a deep blue wind out of the mouth of a dark cave, cold blue light glowing between the leaves, dark background, dark scene",
+     "note": "Stefan: very spell heavy, so more blue (Scroll)"
+    }
+   ]
   },
   {
    "name": "Echo",
@@ -264,6 +276,10 @@
     {
      "subject": "close-up of a lean black greyhound running at full speed through a dark forest, teeth bared, ears back, only the dog, dark scene",
      "note": "auto: round 2 still added hunters; no hunting words, only the dog"
+    },
+    {
+     "subject": "a black hound leaping toward the viewer with its teeth bared, ears back, lit from the side, plain dark background, dark scene",
+     "note": "Stefan: still had hunters. No forest now, only the dog on a dark background"
     }
    ]
   },
@@ -303,7 +319,13 @@
    "text": "Object · 0/6\nImmobile\nStart of your turn: Gain 1 Crop for each turn this has stayed alive",
    "current": "Assets/Resources/Images/Cards/Corridor.jpg",
    "subject": "a round stone hearth with a low steady fire, bread and a cup of wine laid beside it, a warm glow, dark background, dark scene",
-   "tags": "hearth, fire"
+   "tags": "hearth, fire",
+   "rounds": [
+    {
+     "subject": "a round stone hearth with a low steady fire burning on it, bread and a cup of wine laid beside it, an empty dark room, nobody in the scene, a warm glow, dark background, dark scene",
+     "note": "Stefan: shouldn't contain people"
+    }
+   ]
   },
   {
    "name": "ActaeonsStag",
@@ -349,7 +371,13 @@
    "text": "Mortal · 0/0\nDies as it enters",
    "current": "Assets/Resources/Images/Cards/Ataphoi.png",
    "subject": "a pale gaunt man in rags kneeling with his head bowed, a cord noose around his neck, dark background, dark scene",
-   "tags": "doomed man, kneeling"
+   "tags": "doomed man, kneeling",
+   "rounds": [
+    {
+     "subject": "a pale gaunt doomed man in ragged white cloth kneeling with his head bowed, bone white skin, a cord noose around his neck, old white bones scattered on the ground around him, dark background, dark scene",
+     "note": "Stefan: more white, since this is all about the Bone offering"
+    }
+   ]
   },
   {
    "name": "Adonis",
@@ -362,6 +390,10 @@
     {
      "subject": "a beautiful bare-headed young hunter in a short greek tunic lying in the grass, wounded in the thigh, red anemone flowers springing up where his blood falls, soft light",
      "note": "auto: round 1 gave him modern hats and shirts"
+    },
+    {
+     "subject": "a beautiful young hunter with short curly hair, wearing a green ancient greek tunic belted at the waist and leather sandals, lying wounded in the grass, a hunting spear beside him, red anemone flowers springing up where his blood falls, soft light",
+     "note": "Stefan: the clothing was wrong. Now a belted green greek tunic (green for Crop)"
     }
    ]
   },
@@ -385,7 +417,13 @@
    "text": "Mortal · 1/4\nWhen you lose life on your turn, summon a 1/1 Peltast (3 times a turn)",
    "current": "Assets/Resources/Images/Cards/Menelaus.png",
    "subject": "a warrior king sowing dragon's teeth into a ploughed field, armed men rising out of the furrows behind him, dusk",
-   "tags": "dragon's teeth, warriors"
+   "tags": "dragon's teeth, warriors",
+   "rounds": [
+    {
+     "subject": "an ancient greek king in a bronze corinthian helmet with a red horsehair crest, a bronze cuirass and a red cloak, sowing dragon's teeth into a ploughed field, armed greek hoplites rising out of the furrows behind him, dusk",
+     "note": "Stefan: didn't look like greek armour or a king. Now a crested corinthian helmet, bronze cuirass and red cloak"
+    }
+   ]
   },
   {
    "name": "Moros",
