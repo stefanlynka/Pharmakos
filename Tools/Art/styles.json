@@ -78,17 +78,17 @@
       "clip_l": "oil painting, impasto, white background, {tags}"
     },
     "icon": {
-      "about": "Trinket / blessing / anathema icons (Images/Icons, 349x349): one object painted on white, cut out and placed on the marble disc of Icons/Rituals/RitualFrame.png (board.py does the framing). Recipe read from the archived icon PNGs.",
+      "about": "Trinket / blessing / anathema icons (Images/Icons, 349x349): one object painted on white, cut out (BiRefNet) and placed on the marble disc of Icons/Rituals/RitualFrame.png (board.py does the framing). Recipe C of the 18 Dec icon test (Claude/Art/icontest): a painterly impasto oil painting, chosen by Stefan over the archive's 'detailed digital art' recipe, which looks like stock AI art.",
       "size": [
         512,
         512
       ],
-      "guidance": 3.0,
-      "impasto": 0.0,
+      "guidance": 2.5,
+      "impasto": 0.5,
       "guard": false,
       "eyes": false,
-      "t5": "detailed digital art of {subject} on a white background, there are no shadows,",
-      "clip_l": "painting, detailed, digital art, oil painting, {tags}"
+      "t5": "an impasto oil painting of {subject}, thick painterly brushstrokes, the object alone on a plain white background, no shadows,",
+      "clip_l": "oil painting, chiaroscuro, ancient greek, impasto, thick brushstrokes, {tags}"
     }
   }
 }

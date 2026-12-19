@@ -67,8 +67,8 @@
    "group": "Blessings",
    "text": "The first time each turn you've made all four offerings, gain 1 of each",
    "current": "Assets/Resources/Images/Icons/Trinkets/CyclopsEye.png",
-   "subject": "four small puffing cloud faces blowing swirls of wind toward each other",
-   "tags": "wind, clouds"
+   "subject": "four dark grey storm clouds with puffing faces blowing blue swirls of wind toward each other",
+   "tags": "clouds, wind"
   },
   {
    "name": "QueenOfHeavenBlessing",
@@ -85,8 +85,8 @@
    "group": "Blessings",
    "text": "When you gain life, you gain it again (the second time doesn't repeat)",
    "current": "Assets/Resources/Images/Icons/Rituals/HeraMajor.png",
-   "subject": "a silver jug pouring a stream of milk that turns into white stars",
-   "tags": "milk, stars"
+   "subject": "a shallow bronze dish holding a dark blue night sky, a pale band of milky white stars spilling across it",
+   "tags": "night sky, stars, dish"
   },
   {
    "name": "ArgussEyesBlessing",
