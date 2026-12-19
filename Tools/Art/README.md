@@ -115,6 +115,26 @@ CLIP-L prompt is the style plus the job's short `tags`.
 - **Reproducible:** `rerun` of AphroditeMinor, and `gen` with its verbatim prompts and seed, both give a
   pixel-identical copy of the in-game image (checked 2026-12-18).
 
+## ComfyUI workflows for hand use (`workflows/`)
+
+These scripts write UI workflows into ComfyUI's Workflows list (`~/comfyui/ComfyUI/user/default/workflows`).
+Re-running one overwrites any edits saved in ComfyUI under the same name.
+
+- `make_klein_workflow.py` writes **Hecatomb Klein** (FLUX.2 Klein 4B distilled: 4 steps, cfg 1, about 5 s) and
+  **Hecatomb Klein Base** (20 steps, cfg 5, the negative prompt works, about 36 s). Klein can't load the Flux.1
+  LoRAs. On the Scheduler node, keep the width and height equal to the image size.
+- `make_tagger_workflow.py` writes **Hecatomb Tagger**. It runs an image through JoyCaption Beta One (GGUF Q4_K_M,
+  descriptive sentences), shows the caption, then feeds the caption plus the house style line to Klein. Bypass the
+  Klein group (Ctrl+B) to caption only. A caption takes about a minute on the CPU.
+  - **Why the CPU:** the llama.cpp in `comfyui_env` is CPU-only, and the 16 GB bf16 JoyCaption (`JC` node) ran
+    the machine out of RAM and got ComfyUI killed. On the CPU it never competes with Klein for VRAM.
+  - **Two workarounds for the GGUF build not stopping** (after its answer it writes "###### ASSISTANT:" and repeats
+    itself): `max_new_tokens` is capped at 320, and a RegexReplace node cuts everything from the first `###`.
+  - The script reads node widget orders from the running server's `/object_info`, so ComfyUI must be up when you
+    run it.
+  - Klein's Qwen3 text encoder reads sentences, so Booru tag lists (the old `TaggerBooru`) are a poor fit. The old
+    `TaggerFlux` uses Florence-2 nodes that aren't installed on this drive.
+
 ## Server etiquette
 
 The tool finds the server at `$COMFYUI_URL`, `192.168.1.73:8188` (where `~/comfyui/webui.sh` listens), then
