@@ -5,7 +5,7 @@
 #
 # Each argument after the log is one step (join specs drafted together with +). A step is rerun
 # until it exits 0; drafting skips images that already exist, so a rerun picks up where the crash
-# left it. ComfyUI's webui.sh restarts it after a ROCm abort, but an abort sometimes hangs the
+# left it, or after a minute when ComfyUI was busy with another job. ComfyUI's webui.sh restarts it after a ROCm abort, but an abort sometimes hangs the
 # process instead: if ComfyUI hasn't answered for 3 minutes, the hung main.py is killed and
 # webui.sh started again in the background (output in Claude/Art/comfyui.log).
 cd "$(dirname "$0")/../.." || exit 1
@@ -22,9 +22,11 @@ revive() {
 }
 for step in "$@"; do
   IFS=+ read -ra specs <<< "$step"
-  for try in $(seq 8); do
+  for try in $(seq 30); do
     echo "=== $step (try $try) $(date +%T)"
     python3 -u Tools/Art/board.py draft "${specs[@]}" && break
+    # A crash, or ComfyUI busy with someone else's job (board.py won't queue behind it): wait, then go again.
+    sleep 60
     revive || exit 1
   done
 done
