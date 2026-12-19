@@ -7,7 +7,7 @@ PROMPT = ("white and black ghostly figure floating in the darkness, the figure l
           "highly saturated color, impasto,")
 NEG = "photo, photorealistic, 3d render, digital art, smooth, glossy, airbrushed, text, watermark"
 
-def build(unet, steps, cfg, title):
+def build(unet, steps, cfg, title, prompt=PROMPT, neg=NEG, note=None):
     nodes, links = [], []
     def node(nid, typ, pos, size, inputs, outputs, widgets, title=None):
         n = {"id": nid, "type": typ, "pos": pos, "size": size, "flags": {}, "order": nid, "mode": 0,
@@ -22,8 +22,8 @@ def build(unet, steps, cfg, title):
     node(1, "UNETLoader", [0, 0], [330, 82], [], [("MODEL", "MODEL")], [unet, "default"])
     node(2, "CLIPLoader", [0, 130], [330, 106], [], [("CLIP", "CLIP")], ["qwen_3_4b.safetensors", "flux2", "default"])
     node(3, "VAELoader", [0, 290], [330, 58], [], [("VAE", "VAE")], ["flux2-vae.safetensors"])
-    node(4, "CLIPTextEncode", [380, 0], [420, 200], [("clip", "CLIP")], [("CONDITIONING", "CONDITIONING")], [PROMPT], "Prompt")
-    node(5, "CLIPTextEncode", [380, 240], [420, 120], [("clip", "CLIP")], [("CONDITIONING", "CONDITIONING")], [NEG if cfg > 1 else ""],
+    node(4, "CLIPTextEncode", [380, 0], [420, 200], [("clip", "CLIP")], [("CONDITIONING", "CONDITIONING")], [prompt], "Prompt")
+    node(5, "CLIPTextEncode", [380, 240], [420, 120], [("clip", "CLIP")], [("CONDITIONING", "CONDITIONING")], [neg if cfg > 1 else ""],
          "Negative (only used when cfg > 1)")
     node(6, "CFGGuider", [850, 0], [270, 98], [("model", "MODEL"), ("positive", "CONDITIONING"), ("negative", "CONDITIONING")], [("GUIDER", "GUIDER")], [cfg])
     node(7, "EmptyFlux2LatentImage", [850, 140], [270, 106], [], [("LATENT", "LATENT")], [832, 1248, 1], "Size (card 832x1248, god 1024x1024)")
@@ -39,7 +39,7 @@ def build(unet, steps, cfg, title):
         "Base (flux-2-klein-base-4b): 20 steps, cfg 5, negative prompt works, ~36 s.\n\n"
         "Klein reads plain sentences well. It can't use the Flux.1 LoRAs (gopFLUX, impasto); a Klein LoRA goes "
         "between the UNET loader and the guider (LoraLoaderModelOnly).\n\n"
-        "When you change the size, set the same width/height on the Scheduler."], "Notes")
+        "When you change the size, set the same width/height on the Scheduler."] if note is None else [note], "Notes")
     global nodes_by; nodes_by = {n["id"]: n for n in nodes}
     link(1, 0, 6, 0); link(2, 0, 4, 0); link(2, 0, 5, 0); link(4, 0, 6, 1); link(5, 0, 6, 2)
     link(10, 0, 11, 0); link(6, 0, 11, 1); link(9, 0, 11, 2); link(8, 0, 11, 3); link(7, 0, 11, 4)
@@ -47,7 +47,27 @@ def build(unet, steps, cfg, title):
     return {"id": str(uuid.uuid4()), "revision": 0, "last_node_id": len(nodes), "last_link_id": len(links), "nodes": nodes,
             "links": links, "groups": [], "config": {}, "extra": {"ds": {"scale": 0.7, "offset": [60, 80]}}, "version": 0.4}
 
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import klein_draft
+STYLE_PROMPT = klein_draft.prompt_for("a bearded smith god in a leather apron raising a heavy hammer over a glowing anvil, his eyes "
+                                      "hidden by a band of dark static", "fiery orange")
+STYLE_NOTE = ("Hecatomb Klein Style: the June-card look on FLUX.2 Klein 4B base (cfg 5, 20 steps, euler).\n\n"
+              "Edit only the subject (after the colon) and the background colour ('smoky ... fading to black'). Keep the rest.\n\n"
+              "Drafting: 12 steps keeps the same composition as 20 on the same seed, so draft at 12 and re-run the picked seed at 20.\n\n"
+              "Faces: say how the face is hidden (shadow, helmet, cup, static band). Gods: 768x768 and remove 'visible eyes' from the "
+              "negative if the prompt describes a static band.\n\n"
+              "Daylight subjects: replace the background phrase with 'against a background of <colour>'.\n\n"
+              "Command line: Tools/Art/klein_draft.py does the same with contact sheets.")
+FORCE = "--force" in sys.argv   # without it, existing workflows (maybe edited and saved in ComfyUI) are left alone
+
+def write(fname, wf):
+    path = os.path.join(OUT, fname)
+    if os.path.exists(path) and not FORCE:
+        print("kept", path, "(exists; --force to overwrite)"); return
+    json.dump(wf, open(path, "w"), indent=1); print("wrote", path)
+
+write("Hecatomb Klein Style.json", build("flux-2-klein-base-4b.safetensors", 20, 5.0, "style", STYLE_PROMPT, klein_draft.NEG, STYLE_NOTE))
 for fname, args in (("Hecatomb Klein.json", ("flux-2-klein-4b.safetensors", 4, 1.0, "distilled")),
                     ("Hecatomb Klein Base.json", ("flux-2-klein-base-4b.safetensors", 20, 5.0, "base"))):
-    json.dump(build(*args), open(os.path.join(OUT, fname), "w"), indent=1)
-    print("wrote", os.path.join(OUT, fname))
+    write(fname, build(*args))

@@ -115,14 +115,40 @@ CLIP-L prompt is the style plus the job's short `tags`.
 - **Reproducible:** `rerun` of AphroditeMinor, and `gen` with its verbatim prompts and seed, both give a
   pixel-identical copy of the in-game image (checked 2026-12-18).
 
+## FLUX.2 Klein in the June-card style (`klein_draft.py`)
+
+Found by prompt iteration on 19 Dec 2026 (working sheets and notes in `Claude/Art/klein-style/`).
+- **Model and settings:** Klein 4B **base**, cfg 5, euler, Flux2Scheduler, 20 steps, 512x768 (768x768 for gods). Text-to-image only.
+- **The distilled 4-step Klein won't do it.** It ignores the negative prompt, and the same prompt comes out as glossy comic art.
+- **The prompt carries the style.** It's a prose description of the medium (palette knife, crusty impasto vs thin scraped
+  areas, dirty colours mixed with black, ragged edges dissolving into the dark, an off-centre diagonal composition), the
+  subject written as a sentence, and a smoky background in one colour per subject. The negative bans
+  gloss/3d/illustration/neon/sepia/plaster statue/visible eyes. The exact text is `STYLE` / `NEG` in `klein_draft.py`.
+- **Klein follows content far better than Flux.1.** It drew Atropos cutting a golden thread with shears, Dionysus's cup over
+  his eyes, a static band over Hephaestus's eyes and Brontes with his face hidden. Say how a face is hidden rather than
+  "no face".
+- **Drafting:** 12 steps keeps the same composition as 20 on the same seed (about 6.5 s vs 11 s per image).
+- **Things that didn't help:**
+  - reference images through ReferenceLatent: they copy the reference's composition;
+  - a black-frame start;
+  - higher cfg (7) or 30 steps;
+  - dpmpp_2m;
+  - 640x960 (crisper, less like the cards);
+  - asking for "pale" subjects (everything turns into a plaster statue);
+  - "warm ruddy skin" (everything goes dark red).
+- **The FLUX.2 VAE encode returns NaN (black images) on this ROCm setup** unless ComfyUI runs with `--fp32-vae`.
+  Anything that encodes an image (img2img, reference latents) needs that flag; text-to-image doesn't.
+
 ## ComfyUI workflows for hand use (`workflows/`)
 
 These scripts write UI workflows into ComfyUI's Workflows list (`~/comfyui/ComfyUI/user/default/workflows`).
-Re-running one overwrites any edits saved in ComfyUI under the same name.
+make_klein_workflow.py skips workflows that already exist (pass --force to overwrite); make_tagger_workflow.py always overwrites.
 
 - `make_klein_workflow.py` writes **Hecatomb Klein** (FLUX.2 Klein 4B distilled: 4 steps, cfg 1, about 5 s) and
   **Hecatomb Klein Base** (20 steps, cfg 5, the negative prompt works, about 36 s). Klein can't load the Flux.1
   LoRAs. On the Scheduler node, keep the width and height equal to the image size.
+- `make_klein_workflow.py` also writes **Hecatomb Klein Style**: the `klein_draft.py` recipe for hand use (edit only the
+  subject and the background colour). The script leaves existing workflow files alone unless you pass `--force`.
 - `make_tagger_workflow.py` writes **Hecatomb Tagger**. It runs an image through JoyCaption Beta One (GGUF Q4_K_M,
   descriptive sentences), shows the caption, then feeds the caption plus the house style line to Klein. Bypass the
   Klein group (Ctrl+B) to caption only. A caption takes about a minute on the CPU.
