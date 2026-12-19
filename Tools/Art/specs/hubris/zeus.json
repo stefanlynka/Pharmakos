@@ -45,7 +45,13 @@
    "text": "Monster · 3/5\nLow Vision\nEnd of your turn: add a Thunderbolt to your hand",
    "current": "Assets/Resources/Images/Cards/Cyclops.jpg",
    "subject": "a hulking cyclops blacksmith with one single huge eye in the middle of his forehead, hammering a glowing thunderbolt on an anvil, sparks flying around him, the red glow of a forge in the dark",
-   "tags": "cyclops, one eye, forge, anvil, thunderbolt"
+   "tags": "cyclops, one eye, forge, anvil, thunderbolt",
+   "rounds": [
+    {
+     "subject": "a hulking cyclops blacksmith hammering a glowing thunderbolt on an anvil, the red forge glow lights his huge arms and chest from below, his face sunk in deep black shadow, only one single round eye in the centre of his forehead shows in the darkness, dark background, dark scene",
+     "note": "Face in shadow so only the one eye shows (Stefan's pick of approach 1; no glow needed)"
+    }
+   ]
   },
   {
    "name": "Steropes",
@@ -53,7 +59,13 @@
    "text": "Monster · 3/5\nLow Vision\nWhen you cast a spell: deal 1 damage to the enemy Follower with the most Attack",
    "current": "Assets/Resources/Images/Cards/Cyclops.jpg",
    "subject": "a hulking cyclops with one single huge eye in the middle of his forehead, holding up a crackling bolt of lightning that lights his face with cold white light from below, dark background, dark scene",
-   "tags": "cyclops, one eye, lightning"
+   "tags": "cyclops, one eye, lightning",
+   "rounds": [
+    {
+     "subject": "a hulking cyclops giant holding up a crackling bolt of lightning, its cold white light on his arms and shoulders, his head bowed and his face sunk in deep black shadow, only one single round eye in the centre of his forehead shows in the darkness, dark background, dark scene",
+     "note": "Face in shadow so only the one eye shows (Stefan's pick of approach 1; no glow needed)"
+    }
+   ]
   },
   {
    "name": "WhiteBull",
