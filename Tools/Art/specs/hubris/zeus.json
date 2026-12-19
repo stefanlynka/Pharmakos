@@ -50,6 +50,16 @@
     {
      "subject": "a hulking cyclops blacksmith hammering a glowing thunderbolt on an anvil, the red forge glow lights his huge arms and chest from below, his face sunk in deep black shadow, only one single round eye in the centre of his forehead shows in the darkness, dark background, dark scene",
      "note": "Face in shadow so only the one eye shows (Stefan's pick of approach 1; no glow needed)"
+    },
+    {
+     "subject": "a hulking cyclops blacksmith hammering a glowing thunderbolt on an anvil, his head bowed and his whole face completely hidden in deep black shadow, the red glow of the forge lights his huge arms and chest, sparks flying, dark background, dark scene",
+     "count": 12,
+     "note": "Flux only, face fully in shadow, no eyes in the prompt (Stefan)"
+    },
+    {
+     "subject": "a hulking giant blacksmith seen from behind and to the side, hammering a glowing thunderbolt on an anvil, his face turned away into deep shadow, the red glow of the forge on his huge back and arms, sparks flying, dark background, dark scene",
+     "count": 12,
+     "note": "Variant: seen from behind, face turned away"
     }
    ]
   },
@@ -64,6 +74,16 @@
     {
      "subject": "a hulking cyclops giant holding up a crackling bolt of lightning, its cold white light on his arms and shoulders, his head bowed and his face sunk in deep black shadow, only one single round eye in the centre of his forehead shows in the darkness, dark background, dark scene",
      "note": "Face in shadow so only the one eye shows (Stefan's pick of approach 1; no glow needed)"
+    },
+    {
+     "subject": "a hulking cyclops giant holding up a crackling bolt of lightning, its cold white light on his huge arms and shoulders, his head bowed and his whole face completely hidden in deep black shadow, dark background, dark scene",
+     "count": 12,
+     "note": "Flux only, face fully in shadow, no eyes in the prompt (Stefan)"
+    },
+    {
+     "subject": "the dark silhouette of a hulking giant against a sky split by lightning, he holds a crackling bolt of lightning high above his head, his face lost in shadow, dark stormy background, dark scene",
+     "count": 12,
+     "note": "Variant: a silhouette against the lightning"
     }
    ]
   },

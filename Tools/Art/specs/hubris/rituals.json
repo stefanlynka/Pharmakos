@@ -48,6 +48,12 @@
     {
      "t5": "an impasto oil painting of a greek goddess, athena, she has short black hair, she is wearing a dark blue bronze breastplate over long dark red traditional greek robes that cover her from neck to ankle, she is kneeling behind a large round bronze shield, she is holding the shield up, arrows are breaking against the shield, her eyes are covered by a horizontal line of dark blue and black static, the background is light grey stone, she is fully clothed, heavy thick brushstrokes,",
      "note": "auto: round 1 turned the armour into bra-like tops"
+    },
+    {
+     "subject": "a greek goddess, athena, she is wearing a bronze corinthian helmet pulled low so its eye slits are dark and hide her eyes, a heavy dark blue cloak wrapped around her body over long dark red robes, she is kneeling behind a large round bronze shield, she is holding the shield up, arrows are breaking against the shield, the background is light grey stone, she is fully clothed,",
+     "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, dark background,",
+     "count": 12,
+     "note": "No breastplate (it kept turning into a bra top): a heavy cloak, and a corinthian helmet hides her eyes"
     }
    ]
   },
@@ -63,6 +69,17 @@
     {
      "t5": "an impasto oil painting of an ancient greek god, he has medium curly black hair, he is wearing white traditional greek robes, he is sitting at a workbench, he is holding up a curved bronze blade he has just forged, tools hang on the wall behind him, sparks drift in the air, a thick band of dark blue static completely hides his eyes and the top of his nose, no eyes are visible, the background is a dark cave lit by the glow of a forge, he is fully clothed, heavy thick brushstrokes,",
      "note": "Stefan: needs the eyes better obscured. A thicker band that hides the eyes and the top of the nose."
+    },
+    {
+     "subject": "an ancient greek god, he has medium curly black hair, he is wearing white traditional greek robes, he is sitting at an anvil, he is holding up a glowing bronze hammer he has just forged, sparks drift in the air, his eyes are covered in a cloud of dark blue static, the background is a dark cave lit by the glow of a forge, he is fully clothed,",
+     "count": 12,
+     "note": "A hammer instead of the blade, no tools on the wall, the shipped Hephaestus static wording"
+    },
+    {
+     "subject": "an ancient greek god, he has medium curly black hair, he is wearing white traditional greek robes, he is sitting at an anvil, he is holding up a glowing bronze hammer he has just forged, sparks drift in the air, his head is bowed over his work and his face is hidden in deep shadow, the background is a dark cave lit by the glow of a forge, he is fully clothed,",
+     "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, dark background,",
+     "count": 12,
+     "note": "Variant: no static, his face hidden in shadow as he bows over the work"
     }
    ]
   },
@@ -78,6 +95,17 @@
     {
      "t5": "an impasto oil painting of an ancient greek god, he has medium curly brown hair, he has a short beard, he is wearing dark green traditional greek robes, he is standing with his arms raised, he is laughing, he is holding a wooden cup overflowing with wine above his head, wine is splashing, dancing revellers surround him in the firelight, a thick band of dark red static completely hides his eyes and the top of his nose, no eyes are visible, the background is dark grapevines, he is fully clothed, heavy thick brushstrokes,",
      "note": "Stefan: needs the eyes better obscured. A thicker band that hides the eyes and the top of the nose."
+    },
+    {
+     "subject": "an ancient greek god, he has medium curly brown hair, he has a short beard, he is wearing dark green traditional greek robes, he is standing with his arms raised, he is laughing, he is holding a wooden cup overflowing with wine above his head, wine is splashing, dancing revellers surround him in the firelight, his eyes are covered in a cloud of dark red static, the background is dark grapevines, he is fully clothed,",
+     "count": 12,
+     "note": "A cloud of static (Stefan: bands read as bandages or blood)"
+    },
+    {
+     "subject": "an ancient greek god, he has medium curly brown hair, he has a short beard, he is wearing dark green traditional greek robes, he is drinking deeply from a large wooden cup tipped up over his face so the cup hides his eyes, wine spills down his beard, dancing revellers surround him in the firelight, the background is dark grapevines, he is fully clothed,",
+     "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, dark background,",
+     "count": 12,
+     "note": "Variant: no static, the tipped-up cup hides his eyes as he drinks"
     }
    ]
   },

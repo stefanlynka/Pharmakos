@@ -53,7 +53,14 @@
    "text": "Mortal · 1/3\nFollowers that enter a row on your turn make one more Crop",
    "current": "Assets/Resources/Images/Cards/Chariot.png",
    "subject": "a young man in a winged chariot drawn by serpents, scattering golden grain from a basket over the fields below, a bright golden sky",
-   "tags": "chariot, grain, serpents"
+   "tags": "chariot, grain, serpents",
+   "rounds": [
+    {
+     "subject": "a young greek man in a plain tunic scattering golden grain from a basket over a wide golden field, a bright golden sky",
+     "count": 12,
+     "note": "Simpler: no chariot or serpents (Stefan: too complex for Flux)"
+    }
+   ]
   },
   {
    "name": "Thamyris",
@@ -408,6 +415,16 @@
     {
      "subject": "an old grey-haired woman, the eldest of the three fates, in dark robes, holding open shears about to cut a single glowing thread, dark background, dark scene",
      "note": "auto: round 1 drew bearded old men; Atropos is a woman"
+    },
+    {
+     "subject": "an old grey-haired woman in dark robes holding a large pair of black iron shears in both hands, a single glowing golden thread hangs between the open blades, dark background, dark scene",
+     "count": 12,
+     "note": "Brute force: shears held in both hands, the thread between the blades"
+    },
+    {
+     "subject": "close up of the gnarled old hands of a fate in dark robes, holding a large pair of black iron shears open around a single glowing golden thread, dark background, dark scene",
+     "count": 12,
+     "note": "Variant: close up of the hands, shears and thread"
     }
    ]
   },
