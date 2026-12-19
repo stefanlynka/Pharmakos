@@ -52,7 +52,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import klein_draft
 STYLE_PROMPT = klein_draft.prompt_for("a bearded smith god in a leather apron raising a heavy hammer over a glowing anvil, his eyes "
                                       "hidden by a band of dark static", "fiery orange")
-STYLE_NOTE = ("Hecatomb Klein Style: the June-card look on FLUX.2 Klein 4B base (cfg 5, 20 steps, euler).\n\n"
+STYLE_NOTE = ("Hecatomb-Flux2-Style1: the Shade-like rough impasto look on FLUX.2 Klein 4B base (cfg 5, 20 steps, euler).\n\n"
               "Edit only the subject (after the colon) and the background colour ('smoky ... fading to black'). Keep the rest.\n\n"
               "Drafting: 12 steps keeps the same composition as 20 on the same seed, so draft at 12 and re-run the picked seed at 20.\n\n"
               "Faces: say how the face is hidden (shadow, helmet, cup, static band). Gods: 768x768 and remove 'visible eyes' from the "
@@ -67,7 +67,7 @@ def write(fname, wf):
         print("kept", path, "(exists; --force to overwrite)"); return
     json.dump(wf, open(path, "w"), indent=1); print("wrote", path)
 
-write("Hecatomb Klein Style.json", build("flux-2-klein-base-4b.safetensors", 20, 5.0, "style", STYLE_PROMPT, klein_draft.NEG, STYLE_NOTE))
+write("Hecatomb-Flux2-Style1.json", build("flux-2-klein-base-4b.safetensors", 20, 5.0, "style", STYLE_PROMPT, klein_draft.NEG, STYLE_NOTE))
 for fname, args in (("Hecatomb Klein.json", ("flux-2-klein-4b.safetensors", 4, 1.0, "distilled")),
                     ("Hecatomb Klein Base.json", ("flux-2-klein-base-4b.safetensors", 20, 5.0, "base"))):
     write(fname, build(*args))

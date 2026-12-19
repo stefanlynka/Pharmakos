@@ -139,6 +139,14 @@ Found by prompt iteration on 19 Dec 2026 (working sheets and notes in `Claude/Ar
 - **The FLUX.2 VAE encode returns NaN (black images) on this ROCm setup** unless ComfyUI runs with `--fp32-vae`.
   Anything that encodes an image (img2img, reference latents) needs that flag; text-to-image doesn't.
 
+## Style gallery (`style_gallery.py`)
+
+`python3 Tools/Art/style_gallery.py` copies every in-game card painting and every Hubris card draft (Zeus deck, Hubris
+cards, Acolytes) into `Claude/Art/style-pick/`, and serves them as one zoomable grid at http://127.0.0.1:8766. Use it to
+flag the paintings that match the ideal card style (the set we'd train a style LoRA on or aim a recipe at). Flags go to
+`Claude/Art/style-pick/_flags.json`. Click flags, right-click or Space shows full size, Ctrl+wheel or +/- zooms (40-1400 px),
+F cycles all / flagged / unflagged. A green dot marks a locked Hubris pick. Rerunning only copies new images.
+
 ## ComfyUI workflows for hand use (`workflows/`)
 
 These scripts write UI workflows into ComfyUI's Workflows list (`~/comfyui/ComfyUI/user/default/workflows`).
@@ -147,7 +155,7 @@ make_klein_workflow.py skips workflows that already exist (pass --force to overw
 - `make_klein_workflow.py` writes **Hecatomb Klein** (FLUX.2 Klein 4B distilled: 4 steps, cfg 1, about 5 s) and
   **Hecatomb Klein Base** (20 steps, cfg 5, the negative prompt works, about 36 s). Klein can't load the Flux.1
   LoRAs. On the Scheduler node, keep the width and height equal to the image size.
-- `make_klein_workflow.py` also writes **Hecatomb Klein Style**: the `klein_draft.py` recipe for hand use (edit only the
+- `make_klein_workflow.py` also writes **Hecatomb-Flux2-Style1**: the `klein_draft.py` recipe for hand use (edit only the
   subject and the background colour). The script leaves existing workflow files alone unless you pass `--force`.
 - `make_tagger_workflow.py` writes **Hecatomb Tagger**. It runs an image through JoyCaption Beta One (GGUF Q4_K_M,
   descriptive sentences), shows the caption, then feeds the caption plus the house style line to Klein. Bypass the
