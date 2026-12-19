@@ -79,6 +79,27 @@ def frame_icon(raw_path, out_path, url=None):
     frame.save(out_path)
 
 
+def colour_match(img_path, ref_path, out_path):
+    """Match a finished image's colour statistics (mean and spread of L, a, b) to the draft it was repainted from.
+    The 0.55 finish makes picks warmer, sharper and more saturated; Stefan picked 0.55 + this (18 Dec). Pure PIL:
+    split() gives a and b offset by 128 (neutral = 128), so every band is measured and mapped the same way. (numpy's
+    view of a LAB image shows them as signed bytes instead; don't mix the two.)"""
+    from PIL import Image, ImageCms, ImageStat
+    srgb, lab = ImageCms.createProfile("sRGB"), ImageCms.createProfile("LAB")
+    to_lab = ImageCms.buildTransformFromOpenProfiles(srgb, lab, "RGB", "LAB")
+    to_rgb = ImageCms.buildTransformFromOpenProfiles(lab, srgb, "LAB", "RGB")
+    img = Image.open(img_path).convert("RGB")
+    ref = Image.open(ref_path).convert("RGB").resize(img.size)
+    bands, rbands = list(ImageCms.applyTransform(img, to_lab).split()), list(ImageCms.applyTransform(ref, to_lab).split())
+    out = []
+    for b, r in zip(bands, rbands):
+        bs, rs = ImageStat.Stat(b), ImageStat.Stat(r)
+        k = rs.stddev[0] / (bs.stddev[0] or 1)
+        b = b.point(lambda v: max(0, min(255, round((v - bs.mean[0]) * k + rs.mean[0]))))
+        out.append(b)
+    ImageCms.applyTransform(Image.merge("LAB", out), to_rgb).save(out_path)
+
+
 JOB_KEYS = ("kind", "subject", "tags", "static", "guard", "eyes", "guidance", "impasto", "size", "t5", "clip_l",
             "init", "denoise")
 
@@ -189,10 +210,14 @@ def cmd_finish(args):
                 made = ha.generate(url, st, job, "final", [d["seed"]], "hubris/%s" % it["name"], 1, args.dry_run)
                 if args.dry_run:
                     continue
+                painted = made[0]
+                if not args.no_colour_match:
+                    painted = os.path.splitext(made[0])[0] + "_matched.png"
+                    colour_match(made[0], src, painted)
                 if icon:
-                    frame_icon(made[0], final, url)
+                    frame_icon(painted, final, url)
                 else:
-                    shutil.copyfile(made[0], final)
+                    shutil.copyfile(painted, final)
                 open(stamp, "w").write(p["pick"])
                 done = True
         if done and args.install and it.get("install"):
@@ -230,6 +255,7 @@ def main():
     p = sub.add_parser("finish")
     p.add_argument("--install", action="store_true", help="copy finished picks into Assets/Resources/Images")
     p.add_argument("--denoise", type=float, default=0.55)
+    p.add_argument("--no-colour-match", action="store_true", help="keep the repaint's own colours (default: match them to the draft)")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--allow-busy", action="store_true")
     p.set_defaults(func=cmd_finish)
