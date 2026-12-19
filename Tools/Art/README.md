@@ -99,6 +99,14 @@ CLIP-L prompt is the style plus the job's short `tags`.
   TwistOfFate): dark, rough, not realistic, none of the usual AI gloss. Write one dark subject with few props and
   end with "dark background, dark scene" (`specs/cardstyle.json` has examples). Lit, detailed scenes drift to
   glossy realism. TwistOfFate itself started from a black frame (`--black-init`, impasto 0.5) for extra roughness.
+- **Brightness follows the subject** (Stefan): dark is the default, but lit subjects (Herald, Pegasus, a dawn star)
+  get bright skies.
+- **Offering colours, sparingly** (Stefan, 18 Dec): white = Bone, red = Blood, green = Crop, blue = Scroll. Use the
+  colour for a card strongly tied to one offering, or where a colour is arbitrary anyway (robes, an accessory), and
+  above all for gods (their offerings: `Docs/Design/HubrisContent.md` §7; the shipped Hestia wears dark green, the
+  Muse blue). Not on every prompt: not every figure in green robes, not every spell under a blue sky.
+- **Clothing words that backfire:** "bodice", "chiton" and "armor" on goddesses drift to bra tops and bare midriffs,
+  even with the guard. Spell out "covers her from neck to ankle" (and "her chest and stomach are covered").
 - **Gods' eyes are always hidden**, usually by a band of static in the god's colour (`--static "deep green"`). If
   the subject hides them another way (blindfold, hand, back turned), pass `--no-eyes`.
 - **Clothing guard:** Flux runs here without a negative prompt, so the only way to keep figures clothed is to say so.
