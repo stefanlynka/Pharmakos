@@ -29,19 +29,43 @@ FRAME = os.path.join(IMAGES, "Icons", "Rituals", "RitualFrame.png")
 DISC = (174.0, 174.0, 143.0)  # centre x, y and radius of the frame's marble disc
 
 
-def frame_icon(raw_path, out_path):
-    """Cut the object out of its white background (only the white touching the edges, so white parts of the object
-    stay) and set it on the marble disc of the icon frame, as the shipped icons are."""
+def birefnet_mask(url, raw_path):
+    """The object's mask from ComfyUI's BiRefNet background remover (white = object): it drops the soft shadows,
+    paper tones and halos a white-key cut leaves, and keeps white parts of the object."""
+    import io
+    from PIL import Image
+    name = ha.upload(url, raw_path)
+    g = {
+        "load": {"class_type": "LoadImage", "inputs": {"image": name}},
+        "model": {"class_type": "LoadBackgroundRemovalModel", "inputs": {"bg_removal_name": "birefnet.safetensors"}},
+        "rm": {"class_type": "RemoveBackground", "inputs": {"image": ["load", 0], "bg_removal_model": ["model", 0]}},
+        "img": {"class_type": "MaskToImage", "inputs": {"mask": ["rm", 0]}},
+        "save": {"class_type": "SaveImage", "inputs": {"images": ["img", 0], "filename_prefix": "Hecatomb_Claude/masks/m"}},
+    }
+    data, _ = ha.run_graph(url, g, "save", timeout=300)
+    return Image.open(io.BytesIO(data)).convert("L")
+
+
+def frame_icon(raw_path, out_path, url=None):
+    """Cut the object out of its background and set it on the marble disc of the icon frame, as the shipped icons are.
+    With a ComfyUI url the cut is BiRefNet's mask (clean edges, no shadow); without one, the old white key (only the
+    white touching the edges, so white parts of the object stay), which leaves shadows and paper tones behind."""
     from PIL import Image, ImageChops, ImageDraw, ImageFilter
     raw = Image.open(raw_path).convert("RGB")
-    key = (255, 0, 255)
-    flood = raw.copy()
-    w, h = flood.size
-    for xy in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1), (w // 2, 0), (w // 2, h - 1), (0, h // 2), (w - 1, h // 2)):
-        if min(flood.getpixel(xy)) > 200:
-            ImageDraw.floodfill(flood, xy, key, thresh=40)
-    diff = ImageChops.difference(flood, Image.new("RGB", flood.size, key)).convert("L")
-    alpha = diff.point(lambda v: 0 if v < 8 else 255).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1))
+    w, h = raw.size
+    if url:
+        mask = birefnet_mask(url, raw_path).resize(raw.size)
+        # Firm up the soft mask (no ghostly fringe of background), eat the 1-2 px halo, then soften the edge.
+        alpha = mask.point(lambda v: 0 if v < 64 else 255 if v > 192 else (v - 64) * 2)
+        alpha = alpha.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(0.8))
+    else:
+        key = (255, 0, 255)
+        flood = raw.copy()
+        for xy in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1), (w // 2, 0), (w // 2, h - 1), (0, h // 2), (w - 1, h // 2)):
+            if min(flood.getpixel(xy)) > 200:
+                ImageDraw.floodfill(flood, xy, key, thresh=40)
+        diff = ImageChops.difference(flood, Image.new("RGB", flood.size, key)).convert("L")
+        alpha = diff.point(lambda v: 0 if v < 8 else 255).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1))
     obj = raw.convert("RGBA")
     obj.putalpha(alpha)
     box = alpha.getbbox() or (0, 0, w, h)
@@ -127,7 +151,7 @@ def cmd_draft(args):
                 for m in (made if icon and not args.dry_run else []):
                     out = os.path.join(ROOT, item["name"], "r%d" % r["round"], os.path.basename(m))
                     if not os.path.exists(out):
-                        frame_icon(m, out)
+                        frame_icon(m, out, url)
                         shutil.copyfile(os.path.splitext(m)[0] + ".json", os.path.splitext(out)[0] + ".json")
 
 
@@ -166,7 +190,7 @@ def cmd_finish(args):
                 if args.dry_run:
                     continue
                 if icon:
-                    frame_icon(made[0], final)
+                    frame_icon(made[0], final, url)
                 else:
                     shutil.copyfile(made[0], final)
                 open(stamp, "w").write(p["pick"])
