@@ -160,14 +160,6 @@
    "tags": "scales, blood, gold coins"
   },
   {
-   "name": "AeacussPrayer",
-   "title": "Aeacus's Prayer",
-   "text": "Spell\nSummon a 1/1 Peltast for each Follower you have",
-   "current": "Assets/Resources/Images/Cards/DragonTeeth.png",
-   "subject": "a king kneeling in prayer beneath an old oak tree while a stream of ants at its roots turns into a column of tiny warriors with spears, warm golden light",
-   "tags": "king praying, ants, warriors, oak"
-  },
-  {
    "name": "SibyllineLeaves",
    "title": "Sibylline Leaves",
    "text": "Spell\nAdd 3 Heralds to your hand",

@@ -103,14 +103,7 @@ public class BloodDebt : DraftSpell
     public BloodDebt() : base("Blood Debt", 1, "Lose 3 life. At the start of your next turn, gain 6 life", "PriceOfRenewal") { }
 }
 
-// ---- Pop-off pieces for Crop, Scroll and Bone (C13-C17) ----
-
-// Zeus turned ants into the Myrmidons.
-public class AeacussPrayer : DraftSpell
-{
-    public AeacussPrayer() : base("Aeacus's Prayer", 1, "Summon a 1/1 Peltast for each Follower you have", "DragonTeeth",
-        () => new Peltast()) { }
-}
+// ---- Pop-off pieces for Crop, Scroll and Bone (C14-C17; C13 Aeacus's Prayer was cut) ----
 
 public class SibyllineLeaves : DraftSpell
 {

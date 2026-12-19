@@ -459,7 +459,7 @@ C7 with both stars (Eosphorus, Hesperus) is 12 Blood a turn at no net cost: the 
 
 | ID | Card | Type | Gold | Text |
 |---|---|---|---|---|
-| C13 | Aeacus's Prayer *(Zeus turned ants into the Myrmidons)* | Spell | 1 | Summon a 1/1 Peltast for each follower you have *(Peltasts, not a new Myrmidon token)* |
+| C13 | ~~Aeacus's Prayer~~ | | | **Cut** (18 Dec, Stefan): too close to Dragon Teeth |
 | C14 | Sibylline Leaves | Spell | 1 | Add 3 Heralds to your hand *(0 Gold: draw a card)* |
 | C15 | Echo | Spell | 0 | Add a copy of the last spell you cast this turn (not an Echo) to your hand. It costs 0 Gold |
 | C16 | Apollo's Plague *(the arrows of Iliad book 1)* | Spell | 2 | Deal 1 damage to all followers. Repeat while any follower died |
@@ -842,7 +842,7 @@ Everything a run with Hubris needs. **Bold** is new in this pass; the rest are e
 | Tokens | **Doomed**; Hound; Herald, Peltast, Satyr and Sheep already exist |
 | Multipliers and timing | C10–C12; C30, C31, C33, C34 |
 | Life as a cost | C1–C6, C8, C29 (C7 from his event) |
-| Pop-off | C13–C17; **C39 Polyandrion**; C25 Pomegranate now makes Doomed |
+| Pop-off | C14–C17; **C39 Polyandrion**; C25 Pomegranate now makes Doomed |
 | Crop and Bone engines | **C35 Adonis, C36 Atropos, C37 Cadmus, C38 Moros** |
 | Discard | C23, C32 |
 | Holding and banking | C24–C26, C27 |
