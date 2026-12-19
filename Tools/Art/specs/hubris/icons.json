@@ -14,7 +14,13 @@
    "text": "Followers that enter a row on your turn make one more Crop",
    "current": "Assets/Resources/Images/Icons/Offerings/Simple/crop.png",
    "subject": "a golden sheaf of wheat inside a small green laurel wreath",
-   "tags": "wheat, laurel"
+   "tags": "wheat, laurel",
+   "rounds": [
+    {
+     "subject": "a sheaf of fresh bright green wheat stalks and leaves tied with a green ribbon, inside a small green laurel wreath",
+     "note": "Crops are green (Stefan): the core Crop colour"
+    }
+   ]
   },
   {
    "name": "ScrollFavour",
@@ -23,7 +29,13 @@
    "text": "Your spells make one more Scroll",
    "current": "Assets/Resources/Images/Icons/Offerings/Simple/scroll.png",
    "subject": "a rolled parchment scroll inside a small green laurel wreath",
-   "tags": "scroll, laurel"
+   "tags": "scroll, laurel",
+   "rounds": [
+    {
+     "subject": "a rolled scroll of deep blue parchment tied with a blue ribbon, inside a small green laurel wreath",
+     "note": "Scrolls are blue (Stefan): the core Scroll colour"
+    }
+   ]
   },
   {
    "name": "BoneFavour",
@@ -131,7 +143,13 @@
    "text": "Each fight starts with Phobos and Deimos, Fear and Terror, in your row (2/1, Sprint, On Death: your opponent loses 2 life)",
    "current": "Assets/Resources/Images/Icons/Rituals/AresMajor.png",
    "subject": "two bronze theatre masks side by side, one screaming in fear, one with a grim terrible stare",
-   "tags": "masks, fear"
+   "tags": "masks, fear",
+   "rounds": [
+    {
+     "subject": "two plain bronze greek war helmets side by side, simple and stern, with dark empty eye slits",
+     "note": "Simpler: no faces or expressions (Stefan: the faces looked like bad default AI)"
+    }
+   ]
   },
   {
    "name": "SpoilsOfWarBlessing",
@@ -221,7 +239,13 @@
    "text": "When you use a Hermes ritual, add a Herald to your hand",
    "current": "Assets/Resources/Images/Icons/Trinkets/HermesSandals.png",
    "subject": "a broad brimmed traveller's hat with two small white wings",
-   "tags": "winged hat"
+   "tags": "winged hat",
+   "rounds": [
+    {
+     "subject": "a golden herald's staff with two dark snakes twined around it and a pair of small white wings at its top",
+     "note": "Redesign: Hermes's herald staff (caduceus) instead of the traveller's hat"
+    }
+   ]
   },
   {
    "name": "EleusinianMysteriesBlessing",
@@ -239,7 +263,13 @@
    "text": "The first Follower you play each turn is summoned twice (the copy is 1/1)",
    "current": "Assets/Resources/Images/Icons/Trinkets/DemetersSickle.png",
    "subject": "a small golden chariot with feathered wings on its wheels",
-   "tags": "winged chariot"
+   "tags": "winged chariot",
+   "rounds": [
+    {
+     "subject": "a single golden chariot wheel with a pair of large golden feathered wings spreading from its hub",
+     "note": "Just the winged wheel, so no horse or goose can come with it"
+    }
+   ]
   },
   {
    "name": "TheTwoGoddessesBlessing",
@@ -248,7 +278,13 @@
    "text": "Your Demeter ritual starts every fight already cast",
    "current": "Assets/Resources/Images/Icons/Trinkets/DemetersSickle.png",
    "subject": "two hands clasped together, one holding a stalk of wheat and the other a pomegranate",
-   "tags": "hands, wheat, pomegranate"
+   "tags": "hands, wheat, pomegranate",
+   "rounds": [
+    {
+     "subject": "a stalk of golden wheat and a split dark red pomegranate lying crossed together",
+     "note": "No hands (Stefan: never in trinket images)"
+    }
+   ]
   },
   {
    "name": "CharonsObolBlessing",
@@ -275,7 +311,13 @@
    "text": "Your Hades ritual starts every fight already cast",
    "current": "Assets/Resources/Images/Icons/Rituals/HadesMajor.png",
    "subject": "a black iron two pronged bident spear",
-   "tags": "bident"
+   "tags": "bident",
+   "rounds": [
+    {
+     "subject": "a black iron crown with tall jagged spikes, set with small white bones",
+     "note": "Redesign: a dark crown instead of the bident (Hades is Bone, so white bone)"
+    }
+   ]
   },
   {
    "name": "TheAnvilBlessing",
@@ -374,7 +416,13 @@
    "text": "When you use a ritual on a friendly Follower, give its neighbours +1/+1",
    "current": "Assets/Resources/Images/Icons/Trinkets/GrowingBounties.png",
    "subject": "two cupped hands holding a small warm flame",
-   "tags": "hands, flame"
+   "tags": "hands, flame",
+   "rounds": [
+    {
+     "subject": "a small round clay hearth bowl with a warm orange flame burning in it",
+     "note": "No hands (Stefan: never in trinket images)"
+    }
+   ]
   },
   {
    "name": "CalliopesStylusBlessing",
@@ -419,7 +467,13 @@
    "text": "Your Archers have +1 Attack",
    "current": "Assets/Resources/Images/Icons/Trinkets/TheGreatHunt.png",
    "subject": "a curved silver hunting bow",
-   "tags": "silver bow"
+   "tags": "silver bow",
+   "rounds": [
+    {
+     "subject": "a curved hunting bow of dark polished wood with bright silver tips, and a red string",
+     "note": "Darker bow so it shows on the marble (Stefan: silver vanished on white)"
+    }
+   ]
   },
   {
    "name": "ActaeonsStagBlessing",
