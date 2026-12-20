@@ -7,7 +7,7 @@ PROMPT = ("white and black ghostly figure floating in the darkness, the figure l
           "highly saturated color, impasto,")
 NEG = "photo, photorealistic, 3d render, digital art, smooth, glossy, airbrushed, text, watermark"
 
-def build(unet, steps, cfg, title, prompt=PROMPT, neg=NEG, note=None):
+def build(unet, steps, cfg, title, prompt=PROMPT, neg=NEG, note=None, lora=None, strength=1.0, size=(832, 1248)):
     nodes, links = [], []
     def node(nid, typ, pos, size, inputs, outputs, widgets, title=None):
         n = {"id": nid, "type": typ, "pos": pos, "size": size, "flags": {}, "order": nid, "mode": 0,
@@ -26,8 +26,10 @@ def build(unet, steps, cfg, title, prompt=PROMPT, neg=NEG, note=None):
     node(5, "CLIPTextEncode", [380, 240], [420, 120], [("clip", "CLIP")], [("CONDITIONING", "CONDITIONING")], [neg if cfg > 1 else ""],
          "Negative (only used when cfg > 1)")
     node(6, "CFGGuider", [850, 0], [270, 98], [("model", "MODEL"), ("positive", "CONDITIONING"), ("negative", "CONDITIONING")], [("GUIDER", "GUIDER")], [cfg])
-    node(7, "EmptyFlux2LatentImage", [850, 140], [270, 106], [], [("LATENT", "LATENT")], [832, 1248, 1], "Size (card 832x1248, god 1024x1024)")
-    node(8, "Flux2Scheduler", [850, 290], [270, 106], [], [("SIGMAS", "SIGMAS")], [steps, 832, 1248], "Scheduler (keep width/height = the size)")
+    sw, sh = size
+    node(7, "EmptyFlux2LatentImage", [850, 140], [270, 106], [], [("LATENT", "LATENT")], [sw, sh, 1],
+         "Size (card %dx%d, god %dx%d)" % ((512, 768, 768, 768) if lora else (832, 1248, 1024, 1024)))
+    node(8, "Flux2Scheduler", [850, 290], [270, 106], [], [("SIGMAS", "SIGMAS")], [steps, sw, sh], "Scheduler (keep width/height = the size)")
     node(9, "KSamplerSelect", [850, 440], [270, 58], [], [("SAMPLER", "SAMPLER")], ["euler"])
     node(10, "RandomNoise", [850, 540], [270, 82], [], [("NOISE", "NOISE")], [1, "randomize"])
     node(11, "SamplerCustomAdvanced", [1170, 0], [300, 106], [("noise", "NOISE"), ("guider", "GUIDER"), ("sampler", "SAMPLER"), ("sigmas", "SIGMAS"), ("latent_image", "LATENT")],
@@ -40,8 +42,14 @@ def build(unet, steps, cfg, title, prompt=PROMPT, neg=NEG, note=None):
         "Klein reads plain sentences well. It can't use the Flux.1 LoRAs (gopFLUX, impasto); a Klein LoRA goes "
         "between the UNET loader and the guider (LoraLoaderModelOnly).\n\n"
         "When you change the size, set the same width/height on the Scheduler."] if note is None else [note], "Notes")
+    if lora:
+        node(15, "LoraLoaderModelOnly", [0, 700], [330, 82], [("model", "MODEL")], [("MODEL", "MODEL")], [lora, strength], "Hecatomb style LoRA")
     global nodes_by; nodes_by = {n["id"]: n for n in nodes}
-    link(1, 0, 6, 0); link(2, 0, 4, 0); link(2, 0, 5, 0); link(4, 0, 6, 1); link(5, 0, 6, 2)
+    if lora:
+        link(1, 0, 15, 0); link(15, 0, 6, 0)
+    else:
+        link(1, 0, 6, 0)
+    link(2, 0, 4, 0); link(2, 0, 5, 0); link(4, 0, 6, 1); link(5, 0, 6, 2)
     link(10, 0, 11, 0); link(6, 0, 11, 1); link(9, 0, 11, 2); link(8, 0, 11, 3); link(7, 0, 11, 4)
     link(11, 0, 12, 0); link(3, 0, 12, 1); link(12, 0, 13, 0)
     return {"id": str(uuid.uuid4()), "revision": 0, "last_node_id": len(nodes), "last_link_id": len(links), "nodes": nodes,
@@ -67,6 +75,26 @@ def write(fname, wf):
         print("kept", path, "(exists; --force to overwrite)"); return
     json.dump(wf, open(path, "w"), indent=1); print("wrote", path)
 
+import klein_paint
+STYLE2_PROMPT = klein_paint.PROMPT.format(s=klein_paint.mottle(
+    "the Greek god Hades, a stern dark-bearded king in a black Greek himation on a throne of bones, blue fire beside him, "
+    "against a deep blue background"))
+STYLE2_NOTE = ("Hecatomb-Flux2-Style2: FLUX.2 Klein 4B base + the Hecatomb style LoRA (hcmb, trained on public-domain "
+               "paintings only), cfg 4, euler, 20 steps, 512x768 (gods 768x768).\n\n"
+               "Edit only the subject after the colon. Keep 'A hcmb oil painting...' at the start: hcmb is the LoRA's trigger.\n\n"
+               "One subject filling the frame against a coloured ground looks most like the best cards. Write the ground as "
+               "'against a mottled, smoky <colour> background of broken colour, with dabs of contrasting colour': a flat "
+               "one-colour ground is what makes a render look plain.\n\n"
+               "Rougher paint for beasts and objects (it turns faces to plaster): start the prompt with 'A rough hcmb oil "
+               "painting, thick crusty impasto laid on with a palette knife, broken edges dissolving into the background, "
+               "rich colour and strong chiaroscuro:'.\n\n"
+               "Name the Greek clothes ('a dark red Greek chiton', 'a bronze Corinthian helmet and a short tunic') or people come "
+               "out in 18th/19th-century costume. Describe odd objects by shape (a lyre: 'a small round tortoise-shell sound box "
+               "with two curved horn arms joined by a crossbar').\n\n"
+               "Drafting: 12 steps gives the same picture as 20 on the same seed. Command line with contact sheets: "
+               "Tools/Art/klein_paint.py.")
+write("Hecatomb-Flux2-Style2.json", build("flux-2-klein-base-4b.safetensors", 20, 4.0, "style2", STYLE2_PROMPT, klein_paint.NEG,
+                                          STYLE2_NOTE, lora=klein_paint.LORA, strength=klein_paint.STRENGTH, size=(512, 768)))
 write("Hecatomb-Flux2-Style1.json", build("flux-2-klein-base-4b.safetensors", 20, 5.0, "style", STYLE_PROMPT, klein_draft.NEG, STYLE_NOTE))
 for fname, args in (("Hecatomb Klein.json", ("flux-2-klein-4b.safetensors", 4, 1.0, "distilled")),
                     ("Hecatomb Klein Base.json", ("flux-2-klein-base-4b.safetensors", 20, 5.0, "base"))):

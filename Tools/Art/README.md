@@ -115,6 +115,37 @@ CLIP-L prompt is the style plus the job's short `tags`.
 - **Reproducible:** `rerun` of AphroditeMinor, and `gen` with its verbatim prompts and seed, both give a
   pixel-identical copy of the in-game image (checked 2026-12-18).
 
+## Style2: card art you can sell (`klein_paint.py`)
+
+**Use this for new card and god art.** FLUX.2 Klein 4B base + the Hecatomb style LoRA (`hcmb`), trained on 239
+public-domain museum paintings. Every part is licensed for a commercial game (Apache 2.0 + CC0); the Flux.1 house
+recipe isn't (gopFLUX's licence forbids selling its images, and ~68 shipped images trace to it: see
+`Claude/Art/style2/LICENCES.md`). How the LoRA was made and how to rebuild it: `style2/README.md`.
+
+```
+python3 Tools/Art/klein_paint.py "the Greek god Hades, a stern dark-bearded king in a black Greek himation on a throne of bones, blue fire beside him, against a deep blue background" --seeds 1-8
+python3 Tools/Art/klein_paint.py "..." --seeds 5 --steps 20 --name Hades      # finish the seed you picked
+python3 Tools/Art/klein_paint.py "a black raven on a skull" --ground "blood red" --rough --seeds 1-8
+python3 Tools/Art/klein_paint.py "Cerberus, one huge black dog with three heads on three necks from one body, ..." --anatomy 7
+```
+
+- **Settings:** Klein base, LoRA `Klein/hcmb_v3_e03` at 1.0, cfg 4, euler, 20 steps (12 for drafts: same picture),
+  512x768 (`--god`: 768x768). About 14 s per image. Same recipe by hand: the **Hecatomb-Flux2-Style2** workflow.
+- **Write prompts like this** (each rule came from a side-by-side test; notes in `Claude/Art/style2/NOTES.md`):
+  - One subject filling the frame against a coloured ground. The tool turns "against a <colour> background" into a
+    mottled, smoky ground of broken colour (`--flat` to keep it plain). Offering colours work well as grounds.
+  - Name the Greek clothes ("a dark red Greek chiton and a gold diadem", "a bronze Corinthian helmet and a short
+    tunic") and the god ("the Greek god Hades"). Without that, "oil painting" dresses people in 18th/19th-century
+    costume. The negative also bans period dress.
+  - Describe odd objects by shape ("a small round tortoise-shell sound box with two curved horn arms joined by a
+    crossbar" for a lyre).
+  - `--rough` adds crusty palette-knife paint: great for beasts and objects, but faces turn to plaster.
+  - Composite monsters: spell out the anatomy and pass `--anatomy 7`. Klein 4B still can't draw a Greek sphinx, a
+    manticore's face or a harpy's head reliably.
+- **Known limits:** specific tools in hands (Atropos's shears) are hit and miss; bright, gentle subjects come out
+  prettier and smoother than the dark cards; this machine's GPU faults now and then (ComfyUI restarts, the tool
+  retries black or failed images).
+
 ## FLUX.2 Klein in the June-card style (`klein_draft.py`)
 
 Found by prompt iteration on 19 Dec 2026 (working sheets and notes in `Claude/Art/klein-style/`).
@@ -155,7 +186,8 @@ make_klein_workflow.py skips workflows that already exist (pass --force to overw
 - `make_klein_workflow.py` writes **Hecatomb Klein** (FLUX.2 Klein 4B distilled: 4 steps, cfg 1, about 5 s) and
   **Hecatomb Klein Base** (20 steps, cfg 5, the negative prompt works, about 36 s). Klein can't load the Flux.1
   LoRAs. On the Scheduler node, keep the width and height equal to the image size.
-- `make_klein_workflow.py` also writes **Hecatomb-Flux2-Style1**: the `klein_draft.py` recipe for hand use (edit only the
+- `make_klein_workflow.py` also writes **Hecatomb-Flux2-Style2** (the `klein_paint.py` recipe: Klein base + the hcmb
+  LoRA; edit only the subject) and **Hecatomb-Flux2-Style1**: the `klein_draft.py` recipe for hand use (edit only the
   subject and the background colour). The script leaves existing workflow files alone unless you pass `--force`.
 - `make_tagger_workflow.py` writes **Hecatomb Tagger**. It runs an image through JoyCaption Beta One (GGUF Q4_K_M,
   descriptive sentences), shows the caption, then feeds the caption plus the house style line to Klein. Bypass the
