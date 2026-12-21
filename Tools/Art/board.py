@@ -189,7 +189,8 @@ def cmd_finish(args):
             continue
         src = os.path.join(ha.REPO, p["pick"])
         icon = it.get("kind") == "icon"
-        if icon:  # icons are picked framed; the repaint works on the raw painting and is framed again
+        picked_finished = json.load(open(os.path.splitext(src)[0] + ".json")).get("finished")
+        if icon and not picked_finished:  # icons are picked framed; the repaint works on the raw painting and is framed again
             src = os.path.join(os.path.dirname(src), "raw", os.path.basename(src))
         final = os.path.join(ROOT, it["name"], "final.png")
         stamp = os.path.join(ROOT, it["name"], "final.from")
