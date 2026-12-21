@@ -2,7 +2,7 @@
 """Drafting board for the picker (picker.py): rounds of drafts per item, then finishing and installing the picks.
 
     python3 Tools/Art/board.py draft Tools/Art/specs/hubris/zeus.json   # draft every round that isn't full yet
-    python3 Tools/Art/board.py finish [--install]                       # finish locked picks (and copy into Assets)
+    python3 Tools/Art/board.py finish [--install] [--only A B]          # finish locked picks (and copy into Assets)
     python3 Tools/Art/board.py status                                   # what's locked, flagged, waiting
 
 A board spec is {"group": "...", "defaults": {...}, "items": [...]}. Each item:
@@ -185,6 +185,8 @@ def cmd_finish(args):
         p = picks.get(it["name"])
         if not p or p.get("status") != "locked" or not p.get("pick"):
             continue
+        if args.only and it["name"] not in args.only:
+            continue
         src = os.path.join(ha.REPO, p["pick"])
         icon = it.get("kind") == "icon"
         if icon:  # icons are picked framed; the repaint works on the raw painting and is framed again
@@ -255,6 +257,7 @@ def main():
     p = sub.add_parser("finish")
     p.add_argument("--install", action="store_true", help="copy finished picks into Assets/Resources/Images")
     p.add_argument("--denoise", type=float, default=0.55)
+    p.add_argument("--only", nargs="*", help="item names to finish (default: every locked pick)")
     p.add_argument("--no-colour-match", action="store_true", help="keep the repaint's own colours (default: match them to the draft)")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--allow-busy", action="store_true")
