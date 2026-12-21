@@ -80,6 +80,18 @@
      "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, dark background,",
      "count": 12,
      "note": "Variant: no static, his face hidden in shadow as he bows over the work"
+    },
+    {
+     "subject": "an ancient greek god, he has medium curly black hair, he has a short black beard, he is wearing white traditional greek robes, he is sitting at a black iron anvil, he cradles a glowing white-hot lump of molten bronze in his bare cupped hands, bright orange sparks drift around him, his face is calm and lit from below by the glow, the background is a dark cave lit by the glow of a forge, he is fully clothed,",
+     "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, dark background,",
+     "count": 8,
+     "note": "Redesign (21 Dec): no tool shape; molten bronze in his hands. Eyes left uncovered here: the static band is painted on afterwards (Tools/Art/staticband.py)"
+    },
+    {
+     "subject": "an ancient greek god, he has medium curly black hair, he has a short black beard, he is wearing white traditional greek robes, he leans over a black iron anvil with both hands resting on its edges, a glowing orange-hot bar of bronze lies on the anvil between his hands, sparks drift in the air, his face is calm and lit from below by the glow, the background is a dark cave lit by the glow of a forge, he is fully clothed,",
+     "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, dark background,",
+     "count": 8,
+     "note": "Redesign (21 Dec): the glowing bar lies on the anvil, nothing held. Static painted on afterwards"
     }
    ]
   },
@@ -106,6 +118,12 @@
      "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, dark background,",
      "count": 12,
      "note": "Variant: no static, the tipped-up cup hides his eyes as he drinks"
+    },
+    {
+     "subject": "an ancient greek god, he has medium curly brown hair, he has a short beard, he is wearing dark green traditional greek robes, he is standing with his arms raised, he is smiling, he is holding a wooden cup overflowing with wine above his head, wine is splashing, dancing revellers surround him in the firelight, the background is dark grapevines, he is fully clothed,",
+     "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, dark background,",
+     "count": 8,
+     "note": "Redesign (21 Dec): round 1's scene with the face uncovered; the static band is painted on afterwards (Tools/Art/staticband.py)"
     }
    ]
   },

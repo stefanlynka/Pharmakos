@@ -680,7 +680,19 @@
    "text": "For each card you discard this turn, gain 1 Gold next turn (up to 3)",
    "current": "Assets/Resources/Images/Icons/Trinkets/GatesBeyond.png",
    "subject": "a small plate of bread and eggs before a stone crossroads marker",
-   "tags": "offering, crossroads"
+   "tags": "offering, crossroads",
+   "rounds": [
+    {
+     "subject": "a small ancient greek terracotta oil lamp with three spouts, a small bright flame burning at each spout",
+     "tags": "oil lamp, three flames",
+     "note": "Redesign (21 Dec): round 1 read as a Christian cross. Three flames for triple Hecate at the three-way crossroads"
+    },
+    {
+     "subject": "a round terracotta plate holding small round honey cakes and two white eggs, a small lit terracotta oil lamp beside them",
+     "tags": "offering, honey cakes, eggs, oil lamp",
+     "note": "Redesign (21 Dec): Hecate's supper, the meal left at the crossroads, with no marker"
+    }
+   ]
   },
   {
    "name": "KernosTrinket",
