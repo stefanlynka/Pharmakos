@@ -73,10 +73,13 @@ python3 Tools/Art/board.py finish --install                         # repaint pi
   as it is, not repainted.
 - **Gods' eye static: paint it, don't prompt it.** Prompted static comes out as a blindfold, bandage or blood.
   Draft the god with the face uncovered and no static in the prompt, in a spec round with `"full": true` (rendered at
-  full quality, so no finish repaint), then `staticband.py <render> --eyes x,y --colour r,g,b` paints a ragged
-  scan-line band wider than the head and repaints at 0.2, keeping the repaint only around the band. On a small face
-  use `--core 55 --half-height 24`. (`--finish` still takes a 6-step draft, but the draft + 0.55 finish route came out
-  flatter and more orange than the shipped ritual paintings, which are full txt2img renders.)
+  full quality, so no finish repaint), then `staticband.py <render> --eyes x,y --colour r,g,b --denoise 0.25` paints
+  the static and repaints it, keeping the repaint only around the band. `--look strands` (default) is a skein of
+  thread like DionysusMinor's; `--look tangle` is wiry curls (the repaint brushes them into a dark woven band); use
+  `--core 50 --half-height 15` on a small face. Learned 21 Dec: crisp drawn shapes (scan lines) never look painted;
+  above ~0.30 the repaint paints the eyes back or turns the band into a glossy streak or plank; prompting the static
+  at full quality gives a blindfold; Kontext gives neon. (`--finish` still takes a 6-step draft, but the draft + 0.55
+  finish route came out flatter and more orange than the shipped ritual paintings, which are full txt2img renders.)
 - **Ritual paintings keep the sibling's palette:** the god's static colour as the background (Hephaestus a dark blue
   cave, Dionysus deep red vines), the robes from the sibling, and one warm accent. Firelit scenes ("lit by the glow of
   a forge", "in the firelight") wash the whole painting orange and stop matching the god's other painting.
