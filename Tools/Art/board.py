@@ -119,7 +119,10 @@ def rounds_of(item, defaults):
     base = dict(defaults, **{k: v for k, v in item.items() if k != "rounds"})
     out = [dict(base, round=1, note="")]
     for i, r in enumerate(item.get("rounds", [])):
-        out.append(dict(out[-1], **r, round=i + 2))
+        prev = dict(out[-1])
+        if "subject" in r and "t5" not in r:
+            prev.pop("t5", None)  # a full t5 prompt overrides the subject: a round with a new subject must not inherit one
+        out.append(dict(prev, **r, round=i + 2))
         out[-1].setdefault("note", "")
     return out
 
@@ -157,6 +160,8 @@ def cmd_draft(args):
             if args.only and item["name"] not in args.only:
                 continue
             for r in rounds_of(item, d):
+                if args.rounds and r["round"] not in args.rounds:
+                    continue
                 run = "hubris/%s/r%d" % (item["name"], r["round"])
                 job = ha.build_job(st, r.get("kind", "card"), r["subject"], r.get("tags", ""), r.get("static"),
                                    guard=r.get("guard"), eyes=r.get("eyes"), guidance=r.get("guidance"),
@@ -252,6 +257,7 @@ def main():
     p.add_argument("specs", nargs="+")
     p.add_argument("--count", type=int, default=8)
     p.add_argument("--only", nargs="*", help="item names to draft (default: all)")
+    p.add_argument("--rounds", nargs="*", type=int, help="round numbers to draft (default: every round)")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--allow-busy", action="store_true")
     p.set_defaults(func=cmd_draft)

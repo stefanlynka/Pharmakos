@@ -66,6 +66,18 @@ python3 Tools/Art/board.py finish --install                         # repaint pi
 ```
 
 - A redraft is a new entry in the item's `rounds` list in its spec (note + changed subject); `draft` then draws round 2.
+  Each round inherits the round before it, except that a round giving a new `subject` drops an inherited `t5` (a full
+  t5 prompt overrides the subject; before 21 Dec this silently kept old prompts). `--only` and `--rounds` limit
+  `draft` to some items and rounds; `finish --only` finishes some picks.
+- A pick whose sidecar says `"finished": true` (a hand fix: `eyefix.py`, `staticband.py`, Kontext edits) is installed
+  as it is, not repainted.
+- **Gods' eye static: paint it, don't prompt it.** Prompted static comes out as a blindfold, bandage or blood.
+  `staticband.py <draft> --finish --finish-only` finishes a draft; read the eye line off it, then
+  `staticband.py <draft> --finish --eyes x,y --colour r,g,b` paints a ragged scan-line band wider than the head and
+  repaints at 0.2. Draft the god with the face uncovered and no static in the prompt. On a small face use
+  `--core 55 --half-height 24`.
+- Shaped tools in hands (blades, hammers, shears) are unreliable; give the god something shapeless to hold (molten
+  bronze) or put the object down (a glowing bar on the anvil).
 - Installs go where the game looks: `Images/Cards/<Class>.png`, `Images/Rituals/<Class>.png`,
   `Images/Icons/Trinkets/<Class minus "Trinket">.png`. New PNGs there import as sprites (`Assets/Editor/ArtImportDefaults.cs`).
 - Icons (`kind: icon`) are painted on white with the shipped icon recipe, then cut out and framed on the marble disc
