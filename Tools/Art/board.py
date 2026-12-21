@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Drafting board for the picker (picker.py): rounds of drafts per item, then finishing and installing the picks.
+"""Drafting board for the picker (Claude/Tools/picker.py): rounds of drafts per item, then finishing and installing the picks.
 
     python3 Tools/Art/board.py draft Tools/Art/specs/hubris/zeus.json   # draft every round that isn't full yet
     python3 Tools/Art/board.py finish [--install] [--only A B]          # finish locked picks (and copy into Assets)

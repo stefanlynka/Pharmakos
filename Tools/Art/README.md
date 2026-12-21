@@ -59,7 +59,7 @@ page (http://127.0.0.1:8765) showing them with the card text and the art in game
 flag a redraft with a note (R, Ctrl+Enter); arrows move between items. Decisions land in `Claude/Art/hubris/_picks.json`.
 
 ```
-python3 Tools/Art/picker.py &
+python3 Claude/Tools/picker.py &
 python3 Tools/Art/board.py draft Tools/Art/specs/hubris/zeus.json   # draft what isn't drawn yet
 python3 Tools/Art/board.py status                                   # locked / flagged / waiting
 python3 Tools/Art/board.py finish --install                         # repaint picks at full quality, copy into Assets
@@ -191,7 +191,7 @@ Found by prompt iteration on 19 Dec 2026 (working sheets and notes in `Claude/Ar
 
 ## Style gallery (`style_gallery.py`)
 
-`python3 Tools/Art/style_gallery.py` copies every in-game card painting and every Hubris card draft (Zeus deck, Hubris
+`python3 Claude/Tools/style_gallery.py` copies every in-game card painting and every Hubris card draft (Zeus deck, Hubris
 cards, Acolytes) into `Claude/Art/style-pick/`, and serves them as one zoomable grid at http://127.0.0.1:8766. Use it to
 flag the paintings that match the ideal card style (the set we'd train a style LoRA on or aim a recipe at). Flags go to
 `Claude/Art/style-pick/_flags.json`. Click flags, right-click or Space shows full size, Ctrl+wheel or +/- zooms (40-1400 px),
