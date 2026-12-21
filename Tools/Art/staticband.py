@@ -7,10 +7,11 @@ Prompting the ritual art's eye static ("a band of dark blue static covers his ey
 a bandage or a smear of blood: Flux draws it as cloth tied round the head. This paints the static instead, the way the
 shipped PoseidonMinor reads best: a ragged horizontal band of scan-line streaks in the god's colour and black, wider
 than the head so it can't be anything worn. Then a light repaint (default denoise 0.2) with the image's own prompt
-gives the streaks the painting's brushwork. 0.2 keeps the scan-line static (21 Dec, Hephaestus and Dionysus);
+gives the streaks the painting's brushwork, and only the area round the band is kept from it (the rest of the image
+stays the input's own pixels: a whole-image repaint, even at 0.2, shifted the colour). 0.2 keeps the scan-line static (21 Dec, Hephaestus and Dionysus);
 0.3 already smooths it into a glossy ring like a halo, and higher turns it back into cloth.
 
---finish takes a 6-step board draft and first finishes it the way board.py does (repaint at 0.55, colour matched to the
+Feed it a full-quality render (a spec round with "full": true) rather than a board draft. --finish takes a 6-step draft and first finishes it the way board.py does (repaint at 0.55, colour matched to the
 draft), since the 0.55 finish would paint the static away if it ran afterwards. Pick the eye line from the finished
 image (<out>_finish.png is kept). The result's sidecar is marked finished, so board.py installs it as it is.
 """
@@ -26,6 +27,17 @@ import hecatomb_art as ha  # noqa: E402
 
 def xy(s):
     return [int(v) for v in s.split(",")]
+
+
+def keep_outside_band(base, painted, made_path, grow=14, feather=7):
+    """Paste the repaint back only around the band: even a 0.2 repaint shifts the whole image's colour and softens it,
+    so everything away from the static stays the input's own pixels."""
+    from PIL import Image, ImageChops, ImageFilter
+    made = Image.open(made_path).convert("RGB")
+    diff = ImageChops.difference(base, painted).convert("L").point(lambda v: 255 if v > 6 else 0)
+    mask = diff.filter(ImageFilter.MaxFilter(2 * (grow // 2) + 1)).filter(ImageFilter.MaxFilter(2 * (grow // 2) + 1))
+    mask = mask.filter(ImageFilter.GaussianBlur(feather))
+    Image.composite(made, base, mask).save(made_path)
 
 
 def paint_band(base, cx, cy, half_w, half_h, core, colour, seed):
@@ -79,6 +91,7 @@ def main():
     ap.add_argument("--finish-only", action="store_true", help="stop after the finish, to read the eye line off it")
     ap.add_argument("--denoise", type=float, default=0.2)
     ap.add_argument("--steps", type=int, default=16)
+    ap.add_argument("--whole", action="store_true", help="keep the whole repaint (default: only the band area changes)")
     ap.add_argument("--out", required=True, help="output path without extension")
     ap.add_argument("--allow-busy", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
@@ -122,6 +135,8 @@ def main():
     painted.save(painted_path)
     job.update(init_kind=painted_path, denoise=a.denoise, steps=a.steps, cache=None)
     made = ha.generate(url, st, job, name, [d["seed"]], run, 1, a.dry_run)
+    if made and not a.dry_run and not a.whole:
+        keep_outside_band(base, painted, made[0])
     if made and not a.dry_run:
         side = os.path.splitext(made[0])[0] + ".json"
         out = json.load(open(side))

@@ -72,10 +72,14 @@ python3 Tools/Art/board.py finish --install                         # repaint pi
 - A pick whose sidecar says `"finished": true` (a hand fix: `eyefix.py`, `staticband.py`, Kontext edits) is installed
   as it is, not repainted.
 - **Gods' eye static: paint it, don't prompt it.** Prompted static comes out as a blindfold, bandage or blood.
-  `staticband.py <draft> --finish --finish-only` finishes a draft; read the eye line off it, then
-  `staticband.py <draft> --finish --eyes x,y --colour r,g,b` paints a ragged scan-line band wider than the head and
-  repaints at 0.2. Draft the god with the face uncovered and no static in the prompt. On a small face use
-  `--core 55 --half-height 24`.
+  Draft the god with the face uncovered and no static in the prompt, in a spec round with `"full": true` (rendered at
+  full quality, so no finish repaint), then `staticband.py <render> --eyes x,y --colour r,g,b` paints a ragged
+  scan-line band wider than the head and repaints at 0.2, keeping the repaint only around the band. On a small face
+  use `--core 55 --half-height 24`. (`--finish` still takes a 6-step draft, but the draft + 0.55 finish route came out
+  flatter and more orange than the shipped ritual paintings, which are full txt2img renders.)
+- **Ritual paintings keep the sibling's palette:** the god's static colour as the background (Hephaestus a dark blue
+  cave, Dionysus deep red vines), the robes from the sibling, and one warm accent. Firelit scenes ("lit by the glow of
+  a forge", "in the firelight") wash the whole painting orange and stop matching the god's other painting.
 - Shaped tools in hands (blades, hammers, shears) are unreliable; give the god something shapeless to hold (molten
   bronze) or put the object down (a glowing bar on the anvil).
 - Installs go where the game looks: `Images/Cards/<Class>.png`, `Images/Rituals/<Class>.png`,

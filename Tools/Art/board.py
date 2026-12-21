@@ -167,13 +167,20 @@ def cmd_draft(args):
                                    guard=r.get("guard"), eyes=r.get("eyes"), guidance=r.get("guidance"),
                                    impasto=r.get("impasto"), size=r.get("size"), t5=r.get("t5"),
                                    clip_l=r.get("clip_l"), init=r.get("init"), denoise=r.get("denoise"))
-                job["steps"], job["unet"], job["cache"] = ha.DRAFT["steps"], ha.DRAFT["unet"], None
+                if not r.get("full"):  # "full": true renders at full quality (no finish repaint needed afterwards)
+                    job["steps"], job["unet"], job["cache"] = ha.DRAFT["steps"], ha.DRAFT["unet"], None
                 n = r.get("count", args.count)
                 seeds = [r["round"] * 1000 + i for i in range(1, n + 1)]
                 print("== %s round %d" % (item["name"], r["round"]), flush=True)
                 icon = r.get("kind") == "icon"
                 made = ha.generate(url, st, job, item["name"] + "_draft", seeds, run + ("/raw" if icon else ""), 1,
                                    args.dry_run)
+                for m in (made if r.get("full") and not args.dry_run else []):
+                    side = os.path.splitext(m)[0] + ".json"
+                    meta = json.load(open(side))
+                    if not meta.get("finished"):
+                        json.dump(dict(meta, finished=True, note="full-quality render (spec round 'full'): installed as it is"),
+                                  open(side, "w"), indent=1)
                 for m in (made if icon and not args.dry_run else []):
                     out = os.path.join(ROOT, item["name"], "r%d" % r["round"], os.path.basename(m))
                     if not os.path.exists(out):

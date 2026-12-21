@@ -92,6 +92,20 @@
      "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, dark background,",
      "count": 8,
      "note": "Redesign (21 Dec): the glowing bar lies on the anvil, nothing held. Static painted on afterwards"
+    },
+    {
+     "subject": "an ancient greek god, he has medium curly black hair, he has a short black beard, he is wearing white traditional greek robes, he is sitting behind a dark blue and black anvil, he holds a glowing lump of molten bronze in his cupped hands above the anvil, a few small orange sparks drift around him, his face is calm, the background is a dark blue cave, he is fully clothed,",
+     "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, dark background,",
+     "count": 8,
+     "full": true,
+     "note": "Redo (21 Dec): the drafts' firelit orange drifted from the sibling painting; this keeps the sibling's palette (white robes, a dark blue cave, a blue-black anvil; the molten bronze is the one warm colour) and renders at full quality, so no finish repaint. Static painted on afterwards (staticband.py)"
+    },
+    {
+     "subject": "an ancient greek god, he has medium curly black hair, he has a short black beard, he is wearing white traditional greek robes, he leans over a dark blue and black anvil with both hands resting on its edges, a glowing orange-hot bar of bronze lies on the anvil between his hands, his face is calm, the background is a dark blue cave, he is fully clothed,",
+     "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, dark background,",
+     "count": 8,
+     "full": true,
+     "note": "Redo (21 Dec): the drafts' firelit orange drifted from the sibling painting; this keeps the sibling's palette (white robes, a dark blue cave, a blue-black anvil; the hot bar is the one warm colour) and renders at full quality, so no finish repaint. Static painted on afterwards (staticband.py)"
     }
    ]
   },
@@ -124,6 +138,13 @@
      "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, dark background,",
      "count": 8,
      "note": "Redesign (21 Dec): round 1's scene with the face uncovered; the static band is painted on afterwards (Tools/Art/staticband.py)"
+    },
+    {
+     "subject": "an ancient greek god, he has medium curly brown hair, he has a short beard, he is wearing dark green traditional greek robes, he is standing with his arms raised, he holds a wooden cup of dark red wine above his head, wine spills from the cup, revellers dance around him in the shadows, the background is deep red with dark grapevines and bunches of dark red grapes, he is fully clothed,",
+     "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, dark background,",
+     "count": 8,
+     "full": true,
+     "note": "Redo (21 Dec): the drafts' firelit orange drifted from the sibling painting; this keeps the sibling's palette (dark green robes against a deep red background of grapevines) and renders at full quality, so no finish repaint. Static painted on afterwards (staticband.py)"
     }
    ]
   },
