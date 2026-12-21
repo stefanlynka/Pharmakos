@@ -7,7 +7,7 @@ PROMPT = ("white and black ghostly figure floating in the darkness, the figure l
           "highly saturated color, impasto,")
 NEG = "photo, photorealistic, 3d render, digital art, smooth, glossy, airbrushed, text, watermark"
 
-def build(unet, steps, cfg, title, prompt=PROMPT, neg=NEG, note=None, lora=None, strength=1.0, size=(832, 1248)):
+def build(unet, steps, cfg, title, prompt=PROMPT, neg=NEG, note=None, lora=None, strength=1.0, size=(832, 1248), refs=()):
     nodes, links = [], []
     def node(nid, typ, pos, size, inputs, outputs, widgets, title=None):
         n = {"id": nid, "type": typ, "pos": pos, "size": size, "flags": {}, "order": nid, "mode": 0,
@@ -44,15 +44,31 @@ def build(unet, steps, cfg, title, prompt=PROMPT, neg=NEG, note=None, lora=None,
         "When you change the size, set the same width/height on the Scheduler."] if note is None else [note], "Notes")
     if lora:
         node(15, "LoraLoaderModelOnly", [0, 700], [330, 82], [("model", "MODEL")], [("MODEL", "MODEL")], [lora, strength], "Hecatomb style LoRA")
+    # Reference images (Klein's native multi-reference): each is scaled to ~0.4 MP, VAE-encoded and attached to both the
+    # positive and the negative conditioning with ReferenceLatent, chained one after another.
+    for k, ref in enumerate(refs):
+        b, y = 20 + 6 * k, 800 + 330 * k
+        node(b, "LoadImage", [380, y], [300, 314], [], [("IMAGE", "IMAGE"), ("MASK", "MASK")], [ref, "image"], "Reference %d" % (k + 1))
+        node(b + 1, "ImageScaleToTotalPixels", [700, y], [270, 106], [("image", "IMAGE")], [("IMAGE", "IMAGE")], ["lanczos", 0.4, 16])
+        node(b + 2, "VAEEncode", [700, y + 140], [210, 46], [("pixels", "IMAGE"), ("vae", "VAE")], [("LATENT", "LATENT")], [])
+        node(b + 3, "ReferenceLatent", [1000, y], [210, 46], [("conditioning", "CONDITIONING"), ("latent", "LATENT")], [("CONDITIONING", "CONDITIONING")], [], "Ref %d (prompt)" % (k + 1))
+        node(b + 4, "ReferenceLatent", [1000, y + 90], [210, 46], [("conditioning", "CONDITIONING"), ("latent", "LATENT")], [("CONDITIONING", "CONDITIONING")], [], "Ref %d (negative)" % (k + 1))
     global nodes_by; nodes_by = {n["id"]: n for n in nodes}
     if lora:
         link(1, 0, 15, 0); link(15, 0, 6, 0)
     else:
         link(1, 0, 6, 0)
-    link(2, 0, 4, 0); link(2, 0, 5, 0); link(4, 0, 6, 1); link(5, 0, 6, 2)
+    link(2, 0, 4, 0); link(2, 0, 5, 0)
+    pos, neg = 4, 5
+    for k in range(len(refs)):
+        b = 20 + 6 * k
+        link(b, 0, b + 1, 0); link(b + 1, 0, b + 2, 0); link(3, 0, b + 2, 1)
+        link(pos, 0, b + 3, 0); link(b + 2, 0, b + 3, 1); link(neg, 0, b + 4, 0); link(b + 2, 0, b + 4, 1)
+        pos, neg = b + 3, b + 4
+    link(pos, 0, 6, 1); link(neg, 0, 6, 2)
     link(10, 0, 11, 0); link(6, 0, 11, 1); link(9, 0, 11, 2); link(8, 0, 11, 3); link(7, 0, 11, 4)
     link(11, 0, 12, 0); link(3, 0, 12, 1); link(12, 0, 13, 0)
-    return {"id": str(uuid.uuid4()), "revision": 0, "last_node_id": len(nodes), "last_link_id": len(links), "nodes": nodes,
+    return {"id": str(uuid.uuid4()), "revision": 0, "last_node_id": max(n["id"] for n in nodes), "last_link_id": len(links), "nodes": nodes,
             "links": links, "groups": [], "config": {}, "extra": {"ds": {"scale": 0.7, "offset": [60, 80]}}, "version": 0.4}
 
 import sys
@@ -95,6 +111,22 @@ STYLE2_NOTE = ("Hecatomb-Flux2-Style2: FLUX.2 Klein 4B base + the Hecatomb style
                "Tools/Art/klein_paint.py.")
 write("Hecatomb-Flux2-Style2.json", build("flux-2-klein-base-4b.safetensors", 20, 4.0, "style2", STYLE2_PROMPT, klein_paint.NEG,
                                           STYLE2_NOTE, lora=klein_paint.LORA, strength=klein_paint.STRENGTH, size=(512, 768)))
+STYLE3_REFS = ("hecatomb_refs/FinalRites.png", "hecatomb_refs/ColchianDragon.png", "hecatomb_refs/FirstFlame.png")
+STYLE3_PROMPT = ("A hcmb oil painting in the heavy impasto oil painting style and brushwork of image 1, image 2 and image 3: "
+                 + klein_paint.mottle("the Greek god Hades, a stern dark-bearded king in a black Greek himation on a throne of "
+                                      "bones, blue fire beside him, against a deep blue background") + ".")
+STYLE3_NOTE = ("Hecatomb-Flux2-Style3-Refs: Style2 (Klein 4B base + hcmb LoRA, cfg 4, 20 steps) plus three style reference images "
+               "fed in with ReferenceLatent (Klein's native multi-reference).\n\n"
+               "Pick 2-3 visually unrelated cards as references so no one pose or subject leaks in; the prompt names them "
+               "'image 1, image 2 and image 3'. To use fewer, bypass a Reference's nodes (Ctrl+B) and fix the wording.\n\n"
+               "Put reference images in ComfyUI/input/hecatomb_refs/.\n\n"
+               "LICENCE: the default references (FinalRites, ColchianDragon, FirstFlame) were made with gopFLUX. Using them as "
+               "references is for experiments only; art meant to ship should use references that are licence-clean "
+               "(public-domain paintings, or Style2 renders).\n\n"
+               "Each reference adds a few seconds. Set LoRA strength to 0 to try references alone.")
+write("Hecatomb-Flux2-Style3-Refs.json", build("flux-2-klein-base-4b.safetensors", 20, 4.0, "style3", STYLE3_PROMPT, klein_paint.NEG,
+                                          STYLE3_NOTE, lora=klein_paint.LORA, strength=klein_paint.STRENGTH, size=(512, 768),
+                                          refs=STYLE3_REFS))
 write("Hecatomb-Flux2-Style1.json", build("flux-2-klein-base-4b.safetensors", 20, 5.0, "style", STYLE_PROMPT, klein_draft.NEG, STYLE_NOTE))
 for fname, args in (("Hecatomb Klein.json", ("flux-2-klein-4b.safetensors", 4, 1.0, "distilled")),
                     ("Hecatomb Klein Base.json", ("flux-2-klein-base-4b.safetensors", 20, 5.0, "base"))):
