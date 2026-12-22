@@ -89,7 +89,13 @@
    "text": "Mortal · 1 gold · 1/1\nOn Death: Grant adjacent Followers +2 attack and Frenzy",
    "current": "Assets/Resources/Images/Cards/Patroclus.png",
    "subject": "a young warrior lying dying on the battlefield in shining bronze armour, his crested helmet fallen beside him, comrades kneeling around him, dark scene",
-   "tags": "fallen warrior, comrades"
+   "tags": "fallen warrior, comrades",
+   "rounds": [
+    {
+     "note": "Stefan: Patroclus as a single central figure, kneeling",
+     "subject": "a single young warrior alone in the centre of the painting, kneeling wounded on one knee on a dark battlefield, in shining bronze armour too grand for him, his crested helmet fallen on the ground beside him, one hand pressed to a bleeding wound at his side, head bowed, smoke and the dim shapes of battle far behind him, dark scene"
+    }
+   ]
   },
   {
    "name": "Peltast",
@@ -97,7 +103,13 @@
    "text": "Mortal · 0 gold · 1/1\n",
    "current": "Assets/Resources/Images/Cards/Peltast.png",
    "subject": "a young light skirmisher in a short tunic with a crescent-shaped wicker shield, throwing a javelin, dark sky, dark scene",
-   "tags": "peltast, javelin"
+   "tags": "peltast, javelin",
+   "rounds": [
+    {
+     "note": "Stefan: as the most basic unit it should look simple, not dynamic",
+     "subject": "a plain young light soldier standing still at ease, in a simple short tunic and leather cap, a small crescent-shaped wicker shield on his arm and two javelins held upright at his side, calm plain pose facing the viewer, simple dark background, dark scene"
+    }
+   ]
   },
   {
    "name": "Perseus",
@@ -156,7 +168,13 @@
    "text": "Mortal · 2 gold · 3/3\nOn Kill: Gain 1 Gold",
    "current": "Assets/Resources/Images/Cards/Pyrrhus.png",
    "subject": "a young red-haired warrior in blood-spattered bronze armour holding a sword, standing in a burning palace, gold treasure scattered at his feet, dark scene",
-   "tags": "young warrior, burning palace, gold"
+   "tags": "young warrior, burning palace, gold",
+   "rounds": [
+    {
+     "note": "Stefan: armour doesn't look very Greek",
+     "subject": "a young red-haired ancient Greek hoplite warrior in a bronze muscle cuirass moulded like a bare torso, a pteruges skirt of leather strips, bronze greaves on his shins, a bronze corinthian helmet with a tall horsehair crest pushed up on his head, a round bronze hoplon shield and a short leaf-shaped sword spattered with blood, standing in a burning palace with gold treasure scattered at his feet, dark scene"
+    }
+   ]
   },
   {
    "name": "Rat",
@@ -173,7 +191,19 @@
    "text": "Spell · 2\nCreate a copy of a Follower with exactly 1 neighbour",
    "current": "Assets/Resources/Images/Cards/Reflection.png",
    "subject": "a young man in a dark blue cloak kneeling at the edge of a still dark pool and gazing at his own reflection in the water, the reflection lit by moonlight, dark scene",
-   "tags": "reflection, still pool"
+   "tags": "reflection, still pool",
+   "rounds": [
+    {
+     "note": "Stefan: doesn't feature his reflection in the water",
+     "subject": "a young man in a dark blue cloak lying on his front at the very edge of a still black pool, leaning over the water, and below him in the glassy water his own face is clearly mirrored, upside down, the reflection sharp and moonlit and filling the lower half of the painting, dark scene",
+     "variants": [
+      {},
+      {
+       "subject": "a still black pond seen from above at night: a young man's face looking down from the bank at the top of the painting, and his clear moonlit reflection mirrored upside down in the glassy water filling the lower half, white narcissus flowers at the water's edge, dark scene"
+      }
+     ]
+    }
+   ]
   },
   {
    "name": "ReleasePrey",

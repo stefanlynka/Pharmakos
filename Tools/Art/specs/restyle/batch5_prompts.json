@@ -12,7 +12,19 @@
   {
    "name": "Restoration",
    "subject": "a healer's hands pressing a poultice of green herbs onto a wounded arm, a bronze bowl of water beside them, warm lamplight, dark background, dark scene",
-   "tags": "healing hands, herbs"
+   "tags": "healing hands, herbs",
+   "rounds": [
+    {
+     "note": "Stefan: closer focus on the herbs",
+     "subject": "close-up of a healer's two hands holding a bundle of fresh green healing herbs and leaves, laurel, sage and small white flowers, pressing them onto a bandaged wounded forearm, the herbs large and in sharp focus filling the centre of the painting, a bronze bowl edge at the bottom, warm lamplight, dark background, dark scene",
+     "variants": [
+      {},
+      {
+       "subject": "close-up of a healer's hands crushing fresh green herbs and small white flowers in a bronze mortar, green juice and torn leaves, a strip of linen bandage beside it, the herbs large and in sharp focus filling the painting, warm lamplight, dark background, dark scene"
+      }
+     ]
+    }
+   ]
   },
   {
    "name": "Reverie",
