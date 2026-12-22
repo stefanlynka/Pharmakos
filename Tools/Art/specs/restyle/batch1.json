@@ -72,6 +72,27 @@
        "denoise": 0.62
       }
      ]
+    },
+    {
+     "note": "Stefan: more drafts, same process as round 3 (Kontext head swaps on other round 1 and 2 drafts, repainted)",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_sphinx_kontext/Sphinx_k1001_7.png",
+       "denoise": 0.4
+      },
+      {
+       "init": "Claude/Art/restyle/_sphinx_kontext/Sphinx_k1004_7.png",
+       "denoise": 0.4
+      },
+      {
+       "init": "Claude/Art/restyle/_sphinx_kontext/Sphinx_k2003_7.png",
+       "denoise": 0.4
+      },
+      {
+       "init": "Claude/Art/restyle/_sphinx_kontext/Sphinx_k1003_8.png",
+       "denoise": 0.4
+      }
+     ]
     }
    ]
   },

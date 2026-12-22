@@ -73,6 +73,9 @@ python3 Tools/Art/board.py finish --install                         # repaint pi
   items.json, JPEG drafts) whose picks live in the page's database (`picks/<Name>`); `build.py pull <db dump>` writes
   them back into the board's `_picks.json`, so `finish` works unchanged. Each round is one JPEG strip (its drafts side
   by side) because an artifact holds at most 512 files; one file per draft ran out at about 85 cards.
+  Its "More drafts" button (or a blank redraft note) saves the note "More drafts, same prompt": draw a round that
+  changes nothing but the seeds (for an init-based round, new inits made the same way). Older notes of "." or one stray
+  letter meant the same.
 - A redraft is a new entry in the item's `rounds` list in its spec (note + changed subject); `draft` then draws round 2.
   Each round inherits the round before it, except that a round giving a new `subject` drops an inherited `t5` and `variants`
   (both override the subject; before 21 Dec they silently kept old prompts or inits). `--only` and `--rounds` limit
