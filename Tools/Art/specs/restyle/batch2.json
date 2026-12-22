@@ -1,0 +1,380 @@
+{
+ "group": "Restyle batch 2",
+ "defaults": {
+  "kind": "card",
+  "install": "Cards",
+  "aspect": "2/3",
+  "impasto": 0.5,
+  "guidance": 1.8,
+  "full": true
+ },
+ "items": [
+  {
+   "name": "Achilles",
+   "title": "Achilles",
+   "text": "Mortal · 3 gold · 3/3\nSprint\nUnstoppable\nFrenzy",
+   "current": "Assets/Resources/Images/Cards/Achilles.png",
+   "subject": "a young warrior with golden hair in a crested bronze helmet and a bronze breastplate, sprinting forward with his spear lowered and a round bronze shield on his arm, smoke and dust of battle swirling behind him, his face set and calm, dark background, dark scene",
+   "tags": "warrior, spear, sprint"
+  },
+  {
+   "name": "Agamemnon",
+   "title": "Agamemnon",
+   "text": "Mortal · 3 gold · 5/3\nOn Attack: Summon two 1/1 Peltasts",
+   "current": "Assets/Resources/Images/Cards/Agamemnon.png",
+   "subject": "a stern bearded king in a deep red cloak and a gold diadem, holding a tall gilded sceptre, rows of spearmen standing in the shadows behind him, torchlight on his face, dark background, dark scene",
+   "tags": "king, sceptre, army"
+  },
+  {
+   "name": "Amazon",
+   "title": "Amazon",
+   "text": "Mortal · 1 gold · 3/2\n",
+   "current": "Assets/Resources/Images/Cards/Amazon.jpg",
+   "subject": "a woman warrior in a dark tunic and bronze greaves striding forward with a double-headed axe raised and a crescent-shaped wicker shield on her arm, her long dark hair tied back, dust swirling around her, dark background, dark scene",
+   "tags": "amazon, axe, shield"
+  },
+  {
+   "name": "Asclepius",
+   "title": "Asclepius",
+   "text": "Mortal · 2 gold · 2/4\nWhen an adjacent Follower is targeted by a spell: You gain 3 life",
+   "current": "Assets/Resources/Images/Cards/Asclepius.png",
+   "subject": "an old bearded healer in a white himation leaning on a wooden staff with a single serpent coiled around it, a small oil lamp glowing beside him, dark background, dark scene",
+   "tags": "healer, serpent staff"
+  },
+  {
+   "name": "Atalanta",
+   "title": "Atalanta",
+   "text": "Mortal · 2 gold · 2/3\nArcher\nOn Kill: Add free Smite to hand",
+   "current": "Assets/Resources/Images/Cards/Atalanta.png",
+   "subject": "a young huntress in a short green tunic drawing a bow in a dark forest, an arrow nocked, her hair tied back, a slain boar lying at her feet, dark scene",
+   "tags": "huntress, bow, forest"
+  },
+  {
+   "name": "Blessing",
+   "title": "Blessing",
+   "text": "Spell · 1\nGive a Follower +2 Attack",
+   "current": "Assets/Resources/Images/Cards/Blessing.png",
+   "subject": "a priest in a white robe laying his hand on the head of a kneeling warrior in a bronze helmet, warm golden light falling on them from above, dark temple, dark background, dark scene",
+   "tags": "blessing, priest, warrior",
+   "rounds": [
+    {
+     "note": "Stefan: put a little blue in it",
+     "subject": "a priest in a white robe with a deep blue mantle over his shoulders laying his hand on the head of a kneeling warrior in a bronze helmet and a deep blue cloak, warm golden light falling on them from above, cool blue shadows in the dark temple, dark background, dark scene"
+    }
+   ]
+  },
+  {
+   "name": "Calchas",
+   "title": "Calchas",
+   "text": "Mortal · 2 gold · 1/6\nWhen an adjacent Follower kills: Add the spell Scry to your hand",
+   "current": "Assets/Resources/Images/Cards/Calchas.png",
+   "subject": "an old bearded seer in a dark blue robe raising one arm toward a flock of black birds wheeling in a stormy sky, a smoking altar beside him, dark scene",
+   "tags": "seer, birds, omen"
+  },
+  {
+   "name": "Cassandra",
+   "title": "Cassandra",
+   "text": "Mortal · 2 gold · 2/4\nWhen an adjacent Follower enters: Draw 1 extra card next turn",
+   "current": "Assets/Resources/Images/Cards/Cassandra.jpg",
+   "subject": "a young prophetess in a dark blue chiton standing in a dark doorway, staring out at a city burning on the horizon, her hands pressed together at her chest, her face pale and still, red firelight and smoke, dark scene",
+   "tags": "prophetess, burning city"
+  },
+  {
+   "name": "Cerberus",
+   "title": "Cerberus",
+   "text": "Monster · 3 gold · 3/9\nOnAttack: Also damage the target's neighbours",
+   "current": "Assets/Resources/Images/Cards/Cerberus.png",
+   "subject": "a huge black hound with three heads on three thick necks growing from one massive body, standing guard before great dark bronze gates in a cavern, a serpent for a tail, its eyes glowing red, mist curling around its paws, dark background, dark scene",
+   "tags": "three-headed hound, underworld gate",
+   "guard": false,
+   "rounds": [
+    {
+     "note": "auto: round 1 had one head; extra heads added by Kontext, repainted in the house style",
+     "guard": false,
+     "subject": "cerberus, a huge black hound with three snarling heads on three thick necks from one massive body, before dark gates in a cavern, dark scene",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Cerberus_k1003_7.png",
+       "denoise": 0.35
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Cerberus_k1003_7.png",
+       "denoise": 0.42
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Cerberus_k1003_7.png",
+       "denoise": 0.5
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Cerberus_k1002_7.png",
+       "denoise": 0.45
+      }
+     ]
+    },
+    {
+     "note": "Stefan: more epic with a dramatic background; Kontext added underworld gates, a river of fire and a red sky, repainted in the house style",
+     "guard": false,
+     "subject": "cerberus, a huge black hound with three snarling heads on three thick necks from one massive body, before towering black iron gates of the underworld, a river of fire, a blood-red sky full of smoke and embers, dramatic, dark scene",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Cerberus_epic2001_7.png",
+       "denoise": 0.35
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Cerberus_epic2002_7.png",
+       "denoise": 0.35
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Cerberus_epic2001_7.png",
+       "denoise": 0.45
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Cerberus_epic2004_7.png",
+       "denoise": 0.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Chariot",
+   "title": "Chariot",
+   "text": "Mortal · 1 gold · 0/4\nAdjacent Followers have Sprint",
+   "current": "Assets/Resources/Images/Cards/Chariot.png",
+   "subject": "a two-wheeled bronze war chariot pulled by two galloping dark horses, a charioteer in a short tunic leaning forward with the reins, dust clouds behind, seen from a low angle, dark storm sky, dark scene",
+   "tags": "war chariot, horses"
+  },
+  {
+   "name": "Charon",
+   "title": "Charon",
+   "text": "Mortal · 2 gold · 1/4\nWhen an adjacent Follower dies: Gain 1 Gold",
+   "current": "Assets/Resources/Images/Cards/Charon.png",
+   "subject": "a gaunt old ferryman with a grey beard in a ragged dark hooded cloak, standing in the stern of a long narrow boat and pushing a long pole into black water, a small lantern glowing on the prow, pale mist over the river, dark scene",
+   "tags": "ferryman, underworld river",
+   "rounds": [
+    {
+     "note": "Stefan: moon a little more gold (on draft 1001); Kontext gilded the moon, repainted lightly in the house style",
+     "subject": "a gaunt old ferryman with a grey beard in a ragged dark hooded cloak, standing in the stern of a long narrow boat and pushing a long pole into black water, a small lantern glowing on the prow under a large glowing gold moon, pale mist over the river, dark scene",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Charon_gold_7.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Charon_gold_8.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Charon_gold_7.png",
+       "denoise": 0.35
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Charon_gold_8.png",
+       "denoise": 0.35
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Chimera",
+   "title": "Chimera",
+   "text": "Monster · 2 gold · 2/3\nOn Attack or Attacked: Deal damage equal to its Attack to the target /",
+   "current": "Assets/Resources/Images/Cards/Chimera.png",
+   "subject": "a monster with the body and head of a lion, a goat's head rising from the middle of its back and a serpent for its tail, breathing a gout of fire, standing on scorched rocks, smoke, dark background, dark scene",
+   "tags": "chimera, lion, goat, serpent",
+   "guard": false,
+   "rounds": [
+    {
+     "note": "auto: round 1 had no goat head; goat head and snake tail added by Kontext, repainted in the house style",
+     "guard": false,
+     "subject": "a chimera, a lion with a horned goat's head rising on its own neck from its back and a snake for a tail, standing on burning rocks, fire and smoke, dark scene",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Chimera_k1004_7.png",
+       "denoise": 0.35
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Chimera_k1004_7.png",
+       "denoise": 0.42
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Chimera_k1004_7.png",
+       "denoise": 0.5
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Chimera_k1001_7.png",
+       "denoise": 0.45
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Chiron",
+   "title": "Chiron",
+   "text": "(art not used by any card now; Prometheus has his own painting)",
+   "current": "Assets/Resources/Images/Cards/Chiron.png",
+   "subject": "a wise old centaur with a grey beard, the upper body of a man in a dark green cloak and the body of a horse, drawing a bow in a dark pine forest, dark scene",
+   "tags": "centaur, bow, forest",
+   "rounds": [
+    {
+     "note": "Stefan: not a centaur; round 2 repaints the current centaur painting in the house style to keep its body",
+     "variants": [
+      {
+       "init": "Assets/Resources/Images/Cards/Chiron.png",
+       "denoise": 0.62
+      },
+      {
+       "init": "Assets/Resources/Images/Cards/Chiron.png",
+       "denoise": 0.7
+      },
+      {
+       "init": "Assets/Resources/Images/Cards/Chiron.png",
+       "denoise": 0.76
+      },
+      {
+       "init": "Assets/Resources/Images/Cards/Chiron.png",
+       "denoise": 0.82
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Circe",
+   "title": "Circe",
+   "text": "(art not used by any card now; Acolyte of Hecate has her own painting)",
+   "current": "Assets/Resources/Images/Cards/Circe.png",
+   "subject": "a sorceress in a deep blue robe seated on a carved wooden throne, holding a golden cup out in both hands, a tame lion and a wolf lying at her feet, dark hall, dark background, dark scene",
+   "tags": "sorceress, golden cup"
+  },
+  {
+   "name": "Contraption",
+   "title": "Contraption",
+   "text": "Spell · 1\nGive a Follower +1/+0",
+   "current": "Assets/Resources/Images/Cards/Contraption.jpg",
+   "subject": "a strange bronze mechanism of gears, levers and pulleys on a heavy wooden workbench, a single oil lamp lighting it, wood shavings and tools scattered around it, dark workshop, dark background, dark scene",
+   "tags": "bronze mechanism, gears, workshop",
+   "guard": false
+  },
+  {
+   "name": "Corridor",
+   "title": "Corridor",
+   "text": "Object · 1 gold · 0/1\nTaunt\nImmobile\nOn Death: Summon a Monster",
+   "current": "Assets/Resources/Images/Cards/Corridor.jpg",
+   "subject": "a narrow stone corridor of a labyrinth disappearing into darkness, rough walls of huge stones, a guttering torch in a bracket on the wall, the huge shadow of a horned beast cast on the far wall, dark scene",
+   "tags": "labyrinth corridor, torch",
+   "guard": false
+  },
+  {
+   "name": "CreateFilth",
+   "title": "Create Filth",
+   "text": "Spell · 1\nSummon 3 0/1 Filth for target player",
+   "current": "Assets/Resources/Images/Cards/CreateFilth.jpg",
+   "subject": "a dark ruined stable piled high with heaps of dung and rotten straw, flies swarming in a single shaft of dusty light, an ox skull on the floor, dark scene",
+   "tags": "stable, dung, filth",
+   "guard": false
+  },
+  {
+   "name": "Cronus",
+   "title": "Cronus",
+   "text": "(art not used by any card now)",
+   "current": "Assets/Resources/Images/Cards/Cronus.png",
+   "subject": "a giant old titan with a long grey beard crouching in a dark cave, holding a great curved sickle, firelight from below on his face, dark background, dark scene",
+   "tags": "titan, sickle, cave"
+  },
+  {
+   "name": "Cyclops",
+   "title": "Cyclops",
+   "text": "Monster · 2 gold · 3/4\nLow Vision",
+   "current": "Assets/Resources/Images/Cards/Cyclops.jpg",
+   "subject": "a huge giant with one single large eye in the middle of his forehead, shaggy hair and beard, a rough sheepskin over his shoulders, crouching in the mouth of a dark cave and gripping a heavy wooden club, firelight from below, dark scene",
+   "tags": "cyclops, one eye, giant",
+   "rounds": [
+    {
+     "note": "auto: round 1 had two eyes; one eye added by Kontext, repainted in the house style",
+     "subject": "a huge giant with one single large eye in the middle of his forehead, shaggy hair and beard, a rough sheepskin over his shoulders, crouching in a dark cave gripping a heavy wooden club, firelight, dark scene",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Cyclops_k1002_7.png",
+       "denoise": 0.35
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Cyclops_k1003_7.png",
+       "denoise": 0.35
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Cyclops_k1002_7.png",
+       "denoise": 0.45
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Cyclops_k1003_7.png",
+       "denoise": 0.45
+      }
+     ]
+    },
+    {
+     "note": "auto: round 2 repaint lost the single eye; lighter repaint",
+     "subject": "a huge giant with one single large eye in the middle of his forehead, shaggy hair and beard, a rough sheepskin over his shoulders, crouching in a dark cave gripping a heavy wooden club, firelight, dark scene",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Cyclops_k1002_7.png",
+       "denoise": 0.2
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Cyclops_k1003_7.png",
+       "denoise": 0.2
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Cyclops_k1002_7.png",
+       "denoise": 0.28
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Cyclops_k1003_7.png",
+       "denoise": 0.28
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Diomedes",
+   "title": "Diomedes",
+   "text": "Mortal · 3 gold · 4/4\nOn Draw Blood: Gain +1/+1",
+   "current": "Assets/Resources/Images/Cards/Diomedes.png",
+   "subject": "a fierce bearded warrior in a crested bronze helmet and bronze breastplate thrusting his spear forward, a dark red cloak streaming behind him, a burning sky, dark scene",
+   "tags": "warrior, spear, red cloak"
+  },
+  {
+   "name": "DragonTeeth",
+   "title": "Dragon Teeth",
+   "text": "Spell · 1\nSummon 3 1/1 Peltasts for target player",
+   "current": "Assets/Resources/Images/Cards/DragonTeeth.png",
+   "subject": "armed warriors in bronze helmets rising up out of a dark ploughed field, their spears and helmets breaking through the earth, a man in the foreground scattering white dragon teeth from his hand, dark storm sky, dark scene",
+   "tags": "sown warriors, dragon teeth",
+   "rounds": [
+    {
+     "note": "auto: round 1 drew dragons and standing armies instead of warriors growing out of the earth",
+     "subject": "bronze-helmeted warriors half-buried in a dark ploughed field, climbing up out of the furrows of earth, only their crested helmets, shoulders and raised spears above the soil, clods of dirt falling from them, small white teeth scattered on the soil in the foreground, dark storm sky, dark scene"
+    },
+    {
+     "note": "Stefan: add a little green",
+     "subject": "bronze-helmeted warriors half-buried in a dark ploughed field, climbing up out of the furrows of earth, only their crested helmets, shoulders and raised spears above the soil, clods of dirt falling from them, small white teeth scattered on the soil in the foreground, pale green young shoots sprouting in the furrows around them, a cold greenish storm light, dark green-grey storm sky, dark scene",
+     "variants": [
+      {},
+      {},
+      {
+       "init": "Claude/Art/restyle/DragonTeeth/r2/DragonTeeth_draft_2002.png",
+       "denoise": 0.6
+      },
+      {
+       "init": "Claude/Art/restyle/DragonTeeth/r2/DragonTeeth_draft_2003.png",
+       "denoise": 0.6
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -11,7 +11,10 @@ A board spec is {"group": "...", "defaults": {...}, "items": [...]}. Each item:
     kind      hecatomb_art kind (card, god, event, particle);  install: Assets/Resources/Images subfolder
     subject, tags, guidance, impasto, static, guard, eyes, init, size: as in hecatomb_art batch specs
     rounds    optional redrafts: [{"note": "your note", "subject": "...", ...overrides}], round 2 onwards
+    variants  optional: [{...overrides}, ...]; the round's seeds take them in turn (two prompt angles, or two denoise
+              levels on an init, in one round of drafts)
 Round k uses seeds k*1000+1 .. k*1000+count, so rerunning skips what's already drawn.
+--root picks the board folder (default Claude/Art/hubris), e.g. --root Claude/Art/restyle for a separate job.
 """
 import argparse
 import datetime
@@ -24,6 +27,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hecatomb_art as ha  # noqa: E402
 
 ROOT = os.path.join(ha.REPO, "Claude", "Art", "hubris")
+RUN = "hubris"  # ROOT relative to Claude/Art, where hecatomb_art writes runs
 IMAGES = os.path.join(ha.REPO, "Assets", "Resources", "Images")
 FRAME = os.path.join(IMAGES, "Icons", "Rituals", "RitualFrame.png")
 DISC = (174.0, 174.0, 143.0)  # centre x, y and radius of the frame's marble disc
@@ -139,7 +143,8 @@ def register(spec):
                  "kind": item.get("kind", d.get("kind", "card")), "text": item.get("text", ""),
                  "current": item.get("current"), "install": item.get("install", d.get("install")),
                  "aspect": item.get("aspect", d.get("aspect")),
-                 "rounds": [{"round": r["round"], "subject": r["subject"], "note": r["note"]} for r in rs]}
+                 "rounds": [{"round": r["round"], "note": r["note"],
+                             "subject": " | ".join(dict(r, **v)["subject"] for v in r.get("variants") or [{}])} for r in rs]}
         if item["name"] in known:
             board["items"][known[item["name"]]] = entry
         else:
@@ -162,19 +167,24 @@ def cmd_draft(args):
             for r in rounds_of(item, d):
                 if args.rounds and r["round"] not in args.rounds:
                     continue
-                run = "hubris/%s/r%d" % (item["name"], r["round"])
-                job = ha.build_job(st, r.get("kind", "card"), r["subject"], r.get("tags", ""), r.get("static"),
-                                   guard=r.get("guard"), eyes=r.get("eyes"), guidance=r.get("guidance"),
-                                   impasto=r.get("impasto"), size=r.get("size"), t5=r.get("t5"),
-                                   clip_l=r.get("clip_l"), init=r.get("init"), denoise=r.get("denoise"))
-                if not r.get("full"):  # "full": true renders at full quality (no finish repaint needed afterwards)
-                    job["steps"], job["unet"], job["cache"] = ha.DRAFT["steps"], ha.DRAFT["unet"], None
+                run = "%s/%s/r%d" % (RUN, item["name"], r["round"])
                 n = r.get("count", args.count)
                 seeds = [r["round"] * 1000 + i for i in range(1, n + 1)]
                 print("== %s round %d" % (item["name"], r["round"]), flush=True)
                 icon = r.get("kind") == "icon"
-                made = ha.generate(url, st, job, item["name"] + "_draft", seeds, run + ("/raw" if icon else ""), 1,
-                                   args.dry_run)
+                variants = r.get("variants") or [{}]
+                made = []
+                for vi, v in enumerate(variants):
+                    rv = dict(r, **v)
+                    job = ha.build_job(st, rv.get("kind", "card"), rv["subject"], rv.get("tags", ""), rv.get("static"),
+                                       guard=rv.get("guard"), eyes=rv.get("eyes"), guidance=rv.get("guidance"),
+                                       impasto=rv.get("impasto"), size=rv.get("size"), t5=rv.get("t5"),
+                                       clip_l=rv.get("clip_l"), init=rv.get("init"), denoise=rv.get("denoise"))
+                    if not rv.get("full"):  # "full": true renders at full quality (no finish repaint needed afterwards)
+                        job["steps"], job["unet"], job["cache"] = ha.DRAFT["steps"], ha.DRAFT["unet"], None
+                    vs = seeds[vi::len(variants)]
+                    made += ha.generate(url, st, job, item["name"] + "_draft", vs, run + ("/raw" if icon else ""), 1,
+                                        args.dry_run) or []
                 for m in (made if r.get("full") and not args.dry_run else []):
                     side = os.path.splitext(m)[0] + ".json"
                     meta = json.load(open(side))
@@ -222,7 +232,7 @@ def cmd_finish(args):
             if job is not None:
                 job.update(init_kind=src, denoise=args.denoise, cache=None,
                            steps=max(4, round(st["model"]["steps"] * args.denoise)))
-                made = ha.generate(url, st, job, "final", [d["seed"]], "hubris/%s" % it["name"], 1, args.dry_run)
+                made = ha.generate(url, st, job, "final", [d["seed"]], "%s/%s" % (RUN, it["name"]), 1, args.dry_run)
                 if args.dry_run:
                     continue
                 painted = made[0]
@@ -278,7 +288,13 @@ def main():
     p.set_defaults(func=cmd_finish)
     p = sub.add_parser("status")
     p.set_defaults(func=cmd_status)
+    for sp in sub.choices.values():
+        sp.add_argument("--root", help="board folder (default Claude/Art/hubris)")
     a = ap.parse_args()
+    if a.root:
+        global ROOT, RUN
+        ROOT = os.path.abspath(a.root)
+        RUN = os.path.relpath(ROOT, os.path.join(ha.REPO, "Claude", "Art"))
     a.func(a)
 
 

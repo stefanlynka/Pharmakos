@@ -1,0 +1,126 @@
+{
+ "group": "Restyle batch 4",
+ "defaults": {
+  "kind": "card",
+  "install": "Cards",
+  "aspect": "2/3",
+  "impasto": 0.5,
+  "guidance": 1.8,
+  "full": true
+ },
+ "items": [
+  {
+   "name": "Melpomene",
+   "subject": "a solemn muse in a deep blue robe holding a pale tragic theatre mask in one hand, her head bowed, a single candle burning beside her, dark background, dark scene",
+   "tags": "muse, tragic mask"
+  },
+  {
+   "name": "Menelaus",
+   "subject": "a fair-haired king in a bronze helmet and breastplate, wounded and bleeding at the arm, his round shield raised, spearmen rushing up behind him, dark scene",
+   "tags": "king, wounded, spearmen"
+  },
+  {
+   "name": "Minotaur",
+   "subject": "a huge man with the head of a bull, heavy curved horns and a dark hairy hide, wearing a dark leather kilt, standing in a dark stone corridor of a labyrinth, steam breathing from his nostrils, a bronze ring through his nose, dark scene",
+   "tags": "minotaur, labyrinth",
+   "guard": false
+  },
+  {
+   "name": "Myrmidon",
+   "subject": "a warrior in dark bronze armour and a black-crested helmet that hides his face, one of a long line of identical warriors stretching back into the gloom, spears raised, dark scene",
+   "tags": "myrmidon, dark armour"
+  },
+  {
+   "name": "NemeanLion",
+   "subject": "a huge golden lion crouched in the mouth of a cave, broken arrows and a bent sword lying on the rock around it, dark background, dark scene",
+   "tags": "lion, broken arrows, cave",
+   "guard": false
+  },
+  {
+   "name": "OracleOfDelphi",
+   "subject": "a priestess in a white robe and veil seated on a tall bronze tripod over a crack in the temple floor, pale vapours rising around her, holding a laurel branch, dark temple, dark scene",
+   "tags": "oracle, tripod, vapours"
+  },
+  {
+   "name": "Pan",
+   "subject": "the god of the wild with curling goat horns and a shaggy beard, a leopard skin over his shoulders, playing a set of reed pipes in a dark forest at night, his eyes half closed, fireflies around him, dark scene",
+   "tags": "goat god, reed pipes, forest"
+  },
+  {
+   "name": "Panic",
+   "subject": "a soldier in a bronze helmet fleeing through a dark forest at night, his shield dropped behind him, the huge shadow of horns looming in the trees, dark scene",
+   "tags": "panic, fleeing, dark forest"
+  },
+  {
+   "name": "Paris",
+   "subject": "a handsome young archer in a red Phrygian cap and a dark red cloak drawing a bow and aiming upward, the walls of a city behind him at dusk, dark scene",
+   "tags": "archer, phrygian cap"
+  },
+  {
+   "name": "Patroclus",
+   "subject": "a young warrior lying dying on the battlefield in shining bronze armour, his crested helmet fallen beside him, comrades kneeling around him, dark scene",
+   "tags": "fallen warrior, comrades"
+  },
+  {
+   "name": "Peltast",
+   "subject": "a young light skirmisher in a short tunic with a crescent-shaped wicker shield, throwing a javelin, dark sky, dark scene",
+   "tags": "peltast, javelin"
+  },
+  {
+   "name": "Perseus",
+   "subject": "a young hero in a winged helmet holding up a polished round bronze shield like a mirror and a curved sword, creeping through a dark cave, dark scene",
+   "tags": "hero, mirror shield, cave",
+   "text": "(art not used by any card now)"
+  },
+  {
+   "name": "Phalangite",
+   "subject": "a tight wall of soldiers with interlocked round bronze shields and long spears lowered forward, seen from the front, their helmeted faces in shadow, dust rising, dark scene",
+   "tags": "phalanx, shield wall, spears"
+  },
+  {
+   "name": "Podalirius",
+   "subject": "a young physician in a dark green cloak kneeling beside a wounded soldier and binding his arm with linen, a small leather bag of herbs open beside him, lamplight, dark scene",
+   "tags": "physician, wounded soldier"
+  },
+  {
+   "name": "Prey1",
+   "subject": "a young spotted fawn standing frozen in a dark forest clearing with its ears raised, a hunter's arrow stuck in a tree trunk beside it, dark scene",
+   "tags": "fawn, hunted",
+   "guard": false
+  },
+  {
+   "name": "Prey2",
+   "subject": "a brown hare crouched low in long grass at dusk with its ears up, the shadow of a hunting hound falling across the grass behind it, dark scene",
+   "tags": "hare, hunted",
+   "guard": false
+  },
+  {
+   "name": "Prey3",
+   "subject": "a young wild boar fleeing through dark undergrowth, arrows stuck in the ground around it, dark scene",
+   "tags": "boar, hunted",
+   "guard": false
+  },
+  {
+   "name": "Pyrrhus",
+   "subject": "a young red-haired warrior in blood-spattered bronze armour holding a sword, standing in a burning palace, gold treasure scattered at his feet, dark scene",
+   "tags": "young warrior, burning palace, gold"
+  },
+  {
+   "name": "Rat",
+   "subject": "a huge black rat with yellow teeth crouched on a heap of gnawed bones in a dark cave, its tail curled around them, dark scene",
+   "tags": "rat, bones",
+   "guard": false
+  },
+  {
+   "name": "Reflection",
+   "subject": "a young man in a dark blue cloak kneeling at the edge of a still dark pool and gazing at his own reflection in the water, the reflection lit by moonlight, dark scene",
+   "tags": "reflection, still pool"
+  },
+  {
+   "name": "ReleasePrey",
+   "subject": "a small herd of deer bolting out of a broken wooden pen into a dark forest, dark scene",
+   "tags": "deer, released, forest",
+   "guard": false
+  }
+ ]
+}

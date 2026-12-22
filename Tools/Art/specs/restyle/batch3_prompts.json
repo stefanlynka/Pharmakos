@@ -1,0 +1,197 @@
+{
+ "group": "Restyle batch 3",
+ "defaults": {
+  "kind": "card",
+  "install": "Cards",
+  "aspect": "2/3",
+  "impasto": 0.5,
+  "guidance": 1.8,
+  "full": true
+ },
+ "items": [
+  {
+   "name": "Drown",
+   "subject": "a man in a white tunic sinking through deep dark blue-green water, his arms reaching up toward the faint light of the surface far above, bubbles rising, dark scene",
+   "tags": "drowning, deep water"
+  },
+  {
+   "name": "Ekdromos",
+   "subject": "a lightly armed young warrior in a short tunic and bronze helmet sprinting across rough ground with a small round shield and a short spear, dust kicked up behind him, dark sky, dark scene",
+   "tags": "runner, skirmisher"
+  },
+  {
+   "name": "Empusa",
+   "subject": "a pale demon woman in a long black robe, her hair a mane of flickering flames, one leg of shining bronze showing beneath her robe, standing in a dark ruined colonnade by moonlight, dark scene",
+   "tags": "demon, flaming hair, bronze leg"
+  },
+  {
+   "name": "Endymion",
+   "subject": "a young shepherd in a dark green cloak asleep on a hillside at night, his flock of sheep resting around him, pale silver moonlight falling on his face, dark scene",
+   "tags": "sleeping shepherd, moonlight, sheep",
+   "rounds": [
+    {
+     "note": "Stefan: more green in the grass, more focus on the starry night sky and the moon",
+     "subject": "a young shepherd in a dark green cloak asleep in lush green grass on a hillside, a few sheep resting near him, above him a vast deep blue night sky full of bright stars and a huge luminous full moon taking up the upper half of the painting, silver moonlight on his face and on the green grass"
+    }
+   ]
+  },
+  {
+   "name": "Erinyes",
+   "subject": "three avenging spirits with black wings and dark hooded robes, snakes twisting in their hair, huddled over a fallen man on the ground, one holding a burning torch, their faces hidden in shadow under their hoods, dark scene",
+   "tags": "three furies, torch, snakes"
+  },
+  {
+   "name": "Filth",
+   "subject": "a heap of filthy dung and rotting straw in a dark stable corner with a pitchfork stuck in it, flies buzzing in a dim shaft of light, dark scene",
+   "tags": "dung heap, stable",
+   "guard": false
+  },
+  {
+   "name": "GoldenHind",
+   "subject": "a graceful deer with shining golden antlers and bronze hooves leaping through a dark forest at dusk, its golden antlers catching the last light, dark scene",
+   "tags": "golden deer, antlers",
+   "guard": false,
+   "rounds": [
+    {
+     "note": "Stefan: likes how the original has a light sky behind the deer, highlighting its gold",
+     "subject": "a graceful deer with shining golden antlers and a golden coat standing in a dark forest clearing, a bright pale sky glowing through the trees directly behind it so its golden antlers and back stand out against the light, dark trees framing the sides",
+     "variants": [
+      {},
+      {},
+      {
+       "init": "current",
+       "denoise": 0.7
+      },
+      {
+       "init": "current",
+       "denoise": 0.78
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "HarpeOfPerseus",
+   "subject": "a bronze sword with a long blade and a hooked sickle-shaped spur curving back from near its tip, standing upright stuck in dark rock, a red cloth tied around its grip, a few small snakes coiling at its foot, dark background, dark scene",
+   "tags": "sickle sword, bronze blade",
+   "guard": false
+  },
+  {
+   "name": "Hector",
+   "subject": "a noble bearded warrior in a crested bronze helmet pushed back from his face and a large round bronze shield, standing before the great walls of a city at dusk, torches burning on the walls behind him, his face calm and resolute, dark scene",
+   "tags": "prince, bronze helmet, city walls"
+  },
+  {
+   "name": "Helios",
+   "subject": "the sun god in a golden chariot pulled by four fiery horses, a crown of blazing golden rays around his head, racing across a dark sky with flames trailing behind the horses, dark scene",
+   "tags": "sun god, fiery horses, chariot",
+   "rounds": [
+    {
+     "note": "Stefan: the sky should be bright (on draft 1002); Kontext brightened the sky, repainted lightly in the house style",
+     "subject": "the sun god in a golden chariot pulled by fiery white horses, a crown of blazing golden rays around his head, racing across a bright blazing golden-white sky full of sunlight, flames trailing behind the horses",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Helios_bright_7.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Helios_bright_8.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Helios_bright_7.png",
+       "denoise": 0.35
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Helios_bright_8.png",
+       "denoise": 0.35
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Hippeis",
+   "subject": "a horseman in a crested bronze helmet and a short red cloak riding a dark horse at a gallop, a spear in his hand, dust rising, dark storm sky, dark scene",
+   "tags": "cavalry, horseman"
+  },
+  {
+   "name": "Hippolyta",
+   "subject": "an amazon queen in a dark red tunic with a golden belt and a gold diadem, riding a rearing black horse and raising a spear above her head, dark sky, dark scene",
+   "tags": "amazon queen, horse, golden belt"
+  },
+  {
+   "name": "Hoplite",
+   "subject": "a heavy infantryman in a crested bronze helmet and bronze breastplate standing firm behind a large round bronze shield, his spear upright, a dark smoky battlefield behind him, dark scene",
+   "tags": "hoplite, shield, spear"
+  },
+  {
+   "name": "Hydra",
+   "subject": "a huge water serpent with nine long necks and nine snapping heads rising from a black swamp, its scales dark green, mist and reeds around it, dark scene",
+   "tags": "many-headed serpent, swamp",
+   "guard": false,
+   "rounds": [
+    {
+     "note": "auto: round 1 had one head; many heads added by Kontext, repainted in the house style",
+     "guard": false,
+     "subject": "a hydra, a huge green serpent monster with many heads on long writhing scaly necks rising from one body in a dark swamp, fanged snake heads, dark scene",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Hydra_k1003_7.png",
+       "denoise": 0.3
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Hydra_k1003_7.png",
+       "denoise": 0.4
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Hydra_k1002_7.png",
+       "denoise": 0.3
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Hydra_k1002_7.png",
+       "denoise": 0.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Icarus",
+   "subject": "a young man with great wings of white feathers falling from the sky, feathers coming loose and scattering around him, a blazing sun above, a dark sea far below, his face calm, dark scene",
+   "tags": "falling, wax wings, sun"
+  },
+  {
+   "name": "Keres",
+   "subject": "a winged death spirit in a tattered dark red robe with great black bat-like wings, crouching over the fallen on a dark battlefield, her clawed hands stained red, her face in shadow, dark scene",
+   "tags": "death spirit, battlefield"
+  },
+  {
+   "name": "Lamia",
+   "subject": "a pale woman in a dark red gown standing in a moonlit grove, the hem of her gown becoming a long serpent tail of dark scales coiled behind her, her lips red, dark scene",
+   "tags": "serpent woman, red gown"
+  },
+  {
+   "name": "LastingGift",
+   "subject": "two cupped hands holding a split pomegranate with glistening red seeds, golden ears of wheat bound around the wrists, dark background, dark scene",
+   "tags": "pomegranate, wheat, hands"
+  },
+  {
+   "name": "Lightning",
+   "subject": "a fork of white lightning striking down from a black storm cloud onto a rocky hilltop, the flash lighting a few tiny fleeing warriors, dark scene",
+   "tags": "lightning, storm",
+   "guard": false
+  },
+  {
+   "name": "MareofDiomedes",
+   "subject": "four wild black horses with red eyes rearing and stampeding, broken bronze chains hanging from their necks, dust and smoke, dark scene",
+   "tags": "wild mares, chains",
+   "guard": false
+  },
+  {
+   "name": "Medea",
+   "subject": "a dark-haired sorceress in a deep red robe stirring a smoking bronze cauldron, a bunch of green herbs in her other hand, a pale green glow rising from the brew onto her face, dark scene",
+   "tags": "sorceress, cauldron, herbs"
+  }
+ ]
+}

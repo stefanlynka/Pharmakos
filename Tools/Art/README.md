@@ -65,6 +65,14 @@ python3 Tools/Art/board.py status                                   # locked / f
 python3 Tools/Art/board.py finish --install                         # repaint picks at full quality, copy into Assets
 ```
 
+- `--root Claude/Art/<board>` keeps a separate job on its own board (the December restyle of flagged in-game cards
+  uses `Claude/Art/restyle`, specs in `specs/restyle/`: `make_spec.py` fills each card's text and current art from
+  `Docs/Design/Catalogue.md`). An item's `variants` list gives one round two prompt angles (or two `init` denoise
+  levels); the round's seeds take them in turn. `supervise_drafts.sh` passes `$BOARD_ARGS` on to every draft call.
+- **Picking from a phone:** `Claude/Tools/remote_picker/build.py` turns a board into a private claude.ai page (index.html,
+  items.json, JPEG drafts) whose picks live in the page's database (`picks/<Name>`); `build.py pull <db dump>` writes
+  them back into the board's `_picks.json`, so `finish` works unchanged. Each round is one JPEG strip (its drafts side
+  by side) because an artifact holds at most 512 files; one file per draft ran out at about 85 cards.
 - A redraft is a new entry in the item's `rounds` list in its spec (note + changed subject); `draft` then draws round 2.
   Each round inherits the round before it, except that a round giving a new `subject` drops an inherited `t5` (a full
   t5 prompt overrides the subject; before 21 Dec this silently kept old prompts). `--only` and `--rounds` limit

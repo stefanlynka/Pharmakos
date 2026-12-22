@@ -1,0 +1,404 @@
+{
+ "group": "Restyle: new compositions + Price Of",
+ "defaults": {
+  "kind": "card",
+  "install": "Cards",
+  "aspect": "2/3",
+  "impasto": 0.5,
+  "guidance": 1.8,
+  "full": true
+ },
+ "items": [
+  {
+   "name": "Sphinx",
+   "title": "Sphinx",
+   "text": "Monster · 2 gold · 2/5\nWhen an adjacent Follower enters: Get a Confusion spell",
+   "current": "Assets/Resources/Images/Cards/Sphinx.png",
+   "guard": false,
+   "tags": "sphinx, winged lion, riddle",
+   "subject": "a sphinx",
+   "variants": [
+    {
+     "subject": "a great beast with the body of a crouching lion, tawny fur and heavy clawed paws, huge eagle wings curving upward from its back, and the calm head of a woman with dark braided hair, her lion chest covered in thick tawny fur, crouched on a high rock at the edge of a cliff, seen in profile, human bones and skulls scattered on the rock beneath her paws, a dark blue dusk sky, dark scene"
+    },
+    {
+     "subject": "a winged lion with the calm face and braided hair of a woman sitting on top of a tall ancient ionic stone column, its great eagle wings curving upward, its tawny lion body and furred chest, seen from below, a dark stormy sky behind, a scattering of bones at the foot of the column, dark scene"
+    }
+   ],
+   "rounds": [
+    {
+     "note": "auto: round 1 painted lion heads, not a woman's head",
+     "variants": [
+      {
+       "subject": "the head and shoulders of a calm young woman with long dark braided hair and a gold band in her hair, her body below the neck is the tawny furred body of a lion lying on a high rock, great eagle wings rising from her lion back, her human face seen in profile, bones on the rock below, dark blue night sky, dark scene"
+      },
+      {
+       "subject": "a calm young woman's face with long dark braided hair, a woman's head on the body of a crouching tawny lion with heavy clawed paws, great feathered eagle wings curving up from her back, the fur of her lion chest rising to her throat, sitting on top of a tall ancient stone column, dark stormy sky, dark scene"
+      }
+     ]
+    },
+    {
+     "note": "auto: Flux can't draw a sphinx; round 1 drafts 2 and 3 with the head swapped by Kontext, repainted in the house style",
+     "guard": false,
+     "subject": "a sphinx, a crouching tawny lion with great eagle wings and the head of a calm young woman with long dark hair, her face in profile, oil painting, dark scene",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_sphinx_kontext/Sphinx_k1002_7.png",
+       "denoise": 0.35
+      },
+      {
+       "init": "Claude/Art/restyle/_sphinx_kontext/Sphinx_k1003_7.png",
+       "denoise": 0.35
+      },
+      {
+       "init": "Claude/Art/restyle/_sphinx_kontext/Sphinx_k1002_7.png",
+       "denoise": 0.45
+      },
+      {
+       "init": "Claude/Art/restyle/_sphinx_kontext/Sphinx_k1003_7.png",
+       "denoise": 0.45
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Pytho",
+   "title": "Pytho",
+   "text": "Monster · 2 gold · 0/5\n+5 Attack when in middle of formation",
+   "current": "Assets/Resources/Images/Cards/Pytho.png",
+   "guard": false,
+   "tags": "serpent, dragon, delphi",
+   "subject": "a great serpent-dragon",
+   "variants": [
+    {
+     "subject": "an enormous dark bronze-scaled serpent dragon as thick as a tree trunk, coiled around a large carved egg-shaped stone in a cave, pale vapours rising from a crack in the cave floor around its coils, its horned head raised above the stone with jaws slightly parted, dark background, dark scene"
+    },
+    {
+     "subject": "a monstrous serpent dragon with dark olive scales and a ridge of spines, rising out of a smoking chasm in a rocky mountainside, its long body coiling back down into the crack, thick sulphur-yellow vapour pouring up around it, a few gnarled laurel trees clinging to the rocks, dark scene"
+    }
+   ]
+  },
+  {
+   "name": "Fury",
+   "title": "Fury",
+   "text": "(art not used by any card now; Phobos had it before his own painting)",
+   "current": "Assets/Resources/Images/Cards/Fury.png",
+   "tags": "fury, avenging spirit, snakes, torch",
+   "subject": "a fury",
+   "variants": [
+    {
+     "subject": "a winged avenging spirit in long tattered dark crimson robes, great ragged black feathered wings spread behind her, living snakes writhing in her hair, raising a burning torch high in one hand, her face lost in the deep shadow of her snakes, swirling dark smoke, dark background, dark scene"
+    },
+    {
+     "subject": "an avenging spirit with great black wings swooping down out of a night sky, her dark crimson robes streaming behind her, snakes twisting in her hair, a burning torch in her hand casting red light, a man in a white tunic cowering on the stony ground below her, her face turned away in shadow, dark scene"
+    }
+   ]
+  },
+  {
+   "name": "Echidna",
+   "title": "Echidna",
+   "text": "Monster · 5 gold · 4/6\nOnKill: Summon a Monster",
+   "current": "Assets/Resources/Images/Cards/Echidna.png",
+   "tags": "half woman half serpent, mother of monsters, cave",
+   "subject": "echidna",
+   "variants": [
+    {
+     "subject": "a monstrous mother whose upper body is a woman in a dark green robe and whose body below the waist is a huge coiling serpent tail of dark green scales, resting in the mouth of a dark cave, her long black hair falling over her shoulders, a nest of large cracked eggs held in her coils with small scaly hatchling monsters crawling out, her calm face looking down at them, dark background, dark scene"
+    },
+    {
+     "subject": "a serpent woman, a woman in a dark green robe from the waist up and a massive scaled serpent tail from the waist down, coiled on the rocky floor of a deep cavern, cradling a small newborn winged dragon in her arms like a child, more young monsters in the shadows of her coils, her face calm and looking down, dark background, dark scene"
+    }
+   ],
+   "rounds": [
+    {
+     "note": "Stefan: Echidna should be a monster herself",
+     "guard": false,
+     "variants": [
+      {
+       "subject": "a monstrous serpent woman crouched in a dark cave, her skin covered in dark green scales, her chest and body covered in thick armour-like scales, a long scaled serpent body coiling behind her instead of legs, clawed hands, wild black hair, yellow reptile eyes with slit pupils, guarding a nest of large cracked eggs with small scaly hatchlings crawling out, dark background, dark scene"
+      },
+      {
+       "subject": "a huge monster rearing up in a dark cave, the scaled torso and arms of a woman with dark green reptile skin and long clawed hands, thick scales covering her chest, a fanged serpent-like face framed by wild black hair, her body below the waist a massive coiling serpent tail, small monstrous young curled among her coils, dark background, dark scene"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "PriceOfInspiration",
+   "title": "Price of Inspiration",
+   "text": "Spell · 0\nSacrifice a Follower and lose life equal to its health to Draw that many Cards",
+   "current": "Assets/Resources/Images/Cards/PriceOfInspiration.png",
+   "tags": "blood, scroll, hand",
+   "subject": "a long parchment scroll hanging open from a wooden roller, soaked and dripping with dark red blood, a pale hand pressing bloody fingertips onto the parchment, dark background, dark scene",
+   "variants": [
+    {
+     "init": "Assets/Resources/Images/Cards/PriceOfInspiration.png",
+     "denoise": 0.72
+    },
+    {
+     "init": "Assets/Resources/Images/Cards/PriceOfInspiration.png",
+     "denoise": 0.85
+    }
+   ],
+   "rounds": [
+    {
+     "note": "auto: at 0.85 the repaint drew whole robed figures instead of hands; round 2 stays at 0.66 and 0.78",
+     "variants": [
+      {
+       "init": "Assets/Resources/Images/Cards/PriceOfInspiration.png",
+       "denoise": 0.66
+      },
+      {
+       "init": "Assets/Resources/Images/Cards/PriceOfInspiration.png",
+       "denoise": 0.78
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "PriceOfKnowledge",
+   "title": "Price of Knowledge",
+   "text": "Spell · 0\nSacrifice a Follower to Draw 2 Cards",
+   "current": "Assets/Resources/Images/Cards/PriceOfKnowledge.png",
+   "tags": "burning book, hands, fire",
+   "subject": "two cupped hands holding up a burning dark leather book, bright orange flames rising from its pages, dark background, dark scene",
+   "variants": [
+    {
+     "init": "Assets/Resources/Images/Cards/PriceOfKnowledge.png",
+     "denoise": 0.72
+    },
+    {
+     "init": "Assets/Resources/Images/Cards/PriceOfKnowledge.png",
+     "denoise": 0.85
+    }
+   ],
+   "rounds": [
+    {
+     "note": "auto: at 0.85 the repaint drew whole robed figures instead of hands; round 2 stays at 0.66 and 0.78",
+     "variants": [
+      {
+       "init": "Assets/Resources/Images/Cards/PriceOfKnowledge.png",
+       "denoise": 0.66
+      },
+      {
+       "init": "Assets/Resources/Images/Cards/PriceOfKnowledge.png",
+       "denoise": 0.78
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "PriceOfLegacy",
+   "title": "Price of Legacy",
+   "text": "Spell · 0\nSacrifice a Follower and lose life equal to its attack to Summon that many 1/1 Peltasts",
+   "current": "Assets/Resources/Images/Cards/PriceOfLegacy.png",
+   "tags": "hourglass, old hands, sand",
+   "subject": "two weathered old hands holding a small hourglass upright, golden sand running through it, a rough background of swirling sand-coloured paint, dark scene",
+   "variants": [
+    {
+     "init": "Assets/Resources/Images/Cards/PriceOfLegacy.png",
+     "denoise": 0.72
+    },
+    {
+     "init": "Assets/Resources/Images/Cards/PriceOfLegacy.png",
+     "denoise": 0.85
+    }
+   ],
+   "rounds": [
+    {
+     "note": "auto: at 0.85 the repaint drew whole robed figures instead of hands; round 2 stays at 0.66 and 0.78",
+     "variants": [
+      {
+       "init": "Assets/Resources/Images/Cards/PriceOfLegacy.png",
+       "denoise": 0.66
+      },
+      {
+       "init": "Assets/Resources/Images/Cards/PriceOfLegacy.png",
+       "denoise": 0.78
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "PriceOfProfit",
+   "title": "Price of Profit",
+   "text": "Spell · 0\nSacrifice a Follower to Gain 1 Gold",
+   "current": "Assets/Resources/Images/Cards/PriceOfProfit.png",
+   "tags": "fists, golden chain",
+   "subject": "two clenched fists raised side by side, bound together by a heavy golden chain hanging down below them, black background, dark scene",
+   "variants": [
+    {
+     "init": "Assets/Resources/Images/Cards/PriceOfProfit.png",
+     "denoise": 0.72
+    },
+    {
+     "init": "Assets/Resources/Images/Cards/PriceOfProfit.png",
+     "denoise": 0.85
+    }
+   ],
+   "rounds": [
+    {
+     "note": "auto: at 0.85 the repaint drew whole robed figures instead of hands; round 2 stays at 0.66 and 0.78",
+     "variants": [
+      {
+       "init": "Assets/Resources/Images/Cards/PriceOfProfit.png",
+       "denoise": 0.66
+      },
+      {
+       "init": "Assets/Resources/Images/Cards/PriceOfProfit.png",
+       "denoise": 0.78
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "PriceOfRenewal",
+   "title": "Price of Renewal",
+   "text": "Spell · 0\nSacrifice a Follower and gain life equal to its attack and health",
+   "current": "Assets/Resources/Images/Cards/PriceOfRenewal.png",
+   "tags": "blood, goblet, hand",
+   "subject": "a silver goblet of dark red wine standing on a dark stone ledge, a pale hand above it with blood dripping from its fingertips into the wine, red drops pooling around the base of the goblet, dark background, dark scene",
+   "variants": [
+    {
+     "init": "Assets/Resources/Images/Cards/PriceOfRenewal.png",
+     "denoise": 0.72
+    },
+    {
+     "init": "Assets/Resources/Images/Cards/PriceOfRenewal.png",
+     "denoise": 0.85
+    }
+   ],
+   "rounds": [
+    {
+     "note": "auto: at 0.85 the repaint drew whole robed figures instead of hands; round 2 stays at 0.66 and 0.78",
+     "variants": [
+      {
+       "init": "Assets/Resources/Images/Cards/PriceOfRenewal.png",
+       "denoise": 0.66
+      },
+      {
+       "init": "Assets/Resources/Images/Cards/PriceOfRenewal.png",
+       "denoise": 0.78
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "PriceOfReprisal",
+   "title": "Price of Reprisal",
+   "text": "Spell · 0\nSacrifice a Follower and deal damage to your opponent equal to twice its attack",
+   "current": "Assets/Resources/Images/Cards/PriceOfReprisal.png",
+   "tags": "dagger, bleeding hand",
+   "subject": "a hand in a dark sleeve gripping a bronze dagger by its blade, the point down, dark red blood running from the palm down the blade, dark background, dark scene",
+   "variants": [
+    {
+     "init": "Assets/Resources/Images/Cards/PriceOfReprisal.png",
+     "denoise": 0.72
+    },
+    {
+     "init": "Assets/Resources/Images/Cards/PriceOfReprisal.png",
+     "denoise": 0.85
+    }
+   ],
+   "rounds": [
+    {
+     "note": "auto: at 0.85 the repaint drew whole robed figures instead of hands; round 2 stays at 0.66 and 0.78",
+     "variants": [
+      {
+       "init": "Assets/Resources/Images/Cards/PriceOfReprisal.png",
+       "denoise": 0.66
+      },
+      {
+       "init": "Assets/Resources/Images/Cards/PriceOfReprisal.png",
+       "denoise": 0.78
+      }
+     ]
+    },
+    {
+     "note": "Stefan: hands mangled; round 3 stays closer to the current art (0.5-0.62) and asks for well-formed hands",
+     "subject": "a hand in a dark sleeve gripping a bronze dagger by its blade, the point down, dark red blood running from the palm down the blade, two well-formed hands with five fingers each, natural fingers, dark background, dark scene",
+     "variants": [
+      {
+       "init": "Assets/Resources/Images/Cards/PriceOfReprisal.png",
+       "denoise": 0.5
+      },
+      {
+       "init": "Assets/Resources/Images/Cards/PriceOfReprisal.png",
+       "denoise": 0.55
+      },
+      {
+       "init": "Assets/Resources/Images/Cards/PriceOfReprisal.png",
+       "denoise": 0.6
+      },
+      {
+       "init": "Assets/Resources/Images/Cards/PriceOfReprisal.png",
+       "denoise": 0.62
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "PriceOfWealth",
+   "title": "Price of Wealth",
+   "text": "Spell · 0\nSacrifice a Follower and lose life equal to its attack to Gain that much Gold",
+   "current": "Assets/Resources/Images/Cards/PriceOfWealth.png",
+   "tags": "golden thread, shears, hands",
+   "subject": "two hands in dark sleeves, one hand with a glowing golden thread wound around its fingers, the other holding iron shears that cut the golden thread, dark background, dark scene",
+   "variants": [
+    {
+     "init": "Assets/Resources/Images/Cards/PriceOfWealth.png",
+     "denoise": 0.72
+    },
+    {
+     "init": "Assets/Resources/Images/Cards/PriceOfWealth.png",
+     "denoise": 0.85
+    }
+   ],
+   "rounds": [
+    {
+     "note": "auto: at 0.85 the repaint drew whole robed figures instead of hands; round 2 stays at 0.66 and 0.78",
+     "variants": [
+      {
+       "init": "Assets/Resources/Images/Cards/PriceOfWealth.png",
+       "denoise": 0.66
+      },
+      {
+       "init": "Assets/Resources/Images/Cards/PriceOfWealth.png",
+       "denoise": 0.78
+      }
+     ]
+    },
+    {
+     "note": "Stefan: hands mangled; round 3 stays closer to the current art (0.5-0.62) and asks for well-formed hands",
+     "subject": "two hands in dark sleeves, one hand with a glowing golden thread wound around its fingers, the other holding iron shears that cut the golden thread, two well-formed hands with five fingers each, natural fingers, dark background, dark scene",
+     "variants": [
+      {
+       "init": "Assets/Resources/Images/Cards/PriceOfWealth.png",
+       "denoise": 0.5
+      },
+      {
+       "init": "Assets/Resources/Images/Cards/PriceOfWealth.png",
+       "denoise": 0.55
+      },
+      {
+       "init": "Assets/Resources/Images/Cards/PriceOfWealth.png",
+       "denoise": 0.6
+      },
+      {
+       "init": "Assets/Resources/Images/Cards/PriceOfWealth.png",
+       "denoise": 0.62
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

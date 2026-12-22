@@ -1,0 +1,151 @@
+{
+ "group": "Restyle batch 5",
+ "defaults": {
+  "kind": "card",
+  "install": "Cards",
+  "aspect": "2/3",
+  "impasto": 0.5,
+  "guidance": 1.8,
+  "full": true
+ },
+ "items": [
+  {
+   "name": "Restoration",
+   "subject": "a healer's hands pressing a poultice of green herbs onto a wounded arm, a bronze bowl of water beside them, warm lamplight, dark background, dark scene",
+   "tags": "healing hands, herbs"
+  },
+  {
+   "name": "Reverie",
+   "subject": "two hands raising clay cups of dark red wine together in a toast over a stone table of fruit, the moon shining on the sea behind, dark scene",
+   "tags": "toast, wine cups, moonlight"
+  },
+  {
+   "name": "RiverStyx",
+   "subject": "the black river of the underworld flowing through a vast dark cavern, pale ghostly figures of the dead reaching up out of the dark water, a faint blue glow, dark scene",
+   "tags": "underworld river, ghosts",
+   "guard": false
+  },
+  {
+   "name": "Sarpedon",
+   "subject": "a tall king in bronze armour and a deep blue cloak with a spear and a round shield, standing on a hill under a dark sky raining drops of blood, dark scene",
+   "tags": "king, rain of blood"
+  },
+  {
+   "name": "Satyr",
+   "subject": "a satyr with small curling horns, pointed ears and shaggy goat legs, dancing and playing a double flute in a dark forest, grapes and ivy around him, dark scene",
+   "tags": "satyr, double flute"
+  },
+  {
+   "name": "Scry",
+   "subject": "a hand touching the surface of dark water in a carved stone bowl, ripples spreading, faint visions of light glowing in the water, dark background, dark scene",
+   "tags": "scrying bowl, hand, water"
+  },
+  {
+   "name": "Scylla",
+   "subject": "a monster rising out of a dark sea at the foot of a cliff, six long serpent necks ending in snarling dog-like heads, broken oars in the foam, dark storm, dark scene",
+   "tags": "sea monster, six heads",
+   "guard": false
+  },
+  {
+   "name": "Sheep",
+   "subject": "a single white sheep standing on a dark rocky hillside at dusk, a small bronze bell at its neck, dark scene",
+   "tags": "sheep, hillside",
+   "guard": false
+  },
+  {
+   "name": "ShieldofAjax",
+   "subject": "a huge tall shield made of seven layers of oxhide with a bronze rim, standing on its edge against a rock, battered and scratched, dark background, dark scene",
+   "tags": "great shield, oxhide",
+   "guard": false
+  },
+  {
+   "name": "Siren",
+   "subject": "a siren, a large dark bird with broad wings and taloned bird feet and the head of a woman, her chest covered in dark feathers, perched on a sea rock and singing, a ship passing on the dark sea below, dark scene",
+   "tags": "siren, bird woman, sea rock",
+   "guard": false,
+   "rounds": [
+    {
+     "note": "auto: round 1 drew plain birds; a woman's head added by Kontext, repainted in the house style",
+     "guard": false,
+     "subject": "a siren, a great dark bird with the head and long black hair of a pale sinister woman, perched on a sea rock, a ship on the dark sea behind, oil painting, dark scene",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Siren_k1002_7.png",
+       "denoise": 0.35
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Siren_k1004_7.png",
+       "denoise": 0.35
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Siren_k1002_7.png",
+       "denoise": 0.45
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Siren_k1004_7.png",
+       "denoise": 0.45
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Smite",
+   "subject": "a single beam of blinding light striking down from a break in black storm clouds onto a lone warrior on a rock, who staggers back, dark scene",
+   "tags": "divine strike, beam of light"
+  },
+  {
+   "name": "StygianPact",
+   "subject": "a hooded figure kneeling at the bank of a black river and drinking dark water from cupped hands, gold coins glinting as they sink in the water, dark scene",
+   "tags": "pact, black river, coins"
+  },
+  {
+   "name": "StymphalianBird",
+   "subject": "a monstrous bird with feathers of sharp bronze metal, a long cruel beak and bronze talons, diving out of a dark sky over a swamp, its metal feathers glinting, dark scene",
+   "tags": "bronze bird, monster",
+   "guard": false
+  },
+  {
+   "name": "Talaria",
+   "subject": "a pair of feet in golden winged sandals stepping off a stone ledge into the air, small white wings at the ankles, a few feathers drifting, dark background, dark scene",
+   "tags": "winged sandals"
+  },
+  {
+   "name": "Thureophoros",
+   "subject": "a soldier crouched behind a tall oval wooden shield with a bronze boss, his spear thrust forward over it, arrows stuck in the shield, standing his ground, dark scene",
+   "tags": "oval shield, spear"
+  },
+  {
+   "name": "Titanomachy",
+   "subject": "giant titans and gods battling among falling mountains, lightning striking, boulders hurled through the air, tiny figures crushed below, dark storm, dark scene",
+   "tags": "war of titans, lightning"
+  },
+  {
+   "name": "Toxotes",
+   "subject": "an archer in a pointed cap and patterned trousers kneeling on a rock and drawing a curved bow, dark scene",
+   "tags": "archer, curved bow"
+  },
+  {
+   "name": "TrojanHorse",
+   "subject": "a gigantic wooden horse on wheels standing before the dark gates of a city at night, a hatch open in its belly with warriors climbing down a rope, torchlight, dark scene",
+   "tags": "wooden horse, night"
+  },
+  {
+   "name": "Typhon",
+   "subject": "a colossal monster with dozens of serpent heads sprouting from his shoulders and serpent coils for legs, great dark wings, fire in his eyes, rising over an erupting volcanic mountain, dark scene",
+   "tags": "giant monster, serpent heads, volcano",
+   "guard": false
+  },
+  {
+   "name": "Vengeance",
+   "subject": "a pair of bronze scales held up by a dark hooded hand, one pan piled high with small white skulls, a single drop of blood falling from the other, dark background, dark scene",
+   "tags": "scales, skulls, vengeance"
+  },
+  {
+   "name": "WallOfTroy",
+   "subject": "the towering stone walls of an ancient city at night, huge fitted blocks, torches burning along the battlements, tiny soldiers on top, seen from below, dark scene",
+   "tags": "city walls, torches",
+   "guard": false
+  }
+ ]
+}
