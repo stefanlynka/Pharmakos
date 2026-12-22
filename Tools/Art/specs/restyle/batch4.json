@@ -57,6 +57,24 @@
        "denoise": 0.72
       }
      ]
+    },
+    {
+     "note": "Stefan: darker, in a labyrinth, and a new image (round 3 copied the old one); two drafts start from a near-black init so the painting stays low-key",
+     "subject": "a huge man with the head of a bull, heavy curved horns and a dark hairy hide, wearing a dark leather kilt, prowling in near total darkness in the narrow winding stone corridors of a labyrinth, passages branching away into blackness, a faint dim torch far behind him catching the edges of his horns and shoulders, low key, almost black, deep shadows, dark scene",
+     "variants": [
+      {},
+      {
+       "init": "Claude/Art/restyle/_kontext/Minotaur_darkinit.png",
+       "denoise": 0.88
+      },
+      {
+       "subject": "looking down a long narrow pitch-dark corridor of a stone labyrinth, the maze walls turning and branching into blackness, a huge man with the head of a bull and heavy curved horns standing close in the foreground, lit only from below by a single dying torch on the floor, almost black, deep shadows, dark scene"
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Minotaur_darkinit.png",
+       "denoise": 0.92
+      }
+     ]
     }
    ]
   },
@@ -162,6 +180,38 @@
       {
        "init": "Assets/Resources/Images/Cards/Patroclus.png",
        "denoise": 0.72
+      }
+     ]
+    },
+    {
+     "note": "Stefan: single central figure kneeling, leaning back, looking up, turned towards the viewer",
+     "subject": "a single young warrior alone in the centre of the painting, facing the viewer, his body turned towards us, kneeling on both knees on a dark battlefield, leaning back with his face tilted up towards the stormy sky, in shining bronze armour too grand for him, his crested helmet fallen on the ground in front of him, blood at his side, smoke and the dim shapes of battle far behind him, dark scene",
+     "variants": [
+      {},
+      {
+       "init": "Assets/Resources/Images/Cards/Patroclus.png",
+       "denoise": 0.76
+      }
+     ]
+    },
+    {
+     "note": "auto: round 4 faced the viewer but didn't look up; Kontext tilted his head back on drafts 4002 and 4003, repainted lightly",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Patroclus_up4002_7.png",
+       "denoise": 0.28
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Patroclus_up4003_7.png",
+       "denoise": 0.28
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Patroclus_up4002_7.png",
+       "denoise": 0.38
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Patroclus_up4003_7.png",
+       "denoise": 0.38
       }
      ]
     }

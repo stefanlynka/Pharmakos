@@ -89,6 +89,17 @@
        "denoise": 0.3
       }
      ]
+    },
+    {
+     "note": "Stefan: water to stand out more but not too bright, and raging",
+     "subject": "the river of the underworld as a raging torrent crashing through a vast dark cavern, churning dark teal-blue water with a soft eerie glow, white foam and spray bursting over black rocks, standing out against the dark rock, a pale moon in the cave mouth, dark scene",
+     "variants": [
+      {},
+      {
+       "init": "Assets/Resources/Images/Cards/RiverStyx.png",
+       "denoise": 0.72
+      }
+     ]
     }
    ]
   },
@@ -212,6 +223,28 @@
       {
        "init": "Claude/Art/restyle/Siren/r3/Siren_draft_3001.png",
        "denoise": 0.55
+      }
+     ]
+    },
+    {
+     "note": "Stefan: round 4 draft 2 (4003) is great but the raised hand needs fixing; Kontext fixed the hand, repainted lightly",
+     "count": 4,
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Siren_hand_7.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Siren_hand_8.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Siren_hand_7.png",
+       "denoise": 0.33
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Siren_hand_8.png",
+       "denoise": 0.33
       }
      ]
     }
@@ -353,6 +386,17 @@
     {
      "note": "Stefan: a long extending wall",
      "subject": "a long massive stone city wall stretching far away into the distance across a dark plain, seen at a low angle so it recedes to the horizon, huge fitted blocks, square towers along its length, torches burning along the battlements, tiny soldiers on top, night, dark scene"
+    },
+    {
+     "note": "Stefan: a long extending wall, seen from below, not above",
+     "subject": "seen from the ground at the very foot of a massive stone city wall, looking up and along it as it stretches far away into the distance, huge fitted blocks towering overhead, square towers along its length, torches burning on the battlements high above, tiny soldiers on top, night sky, worm's eye view, dark scene",
+     "variants": [
+      {},
+      {
+       "init": "Assets/Resources/Images/Cards/WallOfTroy.jpg",
+       "denoise": 0.76
+      }
+     ]
     }
    ]
   }
