@@ -126,6 +126,8 @@ def rounds_of(item, defaults):
         prev = dict(out[-1])
         if "subject" in r and "t5" not in r:
             prev.pop("t5", None)  # a full t5 prompt overrides the subject: a round with a new subject must not inherit one
+        if "subject" in r and "variants" not in r:
+            prev.pop("variants", None)  # nor the last round's variants, whose subjects and inits would override it
         out.append(dict(prev, **r, round=i + 2))
         out[-1].setdefault("note", "")
     return out

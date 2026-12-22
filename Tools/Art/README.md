@@ -74,8 +74,8 @@ python3 Tools/Art/board.py finish --install                         # repaint pi
   them back into the board's `_picks.json`, so `finish` works unchanged. Each round is one JPEG strip (its drafts side
   by side) because an artifact holds at most 512 files; one file per draft ran out at about 85 cards.
 - A redraft is a new entry in the item's `rounds` list in its spec (note + changed subject); `draft` then draws round 2.
-  Each round inherits the round before it, except that a round giving a new `subject` drops an inherited `t5` (a full
-  t5 prompt overrides the subject; before 21 Dec this silently kept old prompts). `--only` and `--rounds` limit
+  Each round inherits the round before it, except that a round giving a new `subject` drops an inherited `t5` and `variants`
+  (both override the subject; before 21 Dec they silently kept old prompts or inits). `--only` and `--rounds` limit
   `draft` to some items and rounds; `finish --only` finishes some picks.
 - A pick whose sidecar says `"finished": true` (a hand fix: `eyefix.py`, `staticband.py`, Kontext edits) is installed
   as it is, not repainted.
