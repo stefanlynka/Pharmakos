@@ -59,6 +59,19 @@
        "denoise": 0.45
       }
      ]
+    },
+    {
+     "note": "Stefan: redraft on draft 3004 (note '.'): variations of 3004",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/Sphinx/r3/Sphinx_draft_3004.png",
+       "denoise": 0.5
+      },
+      {
+       "init": "Claude/Art/restyle/Sphinx/r3/Sphinx_draft_3004.png",
+       "denoise": 0.62
+      }
+     ]
     }
    ]
   },

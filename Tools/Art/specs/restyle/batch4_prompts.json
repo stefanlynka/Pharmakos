@@ -23,12 +23,44 @@
    "name": "Minotaur",
    "subject": "a huge man with the head of a bull, heavy curved horns and a dark hairy hide, wearing a dark leather kilt, standing in a dark stone corridor of a labyrinth, steam breathing from his nostrils, a bronze ring through his nose, dark scene",
    "tags": "minotaur, labyrinth",
-   "guard": false
+   "guard": false,
+   "rounds": [
+    {
+     "note": "Stefan: darker, in a labyrinth",
+     "subject": "a huge man with the head of a bull, heavy curved horns and a dark hairy hide, wearing a dark leather kilt, standing in deep darkness in the narrow winding stone corridors of a maze, passages branching away into blackness on every side, lit only by a faint flickering torch, steam breathing from his nostrils, very dark, deep shadows, dark scene",
+     "variants": [
+      {},
+      {
+       "subject": "seen down a long narrow dark corridor of a stone labyrinth, the maze walls turning and branching into black passages, a huge man with the head of a bull and heavy curved horns looming at the far end in deep shadow, faint torchlight on the wet stone, very dark, deep shadows, dark scene"
+      }
+     ]
+    },
+    {
+     "note": "auto: round 2 was no darker than round 1; repainted from the current (very dark) art instead",
+     "subject": "a huge man with the head of a bull and heavy curved horns, a dark hairy hide, standing in near total darkness in a narrow stone corridor of a labyrinth, a maze pattern on the stone floor, only a faint cold light catching his horns and shoulders, almost black, deep shadows, dark scene",
+     "variants": [
+      {
+       "init": "current",
+       "denoise": 0.62
+      },
+      {
+       "init": "current",
+       "denoise": 0.72
+      }
+     ]
+    }
+   ]
   },
   {
    "name": "Myrmidon",
    "subject": "a warrior in dark bronze armour and a black-crested helmet that hides his face, one of a long line of identical warriors stretching back into the gloom, spears raised, dark scene",
-   "tags": "myrmidon, dark armour"
+   "tags": "myrmidon, dark armour",
+   "rounds": [
+    {
+     "note": "Stefan: a single warrior as the central figure, taking up most of the frame",
+     "subject": "a single warrior filling most of the painting, seen from the knees up in the centre, in dark bronze armour and a black-crested helmet that hides his face, a tall spear held upright, a long line of identical warriors small and faint in the gloom far behind him, dark scene"
+    }
+   ]
   },
   {
    "name": "NemeanLion",
@@ -44,12 +76,33 @@
   {
    "name": "Pan",
    "subject": "the god of the wild with curling goat horns and a shaggy beard, a leopard skin over his shoulders, playing a set of reed pipes in a dark forest at night, his eyes half closed, fireflies around him, dark scene",
-   "tags": "goat god, reed pipes, forest"
+   "tags": "goat god, reed pipes, forest",
+   "rounds": [
+    {
+     "note": "Stefan: a little more mischievous and energetic",
+     "subject": "the god of the wild with curling goat horns, a shaggy beard and furry goat legs with hooves, a leopard skin over his shoulders, leaping and dancing wildly on one hoof in a dark forest at night, playing a set of reed pipes, a sly mischievous grin and glinting eyes, fireflies swirling around him, dark scene"
+    }
+   ]
   },
   {
    "name": "Panic",
    "subject": "a soldier in a bronze helmet fleeing through a dark forest at night, his shield dropped behind him, the huge shadow of horns looming in the trees, dark scene",
-   "tags": "panic, fleeing, dark forest"
+   "tags": "panic, fleeing, dark forest",
+   "rounds": [
+    {
+     "note": "Stefan: redraft on draft 1004 (note '.'): variations of 1004",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/Panic/r1/Panic_draft_1004.png",
+       "denoise": 0.5
+      },
+      {
+       "init": "Claude/Art/restyle/Panic/r1/Panic_draft_1004.png",
+       "denoise": 0.62
+      }
+     ]
+    }
+   ]
   },
   {
    "name": "Paris",
@@ -64,6 +117,19 @@
     {
      "note": "Stefan: Patroclus as a single central figure, kneeling",
      "subject": "a single young warrior alone in the centre of the painting, kneeling wounded on one knee on a dark battlefield, in shining bronze armour too grand for him, his crested helmet fallen on the ground beside him, one hand pressed to a bleeding wound at his side, head bowed, smoke and the dim shapes of battle far behind him, dark scene"
+    },
+    {
+     "note": "Stefan: a single central figure kneeling, leaning back, looking up",
+     "subject": "a single young warrior alone in the centre of the painting, kneeling on both knees on a dark battlefield, leaning back with his head tilted up, looking up at the stormy sky, in shining bronze armour too grand for him, his crested helmet fallen on the ground beside him, blood at his side, smoke and the dim shapes of battle far behind him, dark scene",
+     "variants": [
+      {
+       "subject": "a single young warrior alone in the centre of the painting, kneeling on both knees on a dark battlefield, leaning back with his head tilted up, looking up at the stormy sky, in shining bronze armour too grand for him, his crested helmet fallen on the ground beside him, blood at his side, smoke and the dim shapes of battle far behind him, dark scene"
+      },
+      {
+       "init": "current",
+       "denoise": 0.72
+      }
+     ]
     }
    ]
   },
@@ -75,6 +141,17 @@
     {
      "note": "Stefan: as the most basic unit it should look simple, not dynamic",
      "subject": "a plain young light soldier standing still at ease, in a simple short tunic and leather cap, a small crescent-shaped wicker shield on his arm and two javelins held upright at his side, calm plain pose facing the viewer, simple dark background, dark scene"
+    },
+    {
+     "note": "Stefan: simple, not dynamic; a bit brighter; a simple white Greek tunic",
+     "subject": "a plain young light soldier standing still at ease facing the viewer, in a simple plain white Greek tunic belted at the waist and a leather cap, a small crescent-shaped wicker shield on his arm and two javelins held upright at his side, calm plain pose, a hazy pale sky and dry hills behind him, soft daylight, muted colours",
+     "variants": [
+      {},
+      {
+       "init": "current",
+       "denoise": 0.72
+      }
+     ]
     }
    ]
   },

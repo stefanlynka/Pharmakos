@@ -129,6 +129,28 @@
        "denoise": 0.4
       }
      ]
+    },
+    {
+     "note": "Stefan: the leftmost horse is nonsensical (two hindquarters merged); Kontext rebuilt it as one horse, or removed it, on the round 3 base",
+     "subject": "the sun god in a golden chariot pulled by fiery horses, a crown of blazing golden rays around his head, racing across a rich deep golden-orange sunrise sky, saturated warm colours, strong contrast, deep shadows, flames trailing behind the horses",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Helios_horse_7.png",
+       "denoise": 0.3
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Helios_horse_8.png",
+       "denoise": 0.3
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Helios_nohorse_7.png",
+       "denoise": 0.3
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Helios_horse_7.png",
+       "denoise": 0.38
+      }
+     ]
     }
    ]
   },

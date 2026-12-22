@@ -67,6 +67,28 @@
        "denoise": 0.55
       }
      ]
+    },
+    {
+     "note": "Stefan: water to stand out more, but not as bright as round 2; round 1 draft 1001 and round 2 blended, repainted lightly",
+     "subject": "the black river of the underworld flowing through a vast dark cavern, the river water a deep dark teal blue with a soft eerie glow, standing out against the dark rock, a pale moon in the cave mouth, dark scene",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/RiverStyx_mid_2001_45.png",
+       "denoise": 0.3
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/RiverStyx_mid_2002_45.png",
+       "denoise": 0.3
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/RiverStyx_mid_2001_60.png",
+       "denoise": 0.3
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/RiverStyx_mid_2002_60.png",
+       "denoise": 0.3
+      }
+     ]
     }
    ]
   },
@@ -97,6 +119,17 @@
     {
      "note": "Stefan: water should be more blue",
      "subject": "a hand touching the surface of bright clear blue water in a carved stone bowl, the water a vivid luminous sapphire blue glowing from within, ripples spreading, faint visions of light in the blue water, dark background, dark scene"
+    },
+    {
+     "note": "Stefan: water more blue; a single hand touching the water is the focal point",
+     "subject": "close up of one single hand reaching down from the top of the picture, one fingertip just touching the surface of vivid luminous sapphire blue water in a carved stone bowl, ripples spreading from the fingertip, only one hand, the hand is the focus, faint visions of light in the blue water, dark background, dark scene",
+     "variants": [
+      {},
+      {
+       "init": "Assets/Resources/Images/Cards/Scry.png",
+       "denoise": 0.7
+      }
+     ]
     }
    ]
   },
@@ -170,6 +203,17 @@
      "guard": true,
      "subject": "a sinister mermaid, a pale woman with long wet black hair and a long dark green scaled fish tail, wearing a draped dark sea-green robe that fully covers her chest and shoulders, she is fully clothed, sitting on a wave-lashed sea rock and singing, a ship passing on the dark stormy sea behind her, dark scene",
      "count": 5
+    },
+    {
+     "note": "Stefan: keep the mermaid; a little more colour in her green and the blue of the water",
+     "subject": "a sinister mermaid, a pale woman with long wet black hair and a long rich emerald green scaled fish tail, wearing a draped emerald sea-green robe that fully covers her chest and shoulders, she is fully clothed, sitting on a wave-lashed sea rock and singing, a ship passing on a deep blue stormy sea behind her, rich saturated sea blues and greens, dark scene",
+     "variants": [
+      {},
+      {
+       "init": "Claude/Art/restyle/Siren/r3/Siren_draft_3001.png",
+       "denoise": 0.55
+      }
+     ]
     }
    ]
   },
@@ -289,7 +333,13 @@
    "text": "Spell · 3\nDeal 4 Damage (costs 1 less per Follower that died this turn)",
    "current": "Assets/Resources/Images/Cards/Vengeance.png",
    "subject": "a pair of bronze scales held up by a dark hooded hand, one pan piled high with small white skulls, a single drop of blood falling from the other, dark background, dark scene",
-   "tags": "scales, skulls, vengeance"
+   "tags": "scales, skulls, vengeance",
+   "rounds": [
+    {
+     "note": "Stefan: just the skulls on a scale, no person holding it",
+     "subject": "a pair of bronze balance scales standing alone on a dark stone plinth, one pan piled high with small white skulls and weighed down, a single drop of blood falling from the other pan, no people, no hands, dark background, dark scene"
+    }
+   ]
   },
   {
    "name": "WallOfTroy",
@@ -298,7 +348,13 @@
    "current": "Assets/Resources/Images/Cards/WallOfTroy.jpg",
    "subject": "the towering stone walls of an ancient city at night, huge fitted blocks, torches burning along the battlements, tiny soldiers on top, seen from below, dark scene",
    "tags": "city walls, torches",
-   "guard": false
+   "guard": false,
+   "rounds": [
+    {
+     "note": "Stefan: a long extending wall",
+     "subject": "a long massive stone city wall stretching far away into the distance across a dark plain, seen at a low angle so it recedes to the horizon, huge fitted blocks, square towers along its length, torches burning along the battlements, tiny soldiers on top, night, dark scene"
+    }
+   ]
   }
  ]
 }
