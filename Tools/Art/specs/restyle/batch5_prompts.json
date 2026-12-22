@@ -91,6 +91,28 @@
        "denoise": 0.72
       }
      ]
+    },
+    {
+     "note": "Stefan: likes round 4 draft 3 (4003) but the water a darker blue, like the current art's colour balance; teal shifted to deep blue (by hue, and by Kontext), repainted lightly",
+     "subject": "the river of the underworld as a raging torrent crashing through a vast dark cavern, churning deep dark navy blue water, white foam and spray bursting over black rocks, a pale moon in the cave mouth, dark scene",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Styx_blue_c.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Styx_navy_7.png",
+       "denoise": 0.3
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Styx_blue_c.png",
+       "denoise": 0.35
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Styx_blue_a.png",
+       "denoise": 0.3
+      }
+     ]
     }
    ]
   },
@@ -217,6 +239,27 @@
        "denoise": 0.33
       }
      ]
+    },
+    {
+     "note": "Stefan: more drafts, same prompt (new Kontext hand fixes on 4003, repainted)",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Siren_hand_9.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Siren_hand_10.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Siren_hand_9.png",
+       "denoise": 0.33
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Siren_hand_10.png",
+       "denoise": 0.33
+      }
+     ]
     }
    ]
   },
@@ -332,6 +375,49 @@
       {
        "init": "current",
        "denoise": 0.76
+      }
+     ]
+    },
+    {
+     "note": "Stefan: drafts 2 and 4 (3002, 3004) are good and tall, but no water/coast and no small barrier in front of the wall; Kontext on both, repainted lightly",
+     "subject": "seen from the ground at the very foot of a massive towering stone city wall, looking up and along it as it stretches away, huge fitted blocks, towers, torches burning on the battlements, a dry flat plain and low brown hills beyond, open stone-paved ground at its foot",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Wall_3002_7.png",
+       "denoise": 0.28
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Wall_3004_7.png",
+       "denoise": 0.28
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Wall_3002_7.png",
+       "denoise": 0.36
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Wall_3004_7.png",
+       "denoise": 0.36
+      }
+     ]
+    },
+    {
+     "note": "auto: round 4 still had a low parapet along the path; a second Kontext pass removed it",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Wall2_3002_7.png",
+       "denoise": 0.28
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Wall2_3004_7.png",
+       "denoise": 0.28
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Wall2_3002_7.png",
+       "denoise": 0.36
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Wall2_3004_7.png",
+       "denoise": 0.36
       }
      ]
     }

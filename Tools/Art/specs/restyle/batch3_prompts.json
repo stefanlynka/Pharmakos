@@ -38,6 +38,28 @@
     },
     {
      "note": "Stefan: more drafts, same prompt"
+    },
+    {
+     "note": "Stefan: likes draft 3 (4003); have him looking up at the moon, grass and robes a slightly lighter green; Kontext on 4003, repainted lightly",
+     "subject": "a young shepherd in a green cloak sitting awake on a grassy hillside at night, gazing up at a huge luminous full moon, lush fresh green grass, a few sheep near him, a vast deep blue night sky full of stars",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_up_7.png",
+       "denoise": 0.28
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_up_8.png",
+       "denoise": 0.28
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_up_7.png",
+       "denoise": 0.36
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_up_8.png",
+       "denoise": 0.36
+      }
+     ]
     }
    ]
   },
