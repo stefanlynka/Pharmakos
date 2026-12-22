@@ -133,6 +133,25 @@
        "denoise": 0.4
       }
      ]
+    },
+    {
+     "note": "Stefan: more centred, facing the viewer, big and imposing; Kontext put the current centred hound in the fiery underworld",
+     "subject": "cerberus, a colossal black hound with three snarling heads on three thick necks, centred and facing the viewer head-on, seen from below so it towers huge and imposing, before towering black iron gates of the underworld, a river of fire, a blood-red sky full of smoke and embers, dramatic, dark scene",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Cerberus_fire_7.png",
+       "denoise": 0.4
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Cerberus_fire_8.png",
+       "denoise": 0.4
+      },
+      {},
+      {
+       "init": "Claude/Art/restyle/_kontext/Cerberus_fire_7.png",
+       "denoise": 0.5
+      }
+     ]
     }
    ]
   },
@@ -372,6 +391,22 @@
        "init": "Claude/Art/restyle/DragonTeeth/r2/DragonTeeth_draft_2003.png",
        "denoise": 0.6
       }
+     ]
+    },
+    {
+     "note": "Stefan: add a little green, grass please; Kontext added grass to drafts 3002 and 3004, plus two prompt-only drafts",
+     "subject": "bronze-helmeted warriors climbing up out of the furrows of a ploughed field cut into a lush green grassy meadow, green grass all around the dark soil, only their crested helmets, shoulders and raised spears above the earth, small white teeth scattered in the foreground, dark storm sky, dark scene",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/DragonTeeth_grass_7.png",
+       "denoise": 0.35
+      },
+      {},
+      {
+       "init": "Claude/Art/restyle/_kontext/DragonTeeth_grass4_7.png",
+       "denoise": 0.35
+      },
+      {}
      ]
     }
    ]

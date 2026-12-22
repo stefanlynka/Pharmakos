@@ -174,7 +174,31 @@
   {
    "name": "Talaria",
    "subject": "a pair of feet in golden winged sandals stepping off a stone ledge into the air, small white wings at the ankles, a few feathers drifting, dark background, dark scene",
-   "tags": "winged sandals"
+   "tags": "winged sandals",
+   "rounds": [
+    {
+     "note": "Stefan: needs wings on the sandals. Kontext drew whole doves, so this round repaints the current art (which has winged sandals) in the house style",
+     "subject": "close-up of a man's feet and shins in golden sandals, each sandal with a pair of white feathered wings growing from its heel strap at the ankle, standing on a stone floor, a golden tunic hem above, warm lamplight, dark background, dark scene",
+     "variants": [
+      {
+       "init": "current",
+       "denoise": 0.55
+      },
+      {
+       "init": "current",
+       "denoise": 0.62
+      },
+      {
+       "init": "current",
+       "denoise": 0.68
+      },
+      {
+       "init": "current",
+       "denoise": 0.74
+      }
+     ]
+    }
+   ]
   },
   {
    "name": "Thureophoros",

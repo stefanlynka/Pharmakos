@@ -137,6 +137,28 @@
        "denoise": 0.35
       }
      ]
+    },
+    {
+     "note": "Stefan: round 2 too bright and washed out; Kontext gave draft 1002 a rich golden-orange sunrise with strong contrast",
+     "subject": "the sun god in a golden chariot pulled by fiery horses, a crown of blazing golden rays around his head, racing across a rich deep golden-orange sunrise sky, saturated warm colours, strong contrast, deep shadows, flames trailing behind the horses",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Helios_gold_7.png",
+       "denoise": 0.3
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Helios_gold_8.png",
+       "denoise": 0.3
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Helios_gold_7.png",
+       "denoise": 0.4
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Helios_gold_8.png",
+       "denoise": 0.4
+      }
+     ]
     }
    ]
   },

@@ -342,6 +342,27 @@
        "denoise": 0.62
       }
      ]
+    },
+    {
+     "note": "Stefan: mangled hand, needs fix; Kontext fixed the hand on the current art and on draft 3001, repainted lightly",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Reprisal_hand_7.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Reprisal_hand_8.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Reprisal_hand3_7.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Reprisal_hand_7.png",
+       "denoise": 0.35
+      }
+     ]
     }
    ]
   },
