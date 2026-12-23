@@ -251,7 +251,18 @@ def cmd_finish(args):
             # the game's lookup: cards and rituals by class name, trinket icons by class name minus "Trinket"
             stem = it["name"][:-len("Trinket")] if it["install"] == "Icons/Trinkets" and it["name"].endswith("Trinket") else it["name"]
             dest = os.path.join(IMAGES, it["install"], stem + ".png")
-            if not os.path.exists(dest) or open(dest, "rb").read() != open(final, "rb").read():
+            jpg = next((os.path.join(IMAGES, it["install"], stem + e) for e in (".jpg", ".jpeg")
+                        if os.path.exists(os.path.join(IMAGES, it["install"], stem + e))), None)
+            if not os.path.exists(dest) and jpg:
+                # older art is a .jpg: overwrite it in place (a .png beside it would give Resources two assets with
+                # one name; the .jpg keeps its .meta, so its GUID and import settings stay)
+                done_jpg = os.path.join(ROOT, it["name"], "installed.from")  # a re-encoded .jpg never matches final.png's bytes
+                if not os.path.exists(done_jpg) or open(done_jpg).read().strip() != p["pick"]:
+                    from PIL import Image
+                    Image.open(final).convert("RGB").save(jpg, quality=95, subsampling=0)
+                    open(done_jpg, "w").write(p["pick"])
+                    print("installed %s" % os.path.relpath(jpg, ha.REPO), flush=True)
+            elif not os.path.exists(dest) or open(dest, "rb").read() != open(final, "rb").read():
                 shutil.copyfile(final, dest)
                 print("installed %s" % os.path.relpath(dest, ha.REPO), flush=True)
 

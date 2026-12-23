@@ -65,6 +65,8 @@ python3 Tools/Art/board.py status                                   # locked / f
 python3 Tools/Art/board.py finish --install                         # repaint picks at full quality, copy into Assets
 ```
 
+- `finish --install` writes `<Name>.png`; where a card's art is still an older `<Name>.jpg` it re-encodes the pick over
+  that file instead (JPEG quality 95), so Resources never holds two assets with one name and the `.meta` keeps its GUID.
 - `--root Claude/Art/<board>` keeps a separate job on its own board (the December restyle of flagged in-game cards
   uses `Claude/Art/restyle`, specs in `specs/restyle/`: `make_spec.py` fills each card's text and current art from
   `Docs/Design/Catalogue.md`). An item's `variants` list gives one round two prompt angles (or two `init` denoise
