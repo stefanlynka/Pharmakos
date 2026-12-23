@@ -260,6 +260,48 @@
        "denoise": 0.33
       }
      ]
+    },
+    {
+     "note": "Stefan: round 4 looked too far to the side; a three-quarter view that follows how his body faces, eyes just past the viewer (Kontext on 3004, repainted lightly)",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Peltast_34_7.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Peltast_34_8.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Peltast_34_9.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Peltast_34_7.png",
+       "denoise": 0.33
+      }
+     ]
+    },
+    {
+     "note": "auto: round 5 mostly turned too little (only 5002 was a true three-quarter view); Kontext asked for a 30 degree turn",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Peltast_34b_10.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Peltast_34b_11.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Peltast_34b_12.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Peltast_34_8.png",
+       "denoise": 0.3
+      }
+     ]
     }
    ]
   },
