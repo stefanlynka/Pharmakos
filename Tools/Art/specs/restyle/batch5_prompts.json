@@ -163,6 +163,27 @@
     {
      "note": "Stefan: a little brighter composition, greener grass",
      "subject": "a single white sheep standing on a green grassy hillside, lush bright green grass, warm golden evening light, a small bronze bell at its neck, distant hills and a pale sky behind"
+    },
+    {
+     "note": "Stefan: likes draft 1 (2001); the sky a bit bluer so the wool stands out; Kontext on 2001, repainted lightly",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Sheep_blue_7.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Sheep_blue_8.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Sheep_blue_7.png",
+       "denoise": 0.33
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Sheep_blue_8.png",
+       "denoise": 0.33
+      }
+     ]
     }
    ]
   },

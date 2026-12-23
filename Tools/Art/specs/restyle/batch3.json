@@ -116,6 +116,49 @@
        "denoise": 0.42
       }
      ]
+    },
+    {
+     "note": "Stefan: the sheep are still too well defined next to the other card art; the sheep blurred in round 7's drafts and repainted at a higher denoise so they come back as loose brushstrokes",
+     "subject": "a young shepherd in a green cloak sitting awake on a grassy hillside at night, gazing up at a huge luminous full moon, lush fresh green grass, a few sheep suggested with loose rough dabs of cream-white paint resting near him, a vast deep blue night sky full of stars, loose expressive impasto brushwork, rough unfinished strokes",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_soft_7001.png",
+       "denoise": 0.45
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_soft_7002.png",
+       "denoise": 0.45
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_soft_7004.png",
+       "denoise": 0.45
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_soft_7001.png",
+       "denoise": 0.55
+      }
+     ]
+    },
+    {
+     "note": "auto: round 8 at 0.45 kept the blur (the sheep looked out of focus); 0.55 (8004) gave loose strokes, so higher denoise",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_soft_7002.png",
+       "denoise": 0.6
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_soft_7004.png",
+       "denoise": 0.6
+      },
+      {
+       "init": "Claude/Art/restyle/Endymion/r7/Endymion_draft_7004.png",
+       "denoise": 0.55
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_soft_7001.png",
+       "denoise": 0.62
+      }
+     ]
     }
    ]
   },
