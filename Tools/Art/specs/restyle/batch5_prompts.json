@@ -260,6 +260,27 @@
        "denoise": 0.33
       }
      ]
+    },
+    {
+     "note": "Stefan: her raised arm and hand still look wrong, and the hand is too big; Kontext changed the pose on 4003 (arm resting on the rock, or reaching to the ship), repainted lightly",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Siren_armdown_7.png",
+       "denoise": 0.28
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Siren_armreach_7.png",
+       "denoise": 0.28
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Siren_armdown_8.png",
+       "denoise": 0.28
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Siren_armreach_8.png",
+       "denoise": 0.28
+      }
+     ]
     }
    ]
   },

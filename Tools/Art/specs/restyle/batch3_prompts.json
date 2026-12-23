@@ -60,6 +60,28 @@
        "denoise": 0.36
       }
      ]
+    },
+    {
+     "note": "Stefan: the sheep should be clearly sheep, not white blurs; Kontext on the round 5 bases, repainted lightly",
+     "subject": "a young shepherd in a green cloak sitting awake on a grassy hillside at night, gazing up at a huge luminous full moon, lush fresh green grass, woolly white sheep with dark faces lying around him, a vast deep blue night sky full of stars",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_sheep7_7.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_sheep8_7.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_sheep7_7.png",
+       "denoise": 0.33
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_sheep8_7.png",
+       "denoise": 0.33
+      }
+     ]
     }
    ]
   },
