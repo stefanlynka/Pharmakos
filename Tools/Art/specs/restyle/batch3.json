@@ -94,6 +94,28 @@
        "denoise": 0.33
       }
      ]
+    },
+    {
+     "note": "Stefan: round 6's sheep were overkill, too realistic and unlike the Sheep card art; Kontext gave them cream wool, pale faces and loose impasto like the Sheep card, repainted",
+     "subject": "a young shepherd in a green cloak sitting awake on a grassy hillside at night, gazing up at a huge luminous full moon, lush fresh green grass, a few loosely painted woolly cream-white sheep with pale faces resting near him, a vast deep blue night sky full of stars, thick rough impasto brushwork",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_paleA7_7.png",
+       "denoise": 0.33
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_paleA8_7.png",
+       "denoise": 0.33
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_paleB_7.png",
+       "denoise": 0.33
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_paleA7_7.png",
+       "denoise": 0.42
+      }
+     ]
     }
    ]
   },
