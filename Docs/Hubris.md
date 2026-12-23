@@ -8,12 +8,30 @@ The prototype in the test chamber (see the end) builds the Decided parts and the
 
 ## The hook
 
-> **Feed one god too much, and another will come for you.**
-> Reddit / Shorts register: *Combo hard enough, and a god comes down to stop you.*
+> **Grow too powerful. Anger the gods. Beat them too.**
 
-Store short description draft (217 of 300 characters):
-*Chain followers, spells and rituals into one enormous offering. Feed one god too much and a jealous rival comes down
-to stop you. Drive it off, and the god you fed lifts you higher. A Greek-myth roguelike deckbuilder.*
+This is the tagline (Decided, Stefan, 23 Dec 2026). Its cut-down is the first two beats: *Grow too powerful. Anger the
+gods.* Each beat has a job:
+1. **The desire:** the fantasy of an overpowered build, which is more than playing well.
+2. **The turn:** the build gets so strong that a god comes to stop it.
+3. **The dare:** angering the gods is a goal, not a punishment. The offhand "too" is the hubris. Keep this beat the
+   shortest, and never say "kill" (gods relent, pillar 6).
+
+Store short description draft (167 of 300 characters):
+*Build a deck so powerful it angers the gods, then beat them too. Chain followers, spells and rituals into game-breaking
+turns in a roguelike deckbuilder of Greek myth.*
+
+Where each version goes (Proposed):
+
+| Place | Beats | Why |
+|---|---|---|
+| Short description, press emails | Three | Nobody has seen the game yet, so the words must say that angering the gods is a good thing |
+| Trailer | Three, split up | The first two open it; the third waits for the climax (see Marketing uses) |
+| Trailer end card, key art, social banners | Three | There is time to read it |
+| Shorts (first frame), Reddit titles | Two | "Can they beat Zeus?" is the reason to keep watching |
+| Steam capsule | None | Title and art only; the art can imply it (a god looming over something small) |
+
+Don't use "Anger the Gods" alone as a title or tagline: Magic: The Gathering has a card called Anger of the Gods.
 
 Why it works: in most deckbuilders, power beyond what the fight needs is wasted. A Hecatomb turns that excess into
 content. It is built on the part of Hecatomb that is already the most fun, sequencing a turn so the ball keeps rolling
@@ -214,8 +232,13 @@ Proposed adjustments:
 
 ## Marketing uses
 
-- **Trailer, first five seconds:** the frieze lighting bull by bull with rising notes, HECATOMB, the portrait holder
-  shattering, the god coming down.
+- **Trailer, built on the three beats:**
+  - **Opening, first five seconds:** GROW TOO POWERFUL over the frieze lighting bull by bull with rising notes, then
+    HECATOMB. ANGER THE GODS as the board darkens, the portrait holder shatters and the god comes down. Then cut away,
+    with the fight unresolved. The real sequence runs about 6.5 s, so it needs a cut.
+  - **Middle:** the rest of the game.
+  - **Climax:** back to the god fight. BEAT THEM TOO, and the god relents.
+  - **End card:** the full tagline.
 - **Biggest offering:** track the largest single-turn ritual spend per run and all-time; show it on the end-of-run screen
   and in the Library, the way Balatro shows your best hand. A number players compare and post. Natural achievements too
   ("Anger every god", "Three Hecatombs in one run").
