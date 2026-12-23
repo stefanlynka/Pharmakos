@@ -206,6 +206,27 @@
        "denoise": 0.72
       }
      ]
+    },
+    {
+     "note": "Stefan: likes draft 4 (3004) but he can't be looking at the viewer; Kontext turned his gaze away, repainted lightly",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Peltast_away_7.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Peltast_away_8.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Peltast_away_7.png",
+       "denoise": 0.33
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Peltast_away_8.png",
+       "denoise": 0.33
+      }
+     ]
     }
    ]
   },
