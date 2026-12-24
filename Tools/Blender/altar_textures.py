@@ -709,6 +709,87 @@ CORNERS.update({"sun": corner_sun, "shield": corner_shield, "owl": corner_owl, "
                 "flame": corner_flame, "peacock": corner_peacock, "coil": corner_coil})
 
 
+# ------------------------------------------------- the Hubris run's new gods ---
+def crescent(x, y, cx, cy, r, bite=0.32, ang=0.0):
+    """A moon, horns pointing along ang."""
+    dx, dy = math.cos(ang) * r * bite, math.sin(ang) * r * bite
+    disc = smoothstep(r, r - 0.035, np.hypot(x - cx, y - cy))
+    cut = smoothstep(r * 0.8 - 0.035, r * 0.8, np.hypot(x - cx - dx, y - cy - dy))
+    return disc * cut
+
+
+def corner_torches(x, y):
+    # Hecate: her two torches crossed, a flame on each.
+    h = np.zeros_like(x)
+    for side in (-1, 1):
+        foot, head = (0.5 - side * 0.2, 0.14), (0.5 + side * 0.2, 0.56)
+        h = np.maximum(h, stroke_height(poly_dist(x, y, [foot, head]), 0.045) * 0.85)
+        h = np.maximum(h, polygon(x, y, flame_points(0.5 + side * 0.225, 0.54, 0.24, 0.36, side * 0.03), 0.03))
+    return h
+
+
+def corner_pipes(x, y):
+    # Pan: seven reeds, longest at the left, bound with two bands.
+    h = np.zeros_like(x)
+    for i in range(7):
+        px = 0.23 + i * 0.09
+        h = np.maximum(h, stroke_height(poly_dist(x, y, [(px, 0.16 + i * 0.055), (px, 0.8)]), 0.036))
+    bands = np.maximum(stroke_height(poly_dist(x, y, [(0.19, 0.68), (0.81, 0.68)]), 0.028),
+                       stroke_height(poly_dist(x, y, [(0.19, 0.58), (0.81, 0.58)]), 0.028))
+    return np.maximum(h * 0.8, bands)
+
+
+def corner_moonbow(x, y):
+    # Artemis: the moon over an arrow.
+    shaft = stroke_height(poly_dist(x, y, [(0.5, 0.12), (0.5, 0.78)]), 0.03)
+    tip = polygon(x, y, [(0.41, 0.74), (0.59, 0.74), (0.5, 0.92)], 0.025)
+    fletch = np.maximum.reduce([stroke_height(poly_dist(x, y, [(0.5, fy), (0.5 + s * 0.09, fy - 0.07)]), 0.02)
+                                for fy in (0.24, 0.32) for s in (-1, 1)])
+    return np.maximum.reduce([crescent(x, y, 0.5, 0.5, 0.33, 0.36, math.pi / 2), shaft, tip, fletch])
+
+
+def corner_fennel(x, y):
+    # Prometheus: the stolen fire in a jointed fennel stalk.
+    stalk = stroke_height(poly_dist(x, y, [(0.5, 0.12), (0.5, 0.52)]), 0.06) * 0.8
+    joints = np.maximum.reduce([stroke_height(poly_dist(x, y, [(0.41, jy), (0.59, jy)]), 0.025) for jy in (0.2, 0.34, 0.48)])
+    return np.maximum.reduce([stalk, joints, polygon(x, y, flame_points(0.5, 0.5, 0.36, 0.42, 0.04), 0.03)])
+
+
+def motif_moons(x, y):
+    # The three-fold moon: waxing, full, waning, twice a strip.
+    h = np.zeros_like(x)
+    for cx in (1.0, 3.0):
+        h = np.maximum.reduce([h, ellipse_height(x, y, cx, 0.5, 0.2, 0.2), crescent(x, y, cx - 0.5, 0.5, 0.24, 0.45, math.pi),
+                               crescent(x, y, cx + 0.5, 0.5, 0.24, 0.45, 0.0)])
+    return h
+
+
+def motif_reeds(x, y):
+    # Leaning reeds in a marsh.
+    h = np.zeros_like(x)
+    for i in range(10):
+        bx = i * 0.4 + 0.2
+        lean = 0.1 if i % 2 else -0.06
+        h = np.maximum(h, stroke_height(poly_dist(x, y, [(bx, 0.16), (bx + lean, 0.8)]), 0.045) * 0.85)
+        h = np.maximum(h, leaf(x, y, bx + 0.14, 0.46, 0.2, 0.05, 0.9 if i % 2 else 0.6) * 0.7)
+    return h
+
+
+def motif_arrows(x, y):
+    h = np.zeros_like(x)
+    for ax in (0.1, 2.1):
+        h = np.maximum(h, stroke_height(poly_dist(x, y, [(ax, 0.5), (ax + 1.5, 0.5)]), 0.04))
+        h = np.maximum(h, polygon(x, y, [(ax + 1.42, 0.3), (ax + 1.42, 0.7), (ax + 1.8, 0.5)], 0.03))
+        for fx in (0.05, 0.2, 0.35):
+            for s in (-1, 1):
+                h = np.maximum(h, stroke_height(poly_dist(x, y, [(ax + fx + 0.12, 0.5), (ax + fx, 0.5 + s * 0.2)]), 0.03) * 0.85)
+    return h
+
+
+CORNERS.update({"torches": corner_torches, "pipes": corner_pipes, "moonbow": corner_moonbow, "fennel": corner_fennel})
+MOTIFS.update({"moons": motif_moons, "reeds": motif_reeds, "arrows": motif_arrows})
+
+
 def relief_set(s, folder, prefix, hgt, wrap_x, seed=11):
     """Shared colouring for trims and corners: carved stone with the remains of old paint or gilding. The god's colours
     survive as faded pigment (mostly in the recesses); where it has flaked off, the bare stone shows."""
@@ -883,6 +964,27 @@ STYLES = {
         fine_veins=0.5, warp=2.0, vein_dir=(1, 1), stone_smooth=0.5, panel_calm=0.8, panel_tone=1.0,
         trim="serpent", corner="coil", relief=C(0.36, 0.56, 0.44), relief_hi=C(0.56, 0.74, 0.60), relief_ground=C(0.07, 0.06, 0.04),
         relief_metal=0.3, relief_smooth=0.5, relief_bump=6.0),
+    # New gods go at the end: a style's noise seeds come from its place in this list.
+    "Hecate": dict(
+        stone_dark=C(0.13, 0.10, 0.14), stone_light=C(0.26, 0.21, 0.27), vein=C(0.62, 0.55, 0.50), vein_amount=0.5, vein_width=0.04,
+        fine_veins=0.35, warp=1.5, vein_dir=(2, 1), stone_smooth=0.5, panel_calm=0.8, panel_tone=1.0,
+        trim="moons", corner="torches", relief=C(0.80, 0.70, 0.50), relief_hi=C(0.96, 0.88, 0.68), relief_ground=C(0.07, 0.05, 0.08),
+        relief_metal=0.2, relief_smooth=0.45, relief_bump=6.0),
+    "Pan": dict(
+        stone_dark=C(0.24, 0.24, 0.14), stone_light=C(0.40, 0.39, 0.25), vein=C(0.14, 0.15, 0.08), vein_amount=0.55, vein_width=0.07,
+        fine_veins=0.45, warp=1.9, vein_dir=(1, 2), stone_smooth=0.3, panel_calm=0.75, panel_tone=0.9,
+        trim="reeds", corner="pipes", relief=C(0.72, 0.60, 0.34), relief_hi=C(0.90, 0.80, 0.54), relief_ground=C(0.12, 0.10, 0.05),
+        relief_metal=0.0, relief_smooth=0.35, relief_bump=6.0),
+    "Artemis": dict(
+        stone_dark=C(0.18, 0.24, 0.21), stone_light=C(0.32, 0.39, 0.34), vein=C(0.76, 0.80, 0.76), vein_amount=0.5, vein_width=0.04,
+        fine_veins=0.3, warp=1.2, vein_dir=(1, 1), stone_smooth=0.45, panel_calm=0.75, panel_tone=0.9,
+        trim="arrows", corner="moonbow", relief=C(0.76, 0.77, 0.74), relief_hi=C(0.94, 0.95, 0.92), relief_ground=C(0.08, 0.12, 0.10),
+        relief_metal=0.5, relief_smooth=0.55, relief_bump=6.0),
+    "Prometheus": dict(
+        stone_dark=C(0.30, 0.25, 0.21), stone_light=C(0.46, 0.39, 0.33), vein=C(0.80, 0.34, 0.10), vein_amount=0.55, vein_width=0.035,
+        fine_veins=0.5, warp=1.7, vein_dir=(2, 1), stone_smooth=0.3, panel_calm=0.7, panel_tone=0.9,
+        trim="chain", corner="fennel", relief=C(0.84, 0.52, 0.22), relief_hi=C(0.98, 0.76, 0.40), relief_ground=C(0.10, 0.07, 0.05),
+        relief_metal=0.4, relief_smooth=0.45, relief_bump=6.0),
 }
 
 for i, (name, style) in enumerate(STYLES.items()):

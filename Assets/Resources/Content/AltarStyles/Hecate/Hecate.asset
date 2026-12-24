@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53174c69a9d5a5b4e884cede34d66799, type: 3}
+  m_Name: Hecate
+  m_EditorClassIdentifier: 
+  Stone: {fileID: 2100000, guid: 47f6c26294d4c5f42a6adc8cd27a0153, type: 2}
+  Panel: {fileID: 2100000, guid: 47f6c26294d4c5f42a6adc8cd27a0153, type: 2}
+  Trim: {fileID: 2100000, guid: fa61faec558052a429e53528146c1c2a, type: 2}
+  Corner: {fileID: 2100000, guid: 7a00ca36b2cdc6a4b95905ec9912ec33, type: 2}
+  Ramp: {fileID: 0}
+  TextColor: {r: 0.93, g: 0.89, b: 0.8, a: 1}
+  TextMaterial: {fileID: 0}

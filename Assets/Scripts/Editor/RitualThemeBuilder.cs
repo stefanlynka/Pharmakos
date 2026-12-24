@@ -23,7 +23,8 @@ public static class RitualThemeBuilder
 
         int created = 0;
         foreach (string god in new[] { "Default", "Zeus", "Poseidon", "Hades", "Ares", "Athena", "Apollo", "Aphrodite", "Demeter",
-                     "Dionysus", "Hephaestus", "Hera", "Hermes", "Hestia", "Muse", "OldOnes" })
+                     "Dionysus", "Hephaestus", "Hera", "Hermes", "Hestia", "Muse", "OldOnes",
+                     "Hecate", "Pan", "Artemis", "Prometheus" })
         {
             string path = ThemeFolder + "/" + god + ".asset";
             if (AssetDatabase.LoadAssetAtPath<RitualTheme>(path) != null)
@@ -43,6 +44,9 @@ public static class RitualThemeBuilder
         foreach (string guid in AssetDatabase.FindAssets("t:Texture2D", new[] { TextureFolder }))
         {
             string path = AssetDatabase.GUIDToAssetPath(guid);
+            // The painted strokes are sprites with settings of their own.
+            if (path.StartsWith(TextureFolder + "/Paint/"))
+                continue;
             TextureImporter importer = AssetImporter.GetAtPath(path) as TextureImporter;
             if (importer == null)
                 continue;
@@ -204,6 +208,41 @@ public static class RitualThemeBuilder
                     C(0.95f, 0.93f, 0.86f, 0.95f), C(0.8f, 0.82f, 0.86f, 0.95f), gravity: 0.25f, drag: 3f, spin: 260f);
                 t.Drift = Layer("Mote", true, RitualParticleShape.Rise, 22, V(2f, 6f), V(0.8f, 1.6f), V(0.4f, 0.9f),
                     C(1f, 0.92f, 0.65f), C(0.9f, 0.95f, 1f), gravity: -0.1f, duration: 1f, intensity: 2.2f);
+                t.Extra = Off();
+                break;
+            case "Hecate":
+                t.Glow = C(0.86f, 0.66f, 0.5f); t.Accent = C(1f, 0.9f, 0.72f); t.GlowIntensity = 2f; t.SpotlightTint = 0.45f;
+                t.StrokeSet = "Ink"; t.PaintColor = C(0.9f, 0.76f, 0.58f); t.PaintMotion = PaintMotion.Spiral;
+                t.Burst = Layer("Smoke", false, RitualParticleShape.Sphere, 24, V(6f, 14f), V(1.1f, 1.9f), V(3f, 6f),
+                    C(0.08f, 0.05f, 0.09f, 0.8f), C(0.16f, 0.11f, 0.16f, 0.7f), drag: 2.5f, spin: 40f);
+                t.Drift = Embers(C(1f, 0.66f, 0.34f), 26);
+                t.Extra = Off();
+                t.ShakeStrength = 1.1f;
+                break;
+            case "Pan":
+                t.Glow = C(0.78f, 0.74f, 0.42f); t.Accent = C(0.95f, 0.92f, 0.7f);
+                t.StrokeSet = "Growth"; t.PaintColor = C(0.86f, 0.78f, 0.48f); t.PaintMotion = PaintMotion.Dash;
+                t.Burst = Layer("Leaf", false, RitualParticleShape.Radial, 46, V(12f, 28f), V(0.7f, 1.3f), V(0.8f, 1.6f),
+                    C(0.36f, 0.42f, 0.18f, 0.95f), C(0.62f, 0.56f, 0.26f, 0.95f), gravity: 0.5f, drag: 2.5f, spin: 300f);
+                t.Drift = Embers(C(0.8f, 0.76f, 0.4f), 18);
+                t.Extra = Off();
+                t.ShakeStrength = 1.3f;
+                break;
+            case "Artemis":
+                t.Glow = C(0.82f, 0.88f, 0.84f); t.Accent = C(1f, 1f, 0.96f); t.GlowIntensity = 2.1f;
+                t.StrokeSet = "Olive"; t.PaintColor = C(0.88f, 0.9f, 0.84f); t.PaintMotion = PaintMotion.Slash;
+                t.Burst = Layer("Mote", true, RitualParticleShape.Radial, 54, V(18f, 38f), V(0.3f, 0.7f), V(0.4f, 0.9f),
+                    C(0.85f, 0.92f, 0.88f), C(1f, 1f, 0.95f), drag: 3f, stretch: true, intensity: 2.6f);
+                t.Drift = Layer("Leaf", false, RitualParticleShape.Fall, 14, V(0.5f, 2f), V(1.4f, 2.2f), V(0.8f, 1.4f),
+                    C(0.34f, 0.44f, 0.3f, 0.95f), C(0.55f, 0.62f, 0.46f, 0.95f), gravity: 0.15f, drag: 1.5f, spin: 140f, duration: 0.6f);
+                t.Extra = Off();
+                break;
+            case "Prometheus":
+                t.Glow = C(1f, 0.56f, 0.22f); t.Accent = C(1f, 0.86f, 0.58f); t.GlowIntensity = 2.4f;
+                t.StrokeSet = "Fire"; t.PaintColor = C(1f, 0.68f, 0.36f); t.PaintMotion = PaintMotion.Sparks;
+                t.Burst = Layer("Ember", true, RitualParticleShape.Radial, 60, V(10f, 26f), V(0.5f, 1f), V(0.4f, 1f),
+                    C(1f, 0.48f, 0.16f), C(1f, 0.8f, 0.42f), gravity: 0.3f, drag: 2.2f, intensity: 2.8f);
+                t.Drift = Embers(C(1f, 0.56f, 0.22f), 30);
                 t.Extra = Off();
                 break;
             case "Hestia":

@@ -31,6 +31,7 @@ GOD_EMBLEMS = {
     "Default": "boss", "Poseidon": "trident", "Zeus": "bolt", "Aphrodite": "rose", "Apollo": "sun", "Ares": "shield",
     "Athena": "owl", "Demeter": "wheat", "Dionysus": "grapes", "Hades": "skull", "Hephaestus": "hammer",
     "Hermes": "caduceus", "Muse": "lyre", "Hestia": "flame", "Hera": "peacock", "OldOnes": "coil",
+    "Hecate": "torches", "Pan": "pipes", "Artemis": "moonbow", "Prometheus": "fennel",
 }
 
 
@@ -309,6 +310,12 @@ def p_beam():
 
 
 def main():
+    # Named gods only: python Tools/RitualFX/build_ritual_textures.py Hecate Pan
+    if len(sys.argv) > 1:
+        for god in sys.argv[1:]:
+            sigil(god, GOD_EMBLEMS[god])
+            painted_sigil(god, GOD_EMBLEMS[god])
+        return
     for god, emblem in GOD_EMBLEMS.items():
         sigil(god, emblem)
         painted_sigil(god, emblem)
