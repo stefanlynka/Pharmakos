@@ -25,15 +25,19 @@ public class Spell : Card, ITarget
             followerTarget.ApplyOnTargetedEffects(this);
         }
 
+        Owner.SpellsCastThisTurn.Add(GetType());
+
         // Trigger all "OnSpellPlayed" triggers
         GameState.FireSpellPlayed(this);
 
         GameAction newAction = new PlaySpellAction(Owner, this, target);
         Owner.GameState.ActionHandler.AddAction(newAction);
 
-        GameAction offeringAction = new CreateOfferingAction(Owner, OfferingType.Scroll, 1 + OneMore.Extra(Owner, OfferingType.Scroll), Owner.ITargetID, GameState.CurrentPlayer.ITargetID);
+        GameAction offeringAction = new CreateOfferingAction(Owner, OfferingType.Scroll, 1 + OneMore.Extra(Owner, OfferingType.Scroll) + OneMore.ExtraScroll(this, target), Owner.ITargetID, GameState.CurrentPlayer.ITargetID);
         GameState.ActionHandler.AddAction(offeringAction);
 
+        // From here until PlayRecorded returns, what the spell's own Play override does is stamped as the spell's.
+        GameState.ActionHandler.CastingSpell = this;
     }
 
     public virtual VfxEffect GetPlayVfx(ITarget target)
@@ -61,6 +65,7 @@ public class Spell : Card, ITarget
         }
         finally
         {
+            GameState.ActionHandler.CastingSpell = null;
             history?.EndPlay();
         }
     }

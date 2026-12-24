@@ -643,6 +643,7 @@ public class TriggeredEffectPlayHistory : PlayHistoryItem
                 case EffectTrigger.OnAnySpellCast: return "Spell Cast";
                 case EffectTrigger.OnOwnerLosesLife: return "Life Lost";
                 case EffectTrigger.OnOwnerDiscards: return "Card Discarded";
+                case EffectTrigger.OnOpponentLosesLife: return "Opponent Lost Life";
                 default: return "Triggered";
             }
         }
@@ -666,6 +667,7 @@ public class TriggeredEffectPlayHistory : PlayHistoryItem
                 case EffectTrigger.OnDamage:
                 case EffectTrigger.OnDamaged: return "fangs";
                 case EffectTrigger.OnOwnerLosesLife:
+                case EffectTrigger.OnOpponentLosesLife:
                 case EffectTrigger.OnDrawBlood: return "blood";
                 case EffectTrigger.OnKill: return "sickle";
                 case EffectTrigger.OnTargeted: return "target";

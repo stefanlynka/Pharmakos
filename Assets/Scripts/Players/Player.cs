@@ -100,6 +100,13 @@ public class Player : ITarget
     // Player Effects (Rituals)
     public List<PlayerEffect> PlayerEffects = new List<PlayerEffect>();
 
+    /// <summary>The spells this player has cast this turn, by class, in order (Muse Major, Echo, some Hubris rewards).</summary>
+    public List<Type> SpellsCastThisTurn = new List<Type>();
+    /// <summary>Cards still in hand when the last hand was drawn (The Pythia's Tripod pays for them).</summary>
+    public int CardsKept;
+    /// <summary>A card that can't be played or discarded this turn (Out of Reach, a Hubris anathema), or -1.</summary>
+    public int OutOfReachCardID = -1;
+
     /// Not Deep Copied
     ///
     public GameState GameState {  get; private set; }
@@ -148,6 +155,9 @@ public class Player : ITarget
         PlayerID = playerID;
 
         TurnNumber = 0; // Reset turn counter at start of fight
+        SpellsCastThisTurn.Clear();
+        CardsKept = 0;
+        OutOfReachCardID = -1;
 
         Health = StartingHealth;
 
@@ -315,6 +325,9 @@ public class Player : ITarget
         copy.FollowerCostReductions = new Dictionary<OfferingType, int>(FollowerCostReductions);
         copy.SummoningSicknessCleared = SummoningSicknessCleared;
         copy.FreeRituals = FreeRituals;
+        copy.SpellsCastThisTurn = new List<Type>(SpellsCastThisTurn);
+        copy.CardsKept = CardsKept;
+        copy.OutOfReachCardID = OutOfReachCardID;
         copy.MinorRitual = MinorRitual?.DeepCopy(copy);
         copy.MajorRitual = MajorRitual?.DeepCopy(copy);
 
@@ -430,22 +443,29 @@ public class Player : ITarget
             otherPlayer.SummoningSicknessCleared = false;
 
         // Each follower's turn effects get a cue scope: if one does something, its card flashes with its sound.
-        foreach (Follower follower in BattleRow.Followers)
+        // Over copies of the rows: an effect can summon (Strix's life loss beside Cadmus) or kill as it resolves.
+        SpellsCastThisTurn.Clear();
+        int extraTimes = OneMoreTime.Of<Eosphorus>(this);
+        for (int time = 0; time <= extraTimes; time++)
         {
-            using (GameState.ActionHandler.BeginCue(follower, TriggerCue.StartOfTurn))
+            foreach (Follower follower in new List<Follower>(BattleRow.Followers))
             {
-                follower.DoStartOfMyTurnEffects();
-                follower.DoStartOfEachTurnEffects();
+                if (!follower.Alive) continue;
+                using (GameState.ActionHandler.BeginCue(follower, TriggerCue.StartOfTurn))
+                {
+                    follower.DoStartOfMyTurnEffects();
+                    follower.DoStartOfEachTurnEffects();
+                }
             }
         }
 
-        foreach (Follower follower in otherPlayer.BattleRow.Followers)
+        foreach (Follower follower in new List<Follower>(otherPlayer.BattleRow.Followers))
         {
             using (GameState.ActionHandler.BeginCue(follower, TriggerCue.StartOfTurn))
                 follower.DoStartOfEachTurnEffects();
         }
 
-        DoStartOfTurnPlayerActions();
+        DoStartOfTurnPlayerActions(extraTimes);
         DoStartOfEveryTurnPlayerActions();
 
         otherPlayer.DoStartOfEveryTurnPlayerActions();
@@ -460,7 +480,18 @@ public class Player : ITarget
             HubrisRules.OnHumanTurnEnded(this);
 
         // Before the hand is discarded or refilled (Hubris anathemas: The Rope discards here, so the refill replaces it).
-        GameState.FireTurnEnding(this);
+        int extraTimes = OneMoreTime.Of<Hesperus>(this);
+        for (int time = 0; time <= extraTimes; time++)
+            GameState.FireTurnEnding(this);
+
+        OutOfReachCardID = -1;
+        CardsKept = Hand.Count;
+        foreach (Card card in Hand)
+            (card as IRipens)?.Ripen();
+        // Unspent offerings: a Pithos stores what it can, then Hera Minor keeps some of the rest.
+        foreach (Follower follower in new List<Follower>(BattleRow.Followers))
+            (follower as Pithos)?.StoreUnspent();
+        int kept = HeraMinorEffectDef.KeptBy(this);
 
         // Gold banking: unspent Gold carries over to next turn, up to MaxBankedGold (both sides).
         int bankedGold = Mathf.Clamp(Offerings[OfferingType.Gold], 0, MaxBankedGold);
@@ -470,10 +501,10 @@ public class Player : ITarget
             // In BlitzMode: Don't discard cards, draw 6 cards, get 4 gold, reset non-gold offerings
             DrawHand();
             Offerings[OfferingType.Gold] = GoldPerTurn + bankedGold;
-            Offerings[OfferingType.Blood] = 0;
-            Offerings[OfferingType.Bone] = 0;
-            Offerings[OfferingType.Crop] = 0;
-            Offerings[OfferingType.Scroll] = 0;
+            Offerings[OfferingType.Blood] = Mathf.Min(Offerings[OfferingType.Blood], kept);
+            Offerings[OfferingType.Bone] = Mathf.Min(Offerings[OfferingType.Bone], kept);
+            Offerings[OfferingType.Crop] = Mathf.Min(Offerings[OfferingType.Crop], kept);
+            Offerings[OfferingType.Scroll] = Mathf.Min(Offerings[OfferingType.Scroll], kept);
         }
         else
         {
@@ -483,20 +514,24 @@ public class Player : ITarget
             Offerings[OfferingType.Gold] = GoldPerTurn + bankedGold;
         }
         // Resource labels sync when the next turn banner appears (ShowBannerAnimation).
+        RemoveThisTurnEffects();
 
-        DoEndOfTurnPlayerActions();
+        DoEndOfTurnPlayerActions(extraTimes);
         DoEndOfEveryTurnPlayerActions();
 
         List<Follower> myFollowers = new List<Follower>(BattleRow.Followers);
 
-        foreach (Follower follower in myFollowers)
+        for (int time = 0; time <= extraTimes; time++)
         {
-            if (follower == null || follower.CurrentHealth <= 0) continue;
-
-            using (GameState.ActionHandler.BeginCue(follower, TriggerCue.EndOfTurn))
+            foreach (Follower follower in myFollowers)
             {
-                follower.DoEndOfMyTurnEffects();
-                follower.DoEndOfEachTurnEffects();
+                if (follower == null || follower.CurrentHealth <= 0) continue;
+
+                using (GameState.ActionHandler.BeginCue(follower, TriggerCue.EndOfTurn))
+                {
+                    follower.DoEndOfMyTurnEffects();
+                    follower.DoEndOfEachTurnEffects();
+                }
             }
         }
 
@@ -522,12 +557,40 @@ public class Player : ITarget
         GameState.TurnIndex++;
     }
 
-    private void DoEndOfTurnPlayerActions()
+    /// <summary>Lasting effects that are over when this turn is (Hera Minor, Dionysus Major).</summary>
+    private void RemoveThisTurnEffects()
+    {
+        List<PlayerEffect> over = PlayerEffects.FindAll(effect => effect is IThisTurnEffect);
+        if (over.Count == 0) return;
+        foreach (PlayerEffect effect in over)
+        {
+            effect.Unapply();
+            PlayerEffects.Remove(effect);
+        }
+        if (!GameState.IsSimulated)
+            View.Instance.UpdatePlayerBuffs();
+    }
+
+    /// <summary>Runs a due delayed action <paramref name="extraTimes"/> more times, each on a copy (an action remembers what it did, for its animation).</summary>
+    private void RepeatDelayed(DelayedGameAction delayed, int extraTimes)
+    {
+        if (!delayed.GameAction.CanRepeat) return;
+        for (int i = 0; i < extraTimes; i++)
+        {
+            GameAction again = delayed.GameAction.DeepCopy(this) ?? delayed.GameAction;
+            again.SourceEffect = delayed.GameAction.SourceEffect;
+            again.Execute(GameState != null && GameState.IsSimulated);
+        }
+    }
+
+    private void DoEndOfTurnPlayerActions(int extraTimes)
     {
         List<DelayedGameAction> actions = new List<DelayedGameAction>();
         foreach (DelayedGameAction delayedGameAction in EndOfTurnActions)
         {
             delayedGameAction.TryExecute(GameState != null && GameState.IsSimulated);
+            // One-shot end-of-turn actions are all "until end of turn" upkeep; only lasting effects repeat.
+            if (!delayedGameAction.LimitedUses) RepeatDelayed(delayedGameAction, extraTimes);
             bool actionShouldPersist = delayedGameAction.HasUsesRemaining();
             if (actionShouldPersist) actions.Add(delayedGameAction);
         }
@@ -547,12 +610,14 @@ public class Player : ITarget
         EndOfEveryTurnActions = actions;
     }
 
-    private void DoStartOfTurnPlayerActions()
+    private void DoStartOfTurnPlayerActions(int extraTimes)
     {
+        int extraNextTurn = extraTimes + OneMoreTime.NextTurn(this); // one-shots are "next turn" effects
         List<DelayedGameAction> actions = new List<DelayedGameAction>();
         foreach (DelayedGameAction delayedGameAction in StartOfTurnActions)
         {
             delayedGameAction.TryExecute(GameState != null && GameState.IsSimulated);
+            RepeatDelayed(delayedGameAction, delayedGameAction.LimitedUses ? extraNextTurn : extraTimes);
             bool actionShouldPersist = delayedGameAction.HasUsesRemaining();
             if (actionShouldPersist) actions.Add(delayedGameAction);
         }
@@ -600,7 +665,7 @@ public class Player : ITarget
         int cardsToDraw = CardsPerTurn;// Controller.BlitzMode ? 6 : CardsPerTurn;
         if (Controller.BlitzMode)
         {
-            cardsToDraw = Mathf.Max(0, 6 - Hand.Count);
+            cardsToDraw = Mathf.Max(0, 6 + MnemosyneEffectDef.ExtraCards(this) - Hand.Count);
         }
 
         int scriptedDrawCount = TutorialCombatScript.ScriptedDrawCount(this);
@@ -670,9 +735,34 @@ public class Player : ITarget
     }
     public void TryDiscardCard(Card card)
     {
+        if (IsOutOfReach(card)) return;
         DiscardCardAction discardAction = new DiscardCardAction(this, this, card);
         GameState.ActionHandler.AddAction(discardAction);
     }
+    public bool IsOutOfReach(Card card) => card != null && OutOfReachCardID >= 0 && card.ID == OutOfReachCardID;
+
+    /// <summary>The Last Word (a Hubris anathema): no spell twice in a turn.</summary>
+    public bool MayCast(Spell spell) =>
+        !SpellsCastThisTurn.Contains(spell.GetType()) || !PlayerEffects.Exists(effect => effect is EchoEffectDef);
+
+    /// <summary>Gaia's Brood: Gold off a follower with this printed cost.</summary>
+    public int ExpensiveFollowerDiscount(int gold)
+    {
+        if (gold < GaiasBroodEffectDef.From) return 0;
+        foreach (PlayerEffect effect in PlayerEffects)
+            if (effect is GaiasBroodEffectDef) return GaiasBroodEffectDef.Discount;
+        return 0;
+    }
+
+    /// <summary>What a gain of an offering comes to: doubled this turn by Dionysus Major. Gold isn't an offering.</summary>
+    public int MultipliedOffering(OfferingType type, int amount)
+    {
+        if (amount <= 0 || type == OfferingType.Gold) return amount;
+        foreach (PlayerEffect effect in PlayerEffects)
+            if (effect is DionysusMajorEffectDef) return amount * 2;
+        return amount;
+    }
+
     public void DiscardCard(Card card)
     {
         Hand.Remove(card);
@@ -684,7 +774,7 @@ public class Player : ITarget
     public void FollowerDied(Follower follower)
     {
         SortedSet<TriggeredFollowerEffectInstance> triggers = new SortedSet<TriggeredFollowerEffectInstance>(follower.OnDeathEffects);
-        TriggeredFollowerEffectInstance.TriggerAll(triggers, EffectTrigger.OnDeath);
+        TriggeredFollowerEffectInstance.TriggerAllRepeated(triggers, EffectTrigger.OnDeath, OneMoreTime.Of<Persephone>(this));
         BattleRow.RemoveFollower(follower);
     }
     public void PlayCard(Card card)

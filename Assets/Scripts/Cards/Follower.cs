@@ -397,7 +397,7 @@ public class Follower : Card, ITarget
 
     public void ApplyOnEnterEffects()
     {
-        TriggeredFollowerEffectInstance.TriggerAll(OnEnterEffects, EffectTrigger.OnEnter);
+        TriggeredFollowerEffectInstance.TriggerAllRepeated(new List<TriggeredFollowerEffectInstance>(OnEnterEffects), EffectTrigger.OnEnter, OneMoreTime.Of<Eileithyia>(Owner));
     }
 
     public bool HasStaticEffect(StaticEffect effect)
@@ -464,6 +464,7 @@ public class Follower : Card, ITarget
         {
             value = Mathf.Min(0, value + StaticEffects[StaticEffect.Shield].Count);
         }
+        if (value < 0 && HasStaticEffect(StaticEffect.Protected)) value = 0;
         CurrentHealth += value;
 
         Follower sourceFollower = source as Follower;
@@ -496,9 +497,11 @@ public class Follower : Card, ITarget
         if (CurrentHealth <= 0) Die();
     }
 
-    public virtual void Die()
+    public virtual void Die(bool sacrificed = false)
     {
         if (!Alive) return;
+        // Pallas's Shield (Athena Minor): nothing destroys it but its owner's own sacrifice.
+        if (!sacrificed && HasStaticEffect(StaticEffect.Protected)) return;
 
         Alive = false;
         GameAction newAction = new FollowerDeathAction(this);
@@ -529,6 +532,7 @@ public class Follower : Card, ITarget
 
     public void ApplyOnKillEffects(ITarget target)
     {
+        if (target is Follower killed) GameState?.FireFollowerKilled(this, killed);
         List<TriggeredFollowerEffectInstance> onKillEffects = new List<TriggeredFollowerEffectInstance>(OnKillEffects);
         TriggeredFollowerEffectInstance.TriggerAll(onKillEffects, EffectTrigger.OnKill, target);
     }
@@ -606,7 +610,7 @@ public class Follower : Card, ITarget
     public void ApplyOnAttackEffects(ITarget target)
     {
         List<TriggeredFollowerEffectInstance> attackEffects = new List<TriggeredFollowerEffectInstance>(OnAttackEffects);
-        TriggeredFollowerEffectInstance.TriggerAll(attackEffects, EffectTrigger.OnAttack, target);
+        TriggeredFollowerEffectInstance.TriggerAllRepeated(attackEffects, EffectTrigger.OnAttack, OneMoreTime.OnAttack(Owner), target);
     }
     public void ApplyOnAttackedEffects(ITarget attacker)
     {
@@ -691,7 +695,9 @@ public class Follower : Card, ITarget
         Dictionary<OfferingType, int> reducedCosts = new Dictionary<OfferingType, int>();
         foreach (KeyValuePair<OfferingType, int> kvp in Costs)
         {
-            reducedCosts[kvp.Key] = Mathf.Max(0, kvp.Value - Owner.FollowerCostReductions[kvp.Key]);
+            int reduction = Owner.FollowerCostReductions[kvp.Key];
+            if (kvp.Key == OfferingType.Gold) reduction += Owner.ExpensiveFollowerDiscount(kvp.Value);
+            reducedCosts[kvp.Key] = Mathf.Max(0, kvp.Value - reduction);
         }
 
         return reducedCosts;

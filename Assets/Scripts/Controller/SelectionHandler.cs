@@ -298,7 +298,8 @@ public class SelectionHandler
         ViewSpell viewSpell = HeldCard as ViewSpell;
 
         // Check if card is being dropped over ViewDiscard
-        if (View.Instance.ViewDiscard != null && View.Instance.ViewDiscard.IsMouseOverThis() && HeldCard != null && HeldCard.Card != null)
+        if (View.Instance.ViewDiscard != null && View.Instance.ViewDiscard.IsMouseOverThis() && HeldCard != null && HeldCard.Card != null
+            && !Controller.Instance.Player1.IsOutOfReach(HeldCard.Card))
         {
             // If it's a spell, exit target mode
             if (viewSpell != null) viewSpell.EnterCardMode();

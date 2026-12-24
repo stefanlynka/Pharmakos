@@ -457,6 +457,9 @@ public static class HubrisRules
             case "Muse": return "Hera";
             case "Hecate": return "Hades"; // she lit Persephone's way out of his house
             case "OldOnes": return "Zeus";
+            case "Pan": return "Apollo"; // the contest of pipes and lyre
+            case "Artemis": return "Hera"; // she boxed her ears with her own bow at Troy
+            case "Prometheus": return "Zeus"; // the fire
             default: return "Zeus";
         }
     }

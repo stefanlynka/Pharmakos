@@ -147,6 +147,8 @@ public static class StaticEffectReminders
     {
         for (int i = 0; i < AllEffects.Length; i++)
         {
+            if (AllEffects[i] == StaticEffect.Protected && !HubrisContent.ShownInThisBuild)
+                continue; // only Hubris content grants it
             if (AllEffects[i] != StaticEffect.None)
                 yield return GetText(AllEffects[i]);
         }
@@ -185,6 +187,8 @@ public static class StaticEffectReminders
                 return "<b>Frenzy</b>\nCan attack an extra time each turn.";
             case StaticEffect.Immobile:
                 return "<b>Immobile</b>\nCannot attack.";
+            case StaticEffect.Protected:
+                return "<b>Protected</b>\nCan't be damaged or destroyed until its owner's next turn.";
             case StaticEffect.LowVision:
                 return "<b>Low Vision</b>\nCan only attack followers directly in front of it.";
             default:

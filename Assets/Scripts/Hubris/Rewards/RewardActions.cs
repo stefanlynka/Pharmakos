@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Actions and the one card the god-fight rewards need (Docs/Design/HubrisContent.md §5, §6).
+// Actions and the two cards the god-fight rewards need (Docs/Design/HubrisContent.md §5, §6).
 
 /// <summary>
 /// The Boulder (Sisyphus's anathema, T1): never in a deck blueprint; the anathema shuffles it into the deck each fight.
@@ -132,4 +132,58 @@ public class WheelTurnAnimation : AnimationAction
     }
 
     protected override void Log() => Debug.LogWarning("WheelTurnAnimation: " + follower.GetName());
+}
+
+/// <summary>What Midas's anathema (T16) leaves in your hand. Never in a deck blueprint: the fight's deck forgets it.</summary>
+public class TouchedGold : BuiltSpell
+{
+    public TouchedGold() : base("Touched by Midas", 0, "Gain 1 Gold", "PriceOfWealth") { }
+
+    public override void Play(ITarget target)
+    {
+        base.Play(target);
+        Owner.GameState.ActionHandler.AddAction(new CreateOfferingAction(Owner, OfferingType.Gold, 1, Owner.ITargetID, Owner.ITargetID));
+    }
+}
+
+/// <summary>The Golden Touch: a card in hand is replaced, in its place, by a <see cref="TouchedGold"/>. The card is gone for this fight.</summary>
+public class TurnToGoldAction : GameAction
+{
+    Card card;
+    TouchedGold gold;
+
+    public TurnToGoldAction(Card card)
+    {
+        this.card = card;
+    }
+
+    public override GameAction DeepCopy(Player newOwner)
+    {
+        TurnToGoldAction copy = (TurnToGoldAction)MemberwiseClone();
+        copy.card = newOwner.GameState.GetTargetByID<Card>(card.GetID());
+        copy.gold = null;
+        return copy;
+    }
+
+    public override void Execute(bool simulated = false, bool successful = true)
+    {
+        Player owner = card?.Owner;
+        int index = owner != null ? owner.Hand.IndexOf(card) : -1;
+        if (index >= 0)
+        {
+            gold = new TouchedGold();
+            gold.Init(owner);
+            owner.Hand[index] = gold;
+        }
+        base.Execute(simulated, index >= 0);
+    }
+
+    // The card leaves as a discard does and the gold one arrives as an added card does.
+    public override List<AnimationAction> GetAnimationActions() => new List<AnimationAction>
+    {
+        new MoveCardAnimation(this, card, card.Owner, GameZone.Hand, card.Owner, GameZone.Discard, 0.25f),
+        new MoveCardAnimation(this, gold, gold.Owner, GameZone.BattleRow, gold.Owner, GameZone.Hand, 0.25f),
+    };
+
+    public override void LogAction() => Debug.LogWarning("TurnToGoldAction: " + card.GetName());
 }

@@ -91,7 +91,7 @@ namespace Pharmakos.Events
             switch (outcome.OutcomeType)
             {
                 case EventOutcomeType.GainCard:
-                    foreach (string name in outcome.RewardInfo)
+                    foreach (string name in outcome.Rewards)
                     {
                         Card card = EventOutcomePreview.TryCreateCard(name);
                         if (card != null && shown.Count < 2)
@@ -99,7 +99,7 @@ namespace Pharmakos.Events
                     }
                     break;
                 case EventOutcomeType.GainTrinket:
-                    foreach (string name in outcome.RewardInfo)
+                    foreach (string name in outcome.Rewards)
                     {
                         Trinket trinket = EventOutcomePreview.TryCreateTrinket(name);
                         if (trinket != null && shown.Count < 2)
@@ -107,7 +107,7 @@ namespace Pharmakos.Events
                     }
                     break;
                 case EventOutcomeType.GainRituals:
-                    foreach (string name in outcome.RewardInfo)
+                    foreach (string name in outcome.Rewards)
                     {
                         Ritual ritual = EventOutcomePreview.TryCreateRitual(name);
                         if (ritual != null && shown.Count < 2)
@@ -115,7 +115,7 @@ namespace Pharmakos.Events
                     }
                     break;
                 case EventOutcomeType.GainHeartstring:
-                    int amount = Mathf.Clamp(EventOutcomePreview.HeartstringAmount(outcome.RewardInfo), 1, 2);
+                    int amount = Mathf.Clamp(EventOutcomePreview.HeartstringAmount(outcome.Rewards), 1, 2);
                     for (int i = 0; i < amount; i++)
                         AddHeartstring();
                     break;

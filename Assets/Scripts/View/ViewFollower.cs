@@ -334,11 +334,22 @@ public class ViewFollower : ViewCard
         StatDivider.SetActive(IsInDescriptiveMode || HasSummaryText());
     }
 
+    public override void UpdateText()
+    {
+        if (FollowerText == null || Card == null)
+            return;
+
+        string text = Card.GetText();
+        if (FollowerText.text != text)
+            FollowerText.text = text;
+    }
+
     public override void SetDescriptiveMode(bool value)
     {
         if (Card == null) return;
 
         ReminderTextBox.SetActive(Card.Text != string.Empty);
+        if (value) UpdateText(); // some texts change on the board (a Pithos says what it holds)
 
         base.SetDescriptiveMode(value);
         UpdateStatDividerVisibility();

@@ -138,6 +138,40 @@ public static class CueTestSetups
         },
         new Setup
         {
+            Name = "One more time",
+            Hint = "The doublers. Eosphorus: start of turn (Strix, Castalian Spring, Amalthea's Horn). Hesperus: end of turn (Hygieia). Eileithyia: On Enter, Persephone: On Death (play or lose an Acolyte).",
+            HumanRow = T(typeof(Eosphorus), typeof(Hesperus), typeof(Hygieia), typeof(Strix)),
+            HumanHand = T(typeof(Eileithyia), typeof(Persephone), typeof(AcolyteOfDemeter), typeof(AcolyteOfApollo), typeof(BloodOath)),
+            HumanTrinkets = T(typeof(CastalianSpringTrinket), typeof(AmaltheasHornTrinket)),
+            AiRow = T(typeof(Hoplite), typeof(Hoplite)),
+        },
+        new Setup
+        {
+            Name = "Ripening and hoarding",
+            Hint = "Keep the wine, the pomegranate and the prophecy in hand: they get better each turn. The Pithos fills with offerings you didn't spend. Echo copies your last spell. The Plague repeats while anything dies.",
+            HumanRow = T(typeof(Pithos), typeof(Adonis), typeof(Moros), typeof(Peltast)),
+            HumanHand = T(typeof(AgedWine), typeof(Pomegranate), typeof(SealedProphecy), typeof(Echo), typeof(ApollosPlague), typeof(PyreOfPatroclus)),
+            AiRow = T(typeof(Peltast), typeof(Peltast), typeof(Hoplite)),
+        },
+        new Setup
+        {
+            Name = "Companions",
+            Hint = "Blessings that start with a follower in your row, and Cetus against you. Talos grows with each spell you cast on him; the Stag bursts into Hounds; Phobos and Deimos cost the opponent 2 life each.",
+            HumanHand = T(typeof(Contraption), typeof(Talaria), typeof(Panic), typeof(PriceOfProfit), typeof(Toxotes)),
+            HumanTrinkets = T(typeof(TalosBlessing), typeof(PhobosAndDeimosBlessing), typeof(ActaeonsStagBlessing), typeof(TheSilverBowBlessing), typeof(CassiopeiaAnathema)),
+            AiRow = T(typeof(Hoplite)),
+        },
+        new Setup
+        {
+            Name = "Anathemas",
+            Hint = "The punishments at the start of your turn: a card out of reach, one turned to gold, a webbed follower, the falling rock, the stag hunt.",
+            HumanRow = T(typeof(Hoplite), typeof(Peltast), typeof(Hoplite), typeof(Myrmidon)),
+            HumanHand = T(typeof(Smite), typeof(Contraption), typeof(Hoplite)),
+            HumanTrinkets = T(typeof(TantalusAnathema), typeof(MidasAnathema), typeof(ArachneAnathema), typeof(PhlegyasAnathema), typeof(ActaeonAnathema)),
+            AiRow = T(typeof(Hoplite)),
+        },
+        new Setup
+        {
             Name = "The Price Of...",
             Hint = "All seven sacrifices (heartbeat, then each one's own coda). Tunic of Nessus burns a random enemy and Medea's Potion copies the sacrifice to your hand.",
             HumanRow = T(typeof(Hoplite), typeof(Peltast), typeof(Sheep), typeof(Satyr), typeof(Agamemnon), typeof(Hoplite)),

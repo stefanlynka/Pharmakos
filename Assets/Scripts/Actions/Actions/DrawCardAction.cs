@@ -28,6 +28,7 @@ public class DrawCardAction : GameAction
     public override GameAction DeepCopy(Player newOwner)
     {
         DrawCardAction copy = (DrawCardAction)MemberwiseClone();
+        copy.cardsDrawn = new List<Card>(); // its own, or a copy's draws would show up in the original's animation
         copy.Source = newOwner.GameState.GetTargetByID<ITarget>(Source.GetID());
         copy.Target = newOwner.GameState.GetTargetByID<ITarget>(Target.GetID());
 

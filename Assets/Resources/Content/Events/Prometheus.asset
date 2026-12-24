@@ -29,6 +29,8 @@ MonoBehaviour:
       OutcomeType: 1
       RewardInfo:
       - FirstFlame
+      HubrisRewardInfo:
+      - Prometheus
       HeartstringCost: 1
     ResultText: 
   - OptionText: 'Listen to his tales until morning
@@ -38,6 +40,7 @@ MonoBehaviour:
       OutcomeType: 8
       RewardInfo:
       - 2
+      HubrisRewardInfo: []
       HeartstringCost: 0
     ResultText: 
   - OptionText: 'Leave
@@ -46,6 +49,7 @@ MonoBehaviour:
     Outcome:
       OutcomeType: 0
       RewardInfo: []
+      HubrisRewardInfo: []
       HeartstringCost: 0
     ResultText: 
   Frieze: {fileID: 2800000, guid: a6cea7c5d69012344bb386e3cd7be8ae, type: 3}

@@ -6,6 +6,10 @@ public abstract class GameAction
 {
     public ActionName ActionName;
     public StaticPlayerEffect SourceEffect;
+    /// <summary>The spell this action is a direct part of, if any (False Thunder, a Hubris anathema, watches spell damage).</summary>
+    public Spell FromSpell;
+    /// <summary>False for upkeep queued as a delayed action (resets, "until your next turn"), which "one more time" must not repeat.</summary>
+    public virtual bool CanRepeat => true;
     // Play history, canon game only (ActionHandler stamps it; it stays null in AI simulations): the triggered
     // ability, trinket or ritual buff this action resolves for. Copies share it, but simulated copies never read it.
     public TriggeredEffectPlayHistory HistoryRecord;

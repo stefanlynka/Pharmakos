@@ -115,6 +115,12 @@ public static class TestChamberControls
         ("HestiaMinor", "HephaestusMajor"),
         ("MuseMinor", "HeraMajor"),
         ("HecateMinor", "HecateMajor"),
+        ("PanMinor", "PanMajor"),
+        ("ArtemisMinor", "ArtemisMajor"),
+        ("AthenaMinor", "DionysusMajor"),
+        ("HeraMinor", "HestiaMajor"),
+        ("HephaestusMinor", "MuseMajor"),
+        ("PrometheusMinor", "MuseMajor"),
     };
 
     static void StepRituals(Controller controller, int step)

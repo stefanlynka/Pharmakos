@@ -35,6 +35,11 @@ public static class StateSignature
         Add(ref hash, player.Health);
         Add(ref hash, player.CurrentHeartStrings);
         Add(ref hash, player.DoneWithPlayingCards ? 1 : 0);
+        Add(ref hash, player.OutOfReachCardID);
+        Add(ref hash, player.CardsKept);
+        Add(ref hash, player.SpellsCastThisTurn.Count);
+        foreach (System.Type spell in player.SpellsCastThisTurn)
+            Add(ref hash, spell.GetHashCode());
 
         AddOfferings(ref hash, player.Offerings);
         AddOfferings(ref hash, player.FollowerCostReductions);
@@ -60,6 +65,7 @@ public static class StateSignature
         {
             AddCardIdentity(ref hash, card);
             AddOfferings(ref hash, card.Costs);
+            Add(ref hash, card.StateKey);
         }
 
         Add(ref hash, player.Deck.Count);
@@ -88,6 +94,7 @@ public static class StateSignature
         Add(ref hash, follower.Alive ? 1 : 0);
         Add(ref hash, follower.InnateEffects.Count);
         Add(ref hash, follower.SpellsCastOnThis.Count);
+        Add(ref hash, follower.StateKey);
 
         foreach (StaticEffect effect in AllStaticEffects)
         {

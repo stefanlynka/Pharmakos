@@ -36,13 +36,13 @@ public static class EventOutcomePreview
         switch (outcome.OutcomeType)
         {
             case EventOutcomeType.GainCard:
-                visibility = PopulateCards(outcome.RewardInfo);
+                visibility = PopulateCards(outcome.Rewards);
                 break;
             case EventOutcomeType.GainTrinket:
-                visibility = PopulateTrinkets(outcome.RewardInfo);
+                visibility = PopulateTrinkets(outcome.Rewards);
                 break;
             case EventOutcomeType.GainRituals:
-                visibility = PopulateRituals(outcome.RewardInfo);
+                visibility = PopulateRituals(outcome.Rewards);
                 break;
             case EventOutcomeType.GainHeartstring:
                 PopupHandler.ShowHeartstring(PopupSlot.One);
@@ -145,13 +145,13 @@ public static class EventOutcomePreview
         switch (outcome.OutcomeType)
         {
             case EventOutcomeType.GainCard:
-                ApplyGainCards(outcome.RewardInfo);
+                ApplyGainCards(outcome.Rewards);
                 break;
             case EventOutcomeType.GainTrinket:
-                ApplyGainTrinkets(outcome.RewardInfo);
+                ApplyGainTrinkets(outcome.Rewards);
                 break;
             case EventOutcomeType.GainHeartstring:
-                ApplyGainHeartstrings(outcome.RewardInfo);
+                ApplyGainHeartstrings(outcome.Rewards);
                 break;
         }
     }
@@ -175,7 +175,7 @@ public static class EventOutcomePreview
 
     static string DescribeGain(EventOutcomeData outcome)
     {
-        var info = outcome.RewardInfo ?? new System.Collections.Generic.List<string>();
+        var info = outcome.Rewards ?? new System.Collections.Generic.List<string>();
         switch (outcome.OutcomeType)
         {
             case EventOutcomeType.GainCard:

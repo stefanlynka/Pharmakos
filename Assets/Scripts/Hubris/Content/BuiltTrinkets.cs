@@ -144,3 +144,74 @@ public class LekythosTrinketEffectDef : TrinketPlayerEffect
 
     protected override string GetDescription() => LekythosTrinket.Text;
 }
+
+// ---- Trinkets declared in HubrisRewards.cs (K4-K13) ----
+
+// The cult vessel of many cups: one use of each altar.
+public class KernosTrinketEffectDef : HubrisRewardEffect
+{
+    int turn = -1;
+    bool minor, major;
+
+    public KernosTrinketEffectDef(Player owner) : base(owner) { }
+    protected override void Subscribe() => State.RitualUsed += OnRitual;
+    protected override void Unsubscribe() => State.RitualUsed -= OnRitual;
+
+    void OnRitual(Ritual ritual)
+    {
+        if (ritual.Owner != Owner)
+            return;
+        if (turn != State.TurnIndex)
+        {
+            turn = State.TurnIndex;
+            minor = major = false;
+        }
+        bool hadBoth = minor && major;
+        if (ritual == Owner.MinorRitual) minor = true;
+        if (ritual == Owner.MajorRitual) major = true;
+        if (minor && major && !hadBoth)
+            Gain(OfferingType.Gold, 2);
+    }
+
+    protected override string GetDescription() => new KernosTrinket().Description;
+}
+
+// Delphi's spring.
+public class CastalianSpringTrinketEffectDef : HubrisRewardEffect
+{
+    public CastalianSpringTrinketEffectDef(Player owner) : base(owner) { }
+    protected override bool HasStartOfTurn => true;
+
+    public override void StartOfTurn(bool simulated) => Queue(new ChangePlayerHealthAction(Owner, Owner, 3));
+
+    protected override string GetDescription() => new CastalianSpringTrinket().Description;
+}
+
+// The horn of plenty.
+public class AmaltheasHornTrinketEffectDef : HubrisRewardEffect
+{
+    public AmaltheasHornTrinketEffectDef(Player owner) : base(owner) { }
+    protected override bool HasStartOfTurn => true;
+
+    public override void StartOfTurn(bool simulated) => Summon(new Peltast());
+
+    protected override string GetDescription() => new AmaltheasHornTrinket().Description;
+}
+
+// The smoke of a sacrifice.
+public class KnisaTrinketEffectDef : HubrisRewardEffect
+{
+    PerTurnCap cap;
+
+    public KnisaTrinketEffectDef(Player owner) : base(owner) { }
+    protected override void Subscribe() => State.RitualUsed += OnRitual;
+    protected override void Unsubscribe() => State.RitualUsed -= OnRitual;
+
+    void OnRitual(Ritual ritual)
+    {
+        if (ritual.Owner == Owner && cap.TryUse(State))
+            Queue(new DealDamageAction(Owner, RandomEnemy(), 1));
+    }
+
+    protected override string GetDescription() => new KnisaTrinket().Description;
+}

@@ -71,6 +71,9 @@ public class DealDamageAction : GameAction
                 PlayHistoryHandler.For(player.GameState)?.RecordDamage(this, player, damageDealt);
         }
 
+        if (FromSpell != null && damageDealt > 0)
+            FromSpell.GameState?.FireSpellDealtDamage(FromSpell, Target);
+
         base.Execute(simulated);
     }
 

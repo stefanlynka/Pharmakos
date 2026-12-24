@@ -1,13 +1,13 @@
 // The god fight's rewards and the new trinkets from the Hubris design pass (Docs/Design/HubrisContent.md): favours
 // (§4, F1-F4), blessings (§5, B1-B46; §17, B47-B48), anathemas (§6, T1-T17) and trinkets (§10, K1-K7; §17, K10-K12).
-// Built (HubrisTrinket<T>, effects in Hubris/Rewards/RewardEffects.cs): the four favours, the starter gods' blessings
-// (B1-B3, B13-B15, B18-B20, B24-B26, B35-B37) and six anathemas (T1, T3, T4, T8-T10). The rest are drafts: text and
-// borrowed icons only, no effect yet (see DraftContent.cs). Each blessing borrows one icon per god, and every anathema the
-// Tunic of Nessus, so the groups read at a glance in the Library.
+// All built: HubrisTrinket<T> (trinkets: BuiltTrinket<T>), effects in Hubris/Rewards/RewardEffects.cs. Each has its own icon
+// (Images/Icons/Trinkets/<class name>); the DraftIcons one is the fallback.
 
 static class DraftIcons
 {
     const string Trinkets = "Images/Icons/Trinkets/";
+    /// <summary>Folder of the pieces' own icons, named after the class without "Trinket" (HubrisTrinket.OwnIcon).</summary>
+    public const string OwnTrinket = Trinkets;
     const string Rituals = "Images/Icons/Rituals/";
     const string Offerings = "Images/Icons/Offerings/Simple/";
 
@@ -72,12 +72,6 @@ public class BloodFavour : HubrisTrinket<BloodFavourEffectDef>
 
 // ---- Blessings (B1-B46): pick one of up to three from the fed god's pool ----
 
-public abstract class DraftBlessing : DraftTrinket
-{
-    protected DraftBlessing(string id, string god, string name, string text, string icon)
-        : base(DraftTrinketKind.Blessing, id, god, name, text, icon) { }
-}
-
 public class KeraunosBlessing : HubrisTrinket<KeraunosEffectDef>
 {
     public KeraunosBlessing() : base(DraftTrinketKind.Blessing, "B01", "Zeus", "Keraunos",
@@ -97,58 +91,58 @@ public class TheFourWindsBlessing : HubrisTrinket<TheFourWindsEffectDef>
         "The first time each turn you've made all four offerings, gain 1 of each", DraftIcons.Zeus) { }
 }
 
-public class QueenOfHeavenBlessing : DraftBlessing
+public class QueenOfHeavenBlessing : HubrisTrinket<QueenOfHeavenEffectDef>
 {
-    public QueenOfHeavenBlessing() : base("B04", "Hera", "Queen of Heaven",
+    public QueenOfHeavenBlessing() : base(DraftTrinketKind.Blessing, "B04", "Hera", "Queen of Heaven",
         "Your Hera ritual starts every fight already cast", DraftIcons.Hera) { }
 }
 
-public class TheMilkyWayBlessing : DraftBlessing
+public class TheMilkyWayBlessing : HubrisTrinket<TheMilkyWayEffectDef>
 {
-    public TheMilkyWayBlessing() : base("B05", "Hera", "The Milky Way",
+    public TheMilkyWayBlessing() : base(DraftTrinketKind.Blessing, "B05", "Hera", "The Milky Way",
         "When you gain life, you gain it again (the second time doesn't repeat)", DraftIcons.Hera) { }
 }
 
-public class ArgussEyesBlessing : DraftBlessing
+public class ArgussEyesBlessing : HubrisTrinket<ArgussEyesEffectDef>
 {
-    public ArgussEyesBlessing() : base("B06", "Hera", "Argus's Eyes",
+    public ArgussEyesBlessing() : base(DraftTrinketKind.Blessing, "B06", "Hera", "Argus's Eyes",
         "Whenever your life changes on your turn, gain 1 Scroll", DraftIcons.Hera) { }
 }
 
-public class TheOwlsEyesBlessing : DraftBlessing
+public class TheOwlsEyesBlessing : HubrisTrinket<TheOwlsEyesEffectDef>
 {
-    public TheOwlsEyesBlessing() : base("B07", "Athena", "The Owl's Eyes",
+    public TheOwlsEyesBlessing() : base(DraftTrinketKind.Blessing, "B07", "Athena", "The Owl's Eyes",
         "Spells that cost 0 Gold make one more Scroll", DraftIcons.Athena) { }
 }
 
-public class TheOliveBranchBlessing : DraftBlessing
+public class TheOliveBranchBlessing : HubrisTrinket<TheOliveBranchEffectDef>
 {
-    public TheOliveBranchBlessing() : base("B08", "Athena", "The Olive Branch",
+    public TheOliveBranchBlessing() : base(DraftTrinketKind.Blessing, "B08", "Athena", "The Olive Branch",
         "The first spell you cast each turn: add a copy of it to your hand that costs 0 Gold", DraftIcons.Athena) { }
 }
 
-public class PallassCounselBlessing : DraftBlessing
+public class PallassCounselBlessing : HubrisTrinket<PallassCounselEffectDef>
 {
-    public PallassCounselBlessing() : base("B09", "Athena", "Pallas's Counsel",
+    public PallassCounselBlessing() : base(DraftTrinketKind.Blessing, "B09", "Athena", "Pallas's Counsel",
         "Your Athena ritual starts every fight already cast", DraftIcons.Athena) { }
 }
 
-public class PhobosAndDeimosBlessing : DraftBlessing
+public class PhobosAndDeimosBlessing : HubrisTrinket<PhobosAndDeimosEffectDef>
 {
-    public PhobosAndDeimosBlessing() : base("B10", "Ares", "Phobos and Deimos",
+    public PhobosAndDeimosBlessing() : base(DraftTrinketKind.Blessing, "B10", "Ares", "Phobos and Deimos",
         "Each fight starts with Phobos and Deimos, Fear and Terror, in your row (2/1, Sprint, On Death: your opponent loses 2 life)",
         DraftIcons.Ares) { }
 }
 
-public class SpoilsOfWarBlessing : DraftBlessing
+public class SpoilsOfWarBlessing : HubrisTrinket<SpoilsOfWarEffectDef>
 {
-    public SpoilsOfWarBlessing() : base("B11", "Ares", "Spoils of War",
+    public SpoilsOfWarBlessing() : base(DraftTrinketKind.Blessing, "B11", "Ares", "Spoils of War",
         "The first time each turn one of your Followers kills an enemy Follower, gain 1 Gold", DraftIcons.Ares) { }
 }
 
-public class TheWarCryBlessing : DraftBlessing
+public class TheWarCryBlessing : HubrisTrinket<TheWarCryEffectDef>
 {
-    public TheWarCryBlessing() : base("B12", "Ares", "The War-Cry",
+    public TheWarCryBlessing() : base(DraftTrinketKind.Blessing, "B12", "Ares", "The War-Cry",
         "Your Ares rituals start every fight already cast", DraftIcons.Ares) { }
 }
 
@@ -170,15 +164,15 @@ public class TheGoldenAppleBlessing : HubrisTrinket<TheGoldenAppleEffectDef>
         "At the start of your turn, the enemy Follower with the highest Attack attacks its neighbour", DraftIcons.Aphrodite) { }
 }
 
-public class LaurelOfDelphiBlessing : DraftBlessing
+public class LaurelOfDelphiBlessing : HubrisTrinket<LaurelOfDelphiEffectDef>
 {
-    public LaurelOfDelphiBlessing() : base("B16", "Apollo", "Laurel of Delphi",
+    public LaurelOfDelphiBlessing() : base(DraftTrinketKind.Blessing, "B16", "Apollo", "Laurel of Delphi",
         "Your \"next turn\" effects happen one more time", DraftIcons.Apollo) { }
 }
 
-public class ThePythiasTripodBlessing : DraftBlessing
+public class ThePythiasTripodBlessing : HubrisTrinket<ThePythiasTripodEffectDef>
 {
-    public ThePythiasTripodBlessing() : base("B17", "Apollo", "The Pythia's Tripod",
+    public ThePythiasTripodBlessing() : base(DraftTrinketKind.Blessing, "B17", "Apollo", "The Pythia's Tripod",
         "At the start of your turn, gain 1 Scroll for each card you kept in hand (up to 5)", DraftIcons.Apollo) { }
 }
 
@@ -200,21 +194,21 @@ public class HeraldOfTheGodsBlessing : HubrisTrinket<HeraldOfTheGodsEffectDef>
         "When you use a Hermes ritual, add a Herald to your hand (5 times a turn)", DraftIcons.Hermes) { }
 }
 
-public class EleusinianMysteriesBlessing : DraftBlessing
+public class EleusinianMysteriesBlessing : HubrisTrinket<EleusinianMysteriesEffectDef>
 {
-    public EleusinianMysteriesBlessing() : base("B21", "Demeter", "Eleusinian Mysteries",
+    public EleusinianMysteriesBlessing() : base(DraftTrinketKind.Blessing, "B21", "Demeter", "Eleusinian Mysteries",
         "When one of your Followers dies on your turn, gain 1 Crop", DraftIcons.Demeter) { }
 }
 
-public class TriptolemussChariotBlessing : DraftBlessing
+public class TriptolemussChariotBlessing : HubrisTrinket<TriptolemussChariotEffectDef>
 {
-    public TriptolemussChariotBlessing() : base("B22", "Demeter", "Triptolemus's Chariot",
+    public TriptolemussChariotBlessing() : base(DraftTrinketKind.Blessing, "B22", "Demeter", "Triptolemus's Chariot",
         "The first Follower you play each turn is summoned twice (the copy is 1/1)", DraftIcons.Demeter) { }
 }
 
-public class TheTwoGoddessesBlessing : DraftBlessing
+public class TheTwoGoddessesBlessing : HubrisTrinket<TheTwoGoddessesEffectDef>
 {
-    public TheTwoGoddessesBlessing() : base("B23", "Demeter", "The Two Goddesses",
+    public TheTwoGoddessesBlessing() : base(DraftTrinketKind.Blessing, "B23", "Demeter", "The Two Goddesses",
         "Your Demeter ritual starts every fight already cast", DraftIcons.Demeter) { }
 }
 
@@ -236,52 +230,52 @@ public class LordOfTheDeadBlessing : HubrisTrinket<LordOfTheDeadEffectDef>
         "Your Hades ritual starts every fight already cast", DraftIcons.Hades) { }
 }
 
-public class TheAnvilBlessing : DraftBlessing
+public class TheAnvilBlessing : HubrisTrinket<TheAnvilEffectDef>
 {
-    public TheAnvilBlessing() : base("B27", "Hephaestus", "The Anvil",
+    public TheAnvilBlessing() : base(DraftTrinketKind.Blessing, "B27", "Hephaestus", "The Anvil",
         "Spells you cast on your own Followers make one more Scroll", DraftIcons.Hephaestus) { }
 }
 
-public class TalosBlessing : DraftBlessing
+public class TalosBlessing : HubrisTrinket<TalosEffectDef>
 {
-    public TalosBlessing() : base("B28", "Hephaestus", "Talos",
+    public TalosBlessing() : base(DraftTrinketKind.Blessing, "B28", "Hephaestus", "Talos",
         "Each fight starts with Talos in your row (2/6 Object, Taunt). When you cast a spell on Talos, it gains +2 Attack",
         DraftIcons.Hephaestus) { }
 }
 
-public class TheForgeFireBlessing : DraftBlessing
+public class TheForgeFireBlessing : HubrisTrinket<TheForgeFireEffectDef>
 {
-    public TheForgeFireBlessing() : base("B29", "Hephaestus", "The Forge Fire",
+    public TheForgeFireBlessing() : base(DraftTrinketKind.Blessing, "B29", "Hephaestus", "The Forge Fire",
         "Your Hephaestus ritual starts every fight already cast", DraftIcons.Hephaestus) { }
 }
 
-public class TheTridentBlessing : DraftBlessing
+public class TheTridentBlessing : HubrisTrinket<TheTridentEffectDef>
 {
-    public TheTridentBlessing() : base("B30", "Poseidon", "The Trident",
+    public TheTridentBlessing() : base(DraftTrinketKind.Blessing, "B30", "Poseidon", "The Trident",
         "Whenever a Follower dies on your turn, your opponent loses 1 life", DraftIcons.Poseidon) { }
 }
 
-public class LowTideBlessing : DraftBlessing
+public class LowTideBlessing : HubrisTrinket<LowTideEffectDef>
 {
-    public LowTideBlessing() : base("B31", "Poseidon", "Low Tide",
+    public LowTideBlessing() : base(DraftTrinketKind.Blessing, "B31", "Poseidon", "Low Tide",
         "At the start of your turn, the Follower with the lowest Attack on each side is drowned", DraftIcons.Poseidon) { }
 }
 
-public class EarthShakerBlessing : DraftBlessing
+public class EarthShakerBlessing : HubrisTrinket<EarthShakerEffectDef>
 {
-    public EarthShakerBlessing() : base("B32", "Poseidon", "Earth-Shaker",
+    public EarthShakerBlessing() : base(DraftTrinketKind.Blessing, "B32", "Poseidon", "Earth-Shaker",
         "Your Poseidon ritual starts every fight already cast", DraftIcons.Poseidon) { }
 }
 
-public class TheEndlessKraterBlessing : DraftBlessing
+public class TheEndlessKraterBlessing : HubrisTrinket<TheEndlessKraterEffectDef>
 {
-    public TheEndlessKraterBlessing() : base("B33", "Dionysus", "The Endless Krater",
+    public TheEndlessKraterBlessing() : base(DraftTrinketKind.Blessing, "B33", "Dionysus", "The Endless Krater",
         "When you sacrifice a Follower, gain 2 Crop", DraftIcons.Dionysus) { }
 }
 
-public class ThyrsusBlessing : DraftBlessing
+public class ThyrsusBlessing : HubrisTrinket<ThyrsusEffectDef>
 {
-    public ThyrsusBlessing() : base("B34", "Dionysus", "Thyrsus",
+    public ThyrsusBlessing() : base(DraftTrinketKind.Blessing, "B34", "Dionysus", "Thyrsus",
         "When you sacrifice a Follower, summon a Satyr (5 times a turn)", DraftIcons.Dionysus) { }
 }
 
@@ -304,46 +298,46 @@ public class HearthWarmthBlessing : HubrisTrinket<HearthWarmthEffectDef>
         "When you use a ritual on a friendly Follower, give its neighbours +1/+1 (5 times a turn)", DraftIcons.Hestia) { }
 }
 
-public class CalliopesStylusBlessing : DraftBlessing
+public class CalliopesStylusBlessing : HubrisTrinket<CalliopesStylusEffectDef>
 {
-    public CalliopesStylusBlessing() : base("B38", "the Muse", "Calliope's Stylus",
+    public CalliopesStylusBlessing() : base(DraftTrinketKind.Blessing, "B38", "the Muse", "Calliope's Stylus",
         "When you cast your third spell each turn, draw 3 cards", DraftIcons.Muse) { }
 }
 
-public class MnemosyneBlessing : DraftBlessing
+public class MnemosyneBlessing : HubrisTrinket<MnemosyneEffectDef>
 {
-    public MnemosyneBlessing() : base("B39", "the Muse", "Mnemosyne",
+    public MnemosyneBlessing() : base(DraftTrinketKind.Blessing, "B39", "the Muse", "Mnemosyne",
         "Your hand refills to one more card", DraftIcons.Muse) { }
 }
 
-public class GaiasBroodBlessing : DraftBlessing
+public class GaiasBroodBlessing : HubrisTrinket<GaiasBroodEffectDef>
 {
-    public GaiasBroodBlessing() : base("B40", "the Old Ones", "Gaia's Brood",
+    public GaiasBroodBlessing() : base(DraftTrinketKind.Blessing, "B40", "the Old Ones", "Gaia's Brood",
         "Your Followers that cost 5 or more Gold cost 2 less", DraftIcons.OldOnes) { }
 }
 
-public class TitanBloodBlessing : DraftBlessing
+public class TitanBloodBlessing : HubrisTrinket<TitanBloodEffectDef>
 {
-    public TitanBloodBlessing() : base("B41", "the Old Ones", "Titan Blood",
+    public TitanBloodBlessing() : base(DraftTrinketKind.Blessing, "B41", "the Old Ones", "Titan Blood",
         "Monsters you play have +1/+1 and Sprint", DraftIcons.OldOnes) { }
 }
 
-public class TheSilverBowBlessing : DraftBlessing
+public class TheSilverBowBlessing : HubrisTrinket<TheSilverBowEffectDef>
 {
-    public TheSilverBowBlessing() : base("B42", "Artemis", "The Silver Bow",
+    public TheSilverBowBlessing() : base(DraftTrinketKind.Blessing, "B42", "Artemis", "The Silver Bow",
         "Your Archers have +1 Attack", DraftIcons.Artemis) { }
 }
 
-public class ActaeonsStagBlessing : DraftBlessing
+public class ActaeonsStagBlessing : HubrisTrinket<ActaeonsStagEffectDef>
 {
-    public ActaeonsStagBlessing() : base("B43", "Artemis", "Actaeon's Stag",
+    public ActaeonsStagBlessing() : base(DraftTrinketKind.Blessing, "B43", "Artemis", "Actaeon's Stag",
         "Each fight starts with Actaeon's Stag in your row (0/4 Beast, On Death: summon three 1/1 Hounds with Sprint)",
         DraftIcons.Artemis) { }
 }
 
-public class FennelStalkBlessing : DraftBlessing
+public class FennelStalkBlessing : HubrisTrinket<FennelStalkEffectDef>
 {
-    public FennelStalkBlessing() : base("B44", "Prometheus", "Fennel Stalk",
+    public FennelStalkBlessing() : base(DraftTrinketKind.Blessing, "B44", "Prometheus", "Fennel Stalk",
         "When you gain life on your turn, deal 1 damage to a random enemy", DraftIcons.Prometheus) { }
 }
 
@@ -361,22 +355,16 @@ public class KeysOfHadesBlessing : HubrisTrinket<KeysOfHadesEffectDef>
 
 // ---- Anathemas (T1-T17): the punishments of Tartarus. The god names two; you choose one ----
 
-public abstract class DraftAnathema : DraftTrinket
-{
-    protected DraftAnathema(string id, string sinner, string name, string text)
-        : base(DraftTrinketKind.Anathema, id, sinner, name, text, DraftIcons.Anathema) { }
-}
-
 public class SisyphusAnathema : HubrisTrinket<SisyphusEffectDef>
 {
     public SisyphusAnathema() : base(DraftTrinketKind.Anathema, "T01", "Sisyphus", "The Boulder",
         "The Boulder joins your deck: a 2 Gold spell that puts itself back on top of your deck, even when discarded", DraftIcons.Anathema) { }
 }
 
-public class TantalusAnathema : DraftAnathema
+public class TantalusAnathema : HubrisTrinket<TantalusEffectDef>
 {
-    public TantalusAnathema() : base("T02", "Tantalus", "Out of Reach",
-        "At the start of your turn, your most or least expensive card in hand (at random) can't be played or discarded this turn") { }
+    public TantalusAnathema() : base(DraftTrinketKind.Anathema, "T02", "Tantalus", "Out of Reach",
+        "At the start of your turn, your most or least expensive card in hand (at random) can't be played or discarded this turn", DraftIcons.Anathema) { }
 }
 
 public class IxionAnathema : HubrisTrinket<IxionEffectDef>
@@ -390,16 +378,16 @@ public class TityosAnathema : HubrisTrinket<TityosEffectDef>
     public TityosAnathema() : base(DraftTrinketKind.Anathema, "T04", "Tityos", "The Vultures", "At the start of your turn, lose 2 life", DraftIcons.Anathema) { }
 }
 
-public class SalmoneusAnathema : DraftAnathema
+public class SalmoneusAnathema : HubrisTrinket<SalmoneusEffectDef>
 {
-    public SalmoneusAnathema() : base("T06", "Salmoneus", "False Thunder",
-        "When you damage your opponent or their Followers with a spell, you take 1 damage") { }
+    public SalmoneusAnathema() : base(DraftTrinketKind.Anathema, "T06", "Salmoneus", "False Thunder",
+        "When you damage your opponent or their Followers with a spell, you take 1 damage", DraftIcons.Anathema) { }
 }
 
-public class PhlegyasAnathema : DraftAnathema
+public class PhlegyasAnathema : HubrisTrinket<PhlegyasEffectDef>
 {
-    public PhlegyasAnathema() : base("T07", "Phlegyas", "The Hanging Rock",
-        "At the start of your turn, the Follower in the middle of your row takes 2 damage") { }
+    public PhlegyasAnathema() : base(DraftTrinketKind.Anathema, "T07", "Phlegyas", "The Hanging Rock",
+        "At the start of your turn, the Follower in the middle of your row takes 2 damage", DraftIcons.Anathema) { }
 }
 
 public class OcnusAnathema : HubrisTrinket<OcnusEffectDef>
@@ -420,92 +408,86 @@ public class CronusAnathema : HubrisTrinket<CronusEffectDef>
 
 // T11-T17: one per god, for when the rivals return.
 
-public class ArachneAnathema : DraftAnathema
+public class ArachneAnathema : HubrisTrinket<ArachneEffectDef>
 {
-    public ArachneAnathema() : base("T11", "Arachne", "The Web",
-        "At the start of your turn, a random Follower of yours is webbed: it can't attack this turn") { }
+    public ArachneAnathema() : base(DraftTrinketKind.Anathema, "T11", "Arachne", "The Web",
+        "At the start of your turn, a random Follower of yours is webbed: it can't attack this turn", DraftIcons.Anathema) { }
 }
 
-public class NiobeAnathema : DraftAnathema
+public class NiobeAnathema : HubrisTrinket<NiobeEffectDef>
 {
-    public NiobeAnathema() : base("T12", "Niobe", "The Arrows",
-        "At the end of your turn, if you have 5 or more Followers, your strongest is shot (sacrificed)") { }
+    public NiobeAnathema() : base(DraftTrinketKind.Anathema, "T12", "Niobe", "The Arrows",
+        "At the end of your turn, if you have 5 or more Followers, your strongest is shot (sacrificed)", DraftIcons.Anathema) { }
 }
 
-public class ErysichthonAnathema : DraftAnathema
+public class ErysichthonAnathema : HubrisTrinket<ErysichthonEffectDef>
 {
-    public ErysichthonAnathema() : base("T13", "Erysichthon", "Endless Hunger",
-        "At the end of your turn, if you summoned no Follower this turn, lose 4 life") { }
+    public ErysichthonAnathema() : base(DraftTrinketKind.Anathema, "T13", "Erysichthon", "Endless Hunger",
+        "At the end of your turn, if you summoned no Follower this turn, lose 4 life", DraftIcons.Anathema) { }
 }
 
-public class CassiopeiaAnathema : DraftAnathema
+public class CassiopeiaAnathema : HubrisTrinket<CassiopeiaEffectDef>
 {
-    public CassiopeiaAnathema() : base("T14", "Cassiopeia", "Cetus",
-        "Every fight starts with Cetus, a 3/5 sea monster, on the enemy's side") { }
+    public CassiopeiaAnathema() : base(DraftTrinketKind.Anathema, "T14", "Cassiopeia", "Cetus",
+        "Every fight starts with Cetus, a 3/5 sea monster, on the enemy's side", DraftIcons.Anathema) { }
 }
 
-public class EchoAnathema : DraftAnathema
+public class EchoAnathema : HubrisTrinket<EchoEffectDef>
 {
-    public EchoAnathema() : base("T15", "Echo", "The Last Word", "You can't cast the same spell twice in a turn") { }
+    public EchoAnathema() : base(DraftTrinketKind.Anathema, "T15", "Echo", "The Last Word", "You can't cast the same spell twice in a turn", DraftIcons.Anathema) { }
 }
 
-public class MidasAnathema : DraftAnathema
+public class MidasAnathema : HubrisTrinket<MidasEffectDef>
 {
-    public MidasAnathema() : base("T16", "Midas", "The Golden Touch",
-        "At the start of your turn, a random card in your hand turns to gold: it becomes \"0 Gold: gain 1 Gold\"") { }
+    public MidasAnathema() : base(DraftTrinketKind.Anathema, "T16", "Midas", "The Golden Touch",
+        "At the start of your turn, a random card in your hand turns to gold: it becomes \"0 Gold: gain 1 Gold\"", DraftIcons.Anathema) { }
 }
 
-public class ActaeonAnathema : DraftAnathema
+public class ActaeonAnathema : HubrisTrinket<ActaeonEffectDef>
 {
-    public ActaeonAnathema() : base("T17", "Actaeon", "The Stag",
-        "At the start of your turn, a random Follower of yours becomes a stag: your other Followers attack it if it's in front of them") { }
+    public ActaeonAnathema() : base(DraftTrinketKind.Anathema, "T17", "Actaeon", "The Stag",
+        "At the start of your turn, a random Follower of yours becomes a stag: the Followers beside it attack it", DraftIcons.Anathema) { }
 }
 
 // ---- New trinkets (K1-K7; all passive) ----
 
-public abstract class DraftNewTrinket : DraftTrinket
-{
-    protected DraftNewTrinket(string id, string name, string text, string icon)
-        : base(DraftTrinketKind.Trinket, id, null, name, text, icon) { }
-}
-
 // A vessel with many cups.
-public class KernosTrinket : DraftNewTrinket
+public class KernosTrinket : BuiltTrinket<KernosTrinketEffectDef>
 {
-    public KernosTrinket() : base("K5", "Kernos", "The first time each turn you use both your altars, gain 2 Gold",
-        DraftIcons.Kernos) { }
+    public KernosTrinket() : base("Kernos", "The first time each turn you use both your altars, gain 2 Gold",
+        DraftIcons.Kernos) { RepeatTrinket = false; }
 }
 
-public class CastalianSpringTrinket : DraftNewTrinket
+public class CastalianSpringTrinket : BuiltTrinket<CastalianSpringTrinketEffectDef>
 {
-    public CastalianSpringTrinket() : base("K7", "Castalian Spring", "At the start of your turn, gain 3 life", DraftIcons.Spring) { }
+    public CastalianSpringTrinket() : base("Castalian Spring", "At the start of your turn, gain 3 life", DraftIcons.Spring) { RepeatTrinket = false; }
 }
 
 // ---- Third pass (§17): Pan's blessings (B47-B48) and three trinkets (K10-K12) ----
 
-public class PanicInTheRanksBlessing : DraftBlessing
+public class PanicInTheRanksBlessing : HubrisTrinket<PanicInTheRanksEffectDef>
 {
-    public PanicInTheRanksBlessing() : base("B47", "Pan", "Panic in the Ranks",
+    public PanicInTheRanksBlessing() : base(DraftTrinketKind.Blessing, "B47", "Pan", "Panic in the Ranks",
         "Your Pan ritual starts every fight already cast", DraftIcons.Pan) { }
 }
 
-public class EchoOfThePipesBlessing : DraftBlessing
+public class EchoOfThePipesBlessing : HubrisTrinket<EchoOfThePipesEffectDef>
 {
-    public EchoOfThePipesBlessing() : base("B48", "Pan", "Echo of the Pipes",
+    public EchoOfThePipesBlessing() : base(DraftTrinketKind.Blessing, "B48", "Pan", "Echo of the Pipes",
         "Your On Attack effects happen one more time", DraftIcons.Pan) { }
 }
 
 // K10 Lekythos is built: Content/BuiltTrinkets.cs.
 
 // The cornucopia.
-public class AmaltheasHornTrinket : DraftNewTrinket
+public class AmaltheasHornTrinket : BuiltTrinket<AmaltheasHornTrinketEffectDef>
 {
-    public AmaltheasHornTrinket() : base("K11", "Amalthea's Horn", "At the start of your turn, summon a 1/1 Peltast",
-        DraftIcons.Horn) { }
+    public AmaltheasHornTrinket() : base("Amalthea's Horn", "At the start of your turn, summon a 1/1 Peltast",
+        DraftIcons.Horn) { RepeatTrinket = false; }
 }
 
 // The savour of the burnt offering, the gods' share.
-public class KnisaTrinket : DraftNewTrinket
+public class KnisaTrinket : BuiltTrinket<KnisaTrinketEffectDef>
 {
-    public KnisaTrinket() : base("K12", "Knisa", "When you use a ritual, deal 1 damage to a random enemy (5 times a turn)", DraftIcons.Knisa) { }
+    public KnisaTrinket() : base("Knisa", "When you use a ritual, deal 1 damage to a random enemy (5 times a turn)", DraftIcons.Knisa) { RepeatTrinket = false; }
 }

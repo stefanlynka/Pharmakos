@@ -65,6 +65,16 @@ public static class SpellCues
             { nameof(Ichor), Painted("CastBless", "Gold", PaintMotion.Embers) },
             { nameof(BloodDebt), Painted("CastDraught", "Blood", PaintMotion.Spiral, PaintedCastLanding.Card) },
 
+            // The rest of the Hubris spells: borrowed sounds
+            { nameof(SibyllineLeaves), Painted("CastHerald", "Sea", PaintMotion.Fan, PaintedCastLanding.Card) },
+            { nameof(Echo), Painted("CastMirror", "Sea", PaintMotion.Spiral, PaintedCastLanding.Card) },
+            { nameof(ApollosPlague), Painted("CastHaunt", "Ink", PaintMotion.Ash, PaintedCastLanding.Row) },
+            { nameof(PyreOfPatroclus), Painted("CastRites", "Fire", PaintMotion.Embers, PaintedCastLanding.Row) },
+            { nameof(AgedWine), Painted("CastDraught", "Blood", PaintMotion.Spiral, PaintedCastLanding.Card) },
+            { nameof(Pomegranate), Painted("CastHarvest", "Blood", PaintMotion.Petals, PaintedCastLanding.Row) },
+            { nameof(SealedProphecy), Painted("CastScry", "Gold", PaintMotion.Rays, PaintedCastLanding.Card) },
+            { nameof(TouchedGold), Painted("CastBless", "Gold", PaintMotion.Rays, PaintedCastLanding.Card) },
+
             // The Price Of... sacrifices: a heartbeat under every one, a different coda each
             { nameof(PriceOfProfit), Price("CastPriceProfit") },
             { nameof(PriceOfKnowledge), Price("CastPriceKnowledge") },

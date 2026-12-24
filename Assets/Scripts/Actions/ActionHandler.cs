@@ -20,6 +20,9 @@ public class ActionHandler
     private readonly Stack<TriggerCue> cueScopes = new Stack<TriggerCue>();
     private readonly List<TriggerCue> waitingCues = new List<TriggerCue>();
 
+    /// <summary>The spell whose Play override is running (Spell.Play): actions it adds directly are its own (GameAction.FromSpell).</summary>
+    public Spell CastingSpell;
+
     public ActionHandler(bool simulated = false)
     {
         Simulated = simulated;
@@ -38,6 +41,9 @@ public class ActionHandler
 
         if (!Simulated && newAction.Cue == null && cueScopes.Count > 0)
             cueScopes.Peek().AddAction(newAction);
+
+        if (CastingSpell != null && executingAction == null && newAction.SourceEffect == null)
+            newAction.FromSpell = CastingSpell;
 
         if (frontOfQueue)
         {

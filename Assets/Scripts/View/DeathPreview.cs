@@ -41,6 +41,7 @@ public class DeathPreview
             {
                 foreach (Follower follower in doomed)
                 {
+                    if (follower.HasStaticEffect(StaticEffect.Protected)) continue;
                     if (View.Instance.TryGetViewFollower(follower, out ViewFollower viewFollower)
                         && viewFollower != null && viewFollower.SkullRenderer != null)
                         current.Add(viewFollower);

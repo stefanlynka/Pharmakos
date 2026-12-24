@@ -57,10 +57,15 @@ public abstract class Card : ICloneable, ITarget
         return Text;
     }
 
+    /// <summary>Anything on this card that changes what it will do next (how ripe it is, what it holds, uses left this turn), for the AI's StateSignature.</summary>
+    public virtual int StateKey => 0;
+
     public virtual bool CanPlay()
     {
         if (Owner == null) return false;
         if (!Owner.IsMyTurn) return false;
+        if (Owner.IsOutOfReach(this)) return false;
+        if (this is Spell cast && !Owner.MayCast(cast)) return false;
         if (this is Spell spell && !spell.HasPlayableTargets()) return false;
         bool isFollower = this is Follower;
 

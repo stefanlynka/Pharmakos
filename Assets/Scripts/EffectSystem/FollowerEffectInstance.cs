@@ -138,6 +138,9 @@ public class TriggeredFollowerEffectInstance: FollowerEffectInstance
             case EffectTrigger.OnOwnerDiscards:
                 AffectedFollower.Owner.GameState.CardDiscarded += OnCardDiscarded;
                 break;
+            case EffectTrigger.OnOpponentLosesLife:
+                AffectedFollower.Owner.GameState.PlayerHealthChanged += OnOpponentHealthChanged;
+                break;
         }
     }
 
@@ -188,6 +191,9 @@ public class TriggeredFollowerEffectInstance: FollowerEffectInstance
             case EffectTrigger.OnOwnerDiscards:
                 AffectedFollower.Owner.GameState.CardDiscarded -= OnCardDiscarded;
                 break;
+            case EffectTrigger.OnOpponentLosesLife:
+                AffectedFollower.Owner.GameState.PlayerHealthChanged -= OnOpponentHealthChanged;
+                break;
         }
     }
 
@@ -212,6 +218,11 @@ public class TriggeredFollowerEffectInstance: FollowerEffectInstance
     private void OnPlayerHealthChanged(Player player, ITarget source, int change)
     {
         if (change < 0 && player == AffectedFollower.Owner && player.IsMyTurn) TriggerFromEvent(player);
+    }
+
+    private void OnOpponentHealthChanged(Player player, ITarget source, int change)
+    {
+        if (change < 0 && player != AffectedFollower.Owner && AffectedFollower.Owner.IsMyTurn) TriggerFromEvent(player);
     }
 
     private void OnCardDiscarded(Player player, Card card)
@@ -247,6 +258,22 @@ public class TriggeredFollowerEffectInstance: FollowerEffectInstance
             return default;
 
         return handler.BeginTrigger(source, trigger, viaAlly: source != AffectedFollower, effectDefName: EffectDef?.GetType().Name);
+    }
+
+    /// <summary>
+    /// <see cref="TriggerAll"/>, then again <paramref name="extraTimes"/> times ("happen one more time": Eileithyia,
+    /// Persephone, Echo of the Pipes). Bookkeeping triggers (stat auras) aren't repeated.
+    /// </summary>
+    public static void TriggerAllRepeated(IEnumerable<TriggeredFollowerEffectInstance> effects, EffectTrigger trigger, int extraTimes, ITarget target = null)
+    {
+        TriggerAll(effects, trigger, target);
+        if (extraTimes <= 0) return;
+
+        List<TriggeredFollowerEffectInstance> again = new List<TriggeredFollowerEffectInstance>();
+        foreach (TriggeredFollowerEffectInstance effect in effects)
+            if (effect.RecordsInPlayHistory) again.Add(effect);
+        for (int i = 0; i < extraTimes; i++)
+            TriggerAll(again, trigger, target);
     }
 
     /// <summary>

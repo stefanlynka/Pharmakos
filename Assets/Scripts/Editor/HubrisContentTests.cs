@@ -22,7 +22,7 @@ public static partial class HubrisContentTests
         StringBuilder report = new StringBuilder();
         int passed = 0, failed = 0;
         foreach (MethodInfo test in typeof(HubrisContentTests).GetMethods(BindingFlags.Static | BindingFlags.NonPublic)
-            .Where(m => m.GetParameters().Length == 1 && m.GetParameters()[0].ParameterType == typeof(Bench)))
+            .Where(m => !m.IsGenericMethod && m.GetParameters().Length == 1 && m.GetParameters()[0].ParameterType == typeof(Bench)))
         {
             if (!string.IsNullOrEmpty(filter) && test.Name.IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0) continue;
             Bench bench = new Bench();
@@ -64,7 +64,7 @@ public static partial class HubrisContentTests
                 p.StartingHealth = 60;
                 p.FreeRituals = false;
                 p.AttackCap = 0;
-                p.OfferingBonus?.Clear();
+                foreach (OfferingType type in p.OfferingBonus.Keys.ToList()) p.OfferingBonus[type] = 0;
                 foreach (OfferingType type in p.Offerings.Keys.ToList()) p.Offerings[type] = 0;
                 for (int i = 0; i < 20; i++) p.Deck.Add(Make<Myrmidon>(p));
             }

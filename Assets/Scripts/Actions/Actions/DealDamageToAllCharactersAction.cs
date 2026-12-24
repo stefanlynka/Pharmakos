@@ -39,7 +39,7 @@ public class DealDamageToAllCharactersAction : GameAction
         List<Follower> myFollowers = new List<Follower>(playerSource.BattleRow.Followers);
         foreach (Follower follower in myFollowers)
         {
-            DealDamageAction damageAction = new DealDamageAction(Source, follower, Damage);
+            DealDamageAction damageAction = new DealDamageAction(Source, follower, Damage) { FromSpell = FromSpell };
             playerSource.GameState.ActionHandler.AddAction(damageAction);
         }
 
@@ -48,16 +48,16 @@ public class DealDamageToAllCharactersAction : GameAction
         List<Follower> enemyFollowers = new List<Follower>(otherPlayer.BattleRow.Followers);
         foreach (Follower follower in enemyFollowers)
         {
-            DealDamageAction damageAction = new DealDamageAction(Source, follower, Damage);
+            DealDamageAction damageAction = new DealDamageAction(Source, follower, Damage) { FromSpell = FromSpell };
             playerSource.GameState.ActionHandler.AddAction(damageAction);
         }
 
         // Owner
-        DealDamageAction damagePlayerAction = new DealDamageAction(Source, playerSource, Damage);
+        DealDamageAction damagePlayerAction = new DealDamageAction(Source, playerSource, Damage) { FromSpell = FromSpell };
         playerSource.GameState.ActionHandler.AddAction(damagePlayerAction);
 
         // Enemy
-        DealDamageAction damageOtherAction = new DealDamageAction(Source, otherPlayer, Damage);
+        DealDamageAction damageOtherAction = new DealDamageAction(Source, otherPlayer, Damage) { FromSpell = FromSpell };
         playerSource.GameState.ActionHandler.AddAction(damageOtherAction);
 
         base.Execute(simulated);

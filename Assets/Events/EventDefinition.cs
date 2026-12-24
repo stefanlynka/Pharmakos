@@ -20,6 +20,11 @@ namespace Pharmakos.Events
     {
         public EventOutcomeType OutcomeType = EventOutcomeType.None;
         public List<string> RewardInfo = new();
+        [Tooltip("Given instead of Reward Info while the Hubris prototype is on. Empty: the same reward either way.")]
+        public List<string> HubrisRewardInfo = new();
+        /// <summary>What this outcome gives in this run.</summary>
+        public List<string> Rewards =>
+            HubrisRules.Enabled && HubrisRewardInfo != null && HubrisRewardInfo.Count > 0 ? HubrisRewardInfo : RewardInfo;
         public int HeartstringCost;
     }
 

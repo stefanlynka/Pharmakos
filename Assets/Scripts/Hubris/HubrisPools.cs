@@ -25,15 +25,15 @@ public static class HubrisPools
     static readonly Dictionary<ProgressionHandler.DeckName, Func<Card>[]> Homes =
         new Dictionary<ProgressionHandler.DeckName, Func<Card>[]>
     {
-        [ProgressionHandler.DeckName.Delphi] = new Func<Card>[] { () => new Atropos(), () => new Thamyris(), () => new SibylOfCumae() },
-        [ProgressionHandler.DeckName.Cyclops] = new Func<Card>[] { () => new Machaira() },
-        [ProgressionHandler.DeckName.Labyrinth] = new Func<Card>[] { () => new Cadmus(), () => new BloodDebt() },
-        [ProgressionHandler.DeckName.Hunt] = new Func<Card>[] { () => new Hygieia() },
-        [ProgressionHandler.DeckName.SeasideCliffs] = new Func<Card>[] { () => new Nekyia(), () => new Penelope() },
-        [ProgressionHandler.DeckName.Caves] = new Func<Card>[] { () => new Strix() },
-        [ProgressionHandler.DeckName.Trials] = new Func<Card>[] { () => new Ichor(), () => new BloodOath() },
-        [ProgressionHandler.DeckName.Troy] = new Func<Card>[] { () => new Polyandrion() },
-        [ProgressionHandler.DeckName.Bacchanalia] = new Func<Card>[] { () => new Triptolemus(), () => new Korybant() },
+        [ProgressionHandler.DeckName.Delphi] = new Func<Card>[] { () => new Atropos(), () => new Thamyris(), () => new SibylOfCumae(), () => new SibyllineLeaves() },
+        [ProgressionHandler.DeckName.Cyclops] = new Func<Card>[] { () => new Machaira(), () => new AgedWine() },
+        [ProgressionHandler.DeckName.Labyrinth] = new Func<Card>[] { () => new Cadmus(), () => new BloodDebt(), () => new Pithos() },
+        [ProgressionHandler.DeckName.Hunt] = new Func<Card>[] { () => new Hygieia(), () => new Echo(), () => new Persephone() },
+        [ProgressionHandler.DeckName.SeasideCliffs] = new Func<Card>[] { () => new Nekyia(), () => new Penelope(), () => new Hesperus() },
+        [ProgressionHandler.DeckName.Caves] = new Func<Card>[] { () => new Strix(), () => new Eileithyia(), () => new Pomegranate() },
+        [ProgressionHandler.DeckName.Trials] = new Func<Card>[] { () => new Ichor(), () => new BloodOath(), () => new Eosphorus(), () => new SealedProphecy() },
+        [ProgressionHandler.DeckName.Troy] = new Func<Card>[] { () => new Polyandrion(), () => new Moros(), () => new PyreOfPatroclus(), () => new ApollosPlague() },
+        [ProgressionHandler.DeckName.Bacchanalia] = new Func<Card>[] { () => new Triptolemus(), () => new Korybant(), () => new Adonis() },
         [ProgressionHandler.DeckName.Throne] = new Func<Card>[] { () => new Thanatos() },
     };
 
@@ -41,16 +41,26 @@ public static class HubrisPools
     {
         () => new AcolyteOfZeus(), () => new AcolyteOfAphrodite(), () => new AcolyteOfHades(),
         () => new AcolyteOfHermes(), () => new AcolyteOfHestia(), () => new AcolyteOfHera(),
-        () => new AcolyteOfHecate(),
+        () => new AcolyteOfHecate(), () => new AcolyteOfAthena(), () => new AcolyteOfAres(), () => new AcolyteOfApollo(),
+        () => new AcolyteOfDemeter(), () => new AcolyteOfHephaestus(), () => new AcolyteOfPoseidon(),
+        () => new AcolyteOfDionysus(), () => new AcolyteOfTheMuse(), () => new AcolyteOfTheOldOnes(),
+        () => new AcolyteOfArtemis(), () => new AcolyteOfPan(),
     };
 
     static readonly Func<Trinket>[] Trinkets =
     {
         () => new LekythosTrinket(), () => new WatersOfLetheTrinket(), () => new HecatesTorchTrinket(),
-        () => new CrossroadsOfferingTrinket(),
+        () => new CrossroadsOfferingTrinket(), () => new KernosTrinket(), () => new CastalianSpringTrinket(),
+        () => new AmaltheasHornTrinket(), () => new KnisaTrinket(),
     };
 
-    static readonly Func<Ritual>[] Rituals = { () => new HecateMinor(), () => new HecateMajor() };
+    static readonly Func<Ritual>[] Rituals = 
+    {
+        () => new HecateMinor(), () => new HecateMajor(), () => new PanMinor(), () => new PanMajor(),
+        () => new ArtemisMinor(), () => new ArtemisMajor(), () => new AthenaMinor(), () => new DionysusMajor(),
+        () => new HephaestusMinor(), () => new HeraMinor(), () => new HestiaMajor(), () => new MuseMajor(),
+        () => new PrometheusMinor(),
+    };
 
     public static bool Active => HubrisRules.Enabled;
 

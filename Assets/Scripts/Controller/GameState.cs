@@ -59,6 +59,13 @@ public class GameState
     public void FireTurnEnding(Player player) { TurnEnding?.Invoke(player); }
     public Action<Player> TurnEnding;
 
+    // A follower dealt another the damage that brought it to 0 health (before its On Kill effects).
+    public void FireFollowerKilled(Follower killer, Follower killed) { FollowerKilled?.Invoke(killer, killed); }
+    public Action<Follower, Follower> FollowerKilled;
+    // A spell's own damage got through to a follower or a player (once per hit).
+    public void FireSpellDealtDamage(Spell spell, ITarget target) { SpellDealtDamage?.Invoke(spell, target); }
+    public Action<Spell, ITarget> SpellDealtDamage;
+
     public Follower LastFollowerThatDied = null;
     public int FollowerDeathsThisTurn = 0;
     /// <summary>Counts turns (both players') this fight; per-turn caps ("5 times a turn") compare against it.</summary>
@@ -242,6 +249,8 @@ public class GameState
         FollowerSwitchedSides = null;
         FollowerEloped = null;
         TurnEnding = null;
+        FollowerKilled = null;
+        SpellDealtDamage = null;
         // Reset other fields as needed
         FollowerDeathsThisTurn = 0;
         TurnIndex = 0;

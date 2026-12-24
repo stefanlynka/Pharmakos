@@ -28,7 +28,7 @@ public class ChangeResourceAction : GameAction
 
     public override void Execute(bool simulated = false, bool successful = true)
     {
-        owner.ChangeOffering(offeringType, amount);
+        owner.ChangeOffering(offeringType, owner.MultipliedOffering(offeringType, amount));
 
         base.Execute(simulated);
     }

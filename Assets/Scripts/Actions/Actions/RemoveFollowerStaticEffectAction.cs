@@ -18,6 +18,8 @@ public class RemoveFollowerStaticEffectAction : GameAction
         StaticEffectName = staticEffectName;
     }
 
+    public override bool CanRepeat => false;
+
     public override GameAction DeepCopy(Player newOwner)
     {
         RemoveFollowerStaticEffectAction copy = (RemoveFollowerStaticEffectAction)MemberwiseClone();

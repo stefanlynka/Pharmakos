@@ -23,13 +23,29 @@ public static class GodRewards
         { "Hades", new Func<Trinket>[] { () => new CharonsObolBlessing(), () => new AsphodelBlessing(), () => new LordOfTheDeadBlessing() } },
         { "Hecate", new Func<Trinket>[] { () => new TorchbearerBlessing(), () => new KeysOfHadesBlessing() } },
         { "Hestia", new Func<Trinket>[] { () => new TheHearthBlessing(), () => new FirstPortionBlessing(), () => new HearthWarmthBlessing() } },
+        { "Hera", new Func<Trinket>[] { () => new QueenOfHeavenBlessing(), () => new TheMilkyWayBlessing(), () => new ArgussEyesBlessing() } },
+        { "Athena", new Func<Trinket>[] { () => new TheOwlsEyesBlessing(), () => new TheOliveBranchBlessing(), () => new PallassCounselBlessing() } },
+        { "Ares", new Func<Trinket>[] { () => new PhobosAndDeimosBlessing(), () => new SpoilsOfWarBlessing(), () => new TheWarCryBlessing() } },
+        { "Apollo", new Func<Trinket>[] { () => new LaurelOfDelphiBlessing(), () => new ThePythiasTripodBlessing() } },
+        { "Demeter", new Func<Trinket>[] { () => new EleusinianMysteriesBlessing(), () => new TriptolemussChariotBlessing(), () => new TheTwoGoddessesBlessing() } },
+        { "Hephaestus", new Func<Trinket>[] { () => new TheAnvilBlessing(), () => new TalosBlessing(), () => new TheForgeFireBlessing() } },
+        { "Poseidon", new Func<Trinket>[] { () => new TheTridentBlessing(), () => new LowTideBlessing(), () => new EarthShakerBlessing() } },
+        { "Dionysus", new Func<Trinket>[] { () => new TheEndlessKraterBlessing(), () => new ThyrsusBlessing() } },
+        { "Muse", new Func<Trinket>[] { () => new CalliopesStylusBlessing(), () => new MnemosyneBlessing() } },
+        { "OldOnes", new Func<Trinket>[] { () => new GaiasBroodBlessing(), () => new TitanBloodBlessing() } },
+        { "Artemis", new Func<Trinket>[] { () => new TheSilverBowBlessing(), () => new ActaeonsStagBlessing() } },
+        { "Prometheus", new Func<Trinket>[] { () => new FennelStalkBlessing() } },
+        { "Pan", new Func<Trinket>[] { () => new PanicInTheRanksBlessing(), () => new EchoOfThePipesBlessing() } },
     };
 
-    /// <summary>The anathemas a god can name (§6: the first six).</summary>
+    /// <summary>The anathemas a god can name (§6).</summary>
     static readonly Func<Trinket>[] anathemas =
     {
         () => new SisyphusAnathema(), () => new IxionAnathema(), () => new TityosAnathema(),
         () => new OcnusAnathema(), () => new AloadaeAnathema(), () => new CronusAnathema(),
+        () => new TantalusAnathema(), () => new SalmoneusAnathema(), () => new PhlegyasAnathema(),
+        () => new ArachneAnathema(), () => new NiobeAnathema(), () => new ErysichthonAnathema(),
+        () => new CassiopeiaAnathema(), () => new EchoAnathema(), () => new MidasAnathema(), () => new ActaeonAnathema(),
     };
 
     /// <summary>Each god's unique cards, which join the shop once it's beaten (its Acolyte is in the general pool instead).</summary>

@@ -22,6 +22,12 @@ public class TextHandler
             return Controller.Instance.CanonGameState.LastFollowerThatDied.GetName();
         };
 
+        variableMap["SpellsCastThisTurn"] = () =>
+        {
+            GameState state = Controller.Instance?.CanonGameState;
+            return state == null ? "0" : state.Human.SpellsCastThisTurn.Count.ToString();
+        };
+
         // Add more variables here as needed
         // Example:
         // variableMap["CurrentPlayerName"] = () => Controller.Instance.CurrentPlayer?.GetName() ?? "Unknown";

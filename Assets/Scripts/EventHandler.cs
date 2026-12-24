@@ -475,7 +475,7 @@ public class EventHandler : MonoBehaviour
 
     void ApplyGainRituals(EventOutcomeData outcome)
     {
-        if (!EventOutcomePreview.TryGetOfferedRituals(outcome?.RewardInfo, out Ritual topReward, out Ritual bottomReward))
+        if (!EventOutcomePreview.TryGetOfferedRituals(outcome?.Rewards, out Ritual topReward, out Ritual bottomReward))
         {
             Debug.LogWarning("EventHandler: GainRituals outcome needs two valid ritual types in RewardInfo.");
             return;

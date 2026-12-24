@@ -29,6 +29,7 @@ public enum EffectTrigger
     OnAnySpellCast,
     OnOwnerLosesLife, // Your life goes down on your turn, by any means
     OnOwnerDiscards, // A card leaves your hand for the discard
+    OnOpponentLosesLife, // Your opponent's life goes down on your turn, by any means
 }
 
 public enum StaticEffect
@@ -43,6 +44,7 @@ public enum StaticEffect
     Frenzy, // an extra attack per turn
     Immobile, // Cannot attack
     LowVision, // Can only attack directly in front
+    Protected, // Can't be damaged or destroyed (Athena Minor); a sacrifice still kills it
 }
 
 /**

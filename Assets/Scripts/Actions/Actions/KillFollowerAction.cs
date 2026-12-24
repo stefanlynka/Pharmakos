@@ -37,7 +37,7 @@ public class KillFollowerAction : GameAction
 
         if (follower != null )
         {
-            follower.Die();
+            follower.Die(Sacrifice);
         }
 
         if (Sacrifice)

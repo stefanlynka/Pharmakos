@@ -1,33 +1,47 @@
 using System.Collections.Generic;
 
 // New cards from the Hubris design pass (Docs/Design/HubrisContent.md §9), and the tokens and companions the drafts
-// name. Drafts: text and borrowed paintings only, no effect yet (see DraftContent.cs).
+// name. All built (24 Dec 2026).
 
-// ---- Turn-trigger doublers (C30, C31, C33, C34): each makes one timing happen one more time ----
+// ---- Turn-trigger doublers (C30, C31, C33, C34): each makes one timing happen one more time. They stack ----
+// Built. OneMoreTime counts them live from the row; Player.StartTurn / DoEndOfTurnActions, Follower.ApplyOnEnterEffects
+// and Player.FollowerDied repeat.
 
-public class Eosphorus : DraftFollower, IRareCard
+public class Eosphorus : BuiltFollower, IRareCard
 {
     public Eosphorus() : base("Eosphorus", 2, FollowerType.Divine, 1, 3,
-        "Your start-of-turn effects happen one more time", "Helios", IconType.Sundial) { }
+        "Your start-of-turn effects happen one more time", "Helios", IconType.Sundial)
+    {
+        inherentValue = Triptolemus.MultiplierValue;
+    }
 }
 
-public class Hesperus : DraftFollower, IRareCard
+public class Hesperus : BuiltFollower, IRareCard
 {
     public Hesperus() : base("Hesperus", 2, FollowerType.Divine, 1, 3,
-        "Your end-of-turn effects happen one more time", "Endymion", IconType.Sundial) { }
+        "Your end-of-turn effects happen one more time", "Endymion", IconType.Sundial)
+    {
+        inherentValue = Triptolemus.MultiplierValue;
+    }
 }
 
 // Goddess of childbirth: everything that enters happens twice.
-public class Eileithyia : DraftFollower, IRareCard
+public class Eileithyia : BuiltFollower, IRareCard
 {
     public Eileithyia() : base("Eileithyia", 2, FollowerType.Divine, 1, 3,
-        "Your On Enter effects happen one more time", "Atalanta", IconType.Horn) { }
+        "Your On Enter effects happen one more time", "Atalanta", IconType.Horn)
+    {
+        inherentValue = Triptolemus.MultiplierValue;
+    }
 }
 
-public class Persephone : DraftFollower, IRareCard
+public class Persephone : BuiltFollower, IRareCard
 {
     public Persephone() : base("Persephone", 2, FollowerType.Divine, 1, 3,
-        "Your On Death effects happen one more time", "Phantasma", IconType.Skull) { }
+        "Your On Death effects happen one more time", "Phantasma", IconType.Skull)
+    {
+        inherentValue = Triptolemus.MultiplierValue;
+    }
 }
 
 // ---- Multipliers (C10-C12): built. OneMore.Extra counts them live from the row ----
@@ -69,7 +83,7 @@ public class Thanatos : BuiltFollower, IOneMoreOffering
     }
 }
 
-// ---- Health as a cost (C1-C8, C29): built, except Prometheus (he waits for his event) ----
+// ---- Health as a cost (C1-C8, C29): built ----
 
 /// <summary>
 /// Paying life. The source is always the player, never the card: a follower that is the source of a loss would count as
@@ -199,11 +213,28 @@ public class Korybant : BuiltFollower
     }
 }
 
-// The eagle eats, the liver regrows. Only from his event, never the shop. Still a draft.
-public class Prometheus : DraftFollower
+// The eagle eats, the liver regrows. Only from his event, never the shop.
+public class Prometheus : BuiltFollower
 {
+    const int life = 3;
+
     public Prometheus() : base("Prometheus", 3, FollowerType.Divine, 2, 6,
-        "Start of your turn: Lose 3 life\nEnd of your turn: Gain 3 life", "Chiron", IconType.Sundial) { }
+        "Start of your turn: Lose 3 life\nEnd of your turn: Gain 3 life", "Chiron", IconType.Sundial)
+    {
+        inherentValue = 2;
+    }
+
+    public override void DoStartOfMyTurnEffects()
+    {
+        base.DoStartOfMyTurnEffects();
+        if (Alive) LifeCost.Pay(Owner, life);
+    }
+
+    public override void DoEndOfMyTurnEffects()
+    {
+        base.DoEndOfMyTurnEffects();
+        if (Alive) LifeCost.Heal(Owner, life);
+    }
 }
 
 // 24 Dec 2026, Stefan: heals her neighbours (the draft gained 2 life).
@@ -246,28 +277,135 @@ public class BloodDebt : BuiltSpell
 
 // ---- Pop-off pieces for Crop, Scroll and Bone (C14-C17; C13 Aeacus's Prayer was cut) ----
 
-public class SibyllineLeaves : DraftSpell
+public class SibyllineLeaves : BuiltSpell
 {
     public SibyllineLeaves() : base("Sibylline Leaves", 1, "Add 3 Heralds to your hand", "Scry", () => new Herald()) { }
+
+    public override void Play(ITarget target)
+    {
+        base.Play(target);
+        for (int i = 0; i < 3; i++)
+        {
+            Herald herald = new Herald();
+            herald.Init(Owner);
+            Owner.GameState.ActionHandler.AddAction(new AddCardCopyToHandAction(herald));
+        }
+    }
 }
 
-public class Echo : DraftSpell
+public class Echo : BuiltSpell
 {
-    public Echo() : base("Echo", 0,
-        "Add a copy of the last spell you cast this turn (not an Echo) to your hand. It costs 0 Gold", "Reflection") { }
+    const string Rule = "Add a copy of the last spell you cast this turn (not an Echo) to your hand. It costs 0 Gold";
+
+    public Echo() : base("Echo", 0, Rule, "Reflection") { }
+
+    static System.Type LastSpell(Player player)
+    {
+        for (int i = player.SpellsCastThisTurn.Count - 1; i >= 0; i--)
+            if (player.SpellsCastThisTurn[i] != typeof(Echo)) return player.SpellsCastThisTurn[i];
+        return null;
+    }
+
+    public override void Play(ITarget target)
+    {
+        System.Type last = LastSpell(Owner);
+        base.Play(target);
+        if (last == null) return;
+        Spell copy = (Spell)System.Activator.CreateInstance(last);
+        copy.Costs = HubrisContent.GoldCost(0);
+        copy.Init(Owner);
+        Owner.GameState.ActionHandler.AddAction(new AddCardCopyToHandAction(copy));
+    }
+
+    // In a fight, on your turn, it names what it would copy.
+    public override string GetText()
+    {
+        if (Owner == null || !Owner.IsHuman || !Owner.IsMyTurn) return Text;
+        System.Type last = LastSpell(Owner);
+        return last == null ? Text : Text + " (" + ((Spell)System.Activator.CreateInstance(last)).GetName() + ")";
+    }
 }
 
 // The arrows of Iliad book 1.
-public class ApollosPlague : DraftSpell
+public class ApollosPlague : BuiltSpell
 {
     public ApollosPlague() : base("Apollo's Plague", 2,
         "Deal 1 damage to all Followers. Repeat while any Follower died", "CreateFilth") { }
+
+    public override void Play(ITarget target)
+    {
+        base.Play(target);
+        Owner.GameState.ActionHandler.AddAction(new PlagueAction(Owner));
+    }
 }
 
-public class PyreOfPatroclus : DraftSpell
+/// <summary>
+/// Apollo's Plague: a wave of 1 damage to every follower, then again if the wave killed any (deaths its deaths set off
+/// count too). It waits behind the damage it queued until no follower is dying before it decides.
+/// </summary>
+public class PlagueAction : GameAction
 {
+    const int MaxWaves = 30; // a loop of deaths and summons must end somewhere
+
+    Player owner;
+    int wave;
+    int deathsBefore = -1;
+    int waited;
+
+    public PlagueAction(Player owner)
+    {
+        this.owner = owner;
+    }
+
+    public override GameAction DeepCopy(Player newOwner)
+    {
+        PlagueAction copy = (PlagueAction)MemberwiseClone();
+        copy.owner = newOwner.GameState.GetTargetByID<Player>(owner.GetID());
+        return copy;
+    }
+
+    public override void Execute(bool simulated = false, bool successful = true)
+    {
+        GameState state = owner.GameState;
+        List<Follower> all = ITarget.GetAllFollowers(owner);
+
+        if (wave > 0)
+        {
+            if (waited < 40 && all.Exists(f => !f.Alive || (f.CurrentHealth <= 0 && !f.HasStaticEffect(StaticEffect.Protected))))
+            {
+                waited++;
+                state.ActionHandler.AddAction(this);
+                return;
+            }
+            if (state.FollowerDeathsThisTurn == deathsBefore || wave >= MaxWaves) return;
+        }
+
+        wave++;
+        waited = 0;
+        deathsBefore = state.FollowerDeathsThisTurn;
+        foreach (Follower follower in all)
+            state.ActionHandler.AddAction(new DealDamageAction(owner, follower, 1) { FromSpell = FromSpell });
+        state.ActionHandler.AddAction(this);
+        base.Execute(simulated);
+    }
+}
+
+public class PyreOfPatroclus : BuiltSpell
+{
+    const int maxAttack = 2;
+
     public PyreOfPatroclus() : base("Pyre of Patroclus", 1,
         "Sacrifice all your Followers with 2 or less Attack. Draw a card for each", "FirstFlame") { }
+
+    public override void Play(ITarget target)
+    {
+        base.Play(target);
+        List<Follower> burned = Owner.BattleRow.Followers.FindAll(f => f.Alive && f.GetCurrentAttack() <= maxAttack);
+        foreach (Follower follower in burned)
+            Owner.GameState.ActionHandler.AddAction(new KillFollowerAction(Owner, follower, true));
+        if (burned.Count > 0)
+            Owner.GameState.ActionHandler.AddAction(new DrawCardAction(Owner, Owner, burned.Count));
+    }
 }
 
 // ---- Discard (C23, C32) ----
@@ -352,59 +490,240 @@ public class PenelopeInstance : SummonPeltastInstance
 
 // ---- Ripens (C24-C26): better for each turn it stays in your hand ----
 
-public class AgedWine : DraftSpell
+/// <summary>A spell with the Ripens keyword: <see cref="Ripeness"/> goes up as each of your turns ends with it in hand. Its text keeps up.</summary>
+public abstract class RipeningSpell : BuiltSpell, IRipens
+{
+    /// <summary>Turns ripened; a plain int, so the AI's copies carry it. A card back in the deck starts over.</summary>
+    public int Ripeness;
+
+    protected RipeningSpell(string name, int gold, string text, string art, params System.Func<Card>[] references)
+        : base(name, gold, text, art, references) { }
+
+    public void Ripen() => Ripeness++;
+    public override int StateKey => Ripeness;
+    protected int Amount => 1 + Ripeness;
+    protected abstract string TextFor(int amount);
+    public override string GetText() => Ripeness == 0 ? Text : TextFor(Amount);
+}
+
+public class AgedWine : RipeningSpell
 {
     public AgedWine() : base("Aged Wine", 0, "Gain 1 Gold\nRipens: +1 Gold", "MacabreFestivities") { }
+
+    protected override string TextFor(int amount) => "Gain " + amount + " Gold\nRipens: +1 Gold";
+
+    public override void Play(ITarget target)
+    {
+        base.Play(target);
+        Owner.GameState.ActionHandler.AddAction(new CreateOfferingAction(Owner, OfferingType.Gold, Amount, Owner.ITargetID, Owner.ITargetID));
+    }
 }
 
 // Persephone ate its seeds in the underworld, and that bound her to it.
-public class Pomegranate : DraftSpell
+public class Pomegranate : RipeningSpell
 {
     public Pomegranate() : base("Pomegranate", 0, "Summon a Doomed\nRipens: one more Doomed", "Restoration",
         () => new Doomed()) { }
+
+    protected override string TextFor(int amount) => "Summon " + amount + " Doomed\nRipens: one more Doomed";
+
+    public override void Play(ITarget target)
+    {
+        base.Play(target);
+        for (int i = 0; i < Amount; i++) Doomed.Summon(Owner);
+    }
 }
 
-public class SealedProphecy : DraftSpell
+public class SealedProphecy : RipeningSpell
 {
     public SealedProphecy() : base("Sealed Prophecy", 1, "Draw a card\nRipens: +1 card", "PropheticDraught") { }
+
+    protected override string TextFor(int amount) => "Draw " + amount + " cards\nRipens: +1 card";
+
+    public override void Play(ITarget target)
+    {
+        base.Play(target);
+        Owner.GameState.ActionHandler.AddAction(new DrawCardAction(Owner, Owner, Amount));
+    }
 }
 
 // ---- Banking (C27) ----
 
 // The storage jar; Pandora's "box" was one. Fills evenly: one of each kind in turn, skipping kinds you've run out of.
-public class Pithos : DraftFollower
+public class Pithos : BuiltFollower
 {
+    public const int Capacity = 8;
+    static readonly OfferingType[] kinds = { OfferingType.Blood, OfferingType.Bone, OfferingType.Crop, OfferingType.Scroll };
+
+    // Plain ints, so the AI's copies (MemberwiseClone) carry them.
+    int blood, bone, crop, scroll;
+
     public Pithos() : base("Pithos", 1, FollowerType.Object, 0, 4,
         "Immobile\nEnd of your turn: Store your unspent offerings, evenly, up to 8\nOn Death: Whoever's turn it is gains them",
-        "TrojanHorse", IconType.Sundial, new[] { StaticEffect.Immobile }) { }
+        "TrojanHorse", IconType.Sundial, new[] { StaticEffect.Immobile })
+    {
+        inherentValue = 1;
+    }
+
+    public int Stored => blood + bone + crop + scroll;
+    public override int StateKey => blood + 10 * bone + 100 * crop + 1000 * scroll;
+    // The AI wants to break a full jar on its own turn, and to keep its own.
+    public override int GetUtility() => base.GetUtility() + Stored / 2;
+
+    public int Holds(OfferingType type)
+    {
+        switch (type)
+        {
+            case OfferingType.Blood: return blood;
+            case OfferingType.Bone: return bone;
+            case OfferingType.Crop: return crop;
+            case OfferingType.Scroll: return scroll;
+            default: return 0;
+        }
+    }
+
+    void Store(OfferingType type)
+    {
+        switch (type)
+        {
+            case OfferingType.Blood: blood++; break;
+            case OfferingType.Bone: bone++; break;
+            case OfferingType.Crop: crop++; break;
+            case OfferingType.Scroll: scroll++; break;
+        }
+    }
+
+    /// <summary>Player.DoEndOfTurnActions, before unspent offerings are lost: one of each kind in turn, skipping kinds that have run out.</summary>
+    public void StoreUnspent()
+    {
+        if (!Alive || CurrentHealth <= 0) return;
+        bool took = true;
+        while (took && Stored < Capacity)
+        {
+            took = false;
+            foreach (OfferingType type in kinds)
+            {
+                if (Stored >= Capacity || Owner.Offerings[type] <= 0) continue;
+                Owner.Offerings[type]--;
+                Store(type);
+                took = true;
+            }
+        }
+    }
+
+    public override string GetText()
+    {
+        if (Stored == 0) return Text;
+        List<string> held = new List<string>();
+        foreach (OfferingType type in kinds)
+            if (Holds(type) > 0) held.Add(Holds(type) + " " + type);
+        // In place of the storing rule, not under it: the full text and a count don't fit the card.
+        return "Immobile\nHolds " + string.Join(", ", held) + " (up to " + Capacity + ")\nOn Death: Whoever's turn it is gains them";
+    }
+
+    public override void SetupInnateEffects()
+    {
+        base.SetupInnateEffects();
+        CustomEffectDef breaks = new CustomEffectDef(EffectTarget.Self);
+        breaks.ApplyInstanceAction = (def, follower, offset) =>
+            def.EffectInstances.Add(new PithosBreaksInstance(def, follower, offset, 0, EffectTrigger.OnDeath));
+        InnateEffects.Add(breaks);
+    }
+
+    /// <summary>What it held goes to whoever's turn it is.</summary>
+    public class PithosBreaksInstance : TriggeredFollowerEffectInstance
+    {
+        public PithosBreaksInstance(FollowerEffect def, Follower affectedFollower, int offsetFromOwner = 0, int effectNum = 0,
+            EffectTrigger effectTrigger = EffectTrigger.None) : base(def, affectedFollower, offsetFromOwner, effectNum, effectTrigger) { }
+
+        public override void Trigger(ITarget target = null, int amount = 0)
+        {
+            if (!(AffectedFollower is Pithos pithos)) return;
+            GameState state = pithos.Owner.GameState;
+            foreach (OfferingType type in kinds)
+                if (pithos.Holds(type) > 0)
+                    state.ActionHandler.AddAction(new CreateOfferingAction(state.CurrentPlayer, type, pithos.Holds(type), pithos.ID, state.CurrentPlayer.ITargetID));
+        }
+    }
 }
 
 // ---- Tokens and companions the drafts name ----
 
-public class Hound : DraftFollower
+public class Hound : BuiltFollower
 {
     public Hound() : base("Hound", 0, FollowerType.Beast, 1, 1, "Sprint", "Boar", IconType.Bolt,
         new[] { StaticEffect.Sprint }) { }
 }
 
 // Ares's sons, Fear and Terror (blessing B10).
-public class Phobos : DraftFollower
+public class Phobos : BuiltFollower
 {
     public Phobos() : base("Phobos", 0, FollowerType.Divine, 2, 1, "Sprint\nOn Death: Your opponent loses 2 life", "Fury",
         IconType.Skull, new[] { StaticEffect.Sprint }) { }
+
+    public override void SetupInnateEffects()
+    {
+        base.SetupInnateEffects();
+        CustomEffectDef terror = new CustomEffectDef(EffectTarget.Self);
+        terror.ApplyInstanceAction = (def, follower, offset) =>
+        {
+            ChangePlayerHealthInstance loss = new ChangePlayerHealthInstance(def, follower, offset, 0, EffectTrigger.OnDeath);
+            loss.Init(-2, targetOwner: false);
+            def.EffectInstances.Add(loss);
+        };
+        InnateEffects.Add(terror);
+    }
 }
 
-public class Deimos : DraftFollower
+public class Deimos : BuiltFollower
 {
     public Deimos() : base("Deimos", 0, FollowerType.Divine, 2, 1, "Sprint\nOn Death: Your opponent loses 2 life", "Erinyes",
         IconType.Skull, new[] { StaticEffect.Sprint }) { }
+
+    public override void SetupInnateEffects()
+    {
+        base.SetupInnateEffects();
+        CustomEffectDef terror = new CustomEffectDef(EffectTarget.Self);
+        terror.ApplyInstanceAction = (def, follower, offset) =>
+        {
+            ChangePlayerHealthInstance loss = new ChangePlayerHealthInstance(def, follower, offset, 0, EffectTrigger.OnDeath);
+            loss.Init(-2, targetOwner: false);
+            def.EffectInstances.Add(loss);
+        };
+        InnateEffects.Add(terror);
+    }
 }
 
 // Hephaestus's bronze giant (blessing B28).
-public class Talos : DraftFollower
+public class Talos : BuiltFollower
 {
     public Talos() : base("Talos", 0, FollowerType.Object, 2, 6, "Taunt\nWhen you cast a spell on Talos, it gains +2 Attack",
         "Cyclops", IconType.Scroll, new[] { StaticEffect.Taunt }) { }
+
+    public override void SetupInnateEffects()
+    {
+        base.SetupInnateEffects();
+        CustomEffectDef forged = new CustomEffectDef(EffectTarget.Self);
+        forged.ApplyInstanceAction = (def, follower, offset) =>
+        {
+            TalosInstance gain = new TalosInstance(def, follower, offset, 0, EffectTrigger.OnTargeted);
+            gain.Init(2, 0);
+            def.EffectInstances.Add(gain);
+        };
+        InnateEffects.Add(forged);
+    }
+
+    /// <summary>Your spells only: On Targeted fires for either side's.</summary>
+    public class TalosInstance : ChangeStatsInstance
+    {
+        public TalosInstance(FollowerEffect def, Follower affectedFollower, int offsetFromOwner = 0, int effectNum = 0,
+            EffectTrigger effectTrigger = EffectTrigger.None) : base(def, affectedFollower, offsetFromOwner, effectNum, effectTrigger) { }
+
+        public override void Trigger(ITarget target = null, int amount = 0)
+        {
+            if (AffectedFollower.Owner.IsMyTurn) base.Trigger(target, amount);
+        }
+    }
 }
 
 // Hestia's companion (blessing B35).
@@ -428,10 +747,26 @@ public class TheHearth : BuiltFollower
 }
 
 // Actaeon, turned into a stag by Artemis and torn apart by his own hounds (blessing B43).
-public class ActaeonsStag : DraftFollower
+public class ActaeonsStag : BuiltFollower
 {
     public ActaeonsStag() : base("Actaeon's Stag", 0, FollowerType.Beast, 0, 4, "On Death: Summon three 1/1 Hounds with Sprint",
         "GoldenHind", IconType.Skull, null, () => new Hound()) { }
+
+    public override void SetupInnateEffects()
+    {
+        base.SetupInnateEffects();
+        for (int i = 0; i < 3; i++)
+        {
+            CustomEffectDef pack = new CustomEffectDef(EffectTarget.Self);
+            pack.ApplyInstanceAction = (def, follower, offset) =>
+            {
+                SummonFollowerInstance hound = new SummonFollowerInstance(def, follower, offset, 0, EffectTrigger.OnDeath);
+                hound.Init(typeof(Hound));
+                def.EffectInstances.Add(hound);
+            };
+            InnateEffects.Add(pack);
+        }
+    }
 }
 
 // Aphrodite's companion (blessing B13).
@@ -443,7 +778,7 @@ public class Eros : BuiltFollower
 }
 
 // Cassiopeia's punishment (anathema T14): every fight starts with Cetus on the enemy's side.
-public class Cetus : DraftFollower
+public class Cetus : BuiltFollower
 {
     public Cetus() : base("Cetus", 0, FollowerType.Monster, 3, 5, "", "Charybdis") { }
 }
@@ -491,11 +826,45 @@ public class DiesOnEnterInstance : TriggeredFollowerEffectInstance
 }
 
 // Killed, mourned, back every spring.
-public class Adonis : DraftFollower
+public class Adonis : BuiltFollower
 {
+    /// <summary>Its "5 times a turn"; on the card so state copies keep it.</summary>
+    public PerTurnCap Cap;
+
     public Adonis() : base("Adonis", 2, FollowerType.Mortal, 1, 3,
         "When another of your Followers dies on your turn, summon a 1/1 Peltast (5 times a turn)", "Podalirius",
-        IconType.Skull, null, () => new Peltast()) { }
+        IconType.Skull, null, () => new Peltast())
+    {
+        inherentValue = 2;
+    }
+
+    public override int StateKey => Owner != null ? Cap.UsedThisTurn(Owner.GameState) : 0;
+
+    public override void SetupInnateEffects()
+    {
+        base.SetupInnateEffects();
+        CustomEffectDef onDeath = new CustomEffectDef(EffectTarget.Self);
+        onDeath.ApplyInstanceAction = (def, follower, offset) =>
+            def.EffectInstances.Add(new AdonisInstance(def, follower, offset, 0, EffectTrigger.OnAnyFollowerDeath) { IgnoreOwnDeath = true });
+        InnateEffects.Add(onDeath);
+    }
+}
+
+public class AdonisInstance : SummonPeltastInstance
+{
+    public AdonisInstance(FollowerEffect def, Follower affectedFollower, int offsetFromOwner = 0, int effectNum = 0,
+        EffectTrigger effectTrigger = EffectTrigger.None) : base(def, affectedFollower, offsetFromOwner, effectNum, effectTrigger)
+    {
+        SummonPositionOffset = 1;
+    }
+
+    public override void Trigger(ITarget target = null, int amount = 0)
+    {
+        if (!(AffectedFollower is Adonis adonis) || !adonis.Alive || !adonis.Owner.IsMyTurn) return;
+        if (!(target is Follower dead) || dead.Owner != adonis.Owner) return;
+        if (!adonis.Cap.TryUse(adonis.Owner.GameState)) return;
+        base.Trigger(target, amount);
+    }
 }
 
 // The Fate who cuts the thread. Built.
@@ -571,11 +940,41 @@ public class CadmusInstance : SummonFollowerInstance
 }
 
 // Doom itself, a son of Night.
-public class Moros : DraftFollower
+public class Moros : BuiltFollower
 {
+    /// <summary>Its "5 times a turn"; on the card so state copies keep it.</summary>
+    public PerTurnCap Cap;
+
     public Moros() : base("Moros", 2, FollowerType.Divine, 1, 4,
         "When your opponent loses life on your turn, summon a Doomed (5 times a turn)", "Charon", IconType.Skull, null,
-        () => new Doomed()) { }
+        () => new Doomed())
+    {
+        inherentValue = 2;
+    }
+
+    public override int StateKey => Owner != null ? Cap.UsedThisTurn(Owner.GameState) : 0;
+
+    public override void SetupInnateEffects()
+    {
+        base.SetupInnateEffects();
+        CustomEffectDef onLoss = new CustomEffectDef(EffectTarget.Self);
+        onLoss.ApplyInstanceAction = (def, follower, offset) =>
+            def.EffectInstances.Add(new MorosInstance(def, follower, offset, 0, EffectTrigger.OnOpponentLosesLife));
+        InnateEffects.Add(onLoss);
+    }
+}
+
+public class MorosInstance : TriggeredFollowerEffectInstance
+{
+    public MorosInstance(FollowerEffect def, Follower affectedFollower, int offsetFromOwner = 0, int effectNum = 0,
+        EffectTrigger effectTrigger = EffectTrigger.None) : base(def, affectedFollower, offsetFromOwner, effectNum, effectTrigger) { }
+
+    public override void Trigger(ITarget target = null, int amount = 0)
+    {
+        if (!(AffectedFollower is Moros moros) || !moros.Alive) return;
+        if (!moros.Cap.TryUse(moros.Owner.GameState)) return;
+        Doomed.Summon(moros.Owner);
+    }
 }
 
 // The common grave of the war dead. Dragon Teeth's twin. Built.

@@ -40,7 +40,7 @@ public abstract class HubrisTrinket<T> : Trinket<T>, IHubrisTrinket where T : Hu
         // icon is read when that action executes, so setting them afterwards left the last trinket applied blank.
         Owner = owner;
         T effect = (T)Activator.CreateInstance(typeof(T), owner);
-        effect.SetInfo(Description, iconPath);
+        effect.SetInfo(Description, IconPath);
         MyEffect = effect;
         Owner.GameState.ActionHandler.AddAction(new ApplyTrinketAction(this, owner, revealWithAnimation));
 
@@ -53,8 +53,18 @@ public abstract class HubrisTrinket<T> : Trinket<T>, IHubrisTrinket where T : Hu
     public override PlayerEffectDescriptionData GetDescriptionData()
     {
         PlayerEffectDescriptionData data = base.GetDescriptionData();
-        data.Icon = Resources.Load<Sprite>(iconPath);
+        data.Icon = Resources.Load<Sprite>(IconPath);
         return data;
+    }
+
+    /// <summary>Its own icon if it has one, else the borrowed one.</summary>
+    string IconPath
+    {
+        get
+        {
+            string own = DraftIcons.OwnTrinket + GetType().Name;
+            return Resources.Load<Sprite>(own) != null ? own : iconPath;
+        }
     }
 }
 
@@ -231,6 +241,9 @@ public class HubrisTurnHookAction : GameAction
     }
 
     public override GameAction DeepCopy(Player newOwner) => null;
+
+    /// <summary>"One more time" repeats a start-of-turn effect, not the start of the fight.</summary>
+    public override bool CanRepeat => hook == Hook.StartOfTurn;
 
     public override void Execute(bool simulated = false, bool successful = true)
     {

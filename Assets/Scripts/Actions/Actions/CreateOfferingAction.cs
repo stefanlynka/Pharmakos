@@ -12,6 +12,7 @@ public class CreateOfferingAction : GameAction
     public int SourceID;
     public int DestinationID;
     public bool Animate;
+    int made; // Amount after doubling (Dionysus Major), for the tokens
 
     public CreateOfferingAction(Player owner, OfferingType offering, int amount, int sourceID, int destinationID, bool animate = true)
     {
@@ -40,7 +41,8 @@ public class CreateOfferingAction : GameAction
     {
         if (Owner != null)
         {
-            Owner.ChangeOffering(Offering, Amount);
+            made = Owner.MultipliedOffering(Offering, Amount);
+            Owner.ChangeOffering(Offering, made);
         }
 
         base.Execute(simulated);
@@ -49,7 +51,7 @@ public class CreateOfferingAction : GameAction
     public override List<AnimationAction> GetAnimationActions()
     {
         List<AnimationAction> animationActions = new List<AnimationAction>(){};
-        if (Animate && Amount > 0) animationActions.Add(new CreateOfferingAnimation(this, Owner, Offering, Amount, SourceID, DestinationID));
+        if (Animate && made > 0) animationActions.Add(new CreateOfferingAnimation(this, Owner, Offering, made, SourceID, DestinationID));
 
         return animationActions;
     }
