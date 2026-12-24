@@ -4,8 +4,8 @@ using UnityEngine;
 /// <summary>
 /// Zeus's god rule, the Tallest Tree (Docs/Design/HubrisContent.md, Z0): at the start of his turn his bolts strike the
 /// opposing followers with the most attack (ties: the rightmost), one bolt each; a bolt with no follower left strikes
-/// the opposing player. He starts with one bolt and his storm gathers every turn (his Twist of Fate grants a
-/// <see cref="GatheringStormTrinket"/>: one more bolt each).
+/// nothing. Not on his first turn, so the player always sees a strike coming. He starts with one bolt and his storm
+/// gathers (his Twist of Fate grants a <see cref="GatheringStormTrinket"/>: one more bolt each).
 /// HubrisGods.Dress puts it on the god. The storm clouds that mark the targets are view-only (ZeusStormMarker).
 /// </summary>
 public class TallestTreeEffectDef : StaticPlayerEffect
@@ -76,14 +76,13 @@ public class TallestTreeEffectDef : StaticPlayerEffect
     {
         int bolts = Bolts(Owner);
         string followers = bolts == 1 ? "your Follower" : "your " + bolts + " Followers";
-        return "The Tallest Tree: at the start of Zeus's turn, lightning strikes " + followers + " with the most Attack for "
-            + Damage + (bolts == 1 ? "" : " each") + " (you, for each Follower you lack). His storm gathers every turn.";
+        return "The Tallest Tree: at the start of Zeus's turn, deal " + Damage + " damage to " + followers + " with the most Attack";
     }
 }
 
 /// <summary>
-/// The Tallest Tree's strike: picks its targets when it runs, so the player's last move decides them. Bolts beyond the
-/// player's followers land on the player together.
+/// The Tallest Tree's strike: picks its targets when it runs, so the player's last move decides them. Does nothing on
+/// the god's first turn.
 /// </summary>
 public class TallestTreeStrikeAction : GameAction
 {
@@ -108,23 +107,18 @@ public class TallestTreeStrikeAction : GameAction
 
     public override void Execute(bool simulated = false, bool successful = true)
     {
-        Player enemy = owner.GetOtherPlayer();
-        var followers = new List<Follower>();
-        int leftover = ZeusTargeting.Struck(enemy, TallestTreeEffectDef.Bolts(owner), followers);
-
         struckIDs.Clear();
+        var followers = new List<Follower>();
+        if (owner.TurnNumber > 1)
+            ZeusTargeting.Struck(owner.GetOtherPlayer(), TallestTreeEffectDef.Bolts(owner), followers);
+
         foreach (Follower follower in followers)
         {
             struckIDs.Add(follower.GetID());
             Strike(follower, damage);
         }
-        if (leftover > 0)
-        {
-            struckIDs.Add(enemy.GetID());
-            Strike(enemy, damage * leftover);
-        }
 
-        base.Execute(simulated, successful);
+        base.Execute(simulated, successful && followers.Count > 0);
     }
 
     void Strike(ITarget target, int amount)
@@ -136,6 +130,8 @@ public class TallestTreeStrikeAction : GameAction
 
     public override List<AnimationAction> GetAnimationActions()
     {
+        if (struckIDs.Count == 0)
+            return new List<AnimationAction>();
         TallestTreeStrikeVfx vfx = new TallestTreeStrikeVfx();
         vfx.TargetIDs.AddRange(struckIDs);
         return new List<AnimationAction> { new PlayVfxAnimation(this, vfx, owner, null) };
@@ -146,7 +142,7 @@ public class TallestTreeStrikeAction : GameAction
 }
 
 /// <summary>
-/// Gathering Storm: Zeus's only Twist of Fate buff (HubrisGods), granted by Twist of Fate every turn of his.
+/// Gathering Storm: Zeus's only Twist of Fate buff (HubrisGods), granted by his Twist of Fate.
 /// Each one adds a bolt to the Tallest Tree (TallestTreeEffectDef.Bolts counts them), so it holds no state of its own.
 /// God-only: excluded from the Library (LibrarySettings).
 /// </summary>

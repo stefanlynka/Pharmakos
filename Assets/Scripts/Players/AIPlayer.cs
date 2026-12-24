@@ -33,7 +33,7 @@ public class AIPlayer : Player
         TurnNumber++;
 
         // Give TwistOfFate card every X turns (every 3 turns)
-        if (TurnNumber % TwistOfFateInterval == 0 && TwistOfFateBuffs.Count > 0)
+        if (TurnNumber >= TwistOfFateFirstTurn && TurnNumber % TwistOfFateInterval == 0 && TwistOfFateBuffs.Count > 0)
         {
             // Create a TwistOfFate card and add it to hand
             TwistOfFate twistOfFateCard = new TwistOfFate();

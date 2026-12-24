@@ -32,10 +32,9 @@ public static class ZeusTargeting
 
     /// <summary>
     /// The followers the Tallest Tree's bolts strike: one bolt each, most attack first (ties: the rightmost first), at
-    /// most <paramref name="bolts"/>. Returns how many bolts are left over with no follower to strike (they strike the
-    /// player). Pure model code.
+    /// most <paramref name="bolts"/>; bolts with no follower left strike nothing. Pure model code.
     /// </summary>
-    public static int Struck(Player player, int bolts, List<Follower> into)
+    public static void Struck(Player player, int bolts, List<Follower> into)
     {
         into.Clear();
         if (player?.BattleRow != null)
@@ -51,7 +50,6 @@ public static class ZeusTargeting
             for (int i = 0; i < order.Count && into.Count < bolts; i++)
                 into.Add(row[order[i]]);
         }
-        return bolts - into.Count;
     }
 }
 

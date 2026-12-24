@@ -4,13 +4,12 @@ using UnityEngine;
 
 /// <summary>
 /// The storm over the Tallest Tree (Zeus's god rule, TallestTreeEffectDef): a painted cloud over each follower Zeus
-/// will strike next (or over the player, for bolts with no follower to strike), so the player can see the rule and
-/// play around it. View only.
+/// will strike next, so the player can see the rule and play around it. View only.
 ///
 /// The clouds only gather once Zeus has arrived, and only on the player's turn: once the animation queue is idle they
 /// follow the player's followers with the most attack (so they move when a play lands). On Zeus's turn they hold still,
 /// because the model runs ahead of the animations. The bolts come down from them (TallestTreeStrikeVfx), then they are
-/// spent until the player's next turn. His first bolt, as he arrives, comes from his portrait instead.
+/// spent until the player's next turn. He doesn't strike on the turn he arrives.
 ///
 /// <see cref="Instance"/> is the first cloud; it makes one more copy of itself (from the same prefab) for every extra
 /// bolt the storm has gathered (TallestTreeEffectDef.Bolts). Each copy follows its own target in order of attack.
@@ -38,8 +37,6 @@ public class ZeusStormMarker : MonoBehaviour
     [Header("Placement")]
     [Tooltip("From the marked follower's centre, in world units (a card on the board is about 6.6 wide and 9.1 tall)")]
     public Vector3 FollowerOffset = new Vector3(0f, 5.6f, -1.5f);
-    [Tooltip("From the player's portrait, when bolts are left over with no follower to strike")]
-    public Vector3 PlayerOffset = new Vector3(0f, 4.5f, -1.5f);
     [Tooltip("Seconds the cloud takes to drift to a new target")]
     public float FollowTime = 0.35f;
 
@@ -53,7 +50,7 @@ public class ZeusStormMarker : MonoBehaviour
 
     /// <summary>Which bolt this cloud marks: 0 for the first (the tallest follower), 1 for the next...</summary>
     int index;
-    /// <summary>The ID of the follower (or player) this cloud is over, -1 for none.</summary>
+    /// <summary>The ID of the follower this cloud is over, -1 for none.</summary>
     int targetID = -1;
     float strength;
     Vector3 velocity;
@@ -142,7 +139,7 @@ public class ZeusStormMarker : MonoBehaviour
         // One cloud per target: the first cloud makes more as the storm gathers (they're kept, and fade when unused).
         if (this == Instance && playersTurn)
         {
-            int needed = Targets(null);
+            int needed = Targets().Count;
             for (int i = clouds.Count; i < needed; i++)
                 SpawnExtra();
         }
@@ -257,22 +254,14 @@ public class ZeusStormMarker : MonoBehaviour
     }
 
     /// <summary>
-    /// What Zeus's next bolts strike, in order (the followers with the most attack, then the player if bolts are left
-    /// over), into <paramref name="into"/> if given. Returns how many targets there are.
+    /// The followers Zeus's next bolts strike, in order (most attack first).
     /// </summary>
-    static int Targets(List<ITarget> into)
+    static List<Follower> Targets()
     {
         GameState state = Controller.Instance.CanonGameState;
         var followers = new List<Follower>();
-        int leftover = ZeusTargeting.Struck(state.Human, TallestTreeEffectDef.Bolts(state.AI), followers);
-        if (into != null)
-        {
-            into.Clear();
-            into.AddRange(followers);
-            if (leftover > 0)
-                into.Add(state.Human);
-        }
-        return followers.Count + (leftover > 0 ? 1 : 0);
+        ZeusTargeting.Struck(state.Human, TallestTreeEffectDef.Bolts(state.AI), followers);
+        return followers;
     }
 
     bool TryTarget(out Vector3 position, out int id)
@@ -282,30 +271,21 @@ public class ZeusStormMarker : MonoBehaviour
         if (View.Instance == null)
             return false;
 
-        var targets = new List<ITarget>();
-        Targets(targets);
+        List<Follower> targets = Targets();
         if (index >= targets.Count)
             return false;
 
-        ITarget target = targets[index];
-        id = target.GetID();
-        if (target is Follower follower)
-        {
-            if (!View.Instance.TryGetViewFollower(follower, out ViewFollower view) || view == null)
-                return false;
-            position = view.transform.position + FollowerOffset;
-            return true;
-        }
-        if (View.Instance.Player1 == null)
+        Follower follower = targets[index];
+        id = follower.GetID();
+        if (!View.Instance.TryGetViewFollower(follower, out ViewFollower view) || view == null)
             return false;
-        position = View.Instance.Player1.transform.position + PlayerOffset;
+        position = view.transform.position + FollowerOffset;
         return true;
     }
 }
 
 /// <summary>
-/// The Tallest Tree's bolts: each from the storm cloud over its target when one is showing; when none is (his first
-/// bolt, as he arrives), from his portrait like any Lightning. Then the clouds are spent.
+/// The Tallest Tree's bolts: each from the storm cloud over its target when one is showing; when none is, from his portrait like any Lightning. Then the clouds are spent.
 /// </summary>
 public class TallestTreeStrikeVfx : LightningStrikeVfx
 {

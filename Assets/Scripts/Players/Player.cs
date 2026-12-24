@@ -89,6 +89,8 @@ public class Player : ITarget
     // Twist of Fate system
     public int TurnNumber = 0; // Tracks turn count for TwistOfFate
     public int TwistOfFateInterval = 10;
+    /// <summary>No Twist of Fate before this turn of the player's (gods hold theirs back on the turn they arrive).</summary>
+    public int TwistOfFateFirstTurn = 1;
     public List<Trinket> TwistOfFateBuffs = new List<Trinket>(); // Available TwistOfFate buffs for this player
 
     // Delayed Effects
@@ -238,6 +240,7 @@ public class Player : ITarget
                 TwistOfFateBuffs.Add(trinket.MakeBaseCopy());
             }
         }
+        TwistOfFateFirstTurn = 1;
         if (playerDetails.TwistOfFateIntervals.ContainsKey(pool))
         {
             TwistOfFateInterval = playerDetails.TwistOfFateIntervals[pool];
@@ -327,6 +330,7 @@ public class Player : ITarget
         copy.FreeRituals = FreeRituals;
         copy.SpellsCastThisTurn = new List<Type>(SpellsCastThisTurn);
         copy.CardsKept = CardsKept;
+        copy.TurnNumber = TurnNumber;
         copy.OutOfReachCardID = OutOfReachCardID;
         copy.MinorRitual = MinorRitual?.DeepCopy(copy);
         copy.MajorRitual = MajorRitual?.DeepCopy(copy);

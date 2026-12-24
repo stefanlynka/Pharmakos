@@ -13,6 +13,9 @@ public static class HubrisGods
     /// <summary>A god's health: HubrisSettings.GodHealth, plus GodHealthStep for every god already come down this run.</summary>
     public static int Health(int crossingsBefore) => HubrisRules.GodHealth + HubrisRules.GodHealthStep * crossingsBefore;
 
+    /// <summary>A god plays no Twist of Fate on the turn it arrives.</summary>
+    public const int TwistFirstTurn = 2;
+
     class GodDef
     {
         public string[] Deck;
@@ -27,7 +30,8 @@ public static class HubrisGods
 
     /// <summary>
     /// Zeus by Hecatomb: his first, second, and third (and later) coming this run. Each brings a wider row, a deck with
-    /// fewer shields and more monsters, and more Gold to play it with. His storm gathers every turn.
+    /// fewer shields and more monsters, and more Gold to play it with. His storm gathers every
+    /// other turn the first time, every turn after that, and never on the turn he arrives.
     /// Declared before <see cref="gods"/>, which reads it as it initialises.
     /// </summary>
     static readonly GodDef[] zeusTiers =
@@ -38,7 +42,7 @@ public static class HubrisGods
             Entering = new[] { "Thureophoros", "EagleOfZeus", "Nike", "EagleOfZeus", "Thureophoros" },
             OpeningHand = new[] { "Lightning" },
             TwistBuffs = new Func<Trinket>[] { () => new GatheringStormTrinket() },
-            TwistInterval = 1,
+            TwistInterval = 2,
         },
         new GodDef
         {
@@ -152,6 +156,7 @@ public static class HubrisGods
         foreach (OfferingType type in new List<OfferingType>(enemy.RitualCostReductions.Keys))
             enemy.RitualCostReductions[type] = 0;
         enemy.TurnNumber = 0;
+        enemy.TwistOfFateFirstTurn = TwistFirstTurn;
         enemy.CurrentHeartStrings = 0;
         enemy.ApplyTrinketBuffs();
 

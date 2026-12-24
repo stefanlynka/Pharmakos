@@ -39,6 +39,7 @@ public static class DuelSim
         public List<Follower> StartingRow = new List<Follower>();
         public List<Trinket> TwistBuffs = new List<Trinket>();
         public int TwistInterval = 99;
+        public int TwistFirstTurn = 1;
         /// <summary>Cards the side starts with instead of its first draw (a god's opening hand).</summary>
         public List<Card> OpeningHand = new List<Card>();
         public int Health = 20;
@@ -179,6 +180,7 @@ public static class DuelSim
             GoldPerTurn = HubrisGods.GoldPerTurn(god, crossingsBefore),
             CardsPerTurn = 5,
             TwistInterval = HubrisGods.TwistInterval(god, crossingsBefore),
+            TwistFirstTurn = HubrisGods.TwistFirstTurn,
         };
         side.TwistBuffs.AddRange(HubrisGods.TwistBuffs(god, crossingsBefore));
         side.OpeningHand.AddRange(HubrisGods.OpeningHand(god, crossingsBefore));
@@ -423,6 +425,7 @@ public static class DuelSim
         player.TwistOfFateBuffs.Clear();
         foreach (Trinket trinket in side.TwistBuffs) player.TwistOfFateBuffs.Add(trinket.MakeBaseCopy());
         player.TwistOfFateInterval = Mathf.Max(1, side.TwistInterval);
+        player.TwistOfFateFirstTurn = side.TwistFirstTurn;
         player.DeckBlueprint.Clear();
         foreach (Card card in side.Deck) player.DeckBlueprint.Add(card.MakeBaseCopy());
         player.StartingBattleRow.Clear();
