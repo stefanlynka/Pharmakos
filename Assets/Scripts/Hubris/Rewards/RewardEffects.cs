@@ -57,10 +57,11 @@ public class KeraunosEffectDef : HubrisRewardEffect
     }
 }
 
-/// <summary>B2 Aetos Dios: each fight starts with an Eagle of Zeus in your row; whenever you use a ritual, it gains +1 Attack.</summary>
+/// <summary>B2 Aetos Dios: each fight starts with an Eagle of Zeus in your row; whenever you use a ritual, it gains +1 Attack (5 times a turn).</summary>
 public class AetosDiosEffectDef : HubrisRewardEffect
 {
     int eagleID = -1;
+    PerTurnCap cap;
 
     public AetosDiosEffectDef(Player owner) : base(owner) { }
     protected override void Subscribe() => State.RitualUsed += OnRitual;
@@ -80,7 +81,7 @@ public class AetosDiosEffectDef : HubrisRewardEffect
         if (ritual.Owner != Owner)
             return;
         Follower eagle = OwnFollower(eagleID);
-        if (eagle != null && eagle.CurrentHealth > 0)
+        if (eagle != null && eagle.CurrentHealth > 0 && cap.TryUse(State))
             Queue(new ChangeStatsAction(eagle, 1, 0));
     }
 }
@@ -211,7 +212,7 @@ public class TheGoldenAppleEffectDef : HubrisRewardEffect
 
 // ===================================================================================== Blessings: Hermes ===
 
-/// <summary>B18 Caduceus: when you discard a card, gain 1 Scroll (3 times a turn).</summary>
+/// <summary>B18 Caduceus: when you discard a card, add a Herald to your hand (5 times a turn).</summary>
 public class CaduceusEffectDef : HubrisRewardEffect
 {
     PerTurnCap cap;
@@ -222,9 +223,8 @@ public class CaduceusEffectDef : HubrisRewardEffect
 
     void OnDiscard(Player player, Card card)
     {
-        if (player != Owner || !cap.TryUse(State))
-            return;
-        Gain(OfferingType.Scroll, 1);
+        if (player == Owner && cap.TryUse(State))
+            AddToHand(new Herald());
     }
 }
 
@@ -245,9 +245,11 @@ public class TheStolenCattleEffectDef : HubrisRewardEffect
     }
 }
 
-/// <summary>B20 Herald of the Gods: when you use a Hermes ritual, add a Herald to your hand.</summary>
+/// <summary>B20 Herald of the Gods: when you use a Hermes ritual, add a Herald to your hand (5 times a turn).</summary>
 public class HeraldOfTheGodsEffectDef : HubrisRewardEffect
 {
+    PerTurnCap cap;
+
     public HeraldOfTheGodsEffectDef(Player owner) : base(owner) { }
     protected override void Subscribe() => State.RitualUsed += OnRitual;
     protected override void Unsubscribe() => State.RitualUsed -= OnRitual;
@@ -256,15 +258,14 @@ public class HeraldOfTheGodsEffectDef : HubrisRewardEffect
     {
         if (ritual.Owner != Owner || ritual.God != "Hermes")
             return;
-        Herald herald = new Herald();
-        herald.Init(Owner);
-        Queue(new AddCardCopyToHandAction(herald));
+        if (cap.TryUse(State))
+            AddToHand(new Herald());
     }
 }
 
 // ===================================================================================== Blessings: Hecate ===
 
-/// <summary>B45 Torchbearer: when you discard a card, draw a card (3 times a turn).</summary>
+/// <summary>B45 Torchbearer: when you discard a card, draw a card (5 times a turn).</summary>
 public class TorchbearerEffectDef : HubrisRewardEffect
 {
     PerTurnCap cap;
@@ -326,13 +327,20 @@ public class CharonsObolEffectDef : HubrisRewardEffect
     }
 }
 
-/// <summary>B25 Asphodel Meadows: at the start of your turn, summon a Doomed (it dies on entering: Crop, then Bone).</summary>
+/// <summary>B25 Asphodel Meadows: when an enemy follower dies, summon a Doomed (5 times a turn).</summary>
 public class AsphodelEffectDef : HubrisRewardEffect
 {
-    public AsphodelEffectDef(Player owner) : base(owner) { }
-    protected override bool HasStartOfTurn => true;
+    PerTurnCap cap;
 
-    public override void StartOfTurn(bool simulated) => Doomed.Summon(Owner, this);
+    public AsphodelEffectDef(Player owner) : base(owner) { }
+    protected override void Subscribe() => State.FollowerDies += OnDeath;
+    protected override void Unsubscribe() => State.FollowerDies -= OnDeath;
+
+    void OnDeath(Follower follower)
+    {
+        if (follower.Owner != Owner && cap.TryUse(State))
+            Doomed.Summon(Owner, this);
+    }
 }
 
 /// <summary>
@@ -366,34 +374,37 @@ public class TheHearthEffectDef : HubrisRewardEffect
     }
 }
 
-/// <summary>B36 First Portion: the first time each turn you use a ritual, gain 2 Crop.</summary>
+/// <summary>
+/// B36 Shared Meal (it was First Portion; the class keeps that name for saves): when you play a follower from your hand,
+/// summon an Ekdromos (5 times a turn). Summoned followers aren't played, so it can't feed itself.
+/// </summary>
 public class FirstPortionEffectDef : HubrisRewardEffect
 {
-    int givenTurn = -1;
+    PerTurnCap cap;
 
     public FirstPortionEffectDef(Player owner) : base(owner) { }
-    protected override void Subscribe() => State.RitualUsed += OnRitual;
-    protected override void Unsubscribe() => State.RitualUsed -= OnRitual;
+    protected override void Subscribe() => State.FollowerPlayed += OnPlayed;
+    protected override void Unsubscribe() => State.FollowerPlayed -= OnPlayed;
 
-    void OnRitual(Ritual ritual)
+    void OnPlayed(Follower follower)
     {
-        if (ritual.Owner != Owner || givenTurn == State.TurnIndex)
-            return;
-        givenTurn = State.TurnIndex;
-        Gain(OfferingType.Crop, 2);
+        if (follower.Owner == Owner && cap.TryUse(State))
+            Summon(new Ekdromos());
     }
 }
 
-/// <summary>B37 Hearth-Warmth: when you use a ritual on a friendly follower, give its neighbours +1/+1.</summary>
+/// <summary>B37 Hearth-Warmth: when you use a ritual on a friendly follower, give its neighbours +1/+1 (5 times a turn).</summary>
 public class HearthWarmthEffectDef : HubrisRewardEffect
 {
+    PerTurnCap cap;
+
     public HearthWarmthEffectDef(Player owner) : base(owner) { }
     protected override void Subscribe() => State.RitualCast += OnRitualCast;
     protected override void Unsubscribe() => State.RitualCast -= OnRitualCast;
 
     void OnRitualCast(Ritual ritual, ITarget target)
     {
-        if (ritual.Owner != Owner || !(target is Follower follower) || follower.Owner != Owner)
+        if (ritual.Owner != Owner || !(target is Follower follower) || follower.Owner != Owner || !cap.TryUse(State))
             return;
         foreach (Follower neighbour in Owner.BattleRow.GetAdjacentFollowers(follower))
             if (neighbour != null && neighbour.CurrentHealth > 0)

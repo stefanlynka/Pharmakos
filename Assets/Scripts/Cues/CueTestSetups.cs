@@ -120,7 +120,7 @@ public static class CueTestSetups
         new Setup
         {
             Name = "Life as a cost",
-            Hint = "The Hubris life-cost cards. Every time you lose life on your turn, Korybant gains 1 Attack and Cadmus summons a Peltast (3 times a turn). End turn: Strix takes 1 life and grows, Hygieia heals 2, Blood Debt repays 6.",
+            Hint = "The Hubris life-cost cards. Every time you lose life on your turn, Korybant gains 1 Attack and Cadmus summons an Ekdromos (5 times a turn). End turn: Strix takes 1 life and grows, Hygieia heals her neighbours, Blood Debt repays 6.",
             HumanRow = T(typeof(Korybant), typeof(Cadmus)),
             HumanHand = T(typeof(BloodOath), typeof(Machaira), typeof(Ichor), typeof(BloodDebt), typeof(Nekyia),
                 typeof(AcolyteOfHera), typeof(Strix), typeof(Hygieia)),
@@ -129,7 +129,7 @@ public static class CueTestSetups
         new Setup
         {
             Name = "Discarding",
-            Hint = "The Hubris discard set. Pick Hecate on the Rituals row: Minor discards your hand and redraws it. Each discard: Sibyl draws, Penelope summons a Peltast, Waters of Lethe makes Scroll, Hecate's Torch burns a random enemy, Crossroads banks Gold (3 times a turn each).",
+            Hint = "The Hubris discard set. Pick Hecate on the Rituals row: Minor discards your hand and redraws it. Each discard: Sibyl draws, Penelope summons a Peltast, Waters of Lethe makes Scroll, Hecate's Torch burns a random enemy, Crossroads banks Gold (5 times a turn each).",
             HumanRow = T(typeof(SibylOfCumae), typeof(Penelope)),
             HumanHand = T(typeof(AcolyteOfHecate), typeof(Hoplite), typeof(Sheep), typeof(BloodOath), typeof(Smite)),
             HumanTrinkets = T(typeof(WatersOfLetheTrinket), typeof(HecatesTorchTrinket), typeof(CrossroadsOfferingTrinket),

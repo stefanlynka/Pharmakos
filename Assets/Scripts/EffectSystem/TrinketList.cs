@@ -180,11 +180,15 @@ public class PeltastTrumpetTrinket : Trinket<PeltastTrumpetTrinketEffectDef>
     public PeltastTrumpetTrinket()
     {
         Name = "Peltast Trumpet";
-        Description = "When you use a ritual: summon a 1/1 Peltast";
+        Description = "When you use a ritual: summon a 1/1 Peltast (5 times a turn)";
     }
 }
 public class PeltastTrumpetTrinketEffectDef : TrinketPlayerEffect
 {
+    PerTurnCap cap;
+
+    public override int StateKey => cap.UsedThisTurn(Owner.GameState);
+
     public PeltastTrumpetTrinketEffectDef(Player owner)
     {
         Owner = owner;
@@ -203,7 +207,7 @@ public class PeltastTrumpetTrinketEffectDef : TrinketPlayerEffect
 
     private void OnRitualUsed(Ritual ritual)
     {
-        if (ritual.Owner == TargetPlayer)
+        if (ritual.Owner == TargetPlayer && cap.TryUse(TargetPlayer.GameState))
         {
             Peltast peltast = new Peltast();
             peltast.Init(TargetPlayer);
@@ -223,7 +227,7 @@ public class PeltastTrumpetTrinketEffectDef : TrinketPlayerEffect
 
     protected override string GetDescription()
     {
-        return "When you use a ritual: summon a 1/1 Peltast";
+        return "When you use a ritual: summon a 1/1 Peltast (5 times a turn)";
     }
 }
 
@@ -233,12 +237,16 @@ public class GoldenFleeceTuftTrinket : Trinket<GoldenFleeceTuftTrinketEffectDef>
     public GoldenFleeceTuftTrinket()
     {
         Name = "Golden Fleece Tuft";
-        Description = "When you use a ritual: gain 1 gold";
+        Description = "When you use a ritual: gain 1 gold (5 times a turn)";
         AvailableAsStartingTrinket = false;
     }
 }
 public class GoldenFleeceTuftTrinketEffectDef : TrinketPlayerEffect
 {
+    PerTurnCap cap;
+
+    public override int StateKey => cap.UsedThisTurn(Owner.GameState);
+
     public GoldenFleeceTuftTrinketEffectDef(Player owner)
     {
         Owner = owner;
@@ -257,7 +265,7 @@ public class GoldenFleeceTuftTrinketEffectDef : TrinketPlayerEffect
 
     private void OnRitualUsed(Ritual ritual)
     {
-        if (ritual.Owner == TargetPlayer)
+        if (ritual.Owner == TargetPlayer && cap.TryUse(TargetPlayer.GameState))
         {
             TargetPlayer.ChangeOffering(OfferingType.Gold, 1);
             MarkTriggered();
@@ -274,7 +282,7 @@ public class GoldenFleeceTuftTrinketEffectDef : TrinketPlayerEffect
 
     protected override string GetDescription()
     {
-        return "When you use a ritual: gain 1 gold";
+        return "When you use a ritual: gain 1 gold (5 times a turn)";
     }
 }
 
@@ -284,11 +292,15 @@ public class LyreOfApolloTrinket : Trinket<LyreOfApolloTrinketEffectDef>
     public LyreOfApolloTrinket()
     {
         Name = "Lyre of Apollo";
-        Description = "When you use a ritual: draw 2 cards";
+        Description = "When you use a ritual: draw 2 cards (5 times a turn)";
     }
 }
 public class LyreOfApolloTrinketEffectDef : TrinketPlayerEffect
 {
+    PerTurnCap cap;
+
+    public override int StateKey => cap.UsedThisTurn(Owner.GameState);
+
     public LyreOfApolloTrinketEffectDef(Player owner)
     {
         Owner = owner;
@@ -307,7 +319,7 @@ public class LyreOfApolloTrinketEffectDef : TrinketPlayerEffect
 
     private void OnRitualUsed(Ritual ritual)
     {
-        if (ritual.Owner == TargetPlayer)
+        if (ritual.Owner == TargetPlayer && cap.TryUse(TargetPlayer.GameState))
         {
             DrawCardAction drawAction = new DrawCardAction(TargetPlayer, TargetPlayer, 2);
             drawAction.SourceEffect = this;
@@ -325,7 +337,7 @@ public class LyreOfApolloTrinketEffectDef : TrinketPlayerEffect
 
     protected override string GetDescription()
     {
-        return "When you use a ritual: draw 2 cards";
+        return "When you use a ritual: draw 2 cards (5 times a turn)";
     }
 }
 
@@ -335,11 +347,15 @@ public class VialOfAmbrosiaTrinket : Trinket<VialOfAmbrosiaTrinketEffectDef>
     public VialOfAmbrosiaTrinket()
     {
         Name = "Vial of Ambrosia";
-        Description = "When you use a ritual: gain 3 life";
+        Description = "When you use a ritual: gain 3 life (5 times a turn)";
     }
 }
 public class VialOfAmbrosiaTrinketEffectDef : TrinketPlayerEffect
 {
+    PerTurnCap cap;
+
+    public override int StateKey => cap.UsedThisTurn(Owner.GameState);
+
     public VialOfAmbrosiaTrinketEffectDef(Player owner)
     {
         Owner = owner;
@@ -358,7 +374,7 @@ public class VialOfAmbrosiaTrinketEffectDef : TrinketPlayerEffect
 
     private void OnRitualUsed(Ritual ritual)
     {
-        if (ritual.Owner == TargetPlayer)
+        if (ritual.Owner == TargetPlayer && cap.TryUse(TargetPlayer.GameState))
         {
             ChangePlayerHealthAction healthAction = new ChangePlayerHealthAction(TargetPlayer, null, 3);
             healthAction.SourceEffect = this;
@@ -376,7 +392,7 @@ public class VialOfAmbrosiaTrinketEffectDef : TrinketPlayerEffect
 
     protected override string GetDescription()
     {
-        return "When you use a ritual: gain 3 life";
+        return "When you use a ritual: gain 3 life (5 times a turn)";
     }
 }
 

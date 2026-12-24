@@ -155,7 +155,7 @@ These are the only places outside this folder that know about it:
 - **Discard triggers:** `GameState.CardDiscarded` for effects, `EffectTrigger.OnOwnerDiscards` for followers. A trigger
   that takes the card itself (Keys of Hades) removes it from the graveyard and runs its action at once;
   `DiscardCardAction` then skips the fly-to-discard animation.
-- **"3 times a turn":** a `PerTurnCap` struct field (on the card or the effect) keyed on `GameState.TurnIndex`, which
+- **"5 times a turn":** a `PerTurnCap` struct field (on the card or the effect) keyed on `GameState.TurnIndex`, which
   `Player.DoEndOfTurnActions` increments and the GameState copy constructors copy. Being a struct field, it rides
   along with `MemberwiseClone` into the AI's copies.
 - **Doomed** dies through an On Enter `KillFollowerAction`, so "when a follower enters" effects see it before it dies.

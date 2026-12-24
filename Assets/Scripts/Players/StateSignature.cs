@@ -45,7 +45,10 @@ public static class StateSignature
 
         Add(ref hash, player.PlayerEffects.Count);
         foreach (PlayerEffect effect in player.PlayerEffects)
+        {
             Add(ref hash, effect.GetType().GetHashCode());
+            Add(ref hash, effect.StateKey);
+        }
 
         Add(ref hash, player.StartOfTurnActions.Count);
         Add(ref hash, player.EndOfTurnActions.Count);
@@ -84,7 +87,7 @@ public static class StateSignature
         Add(ref hash, follower.SkippedAttack ? 1 : 0);
         Add(ref hash, follower.Alive ? 1 : 0);
         Add(ref hash, follower.InnateEffects.Count);
-        Add(ref hash, follower.SpellsCastOnThisByOwner.Count);
+        Add(ref hash, follower.SpellsCastOnThis.Count);
 
         foreach (StaticEffect effect in AllStaticEffects)
         {

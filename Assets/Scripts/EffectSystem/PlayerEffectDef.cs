@@ -11,6 +11,9 @@ public abstract class PlayerEffect
     public abstract void Unapply(); // Currently not used. PlayerEffects are remade when deep copied so no need for now.
 
     public abstract PlayerEffectDescriptionData GetDescriptionData();
+
+    /// <summary>Anything in this effect that changes what it will do next (uses left this turn), for the AI's StateSignature.</summary>
+    public virtual int StateKey => 0;
 }
 
 public abstract class StaticPlayerEffect : PlayerEffect

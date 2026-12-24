@@ -87,7 +87,7 @@ public class KeraunosBlessing : HubrisTrinket<KeraunosEffectDef>
 public class AetosDiosBlessing : HubrisTrinket<AetosDiosEffectDef>
 {
     public AetosDiosBlessing() : base(DraftTrinketKind.Blessing, "B02", "Zeus", "Aetos Dios",
-        "Each fight starts with an Eagle of Zeus in your row (2/2 Archer, Sprint). Whenever you use a ritual, it gains +1 Attack",
+        "Each fight starts with an Eagle of Zeus in your row (2/2 Archer, Sprint). Whenever you use a ritual, it gains +1 Attack (5 times a turn)",
         DraftIcons.Zeus) { }
 }
 
@@ -185,7 +185,7 @@ public class ThePythiasTripodBlessing : DraftBlessing
 public class CaduceusBlessing : HubrisTrinket<CaduceusEffectDef>
 {
     public CaduceusBlessing() : base(DraftTrinketKind.Blessing, "B18", "Hermes", "Caduceus",
-        "When you discard a card, gain 1 Scroll (3 times a turn)", DraftIcons.Hermes) { }
+        "When you discard a card, add a Herald to your hand (5 times a turn)", DraftIcons.Hermes) { }
 }
 
 public class TheStolenCattleBlessing : HubrisTrinket<TheStolenCattleEffectDef>
@@ -197,7 +197,7 @@ public class TheStolenCattleBlessing : HubrisTrinket<TheStolenCattleEffectDef>
 public class HeraldOfTheGodsBlessing : HubrisTrinket<HeraldOfTheGodsEffectDef>
 {
     public HeraldOfTheGodsBlessing() : base(DraftTrinketKind.Blessing, "B20", "Hermes", "Herald of the Gods",
-        "When you use a Hermes ritual, add a Herald to your hand", DraftIcons.Hermes) { }
+        "When you use a Hermes ritual, add a Herald to your hand (5 times a turn)", DraftIcons.Hermes) { }
 }
 
 public class EleusinianMysteriesBlessing : DraftBlessing
@@ -227,7 +227,7 @@ public class CharonsObolBlessing : HubrisTrinket<CharonsObolEffectDef>
 public class AsphodelBlessing : HubrisTrinket<AsphodelEffectDef>
 {
     public AsphodelBlessing() : base(DraftTrinketKind.Blessing, "B25", "Hades", "Asphodel Meadows",
-        "At the start of your turn, summon a Doomed", DraftIcons.Hades) { }
+        "When an enemy Follower dies, summon a Doomed (5 times a turn)", DraftIcons.Hades) { }
 }
 
 public class LordOfTheDeadBlessing : HubrisTrinket<LordOfTheDeadEffectDef>
@@ -282,7 +282,7 @@ public class TheEndlessKraterBlessing : DraftBlessing
 public class ThyrsusBlessing : DraftBlessing
 {
     public ThyrsusBlessing() : base("B34", "Dionysus", "Thyrsus",
-        "When you sacrifice a Follower, summon a Satyr (3 times a turn)", DraftIcons.Dionysus) { }
+        "When you sacrifice a Follower, summon a Satyr (5 times a turn)", DraftIcons.Dionysus) { }
 }
 
 public class TheHearthBlessing : HubrisTrinket<TheHearthEffectDef>
@@ -294,14 +294,14 @@ public class TheHearthBlessing : HubrisTrinket<TheHearthEffectDef>
 
 public class FirstPortionBlessing : HubrisTrinket<FirstPortionEffectDef>
 {
-    public FirstPortionBlessing() : base(DraftTrinketKind.Blessing, "B36", "Hestia", "First Portion",
-        "The first time each turn you use a ritual, gain 2 Crop", DraftIcons.Hestia) { }
+    public FirstPortionBlessing() : base(DraftTrinketKind.Blessing, "B36", "Hestia", "Shared Meal",
+        "When you play a Follower, summon an Ekdromos (5 times a turn)", DraftIcons.Hestia) { }
 }
 
 public class HearthWarmthBlessing : HubrisTrinket<HearthWarmthEffectDef>
 {
     public HearthWarmthBlessing() : base(DraftTrinketKind.Blessing, "B37", "Hestia", "Hearth-Warmth",
-        "When you use a ritual on a friendly Follower, give its neighbours +1/+1", DraftIcons.Hestia) { }
+        "When you use a ritual on a friendly Follower, give its neighbours +1/+1 (5 times a turn)", DraftIcons.Hestia) { }
 }
 
 public class CalliopesStylusBlessing : DraftBlessing
@@ -350,7 +350,7 @@ public class FennelStalkBlessing : DraftBlessing
 public class TorchbearerBlessing : HubrisTrinket<TorchbearerEffectDef>
 {
     public TorchbearerBlessing() : base(DraftTrinketKind.Blessing, "B45", "Hecate", "Torchbearer",
-        "When you discard a card, draw a card (3 times a turn)", DraftIcons.Hecate) { }
+        "When you discard a card, draw a card (5 times a turn)", DraftIcons.Hecate) { }
 }
 
 public class KeysOfHadesBlessing : HubrisTrinket<KeysOfHadesEffectDef>
@@ -507,5 +507,5 @@ public class AmaltheasHornTrinket : DraftNewTrinket
 // The savour of the burnt offering, the gods' share.
 public class KnisaTrinket : DraftNewTrinket
 {
-    public KnisaTrinket() : base("K12", "Knisa", "When you use a ritual, deal 1 damage to a random enemy", DraftIcons.Knisa) { }
+    public KnisaTrinket() : base("K12", "Knisa", "When you use a ritual, deal 1 damage to a random enemy (5 times a turn)", DraftIcons.Knisa) { }
 }

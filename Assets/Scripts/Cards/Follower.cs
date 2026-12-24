@@ -36,8 +36,8 @@ public class Follower : Card, ITarget
     public SortedSet<TriggeredFollowerEffectInstance> OnKillEffects = new SortedSet<TriggeredFollowerEffectInstance>();
     public SortedSet<TriggeredFollowerEffectInstance> OnTargetedEffects = new SortedSet<TriggeredFollowerEffectInstance>();
 
-    public List<Spell> SpellsCastOnThisByOwner = new List<Spell>();
-    //public List<Spell> SpellsCastOnThisByOpponent = new List<Spell>();
+    /// <summary>A plain copy of every spell cast on this, by either side, in order (Hephaestus Major returns them).</summary>
+    public List<Spell> SpellsCastOnThis = new List<Spell>();
 
     //public static int IDIndex = 0;
     //public int Index = 0;
@@ -209,6 +209,10 @@ public class Follower : Card, ITarget
         OnDrawBloodEffects = new SortedSet<TriggeredFollowerEffectInstance>();
         OnKillEffects = new SortedSet<TriggeredFollowerEffectInstance>();
         OnTargetedEffects = new SortedSet<TriggeredFollowerEffectInstance>();
+
+        // Its own list, or spells the AI tries in its copies would be recorded on the real follower. The spells
+        // themselves are only read (MakeBaseCopy), so they can be shared.
+        SpellsCastOnThis = new List<Spell>(SpellsCastOnThis);
 
         InnateEffects = new List<FollowerEffect>();
         _referencedPreviewCards = null;
@@ -677,7 +681,7 @@ public class Follower : Card, ITarget
         SortedSet<TriggeredFollowerEffectInstance> onTargetdEffects = new SortedSet<TriggeredFollowerEffectInstance>(OnTargetedEffects);
         TriggeredFollowerEffectInstance.TriggerAll(onTargetdEffects, EffectTrigger.OnTargeted);
 
-        if (spell.Owner == Owner) SpellsCastOnThisByOwner.Add(spell.MakeBaseCopy() as Spell);
+        SpellsCastOnThis.Add(spell.MakeBaseCopy() as Spell);
     }
 
     public override Dictionary<OfferingType, int> GetCosts()

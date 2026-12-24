@@ -206,20 +206,26 @@ public class Prometheus : DraftFollower
         "Start of your turn: Lose 3 life\nEnd of your turn: Gain 3 life", "Chiron", IconType.Sundial) { }
 }
 
+// 24 Dec 2026, Stefan: heals her neighbours (the draft gained 2 life).
 public class Hygieia : BuiltFollower
 {
-    const int life = 2;
-
     public Hygieia() : base("Hygieia", 2, FollowerType.Divine, 1, 4,
-        "Start of your turn: Gain 2 life", "Asclepius", IconType.Sundial)
+        "End of your turn: Heal adjacent Followers to full health", "Asclepius", IconType.Sundial)
     {
         inherentValue = 2;
+        AffectsAdjacent = true;
     }
 
-    public override void DoStartOfMyTurnEffects()
+    public override void DoEndOfMyTurnEffects()
     {
-        base.DoStartOfMyTurnEffects();
-        if (Alive) LifeCost.Heal(Owner, life);
+        base.DoEndOfMyTurnEffects();
+        if (!Alive) return;
+        foreach (Follower neighbour in Owner.BattleRow.GetAdjacentFollowers(this))
+        {
+            int missing = neighbour.MaxHealth - neighbour.CurrentHealth;
+            if (neighbour.CurrentHealth > 0 && missing > 0)
+                Owner.GameState.ActionHandler.AddAction(new HealAction(neighbour, this, missing));
+        }
     }
 }
 
@@ -269,11 +275,11 @@ public class PyreOfPatroclus : DraftSpell
 // Built. With Hecate Minor she can refill the hand she watched go.
 public class SibylOfCumae : BuiltFollower
 {
-    /// <summary>Its "3 times a turn"; on the card so state copies keep it.</summary>
+    /// <summary>Its "5 times a turn"; on the card so state copies keep it.</summary>
     public PerTurnCap Cap;
 
     public SibylOfCumae() : base("Sibyl of Cumae", 2, FollowerType.Mortal, 1, 4,
-        "When you discard a card, draw a card (3 times a turn)", "OracleOfDelphi", IconType.Star)
+        "When you discard a card, draw a card (5 times a turn)", "OracleOfDelphi", IconType.Star)
     {
         inherentValue = 2;
     }
@@ -308,11 +314,11 @@ public class SibylInstance : DrawCardsInstance
 // She unpicked her weaving every night to keep the suitors waiting. Her suitors are Peltasts. Built.
 public class Penelope : BuiltFollower
 {
-    /// <summary>Its "3 times a turn"; on the card so state copies keep it.</summary>
+    /// <summary>Its "5 times a turn"; on the card so state copies keep it.</summary>
     public PerTurnCap Cap;
 
     public Penelope() : base("Penelope", 2, FollowerType.Mortal, 1, 4,
-        "When you discard a card, summon a 1/1 Peltast (3 times a turn)", "Reverie", IconType.Star, null,
+        "When you discard a card, summon a 1/1 Peltast (5 times a turn)", "Reverie", IconType.Star, null,
         () => new Peltast())
     {
         inherentValue = 2;
@@ -488,18 +494,18 @@ public class DiesOnEnterInstance : TriggeredFollowerEffectInstance
 public class Adonis : DraftFollower
 {
     public Adonis() : base("Adonis", 2, FollowerType.Mortal, 1, 3,
-        "When another of your Followers dies on your turn, summon a 1/1 Peltast (3 times a turn)", "Podalirius",
+        "When another of your Followers dies on your turn, summon a 1/1 Peltast (5 times a turn)", "Podalirius",
         IconType.Skull, null, () => new Peltast()) { }
 }
 
 // The Fate who cuts the thread. Built.
 public class Atropos : BuiltFollower
 {
-    /// <summary>Its "3 times a turn"; on the card so state copies keep it.</summary>
+    /// <summary>Its "5 times a turn"; on the card so state copies keep it.</summary>
     public PerTurnCap Cap;
 
     public Atropos() : base("Atropos", 2, FollowerType.Divine, 1, 4,
-        "When you cast a spell, summon a Doomed (3 times a turn)", "Melpomene", IconType.Scroll, null,
+        "When you cast a spell, summon a Doomed (5 times a turn)", "Melpomene", IconType.Scroll, null,
         () => new Doomed()) { }
 
     public override void SetupInnateEffects()
@@ -528,12 +534,12 @@ public class AtroposInstance : TriggeredFollowerEffectInstance
 // He sowed the dragon's teeth. Built.
 public class Cadmus : BuiltFollower
 {
-    /// <summary>Its "3 times a turn"; on the card so state copies keep it.</summary>
+    /// <summary>Its "5 times a turn"; on the card so state copies keep it.</summary>
     public PerTurnCap Cap;
 
     public Cadmus() : base("Cadmus", 2, FollowerType.Mortal, 1, 4,
-        "When you lose life on your turn, summon a 1/1 Peltast (3 times a turn)", "Menelaus", IconType.Star, null,
-        () => new Peltast())
+        "When you lose life on your turn, summon an Ekdromos (5 times a turn)", "Menelaus", IconType.Star, null,
+        () => new Ekdromos())
     {
         inherentValue = 2;
     }
@@ -548,12 +554,12 @@ public class Cadmus : BuiltFollower
     }
 }
 
-public class CadmusInstance : SummonPeltastInstance
+public class CadmusInstance : SummonFollowerInstance
 {
     public CadmusInstance(FollowerEffect def, Follower affectedFollower, int offsetFromOwner = 0, int effectNum = 0,
         EffectTrigger effectTrigger = EffectTrigger.None) : base(def, affectedFollower, offsetFromOwner, effectNum, effectTrigger)
     {
-        SummonPositionOffset = 1;
+        Init(typeof(Ekdromos), 1);
     }
 
     public override void Trigger(ITarget target = null, int amount = 0)
@@ -568,7 +574,7 @@ public class CadmusInstance : SummonPeltastInstance
 public class Moros : DraftFollower
 {
     public Moros() : base("Moros", 2, FollowerType.Divine, 1, 4,
-        "When your opponent loses life on your turn, summon a Doomed (3 times a turn)", "Charon", IconType.Skull, null,
+        "When your opponent loses life on your turn, summon a Doomed (5 times a turn)", "Charon", IconType.Skull, null,
         () => new Doomed()) { }
 }
 

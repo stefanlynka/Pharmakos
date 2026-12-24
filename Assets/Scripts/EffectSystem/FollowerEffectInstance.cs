@@ -857,7 +857,7 @@ public class AddSpellsCastOnThisToHandInstance : TriggeredFollowerEffectInstance
         amount = Mathf.Min(CardHandler.HighestSpellCost, amount);
         if (!CardHandler.SpellsByCost.ContainsKey(amount)) return;
 
-        foreach (Spell spell in AffectedFollower.SpellsCastOnThisByOwner)
+        foreach (Spell spell in AffectedFollower.SpellsCastOnThis)
         {
             Spell spellCopy = spell.MakeBaseCopy() as Spell;
             spellCopy.Init(SpellReceivingPlayer);

@@ -164,6 +164,20 @@ public abstract class HubrisRewardEffect : TrinketPlayerEffect
             Queue(new CreateOfferingAction(Owner, type, amount, Owner.ITargetID, Owner.ITargetID));
     }
 
+    /// <summary>Adds a new card to the owner's hand.</summary>
+    protected void AddToHand(Card card)
+    {
+        card.Init(Owner);
+        Queue(new AddCardCopyToHandAction(card));
+    }
+
+    /// <summary>Summons a new follower at the right end of the owner's row (nothing happens if it's full).</summary>
+    protected void Summon(Follower follower, bool createCrops = true)
+    {
+        follower.Init(Owner);
+        Queue(new SummonFollowerAction(follower, -1, createCrops));
+    }
+
     /// <summary>The opponent or one of their followers, at random (the game's "random enemy").</summary>
     protected ITarget RandomEnemy()
     {

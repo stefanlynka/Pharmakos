@@ -85,7 +85,7 @@ public class HecateMinor : Ritual, IHubrisContent
 // R11, Dark of the Moon. Built (24 Dec 2026: a Doomed, where the draft gave 1 Bone).
 public class HecateMajor : Ritual, IHubrisContent
 {
-    public const string Text = "When you discard a card, summon a Doomed (3 times a turn)";
+    public const string Text = "When you discard a card, summon a Doomed (5 times a turn)";
 
     public HecateMajor()
     {

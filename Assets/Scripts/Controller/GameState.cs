@@ -61,7 +61,7 @@ public class GameState
 
     public Follower LastFollowerThatDied = null;
     public int FollowerDeathsThisTurn = 0;
-    /// <summary>Counts turns (both players') this fight; per-turn caps ("3 times a turn") compare against it.</summary>
+    /// <summary>Counts turns (both players') this fight; per-turn caps ("5 times a turn") compare against it.</summary>
     public int TurnIndex = 0;
     public bool IsSimulated = false;
 
