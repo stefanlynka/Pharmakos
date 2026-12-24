@@ -13,6 +13,8 @@ static class HubrisSounds
     const string Drum = "Audio/Instruments/Percussion/BDrumNewhit_v7_rr1_Sum";
     const string Gong = "Audio/Instruments/Percussion/gongHit_fff";
     const string Thunder = "Audio/SFX/Thunder";
+    const string Pluck = "Audio/SFX/Shop/ThreadPluck_0";
+    const string Arrow = "Audio/SFX/Arrow";
 
     static AudioHandler Audio => View.Instance != null ? View.Instance.AudioHandler : null;
 
@@ -49,6 +51,10 @@ static class HubrisSounds
 
     /// <summary>One letter of HECATOMB lands: a low drum, deeper and louder toward the last (progress 0 to 1).</summary>
     public static void Letter(float progress) => Play(Drum, Mathf.Lerp(0.5f, 0.95f, progress), Mathf.Lerp(0.85f, 0.6f, progress));
+
+    /// <summary>Apollo's bow, heard but not seen: a low plucked string.</summary>
+    public static void Loose() => Play(Pluck, 0.8f, 0.75f);
+    public static void ArrowHit() => Play(Arrow, 0.6f, 0.9f);
 
     /// <summary>A follower falls Sick: one soft low drum.</summary>
     public static void FallSick() => Play(Drum, 0.35f, 0.5f);

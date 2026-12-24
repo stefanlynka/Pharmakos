@@ -10,7 +10,7 @@ decision is made, log it below and fix the page it changes.
 | [Catalogue.md](Catalogue.md) | Every follower, spell, ritual, trinket and enemy deck, with where players get it and who uses it. Generated from the code; regenerate after content changes. |
 | [../Hubris.md](../Hubris.md) | The Hubris spec (the hook): the line, the Hecatomb, the Ire, god fights. |
 | [HubrisContent.md](HubrisContent.md) | Content for a run with Hubris (Dec 2026, second pass): Zeus's god fight, favours, blessings for every ritual god, anathemas (curses), the Acolytes, god pools, and the cards, rituals and trinkets that let every offering reach the line. Every item has an ID and a status. |
-| [GodFights.md](GodFights.md) | Pitch (24 Dec 2026): Ares's and Apollo's god fights in full: rules, cards, decks by Hecatomb, who comes when, the look, the art list and what to build. |
+| [GodFights.md](GodFights.md) | Built (24 Dec 2026): Ares's and Apollo's god fights in full: rules, cards, decks by Hecatomb, who comes when, the look, the art list and what to build. |
 | [../StyleGuide.md](../StyleGuide.md) | Visual rules (not design, but every content pitch has to fit it). |
 
 ## How we write these
@@ -59,6 +59,7 @@ Newest first. One line per decision: date, what, who, where it's written.
 
 | Date | Decision | By | Page |
 |---|---|---|---|
+| 2026-12-24 | Ares and Apollo get their full look made in the engine (spears, sparks and a burning row; sun shafts, golden arrows and dark flecks on the Sick), with no new paintings for now. Layout and timing are the agent's picks. | Stefan | [GodFights.md](GodFights.md) |
 | 2026-12-24 | Ares and Apollo are built as god fights, with stand-in art and simple lighting; the full look comes later. The god you neglected answers a Hecatomb. With it, Phobos and Deimos cost 1 Gold (was 0) and Apollo's Plague moves from Troy's rewards to the shop after beating Apollo. Borrowed icons, the look of each fight and the board marks are the agent's picks. | Stefan | [GodFights.md](GodFights.md) |
 | 2026-12-24 | The Tallest Tree strikes only followers and not on Zeus's first turn; no Twist of Fate on his first turn, and at the first Hecatomb only every second turn. The Hecatomb is staged on the board, not in an overlay: lights out, the word letter by letter, eyes of light on the player. The counter carries no text, only a hover popup (its dish design is Claude's). | Stefan | [Hubris.md](../Hubris.md) |
 | 2026-12-24 | The Hecatomb line is 15, then 25, then 35. Zeus gets a better starting row, a Twist of Fate every turn (was every second) and a stronger deck at each of the first three Hecatombs, set by feel without sims (tiers, and 5/6/7 Gold a turn, chosen by the agent). Gods get their own grand portrait holder, and a god fight must be recognisable from a screenshot. | Stefan | [../Hubris.md](../Hubris.md), [HubrisContent.md](HubrisContent.md) |

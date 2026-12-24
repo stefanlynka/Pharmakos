@@ -138,7 +138,14 @@ public class AmbientStrokes : MonoBehaviour
         {
             Stroke stroke = strokes[i];
             stroke.Age += dt;
-            if (stroke.Age >= Lifetime(stroke)) Respawn(stroke);
+            float over = stroke.Age - Lifetime(stroke);
+            if (over >= 0f)
+            {
+                Respawn(stroke);
+                // Keep the time left over: after a long hitch every stroke is past its end, and starting them all from
+                // zero would leave the whole layer painting and wiping in step
+                stroke.Age = over % Lifetime(stroke);
+            }
 
             float reveal = PaintIn > 0f ? BrushStroke.EaseOutCubic(Mathf.Clamp01(stroke.Age / PaintIn)) : 1f;
             float wipeAge = stroke.Age - PaintIn - stroke.Hold;

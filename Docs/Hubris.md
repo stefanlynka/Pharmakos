@@ -281,7 +281,8 @@ see how big turns get) and **off in release builds**. All its numbers are in
   board's far edge was, a warm light falls on the god alone, lightning flickers every 6 to 13 s, and the enemy's deck,
   offerings, hand and buffs stand aside for the wider holder. Ares and Apollo have their
   own look (`looks` on the prefab): ember light, black smoke and far drums; hard gold noon and ochre haze. Their holders are
-  cut from their altar's stone.
+  cut from their altar's stone. Each has a `GodSet` too: Ares kills the enemy with three thrown spears, plants more round
+  the board, and his row burns as Bloodlust grows; Apollo looses one volley of golden arrows and stands in shafts of sun.
 - **Zeus's fight** (17 Dec; design in `Design/HubrisContent.md` §2, Z0–Z2). He comes down with a full row and Lightning in hand
   (he casts it on his first turn), both stronger at the second and third Hecatomb, and fights with his own deck (`ZeusCards.cs`, placeholder paintings
   borrowed from existing cards) and his rule, **the Tallest Tree**: at the start of his turn his bolts strike your

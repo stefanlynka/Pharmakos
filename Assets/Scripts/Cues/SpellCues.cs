@@ -69,7 +69,14 @@ public static class SpellCues
             { nameof(SibyllineLeaves), Painted("CastHerald", "Sea", PaintMotion.Fan, PaintedCastLanding.Card) },
             { nameof(Echo), Painted("CastMirror", "Sea", PaintMotion.Spiral, PaintedCastLanding.Card) },
             { nameof(ApollosPlague), Painted("CastHaunt", "Ink", PaintMotion.Ash, PaintedCastLanding.Row) },
-            { nameof(ArrowsOfSmintheus), Painted("CastHaunt", "Gold", PaintMotion.Rays, PaintedCastLanding.Row) },
+            { nameof(ArrowsOfSmintheus), new SpellCueDef("CastHaunt")
+                {
+                    Vfx = (spell, target) => new PaintedCastVfx
+                    {
+                        StrokeSet = "Gold", Motion = PaintMotion.Rays, Landing = PaintedCastLanding.Row, Strike = false,
+                        Then = () => new SmintheusVolleyVfx(spell.Owner.GetOtherPlayer()),
+                    },
+                } },
             { nameof(PyreOfPatroclus), Painted("CastRites", "Fire", PaintMotion.Embers, PaintedCastLanding.Row) },
             { nameof(AgedWine), Painted("CastDraught", "Blood", PaintMotion.Spiral, PaintedCastLanding.Card) },
             { nameof(Pomegranate), Painted("CastHarvest", "Blood", PaintMotion.Petals, PaintedCastLanding.Row) },

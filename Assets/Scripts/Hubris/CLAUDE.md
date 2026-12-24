@@ -24,6 +24,7 @@ release builds unless `HubrisSettings.InReleaseBuilds` is ticked.
 | `FallSickAnimation.cs`, `SickHaze.cs`, `ErisApple.cs` | The marks on the board (view only). Prefabs of the same names in `Resources/Hubris`. |
 | `ZeusStormMarker.cs` | The storm clouds, one over each follower (or the player) the next bolts will hit (view only), and `TallestTreeStrikeVfx` (each bolt falls from its cloud). `Instance` is the first cloud and spawns one more from the prefab per extra bolt. Prefab `Resources/Hubris/ZeusStorm` (Ink cloud, Gold glints, a glint light; material `Resources/Hubris/BrushStrokeStorm`), loaded by `HubrisHud.Ensure`. |
 | `GodStage.cs` | The place a god brings (view only): the board's light and storm in the Ire and the god fight, the strike, the shattering of the old holder, the descent of the god's. Prefab `Resources/Hubris/GodStage`. |
+| `GodSet.cs`, `Missiles.cs`, `RowSmoulder.cs` | A god's own dressing on the stage prefab ("Ares Set", "Apollo Set"): the volley that kills the enemy, what is planted round the board, air layers, lights, sounds. Every spear and arrow is an object standing where it lands; `Missiles.Fly` brings it in along its own shaft. `Missiles.ShootArrow` is the single arrow (prefab `GodStage/GodArrow`). `RowSmoulder` burns by the Attack shown above base on the enemy's row. |
 | `HubrisMoment.cs` | HECATOMB (falling letters, the eye pools) and the arrival title; the `Moment` object on the HubrisHUD prefab. |
 | `HubrisHud.cs` | The counter and the Ire tint. Prefab `Resources/Hubris/HubrisHUD`, loaded by `Ensure()`. |
 | `HubrisLog.cs` | Dev-only CSV of every player turn and Hubris event at `Claude/Hubris/hubris_log.csv`. |
@@ -33,10 +34,12 @@ release builds unless `HubrisSettings.InReleaseBuilds` is ticked.
 Editor: `Tools > Hubris > Build God Stage` / `Add Moment To HUD` (`Editor/GodStageBuilder.cs`) made the stage prefab, its
 meshes and the moment. Running them again overwrites hand edits to those objects (materials are kept), so prefer
 editing the prefabs. Textures: `Tools/Hubris/make_god_stage.py`.
+`Build God Sets (Ares, Apollo)` (`Editor/GodSetBuilder.cs`) made the two sets, the arrow prefab and the Sick flecks; it
+replaces only those. `Build God Stage` drops the sets and the per-god `Look`s, so avoid it.
 
 Tools: `Tools/Hubris/hubris_report.py` (summarises the log), `Tools/Hubris/make_sprites.py` (skull, pip and vignette
-sprites), `Tools/Audio/build_hubris_sounds.py` (the two stings, with a synthesised formant choir; `--no-choir` builds
-plain brass versions).
+sprites), `Tools/Audio/build_hubris_sounds.py` (the stings, with a synthesised formant choir; `--no-choir` builds
+plain brass versions, `--only Bronze SourLyre` just the named ones).
 
 ## Hooks into the game
 
@@ -97,7 +100,8 @@ These are the only places outside this folder that know about it:
 - **A MonoBehaviour that goes in a prefab needs a file of its own name.** In a shared file it compiles and `AddComponent`
   works, but the saved prefab has no component (the board marks first shipped empty that way).
 - **A god other than Zeus gets a `Look` on the `GodStage` prefab** (light, clouds, cloud outline, fight mood, far sound); its
-  holder takes the stone of its `AltarStyle`. Thunder and bolts are Zeus's only.
+  holder takes the stone of its `AltarStyle`. Thunder and bolts are Zeus's only; the others have a `GodSet`, which
+  `GodStage` finds by its God field and clears in `Restore()`.
 - **A start-of-turn action that an effect's `Apply` adds must have a null `DeepCopy`**, or every AI copy gets it twice.
 - **God rules go on in `Dress` without `View.UpdatePlayerBuffs`** (the model runs ahead of the arrival); the arrival
   animation refreshes the buff icons. A rule must reset with the god: `Dress` clears `PlayerEffects` and the delayed
@@ -155,6 +159,8 @@ These are the only places outside this folder that know about it:
   ritual.
 - **The soak bot** logs as mode `soak`. To make it cross, set `HUBRIS_OVERRIDE` to about 8 (or lower
   `HubrisSettings.StartingLine` and set it back to 15 afterwards).
+- **Film an arrival frame by frame** with `Time.captureFramerate = 30` and an `EditorApplication.update` hook that captures
+  every Nth frame: game time then steps evenly however slowly the editor renders. Set it back to 0 after.
 - **Time animations from `View.Instance.AnimationHandler.AnimationActionQueue` transitions.** A loop of
   `ScreenCapture.CaptureScreenshot` calls runs well behind its `WaitForSecondsRealtime`, so contact sheets overstate
   the gaps.

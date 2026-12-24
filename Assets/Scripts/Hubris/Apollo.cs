@@ -48,6 +48,7 @@ public static class Sickness
 public class SicknessBurnsAction : GameAction
 {
     Player actor;
+    List<Follower> burned; // for the animation of this run only; never copied
 
     public SicknessBurnsAction(Player actor)
     {
@@ -58,6 +59,7 @@ public class SicknessBurnsAction : GameAction
     {
         SicknessBurnsAction copy = (SicknessBurnsAction)MemberwiseClone();
         copy.actor = newOwner.GameState.GetTargetByID<Player>(actor.GetID());
+        copy.burned = null;
         return copy;
     }
 
@@ -81,10 +83,12 @@ public class SicknessBurnsAction : GameAction
             handler.AddAction(new DealDamageAction(actor, follower, damage));
         foreach (Follower follower in falling)
             handler.AddAction(new FallSickAction(follower));
+        burned = sick;
         base.Execute(simulated, sick.Count > 0);
     }
 
-    public override List<AnimationAction> GetAnimationActions() => new List<AnimationAction>();
+    public override List<AnimationAction> GetAnimationActions() =>
+        new List<AnimationAction> { new SicknessBurnsAnimation(this, burned ?? new List<Follower>()) };
 }
 
 /// <summary>A follower falls Sick (nothing happens if it already is, or has died).</summary>

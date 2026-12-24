@@ -1,4 +1,4 @@
-"""Renders the Hubris system's two stings (HubrisSounds in Assets/Scripts/Hubris/HubrisAnimations.cs):
+"""Renders the Hubris system's stings (HubrisSounds in Assets/Scripts/Hubris/HubrisAnimations.cs):
 
     Hecatomb.wav    The line is crossed. A short low-brass call (D, D, then a long Eb a semitone above: the Ire's
                     unresolved menace) over timpani and a low gong, with a brief low choir swelling under the long note.
@@ -6,13 +6,16 @@
     GodArrives.wav  The god's face is revealed. The Eb falls back to a full D minor chord in brass and choir, on a heavy
                     hit: the tension the Hecatomb opened resolves, darkly. About 1.5 s before the tail.
 
+    Bronze.wav      Ares's spears strike: bronze on bronze (anvils and a brake drum) with a dark ring of gong under it.
+    SourLyre.wav    Apollo lands: a bright lyre chord (harp, D major) whose strings slacken until it is out of tune.
+
 Built from the game's own VSCO 2 CE samples (Assets/Resources/Audio/Instruments, read through their .sfz mappings) with
 the ritual builder's helpers (build_ritual_sounds.py: Library, Mix, the temple reverb, master). VSCO has no choir, so the
 choir is synthesised: low male voices (several slightly detuned voices per note, each a harmonic series with its own
 vibrato) shaped by "aw" vowel formants. It sits low and brief under the brass, never alone (dread sounds sit low: no
 hiss, no breath noise).
 
-    python Tools/Audio/build_hubris_sounds.py [--out <folder>] [--no-choir]
+    python Tools/Audio/build_hubris_sounds.py [--out <folder>] [--no-choir] [--only Bronze SourLyre]
 Output: Assets/Resources/Audio/SFX/Hubris/<Name>.wav (44.1 kHz, 16-bit stereo). Requires numpy.
 """
 import argparse
@@ -140,6 +143,40 @@ def god_arrives(L, choir):
     return rs.master(m.buf, rs.temple_ir(3.0, seed=9), wet=0.34, weight=weight)
 
 
+def bronze(L, choir):
+    m = rs.Mix(2.6)
+    percussion = "Percussion/"
+    m.add(rs.resample(L.file(percussion + "Anvil_Hit1_v3_Sum.wav"), 2 ** (-7 / 12)), 0.0, gain=0.6, dur=0.5, release=0.6)
+    m.add(rs.resample(L.file(percussion + "Anvil_Hit1_v2_Sum.wav"), 2 ** (-12 / 12)), 0.012, gain=0.55, pan=0.25, dur=0.7, release=0.7)
+    m.add(rs.resample(L.file(percussion + "BrakeDrum1_Hammer_v3_Sum.wav"), 2 ** (-9 / 12)), 0.0, gain=0.6, pan=-0.2, dur=0.4, release=0.5)
+    m.add(rs.resample(L.file(percussion + "gongHit_mf.wav"), 2 ** (-3 / 12)), 0.0, gain=0.4, dur=1.0, release=1.0)
+    m.add(L.note("Timpani", 38, 120), 0.0, gain=0.6, dur=0.4, release=0.4)
+    # Bronze, not steel: the top is taken off the anvils
+    return rs.master(rs.lowpass(m.buf, 4200.0), rs.temple_ir(1.8, seed=5), wet=0.22)
+
+
+def slacken(d, cents, start, over):
+    """The pitch slides down by `cents` from `start` seconds, over `over` seconds: a string losing its tension."""
+    t = np.arange(len(d)) / SR
+    x = np.clip((t - start) / over, 0, 1)
+    rate = 2 ** (-cents * x * x * (3 - 2 * x) / 1200.0)
+    at = np.concatenate([[0.0], np.cumsum(rate)[:-1]])
+    return np.stack([np.interp(at, np.arange(len(d)), d[:, c]) for c in range(2)], axis=1)
+
+
+def sour_lyre(L, choir):
+    m = rs.Mix(4.5)
+    # D major, strummed low to high; each string then slackens by its own amount, the third the most (it turns minor)
+    strings = [(50, 20), (57, 45), (62, 10), (66, 130), (69, 60), (74, 25)]
+    for i, (midi, cents) in enumerate(strings):
+        note = L.note("Harp", midi, 112)
+        note = note if note.ndim == 2 else np.stack([note, note], axis=1)
+        m.add(slacken(note, cents, 0.45, 1.1), 0.045 * i, gain=0.75, pan=-0.4 + 0.16 * i, dur=2.6, release=1.2)
+    # what is underneath when the brightness has gone: a low bowed Eb against the D
+    rs.chord(L, m, "ContrabassSusNV", [27], 0.9, 80, 0.5, 1.3, release=1.0)
+    return rs.master(m.buf, rs.temple_ir(2.8, seed=13), wet=0.3)
+
+
 def sub_hit(at):
     """The felt part of the hit: a sine dropping 90 -> 45 Hz (the ritual builder's recipe)."""
     buf = np.zeros((int(5.0 * SR), 2))
@@ -153,11 +190,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=DEFAULT_OUT)
     ap.add_argument("--no-choir", action="store_true")
+    ap.add_argument("--only", nargs="*", help="just these")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     L = rs.Library(SAMPLES)
     choir = not args.no_choir
-    for name, make in (("Hecatomb", hecatomb), ("GodArrives", god_arrives)):
+    for name, make in (("Hecatomb", hecatomb), ("GodArrives", god_arrives), ("Bronze", bronze), ("SourLyre", sour_lyre)):
+        if args.only and name not in args.only:
+            continue
         out = make(L, choir)
         path = os.path.join(args.out, name + ".wav")
         rs.write_wav(path, out)

@@ -1,8 +1,8 @@
 # God fights: Ares and Apollo
 
 Two more gods for the Hecatomb, next to Zeus (his fight is [HubrisContent.md](HubrisContent.md) §2). **Built**
-(24 Dec 2026): both fights play in Hubris runs with borrowed art and simple lighting. The full look (thrown spears, sun
-shafts and a golden volley, own paintings and music) is still to come. The numbers are by feel: played for a few turns in
+(24 Dec 2026): both fights play in Hubris runs with their full engine-made look (G3). Card and portrait paintings, icons
+and music are still borrowed (G4). The numbers are by feel: played for a few turns in
 the test chamber, never balanced or simulated.
 
 **Why these two.** Ares fights with Blood and Bone, Apollo with Crop and Scroll. Together they cover each offering once,
@@ -197,7 +197,9 @@ them in your row (B10) isn't affected.
 Same stage as Zeus (strike, sweep, descent, marble holder with the god's sigil), dressed for each god. One glance at a
 screenshot should name him.
 
-| | Zeus (built) | Ares | Apollo |
+All built. Each god's own things are a `GodSet` on the `GodStage` prefab.
+
+| | Zeus | Ares | Apollo |
 |---|---|---|---|
 | **Light** | Cold blue storm | Low ember orange, as if a city burns behind the board | Hard pale-gold noon, the only time the table is in daylight |
 | **Board's edges** | Storm clouds, lightning | Black smoke, drifting sparks, spears planted in the ground | Shafts of sun, a sallow haze low over your row |
@@ -236,16 +238,17 @@ Ember orange, not red, and ochre, not green: Blood red and Crop green already me
 - **Dragon of Ares:** `Images/Cards/Dragon.png`, finished and used by no card: a green serpent coiled round a tree.
 - Every other card in both decks, both gods' sigils, altars, altar stone, ritual paintings and invocation sounds.
 
-### Made in the engine, no painting
+### Made in the engine, no painting (done)
 
-- Ares: smoke and sparks (the storm's strokes, recoloured), planted and thrown spears, his row's glow.
-- Apollo: sun shafts, golden arrow strokes, the Sick haze.
+- Ares: smoke and sparks, planted and thrown bronze spears, the fire behind his row.
+- Apollo: sun shafts, golden arrows (his volley, the Far-Shooter's mark, Arrows of Smintheus), the low haze, the Sick haze
+  and its dark flecks.
 - Eris's apple marker, cut from the Golden Apple icon.
-- Sounds, mixed from what's in the project where possible.
+- Sounds: `Bronze` and `SourLyre` (`Tools/Audio/build_hubris_sounds.py`), plucked strings for the bow.
 
 ## What was built (G5)
 
-All of it, 24 Dec 2026, except the parts of item 7 marked below.
+All of it, 24 Dec 2026.
 
 1. **Gods by tier:** `HubrisGods` gives only Zeus tiers now. Give every god tiers, and let a tier leave an altar empty.
 2. **Rules:** Bloodlust, the Far-Shooter and the two Twist of Fate buffs, on the Tallest Tree's pattern.
@@ -255,8 +258,7 @@ All of it, 24 Dec 2026, except the parts of item 7 marked below.
 5. **Who comes:** the G1 table in `HubrisRules.ComingFor`, skipping beaten gods. The counter's preview then names the
    right god by itself.
 6. **Shop pools** in `GodRewards.cardPools`; Apollo's Plague leaves Troy.
-7. **The stage:** light, edges, strike and landing per god in `GodStage`, where only Zeus's bolts are special now. *Light, edges, far
-   sound and holder stone are in; each god's own strike and landing are not.* The Sick
+7. **The stage:** light, edges, strike and landing per god in `GodStage`, where only Zeus's bolts are special now. The Sick
    haze and Eris's apple follow `ZeusStormMarker`.
 8. **A test chamber row** to pick which god comes, and rule checks in `HubrisContentTests`.
 

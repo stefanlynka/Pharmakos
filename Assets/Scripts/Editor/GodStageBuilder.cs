@@ -13,13 +13,13 @@ using UnityEngine.UI;
 /// </summary>
 public static class GodStageBuilder
 {
-    const string Folder = "Assets/Resources/Hubris/GodStage";
-    const string PrefabPath = "Assets/Resources/Hubris/GodStage.prefab";
+    internal const string Folder = "Assets/Resources/Hubris/GodStage";
+    internal const string PrefabPath = "Assets/Resources/Hubris/GodStage.prefab";
     const string HudPath = "Assets/Resources/Hubris/HubrisHUD.prefab";
     static readonly Vector3 Place = new Vector3(0f, 28.4f, 31.6f);
 
     // ------------------------------------------------------------------------------------------ meshes ---
-    class Shape
+    internal class Shape
     {
         public readonly List<Vector3> V = new List<Vector3>();
         public readonly List<Vector2> U = new List<Vector2>();
@@ -95,7 +95,7 @@ public static class GodStageBuilder
         }
     }
 
-    static Material Stone(string name, string texture, Color colour, float smooth, Color glow)
+    internal static Material Stone(string name, string texture, Color colour, float smooth, Color glow)
     {
         string path = Folder + "/" + name + ".mat";
         Material m = AssetDatabase.LoadAssetAtPath<Material>(path);
@@ -116,7 +116,7 @@ public static class GodStageBuilder
         return m;
     }
 
-    static GameObject Part(string name, Transform parent, Mesh mesh, Material material)
+    internal static GameObject Part(string name, Transform parent, Mesh mesh, Material material)
     {
         var go = new GameObject(name);
         go.transform.SetParent(parent, false);
@@ -137,6 +137,7 @@ public static class GodStageBuilder
     }
 
     // ------------------------------------------------------------------------------------------- stage ---
+    /// <summary>Drops the gods' own sets (GodSetBuilder) and the per-god looks: build and set those again afterwards.</summary>
     [MenuItem("Tools/Hubris/Build God Stage")]
     public static void Build()
     {
@@ -278,7 +279,7 @@ public static class GodStageBuilder
         Debug.Log("GodStage built");
     }
 
-    static void Fill<T>(SerializedProperty array, T[] items) where T : Object
+    internal static void Fill<T>(SerializedProperty array, T[] items) where T : Object
     {
         array.arraySize = items.Length;
         for (int i = 0; i < items.Length; i++) array.GetArrayElementAtIndex(i).objectReferenceValue = items[i];

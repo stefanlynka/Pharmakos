@@ -66,6 +66,9 @@ public class GodStage : MonoBehaviour
     }
     [SerializeField] Look[] looks = new Look[0];
     Look look;
+    // The spears, arrows, sparks and sun of a god other than Zeus: children of the prefab, one per god
+    GodSet[] sets;
+    GodSet set;
     [SerializeField] float moodSeconds = 1.2f;
     [Tooltip("How much a far flash adds to the board's lights at its peak (scaled by the Screen Flashes option)")]
     [SerializeField] float flashStrength = 1.4f;
@@ -145,6 +148,7 @@ public class GodStage : MonoBehaviour
         if (Instance == null) return;
         Instance.TakeLook(rival);
         Instance.target = Instance.ire;
+        if (Instance.set != null) Instance.set.Coming();
         Instance.nextFlash = Time.time + 2.8f;
     }
 
@@ -158,6 +162,9 @@ public class GodStage : MonoBehaviour
         }
         Instance = this;
         target = normal;
+        sets = GetComponentsInChildren<GodSet>(true);
+        foreach (GodSet each in sets)
+            each.Prepare();
         holderHome = holder.localPosition;
         holder.gameObject.SetActive(false);
         godLightPeak = godLight.intensity;
@@ -201,6 +208,7 @@ public class GodStage : MonoBehaviour
     void TakeLook(string god)
     {
         look = Array.Find(looks, l => l.God == god);
+        set = Array.Find(sets, s => s.God == god);
         stormColour = look != null ? look.Light : god == "Zeus" ? zeusStorm : HubrisRules.ColourOf(god);
         cloudColour = look != null ? look.Clouds : stormMaterialColour;
         if (stormMaterial != null)
@@ -326,6 +334,11 @@ public class GodStage : MonoBehaviour
             for (int i = -1; i <= 1; i++)
                 PaintedBolt.Strike(centre + Vector3.right * (i * 60f), centre + Vector3.right * (i * 2.5f));
         }
+        else if (set != null)
+        {
+            set.Coming();
+            yield return set.Strike(Flash);
+        }
 
         Flash(1.6f);
         HubrisSounds.Strike(god);
@@ -441,6 +454,8 @@ public class GodStage : MonoBehaviour
             PaintedBolt.Strike(home, home + new Vector3(-13f, -5f, 0f));
             PaintedBolt.Strike(home, home + new Vector3(13f, -5f, 0f));
         }
+        else if (set != null)
+            set.Land();
         yield return new WaitForSeconds(0.45f);
         if (HubrisMoment.Instance != null)
             HubrisMoment.Instance.PlayArrival(god, onDone);
@@ -536,6 +551,9 @@ public class GodStage : MonoBehaviour
             if (piece.Key != null) piece.Key.sharedMaterial = piece.Value;
         restoned.Clear();
         look = null;
+        set = null;
+        foreach (GodSet each in sets)
+            each.Clear();
         cloudColour = stormMaterialColour;
         if (stormMaterial != null)
             stormMaterial.SetColor(ContourColor, cloudEdge);
