@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// The gods who come down after a Hecatomb (prototype placeholders: decks, health and entering followers are a first
-/// guess for playtesting, not designed content; see Docs/Hubris.md). A god fights with its own rituals, from
-/// RitualList by name ("HeraMajor"; a god without one leaves that altar empty). <see cref="Dress"/> turns the enemy
+/// The gods who come down after a Hecatomb: Zeus (Docs/Design/HubrisContent.md Z2), Ares and Apollo
+/// (Docs/Design/GodFights.md), each with three strengths, by Hecatomb. A god fights with its own rituals, from
+/// RitualList by name ("AresMajor"; a tier can leave an altar empty). <see cref="Dress"/> turns the enemy
 /// player into the god in place, so the fight, the player's board and every ID the view holds stay as they are.
 /// </summary>
 public static class HubrisGods
@@ -26,13 +26,15 @@ public static class HubrisGods
         public Func<Trinket>[] TwistBuffs;
         public int TwistInterval = 99;
         public int GoldPerTurn = 5;
+        /// <summary>Comes down without its Major ritual (that altar is empty).</summary>
+        public bool NoMajor;
     }
 
     /// <summary>
     /// Zeus by Hecatomb: his first, second, and third (and later) coming this run. Each brings a wider row, a deck with
     /// fewer shields and more monsters, and more Gold to play it with. His storm gathers every
     /// other turn the first time, every turn after that, and never on the turn he arrives.
-    /// Declared before <see cref="gods"/>, which reads it as it initialises.
+    /// The tiers are declared before <see cref="gods"/>, which reads them as it initialises.
     /// </summary>
     static readonly GodDef[] zeusTiers =
     {
@@ -64,52 +66,82 @@ public static class HubrisGods
         },
     };
 
-    // Card class names (CardList, ZeusCards). "Name*3" is three copies. Zeus's decks
-    // are in zeusTiers (Docs/Design/HubrisContent.md Z2); the others are still placeholders.
-    static readonly Dictionary<string, GodDef> gods = new Dictionary<string, GodDef>
+    /// <summary>
+    /// Ares (Docs/Design/GodFights.md, AR3): fast and fragile. No Major at his first coming: the AI recasts a lasting
+    /// ritual whenever it can pay and the copies stack, so with Bloodlust it could clear a row in one turn.
+    /// </summary>
+    static readonly GodDef[] aresTiers =
     {
-        ["Zeus"] = zeusTiers[0],
-        ["Hera"] = new GodDef
+        new GodDef
         {
-            Deck = new[] { "Hydra", "NemeanLion", "Lamia*2", "Peltast*3", "Hoplite*3", "Smite*2", "Blessing*3", "Confusion*2", "Vengeance" },
-            Entering = new[] { "NemeanLion", "Lamia" },
+            Deck = new[] { "Amazon*3", "Ekdromos*3", "Hoplite*2", "MareOfDiomedes", "Hippolyta", "Eris", "DragonOfAres", "DragonTeeth*2", "HarpeOfPerseus", "Roar" },
+            Entering = new[] { "Phobos", "Hoplite", "Amazon", "Hoplite", "Deimos" },
+            OpeningHand = new[] { "DragonTeeth" },
+            TwistBuffs = new Func<Trinket>[] { () => new DrumsOfWarTrinket() },
+            TwistInterval = 3,
+            NoMajor = true,
         },
-        ["Athena"] = new GodDef
+        new GodDef
         {
-            Deck = new[] { "Hoplite*3", "Phalangite*3", "ShieldOfAjax*2", "Odysseus", "Diomedes", "Gorgon", "Thureophoros*2", "Scry*2", "Blessing*2", "Smite" },
-            Entering = new[] { "Gorgon", "Hoplite" },
+            Deck = new[] { "Amazon*3", "Ekdromos*2", "MareOfDiomedes*2", "Phobos", "Deimos", "Hippolyta", "Eris", "DragonOfAres*2", "AcolyteOfAres", "DragonTeeth*2", "Roar" },
+            Entering = new[] { "Phobos", "Hoplite", "Amazon", "DragonOfAres", "Amazon", "Deimos" },
+            OpeningHand = new[] { "Roar", "HarpeOfPerseus" },
+            TwistBuffs = new Func<Trinket>[] { () => new DrumsOfWarTrinket() },
+            TwistInterval = 2,
+            GoldPerTurn = 6,
         },
-        ["Poseidon"] = new GodDef
+        new GodDef
         {
-            Deck = new[] { "Nereid*3", "Scylla", "Charybdis", "Drown*2", "Cyclops*2", "Pegasus", "Peltast*3", "Scry*2", "Smite*2" },
-            Entering = new[] { "Scylla", "Nereid" },
-        },
-        ["Hades"] = new GodDef
-        {
-            Deck = new[] { "Shade*3", "Charon", "Cerberus", "Keres*2", "Erinyes*2", "Haunt*3", "StygianPact*2", "Ataphoi*2", "Phantasma*2" },
-            Entering = new[] { "Cerberus", "Shade" },
-        },
-        ["Demeter"] = new GodDef
-        {
-            Deck = new[] { "Satyr*3", "Boar*3", "Pan", "Maenad*2", "Restoration*3", "Blessing*2", "Sheep*2", "Endymion" },
-            Entering = new[] { "Boar", "Pan" },
-        },
-        ["Hermes"] = new GodDef
-        {
-            Deck = new[] { "Ekdromos*3", "Hippeis*3", "Talaria*3", "Herald*3", "Pegasus*2", "Peltast*3", "Confusion*2" },
-            Entering = new[] { "Hippeis", "Ekdromos" },
-        },
-        ["Apollo"] = new GodDef
-        {
-            Deck = new[] { "Toxotes*3", "OracleOfDelphi", "Pytho", "Asclepius", "Cassandra", "Calchas", "Melpomene", "Podalirius", "Scry*3", "Blessing*2", "Smite*2", "PropheticDraught*2" },
-            Entering = new[] { "Pytho", "Toxotes" },
-        },
-        ["Ares"] = new GodDef
-        {
-            Deck = new[] { "Myrmidon*3", "Hippeis*2", "Phalangite*3", "Amazon*2", "Hippolyta", "DragonTeeth*2", "Roar*2", "Smite*2", "Achilles" },
-            Entering = new[] { "Achilles", "Myrmidon" },
+            Deck = new[] { "Amazon*3", "MareOfDiomedes*2", "Phobos", "Deimos", "Hippolyta*2", "Eris", "DragonOfAres*3", "AcolyteOfAres*2", "DragonTeeth*2", "Roar" },
+            Entering = new[] { "Phobos", "Amazon", "DragonOfAres", "Amazon", "DragonOfAres", "Hoplite", "Deimos" },
+            OpeningHand = new[] { "Roar", "Hippolyta", "HarpeOfPerseus" },
+            TwistBuffs = new Func<Trinket>[] { () => new DrumsOfWarTrinket() },
+            TwistInterval = 2,
+            GoldPerTurn = 7,
         },
     };
+
+    /// <summary>Apollo (Docs/Design/GodFights.md, AP3): slow and tightening; the sickness is the clock.</summary>
+    static readonly GodDef[] apolloTiers =
+    {
+        new GodDef
+        {
+            Deck = new[] { "Toxotes*4", "Paris", "Rat*3", "Cassandra", "OracleOfDelphi", "Chryses", "Blessing*2", "SibyllineLeaves", "Scry", "ArrowsOfSmintheus" },
+            Entering = new[] { "Paris", "Rat", "Cassandra", "Toxotes", "OracleOfDelphi" },
+            OpeningHand = new[] { "Blessing" }, // Paean
+            TwistBuffs = new Func<Trinket>[] { () => new NineDaysTrinket() },
+            TwistInterval = 3,
+        },
+        new GodDef
+        {
+            Deck = new[] { "Toxotes*3", "Paris*2", "Rat*2", "Cassandra", "OracleOfDelphi", "Chryses", "AcolyteOfApollo", "Helios", "Blessing*2", "SibyllineLeaves*2", "ArrowsOfSmintheus" },
+            Entering = new[] { "Paris", "Toxotes", "Asclepius", "Melpomene", "Cassandra", "OracleOfDelphi" },
+            OpeningHand = new[] { "Chryses" },
+            TwistBuffs = new Func<Trinket>[] { () => new NineDaysTrinket() },
+            TwistInterval = 2,
+            GoldPerTurn = 6,
+        },
+        new GodDef
+        {
+            Deck = new[] { "Toxotes*2", "Paris*3", "Rat", "Cassandra", "Chryses*2", "AcolyteOfApollo*2", "Helios", "Blessing*2", "SibyllineLeaves*2", "ArrowsOfSmintheus*2" },
+            Entering = new[] { "Paris", "Toxotes", "Melpomene", "Asclepius", "Cassandra", "Paris", "OracleOfDelphi" },
+            OpeningHand = new[] { "Chryses", "Blessing", "SibyllineLeaves" },
+            TwistBuffs = new Func<Trinket>[] { () => new NineDaysTrinket() },
+            TwistInterval = 1,
+            GoldPerTurn = 7,
+        },
+    };
+
+    // Card class names; "Name*3" is three copies.
+    static readonly Dictionary<string, GodDef[]> gods = new Dictionary<string, GodDef[]>
+    {
+        ["Zeus"] = zeusTiers,
+        ["Ares"] = aresTiers,
+        ["Apollo"] = apolloTiers,
+    };
+
+    /// <summary>The gods who can come down, in the order one stands in for another (HubrisRules.ComingFor).</summary>
+    public static readonly string[] Order = { "Zeus", "Ares", "Apollo" };
 
     /// <summary>
     /// Turns the live enemy player into the god, in place (its ID and view stay): its lasting effects, delayed actions,
@@ -172,12 +204,14 @@ public static class HubrisGods
         entering = new List<Follower>(enemy.StartingBattleRow);
     }
 
-    /// <summary>The rule a god fights with (Z0, Z3), or null. Zeus: the Tallest Tree, +1 damage per earlier Hecatomb.</summary>
+    /// <summary>The rule a god fights with, or null. Zeus: the Tallest Tree, +1 damage per earlier Hecatomb. Ares: Bloodlust. Apollo: the Far-Shooter.</summary>
     public static StaticPlayerEffect GodRule(Player god, string name, int crossingsBefore)
     {
         switch (name)
         {
             case "Zeus": return new TallestTreeEffectDef(god, TallestTreeDamage(crossingsBefore));
+            case "Ares": return new BloodlustEffectDef(god);
+            case "Apollo": return new FarShooterEffectDef(god);
             default: return null;
         }
     }
@@ -188,7 +222,7 @@ public static class HubrisGods
     static PlayerDetails Build(string god, int crossingsBefore)
     {
         if (!gods.ContainsKey(god))
-            Debug.LogWarning("Hubris: no placeholder deck for " + god + "; using Zeus's.");
+            Debug.LogWarning("Hubris: no deck for " + god + "; using Zeus's.");
         GodDef def = Def(god, crossingsBefore);
 
         var details = new PlayerDetails
@@ -204,8 +238,8 @@ public static class HubrisGods
             Pool = 1,
         };
         details.DeckBlueprint[1] = MakeCards(def.Deck);
-        details.MinorRituals[1] = MakeRitual(god + "Minor");
-        details.MajorRituals[1] = MakeRitual(god + "Major");
+        details.MinorRituals[1] = MinorRitual(god, crossingsBefore);
+        details.MajorRituals[1] = MajorRitual(god, crossingsBefore);
         details.Trinkets[1] = new List<Trinket>();
         details.TwistOfFateBuffs[1] = TwistBuffs(def);
         details.TwistOfFateIntervals[1] = def.TwistInterval;
@@ -249,14 +283,16 @@ public static class HubrisGods
         return buffs;
     }
 
-    /// <summary>A god's ritual by class name ("ZeusMajor"), or null if it has none.</summary>
-    public static Ritual GodRitual(string className) => MakeRitual(className);
+    /// <summary>Fresh copies of the rituals a god fights with, or null for an empty altar.</summary>
+    public static Ritual MinorRitual(string god, int crossingsBefore = 0) => MakeRitual(god + "Minor");
+    public static Ritual MajorRitual(string god, int crossingsBefore = 0) =>
+        Def(god, crossingsBefore).NoMajor ? null : MakeRitual(god + "Major");
 
     static GodDef Def(string god, int crossingsBefore)
     {
-        if (god != "Zeus" && gods.TryGetValue(god, out GodDef def))
-            return def;
-        return zeusTiers[Mathf.Clamp(crossingsBefore, 0, zeusTiers.Length - 1)];
+        if (!gods.TryGetValue(god, out GodDef[] tiers))
+            tiers = zeusTiers;
+        return tiers[Mathf.Clamp(crossingsBefore, 0, tiers.Length - 1)];
     }
 
     static List<Card> MakeCards(string[] entries)

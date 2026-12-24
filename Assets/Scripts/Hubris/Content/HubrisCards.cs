@@ -658,7 +658,7 @@ public class Hound : BuiltFollower
 // Ares's sons, Fear and Terror (blessing B10).
 public class Phobos : BuiltFollower
 {
-    public Phobos() : base("Phobos", 0, FollowerType.Divine, 2, 1, "Sprint\nOn Death: Your opponent loses 2 life", "Fury",
+    public Phobos() : base("Phobos", 1, FollowerType.Divine, 2, 1, "Sprint\nOn Death: Your opponent loses 2 life", "Fury",
         IconType.Skull, new[] { StaticEffect.Sprint }) { }
 
     public override void SetupInnateEffects()
@@ -677,7 +677,7 @@ public class Phobos : BuiltFollower
 
 public class Deimos : BuiltFollower
 {
-    public Deimos() : base("Deimos", 0, FollowerType.Divine, 2, 1, "Sprint\nOn Death: Your opponent loses 2 life", "Erinyes",
+    public Deimos() : base("Deimos", 1, FollowerType.Divine, 2, 1, "Sprint\nOn Death: Your opponent loses 2 life", "Erinyes",
         IconType.Skull, new[] { StaticEffect.Sprint }) { }
 
     public override void SetupInnateEffects()

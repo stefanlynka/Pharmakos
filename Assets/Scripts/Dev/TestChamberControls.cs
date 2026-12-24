@@ -5,16 +5,17 @@ using UnityEngine;
 
 /// <summary>
 /// The test chamber's dev controls and their legend (top left; dev builds only). One row per thing you can switch,
-/// each changed on its own: pick a row with Up / Down (or 1-6) and change it with Left / Right. F1 shows or hides the
+/// each changed on its own: pick a row with Up / Down (or 1-7) and change it with Left / Right. F1 shows or hides the
 /// legend. Rows: cue setups (CueTestSetups), showcase moments (ShowcaseSetups), the board, the player's two rituals
-/// (one god's pair at a time), the cue / cast volume and Hubris (off, or on with a line; HubrisRules). The legend is
+/// (one god's pair at a time), the cue / cast volume and Hubris (off, or on with a line; HubrisRules)
+/// and the god a Hecatomb brings (the one you neglected, or a god at a given strength). The legend is
 /// drawn at 1080p size and scaled up with the screen, so it reads the same at 4K.
 /// Called from Controller.HandleDevHotkeys and OnGUI.
 /// </summary>
 public static class TestChamberControls
 {
-    enum Row { Setup, Showcase, Board, Rituals, Audio, Hubris }
-    static readonly string[] RowNames = { "Setup", "Showcase", "Board", "Rituals", "Audio", "Hubris" };
+    enum Row { Setup, Showcase, Board, Rituals, Audio, Hubris, God }
+    static readonly string[] RowNames = { "Setup", "Showcase", "Board", "Rituals", "Audio", "Hubris", "God" };
 
     const string ShownPref = "Dev.TestChamberLegend";
     static Row selected;
@@ -62,6 +63,7 @@ public static class TestChamberControls
             case Row.Rituals: StepRituals(controller, step); break;
             case Row.Audio: CueTestSetups.StepVolume(step); break;
             case Row.Hubris: StepHubris(step); break;
+            case Row.God: StepGod(step); break;
         }
     }
 
@@ -76,6 +78,20 @@ public static class TestChamberControls
         index = ((index + step) % HubrisLines.Length + HubrisLines.Length) % HubrisLines.Length;
         int line = HubrisLines[index];
         HubrisRules.SetEnabled(line > 0, line);
+    }
+
+    // 0 = the game's own choice; then each god at each Hecatomb's strength.
+    const int GodTiers = 3;
+
+    static int GodIndex => HubrisRules.ChamberGod == null ? 0
+        : 1 + System.Array.IndexOf(HubrisGods.Order, HubrisRules.ChamberGod) * GodTiers + HubrisRules.ChamberTier;
+
+    static void StepGod(int step)
+    {
+        int count = 1 + HubrisGods.Order.Length * GodTiers;
+        int index = (GodIndex + step + count) % count;
+        HubrisRules.ChamberGod = index == 0 ? null : HubrisGods.Order[(index - 1) / GodTiers];
+        HubrisRules.ChamberTier = index == 0 ? -1 : (index - 1) % GodTiers;
     }
 
     // ------------------------------------------------------------------------------------------- boards ---
@@ -178,6 +194,9 @@ public static class TestChamberControls
                     ? "on, line " + HubrisRules.Line + (HubrisRules.Crossings > 0 ? "  (" + HubrisRules.Crossings + " come down)" : "")
                         + ",  best turn " + HubrisRules.BestTurnThisFight
                     : "off  (Ctrl+Shift+H anywhere)";
+            case Row.God:
+                return HubrisRules.ChamberGod == null ? "the one you neglected"
+                    : HubrisRules.ChamberGod + ",  as at Hecatomb " + (HubrisRules.ChamberTier + 1);
             default:
             {
                 AudioHandler audio = View.Instance != null ? View.Instance.AudioHandler : null;
@@ -228,7 +247,7 @@ public static class TestChamberControls
         float x = HubrisRules.Enabled ? 316f : 14f, y = 10f;
         CueTestSetups.Setup setup = CueTestSetups.Active;
         string hint = setup != null ? setup.Hint : "Pick Setup (1) or Showcase (2) and press Right to load one.";
-        string keys = "Up / Down or 1-6  pick a row      Left / Right  change it      F1  hide\n"
+        string keys = "Up / Down or 1-7  pick a row      Left / Right  change it      F1  hide\n"
             + "Capture: F5 push-in   F6 slow   F7 hide UI   F8 still      F11 loudness meter";
         float hintHeight = faint.CalcHeight(new GUIContent(hint), width - 8f);
         float keysHeight = faint.CalcHeight(new GUIContent(keys), width - 8f);

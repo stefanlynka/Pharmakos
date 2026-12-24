@@ -192,21 +192,9 @@ public class TheGoldenAppleEffectDef : HubrisRewardEffect
 
     public override void StartOfTurn(bool simulated)
     {
-        List<Follower> row = Owner.GetOtherPlayer().BattleRow.Followers;
-        if (row.Count < 2)
-            return;
-        Follower apple = ZeusTargeting.Tallest(Owner.GetOtherPlayer());
-        if (apple == null || apple.GetCurrentAttack() <= 0)
-            return;
-
-        int index = row.IndexOf(apple);
-        List<Follower> neighbours = new List<Follower>();
-        if (index > 0) neighbours.Add(row[index - 1]);
-        if (index < row.Count - 1) neighbours.Add(row[index + 1]);
-        if (neighbours.Count == 0)
-            return;
-        Follower target = neighbours[State.RNG.Next(0, neighbours.Count)];
-        Queue(new AttackWithFollowerAction(apple, target));
+        GameAction quarrel = Discord.Quarrel(Owner.GetOtherPlayer());
+        if (quarrel != null)
+            Queue(quarrel);
     }
 }
 

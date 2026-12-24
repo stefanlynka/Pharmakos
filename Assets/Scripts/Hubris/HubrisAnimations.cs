@@ -35,10 +35,11 @@ static class HubrisSounds
         Audio?.PlayRefusalRumble();
     }
 
-    /// <summary>The god comes down: thunder, a low gong and a drum.</summary>
-    public static void Strike()
+    /// <summary>The god comes down: a low gong and a drum, under thunder when it's Zeus.</summary>
+    public static void Strike(string god)
     {
-        Play(Thunder, 0.9f, 0.8f);
+        if (god == "Zeus")
+            Play(Thunder, 0.9f, 0.8f);
         Play(Gong, 0.6f, 0.5f);
         Play(Drum, 1f, 0.85f);
     }
@@ -49,11 +50,15 @@ static class HubrisSounds
     /// <summary>One letter of HECATOMB lands: a low drum, deeper and louder toward the last (progress 0 to 1).</summary>
     public static void Letter(float progress) => Play(Drum, Mathf.Lerp(0.5f, 0.95f, progress), Mathf.Lerp(0.85f, 0.6f, progress));
 
-    /// <summary>The god's holder lands: thunder under the arrival's brass.</summary>
-    public static void Land()
+    /// <summary>A follower falls Sick: one soft low drum.</summary>
+    public static void FallSick() => Play(Drum, 0.35f, 0.5f);
+
+    /// <summary>The god's holder lands: a drum (and Zeus's thunder) under the arrival's brass.</summary>
+    public static void Land(string god)
     {
         Play(Drum, 1f, 0.6f);
-        Play(Thunder, 0.8f, 0.7f);
+        if (god == "Zeus")
+            Play(Thunder, 0.8f, 0.7f);
     }
 
     /// <summary>The god relents: a low gong as its portrait burns (any drone still running stops).</summary>
@@ -184,7 +189,7 @@ public class GodStrikeAnimation : AnimationAction
             GodStage.Instance.Strike(viewPlayer, god, CallCallback);
             return;
         }
-        HubrisSounds.Strike();
+        HubrisSounds.Strike(god);
         CallCallback();
     }
 
@@ -285,7 +290,7 @@ public class GodArrivalAnimation : AnimationAction
         }
         View.Instance.UpdatePlayerBuffs();
 
-        HubrisSounds.Land();
+        HubrisSounds.Land(god);
         HubrisSounds.Arrived();
         PostFXPulse.Ritual(colour, 1f, 1.5f);
         AudioHandler audio = View.Instance.AudioHandler;

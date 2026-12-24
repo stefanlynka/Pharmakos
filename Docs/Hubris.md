@@ -85,7 +85,7 @@ These are the rules every later decision answers to.
 - When an activation would cross the line, the altar shows it before the click: the counter's preview, the rival's sign
   over the altar, the light shifting.
 - On the click: the ritual resolves as normal, then **HECATOMB** (screen-wide banner, deep brass hit, the counter blazes).
-- The fed god is the god of the ritual that crossed the line. The rival is fixed for each god (table below), so players
+- The fed god is the god of the ritual that crossed the line. The rival follows from what that ritual costs (below), so players
   learn it and can plan ("cross with Aphrodite and Hera comes").
 
 ### The Ire (Decided)
@@ -161,30 +161,10 @@ These are the rules every later decision answers to.
   replaces the current god) for the pros.
 - **Archiereus and the tutorial:** off, except the scripted first Hecatomb below.
 
-### Rival table (Proposed, placeholder)
-Grounded in myth where possible. Artemis would be the best rival for Aphrodite (Hippolytus honoured only Artemis and
-Aphrodite destroyed him), but Artemis has no ritual yet; rivals with rituals can fight with them.
-
-| Fed god | Rival | Why |
-|---|---|---|
-| Zeus | Hera | jealousy |
-| Hera | Zeus | |
-| Aphrodite | Athena | the Judgement of Paris (Artemis if she gets a ritual) |
-| Ares | Athena | Athena beats Ares at Troy |
-| Athena | Poseidon | the contest for Athens |
-| Poseidon | Athena | |
-| Demeter | Hades | Persephone |
-| Hades | Demeter | |
-| Dionysus | Hera | she drove him mad |
-| Apollo | Hermes | the stolen cattle |
-| Hermes | Apollo | |
-| Hephaestus | Ares | the net |
-| Hestia | Poseidon | he courted her and was refused |
-| Muse | Hera | Hera set the Sirens against the Muses |
-| Old Ones | Zeus | Typhon |
-
-That is nine rival gods (Hera, Zeus, Athena, Poseidon, Hades, Demeter, Hermes, Apollo, Ares). Fewer is fine: four or
-five rivals can cover every god and keep content small.
+### Who comes (Built, 24 Dec 2026)
+The god you neglected: Apollo when the ritual that crossed the line costs only Blood or Bone, Ares when it costs only
+Crop or Scroll, Zeus for a mix. A god beaten this run stays away until all three are beaten. Details and reasons:
+[Design/GodFights.md](Design/GodFights.md) G1. (It replaced a table of nine rivals, one per fed god.)
 
 ## The counter (Proposed)
 
@@ -299,9 +279,10 @@ see how big turns get) and **off in release builds**. All its numbers are in
 
 - **The god fight's look** (`GodStage`): until the fight ends the board stays in cold storm light, clouds stand where the
   board's far edge was, a warm light falls on the god alone, lightning flickers every 6 to 13 s, and the enemy's deck,
-  offerings, hand and buffs stand aside for the wider holder. Other gods light their storm in their own colour.
-- **Zeus's fight** (17 Dec; design in `Design/HubrisContent.md` §2, Z0–Z2). Zeus answers every Hecatomb
-  (`ZeusAnswersEveryHecatomb` in the settings, on). He comes down with a full row and Lightning in hand
+  offerings, hand and buffs stand aside for the wider holder. Ares and Apollo have their
+  own look (`looks` on the prefab): ember light, black smoke and far drums; hard gold noon and ochre haze. Their holders are
+  cut from their altar's stone.
+- **Zeus's fight** (17 Dec; design in `Design/HubrisContent.md` §2, Z0–Z2). He comes down with a full row and Lightning in hand
   (he casts it on his first turn), both stronger at the second and third Hecatomb, and fights with his own deck (`ZeusCards.cs`, placeholder paintings
   borrowed from existing cards) and his rule, **the Tallest Tree**: at the start of his turn his bolts strike your
   followers with the most attack (ties: the rightmost), one each, for 5 (+1 per earlier Hecatomb). They strike only followers, and never on
@@ -309,6 +290,8 @@ see how big turns get) and **off in release builds**. All its numbers are in
   (Gathering Storm) adds a bolt, every second turn at the first Hecatomb and every turn from his second on at later
   ones. A painted storm cloud hangs over each target during your turn, from his arrival on, and moves with it; the
   glints inside flicker real light on the card. The bolts fall from the clouds, which re-form on your next turn.
+- **Ares's and Apollo's fights** (24 Dec): [Design/GodFights.md](Design/GodFights.md). A painted haze lies on every Sick
+  follower, and a golden apple hangs over the follower Eris will provoke.
 - **Sated gods and escalation:** the fed god is sated for the run. The line rises by `LineStep`.
 - **Saved:** a run save keeps the Hecatomb count, the sated gods and the run's best turn (three additive
   `RunSaveData` fields; older saves load with none).
@@ -330,12 +313,9 @@ the ten biggest turns with their rituals. It counts only real runs unless `--mod
 
 **Placeholders, to be replaced** (Stefan, 17 Dec: art, animation and music wait until god content is designed)
 - **God portraits** are the god's ritual painting.
-- **God decks** other than Zeus's are lists of existing cards (`HubrisGods.cs`). They exist for Hera, Athena,
-  Poseidon, Hades, Demeter, Hermes, Apollo and Ares (every rival in the table); any other god would get Zeus's.
-- **Zeus's cards and his rule's icon** borrow existing art (no new art while prototyping); the storm cloud is a first
+- **The gods' new cards, rule icons and Twist of Fate icons** borrow existing art (no new art while prototyping); the storm cloud is a first
   pass with the Ink strokes, darkened.
 - **God fights** use the Trials music.
-- **The rival table** is the one above.
 
 **Not built yet:** Enter effects beyond a starting row, signature kills,
 divine intents for gods other than Zeus, blessings and wraths, boss-fight encores, the Throne secret, the counter's final art, sated-altar smoke

@@ -96,14 +96,8 @@ public class TallestTreeStrikeAction : GameAction
         this.damage = damage;
     }
 
-    public override GameAction DeepCopy(Player newOwner)
-    {
-        TallestTreeStrikeAction copy = (TallestTreeStrikeAction)MemberwiseClone();
-        copy.owner = newOwner.GameState.GetTargetByID<Player>(owner.GetID());
-        copy.struckIDs = new List<int>(struckIDs);
-        copy.SourceEffect = null;
-        return copy;
-    }
+    /// <summary>Not copied: the copied effect's Apply adds its own strike, so a copied one would fall twice.</summary>
+    public override GameAction DeepCopy(Player newOwner) => null;
 
     public override void Execute(bool simulated = false, bool successful = true)
     {

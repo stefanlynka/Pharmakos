@@ -469,6 +469,7 @@ public class Player : ITarget
                 follower.DoStartOfEachTurnEffects();
         }
 
+        Sickness.OnTurnStart(this);
         DoStartOfTurnPlayerActions(extraTimes);
         DoStartOfEveryTurnPlayerActions();
 

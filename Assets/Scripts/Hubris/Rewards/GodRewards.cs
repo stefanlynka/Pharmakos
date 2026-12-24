@@ -52,6 +52,8 @@ public static class GodRewards
     static readonly Dictionary<string, string[]> cardPools = new Dictionary<string, string[]>
     {
         { "Zeus", new[] { "EagleOfZeus", "Ganymede", "Nike", "Brontes", "Steropes", "WhiteBull", "Thunderclap" } },
+        { "Ares", new[] { "Eris", "DragonOfAres", "Phobos", "Deimos", "Amazon" } },
+        { "Apollo", new[] { "Chryses", "ArrowsOfSmintheus", "ApollosPlague" } },
     };
 
     public const int BlessingsOffered = 3;

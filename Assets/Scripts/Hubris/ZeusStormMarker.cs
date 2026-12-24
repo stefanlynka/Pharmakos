@@ -244,7 +244,7 @@ public class ZeusStormMarker : MonoBehaviour
     }
 
     /// <summary>It's the player's turn and every animation has played, so the board on screen is the model's.</summary>
-    static bool PlayersTurnSettled()
+    public static bool PlayersTurnSettled()
     {
         GameState state = Controller.Instance.CanonGameState;
         if (state.CurrentPlayer == null || !state.CurrentPlayer.IsHuman)

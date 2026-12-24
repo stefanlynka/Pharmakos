@@ -83,8 +83,8 @@ content to add, so be economical).
 
 ## 2. Zeus, the first god
 
-**Zeus answers every Hecatomb** in the one-run slice (Approved; `HubrisSettings.ZeusAnswersEveryHecatomb`). He is the
-right first god: he's the one the myths have punishing hubris (Salmoneus, Prometheus, Ixion, Tantalus, Phaethon,
+**Zeus answered every Hecatomb** in the one-run slice; since 24 Dec 2026 he shares them with Ares and Apollo
+([GodFights.md](GodFights.md) G1). He is the right first god: he's the one the myths have punishing hubris (Salmoneus, Prometheus, Ixion, Tantalus, Phaethon,
 Bellerophon), he comes down from above, and the thunderbolt is the most readable act in Greek myth.
 
 ### Z0. His rule: the Tallest Tree (Built)
@@ -939,7 +939,7 @@ Hubris runs only, with their own art. Rule checks pass and the setup was played.
 | K1 Waters of Lethe, K2 Hecate's Torch, K3 Crossroads Offering | Trinket rewards and shops, once each |
 | B45 Torchbearer, B46 Keys of Hades | Hecate's blessings: feed a Hecate ritual to a Hecatomb, then beat the god who comes |
 
-- **Rival: Hades** (Hecate lit Persephone's way out of his house). Only matters when `ZeusAnswersEveryHecatomb` is off.
+- **Rival: Hades** (Hecate lit Persephone's way out of his house). No longer used: who comes is decided by what the ritual costs ([GodFights.md](GodFights.md) G1).
 - **Keys of Hades** still counts as a discard for every other trigger. With a full row it's an ordinary discard and the
   turn's use is kept. It has no cost limit, so a 6 Gold follower is free: watch it.
 - **Hecate Minor** counts the hand before discarding, so cards the Sibyl draws on the way are extra.

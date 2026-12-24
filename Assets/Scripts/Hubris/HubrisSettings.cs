@@ -21,13 +21,13 @@ public class HubrisSettings : ScriptableObject
     [Tooltip("How much the line rises after each Hecatomb this run.")]
     [Min(0)] public int LineStep = 10;
 
-    [Header("The gods (placeholders)")]
+    [Header("The gods")]
     [Tooltip("A god's health when it comes down, before any other god this run.")]
     [Min(1)] public int GodHealth = 30;
     [Tooltip("Added to a god's health for every god already come down this run.")]
     [Min(0)] public int GodHealthStep = 10;
-    [Tooltip("Zeus comes for every Hecatomb, even one made with his own rituals (the first playable slice has only his fight). Off: each fed god's rival comes (HubrisRules.RivalOf).")]
-    public bool ZeusAnswersEveryHecatomb = true;
+    [Tooltip("Who answers a Hecatomb. The Neglected God: Apollo when the ritual costs only Blood or Bone, Ares when it costs only Crop or Scroll, Zeus for a mix (a beaten god stays away until all three are beaten). Or one god every time.")]
+    public GodChoice WhoComes = GodChoice.TheNeglectedGod;
 
     [Header("Card pools")]
     [Tooltip("How likely a rare card (every Acolyte; Eosphorus, Hesperus, Persephone, Eileithyia) is to fill a card reward or shop slot, against 1 for any other card. 1/3: a third as likely.")]
@@ -38,6 +38,9 @@ public class HubrisSettings : ScriptableObject
     [Range(0f, 1f)] public float HecatombVolume = 0.5f;
     [Tooltip("The sting as the god's face is revealed (Audio/SFX/Hubris/GodArrives).")]
     [Range(0f, 1f)] public float ArrivalVolume = 0.5f;
+
+    /// <summary>Names match the god keys (HubrisGods).</summary>
+    public enum GodChoice { TheNeglectedGod, Zeus, Ares, Apollo }
 
     /// <summary>On in runs for this build: InRuns, and either a debug build (editor, development) or InReleaseBuilds.</summary>
     public bool OnInThisBuild => InRuns && (Debug.isDebugBuild || InReleaseBuilds);

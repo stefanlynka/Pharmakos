@@ -186,8 +186,8 @@ public static class DuelSim
         side.OpeningHand.AddRange(HubrisGods.OpeningHand(god, crossingsBefore));
         side.Deck.AddRange(HubrisGods.DeckCards(god, crossingsBefore));
         side.StartingRow.AddRange(HubrisGods.EnteringFollowers(god, crossingsBefore));
-        side.Minor = HubrisGods.GodRitual(god + "Minor");
-        side.Major = HubrisGods.GodRitual(god + "Major");
+        side.Minor = HubrisGods.MinorRitual(god, crossingsBefore);
+        side.Major = HubrisGods.MajorRitual(god, crossingsBefore);
         if (withRule)
             side.Rule = player => HubrisGods.GodRule(player, god, crossingsBefore);
         return side;

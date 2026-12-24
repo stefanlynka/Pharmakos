@@ -39,8 +39,33 @@ public class GodStage : MonoBehaviour
     [SerializeField] Mood ire = new Mood { Light = 0.5f, Tint = 0.6f, Storm = 0.75f, FlashGap = new Vector2(1.6f, 3.6f) };
     [SerializeField] Mood arriving = new Mood { Light = 0.12f, Tint = 1f, Storm = 1f };
     [SerializeField] Mood godFight = new Mood { Light = 1f, Tint = 0.7f, Storm = 1f, GodLight = 1f, FlashGap = new Vector2(6f, 13f) };
-    [Tooltip("Zeus's storm light. Other gods light their storm in their own colour (their RitualTheme glow).")]
+    [Tooltip("Zeus's storm light. Other gods have a Look below; one without a Look lights the storm in its RitualTheme glow.")]
     [SerializeField] Color zeusStorm = new Color(0.5f, 0.64f, 1f);
+
+    /// <summary>What a god other than Zeus changes: the light, the clouds and the far sound. Zeus uses the fields above.</summary>
+    [Serializable]
+    public class Look
+    {
+        [Tooltip("The god's key (Ares, Apollo)")]
+        public string God;
+        [Tooltip("The colour the board's lights turn to")]
+        public Color Light = Color.white;
+        [Tooltip("The clouds round the board's edges")]
+        public Color Clouds = Color.grey;
+        [Tooltip("The painted outline round each cloud stroke")]
+        public Color CloudEdge = Color.black;
+        [Tooltip("How bright and coloured the board stays through the god's fight, and how often the far light leaps (0 = never)")]
+        public Mood Fight = new Mood();
+        [Tooltip("Heard with each far flash (empty = silent)")]
+        public AudioClip FarSound;
+        [Range(0f, 1f)] public float FarVolume = 0.16f;
+        [Tooltip("Picked between x and y")]
+        public Vector2 FarPitch = Vector2.one;
+        [Tooltip("The board's far light leaps while the god is coming, too")]
+        public bool Flashes = true;
+    }
+    [SerializeField] Look[] looks = new Look[0];
+    Look look;
     [SerializeField] float moodSeconds = 1.2f;
     [Tooltip("How much a far flash adds to the board's lights at its peak (scaled by the Screen Flashes option)")]
     [SerializeField] float flashStrength = 1.4f;
@@ -88,6 +113,9 @@ public class GodStage : MonoBehaviour
     bool healthHidden;
     Material stormMaterial;
     Color stormMaterialColour;
+    Color cloudColour, cloudEdge;
+    static readonly int ContourColor = Shader.PropertyToID("_ContourColor");
+    readonly List<KeyValuePair<MeshRenderer, Material>> restoned = new List<KeyValuePair<MeshRenderer, Material>>();
 
     // ------------------------------------------------------------------------------------- static API ---
     public static void Ensure()
@@ -115,7 +143,7 @@ public class GodStage : MonoBehaviour
     {
         Ensure();
         if (Instance == null) return;
-        Instance.stormColour = Instance.StormColour(rival);
+        Instance.TakeLook(rival);
         Instance.target = Instance.ire;
         Instance.nextFlash = Time.time + 2.8f;
     }
@@ -148,7 +176,8 @@ public class GodStage : MonoBehaviour
             if (stormMaterial == null && layer.Material != null)
             {
                 stormMaterial = new Material(layer.Material); // a copy: flashes never touch the asset
-                stormMaterialColour = stormMaterial.color;
+                stormMaterialColour = cloudColour = stormMaterial.color;
+                cloudEdge = stormMaterial.GetColor(ContourColor);
             }
             layer.Material = stormMaterial;
             layer.gameObject.SetActive(false);
@@ -169,7 +198,26 @@ public class GodStage : MonoBehaviour
         Instance = null;
     }
 
-    Color StormColour(string god) => god == "Zeus" ? zeusStorm : HubrisRules.ColourOf(god);
+    void TakeLook(string god)
+    {
+        look = Array.Find(looks, l => l.God == god);
+        stormColour = look != null ? look.Light : god == "Zeus" ? zeusStorm : HubrisRules.ColourOf(god);
+        cloudColour = look != null ? look.Clouds : stormMaterialColour;
+        if (stormMaterial != null)
+            stormMaterial.SetColor(ContourColor, look != null ? look.CloudEdge : cloudEdge);
+    }
+
+    Mood FightMood => look != null ? look.Fight : godFight;
+
+    /// <summary>The far light behind the board: Zeus's lightning and thunder, or the god's own sound (Ares's drums).</summary>
+    void FarSound()
+    {
+        AudioHandler audio = View.Instance != null ? View.Instance.AudioHandler : null;
+        AudioClip clip = look != null ? look.FarSound : Resources.Load<AudioClip>("Audio/SFX/Thunder");
+        if (audio == null || clip == null) return;
+        Vector2 pitch = look != null ? look.FarPitch : new Vector2(0.5f, 0.65f);
+        audio.PlayPitched(clip, look != null ? look.FarVolume : farThunderVolume, UnityEngine.Random.Range(pitch.x, pitch.y));
+    }
 
     void LateUpdate()
     {
@@ -182,14 +230,11 @@ public class GodStage : MonoBehaviour
         now.Storm = Mathf.MoveTowards(now.Storm, want.Storm, step);
         now.GodLight = Mathf.MoveTowards(now.GodLight, want.GodLight, step);
 
-        if (want.FlashGap.y > 0f && Time.time >= nextFlash)
+        if (want.FlashGap.y > 0f && Time.time >= nextFlash && (look == null || look.Flashes))
         {
             nextFlash = Time.time + UnityEngine.Random.Range(want.FlashGap.x, want.FlashGap.y);
             Flash(UnityEngine.Random.Range(0.45f, 1f));
-            AudioHandler audio = View.Instance != null ? View.Instance.AudioHandler : null;
-            AudioClip thunder = Resources.Load<AudioClip>("Audio/SFX/Thunder");
-            if (audio != null && thunder != null)
-                audio.PlayPitched(thunder, farThunderVolume, UnityEngine.Random.Range(0.5f, 0.65f));
+            FarSound();
         }
         flashAge += dt;
 
@@ -243,7 +288,7 @@ public class GodStage : MonoBehaviour
     {
         // Lightning lights the clouds from within
         if (stormMaterial != null)
-            stormMaterial.color = Color.Lerp(stormMaterialColour, stormColour, Mathf.Clamp01(FlashNow() * 0.45f));
+            stormMaterial.color = Color.Lerp(cloudColour, stormColour, Mathf.Clamp01(FlashNow() * 0.45f));
         foreach (AmbientStrokes layer in storm)
         {
             bool on = now.Storm > 0.01f;
@@ -262,7 +307,7 @@ public class GodStage : MonoBehaviour
     {
         portrait = enemy.ViewPlayerPortrait;
         portraitHome = portrait.PortraitContainer.position;
-        stormColour = StormColour(god);
+        TakeLook(god);
         target = arriving;
         yield return new WaitForSeconds(0.55f);
 
@@ -283,7 +328,7 @@ public class GodStage : MonoBehaviour
         }
 
         Flash(1.6f);
-        HubrisSounds.Strike();
+        HubrisSounds.Strike(god);
         ScreenShakeHandler.Shake(2.2f, 0.7f);
         PostFXPulse.Ritual(HubrisRules.ColourOf(god), 1f, 2f);
         VfxLibrary.PortraitColorFlash(HubrisRules.ColourOf(god), 0.6f).Play(new VfxContext(null, enemy), null);
@@ -352,7 +397,7 @@ public class GodStage : MonoBehaviour
         for (float waited = 0f; burning && waited < 3f; waited += Time.deltaTime)
             yield return null;
         portrait = enemy.ViewPlayerPortrait;
-        stormColour = StormColour(god);
+        TakeLook(god);
         target = arriving;
         MakeRoom(enemy);
         yield return new WaitForSeconds(0.7f);
@@ -360,6 +405,7 @@ public class GodStage : MonoBehaviour
         dress?.Invoke();
         ShowFace();
         HideBackEdge();
+        Restone(god);
         RitualTheme theme = Resources.Load<RitualTheme>("Content/RitualThemes/" + god);
         Texture2D mark = theme != null ? theme.Sigil : null;
         sigil.sprite = mark == null ? null : Sprite.Create(mark, new Rect(0, 0, mark.width, mark.height), new Vector2(0.5f, 0.5f), mark.width / sigilSize);
@@ -381,10 +427,10 @@ public class GodStage : MonoBehaviour
         holder.position = home;
         container.position = portraitHome;
 
-        target = godFight;
-        now.Light = godFight.Light;
+        target = FightMood;
+        now.Light = FightMood.Light;
         now.GodLight = 1f;
-        nextFlash = Time.time + UnityEngine.Random.Range(godFight.FlashGap.x, godFight.FlashGap.y);
+        nextFlash = Time.time + UnityEngine.Random.Range(FightMood.FlashGap.x, FightMood.FlashGap.y);
         Flash(1.8f);
         ScreenShakeHandler.Shake(2.6f, 0.75f);
         Dust(home + Vector3.down * 2f, 12f, 40);
@@ -421,6 +467,19 @@ public class GodStage : MonoBehaviour
         foreach (MeshRenderer renderer in FindObjectsOfType<MeshRenderer>())
             if (renderer.name.EndsWith("_BackEdge") || (renderer.transform.parent != null && renderer.transform.parent.name.EndsWith("_BackEdge")))
                 Hide(renderer);
+    }
+
+    /// <summary>The holder's marble becomes the stone of the god's altar (its AltarStyle). Zeus keeps the marble.</summary>
+    void Restone(string god)
+    {
+        AltarStyle style = god == "Zeus" ? null : Resources.Load<AltarStyle>("Content/AltarStyles/" + god + "/" + god);
+        if (style == null || style.Stone == null || restoned.Count > 0) return;
+        foreach (MeshRenderer renderer in holder.GetComponentsInChildren<MeshRenderer>(true))
+        {
+            if (renderer.sharedMaterial == null || renderer.sharedMaterial.name != "GodMarble") continue;
+            restoned.Add(new KeyValuePair<MeshRenderer, Material>(renderer, renderer.sharedMaterial));
+            renderer.sharedMaterial = style.Stone;
+        }
     }
 
     void MakeRoom(ViewPlayer enemy)
@@ -473,6 +532,13 @@ public class GodStage : MonoBehaviour
         }
         applied = false;
         godLight.enabled = false;
+        foreach (KeyValuePair<MeshRenderer, Material> piece in restoned)
+            if (piece.Key != null) piece.Key.sharedMaterial = piece.Value;
+        restoned.Clear();
+        look = null;
+        cloudColour = stormMaterialColour;
+        if (stormMaterial != null)
+            stormMaterial.SetColor(ContourColor, cloudEdge);
         ApplyStorm();
         holder.gameObject.SetActive(false);
         holder.localPosition = holderHome;

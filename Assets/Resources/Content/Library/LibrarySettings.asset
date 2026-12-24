@@ -29,8 +29,6 @@ MonoBehaviour:
   - Phalangite
   TokenCards:
   - Hound
-  - Phobos
-  - Deimos
   - Talos
   - TheHearth
   - ActaeonsStag
@@ -42,6 +40,8 @@ MonoBehaviour:
   EnemyRituals: []
   ExcludedTrinkets:
   - GatheringStormTrinket
+  - DrumsOfWarTrinket
+  - NineDaysTrinket
   EnemyTrinkets:
   - AresMinorTrinket
   - AresMajorTrinket

@@ -24,8 +24,11 @@ public static class HubrisRules
     /// <summary>A god's health, and what each earlier god adds (HubrisSettings; read here so simulation never loads it).</summary>
     public static int GodHealth { get; private set; } = 30;
     public static int GodHealthStep { get; private set; } = 10;
-    /// <summary>Zeus comes for every Hecatomb, whoever was fed (HubrisSettings.ZeusAnswersEveryHecatomb).</summary>
-    public static bool ZeusAnswersAll { get; private set; } = true;
+    /// <summary>The god who comes for every Hecatomb (HubrisSettings.WhoComes), or null: the one you neglected.</summary>
+    static string alwaysComes;
+    /// <summary>The test chamber's God row: the god who comes there and how strong (0 = as at the 1st Hecatomb), or null / -1 for the game's own.</summary>
+    public static string ChamberGod;
+    public static int ChamberTier = -1;
     /// <summary>The test chamber row's line (0 = off). Kept across test chamber restarts.</summary>
     static int chamberLine;
 
@@ -137,7 +140,7 @@ public static class HubrisRules
         LineStep = settings.LineStep;
         GodHealth = settings.GodHealth;
         GodHealthStep = settings.GodHealthStep;
-        ZeusAnswersAll = settings.ZeusAnswersEveryHecatomb;
+        alwaysComes = settings.WhoComes == HubrisSettings.GodChoice.TheNeglectedGod ? null : settings.WhoComes.ToString();
         return settings;
     }
 
@@ -337,7 +340,7 @@ public static class HubrisRules
         foreach (KeyValuePair<OfferingType, int> cost in ritual.Costs)
             if (cost.Key != OfferingType.Gold && cost.Value > 0)
                 FedOfferings.Add(cost.Key);
-        Rival = ComingFor(FedGod);
+        Rival = InChamber && ChamberGod != null ? ChamberGod : ComingFor(FedOfferings, GodRewards.BeatenGods);
         IrePending = true;
         if (!satedGods.Contains(FedGod))
             satedGods.Add(FedGod);
@@ -421,7 +424,7 @@ public static class HubrisRules
         state.ActionHandler.AddAction(new GodStrikesAction(enemy, Rival));
         if (enemy.BattleRow.Followers.Count > 0)
             state.ActionHandler.AddAction(new GodSweepAction(enemy.BattleRow.Followers));
-        state.ActionHandler.AddAction(new GodArrivesAction(enemy, owner, Rival, Crossings));
+        state.ActionHandler.AddAction(new GodArrivesAction(enemy, owner, Rival, InChamber && ChamberTier >= 0 ? ChamberTier : Crossings));
         Raise();
         return true;
     }
@@ -438,37 +441,41 @@ public static class HubrisRules
         Raise();
     }
 
-    // ---------------------------------------------------------------------------------------- rivals ---
-    /// <summary>The god who comes when this god is fed too much (placeholder table, Docs/Hubris.md).</summary>
-    public static string RivalOf(string god)
+    // ---------------------------------------------------------------------------------------- who comes ---
+    static bool InChamber => Controller.Instance != null && Controller.Instance.IsTestChamber;
+
+    /// <summary>
+    /// Who comes for a Hecatomb: the god you neglected (Docs/Design/GodFights.md G1). A ritual that costs only Blood
+    /// and/or Bone brings Apollo (Crop, Scroll), one that costs only Crop and/or Scroll brings Ares (Blood, Bone), and a
+    /// mix brings Zeus. A god already beaten this run gives way to the next in HubrisGods.Order until all are beaten.
+    /// HubrisSettings.WhoComes can name one god for every Hecatomb instead.
+    /// </summary>
+    public static string ComingFor(ICollection<OfferingType> fedOfferings, IReadOnlyList<string> beaten)
     {
-        switch (god)
+        if (alwaysComes != null)
+            return alwaysComes;
+        bool war = fedOfferings.Contains(OfferingType.Blood) || fedOfferings.Contains(OfferingType.Bone);
+        bool peace = fedOfferings.Contains(OfferingType.Crop) || fedOfferings.Contains(OfferingType.Scroll);
+        string god = war == peace ? "Zeus" : war ? "Apollo" : "Ares";
+
+        string[] order = HubrisGods.Order;
+        int at = Array.IndexOf(order, god);
+        for (int i = 0; i < order.Length; i++)
         {
-            case "Zeus": return "Hera";
-            case "Hera": return "Zeus";
-            case "Aphrodite": return "Athena";
-            case "Ares": return "Athena";
-            case "Athena": return "Poseidon";
-            case "Poseidon": return "Athena";
-            case "Demeter": return "Hades";
-            case "Hades": return "Demeter";
-            case "Dionysus": return "Hera";
-            case "Apollo": return "Hermes";
-            case "Hermes": return "Apollo";
-            case "Hephaestus": return "Ares";
-            case "Hestia": return "Poseidon";
-            case "Muse": return "Hera";
-            case "Hecate": return "Hades"; // she lit Persephone's way out of his house
-            case "OldOnes": return "Zeus";
-            case "Pan": return "Apollo"; // the contest of pipes and lyre
-            case "Artemis": return "Hera"; // she boxed her ears with her own bow at Troy
-            case "Prometheus": return "Zeus"; // the fire
-            default: return "Zeus";
+            string next = order[(at + i) % order.Length];
+            if (!Contains(beaten, next))
+                return next;
         }
+        return god;
     }
 
-    /// <summary>The god who really comes when this one is fed: Zeus while he answers every Hecatomb, else its rival.</summary>
-    public static string ComingFor(string god) => ZeusAnswersAll ? "Zeus" : RivalOf(god);
+    static bool Contains(IReadOnlyList<string> list, string value)
+    {
+        for (int i = 0; i < list.Count; i++)
+            if (list[i] == value)
+                return true;
+        return false;
+    }
 
     /// <summary>Player-facing name for a god key ("OldOnes" reads "the Old Ones").</summary>
     public static string DisplayName(string god)

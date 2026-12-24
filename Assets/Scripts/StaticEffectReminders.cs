@@ -101,6 +101,8 @@ public static class StaticEffectReminders
                 string text = GetText(effect);
                 if (effect == StaticEffect.Frenzy)
                     text = FrenzyText(follower) + AttacksLeftLine(follower);
+                else if (effect == StaticEffect.Sick && follower.Owner != null)
+                    text = SickText(Sickness.Damage(follower.Owner.GetOtherPlayer()));
                 results.Add(text);
             }
         }
@@ -147,7 +149,7 @@ public static class StaticEffectReminders
     {
         for (int i = 0; i < AllEffects.Length; i++)
         {
-            if (AllEffects[i] == StaticEffect.Protected && !HubrisContent.ShownInThisBuild)
+            if ((AllEffects[i] == StaticEffect.Protected || AllEffects[i] == StaticEffect.Sick) && !HubrisContent.ShownInThisBuild)
                 continue; // only Hubris content grants it
             if (AllEffects[i] != StaticEffect.None)
                 yield return GetText(AllEffects[i]);
@@ -189,6 +191,8 @@ public static class StaticEffectReminders
                 return "<b>Immobile</b>\nCannot attack.";
             case StaticEffect.Protected:
                 return "<b>Protected</b>\nCan't be damaged or destroyed until its owner's next turn.";
+            case StaticEffect.Sick:
+                return SickText(1);
             case StaticEffect.LowVision:
                 return "<b>Low Vision</b>\nCan only attack followers directly in front of it.";
             default:
@@ -208,6 +212,10 @@ public static class StaticEffectReminders
             return GetText(StaticEffect.Frenzy);
         return "<b>Frenzy x" + stacks + "</b>\nCan attack " + stacks + " extra times each turn.";
     }
+
+    // Nine Days (Apollo's Twist of Fate) raises the damage, so a follower on the board shows what it will really take.
+    static string SickText(int damage) =>
+        "<b>Sick</b>\nAt the start of the enemy's turn, this takes " + damage + " Damage and its neighbours fall Sick.";
 
     static string AttacksLeftLine(Follower follower)
     {

@@ -12,12 +12,16 @@ release builds unless `HubrisSettings.InReleaseBuilds` is ticked.
 | File | Role |
 |---|---|
 | `HubrisSettings.cs` | ScriptableObject with every number (line, step, god health, sting volumes, on in runs / release). Asset: `Resources/Content/Hubris/HubrisSettings.asset`. `Get()` loads it (main thread only). |
-| `HubrisRules.cs` | Static rules and state: the count, line, sated gods, Ire, arrival, rival table, god colours; run start, save and fight-end hooks. |
+| `HubrisRules.cs` | Static rules and state: the count, line, sated gods, Ire, arrival, who comes (`ComingFor`), god colours; run start, save and fight-end hooks. |
 | `HubrisActions.cs` | `HecatombCrossAction`, `GodStrikesAction`, `GodSweepAction`, `GodArrivesAction`. |
 | `HubrisAnimations.cs` | Their animations, the shared banner, `HubrisSounds`, and `TogetherAnimation`. |
-| `HubrisGods.cs` | God decks, entering followers, opening hands and Twist of Fate buffs (Zeus's designed, the rest placeholders); `Dress` turns the enemy into the god and adds its rule (`GodRule`); portraits. Public `DeckCards` / `EnteringFollowers` / `OpeningHand` / `TwistBuffs` / `TwistInterval` / `GodRitual` / `GodRule` feed `DuelSim.God`. |
+| `HubrisGods.cs` | God decks, entering followers, opening hands and Twist of Fate buffs for Zeus, Ares and Apollo, three tiers each (`NoMajor` leaves an altar empty); `Dress` turns the enemy into the god and adds its rule (`GodRule`); portraits. Public `DeckCards` / `EnteringFollowers` / `OpeningHand` / `TwistBuffs` / `TwistInterval` / `MinorRitual` / `MajorRitual` / `GodRule` feed `DuelSim.God`. |
 | `ZeusCards.cs` | Zeus's god-only cards (Docs/Design/HubrisContent.md Z2) and `ZeusTargeting` (`Tallest`; `Struck`: the N tallest, ties rightmost). Each borrows an existing painting (`IPlaceholderArt`). |
 | `ZeusTallestTree.cs` | His rule: `TallestTreeEffectDef` (a start-of-turn delayed action on the god; `Bolts(god)` = 1 + his Gathering Storms) and `TallestTreeStrikeAction`, which picks its targets when it runs (`ZeusTargeting.Struck`). Also `GatheringStormTrinket`, his only Twist of Fate buff (+1 bolt, no state of its own). |
+| `GodRules.cs` | `GodEffect` (base of a god's rule or Twist effect, own icon with a borrowed fallback) and `GodTwistTrinket<T>`. New Twist trinkets go in `LibrarySettings.ExcludedTrinkets`. |
+| `Ares.cs` | Bloodlust, Drums of War, Eris, Dragon of Ares, and `Discord` (the quarrel Eris shares with The Golden Apple). |
+| `Apollo.cs` | **Sick** (`Sickness`, `FallSickAction`, `SicknessBurnsAction`, called from `Player.StartTurn` before that player's own start-of-turn effects), the Far-Shooter, Nine Days, Chryses, Arrows of Smintheus. |
+| `FallSickAnimation.cs`, `SickHaze.cs`, `ErisApple.cs` | The marks on the board (view only). Prefabs of the same names in `Resources/Hubris`. |
 | `ZeusStormMarker.cs` | The storm clouds, one over each follower (or the player) the next bolts will hit (view only), and `TallestTreeStrikeVfx` (each bolt falls from its cloud). `Instance` is the first cloud and spawns one more from the prefab per extra bolt. Prefab `Resources/Hubris/ZeusStorm` (Ink cloud, Gold glints, a glint light; material `Resources/Hubris/BrushStrokeStorm`), loaded by `HubrisHud.Ensure`. |
 | `GodStage.cs` | The place a god brings (view only): the board's light and storm in the Ire and the god fight, the strike, the shattering of the old holder, the descent of the god's. Prefab `Resources/Hubris/GodStage`. |
 | `HubrisMoment.cs` | HECATOMB (falling letters, the eye pools) and the arrival title; the `Moment` object on the HubrisHUD prefab. |
@@ -88,8 +92,13 @@ These are the only places outside this folder that know about it:
   death counts.
 - **`TogetherAnimation` plays its children directly, not through the queue.** The queue moves on after `handOver`
   seconds even while they finish. Don't put animations that must block in it.
-- **Zeus answers every Hecatomb** while `HubrisSettings.ZeusAnswersEveryHecatomb` is on (cached as
-  `HubrisRules.ZeusAnswersAll`; `Cross` uses it instead of `RivalOf`). Untick it to get the rival table back.
+- **Who comes** is `HubrisRules.ComingFor`: the pair of offerings the crossing ritual's printed cost leaves out, minus
+  beaten gods. `HubrisSettings.WhoComes` can force one god; in the test chamber the God row wins.
+- **A MonoBehaviour that goes in a prefab needs a file of its own name.** In a shared file it compiles and `AddComponent`
+  works, but the saved prefab has no component (the board marks first shipped empty that way).
+- **A god other than Zeus gets a `Look` on the `GodStage` prefab** (light, clouds, cloud outline, fight mood, far sound); its
+  holder takes the stone of its `AltarStyle`. Thunder and bolts are Zeus's only.
+- **A start-of-turn action that an effect's `Apply` adds must have a null `DeepCopy`**, or every AI copy gets it twice.
 - **God rules go on in `Dress` without `View.UpdatePlayerBuffs`** (the model runs ahead of the arrival); the arrival
   animation refreshes the buff icons. A rule must reset with the god: `Dress` clears `PlayerEffects` and the delayed
   actions first.
@@ -128,7 +137,8 @@ These are the only places outside this folder that know about it:
 - **Cross:** in play mode, `Controller.Instance.StartTestChamber()`, then `HubrisRules.SetEnabled(true, 8)` and set
   Player1's four offerings to 10. Cast `Player1.MajorRitual.Play(Player2.BattleRow.Followers[0])` twice: Zeus costs 4,
   so the second cast crosses.
-- **Zeus's fight:** the cross above gets Zeus (he answers every Hecatomb). `Controller.BlitzMode` is on, so hands
+- **A god's fight:** set `HubrisRules.ChamberGod` ("Ares") and `ChamberTier` (0–2) before crossing, or use the God row; left
+  alone, the cross above gets Zeus (a mixed cost). A Hydra heals itself, so it's a poor subject for Sick. `Controller.BlitzMode` is on, so hands
   refill to 6 rather than draw 5. The test chamber's human has almost no
   health, so set `Player1.StartingHealth` and `Health` to 40 first (the portrait keeps counting from its old number,
   a staging artefact), and summon a follower or two with `SummonFollowerAction` so the Tallest Tree has a choice. End
@@ -188,7 +198,7 @@ These are the only places outside this folder that know about it:
 - **`Card.StateKey`:** give a card one if it carries hidden state (Ripeness, what the Pithos holds), so the AI's
   `StateSignature` tells two boards apart.
 - **`StaticEffect.Protected`** (Athena Minor) stops damage and `Die()`, but not a sacrifice.
-- **Rule checks:** in play mode, `Controller.Instance.StartTestChamber(); return HubrisContentTests.Run();` (60 checks, in
+- **Rule checks:** in play mode, `Controller.Instance.StartTestChamber(); return HubrisContentTests.Run();` (72 checks, in
   `Assets/Scripts/Editor/HubrisContentTests*.cs`). Add one with each new piece. Test chamber setups: "One more time",
   "Ripening and hoarding", "Companions", "Anathemas", "Life as a cost", "Discarding". Load a setup a few seconds after
   `StartTestChamber`, not in the same call, or the starting hand is dealt over it.

@@ -100,6 +100,7 @@ public class HubrisHud : MonoBehaviour
         }
         Instantiate(prefab).name = prefab.name;
         ZeusStormMarker.Ensure();
+        ErisApple.Ensure();
         GodStage.Ensure();
     }
 

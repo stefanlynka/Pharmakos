@@ -1,7 +1,9 @@
 # God fights: Ares and Apollo
 
-Two more gods for the Hecatomb, next to Zeus (his fight is [HubrisContent.md](HubrisContent.md) §2). **Everything here is
-a Pitch** (24 Dec 2026): nothing is built, and no number has been played or simulated. Answer by ID.
+Two more gods for the Hecatomb, next to Zeus (his fight is [HubrisContent.md](HubrisContent.md) §2). **Built**
+(24 Dec 2026): both fights play in Hubris runs with borrowed art and simple lighting. The full look (thrown spears, sun
+shafts and a golden volley, own paintings and music) is still to come. The numbers are by feel: played for a few turns in
+the test chamber, never balanced or simulated.
 
 **Why these two.** Ares fights with Blood and Bone, Apollo with Crop and Scroll. Together they cover each offering once,
 and Zeus covers all four. Both already have two rituals, an altar, a sigil, an invocation sound, built blessings and an
@@ -20,7 +22,7 @@ turn, and any strike is marked on your board for a full turn first.
 
 ## Who comes (G1)
 
-`ZeusAnswersEveryHecatomb` goes off, and **the god you neglected comes**. It replaces the old rival table, which needs
+**The god you neglected comes** (`HubrisSettings.WhoComes`, which can also name one god for every Hecatomb). It replaces the old rival table, which needs
 nine gods.
 
 | The ritual that crossed the line costs | Gods | Who comes |
@@ -58,7 +60,7 @@ nine gods.
 
 | Card | Gold | What it does | Why Ares |
 |---|---|---|---|
-| Phobos, Deimos | 0 | 2/1 Sprint, On Death: Your opponent loses 2 life | His sons, Fear and Terror. They flank his row |
+| Phobos, Deimos | 1 (was 0) | 2/1 Sprint, On Death: Your opponent loses 2 life | His sons, Fear and Terror. They flank his row |
 | Amazon | 1 | 3/2 | His daughters |
 | Hippolyta | 2 | 3/3, On Enter: Grant adjacent Followers +2 attack and Sprint | His daughter; the belt was his gift |
 | Wild Mares | 1 | 3/1 Sprint | Their owner, Diomedes of Thrace, was his son |
@@ -215,7 +217,7 @@ Ember orange, not red, and ochre, not green: Blood red and Crop green already me
 | 1 | **Eris** card | 512×768 | A gaunt, smiling goddess holding out a golden apple, a quarrel breaking out in the dark behind her | Erinyes |
 | 2 | **Chryses** card | 512×768 | An old priest on the beach at Troy, arms raised to the sun, wool ribbons on his gold staff, ships behind him | Calchas |
 | 3 | **Arrows of Smintheus** card | 512×768 | Golden arrows falling out of a white sun onto a dark camp, mice running from the tents | Lightning |
-| 4 | **Bloodlust** icon | trinket icon | A bronze helmet, its eye slits burning | Ares Major's icon |
+| 4 | **Bloodlust** icon | trinket icon | A bronze helmet, its eye slits burning | Spoils of War |
 | 5 | **Drums of War** icon | trinket icon | A hide war drum with two bone sticks | The War-Cry |
 | 6 | **The Far-Shooter** icon | trinket icon | A drawn silver bow, seen from the front | The Arrows (Niobe) |
 | 7 | **Nine Days** icon | trinket icon | Nine arrows stuck in the ground | The Arrows (Niobe) |
@@ -241,7 +243,9 @@ Ember orange, not red, and ochre, not green: Blood red and Crop green already me
 - Eris's apple marker, cut from the Golden Apple icon.
 - Sounds, mixed from what's in the project where possible.
 
-## What to build (G5)
+## What was built (G5)
+
+All of it, 24 Dec 2026, except the parts of item 7 marked below.
 
 1. **Gods by tier:** `HubrisGods` gives only Zeus tiers now. Give every god tiers, and let a tier leave an altar empty.
 2. **Rules:** Bloodlust, the Far-Shooter and the two Twist of Fate buffs, on the Tallest Tree's pattern.
@@ -251,7 +255,8 @@ Ember orange, not red, and ochre, not green: Blood red and Crop green already me
 5. **Who comes:** the G1 table in `HubrisRules.ComingFor`, skipping beaten gods. The counter's preview then names the
    right god by itself.
 6. **Shop pools** in `GodRewards.cardPools`; Apollo's Plague leaves Troy.
-7. **The stage:** light, edges, strike and landing per god in `GodStage`, where only Zeus's bolts are special now. The Sick
+7. **The stage:** light, edges, strike and landing per god in `GodStage`, where only Zeus's bolts are special now. *Light, edges, far
+   sound and holder stone are in; each god's own strike and landing are not.* The Sick
    haze and Eris's apple follow `ZeusStormMarker`.
 8. **A test chamber row** to pick which god comes, and rule checks in `HubrisContentTests`.
 

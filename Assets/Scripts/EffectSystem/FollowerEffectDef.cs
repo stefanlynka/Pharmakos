@@ -45,6 +45,7 @@ public enum StaticEffect
     Immobile, // Cannot attack
     LowVision, // Can only attack directly in front
     Protected, // Can't be damaged or destroyed (Athena Minor); a sacrifice still kills it
+    Sick, // Start of the enemy's turn: takes 1 damage, and its neighbours fall Sick (Apollo; Hubris/Apollo.cs)
 }
 
 /**

@@ -32,7 +32,7 @@ public static class HubrisPools
         [ProgressionHandler.DeckName.SeasideCliffs] = new Func<Card>[] { () => new Nekyia(), () => new Penelope(), () => new Hesperus() },
         [ProgressionHandler.DeckName.Caves] = new Func<Card>[] { () => new Strix(), () => new Eileithyia(), () => new Pomegranate() },
         [ProgressionHandler.DeckName.Trials] = new Func<Card>[] { () => new Ichor(), () => new BloodOath(), () => new Eosphorus(), () => new SealedProphecy() },
-        [ProgressionHandler.DeckName.Troy] = new Func<Card>[] { () => new Polyandrion(), () => new Moros(), () => new PyreOfPatroclus(), () => new ApollosPlague() },
+        [ProgressionHandler.DeckName.Troy] = new Func<Card>[] { () => new Polyandrion(), () => new Moros(), () => new PyreOfPatroclus() },
         [ProgressionHandler.DeckName.Bacchanalia] = new Func<Card>[] { () => new Triptolemus(), () => new Korybant(), () => new Adonis() },
         [ProgressionHandler.DeckName.Throne] = new Func<Card>[] { () => new Thanatos() },
     };
