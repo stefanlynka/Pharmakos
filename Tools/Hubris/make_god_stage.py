@@ -58,6 +58,9 @@ def eyes():
     black, clay = step(np.abs(d + 4) - 17), step(np.abs(d - 18) - 8)
     a = np.maximum(black, clay)
     rgb = np.where((black > 0.5)[..., None], BLACK, np.array(CLAY) + streak[..., None])
+    # the tear duct thins out like the end of a brush stroke instead of stopping at the texture's edge
+    ramp = np.clip((w - 14 - np.arange(w)) / 80.0, 0, 1)[None, :]
+    a = np.clip(a * 1.6 * ramp - 0.6 * (1 - ramp) + noise(h, w, 70, 13) * (1 - ramp), 0, 1) * (ramp > 0)
     save("EyeOutline.png", rgb, a)
     n = 512
     y, x = np.mgrid[0:n, 0:n].astype(float)
