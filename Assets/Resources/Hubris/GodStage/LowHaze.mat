@@ -51,6 +51,7 @@ Material:
     - _FlowSpeed: 0.6
     - _FlowStreak: 0.5
     - _LivingPaint: 1
+    - _PaintSoftness: 1
     - _StrokeAngle: 0
     - _UseStrokeOrder: 0
     m_Colors:

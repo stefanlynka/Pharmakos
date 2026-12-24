@@ -75,3 +75,9 @@
   `FacingCamera` is on. Strokes face the camera but are depth-tested, so a mist laid round an altar's foot shows only
   where the floor does. Overlapping strokes stack their alpha: in a narrow margin 10+ Foam strokes at 0.13 read as
   opaque paper scraps, so ambient mist sits at 0.04-0.09. Count is read in `Start`; change it in edit mode.
+- **Air has soft edges:** smoke, fog, incense and mist (`BrushStrokeSmoke` / `Fog` / `Incense` / `Mist`) set
+  `_PaintSoftness` 1 and a rim that is a darker shade of their own colour. With the crisp cut and Foam's blue contour they
+  read as torn scraps with wiry outlines. `BrushStrokeFoam` stays crisp: the Styx flood paints with it, so the landing's
+  mist has its own `BrushStrokeMist`. Contours and `_Color` are HDR (linear), so they show lighter than typed.
+- **A camera-facing stroke low over a floor is sliced straight where it dips under it** (the altar drop's dust did, so
+  it now lies flat on the board). Lay it flat or lift it toward the camera.

@@ -51,10 +51,11 @@ Material:
     - _FlowSpeed: 0.6
     - _FlowStreak: 0.5
     - _LivingPaint: 1
+    - _PaintSoftness: 1
     - _StrokeAngle: 0
     - _UseStrokeOrder: 0
     m_Colors:
     - _Color: {r: 0.5, g: 0.4, b: 0.33, a: 0.75}
-    - _ContourColor: {r: 0.05, g: 0.12, b: 0.2, a: 1}
+    - _ContourColor: {r: 0.14, g: 0.1, b: 0.075, a: 1}
     - _FlowScale: {r: 1.2, g: 0.8, b: 0, a: 0}
   m_BuildTextureStacks: []

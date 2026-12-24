@@ -513,7 +513,7 @@ public class AltarDropTransition : MonoBehaviour
 
     void UpdateDust()
     {
-        Quaternion facing = combatCamera != null ? combatCamera.transform.rotation : Quaternion.identity;
+        Vector3 boardUp = altarRotation * Vector3.up;
         for (int i = dust.Count - 1; i >= 0; i--)
         {
             Dust d = dust[i];
@@ -530,12 +530,10 @@ public class AltarDropTransition : MonoBehaviour
             Vector3 position = d.Start + d.Travel * travel;
             d.Renderer.transform.position = position;
 
-            // Lie across the direction it travels on screen (the sprites' length is their local y)
-            Vector3 screenDir = combatCamera != null
-                ? combatCamera.WorldToScreenPoint(position + d.Travel.normalized) - combatCamera.WorldToScreenPoint(position)
-                : Vector3.up;
-            float roll = Mathf.Atan2(screenDir.y, screenDir.x) * Mathf.Rad2Deg;
-            d.Renderer.transform.rotation = facing * Quaternion.Euler(0f, 0f, roll);
+            // Flat on the board, across its travel (the sprites' length is their local y). Facing the camera, the lower half
+            // of a stroke dipped under the board and was cut off in a straight line.
+            Vector3 along = Vector3.ProjectOnPlane(d.Travel, boardUp).normalized;
+            d.Renderer.transform.rotation = Quaternion.LookRotation(-boardUp, Vector3.Cross(boardUp, along));
 
             float reveal = DustPaint > 0f ? BrushStroke.EaseOutCubic(Mathf.Clamp01(t / DustPaint)) : 1f;
             float erase = DustWipe > 0f ? BrushStroke.EaseOutCubic(Mathf.Clamp01((t - DustPaint * 0.5f) / DustWipe)) : 0f;

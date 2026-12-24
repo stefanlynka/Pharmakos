@@ -50,7 +50,8 @@ dish and fallen arms were dropped). Tall things at the frame edge splay outward 
 Layers are `AmbientStrokes` boxes laid over the floor the camera sees (cast the viewport corners onto `RewardGround`'s
 plane), sized in the area's altar units (areas are built at very different scales: k = altar scale / 2.25). Keep a
 layer low: rising strokes come toward the camera and read as scratches; anything above the altar top can cover cards.
-Tinted stroke materials are copies of `BrushStrokeFoam` with a `_Color` (Incense, Fog, Smoke, Ember).
+Tinted stroke materials are copies of `BrushStrokeFoam` with a `_Color` (Incense, Fog, Smoke, Mist: soft edges, rim a darker
+shade of the body; Ember: crisp, deep red-brown rim).
 
 - **Temple + ritual reward = a sanctuary:** laurel band; the area's own two braziers (`Lights/LeftTorch`,
   `RightTorch`: brazier, fire and light together) moved into frame either side of the altar, so the light visibly
@@ -70,7 +71,7 @@ The **River Styx landing** (`3DAreas/StyxArea/StyxLanding`, scene objects):
 - **RiverLight:** a cold, muted teal point light (0.34, 0.62, 0.62), 5000 at local (0, 45, 70), range 130, behind the
   river: it washes the bank and the far band, the warm main light still leads on the cards. At (0, 24, 30) it made a hot
   spot on the water. The river itself sits under the title plaque, so the place shows in the margins.
-- **MistLeft / MistRight / MistRiver:** `AmbientStrokes` boxes of Foam strokes at the altar's foot (y 18-21), opacity
+- **MistLeft / MistRight / MistRiver:** `AmbientStrokes` boxes of Foam strokes (material `BrushStrokeMist`) at the altar's foot (y 18-21), opacity
   0.03-0.07, drifting +x with the river. The altar body hides the strokes behind it.
 - **MooringPost:** Meshy sculpt `Assets/MeshyImports/StyxPost` (concept `Claude/AreaIdentity/Styx/StyxPost_concept_a.png`,
   made with the reward altar concept as the style reference; GLB converted with `meshy_glb_to_fbx.py`, decimated to 40k

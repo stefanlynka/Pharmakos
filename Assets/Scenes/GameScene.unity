@@ -7702,7 +7702,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   SpriteFolder: Images/Particles/Foam
-  Material: {fileID: 2100000, guid: eb2e31e0828f4d94aa79a4661a85ff8f, type: 2}
+  Material: {fileID: 2100000, guid: cc66e12108b290446b154b1eb075ce4f, type: 2}
   Opacity: {x: 0.03, y: 0.07}
   Scale: {x: 8, y: 14}
   LengthStretch: 2.2
@@ -77177,7 +77177,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   SpriteFolder: Images/Particles/Foam
-  Material: {fileID: 2100000, guid: eb2e31e0828f4d94aa79a4661a85ff8f, type: 2}
+  Material: {fileID: 2100000, guid: cc66e12108b290446b154b1eb075ce4f, type: 2}
   Opacity: {x: 0.03, y: 0.07}
   Scale: {x: 8, y: 14}
   LengthStretch: 2.2
@@ -135523,7 +135523,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   SpriteFolder: Images/Particles/Foam
-  Material: {fileID: 2100000, guid: eb2e31e0828f4d94aa79a4661a85ff8f, type: 2}
+  Material: {fileID: 2100000, guid: cc66e12108b290446b154b1eb075ce4f, type: 2}
   Opacity: {x: 0.03, y: 0.07}
   Scale: {x: 8, y: 14}
   LengthStretch: 2.2
