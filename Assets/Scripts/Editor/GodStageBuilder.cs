@@ -6,8 +6,9 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Tools > Hubris > Build God Stage: makes Resources/Hubris/GodStage.prefab (the gods' marble portrait holder, the old
-/// holder's shards, the storm and the god's light; see GodStage) and Tools > Hubris > Add Moment To HUD puts the eyes
-/// and titles (HubrisMoment) on HubrisHUD.prefab. Textures: Tools/Hubris/make_god_stage.py. Running either again
+/// holder's shards, the storm and the god's light; see GodStage) and Tools > Hubris > Add Moment To HUD puts the
+/// Hecatomb's dark, eyes and titles (HubrisMoment) on HubrisHUD.prefab; Build Counter makes the counter's dish there.
+/// Textures: Tools/Hubris/make_god_stage.py and make_sprites.py. Running any again
 /// replaces what it made, so hand edits to those objects are lost: after the first build, prefer editing the prefab.
 /// </summary>
 public static class GodStageBuilder
@@ -139,7 +140,6 @@ public static class GodStageBuilder
     [MenuItem("Tools/Hubris/Build God Stage")]
     public static void Build()
     {
-        foreach (string s in new[] { "EyeWhite", "EyeOutline", "EyeIris", "EyeRing" }) TextureImport(s + ".png", true);
         TextureImport("GodMarble.png", false);
         TextureImport("GodKey.png", false);
 
@@ -374,58 +374,141 @@ public static class GodStageBuilder
     {
         GameObject hud = PrefabUtility.LoadPrefabContents(HudPath);
         Transform old = hud.transform.Find("Moment");
-        if (old != null) Object.DestroyImmediate(old.gameObject);
+        TMP_FontAsset font = old.Find("Title").GetComponent<TMP_Text>().font;
+        TMP_FontAsset textFont = old.Find("Subtitle").GetComponent<TMP_Text>().font;
+        Object.DestroyImmediate(old.gameObject);
 
         RectTransform root = Rect("Moment", hud.transform, Vector2.zero, Vector2.zero);
         Stretch(root);
         root.SetAsLastSibling();
+        // Its own canvas, over the combat screen's: the lights go out on the whole table
+        var canvas = root.gameObject.AddComponent<Canvas>();
+        canvas.overrideSorting = true;
+        canvas.sortingOrder = MomentOrder;
         var group = root.gameObject.AddComponent<CanvasGroup>();
         group.blocksRaycasts = false;
         group.interactable = false;
         group.alpha = 0f;
         var moment = root.gameObject.AddComponent<HubrisMoment>();
 
+        const string matPath = "Assets/Resources/Hubris/HubrisEyes.mat";
+        var mat = AssetDatabase.LoadAssetAtPath<Material>(matPath);
+        if (mat == null)
+        {
+            mat = new Material(Shader.Find("Pharmakos/HubrisEyes"));
+            AssetDatabase.CreateAsset(mat, matPath);
+        }
+        Image eyes = Picture("Dark And Eyes", root, null, Vector2.zero, Vector2.zero);
+        Stretch(eyes.rectTransform);
+        eyes.material = mat;
+        TMP_Text word = Words("Hecatomb", root, font, 190f, new Vector2(0f, -150f), new Vector2(1800f, 240f), Color.white);
+        word.characterSpacing = 14f;
+        TMP_Text coming = Words("Is Coming", root, font, 64f, new Vector2(0f, -290f), new Vector2(1500f, 100f), Color.white);
+        AtTop(word.rectTransform);
+        AtTop(coming.rectTransform);
+
         Image dark = Picture("Dark", root, null, Vector2.zero, Vector2.zero);
         Stretch(dark.rectTransform);
         dark.color = new Color(0.03f, 0.025f, 0.03f, 0f);
-
-        RectTransform eyesRoot = Rect("Eyes", root, new Vector2(0f, 150f), new Vector2(1600f, 400f));
-        var eyesGroup = eyesRoot.gameObject.AddComponent<CanvasGroup>();
-        var so = new SerializedObject(moment);
-        SerializedProperty list = so.FindProperty("eyes");
-        list.arraySize = 2;
-        for (int i = 0; i < 2; i++)
-        {
-            // The tear ducts point at each other: the right eye is the left one mirrored
-            RectTransform eye = Rect(i == 0 ? "Left Eye" : "Right Eye", eyesRoot, new Vector2(i == 0 ? -410f : 410f, 0f), new Vector2(760f, 380f));
-            if (i == 1) eye.localScale = new Vector3(-1f, 1f, 1f);
-            Image lid = Picture("Lid", eye, "EyeWhite", Vector2.zero, eye.sizeDelta);
-            lid.gameObject.AddComponent<Mask>().showMaskGraphic = true;
-            Image iris = Picture("Iris", lid.transform, "EyeIris", new Vector2(-28f, 0f), new Vector2(330f, 330f));
-            Image ring = Picture("Ring", iris.transform, "EyeRing", Vector2.zero, new Vector2(330f, 330f));
-            Image outline = Picture("Outline", eye, "EyeOutline", Vector2.zero, eye.sizeDelta);
-            SerializedProperty e = list.GetArrayElementAtIndex(i);
-            e.FindPropertyRelative("Lid").objectReferenceValue = lid.rectTransform;
-            e.FindPropertyRelative("Iris").objectReferenceValue = iris.rectTransform;
-            e.FindPropertyRelative("Ring").objectReferenceValue = ring;
-            e.FindPropertyRelative("Outline").objectReferenceValue = outline.rectTransform;
-        }
-
-        TMP_FontAsset font = hud.transform.Find("Counter/Title").GetComponent<TMP_Text>().font;
-        TMP_FontAsset textFont = hud.transform.Find("Counter/Status").GetComponent<TMP_Text>().font;
         TMP_Text title = Words("Title", root, font, 170f, new Vector2(0f, -160f), new Vector2(1800f, 220f), new Color(0.91f, 0.86f, 0.76f));
         title.characterSpacing = 12f;
         TMP_Text line = Words("Subtitle", root, textFont, 44f, new Vector2(0f, -285f), new Vector2(1500f, 80f), new Color(0.85f, 0.45f, 0.25f));
 
+        var so = new SerializedObject(moment);
         so.FindProperty("group").objectReferenceValue = group;
+        so.FindProperty("eyes").objectReferenceValue = eyes;
+        so.FindProperty("hecatombText").objectReferenceValue = word;
+        so.FindProperty("comingText").objectReferenceValue = coming;
         so.FindProperty("dark").objectReferenceValue = dark;
-        so.FindProperty("eyesGroup").objectReferenceValue = eyesGroup;
         so.FindProperty("title").objectReferenceValue = title;
         so.FindProperty("subtitle").objectReferenceValue = line;
         so.ApplyModifiedPropertiesWithoutUndo();
         PrefabUtility.SaveAsPrefabAsset(hud, HudPath);
         PrefabUtility.UnloadPrefabContents(hud);
         Debug.Log("HubrisMoment added to the HUD");
+    }
+
+    const int MomentOrder = 50;
+
+    static void AtTop(RectTransform rect)
+    {
+        Vector2 at = rect.anchoredPosition;
+        rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 1f);
+        rect.anchoredPosition = at;
+    }
+
+    /// <summary>Makes the counter's dish on HubrisHUD.prefab (textures: Tools/Hubris/make_sprites.py). Replaces the old one.</summary>
+    [MenuItem("Tools/Hubris/Build Counter")]
+    public static void BuildCounter()
+    {
+        foreach (string name in new[] { "CounterDisc", "CounterRing", "CounterGlow", "Bucranium" })
+        {
+            var importer = (TextureImporter)AssetImporter.GetAtPath("Assets/Resources/Hubris/" + name + ".png");
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Single;
+            importer.mipmapEnabled = true; // drawn at well under half size
+            importer.alphaIsTransparency = true;
+            importer.wrapMode = TextureWrapMode.Clamp;
+            importer.SaveAndReimport();
+        }
+
+        GameObject hud = PrefabUtility.LoadPrefabContents(HudPath);
+        Transform old = hud.transform.Find("Counter");
+        int place = old.GetSiblingIndex();
+        Object.DestroyImmediate(old.gameObject);
+
+        const float size = 196f;
+        RectTransform counter = Rect("Counter", hud.transform, new Vector2(124f, -196f), new Vector2(size, size));
+        counter.SetSiblingIndex(place);
+        counter.anchorMin = counter.anchorMax = new Vector2(0f, 1f);
+        counter.anchoredPosition = new Vector2(124f, -196f);
+        var group = counter.gameObject.AddComponent<CanvasGroup>();
+        group.blocksRaycasts = false;
+        group.interactable = false;
+
+        Image glow = CounterPicture("Glow", counter, "CounterGlow", size * 1.5f);
+        glow.color = Color.clear;
+        CounterPicture("Dish", counter, "CounterDisc", size);
+        RectTransform marks = Rect("Marks", counter, Vector2.zero, new Vector2(size, size));
+        Image mark = CounterPicture("MarkTemplate", marks, "CounterRing", size);
+        mark.type = Image.Type.Filled;
+        mark.fillMethod = Image.FillMethod.Radial360;
+        mark.fillOrigin = (int)Image.Origin360.Top;
+        mark.fillClockwise = true;
+        mark.gameObject.SetActive(false);
+        Image skull = CounterPicture("Skull", counter, "Bucranium", size * 0.36f);
+        var sigil = Rect("God Sigil", counter, Vector2.zero, Vector2.one * size * 0.42f).gameObject.AddComponent<RawImage>();
+        sigil.raycastTarget = false;
+        sigil.enabled = false;
+
+        var so = new SerializedObject(hud.GetComponent<HubrisHud>());
+        so.FindProperty("counterGroup").objectReferenceValue = group;
+        so.FindProperty("counter").objectReferenceValue = counter;
+        so.FindProperty("markTemplate").objectReferenceValue = mark;
+        so.FindProperty("marks").objectReferenceValue = marks;
+        so.FindProperty("skull").objectReferenceValue = skull;
+        so.FindProperty("sigil").objectReferenceValue = sigil;
+        so.FindProperty("glow").objectReferenceValue = glow;
+        // Copy and colours that changed meaning with the redesign
+        so.FindProperty("emptyMark").colorValue = new Color(0.17f, 0.145f, 0.125f);
+        so.FindProperty("previewAlpha").floatValue = 0.6f;
+        so.FindProperty("idleStatus").stringValue = "Spend {0} offerings on rituals in one turn";
+        so.FindProperty("progressStatus").stringValue = "{0} so far";
+        so.FindProperty("satedStatus").stringValue = "Already sated: {0}";
+        so.FindProperty("ireStatus").stringValue = "{0} comes when your turn ends";
+        so.FindProperty("godFightStatus").stringValue = "{0} has come down";
+        so.FindProperty("inactiveStatus").stringValue = "No Hecatomb in this fight";
+        so.ApplyModifiedPropertiesWithoutUndo();
+        PrefabUtility.SaveAsPrefabAsset(hud, HudPath);
+        PrefabUtility.UnloadPrefabContents(hud);
+        Debug.Log("Hubris counter built");
+    }
+
+    static Image CounterPicture(string name, Transform parent, string sprite, float size)
+    {
+        Image image = Picture(name, parent, null, Vector2.zero, new Vector2(size, size));
+        image.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Hubris/" + sprite + ".png");
+        return image;
     }
 
     static RectTransform Rect(string name, Transform parent, Vector2 at, Vector2 size)

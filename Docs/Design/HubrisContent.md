@@ -93,9 +93,11 @@ Bellerophon), he comes down from above, and the thunderbolt is the most readable
 > stands out.* (Herodotus, *Histories* 7.10, paraphrased: the classical text on why gods punish pride.)
 
 **At the start of Zeus's turn, his bolt strikes your follower with the highest attack for 5 damage** (+1 per earlier
-Hecatomb; ties go to the rightmost; with no follower left it strikes you). **His storm gathers:** every turn
-he plays the usual Twist of Fate card, and his only Twist of Fate buff, *Gathering Storm*, adds a bolt. Bolts strike
-different followers, most attack first. So it's 1 bolt on his turn 1, 2 on turn 2, 3 on turn 3...
+Hecatomb; ties go to the rightmost). It strikes only followers, and never on the turn he arrives (Stefan, 24 Dec).
+**His storm gathers:** he plays the usual Twist of Fate card, and his only Twist of Fate buff, *Gathering Storm*, adds
+a bolt. At the first Hecatomb that's every second turn of his, at later ones every turn, but never his first. Bolts
+strike different followers, most attack first. So at the first Hecatomb it's 1 bolt on his turns 2 and 3, 2 on 4 and
+5...; at later ones 1 on turn 2, 2 on turn 3, 3 on turn 4... (each turn's strike comes before that turn's Twist).
 
 A storm cloud hangs over each follower the next bolts will hit, all through your turn, and moves when attacks change.
 That's the divine intent in its simplest form: the rest of your turn is a puzzle with full information. Counterplay:
@@ -112,8 +114,8 @@ Zeus descends (strike, sweep, descent) stronger each time (Stefan, 24 Dec: a bet
 | 2nd | Thureophoros, Eagle, Brontes, Nike, Eagle, Thureophoros | Lightning, Thunderclap | 6 |
 | 3rd on | Thureophoros, White Bull, Brontes, Nike, Steropes, Eagle, Thureophoros | 2 Lightning, Thunderclap | 7 |
 
-He casts the Lightning on his first turn. There's no cloud until he has arrived: during the Ire it read as a mystery. His first bolt
-falls from his portrait; from then on the clouds gather on your turn.
+He casts the Lightning on his first turn. There's no cloud until he has arrived: during the Ire it read as a mystery. The
+Tallest Tree waits a turn, so every bolt is announced by a cloud first.
 
 Scaling: 30 health, +10 per earlier Hecatomb. His altars are Zeus Minor and Zeus Major, the player's own
 tools in a god's hands.

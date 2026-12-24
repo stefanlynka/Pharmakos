@@ -5,59 +5,69 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// The two full-screen Hubris titles, on the HubrisHUD prefab. HECATOMB: the board goes dark, a pair of painted eyes (the
-/// eyes of Greek drinking cups) opens over it, looks about, finds the player and narrows; the word lands under them.
-/// The arrival: the god's name across the board. Copy, sizes and colours are on the prefab. View only.
+/// The two big Hubris moments' words, on the HubrisHUD prefab. HECATOMB: the lights go out, the word lands at the top of
+/// the screen letter by letter like a row of blows, then two eye-shaped pools of light open over the player's portrait
+/// and the god's name comes in; a beat, and the light is back (now the Ire's). The arrival: the god's name across the
+/// board. Copy, sizes, colours and timing are on the prefab; the eyes are the HubrisEyes material. View only.
 /// </summary>
 public class HubrisMoment : MonoBehaviour
 {
     public static HubrisMoment Instance { get; private set; }
 
-    [Serializable]
-    public class Eye
-    {
-        [Tooltip("The masked white of the eye: opened by its height")]
-        public RectTransform Lid;
-        public RectTransform Iris;
-        [Tooltip("Tinted to the god's colour")]
-        public Image Ring;
-        public RectTransform Outline;
-    }
-
     [SerializeField] CanvasGroup group;
-    [SerializeField] Image dark;
-    [SerializeField] CanvasGroup eyesGroup;
-    [SerializeField] Eye[] eyes;
-    [SerializeField] TMP_Text title;
-    [SerializeField] TMP_Text subtitle;
 
-    [Header("Copy")]
+    [Header("Hecatomb")]
+    [Tooltip("Full screen, with the HubrisEyes material: the dark and the eyes in it")]
+    [SerializeField] Image eyes;
+    [SerializeField] TMP_Text hecatombText;
+    [SerializeField] TMP_Text comingText;
     [SerializeField] string hecatombTitle = "Hecatomb";
     [Tooltip("{0} is the god who is coming")]
-    [SerializeField] string hecatombSubtitle = "The gods have turned their eyes on you.  {0} is coming.";
+    [SerializeField] string comingCopy = "{0} is coming";
+    [SerializeField, Range(0f, 1f)] float hecatombDarkness = 0.97f;
+    [SerializeField] float darkenSeconds = 0.35f;
+    [Tooltip("From one letter's impact to the next")]
+    [SerializeField] float letterGap = 0.17f;
+    [SerializeField] float letterFallSeconds = 0.12f;
+    [Tooltip("How far above its place a letter starts")]
+    [SerializeField] float letterDrop = 85f;
+    [SerializeField] float letterShake = 0.35f;
+    [Tooltip("The pause between the last letter and the eyes")]
+    [SerializeField] float beforeEyes = 0.3f;
+    [SerializeField] float eyesOpenSeconds = 0.55f;
+    [SerializeField] float eyesTremble = 0.3f;
+    [Tooltip("The beat after the eyes are open")]
+    [SerializeField] float watchSeconds = 0.8f;
+    [SerializeField] float lightsBackSeconds = 0.35f;
+
+    [Header("Arrival")]
+    [SerializeField] Image dark;
+    [SerializeField] TMP_Text title;
+    [SerializeField] TMP_Text subtitle;
     [SerializeField] string arrivalTitle = "{0}";
     [SerializeField] string arrivalSubtitle = "You have angered the gods";
-
-    [Header("Look")]
-    [SerializeField, Range(0f, 1f)] float hecatombDarkness = 0.88f;
     [SerializeField, Range(0f, 1f)] float arrivalDarkness = 0.45f;
-    [Tooltip("How far the irises travel as they look about, in the eye's own units")]
-    [SerializeField] float lookDistance = 95f;
-    [SerializeField] float watchSeconds = 1.5f;
     [SerializeField] float arrivalSeconds = 1.3f;
+
+    static readonly int DarkID = Shader.PropertyToID("_Dark"), OpenID = Shader.PropertyToID("_Open"),
+        CenterID = Shader.PropertyToID("_Center"), AspectID = Shader.PropertyToID("_Aspect"), TintID = Shader.PropertyToID("_Tint");
+    Material eyesMaterial;
 
     void Awake()
     {
         Instance = this;
-        group.alpha = 0f;
+        eyesMaterial = new Material(eyes.material); // a copy: the asset keeps its authored values
+        eyes.material = eyesMaterial;
+        Hide();
     }
 
     void OnDestroy()
     {
         if (Instance == this) Instance = null;
+        if (eyesMaterial != null) Destroy(eyesMaterial);
     }
 
-    static float Ease(float t)
+    static float EaseOut(float t)
     {
         t = 1f - Mathf.Clamp01(t);
         return 1f - t * t * t;
@@ -67,69 +77,142 @@ public class HubrisMoment : MonoBehaviour
     {
         StopAllCoroutines();
         group.alpha = 0f;
+        ShowOnly(hecatomb: false, arrival: false);
     }
 
-    public void PlayHecatomb(string rival, Action onDone)
+    void ShowOnly(bool hecatomb, bool arrival)
     {
-        StopAllCoroutines();
-        StartCoroutine(HecatombRoutine(rival, onDone));
+        eyes.gameObject.SetActive(hecatomb);
+        hecatombText.gameObject.SetActive(hecatomb);
+        comingText.gameObject.SetActive(hecatomb);
+        dark.gameObject.SetActive(arrival);
+        title.gameObject.SetActive(arrival);
+        subtitle.gameObject.SetActive(arrival);
     }
 
-    IEnumerator HecatombRoutine(string rival, Action onDone)
+    // ------------------------------------------------------------------------------------- hecatomb ---
+    /// <summary>onIre runs in the dark, just before the light comes back: the moment to change the board.</summary>
+    public void PlayHecatomb(string rival, Action onIre, Action onDone)
     {
-        Color colour = HubrisRules.ColourOf(rival);
-        foreach (Eye eye in eyes) eye.Ring.color = colour;
-        eyesGroup.gameObject.SetActive(true);
-        eyesGroup.alpha = 1f;
-        title.text = hecatombTitle;
-        subtitle.text = string.Format(hecatombSubtitle, HubrisRules.DisplayName(rival));
+        Hide();
+        StartCoroutine(HecatombRoutine(rival, onIre, onDone));
+    }
+
+    IEnumerator HecatombRoutine(string rival, Action onIre, Action onDone)
+    {
+        ShowOnly(hecatomb: true, arrival: false);
         group.alpha = 1f;
-        SetText(0f, 0f);
-        Look(0f, 0f, 1f);
+        hecatombText.text = hecatombTitle;
+        comingText.text = string.Format(comingCopy, HubrisRules.DisplayName(rival));
+        comingText.alpha = 0f;
+        eyesMaterial.SetColor(TintID, HubrisRules.ColourOf(rival));
+        SetEyes(0f, 0f);
+        PlaceLetters(-1f);
 
-        // The dark closes in, then the eyes open.
-        yield return Run(0.3f, p => SetDark(hecatombDarkness * p));
-        yield return Run(0.4f, p => Look(Ease(p), -0.75f, 1f));
-        // They look about, find the player (below the middle), and narrow.
-        yield return Run(0.42f, p => Look(1f, Mathf.Lerp(-0.75f, 0.75f, Mathf.SmoothStep(0f, 1f, p)), 1f));
-        HubrisSounds.Found();
-        yield return Run(0.16f, p => Look(Mathf.Lerp(1f, 0.74f, p), Mathf.Lerp(0.75f, 0f, Ease(p)), Mathf.Lerp(1f, 0.82f, p)));
+        yield return Run(darkenSeconds, p => { SetEyes(hecatombDarkness * p, 0f); PlaceLetters(-1f); });
 
+        // The word lands, one blow per letter.
+        int letters = hecatombTitle.Length;
+        float end = letterFallSeconds + letterGap * (letters - 1);
+        int landed = 0;
+        for (float t = 0f; landed < letters; t += Time.deltaTime)
+        {
+            PlaceLetters(t);
+            while (landed < letters && t >= letterFallSeconds + letterGap * landed)
+            {
+                landed++;
+                float progress = landed / (float)letters;
+                HubrisSounds.Letter(progress);
+                ScreenShakeHandler.Shake(letterShake * Mathf.Lerp(0.6f, landed == letters ? 2f : 1.2f, progress), 0.12f);
+            }
+            yield return null;
+        }
+        yield return Run(beforeEyes, p => PlaceLetters(end + 0.2f + p));
+
+        // The eyes open on the player.
         HubrisSounds.Hecatomb();
-        ScreenShakeHandler.Shake(1.4f, 0.7f);
-        PostFXPulse.Ritual(colour, 1f, 1.6f);
-        yield return Run(0.3f, p => SetText(Ease(p), 0f));
-        yield return Run(watchSeconds, p =>
+        ScreenShakeHandler.Shake(eyesTremble, eyesOpenSeconds + 0.35f);
+        yield return Run(eyesOpenSeconds, p =>
         {
-            SetText(1f, Mathf.Clamp01(p * 3f));
-            Look(0.74f, 0f, 0.82f + 0.03f * Mathf.Sin(p * 14f));
+            SetEyes(hecatombDarkness, EaseOut(p));
+            comingText.alpha = Mathf.Clamp01(p * 1.6f - 0.4f);
         });
-        yield return Run(0.4f, p =>
+        yield return Run(watchSeconds, p => SetEyes(hecatombDarkness, 1f - 0.12f * Mathf.SmoothStep(0f, 1f, p * 1.4f)));
+        onIre?.Invoke();
+
+        yield return Run(lightsBackSeconds, p =>
         {
-            Look(0.74f * (1f - p), 0f, 0.82f);
+            SetEyes(hecatombDarkness * (1f - p), 0.88f);
             group.alpha = 1f - p * p;
         });
-        group.alpha = 0f;
+        Hide();
         onDone?.Invoke();
     }
 
+    /// <summary>The dark, and how far the eyes in it are open. They sit on the player's portrait.</summary>
+    void SetEyes(float darkness, float open)
+    {
+        eyesMaterial.SetFloat(DarkID, darkness);
+        eyesMaterial.SetFloat(OpenID, open);
+        eyesMaterial.SetFloat(AspectID, UnityEngine.Screen.width / (float)UnityEngine.Screen.height);
+        Camera cam = Camera.main;
+        ViewPlayer player = View.Instance != null ? View.Instance.Player1 : null;
+        if (cam != null && player != null && player.ViewPlayerPortrait != null)
+            eyesMaterial.SetVector(CenterID, cam.WorldToViewportPoint(player.ViewPlayerPortrait.PortraitContainer.position));
+    }
+
+    /// <summary>Each letter falls into place in its turn (time is seconds since the first began; negative: none yet).</summary>
+    void PlaceLetters(float time)
+    {
+        hecatombText.ForceMeshUpdate();
+        TMP_TextInfo info = hecatombText.textInfo;
+        for (int i = 0; i < info.characterCount; i++)
+        {
+            TMP_CharacterInfo letter = info.characterInfo[i];
+            if (!letter.isVisible) continue;
+            float t = time < 0f ? 0f : Mathf.Clamp01((time - letterGap * i) / letterFallSeconds);
+            float since = time - letterGap * i - letterFallSeconds;
+            float y = letterDrop * (1f - t * t);
+            if (since > 0f && since < 0.12f)
+                y -= 7f * Mathf.Sin(since / 0.12f * Mathf.PI); // it bites in, and settles
+            byte alpha = (byte)(255 * Mathf.Clamp01(t * 2f));
+            Vector3[] vertices = info.meshInfo[letter.materialReferenceIndex].vertices;
+            Color32[] colours = info.meshInfo[letter.materialReferenceIndex].colors32;
+            for (int k = 0; k < 4; k++)
+            {
+                vertices[letter.vertexIndex + k] += Vector3.up * y;
+                colours[letter.vertexIndex + k].a = alpha;
+            }
+        }
+        hecatombText.UpdateVertexData(TMP_VertexDataUpdateFlags.Vertices | TMP_VertexDataUpdateFlags.Colors32);
+    }
+
+    // -------------------------------------------------------------------------------------- arrival ---
     public void PlayArrival(string god, Action onDone)
     {
-        StopAllCoroutines();
+        Hide();
         StartCoroutine(ArrivalRoutine(god, onDone));
     }
 
     IEnumerator ArrivalRoutine(string god, Action onDone)
     {
-        eyesGroup.gameObject.SetActive(false);
+        ShowOnly(hecatomb: false, arrival: true);
         title.text = string.Format(arrivalTitle, HubrisRules.DisplayName(god));
         subtitle.text = arrivalSubtitle;
         group.alpha = 1f;
-        SetText(0f, 0f);
-        yield return Run(0.3f, p => { SetText(Ease(p), p); SetDark(arrivalDarkness * p); });
-        yield return Run(arrivalSeconds, p => SetText(1f, 1f));
+        yield return Run(0.3f, p =>
+        {
+            float shown = EaseOut(p);
+            title.alpha = shown;
+            title.rectTransform.localScale = Vector3.one * Mathf.Lerp(1.7f, 1f, shown);
+            subtitle.alpha = p;
+            Color c = dark.color;
+            c.a = arrivalDarkness * p;
+            dark.color = c;
+        });
+        yield return Run(arrivalSeconds, p => { });
         yield return Run(0.35f, p => group.alpha = 1f - p);
-        group.alpha = 0f;
+        Hide();
         onDone?.Invoke();
     }
 
@@ -141,35 +224,5 @@ public class HubrisMoment : MonoBehaviour
             yield return null;
         }
         step(1f);
-    }
-
-    void SetDark(float alpha)
-    {
-        Color c = dark.color;
-        c.a = alpha;
-        dark.color = c;
-    }
-
-    /// <summary>The word lands from large to its size; the line under it fades in.</summary>
-    void SetText(float shown, float line)
-    {
-        title.alpha = shown;
-        title.rectTransform.localScale = Vector3.one * Mathf.Lerp(1.7f, 1f, shown);
-        subtitle.alpha = line;
-    }
-
-    void Look(float open, float side, float irisScale)
-    {
-        foreach (Eye eye in eyes)
-        {
-            float y = Mathf.Max(0.001f, open);
-            eye.Lid.localScale = new Vector3(1f, y, 1f);
-            eye.Outline.localScale = new Vector3(1f, y, 1f);
-            // The iris keeps its own shape while the lids open over it. The right eye is mirrored, so its side flips.
-            float mirror = Mathf.Sign(eye.Lid.parent.localScale.x);
-            eye.Iris.localScale = new Vector3(irisScale, irisScale / y, 1f);
-            eye.Iris.anchoredPosition = new Vector2(side * lookDistance * mirror - 28f, 0f);
-        }
-        eyesGroup.alpha = open <= 0.001f ? 0f : 1f;
     }
 }

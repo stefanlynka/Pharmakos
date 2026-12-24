@@ -1,18 +1,16 @@
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// The Hubris counter and the Ire's tint (see HubrisRules and Docs/Hubris.md). One mark per offering up to the line:
-/// each fills in its offering's colour as rituals spend it, hovering or aiming a ritual previews what it would add, and
-/// the line's last mark blazes when a ritual would cross it. Short lines are a frieze of bucrania (ox skulls, the Greek
-/// emblem of sacrifice); longer ones are rows of pips in fives. While a god's Ire looms the screen's edges darken toward
-/// that god's colour. Under the count: the best turn this fight and this run (for finding where the line belongs).
+/// The Hubris counter and the Ire's tint (see HubrisRules and Docs/Hubris.md). The counter is a black-glaze dish with an
+/// ox skull (the Greek emblem of sacrifice) and a ring cut into one segment per offering up to the line. Each segment
+/// fills in its offering's colour as rituals spend it, the skull brightens with them, hovering or aiming a ritual
+/// previews what it would add, and the whole dish blazes when a ritual would cross the line. In a god fight the god's
+/// sigil takes the skull's place. No text on it: hovering it says what it is (a text popup).
 ///
-/// Prefab: Resources/Hubris/HubrisHUD (an overlay canvas that never takes clicks), on the board's right, clear of the
-/// altars' popups. It isn't in GameScene (it loads the first time Hubris is on), so the scene is untouched. Layout,
-/// colours and copy are on the prefab; code only fills in the count.
+/// Prefab: Resources/Hubris/HubrisHUD (an overlay canvas that never takes clicks), top left, clear of the altars' popups.
+/// It isn't in GameScene (it loads the first time Hubris is on), so the scene is untouched. Layout, colours and copy are on the prefab; code only fills in the count.
 /// </summary>
 public class HubrisHud : MonoBehaviour
 {
@@ -23,53 +21,42 @@ public class HubrisHud : MonoBehaviour
     [Header("Counter")]
     [SerializeField] CanvasGroup counterGroup;
     [SerializeField] RectTransform counter;
-    [SerializeField] TMP_Text title;
-    [SerializeField] TMP_Text countText;
-    [SerializeField] TMP_Text statusText;
-    [Tooltip("The best turn this fight and this run (optional).")]
-    [SerializeField] TMP_Text bestText;
-    [Tooltip("The marks fill this rect's width and height.")]
-    [SerializeField] RectTransform marks;
-    [Tooltip("One bucranium; copied once per offering up to the line.")]
+    [Tooltip("One segment of the ring (a radially filled Image); copied once per offering up to the line.")]
     [SerializeField] Image markTemplate;
-    [SerializeField] float maxMarkSize = 30f;
-    [SerializeField] float markSpacing = 3f;
-    [Tooltip("Lines longer than this are drawn as pips (rows of small bars in fives) instead of bucrania.")]
-    [SerializeField] int maxSkulls = 15;
-    [Tooltip("Most pips in one row.")]
-    [SerializeField] int pipsPerRow = 25;
-    [SerializeField] float pipSpacing = 2f;
-    [Tooltip("The gap after every fifth pip.")]
-    [SerializeField] float pipGroupGap = 6f;
-    [SerializeField] float pipRowGap = 4f;
-    [Tooltip("Pip sprite (empty: a plain bar).")]
-    [SerializeField] Sprite pipSprite;
-    [Tooltip("Empty pips are solid bars, so they read much brighter than an empty skull: their Empty Mark alpha is scaled by this.")]
-    [SerializeField, Range(0f, 1f)] float emptyPipAlpha = 0.35f;
+    [Tooltip("The segments' parent, the size of the dish.")]
+    [SerializeField] RectTransform marks;
+    [SerializeField] Image skull;
+    [Tooltip("The god who came down, in the skull's place")]
+    [SerializeField] RawImage sigil;
+    [SerializeField] Image glow;
+    [Tooltip("Degrees between two segments (less when there are many)")]
+    [SerializeField] float segmentGap = 5f;
+    [Tooltip("Lines longer than this get a wider gap after every fifth segment, so they can be counted.")]
+    [SerializeField] int groupFrom = 11;
+    [SerializeField] float groupGap = 7f;
 
     [Header("Mark colours")]
-    [SerializeField] Color emptyMark = new Color(0.91f, 0.86f, 0.76f, 0.18f);
+    [SerializeField] Color emptyMark = new Color(0.17f, 0.145f, 0.125f);
     [SerializeField] Color bloodMark = new Color(0.78f, 0.2f, 0.23f);
     [SerializeField] Color boneMark = new Color(0.85f, 0.83f, 0.8f);
     [SerializeField] Color cropMark = new Color(0.31f, 0.6f, 0.36f);
     [SerializeField] Color scrollMark = new Color(0.31f, 0.53f, 0.75f);
     [Tooltip("Strength of the marks a hovered or aimed ritual would fill.")]
-    [SerializeField, Range(0f, 1f)] float previewAlpha = 0.5f;
-    [SerializeField] Color countColor = new Color(0.85f, 0.71f, 0.35f);
+    [SerializeField, Range(0f, 1f)] float previewAlpha = 0.6f;
+    [SerializeField] Color skullIdle = new Color(0.42f, 0.38f, 0.33f);
+    [SerializeField] Color skullLit = new Color(0.93f, 0.88f, 0.78f);
     [SerializeField] Color crossingColor = new Color(1f, 0.9f, 0.62f);
 
-    [Header("Copy")]
+    [Header("Popup copy (on hover)")]
+    [Tooltip("{0} is the line")]
     [SerializeField] string idleStatus = "Spend {0} offerings on rituals in one turn";
-    [SerializeField] string progressStatus = "{0} more this turn";
-    [SerializeField] string previewStatus = "{0}: +{1}";
-    [SerializeField] string crossingStatus = "{0}: HECATOMB. {1} will come";
-    [SerializeField] string satedStatus = "{0} is sated: it won't count";
-    [SerializeField] string ireStatus = "{0}'s Ire. {0} comes when your turn ends";
-    [SerializeField] string descendingStatus = "{0} descends";
+    [Tooltip("Added below once some are spent. {0} so far")]
+    [SerializeField] string progressStatus = "{0} so far";
+    [Tooltip("Added below when a god has been fed this run. {0} their names")]
+    [SerializeField] string satedStatus = "Already sated: {0}";
+    [SerializeField] string ireStatus = "{0} comes when your turn ends";
     [SerializeField] string godFightStatus = "{0} has come down";
     [SerializeField] string inactiveStatus = "No Hecatomb in this fight";
-    [Tooltip("{0} best turn this fight, {1} this run.")]
-    [SerializeField] string bestStatus = "Best turn  {0} this fight  ·  {1} this run";
     [Tooltip("Strength of the marks in a fight without Hecatombs (they still show what rituals took).")]
     [SerializeField, Range(0f, 1f)] float inactiveAlpha = 0.45f;
 
@@ -85,15 +72,16 @@ public class HubrisHud : MonoBehaviour
     [SerializeField, Range(0f, 1f)] float flareBrightness = 0.04f;
 
     readonly List<Image> markImages = new List<Image>();
+    readonly List<float> markFlash = new List<float>();
     int builtLine = -1;
-    bool pipMode;
+    int litBefore;
+    string sigilGod;
+    string popupText;
     bool ireShown;
     /// <summary>The god's arrival has played (the rules move on before the animations do).</summary>
     bool godShown = true;
     /// <summary>False from the HECATOMB moment until the god's arrival has played.</summary>
     public bool GodShown => godShown;
-    /// <summary>The god's strike has played and its reveal hasn't yet.</summary>
-    bool descending;
     Color ireColour = Color.white;
     float flare;
     float punch;
@@ -131,7 +119,6 @@ public class HubrisHud : MonoBehaviour
         if (Instance == null) return;
         Instance.ireShown = true;
         Instance.godShown = false;
-        Instance.descending = true;
         Instance.ireColour = HubrisRules.ColourOf(god);
         Instance.flare = 1f;
     }
@@ -141,7 +128,6 @@ public class HubrisHud : MonoBehaviour
         if (Instance == null) return;
         Instance.ireShown = false;
         Instance.godShown = true;
-        Instance.descending = false;
     }
 
     /// <summary>The god's face on the enemy portrait (HubrisGods.Portrait), the size of the enemy's own portrait.</summary>
@@ -180,6 +166,8 @@ public class HubrisHud : MonoBehaviour
             Instance = null;
     }
 
+    void OnDisable() => HidePopup();
+
     void Update()
     {
         bool show = HubrisRules.Enabled && InCombat() && (HasAltar() || HubrisRules.GodFight || HubrisRules.IrePending);
@@ -201,6 +189,7 @@ public class HubrisHud : MonoBehaviour
         UpdateIre(show);
         if (show)
             UpdateCounter();
+        UpdatePopup(show);
     }
 
     /// <summary>The counter means nothing until the player has a ritual (a fresh run starts with none).</summary>
@@ -240,104 +229,160 @@ public class HubrisHud : MonoBehaviour
             BuildMarks(line);
 
         Ritual preview = PreviewRitual();
-        int countAfter = HubrisRules.Count;
         bool crosses = false;
-        bool sated = false;
-        if (preview != null && HubrisRules.Preview(preview, out countAfter, out crosses))
-            sated = HubrisRules.IsSated(preview.God);
-        else
+        if (preview != null && (!HubrisRules.Preview(preview, out _, out crosses) || HubrisRules.IsSated(preview.God)))
             preview = null;
-
-        List<OfferingType> previewTypes = preview != null && !sated ? PreviewTypes(preview) : null;
+        List<OfferingType> previewTypes = preview != null ? PreviewTypes(preview) : null;
 
         // The rules run ahead of the animations: from the paying click until HECATOMB plays the line is crossed
         // but not yet shown (filled marks, no Ire); from HECATOMB until the god's reveal the Ire shows.
         bool angry = ireShown;
-        bool godHere = HubrisRules.GodFight && godShown;
+        bool godHere = GodHere;
         bool crossedUnseen = !angry && !godHere
             && (HubrisRules.IrePending || HubrisRules.ArrivalUnderway || HubrisRules.GodFight);
 
         // A fight without Hecatombs (a boss, the tutorial) still shows what rituals took this turn, faintly.
-        bool inactive = !HubrisRules.ActiveThisFight && !HubrisRules.GodFight && !HubrisRules.IrePending
-            && !HubrisRules.ArrivalUnderway && !angry;
+        bool inactive = Inactive;
         List<OfferingType> filled = inactive ? HubrisRules.SpentOfferings : HubrisRules.CountedOfferings;
         int counted = filled.Count;
+        float dt = Time.unscaledDeltaTime;
         float blink = 0.6f + 0.4f * Mathf.Sin(Time.unscaledTime * 6f);
-        Color empty = emptyMark;
-        if (pipMode)
-            empty.a *= emptyPipAlpha;
+        float slow = 0.75f + 0.25f * Mathf.Sin(Time.unscaledTime * 2.4f);
+        Color wrath = Color.Lerp(ireColour, crossingColor, 0.35f);
+
+        for (int i = litBefore; i < counted && i < markFlash.Count; i++)
+            markFlash[i] = 1f; // just paid: flares white, then settles into its colour
+        litBefore = counted;
+
         for (int i = 0; i < markImages.Count; i++)
         {
-            Image mark = markImages[i];
+            markFlash[i] = Mathf.MoveTowards(markFlash[i], 0f, dt * 1.8f);
             Color c;
             if (godHere)
-                c = empty;
+                c = emptyMark;
             else if (angry)
-                c = Color.Lerp(ireColour, crossingColor, 0.5f);
+                c = wrath * slow;
             else if (crossedUnseen)
                 c = i < counted ? MarkColour(filled[i]) : crossingColor;
-            else if (inactive)
-            {
-                c = i < counted ? MarkColour(filled[i]) : empty;
-                if (i < counted)
-                    c.a *= inactiveAlpha;
-            }
             else if (i < counted)
-                c = MarkColour(filled[i]);
+                c = inactive ? Color.Lerp(emptyMark, MarkColour(filled[i]), inactiveAlpha) : MarkColour(filled[i]);
             else if (previewTypes != null && i - counted < previewTypes.Count)
-            {
-                c = MarkColour(previewTypes[i - counted]);
-                c.a *= previewAlpha * (crosses ? blink + 0.3f : 1f);
-            }
+                c = Color.Lerp(emptyMark, MarkColour(previewTypes[i - counted]), previewAlpha * (crosses ? blink + 0.3f : 1f));
             else
-                c = empty;
-            mark.color = c;
-            bool last = i == markImages.Count - 1;
-            mark.rectTransform.localScale = Vector3.one * (last && crosses ? 1.15f + 0.1f * blink : 1f);
+                c = emptyMark;
+            c = Color.Lerp(c, Color.white, markFlash[i] * 0.7f);
+            c.a = 1f;
+            markImages[i].color = c;
         }
 
-        if (countText != null)
+        float fill = line > 0 ? Mathf.Clamp01(counted / (float)line) : 0f;
+        Color bone = Color.Lerp(skullIdle, skullLit, fill);
+        float glowAlpha = fill * 0.25f;
+        Color glowColour = crossingColor;
+        if (angry || crossedUnseen)
         {
-            if (angry || godHere)
-                countText.text = "";
-            else if (inactive)
-                countText.text = HubrisRules.SpentThisTurn + " / " + line;
-            else if (crossedUnseen)
-                countText.text = Mathf.Max(HubrisRules.Count, line) + " / " + line;
-            else if (preview != null && !sated && countAfter > HubrisRules.Count)
-                countText.text = HubrisRules.Count + " <size=70%>+" + (countAfter - HubrisRules.Count) + "</size> / " + line;
-            else
-                countText.text = HubrisRules.Count + " / " + line;
-            countText.color = crosses ? Color.Lerp(countColor, crossingColor, blink) : countColor;
+            bone = Color.Lerp(crossingColor, Color.white, 0.3f);
+            glowColour = angry ? wrath : crossingColor;
+            glowAlpha = 0.8f * slow;
         }
-        if (statusText != null)
-            statusText.text = crossedUnseen ? "" : Status(preview, countAfter, crosses, sated, line, godHere);
-        if (bestText != null)
-            bestText.text = angry || godHere ? "" : string.Format(bestStatus, HubrisRules.BestTurnThisFight, HubrisRules.BestTurnThisRun);
+        else if (crosses)
+        {
+            bone = Color.Lerp(skullLit, crossingColor, blink);
+            glowAlpha = 0.35f + 0.4f * blink;
+        }
+        else if (inactive)
+            bone = skullIdle * 0.8f;
+        bone.a = 1f;
+
+        if (skull != null)
+        {
+            skull.enabled = !godHere;
+            skull.color = bone;
+            skull.rectTransform.localScale = Vector3.one * (crosses ? 1.06f + 0.05f * blink : 1f);
+        }
+        if (sigil != null)
+        {
+            sigil.enabled = godHere;
+            if (godHere)
+            {
+                ShowSigil(HubrisRules.CurrentGod);
+                Color god = HubrisRules.ColourOf(HubrisRules.CurrentGod);
+                sigil.color = new Color(god.r, god.g, god.b, 0.75f + 0.25f * slow);
+                glowColour = god;
+                glowAlpha = 0.3f * slow;
+            }
+        }
+        if (glow != null)
+        {
+            glowColour.a = glowAlpha;
+            glow.color = glowColour;
+        }
     }
 
-    string Status(Ritual preview, int countAfter, bool crosses, bool sated, int line, bool godHere)
+    bool GodHere => HubrisRules.GodFight && godShown;
+
+    bool Inactive => !HubrisRules.ActiveThisFight && !HubrisRules.GodFight && !HubrisRules.IrePending
+        && !HubrisRules.ArrivalUnderway && !ireShown;
+
+    void ShowSigil(string god)
     {
-        if (godHere)
-            return string.Format(godFightStatus, HubrisRules.DisplayName(HubrisRules.CurrentGod));
-        if (HubrisRules.GodFight || HubrisRules.ArrivalUnderway || descending)
-            return string.Format(descendingStatus, HubrisRules.DisplayName(HubrisRules.Rival));
-        if (HubrisRules.IrePending)
-            return string.Format(ireStatus, HubrisRules.DisplayName(HubrisRules.Rival));
-        if (!HubrisRules.ActiveThisFight)
-            return inactiveStatus;
-        if (preview != null)
+        if (sigilGod == god)
+            return;
+        sigilGod = god;
+        RitualTheme theme = Resources.Load<RitualTheme>("Content/RitualThemes/" + god);
+        sigil.texture = theme != null ? theme.Sigil : null;
+    }
+
+    // ---------------------------------------------------------------------------------------- popup ---
+    /// <summary>The dish takes no raycasts (clicks pass through to the board), so its hover is read here.</summary>
+    void UpdatePopup(bool show)
+    {
+        if (!show || counter == null || !HoverGate.CanHoverWorld
+            || Vector2.Distance(PointerInput.Position, counter.position) > counter.rect.width * 0.47f * counter.lossyScale.x)
         {
-            string god = HubrisRules.DisplayName(preview.God);
-            if (sated)
-                return string.Format(satedStatus, god);
-            if (crosses)
-                return string.Format(crossingStatus, god, HubrisRules.DisplayName(HubrisRules.ComingFor(preview.God)));
-            return string.Format(previewStatus, god, countAfter - HubrisRules.Count);
+            HidePopup();
+            return;
         }
-        if (HubrisRules.Count == 0)
-            return string.Format(idleStatus, line);
-        return string.Format(progressStatus, Mathf.Max(0, line - HubrisRules.Count));
+        string text = PopupText();
+        if (text == popupText || PopupScreenHandler.Instance == null)
+            return;
+        popupText = text;
+        // Popups place themselves in screen pixels; on this overlay canvas the dish already is
+        if (!counter.TryGetComponent(out ScreenRectAnchor anchor))
+            anchor = counter.gameObject.AddComponent<ScreenRectAnchor>();
+        Vector2 size = counter.rect.size * counter.lossyScale.x;
+        anchor.ScreenRect = new Rect((Vector2)counter.position - size * 0.5f, size);
+        PopupScreenHandler.Instance.ShowTextPopup(text, counter, PopupPosition.Right);
+    }
+
+    void HidePopup()
+    {
+        if (popupText == null)
+            return;
+        popupText = null;
+        if (PopupScreenHandler.Instance != null)
+            PopupScreenHandler.Instance.HideTextPopup(counter);
+    }
+
+    string PopupText()
+    {
+        if (GodHere)
+            return string.Format(godFightStatus, HubrisRules.DisplayName(HubrisRules.CurrentGod));
+        if (HubrisRules.GodFight || HubrisRules.ArrivalUnderway || HubrisRules.IrePending)
+            return string.Format(ireStatus, HubrisRules.DisplayName(HubrisRules.Rival));
+        if (Inactive)
+            return inactiveStatus;
+        string text = string.Format(idleStatus, HubrisRules.Line);
+        if (HubrisRules.Count > 0)
+            text += "\n" + string.Format(progressStatus, HubrisRules.Count);
+        if (HubrisRules.SatedGods.Count > 0)
+        {
+            var names = new List<string>();
+            foreach (string god in HubrisRules.SatedGods)
+                names.Add(HubrisRules.DisplayName(god));
+            text += "\n" + string.Format(satedStatus, string.Join(", ", names));
+        }
+        return text;
     }
 
     static Ritual PreviewRitual()
@@ -375,62 +420,37 @@ public class HubrisHud : MonoBehaviour
             case OfferingType.Bone: return boneMark;
             case OfferingType.Crop: return cropMark;
             case OfferingType.Scroll: return scrollMark;
-            default: return countColor;
+            default: return crossingColor;
         }
     }
 
+    /// <summary>Cuts the ring into one segment per offering, clockwise from the top.</summary>
     void BuildMarks(int line)
     {
         builtLine = line;
         foreach (Image image in markImages)
             if (image != null) Destroy(image.gameObject);
         markImages.Clear();
+        markFlash.Clear();
+        litBefore = 0;
         if (markTemplate == null || marks == null || line <= 0)
             return;
 
-        float width = marks.rect.width;
-        float height = marks.rect.height;
-        bool pips = line > maxSkulls;
-        pipMode = pips;
-        int rows = pips ? Mathf.CeilToInt(line / (float)Mathf.Max(1, pipsPerRow)) : 1;
-        int perRow = Mathf.CeilToInt(line / (float)rows);
-        int groups = pips ? Mathf.CeilToInt(perRow / 5f) : 1;
-
-        float markWidth, markHeight;
-        if (pips)
-        {
-            float gaps = pipSpacing * (perRow - 1) + (pipGroupGap - pipSpacing) * (groups - 1);
-            markWidth = Mathf.Min(maxMarkSize * 0.5f, (width - gaps) / perRow);
-            markHeight = Mathf.Min(maxMarkSize * 0.8f, (height - pipRowGap * (rows - 1)) / rows);
-        }
-        else
-        {
-            markWidth = markHeight = Mathf.Min(maxMarkSize, (width - markSpacing * (line - 1)) / line, height);
-        }
-        float rowsHeight = rows * markHeight + (rows - 1) * pipRowGap;
-
+        float gap = line == 1 ? 0f : Mathf.Min(segmentGap, 360f / line * 0.3f);
+        int groups = line >= groupFrom ? Mathf.CeilToInt(line / 5f) : 0;
+        float extra = groups > 1 ? Mathf.Max(0f, groupGap - gap) : 0f;
+        float span = (360f - gap * line - extra * groups) / line;
+        float angle = (gap + extra) * 0.5f;
         for (int i = 0; i < line; i++)
         {
-            int row = i / perRow;
-            int column = i % perRow;
             Image mark = Instantiate(markTemplate, marks);
             mark.gameObject.SetActive(true);
             mark.name = "Mark " + (i + 1);
-            if (pips)
-            {
-                mark.sprite = pipSprite;
-                mark.preserveAspect = false;
-            }
-            RectTransform rect = mark.rectTransform;
-            rect.anchorMin = rect.anchorMax = new Vector2(0f, 0.5f);
-            rect.pivot = new Vector2(0.5f, 0.5f);
-            rect.sizeDelta = new Vector2(markWidth, markHeight);
-            float x = pips
-                ? markWidth * 0.5f + column * (markWidth + pipSpacing) + (column / 5) * (pipGroupGap - pipSpacing)
-                : markWidth * 0.5f + i * (markWidth + markSpacing);
-            float y = rowsHeight * 0.5f - markHeight * 0.5f - row * (markHeight + pipRowGap);
-            rect.anchoredPosition = new Vector2(x, y);
+            mark.fillAmount = span / 360f;
+            mark.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -angle);
             markImages.Add(mark);
+            markFlash.Add(0f);
+            angle += span + gap + (groups > 1 && i % 5 == 4 ? extra : 0f);
         }
     }
 }

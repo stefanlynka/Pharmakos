@@ -46,8 +46,8 @@ static class HubrisSounds
     /// <summary>One of the bolts before the blow: a short, close crack.</summary>
     public static void Bolt() => Play(Thunder, 0.45f, 1.15f);
 
-    /// <summary>The eyes find the player: one low drum, before the brass.</summary>
-    public static void Found() => Play(Drum, 0.8f, 0.6f);
+    /// <summary>One letter of HECATOMB lands: a low drum, deeper and louder toward the last (progress 0 to 1).</summary>
+    public static void Letter(float progress) => Play(Drum, Mathf.Lerp(0.5f, 0.95f, progress), Mathf.Lerp(0.85f, 0.6f, progress));
 
     /// <summary>The god's holder lands: thunder under the arrival's brass.</summary>
     public static void Land()
@@ -137,17 +137,22 @@ public class HecatombMomentAnimation : AnimationAction
     {
         base.Play(onFinish);
 
-        HubrisHud.OnHecatomb(fedGod, rival);
-        GodStage.OnHecatomb(rival);
-        // The eyes, the word, the sting and the shake (HubrisMoment); the banner stands in without its prefab.
+        // The dark, the word, the eyes and the sting (HubrisMoment); the banner stands in without its prefab.
         if (HubrisMoment.Instance != null)
         {
-            HubrisMoment.Instance.PlayHecatomb(rival, CallCallback);
+            HubrisMoment.Instance.PlayHecatomb(rival, ShowIre, CallCallback);
             return;
         }
+        ShowIre();
         HubrisSounds.Hecatomb();
         ScreenShakeHandler.Shake(1.2f, 0.6f);
         HubrisBanner.Show("Hecatomb", 0.6f, 1.1f, null, CallCallback);
+    }
+
+    void ShowIre()
+    {
+        HubrisHud.OnHecatomb(fedGod, rival);
+        GodStage.OnHecatomb(rival);
     }
 
     protected override void Log() => Debug.LogWarning("HecatombMomentAnimation: " + fedGod + " fed, " + rival + " comes");

@@ -20,7 +20,7 @@ release builds unless `HubrisSettings.InReleaseBuilds` is ticked.
 | `ZeusTallestTree.cs` | His rule: `TallestTreeEffectDef` (a start-of-turn delayed action on the god; `Bolts(god)` = 1 + his Gathering Storms) and `TallestTreeStrikeAction`, which picks its targets when it runs (`ZeusTargeting.Struck`). Also `GatheringStormTrinket`, his only Twist of Fate buff (+1 bolt, no state of its own). |
 | `ZeusStormMarker.cs` | The storm clouds, one over each follower (or the player) the next bolts will hit (view only), and `TallestTreeStrikeVfx` (each bolt falls from its cloud). `Instance` is the first cloud and spawns one more from the prefab per extra bolt. Prefab `Resources/Hubris/ZeusStorm` (Ink cloud, Gold glints, a glint light; material `Resources/Hubris/BrushStrokeStorm`), loaded by `HubrisHud.Ensure`. |
 | `GodStage.cs` | The place a god brings (view only): the board's light and storm in the Ire and the god fight, the strike, the shattering of the old holder, the descent of the god's. Prefab `Resources/Hubris/GodStage`. |
-| `HubrisMoment.cs` | The HECATOMB eyes and the arrival title; the `Moment` object on the HubrisHUD prefab. |
+| `HubrisMoment.cs` | HECATOMB (falling letters, the eye pools) and the arrival title; the `Moment` object on the HubrisHUD prefab. |
 | `HubrisHud.cs` | The counter and the Ire tint. Prefab `Resources/Hubris/HubrisHUD`, loaded by `Ensure()`. |
 | `HubrisLog.cs` | Dev-only CSV of every player turn and Hubris event at `Claude/Hubris/hubris_log.csv`. |
 | `Rewards/` | Beating a god: `GodRewards` (what a win offers, beaten gods, the "relents" banner), `HubrisTrinket<T>` / `HubrisRewardEffect` (built favours, blessings, anathemas), `RewardEffects.cs`, `RewardActions.cs` (The Boulder, `PutCardOnDeckAction`, `WheelTurnAction`). See "God rewards" below. |
@@ -96,13 +96,14 @@ These are the only places outside this folder that know about it:
 - **The storm clouds read the model, so they only gather and retarget on the player's turn with the animation queue
   empty** (`PlayersTurnSettled`). On Zeus's turn they hold still, or they would jump to the next targets before the
   bolts are drawn. They show only once his arrival has played (`HubrisHud.GodShown`), not during the Ire: a cloud
-  before he was on screen read as a mystery. So his first bolt, at the start of his first turn, has no cloud and falls
-  from his portrait (the base `LightningStrikeVfx`).
+  before he was on screen read as a mystery. The Tallest Tree does nothing on his first turn (`TurnNumber` 1), so every
+  bolt has a cloud first.
 - **Extra clouds are spawned from the prefab, not cloned from a live cloud:** `AmbientStrokes` paints its strokes as
   runtime children, which `Instantiate(liveCloud)` would copy as orphans. They're kept for the fight and fade when
   there are fewer targets.
 - **Zeus's storm gathers through the plain Twist of Fate card:** his `TwistOfFateBuffs` hold only a
-  `GatheringStormTrinket` and his interval is 1 (`HubrisGods`), so the AI plays it first, as always.
+  `GatheringStormTrinket` and his interval is 2 at the first Hecatomb, then 1 (`HubrisGods`); `Player.TwistOfFateFirstTurn` keeps it off his first
+  turn. The strike resolves before that turn's Twist. So the AI plays it first, as always.
 - **Hubris content is in the Library only where Hubris can be on.** Zeus's cards, his storm buff and every draft
   implement `IHubrisContent`; `LibraryCatalog` drops them unless `HubrisContent.ShownInThisBuild` (editor, dev builds,
   or `InReleaseBuilds`). The Library's Side (cards, trinkets) and God (rituals) filters get a last option, **Hubris**,
@@ -113,10 +114,14 @@ These are the only places outside this folder that know about it:
   their own `AltarStyle` and ritual theme, like Pan. Draft class names (`HestiaMajor`, `HeraMinor`, `Echo`, `Hound`...)
   are taken: don't add another class with the same name.
 - **Thunderbolts are tokens:** made by Brontes, never in a deck blueprint, so `RefreshDeck` drops them after use.
-- **The counter's layout:** the plaque sits above the upper altar because popups open to the right of followers and
-  altars; on the right side, the end followers' popups covered it. Above 15 the marks become pips (`maxSkulls`,
-  `pipsPerRow`); empty pips are dimmed by `emptyPipAlpha` because the canvas blends in linear space and faint fills
-  read brighter than their alpha.
+- **The counter's layout:** the dish sits above the upper altar because popups open to the right of followers and
+  altars; on the right side, the end followers' popups covered it. The ring is one sprite (`CounterRing`) cut by
+  radial-filled Images, one per offering; the channel in `CounterDisc` is drawn to the same radii (`make_sprites.py`).
+  The canvas takes no raycasts, so the dish reads its own hover, and its popup hangs from a `ScreenRectAnchor`:
+  `PopupScreenHandler` projects anchors as world positions, which puts an overlay canvas's off screen.
+- **The Hecatomb's dark is one UI Image** (`HubrisEyes.shader`, on its own canvas at order 50, over the combat UI): it
+  darkens everything but the eye pools, and a second pass brightens what the pools fall on. The Ire's storm starts
+  just before the light comes back (`onIre`); any earlier and the pools fall on a board that's already dark.
 
 ## Testing
 

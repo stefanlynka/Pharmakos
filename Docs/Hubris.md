@@ -273,20 +273,21 @@ see how big turns get) and **off in release builds**. All its numbers are in
   While it is on, the chamber's rituals cost their real price.
 
 **What is built**
-- **The counter:** a plaque at the top left, above the player's altars (clear of the altar and follower popups). Up to
-  15 bull skulls (bucrania), one per offering of the line; longer lines show small pips in rows of 25, in groups of
-  five. Each lights in the colour of the offering that paid it. The count, one line of status text, and the best turn
-  this fight and this run. In fights with no Hecatomb (god fights, bosses, Archiereus, the tutorial) it dims and still
-  counts what you spend.
-- **Preview:** hovering or selecting an altar ghost-fills the skulls it would light and says how much it adds. If it
-  would cross, the last skull and the count pulse and the status names the god who will come. A sated god's altar
-  says it won't count.
-- **HECATOMB** (`HubrisMoment`): the ritual resolves, the board goes dark, and a pair of painted eyes (the eyes of Greek
-  drinking cups, irises in the rival's colour) opens over it, looks about, finds the player and narrows. HECATOMB lands
-  under them with the brass call and choir (`Audio/SFX/Hubris/Hecatomb`): "The gods have turned their eyes on you. Zeus
-  is coming." Copy and look are on the HubrisHUD prefab.
+- **The counter:** a black-glaze dish at the top left, above the player's altars, with no text on it. An ox skull (the
+  sacrifice) sits in a ring cut into one segment per offering of the line, in groups of five from 11 up. Each segment
+  fills in the colour of the offering that paid it, and the skull brightens with them. Hovering the dish says what it
+  is: "Spend 15 offerings on rituals in one turn" (plus the count so far and the sated gods, once there are any). In a
+  god fight the god's sigil takes the skull's place; in fights with no Hecatomb (bosses, Archiereus, the tutorial) it
+  dims and still counts what you spend.
+- **Preview:** hovering or selecting an altar ghost-fills the segments it would light. If it would cross, they and the
+  skull blaze.
+- **HECATOMB** (`HubrisMoment`): the ritual resolves and the lights go out. HECATOMB lands at the top of the screen in
+  white, letter by letter, each with a low drum and a small shake. Then two eye-shaped pools of light open over the
+  player's portrait while the camera trembles, "Zeus is coming" appears under the word, and the brass call plays. A
+  beat, and the light is back, cold now. Copy, timing and look are on the HubrisHUD prefab (`Moment`) and
+  `HubrisEyes.mat`.
 - **The Ire** (`GodStage`): the fires sink, the light turns cold, storm clouds close in on the board's edges, with far
-  lightning and low thunder over the drone, until the turn ends. The status says who comes and when.
+  lightning and low thunder over the drone, until the turn ends. The counter's popup says who comes and when.
 - **The arrival**, either way the Decided rules say:
   1. **Strike:** near black; Zeus's bolts fall round the enemy, then on it. The portrait burns (if it hasn't already)
      and its clay holder shatters. The pieces lie on the board for the rest of the fight.
@@ -303,11 +304,11 @@ see how big turns get) and **off in release builds**. All its numbers are in
   (`ZeusAnswersEveryHecatomb` in the settings, on). He comes down with a full row and Lightning in hand
   (he casts it on his first turn), both stronger at the second and third Hecatomb, and fights with his own deck (`ZeusCards.cs`, placeholder paintings
   borrowed from existing cards) and his rule, **the Tallest Tree**: at the start of his turn his bolts strike your
-  followers with the most attack (ties: the rightmost), one each, for 5 (+1 per earlier Hecatomb); a bolt with no
-  follower left strikes you. He starts with one bolt, and **his storm gathers**: every turn of his he plays
-  a Twist of Fate, whose only buff for him (Gathering Storm) adds a bolt. A painted storm cloud hangs over each target during your
-  turn, from his arrival on, and moves with it; the glints inside flicker real light on the card. The bolts fall
-  from the clouds (his first, as he arrives, from his portrait), and the clouds re-form on your next turn.
+  followers with the most attack (ties: the rightmost), one each, for 5 (+1 per earlier Hecatomb). They strike only followers, and never on
+  the turn he arrives. He starts with one bolt, and **his storm gathers**: a Twist of Fate, whose only buff for him
+  (Gathering Storm) adds a bolt, every second turn at the first Hecatomb and every turn from his second on at later
+  ones. A painted storm cloud hangs over each target during your turn, from his arrival on, and moves with it; the
+  glints inside flicker real light on the card. The bolts fall from the clouds, which re-form on your next turn.
 - **Sated gods and escalation:** the fed god is sated for the run. The line rises by `LineStep`.
 - **Saved:** a run save keeps the Hecatomb count, the sated gods and the run's best turn (three additive
   `RunSaveData` fields; older saves load with none).
