@@ -58,6 +58,7 @@ Newest first. One line per decision: date, what, who, where it's written.
 
 | Date | Decision | By | Page |
 |---|---|---|---|
+| 2026-12-23 | The endless Hades Minor loop stays: a Doomed as the last death, plus any two of Funeral Amphora, Thanatos and Bone Favour, pays for itself forever and never fills the row. It's hard enough to assemble that it needs no cap. Found by reading the code, not played. | Stefan | [HubrisContent.md](HubrisContent.md) §17.7 |
 | 2026-12-23 | The hook is **"Grow too powerful. Anger the gods. Beat them too."** (replaces "Feed one god too much, and another will come for you"). It sells the overpowered build, and the third beat makes angering the gods a goal rather than a punishment. New store description draft; the trailer opens on the first two beats and holds the third for its climax. | Stefan | [../Hubris.md](../Hubris.md) |
 | 2026-12-18 | Aeacus's Prayer (C13) is cut: too close to Dragon Teeth. Its draft card is gone from the Library. | Stefan | [HubrisContent.md](HubrisContent.md) |
 | 2026-12-18 | First Hubris slice built (cards and pools): Doomed, the three multipliers, Atropos, Polyandrion, Lekythos, five Acolytes, Pan Minor, the cuts and rarity, all only while Hubris is on. Judgement calls made while Stefan was away (multiplier homes, general pool = every fight plus the shop, a multiplier counts its own entry, AI values multipliers) are listed for review. | Claude (Stefan AFK) | [HubrisContent.md](HubrisContent.md) §17.10 |

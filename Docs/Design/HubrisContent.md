@@ -795,6 +795,7 @@ Apollo, Vial of Ambrosia and Kernos (K5). Two more, so it can lean on Bone and B
 |---|---|
 | Lekythos + Hestia Minor with a Sickle (costs 1; each Doomed makes 1 Crop) | Lekythos's cap (3 times a turn). Without it this runs forever: a Doomed never fills the row |
 | Lekythos + Triptolemus + any 2-Crop ritual | The same cap |
+| Hades Minor on a Doomed + any two of Funeral Amphora (stacks), Thanatos, Bone Favour (3 Bone paid for by the Doomed it brings back) | None, on purpose: it's endless, but hard to assemble (Stefan, 2026-12-23) |
 | Moros + Erinyes (opponent loses life → Doomed dies → Erinyes hits → ...) | Moros's cap (3 times a turn) |
 | Adonis + Doomed sources (death → Peltast) | Adonis's cap (3 times a turn); Peltasts fill the row |
 | Peltast Trumpet + Triptolemus + Hestia Minor | The row (8), as before |
