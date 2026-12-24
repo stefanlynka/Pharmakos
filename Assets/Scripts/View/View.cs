@@ -46,8 +46,8 @@ public class View : MonoBehaviour
     public SequenceHandler SequenceHandler;
     //public TweenManager TweenManager;
 
-    public RectTransform PlayerTurnBanner;
-    public RectTransform AITurnBanner;
+    public FightBanner PlayerTurnBanner;
+    public FightBanner AITurnBanner;
     public FightBanner FightNumberBanner;
     public DarknessHandler DarknessHandler;
 

@@ -6,15 +6,8 @@ using UnityEngine;
 
 public class StartFightAnimation : AnimationAction
 {
-    FightBanner fightBanner;
-    private RectTransform targetBanner;
     private string fightName;
-    private Vector3 startPosition = new Vector3(0, 205, 0);
-    private Vector3 endPosition = new Vector3(0, -100, 0);
-    private float darknessLevel = 1f;
-    //private float darknessShowUpDuration = 0.3f;
-    private float moveDuration = 0.35f; // 0.45f
-    private float pauseDuration = 1.2f;
+    const float BufferSeconds = 0.1f;
 
     public StartFightAnimation(GameAction gameAction, string fightName) : base(gameAction)
     {
@@ -25,36 +18,26 @@ public class StartFightAnimation : AnimationAction
     {
         base.Play(onFinish);
 
-        fightBanner = View.Instance.FightNumberBanner;
-        targetBanner = fightBanner.RectTransform;
+        FightBanner banner = View.Instance.FightNumberBanner;
+        banner.SetText(fightName);
+        SetDarkness(1f);
 
-        fightBanner.SetText(fightName);
-
-        SetDarkness(darknessLevel);
-
-        Sequence moveBannerSequence = new Sequence();
-        //moveBannerSequence.Add(new Tween(Wait, 0, 1, darknessShowUpDuration));
-        moveBannerSequence.Add(new Tween(MoveBanner, 0, 1, moveDuration));
-        moveBannerSequence.Add(new Tween(Wait, 0, 1, pauseDuration));
-        moveBannerSequence.Add(new Tween(MoveBanner, 1, 0, moveDuration));
-        moveBannerSequence.Add(new Tween(Wait, 0, 1, 0.1f)); // buffer
-        moveBannerSequence.Add(new SequenceAction(AnimationOver));
-        moveBannerSequence.Add(new SequenceAction(CallCallback));
-        moveBannerSequence.Start();
+        // The name is painted on the black, then the board comes up as the paint goes.
+        banner.Show(() =>
+        {
+            Sequence bufferSequence = new Sequence();
+            bufferSequence.Add(new Tween(Wait, 0, 1, BufferSeconds));
+            bufferSequence.Add(new SequenceAction(AnimationOver));
+            bufferSequence.Add(new SequenceAction(CallCallback));
+            bufferSequence.Start();
+        });
 
         Sequence darknessSequence = new Sequence();
-        //darknessSequence.Add(new Tween(SetDarkness, 0, darknessLevel, darknessShowUpDuration));
-        darknessSequence.Add(new Tween(Wait, 0, 1, pauseDuration + moveDuration));
-        darknessSequence.Add(new Tween(SetDarkness, darknessLevel, 0, moveDuration));
+        darknessSequence.Add(new Tween(Wait, 0, 1, banner.PaintSeconds + banner.HoldSeconds));
+        darknessSequence.Add(new Tween(SetDarkness, 1, 0, banner.WipeSeconds));
         darknessSequence.Start();
-
-        //Debug.LogError("Attack Animation");
     }
 
-    private void MoveBanner(float progress)
-    {
-        targetBanner.anchoredPosition = Vector2.Lerp(startPosition, endPosition, progress);
-    }
     private void Wait(float progress)
     {
 

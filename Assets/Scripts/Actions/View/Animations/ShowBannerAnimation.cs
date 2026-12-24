@@ -6,12 +6,7 @@ using UnityEngine;
 
 public class ShowBannerAnimation : AnimationAction
 {
-    private RectTransform targetBanner;
     private bool playerBanner; // Is it the player's banner moving, or the AI's
-    private Vector3 startPosition = new Vector3(0, 205, 0);
-    private Vector3 endPosition = new Vector3(0, -15, 0);
-    private float moveDuration = 0.3f;
-    private float pauseDuration = 0.75f;
 
     public ShowBannerAnimation(GameAction gameAction, bool playerBanner) : base(gameAction)
     {
@@ -22,20 +17,17 @@ public class ShowBannerAnimation : AnimationAction
     {
         base.Play(onFinish);
 
-        targetBanner = playerBanner ? View.Instance.PlayerTurnBanner : View.Instance.AITurnBanner;
-
         View.Instance.IsHumansTurn = playerBanner;
 
         // End-of-turn offering resets apply to the view when the next turn banner appears.
         SyncResourceLabels();
 
-        Sequence moveBannerSequence = new Sequence();
-        moveBannerSequence.Add(new Tween(MoveBanner, 0, 1, moveDuration));
-        moveBannerSequence.Add(new Tween(Wait, 0, 1, pauseDuration));
-        moveBannerSequence.Add(new Tween(MoveBanner, 1, 0, moveDuration));
-        moveBannerSequence.Add(new SequenceAction(AnimationOver));
-        moveBannerSequence.Add(new SequenceAction(CallCallback));
-        moveBannerSequence.Start();
+        FightBanner banner = playerBanner ? View.Instance.PlayerTurnBanner : View.Instance.AITurnBanner;
+        banner.Show(() =>
+        {
+            AnimationOver();
+            CallCallback();
+        });
     }
 
     private static void SyncResourceLabels()
@@ -65,15 +57,6 @@ public class ShowBannerAnimation : AnimationAction
             if (queued is CreateOfferingAnimation offering && View.Instance.GetViewPlayer(offering.Owner) == viewPlayer)
                 viewPlayer.ViewResources.QueuePendingCollect(offering.OfferingType, offering.Amount);
         }
-    }
-
-    private void MoveBanner(float progress)
-    {
-        targetBanner.anchoredPosition = Vector2.Lerp(startPosition, endPosition, progress);
-    }
-    private void Wait(float progress)
-    {
-
     }
 
     protected override void Log()

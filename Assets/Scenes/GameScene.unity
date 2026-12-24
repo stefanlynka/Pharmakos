@@ -75054,11 +75054,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3832357071170687400, guid: 966d5b86866bad84394e6eb5d98801ca, type: 3}
   m_PrefabInstance: {fileID: 1033148629}
   m_PrefabAsset: {fileID: 0}
---- !u!224 &1036215218 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 5381513889133921858, guid: 3def01b7f6d5f9d4cbb9aa730b005846, type: 3}
-  m_PrefabInstance: {fileID: 8264667377998604289}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1036266451
 GameObject:
   m_ObjectHideFlags: 0
@@ -75112,8 +75107,8 @@ MonoBehaviour:
   AudioHandler: {fileID: 1293055347}
   ViewDiscard: {fileID: 7067305765859290526}
   MenuSelectionHandler: {fileID: 1036266459}
-  PlayerTurnBanner: {fileID: 1135567502}
-  AITurnBanner: {fileID: 1036215218}
+  PlayerTurnBanner: {fileID: 8264667377998604291}
+  AITurnBanner: {fileID: 8264667377998604290}
   FightNumberBanner: {fileID: 2063582115}
   DarknessHandler: {fileID: 1422552144}
   IsHumansTurn: 1
@@ -77879,11 +77874,6 @@ MonoBehaviour:
   FanArcLift: 0.6
   FanDepthStep: 0.05
   FanSmoothing: 14
---- !u!224 &1135567502 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 2131458277674909446, guid: 3def01b7f6d5f9d4cbb9aa730b005846, type: 3}
-  m_PrefabInstance: {fileID: 8264667377998604289}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1139856976
 GameObject:
   m_ObjectHideFlags: 0
@@ -150503,10 +150493,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1589095876}
     m_Modifications:
-    - target: {fileID: 1587949525855297520, guid: 3def01b7f6d5f9d4cbb9aa730b005846, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 205
-      objectReference: {fileID: 0}
     - target: {fileID: 1995676477557964477, guid: 3def01b7f6d5f9d4cbb9aa730b005846, type: 3}
       propertyPath: m_fontSize
       value: 31.9
@@ -150514,10 +150500,6 @@ PrefabInstance:
     - target: {fileID: 1995676477557964477, guid: 3def01b7f6d5f9d4cbb9aa730b005846, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4279243028
-      objectReference: {fileID: 0}
-    - target: {fileID: 2131458277674909446, guid: 3def01b7f6d5f9d4cbb9aa730b005846, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 205
       objectReference: {fileID: 0}
     - target: {fileID: 2188286945552846601, guid: 3def01b7f6d5f9d4cbb9aa730b005846, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -150530,10 +150512,6 @@ PrefabInstance:
     - target: {fileID: 4939389693100993913, guid: 3def01b7f6d5f9d4cbb9aa730b005846, type: 3}
       propertyPath: m_Name
       value: GameScreen
-      objectReference: {fileID: 0}
-    - target: {fileID: 5381513889133921858, guid: 3def01b7f6d5f9d4cbb9aa730b005846, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 205
       objectReference: {fileID: 0}
     - target: {fileID: 5764867747427898992, guid: 3def01b7f6d5f9d4cbb9aa730b005846, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -150676,6 +150654,28 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3def01b7f6d5f9d4cbb9aa730b005846, type: 3}
+--- !u!114 &8264667377998604290 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5970459088078713852, guid: 3def01b7f6d5f9d4cbb9aa730b005846, type: 3}
+  m_PrefabInstance: {fileID: 8264667377998604289}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a536b5c7d96c48409ec47786c2f8340, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &8264667377998604291 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7756014148830855613, guid: 3def01b7f6d5f9d4cbb9aa730b005846, type: 3}
+  m_PrefabInstance: {fileID: 8264667377998604289}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a536b5c7d96c48409ec47786c2f8340, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &8585330479868970696
 PrefabInstance:
   m_ObjectHideFlags: 0

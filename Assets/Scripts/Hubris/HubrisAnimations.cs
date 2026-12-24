@@ -73,12 +73,11 @@ static class HubrisSounds
 }
 
 /// <summary>
-/// Moves the fight banner in, holds it with the board darkened, and moves it out (StartFightAnimation's motion). The
+/// Paints the fight banner in, holds it with the board darkened, and chars it away (FightBanner.Show). The
 /// darkness eases from wherever it is; onShown runs once the banner is in (the moment to change what's under it).
 /// </summary>
 static class HubrisBanner
 {
-    static readonly Vector3 hidden = new Vector3(0, 205, 0);
     /// <summary>The fight banner's place, over the enemy's portrait.</summary>
     public const float Top = -100f;
     /// <summary>Between the two rows, clear of both portraits.</summary>
@@ -93,21 +92,19 @@ static class HubrisBanner
             onDone?.Invoke();
             return;
         }
-        RectTransform rect = banner.RectTransform;
-        Vector3 shown = new Vector3(0, y, 0);
         banner.SetText(text);
-        const float move = 0.35f;
         float from = Darkness;
 
-        Sequence moveSequence = new Sequence();
-        moveSequence.Add(new Tween(p => SetDarkness(Mathf.Lerp(from, darkness, p)), 0, 1, 0.2f));
-        moveSequence.Add(new Tween(p => rect.anchoredPosition = Vector2.Lerp(hidden, shown, p), 0, 1, move));
-        moveSequence.Add(new SequenceAction(() => onShown?.Invoke()));
-        moveSequence.Add(new Tween(_ => { }, 0, 1, hold));
-        moveSequence.Add(new Tween(p => rect.anchoredPosition = Vector2.Lerp(hidden, shown, p), 1, 0, move));
-        moveSequence.Add(new Tween(p => SetDarkness(darkness * p), 1, 0, 0.3f));
-        moveSequence.Add(new SequenceAction(() => onDone?.Invoke()));
-        moveSequence.Start();
+        Sequence sequence = new Sequence();
+        sequence.Add(new Tween(p => SetDarkness(Mathf.Lerp(from, darkness, p)), 0, 1, 0.2f));
+        sequence.Add(new SequenceAction(() => banner.Show(() =>
+        {
+            Sequence lift = new Sequence();
+            lift.Add(new Tween(p => SetDarkness(darkness * p), 1, 0, 0.3f));
+            lift.Add(new SequenceAction(() => onDone?.Invoke()));
+            lift.Start();
+        }, onShown, hold, y)));
+        sequence.Start();
     }
 
     public static float Darkness =>
