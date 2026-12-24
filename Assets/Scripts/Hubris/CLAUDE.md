@@ -64,6 +64,9 @@ These are the only places outside this folder that know about it:
   arrival and returns before the turn ends. `GodArrivesAction` adds a fresh `EndTurnAction(human)` last, so the god's
   turn comes next.
 - **`GodArrivesAction`:** a god with an `OpeningHand` (Zeus: Lightning) gets those cards instead of its first draw.
+- **The tutorial's first Hecatomb** is `Tutorial/TutorialHecatomb.cs` (notes in that folder's `CLAUDE.md`). While it is
+  `Armed`, `HubrisRules` uses its line, always sends Zeus at `HubrisGods.TutorialTier` (-1), and counts no crossing, sated
+  god or beaten god.
 - **`Controller.HandleDevHotkeys`:** Ctrl+Shift+H. **`TestChamberControls`:** the Hubris row; the expanded legend moves
   right of the counter while Hubris is on.
 

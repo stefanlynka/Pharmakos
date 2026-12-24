@@ -41,8 +41,12 @@ public static class TutorialCombatScript
             ActiveEncounter = EncounterType.TutorialCombat2;
             QueueOpeningHand(human);
             QueueDraws(enemy, "Satyr", "Satyr", "Satyr", "Satyr", "Satyr", "ThrowStone", "ThrowStone");
+            TutorialHecatomb.Arm(human);
         }
     }
+
+    /// <summary>A god has taken the scripted enemy's place: it draws and plays for itself.</summary>
+    public static void OnGodArrived() => DrawsByPlayer.Clear();
 
     public static int ScriptedDrawCount(Player player)
     {
@@ -107,6 +111,7 @@ public static class TutorialCombatScript
     {
         if (follower == null || follower.Owner == null || !follower.Owner.IsHuman)
             return;
+        TutorialHecatomb.OnHumanFollowerPlayed(follower.Owner);
         if (ActiveEncounter != EncounterType.TutorialCombat1)
             return;
 
@@ -165,7 +170,7 @@ public static class TutorialCombatScript
     public static bool TryScriptTurn(AIPlayer ai, out List<PlayerDecision> decisions)
     {
         decisions = null;
-        if (ai == null || ai.GameState == null || ai.GameState.IsSimulated)
+        if (ai == null || ai.GameState == null || ai.GameState.IsSimulated || HubrisRules.GodFight)
             return false;
 
         if (ActiveEncounter == EncounterType.TutorialCombat1 && ai.TurnNumber == 1)

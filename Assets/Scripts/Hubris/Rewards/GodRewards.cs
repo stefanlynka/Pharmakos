@@ -144,7 +144,9 @@ public static class GodRewards
     {
         if (string.IsNullOrEmpty(god))
             return;
-        if (!beatenGods.Contains(god))
+        // The tutorial's Zeus gives a blessing and nothing else: no favour, no anathema, and he isn't counted as beaten.
+        bool lesson = TutorialHecatomb.Armed;
+        if (!lesson && !beatenGods.Contains(god))
             beatenGods.Add(god);
 
         Controller controller = Controller.Instance;
@@ -161,7 +163,8 @@ public static class GodRewards
                     offerings.Add(type);
         if (offerings.Count == 0)
             offerings.AddRange(new[] { OfferingType.Blood, OfferingType.Bone, OfferingType.Crop, OfferingType.Scroll });
-        reward.Favour = Favour(offerings[rng.Next(0, offerings.Count)]);
+        if (!lesson)
+            reward.Favour = Favour(offerings[rng.Next(0, offerings.Count)]);
 
         // Blessings: the fed god's, or Zeus's when the fed god has none built (or none you don't have).
         reward.BlessingGod = fedGod;
@@ -174,7 +177,8 @@ public static class GodRewards
         reward.Blessings = PickRandom(blessings, BlessingsOffered, rng);
 
         // Anathemas: two of the six you don't carry yet.
-        reward.Anathemas = PickRandom(Unowned(anathemas, owned), AnathemasOffered, rng);
+        if (!lesson)
+            reward.Anathemas = PickRandom(Unowned(anathemas, owned), AnathemasOffered, rng);
 
         Pending = reward;
 

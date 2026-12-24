@@ -24,6 +24,7 @@ public static class HubrisRules
     /// <summary>A god's health, and what each earlier god adds (HubrisSettings; read here so simulation never loads it).</summary>
     public static int GodHealth { get; private set; } = 30;
     public static int GodHealthStep { get; private set; } = 10;
+    public static int TutorialGodHealth { get; private set; } = 12;
     /// <summary>The god who comes for every Hecatomb (HubrisSettings.WhoComes), or null: the one you neglected.</summary>
     static string alwaysComes;
     /// <summary>The test chamber's God row: the god who comes there and how strong (0 = as at the 1st Hecatomb), or null / -1 for the game's own.</summary>
@@ -37,7 +38,7 @@ public static class HubrisRules
     public static int Crossings { get; private set; }
     static readonly List<string> satedGods = new List<string>();
     public static IReadOnlyList<string> SatedGods => satedGods;
-    public static int Line => StartingLine + LineStep * Crossings;
+    public static int Line => TutorialHecatomb.Armed ? TutorialHecatomb.Line : StartingLine + LineStep * Crossings;
 
     // --------------------------------------------------------------------------------------- this turn ---
     /// <summary>Offerings spent on rituals this turn that count toward the line (sated gods' don't).</summary>
@@ -140,6 +141,7 @@ public static class HubrisRules
         LineStep = settings.LineStep;
         GodHealth = settings.GodHealth;
         GodHealthStep = settings.GodHealthStep;
+        TutorialGodHealth = settings.TutorialGodHealth;
         alwaysComes = settings.WhoComes == HubrisSettings.GodChoice.TheNeglectedGod ? null : settings.WhoComes.ToString();
         return settings;
     }
@@ -184,6 +186,7 @@ public static class HubrisRules
 
     static void ResetFight()
     {
+        TutorialHecatomb.Reset();
         GodStage.ResetFight();
         if (HubrisMoment.Instance != null)
             HubrisMoment.Instance.Hide();
@@ -223,8 +226,9 @@ public static class HubrisRules
     }
 
     /// <summary>
-    /// Hecatombs can be made in this fight: Hubris is on, the fight isn't already a god fight, and it isn't a boss,
-    /// Archiereus or the tutorial (those are open design questions; see the spec).
+    /// Hecatombs can be made in this fight: Hubris is on, the fight isn't already a god fight, and it isn't a boss
+    /// or Archiereus (those are open design questions; see the spec). In the tutorial's own fights only the scripted
+    /// first Hecatomb (<see cref="TutorialHecatomb"/>); the road after them follows the normal rules.
     /// </summary>
     public static bool ActiveThisFight
     {
@@ -237,13 +241,25 @@ public static class HubrisRules
                 return false;
             if (controller.IsTestChamber)
                 return true;
-            if (controller.IsTutorialRun)
-                return false;
+            if (InTutorialFight)
+                return TutorialHecatomb.Opened;
             ProgressionHandler progression = controller.ProgressionHandler;
             if (progression == null)
                 return true;
             return !progression.IsCurrentEnemyBoss()
                 && progression.CurrentEnemy != ProgressionHandler.DeckName.Archiereus;
+        }
+    }
+
+    /// <summary>One of the tutorial's two scripted fights (not the normal road that follows them).</summary>
+    public static bool InTutorialFight
+    {
+        get
+        {
+            ProgressionHandler progression = Controller.Instance != null ? Controller.Instance.ProgressionHandler : null;
+            return progression != null && Controller.Instance.IsTutorialRun
+                && (progression.CurrentEnemy == ProgressionHandler.DeckName.TutorialCombat1
+                    || progression.CurrentEnemy == ProgressionHandler.DeckName.TutorialCombat2);
         }
     }
 
@@ -340,9 +356,11 @@ public static class HubrisRules
         foreach (KeyValuePair<OfferingType, int> cost in ritual.Costs)
             if (cost.Key != OfferingType.Gold && cost.Value > 0)
                 FedOfferings.Add(cost.Key);
-        Rival = InChamber && ChamberGod != null ? ChamberGod : ComingFor(FedOfferings, GodRewards.BeatenGods);
+        Rival = TutorialHecatomb.Armed ? TutorialHecatomb.God
+            : InChamber && ChamberGod != null ? ChamberGod : ComingFor(FedOfferings, GodRewards.BeatenGods);
         IrePending = true;
-        if (!satedGods.Contains(FedGod))
+        // The tutorial's Hecatomb is a lesson: it doesn't sate the only rituals the player has.
+        if (!TutorialHecatomb.Armed && !satedGods.Contains(FedGod))
             satedGods.Add(FedGod);
 
         string message = "Hecatomb: " + Count + "/" + Line + " offerings, " + FedGod + " fed, " + Rival + " comes";
@@ -424,7 +442,8 @@ public static class HubrisRules
         state.ActionHandler.AddAction(new GodStrikesAction(enemy, Rival));
         if (enemy.BattleRow.Followers.Count > 0)
             state.ActionHandler.AddAction(new GodSweepAction(enemy.BattleRow.Followers));
-        state.ActionHandler.AddAction(new GodArrivesAction(enemy, owner, Rival, InChamber && ChamberTier >= 0 ? ChamberTier : Crossings));
+        int tier = TutorialHecatomb.Armed ? HubrisGods.TutorialTier : InChamber && ChamberTier >= 0 ? ChamberTier : Crossings;
+        state.ActionHandler.AddAction(new GodArrivesAction(enemy, owner, Rival, tier));
         Raise();
         return true;
     }
@@ -436,7 +455,10 @@ public static class HubrisRules
         endTurnRequested = false;
         GodFight = true;
         CurrentGod = god;
-        Crossings++;
+        if (TutorialHecatomb.Armed)
+            TutorialCombatScript.OnGodArrived();
+        else
+            Crossings++;
         HubrisLog.Event("arrival", god + " replaces the enemy; line now " + Line);
         Raise();
     }

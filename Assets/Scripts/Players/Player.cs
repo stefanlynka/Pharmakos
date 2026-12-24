@@ -923,6 +923,10 @@ public class Player : ITarget
             return;
         }
 
+        // The tutorial's second fight can't be won before its Hecatomb (live game only).
+        if (Controller.Instance != null && ReferenceEquals(this, Controller.Instance.Player2))
+            value = TutorialHecatomb.LimitEnemyLoss(this, value);
+
         Health += value;
 
         Follower sourceFollower = source as Follower;

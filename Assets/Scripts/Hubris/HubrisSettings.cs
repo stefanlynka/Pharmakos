@@ -29,6 +29,14 @@ public class HubrisSettings : ScriptableObject
     [Tooltip("Who answers a Hecatomb. The Neglected God: Apollo when the ritual costs only Blood or Bone, Ares when it costs only Crop or Scroll, Zeus for a mix (a beaten god stays away until all three are beaten). Or one god every time.")]
     public GodChoice WhoComes = GodChoice.TheNeglectedGod;
 
+    [Header("The first Hecatomb (the tutorial's second fight)")]
+    [Tooltip("The tutorial's own line: low, so two casts of a Zeus ritual make it.")]
+    [Min(1)] public int TutorialLine = 8;
+    [Tooltip("The player's turn on which their altars are filled (sooner if the enemy would die first).")]
+    [Min(1)] public int TutorialGiftTurn = 4;
+    [Tooltip("The tutorial Zeus's health: a short fight.")]
+    [Min(1)] public int TutorialGodHealth = 12;
+
     [Header("Card pools")]
     [Tooltip("How likely a rare card (every Acolyte; Eosphorus, Hesperus, Persephone, Eileithyia) is to fill a card reward or shop slot, against 1 for any other card. 1/3: a third as likely.")]
     [Range(0.05f, 1f)] public float RareCardWeight = 1f / 3f;

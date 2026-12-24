@@ -104,8 +104,12 @@ public class HubrisHud : MonoBehaviour
         GodStage.Ensure();
     }
 
+    /// <summary>The dish, for the tutorial's spotlight (null while it isn't showing).</summary>
+    public static RectTransform Dish => Instance != null && Instance.isActiveAndEnabled ? Instance.counter : null;
+
     public static void OnHecatomb(string fedGod, string rival)
     {
+        TutorialDirector.OnHecatomb();
         Ensure();
         if (Instance == null) return;
         Instance.ireShown = true;
@@ -171,7 +175,10 @@ public class HubrisHud : MonoBehaviour
 
     void Update()
     {
-        bool show = HubrisRules.Enabled && InCombat() && (HasAltar() || HubrisRules.GodFight || HubrisRules.IrePending);
+        // In the tutorial it stays away until the first Hecatomb is on offer (TutorialHecatomb).
+        bool lessonAhead = HubrisRules.InTutorialFight && !TutorialHecatomb.Opened;
+        bool show = HubrisRules.Enabled && InCombat() && !lessonAhead
+            && (HasAltar() || HubrisRules.GodFight || HubrisRules.IrePending);
 
         if (!HubrisRules.IrePending && !HubrisRules.ArrivalUnderway && godShown)
             ireShown = false;
@@ -242,7 +249,7 @@ public class HubrisHud : MonoBehaviour
         bool crossedUnseen = !angry && !godHere
             && (HubrisRules.IrePending || HubrisRules.ArrivalUnderway || HubrisRules.GodFight);
 
-        // A fight without Hecatombs (a boss, the tutorial) still shows what rituals took this turn, faintly.
+        // A fight without Hecatombs (a boss, Archiereus) still shows what rituals took this turn, faintly.
         bool inactive = Inactive;
         List<OfferingType> filled = inactive ? HubrisRules.SpentOfferings : HubrisRules.CountedOfferings;
         int counted = filled.Count;

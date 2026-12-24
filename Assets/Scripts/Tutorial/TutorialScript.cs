@@ -17,6 +17,11 @@ public enum TutorialTrigger
     AttackResolved,
     RitualReady,
     EndTurnHovered,
+    // The first Hecatomb (TutorialHecatomb)
+    AltarsFilled,
+    GodTurnStarted,
+    StormGathers,
+    GodRewardShown,
 }
 
 public enum TutorialFocus
@@ -36,6 +41,7 @@ public enum TutorialFocus
     ReadyRitual,
     EndTurn,
     Discard,
+    HecatombCounter,
 }
 
 public class TutorialSpriteCue
@@ -464,6 +470,84 @@ public static class TutorialScript
             Text = "The River Styx replaces every card in your deck with the cards you've given in tribute this run. The same is true of trinkets and rituals. You can track your tribute in the status screen.",
             BlockInput = true,
             TextAnchor = new Vector2(0.5f, 0.82f),
+        },
+
+        // The first Hecatomb, in the second combat (only while Hubris is on; TutorialHecatomb raises these).
+        // Saves store finished beats by their place in this list, so new beats go at the end.
+        new TutorialBeat
+        {
+            Trigger = TutorialTrigger.AltarsFilled,
+            Encounter = EncounterType.TutorialCombat2,
+            Arg = 1,
+            Delay = 0.4f,
+            Duration = -1f,
+            Text = "Your enemy is beaten, but clings to life.\nEnd this with something greater.",
+            BlockInput = true,
+            TextAnchor = new Vector2(0.5f, 0.45f),
+            Focus = TutorialFocus.EnemyPlayer,
+            PointAtHole = true,
+            Hole = new Rect(0.42f, 0.74f, 0.16f, 0.18f),
+        },
+        new TutorialBeat
+        {
+            Trigger = TutorialTrigger.AltarsFilled,
+            Encounter = EncounterType.TutorialCombat2,
+            Delay = 0.4f,
+            Duration = -1f,
+            Text = "Fortune is with you: Offerings pour in, enough to use your rituals more than once.",
+            BlockInput = true,
+            TextAnchor = new Vector2(0.42f, 0.4f),
+            Focus = TutorialFocus.Offerings,
+            PointAtHole = true,
+            Hole = new Rect(0.07f, 0.02f, 0.16f, 0.16f),
+        },
+        new TutorialBeat
+        {
+            Trigger = TutorialTrigger.AltarsFilled,
+            Encounter = EncounterType.TutorialCombat2,
+            Duration = -1f,
+            Text = "Every Offering you spend on rituals in a single turn fills this ring.\nFill it and you make a Hecatomb: a show of power so great that the gods take notice.\nUse your rituals until it's full!",
+            BlockInput = true,
+            TextAnchor = new Vector2(0.5f, 0.6f),
+            Focus = TutorialFocus.HecatombCounter,
+            PointAtHole = true,
+            Hole = new Rect(0.02f, 0.75f, 0.12f, 0.2f),
+        },
+        new TutorialBeat
+        {
+            Trigger = TutorialTrigger.GodTurnStarted,
+            Encounter = EncounterType.TutorialCombat2,
+            Delay = 0.6f,
+            Duration = -1f,
+            Text = "Mortals aren't meant to grow this powerful. Zeus has taken your enemy's place to put a stop to you.\nDefeat him!",
+            BlockInput = true,
+            TextAnchor = new Vector2(0.5f, 0.45f),
+            Focus = TutorialFocus.EnemyPlayer,
+            PointAtHole = true,
+            Hole = new Rect(0.38f, 0.7f, 0.24f, 0.28f),
+        },
+        new TutorialBeat
+        {
+            Trigger = TutorialTrigger.StormGathers,
+            Encounter = EncounterType.TutorialCombat2,
+            Delay = 1.4f,
+            Duration = -1f,
+            Text = "Each god fights by a rule of their own. A storm gathers over your Follower with the most Attack: Zeus will strike it when his turn starts.",
+            BlockInput = true,
+            TextAnchor = new Vector2(0.5f, 0.2f),
+            Focus = TutorialFocus.PlayerFollowers,
+            PointAtHole = true,
+            Hole = new Rect(0.28f, 0.28f, 0.44f, 0.2f),
+        },
+        new TutorialBeat
+        {
+            Trigger = TutorialTrigger.GodRewardShown,
+            Encounter = EncounterType.TutorialCombat2,
+            Duration = -1f,
+            ShowCover = false,
+            Text = "You beat a god! Zeus grants you a blessing that lasts the rest of your run.\nMake another Hecatomb and a god will come again. They won't go so easy on you.",
+            BlockInput = true,
+            TextAnchor = new Vector2(0.5f, 0.745f),
         },
     };
 

@@ -11,7 +11,11 @@ using UnityEngine;
 public static class HubrisGods
 {
     /// <summary>A god's health: HubrisSettings.GodHealth, plus GodHealthStep for every god already come down this run.</summary>
-    public static int Health(int crossingsBefore) => HubrisRules.GodHealth + HubrisRules.GodHealthStep * crossingsBefore;
+    public static int Health(int crossingsBefore) => crossingsBefore == TutorialTier ? HubrisRules.TutorialGodHealth
+        : HubrisRules.GodHealth + HubrisRules.GodHealthStep * crossingsBefore;
+
+    /// <summary>Passed as crossingsBefore: the gentle Zeus of the tutorial's first Hecatomb (TutorialHecatomb).</summary>
+    public const int TutorialTier = -1;
 
     /// <summary>A god plays no Twist of Fate on the turn it arrives.</summary>
     public const int TwistFirstTurn = 2;
@@ -28,7 +32,23 @@ public static class HubrisGods
         public int GoldPerTurn = 5;
         /// <summary>Comes down without its Major ritual (that altar is empty).</summary>
         public bool NoMajor;
+        /// <summary>And without its Minor.</summary>
+        public bool NoMinor;
     }
+
+    /// <summary>
+    /// The tutorial's Zeus: a small row, little Gold, no rituals and no Twist of Fate, but his own rule, so the first god
+    /// a player meets already fights unlike anyone else. Meant to fall in two or three turns.
+    /// </summary>
+    static readonly GodDef zeusTutorial = new GodDef
+    {
+        Deck = new[] { "Peltast*4", "EagleOfZeus*2", "Ganymede", "Thureophoros", "ThrowStone*2" },
+        Entering = new[] { "EagleOfZeus", "Thureophoros" },
+        OpeningHand = new[] { "Peltast" },
+        GoldPerTurn = 1,
+        NoMajor = true,
+        NoMinor = true,
+    };
 
     /// <summary>
     /// Zeus by Hecatomb: his first, second, and third (and later) coming this run. Each brings a wider row, a deck with
@@ -216,8 +236,8 @@ public static class HubrisGods
         }
     }
 
-    /// <summary>The Tallest Tree's damage: 5, +1 for every god already come down this run.</summary>
-    public static int TallestTreeDamage(int crossingsBefore) => 5 + crossingsBefore;
+    /// <summary>The Tallest Tree's damage: 5, +1 for every god already come down this run (3 in the tutorial).</summary>
+    public static int TallestTreeDamage(int crossingsBefore) => crossingsBefore == TutorialTier ? 3 : 5 + crossingsBefore;
 
     static PlayerDetails Build(string god, int crossingsBefore)
     {
@@ -284,12 +304,15 @@ public static class HubrisGods
     }
 
     /// <summary>Fresh copies of the rituals a god fights with, or null for an empty altar.</summary>
-    public static Ritual MinorRitual(string god, int crossingsBefore = 0) => MakeRitual(god + "Minor");
+    public static Ritual MinorRitual(string god, int crossingsBefore = 0) =>
+        Def(god, crossingsBefore).NoMinor ? null : MakeRitual(god + "Minor");
     public static Ritual MajorRitual(string god, int crossingsBefore = 0) =>
         Def(god, crossingsBefore).NoMajor ? null : MakeRitual(god + "Major");
 
     static GodDef Def(string god, int crossingsBefore)
     {
+        if (crossingsBefore == TutorialTier)
+            return zeusTutorial;
         if (!gods.TryGetValue(god, out GodDef[] tiers))
             tiers = zeusTiers;
         return tiers[Mathf.Clamp(crossingsBefore, 0, tiers.Length - 1)];

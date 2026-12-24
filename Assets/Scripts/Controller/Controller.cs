@@ -2087,6 +2087,7 @@ public class Controller : MonoBehaviour
         ShowStatusButton();
         BugReport.Step("God reward shown");
         handler.LoadStages(stages, ContinueFromGodReward);
+        TutorialDirector.Raise(TutorialTrigger.GodRewardShown, TutorialCombatScript.ActiveEncounter);
     }
 
     // Like the card reward's Continue: StartNextLevel's own transition takes the screen down (TearDownOverworldEncounter

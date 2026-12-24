@@ -19,7 +19,10 @@ public class HumanPlayer : Player
             && ReferenceEquals(Controller.Instance.CanonGameState.CurrentPlayer, this))
         {
             EncounterType encounter = TutorialCombatScript.ActiveEncounter;
-            TutorialDirector.Raise(TutorialTrigger.CombatTurnStarted, encounter, TurnNumber);
+            // The scripted enemy's turns: a god in its place has prompts of its own.
+            if (!HubrisRules.GodFight)
+                TutorialDirector.Raise(TutorialTrigger.CombatTurnStarted, encounter, TurnNumber);
+            TutorialHecatomb.OnHumanTurnStarted(this);
             TutorialCombatScript.OnBoardChanged();
         }
     }

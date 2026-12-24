@@ -24,6 +24,14 @@ public static class TutorialSpotlight
         if (focus == TutorialFocus.Discard)
             return TryDiscardRect(out hole);
 
+        if (focus == TutorialFocus.HecatombCounter)
+        {
+            if (HubrisHud.Dish == null || !TryScreenRect(HubrisHud.Dish, out Rect dish))
+                return false;
+            hole = PadRect(dish);
+            return true;
+        }
+
         if (!TryWorldRect(focus, out Rect screen))
             return false;
 

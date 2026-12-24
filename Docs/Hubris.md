@@ -159,7 +159,8 @@ These are the rules every later decision answers to.
   each other about and what streamers chase.
 - **During a god fight:** prototype disallows a second Hecatomb in the same fight. Open: allow it (the next rival
   replaces the current god) for the pros.
-- **Archiereus and the tutorial:** off, except the scripted first Hecatomb below.
+- **Archiereus and the tutorial's two scripted fights:** off, except the guaranteed first Hecatomb below. The rest of the
+  tutorial run follows the normal rules.
 
 ### Who comes (Built, 24 Dec 2026)
 The god you neglected: Apollo when the ritual that crossed the line costs only Blood or Bone, Ares when it costs only
@@ -205,8 +206,11 @@ Proposed adjustments:
   14). A second act is a content expansion on top of the Hecatomb; only add it if playtests say runs feel short. Lighter
   version: stage 1 ends at the floor-11 boss; stage 2 is today's full run.
 - **Guarantee the first Hecatomb.** The marketing promises gods coming down. If most new players don't cross the line for
-  several runs, they'll feel misled inside the refund window. The tutorial's last fight hands the player a turn that can
-  cross the line, and a short, winnable god fight follows.
+  several runs, they'll feel misled inside the refund window. **Built (24 Dec 2026):** in the tutorial's second fight the
+  altars fill on turn 4, or as soon as the enemy would die (it clings to life at 1 health), with enough to reach a line
+  of 8. A gentle Zeus comes: 12 health, two followers, 1 Gold a turn, no rituals, a 3-damage storm. Beating him gives a
+  pick of one blessing. It's a lesson, so it doesn't raise the run's line or count him as beaten.
+  Code: `Assets/Scripts/Tutorial/TutorialHecatomb.cs`.
 - **Test it on new players.** Watch three to five people who've never played go through the first run without help.
 
 ## Marketing uses
@@ -257,8 +261,8 @@ see how big turns get) and **off in release builds**. All its numbers are in
   sacrifice) sits in a ring cut into one segment per offering of the line, in groups of five from 11 up. Each segment
   fills in the colour of the offering that paid it, and the skull brightens with them. Hovering the dish says what it
   is: "Spend 15 offerings on rituals in one turn" (plus the count so far and the sated gods, once there are any). In a
-  god fight the god's sigil takes the skull's place; in fights with no Hecatomb (bosses, Archiereus, the tutorial) it
-  dims and still counts what you spend.
+  god fight the god's sigil takes the skull's place; in fights with no Hecatomb (bosses, Archiereus) it
+  dims and still counts what you spend. In the tutorial's scripted fights it stays hidden until the altars fill.
 - **Preview:** hovering or selecting an altar ghost-fills the segments it would light. If it would cross, they and the
   skull blaze.
 - **HECATOMB** (`HubrisMoment`): the ritual resolves and the lights go out. HECATOMB lands at the top of the screen in
