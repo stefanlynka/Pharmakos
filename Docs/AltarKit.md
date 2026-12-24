@@ -44,6 +44,10 @@ Styles (every god in `Rituals.txt` has one; Default is the fallback):
 | Muse | ivory, ink veins | dark egg-and-dart | lyre |
 | Old Ones | dark umber stone | verdigris serpent | serpent coil |
 | Poseidon | teal marble | bronze wave scroll | trident |
+| Hecate | dark violet-grey stone | moon phases | crossed torches |
+| Pan | mossy green stone | reeds | pan pipes |
+| Artemis | grey-green stone | silver arrows | moon and bow |
+| Prometheus | pale grey rock | chain | fennel stalk |
 | Zeus | storm slate | gold lightning | thunderbolt |
 | Default | cream marble | carved key | rosette |
 

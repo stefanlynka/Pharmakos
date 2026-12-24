@@ -227,14 +227,14 @@ Hermes) get three each: they're fed most often, because the first Hecatomb usual
 | B15 | Aphrodite | The Golden Apple | Rule | At the start of your turn, the enemy follower with the highest attack attacks its neighbour *(deaths then are on your turn: your Bone)* |
 | B16 | Apollo | Laurel of Delphi | Rule | Your "next turn" effects happen one more time *(Apollo Minor, Oracle of Delphi, Cassandra, A5...)* |
 | B17 | Apollo | The Pythia's Tripod | Rule | At the start of your turn, gain 1 Scroll for each card you kept in hand (up to 5) |
-| B18 | Hermes | Caduceus | Rule | When you discard a card, gain 1 Scroll (3 times a turn) |
+| B18 | Hermes | Caduceus | Rule | When you discard a card, add a Herald to your hand (5 times a turn) *(24 Dec, Stefan; was 1 Scroll)* |
 | B19 | Hermes | **The Stolen Cattle** *(new text: the old one paid only through his ritual)* | Rule | At the start of each fight, add a copy of a random card from your opponent's deck to your hand |
 | B20 | Hermes | Herald of the Gods | Tithe | When you use a Hermes ritual, add a Herald to your hand *(0 Gold: draw a card)* |
 | B21 | Demeter | Eleusinian Mysteries | Tithe | When one of your followers dies on your turn, gain 1 Crop |
 | B22 | Demeter | Triptolemus's Chariot | Rule | The first follower you play each turn is summoned twice (the copy is 1/1) |
 | B23 | Demeter | The Two Goddesses | Standing rite | Your Demeter ritual starts every fight already cast |
 | B24 | Hades | Charon's Obol | Tithe | The first time each turn one of your followers dies on your turn, gain 1 Gold |
-| B25 | Hades | **Asphodel Meadows** *(reworked in §17)* | Rule | At the start of your turn, summon a Doomed |
+| B25 | Hades | **Asphodel Meadows** *(reworked in §17)* | Rule | When an enemy follower dies, summon a Doomed (5 times a turn) *(24 Dec, Stefan)* |
 | B26 | Hades | Lord of the Dead | Standing rite | Your Hades ritual starts every fight already cast *(Hades Major from turn one is strong: test first)* |
 | B27 | Hephaestus | The Anvil | Rule | Spells you cast on your own followers make one more Scroll |
 | B28 | Hephaestus | Talos | Companion | Each fight starts with Talos in your row: 2/6 Object, Taunt. When you cast a spell on Talos, it gains +2 attack |
@@ -243,9 +243,9 @@ Hermes) get three each: they're fed most often, because the first Hecatomb usual
 | B31 | Poseidon | Low Tide | Rule | At the start of your turn, the follower with the lowest attack on each side is drowned |
 | B32 | Poseidon | Earth-Shaker | Standing rite | Your Poseidon ritual starts every fight already cast |
 | B33 | Dionysus | The Endless Krater | Tithe | When you sacrifice a follower, gain 2 Crop |
-| B34 | Dionysus | Thyrsus | Rule | When you sacrifice a follower, summon a 2/1 Satyr (3 times a turn) |
+| B34 | Dionysus | Thyrsus | Rule | When you sacrifice a follower, summon a 2/1 Satyr (5 times a turn) |
 | B35 | Hestia | The Hearth | Companion | Each fight starts with the Hearth in your row: 0/6 Object, Immobile. At the start of your turn, gain 1 Crop for each turn it has stayed alive |
-| B36 | Hestia | First Portion | Tithe | The first time each turn you use a ritual, gain 2 Crop *(Hestia was given the first portion of every sacrifice)* |
+| B36 | Hestia | Shared Meal *(was First Portion; code name kept)* | Tithe | When you play a follower, summon an Ekdromos (5 times a turn) *(24 Dec, Stefan)*. Was: the first ritual each turn, gain 2 Crop *(Hestia was given the first portion of every sacrifice)* |
 | B37 | Hestia | **Hearth-Warmth** *(new text)* | Rule | When you use a ritual on a friendly follower, give its neighbours +1/+1 |
 | B38 | Muse | Calliope's Stylus | Rule | When you cast your third spell each turn, draw 3 cards |
 | B39 | Muse | Mnemosyne | Rule | Your hand refills to one more card |
@@ -254,7 +254,7 @@ Hermes) get three each: they're fed most often, because the first Hecatomb usual
 | B42 | Artemis | The Silver Bow | Rule | Your Archers have +1 attack |
 | B43 | Artemis | Actaeon's Stag | Companion | Each fight starts with a 0/4 Stag (Beast) in your row. On Death: summon three 1/1 Hounds with Sprint |
 | B44 | Prometheus | Fennel Stalk | Rule | When you gain life on your turn, deal 1 damage to a random enemy |
-| B45 | Hecate | Torchbearer | Rule | When you discard a card, draw a card (3 times a turn) |
+| B45 | Hecate | Torchbearer | Rule | When you discard a card, draw a card (5 times a turn) |
 | B46 | Hecate | Keys of Hades | Rule | The first follower you discard each turn is summoned instead |
 
 **Built** (18 Dec, borrowed icons, Hubris runs only): Zeus B1–B3; Aphrodite B13–B15; Hermes B18–B20; Hades B24–B26;
@@ -312,7 +312,7 @@ Later, god-specific punishments (famous punishments of hubris), if rivals each w
 | T14 | Poseidon | Cassiopeia | Every fight starts with Cetus (a 3/5 sea monster) on the enemy's side |
 | T15 | Hera | Echo | You can't cast the same spell twice in a turn |
 | T16 | Dionysus | Midas | At the start of your turn, a random card in your hand turns to gold: it becomes "0 Gold: gain 1 Gold" |
-| T17 | Artemis | Actaeon | At the start of your turn, a random follower of yours is a stag: your other followers attack it if it's in front of them |
+| T17 | Artemis | Actaeon | At the start of your turn, a random follower of yours is a stag: the followers beside it attack it (it doesn't use up their attack) |
 
 ## 7. Rituals
 
@@ -354,7 +354,7 @@ old one where the myth fits, as Hermes and the Muse already share Scroll.
 | R8 | ~~Demeter Major rework: The Granary~~ | | **Cut** (as R7); Gold banking is now a base rule (W12) and Hera's Vow banks offerings | |
 | R9 | **Prometheus Minor: Stolen Fire** *(new god)* | Bl1 Sc1 | Lose 2 life. Add a First Flame to your hand *(0 Gold: deal 3 damage, restore 3 life)* | Blood, Scroll and reach. **Rival: Zeus.** Feeding Prometheus brings Zeus down, the oldest story of hubris there is |
 | R10 | **Hecate Minor: Hecate's Supper** *(new god)* | Bo1 Sc1 | Discard your hand, then draw that many cards | The discard engine. Suppers for Hecate were food left at crossroads: an offering thrown away |
-| R11 | **Hecate Major: Dark of the Moon** *(new god)* | Bo3 Sc3 | Lasting: when you discard a card, summon a Doomed (3 times a turn) *(24 Dec, Stefan; was 1 Bone)* | Discard as fuel: Crop, Bone and a death |
+| R11 | **Hecate Major: Dark of the Moon** *(new god)* | Bo3 Sc3 | Lasting: when you discard a card, summon a Doomed (5 times a turn) *(24 Dec, Stefan; was 1 Bone)* | Discard as fuel: Crop, Bone and a death |
 | R12 | **Artemis Minor: The Hind at Aulis** *(reworked in §17; was Loose the Hounds)* | Bl1 Bo1 Cr1 | Sacrifice a follower, then summon a 1/1 Hound (Beast, Sprint) in its place | A repeatable sacrifice: Bone, death and sacrifice payoffs, and a body back |
 | R13 | **Artemis Major: Mistress of Beasts** *(Potnia Theron)* | Bl2 Bo2 Cr3 | Lasting: when one of your Beasts kills an enemy follower, summon a 1/1 Hound (Beast, Sprint) | **A chain inside one turn:** each Hound can attack at once, and its kill makes the next Hound. Crop, Bone and face-hit Blood together. The brake is the enemy row and yours |
 
@@ -456,7 +456,7 @@ room into your Blood. Being hit becomes setup.
 | C5 | Strix | Monster | 1 | 2/2 | At the start of your turn, lose 1 life and this gains +1/+1 |
 | C6 | Korybant | Mortal | 2 | 2/3 | Whenever you lose life on your turn, this gains +1 attack |
 | C7 | Prometheus | Divine | 3 | 2/6 | At the start of your turn, lose 3 life. At the end of your turn, gain 3 life *(the eagle eats, the liver regrows)*. **Only from his event** (Stefan, 17 Dec), not the shop |
-| C8 | Hygieia | Divine | 2 | 1/4 | At the start of your turn, gain 2 life |
+| C8 | Hygieia | Divine | 2 | 1/4 | At the end of your turn, heal adjacent followers to full health *(24 Dec, Stefan)* |
 | C9 | ~~Nepenthe~~ | | | | **Cut** |
 | C29 | **Blood Debt** *(was Hera's Vow, R2's first version)* | Spell | 1 | | Lose 3 life. At the start of your next turn, gain 6 life |
 
@@ -479,8 +479,8 @@ right now. Discarding stays as a space (Sibyl, the discard trinkets K1–K3, Hec
 
 | ID | Card | Type | Gold | Atk/HP | Text |
 |---|---|---|---|---|---|
-| C23 | Sibyl of Cumae *(her prophecies were leaves the wind scattered)* | Mortal | 2 | 1/4 | When you discard a card, draw a card (3 times a turn) |
-| C32 | **Penelope** *(she unpicked her weaving every night to keep the suitors waiting)* | Mortal | 2 | 1/4 | When you discard a card, summon a 1/1 Peltast (3 times a turn) |
+| C23 | Sibyl of Cumae *(her prophecies were leaves the wind scattered)* | Mortal | 2 | 1/4 | When you discard a card, draw a card (5 times a turn) |
+| C32 | **Penelope** *(she unpicked her weaving every night to keep the suitors waiting)* | Mortal | 2 | 1/4 | When you discard a card, summon a 1/1 Peltast (5 times a turn) |
 
 C32 turns discards into bodies (Crop now, Bone later). Her suitors are **Peltasts** (a 1/1 Suitor would be a Peltast
 with another name). There's already a Penelope event about her waiting: she could be its reward, as Prometheus is his.
@@ -514,8 +514,8 @@ All passive (Stefan, 17 Dec: no trinkets you activate, for now).
 
 | ID | Trinket | Text | Status |
 |---|---|---|---|
-| K1 | Waters of Lethe | When you discard a card, gain 1 Scroll (3 times a turn) | |
-| K2 | Hecate's Torch | When you discard a card, deal 1 damage to a random enemy (3 times a turn) | |
+| K1 | Waters of Lethe | When you discard a card, gain 1 Scroll (5 times a turn) | |
+| K2 | Hecate's Torch | When you discard a card, deal 1 damage to a random enemy (5 times a turn) | |
 | K3 | Crossroads Offering | For each card you discard this turn, gain 1 Gold next turn (up to 3) | |
 | K4 | ~~Thymiaterion~~ | | **Cut:** it rewarded waste |
 | K5 | Kernos *(a vessel with many cups)* | The first time each turn you use both your altars, gain 2 Gold | |
@@ -590,12 +590,12 @@ Rule 3: a "when X, gain Y" where Y pays for X needs a brake.
 | Loop | Brake |
 |---|---|
 | Triptolemus + Peltast Trumpet + Hestia Minor | The row (8 followers) |
-| Hecate's Supper + Waters of Lethe + Dark of the Moon | Per-turn caps (3 times a turn) |
+| Hecate's Supper + Waters of Lethe + Dark of the Moon | Per-turn caps (5 times a turn) |
 | Hera's Vow every turn | It keeps up to 5 of each offering; its cost every turn |
 | The Bacchanal + Dionysus Minor + Endless Krater | Your followers run out |
 | Echo + Thamyris | Echo can't copy an Echo |
 | Aetos Dios (eagle grows per ritual) | It attacks once a turn; growth isn't income |
-| Sibyl or Penelope + discarding | Their caps (3 times a turn) |
+| Sibyl or Penelope + discarding | Their caps (5 times a turn) |
 | Lord of the Dead + Charon's Obol | Bodies; Obol once a turn |
 | **Acolyte of Hades + a row of Acolytes** | Each 1-health follower dies once; the row refills only by playing cards |
 | **Persephone or Eileithyia + Acolytes + Hades Minor** | Hades Minor's cost per copy; they die like anyone |
@@ -673,8 +673,8 @@ Answered (18 Dec):
 2. **Acolytes go in the general pool** as fuel; a god's unique cards wait for its defeat (§8).
 3. **§17 is approved** (the third pass: Doomed and its sources, the Crop and Bone pieces, Artemis Minor reworked, Pan's
    rituals, Knisa, the pool cuts and the run list).
-4. **A trigger works once, three times or without limit.** No caps of 2 or 4: players shouldn't have to remember which
-   number a card uses. Caps read "(3 times a turn)"; once reads "the first time each turn". Sibyl, Penelope,
+4. **A trigger works once, five times or without limit** (five since 24 Dec, was three). No caps of 2 or 4: players shouldn't have to remember which
+   number a card uses. Caps read "(5 times a turn)"; once reads "the first time each turn". Sibyl, Penelope,
    Torchbearer (B45) and Dark of the Moon (R11) moved to 3. Caps on an amount ("up to 5 Scroll") aren't trigger counts.
 5. **Acolytes and the "happen one more time" cards are rare;** all of them stay in (§8, §17.9).
 6. **Hera's Vow keeps up to 5 of each offering** (R2).
@@ -737,18 +737,18 @@ Sources:
 
 | ID | Name | Kind | Text | Job |
 |---|---|---|---|---|
-| K10 | **Lekythos** *(the oil flask left at graves)* | Trinket | When you use a ritual, summon a Doomed (3 times a turn) | Peltast Trumpet's Bone twin, for the ritual deck. Capped because a Doomed doesn't fill the row (below) |
-| C36 | **Atropos** *(the Fate who cuts the thread)* | Divine, 2 Gold, 1/4 | When you cast a spell, summon a Doomed (3 times a turn) | Scroll into Crop and Bone |
-| C38 | **Moros** *(Doom itself, son of Night)* | Divine, 2 Gold, 1/4 | When your opponent loses life on your turn, summon a Doomed (3 times a turn) | Blood into Bone, a crossing nothing made before. Attacks, Hera Major, Acolyte of Aphrodite |
+| K10 | **Lekythos** *(the oil flask left at graves)* | Trinket | When you use a ritual, summon a Doomed (5 times a turn) | Peltast Trumpet's Bone twin, for the ritual deck. Capped because a Doomed doesn't fill the row (below) |
+| C36 | **Atropos** *(the Fate who cuts the thread)* | Divine, 2 Gold, 1/4 | When you cast a spell, summon a Doomed (5 times a turn) | Scroll into Crop and Bone |
+| C38 | **Moros** *(Doom itself, son of Night)* | Divine, 2 Gold, 1/4 | When your opponent loses life on your turn, summon a Doomed (5 times a turn) | Blood into Bone, a crossing nothing made before. Attacks, Hera Major, Acolyte of Aphrodite |
 | C39 | **Polyandrion** *(the common grave of the war dead)* | Spell, 1 Gold | Summon 3 Doomed | Dragon Teeth's twin: three Crop, three Bone, three deaths |
-| B25 | Hades: **Asphodel Meadows** *(replaces Asphodel, "revived followers have Sprint")* | Blessing | At the start of your turn, summon a Doomed | Steady Bone from turn one; Eosphorus makes two |
+| B25 | Hades: **Asphodel Meadows** *(replaces Asphodel, "revived followers have Sprint")* | Blessing | *(reworked again 24 Dec: when an enemy follower dies, summon a Doomed, 5 times a turn)* | Kills pay twice |
 
 ### 17.3 Crop pieces
 
 | ID | Name | Kind | Text | Job |
 |---|---|---|---|---|
-| C35 | **Adonis** *(killed, mourned, back every spring)* | Mortal, 2 Gold, 1/3 | When another of your followers dies on your turn, summon a 1/1 Peltast (3 times a turn) | Bone into Crop as a body. Each Doomed leaves a Peltast behind |
-| C37 | **Cadmus** *(sowed the dragon's teeth)* | Mortal, 2 Gold, 1/4 | When you lose life on your turn, summon a 1/1 Peltast (3 times a turn) | Blood into Crop: the life-cost cards make bodies. A second way out of Blood |
+| C35 | **Adonis** *(killed, mourned, back every spring)* | Mortal, 2 Gold, 1/3 | When another of your followers dies on your turn, summon a 1/1 Peltast (5 times a turn) | Bone into Crop as a body. Each Doomed leaves a Peltast behind |
+| C37 | **Cadmus** *(sowed the dragon's teeth)* | Mortal, 2 Gold, 1/4 | When you lose life on your turn, summon an Ekdromos (5 times a turn) | Blood into Crop: the life-cost cards make bodies. A second way out of Blood |
 | K11 | **Amalthea's Horn** *(the cornucopia)* | Trinket | At the start of your turn, summon a 1/1 Peltast | Steady Crop and a body to spend; Eosphorus makes two |
 
 ### 17.4 The third recurring sacrifice: Artemis Minor, reworked
@@ -786,18 +786,18 @@ Apollo, Vial of Ambrosia and Kernos (K5). Two more, so it can lean on Bone and B
 
 | ID | Trinket | Text |
 |---|---|---|
-| K10 | Lekythos | (above) When you use a ritual, summon a Doomed (3 times a turn) |
+| K10 | Lekythos | (above) When you use a ritual, summon a Doomed (5 times a turn) |
 | K12 | **Knisa** *(the savour of the burnt offering, the gods' share)* | When you use a ritual, deal 1 damage to a random enemy |
 
 ### 17.7 Loops and brakes for this pass
 
 | Loop | Brake |
 |---|---|
-| Lekythos + Hestia Minor with a Sickle (costs 1; each Doomed makes 1 Crop) | Lekythos's cap (3 times a turn). Without it this runs forever: a Doomed never fills the row |
+| Lekythos + Hestia Minor with a Sickle (costs 1; each Doomed makes 1 Crop) | Lekythos's cap (5 times a turn). Without it this runs forever: a Doomed never fills the row |
 | Lekythos + Triptolemus + any 2-Crop ritual | The same cap |
 | Hades Minor on a Doomed + any two of Funeral Amphora (stacks), Thanatos, Bone Favour (3 Bone paid for by the Doomed it brings back) | None, on purpose: it's endless, but hard to assemble (Stefan, 2026-12-23) |
-| Moros + Erinyes (opponent loses life → Doomed dies → Erinyes hits → ...) | Moros's cap (3 times a turn) |
-| Adonis + Doomed sources (death → Peltast) | Adonis's cap (3 times a turn); Peltasts fill the row |
+| Moros + Erinyes (opponent loses life → Doomed dies → Erinyes hits → ...) | Moros's cap (5 times a turn) |
+| Adonis + Doomed sources (death → Peltast) | Adonis's cap (5 times a turn); Peltasts fill the row |
 | Peltast Trumpet + Triptolemus + Hestia Minor | The row (8), as before |
 
 ### 17.8 Pool cuts
@@ -885,7 +885,7 @@ Calls made while building (Stefan was away; each is easy to change):
   weighted down as rare. Rarity uses one weight, `HubrisSettings.RareCardWeight` (1/3), in the inspector.
 - **A multiplier counts the follower that brings it in**: Triptolemus entering makes 2 Crop. It's in the row when
   its own Crop is made, and the text ("Followers that enter a row") covers it.
-- **Pan Minor isn't in the temples yet**; the test chamber's Rituals row reaches it. Pan Major stays a draft.
+- Pan Minor and Pan Major joined the temples on 24 Dec (§17.13).
 - **The AI** values a multiplier in a row at +3 (it protects its own and goes for yours). Acolytes get no extra
   value: the AI's search already plays out their death triggers.
 - **Doomed dies with the ordinary death animation.** The pitch's own short death moment is still to do.
@@ -893,8 +893,8 @@ Calls made while building (Stefan was away; each is easy to change):
 
 ### 17.11 Built: life as a cost (24 Dec)
 
-Stefan asked for the whole set except Prometheus, who waits for his event (still a draft). Hubris runs only, with their
-own paintings. **Compiled, not yet played.** Commons, except the Acolyte. Homes (Claude's picks, easy to change in
+Stefan asked for the whole set except Prometheus, who came later with his event (§17.13). Hubris runs only, with their
+own paintings. Rule checks pass and the setup was played. Commons, except the Acolyte. Homes (Claude's picks, easy to change in
 `HubrisPools`; Cadmus's was already set in §17.8):
 
 | Fight | Cards |
@@ -912,7 +912,7 @@ The test chamber's "Life as a cost" setup has them all.
 
 ### 17.12 Built: the discard set and Hecate (24 Dec)
 
-Hubris runs only, with their own art. **Compiled, not yet played.** Reward homes and the rival are Claude's picks:
+Hubris runs only, with their own art. Rule checks pass and the setup was played. Reward homes and the rival are Claude's picks:
 
 | Piece | Where |
 |---|---|
@@ -927,6 +927,45 @@ Hubris runs only, with their own art. **Compiled, not yet played.** Reward homes
 - **Keys of Hades** still counts as a discard for every other trigger. With a full row it's an ordinary discard and the
   turn's use is kept. It has no cost limit, so a 6 Gold follower is free: watch it.
 - **Hecate Minor** counts the hand before discarding, so cards the Sibyl draws on the way are extra.
-- **Still to do:** Hecate has no altar style or ritual theme, so she uses the Default ones.
+- Hecate has her own altar and invocation (§17.13).
 
 The test chamber has a "Discarding" setup, and the Rituals row has the Hecate pair.
+
+### 17.13 Built: everything else (24 Dec)
+
+Stefan asked for all the remaining drafts. Every Hubris card, ritual, trinket, blessing and anathema on this page that has
+art is now built, for Hubris runs only. `HubrisContentTests` has 60 rule checks for them; the rituals, companions,
+anathemas, ripening cards and the Prometheus event were also played in the editor. **No full run has been played with
+them, and the balance is untested.**
+
+**Homes** (Claude's picks, in `HubrisPools`):
+
+| Where | Cards |
+|---|---|
+| Delphi | Sibylline Leaves |
+| Cyclops | Aged Wine |
+| Labyrinth | Pithos |
+| Hunt | Echo, Persephone |
+| Seaside Cliffs | Hesperus |
+| Caves | Eileithyia, Pomegranate |
+| Trials | Eosphorus, Sealed Prophecy |
+| Troy | Moros, Pyre of Patroclus, Apollo's Plague |
+| Bacchanalia | Adonis |
+| Every fight, rare | The other 11 Acolytes |
+| Prometheus's event | Prometheus, instead of First Flame, while Hubris is on |
+
+**Rulings:**
+
+- **Rivals:** Pan's is Apollo, Artemis's is Hera, Prometheus's is Zeus.
+- **The cap of 5** also covers the "when you use a ritual" trinkets (release build too) and the blessings that answer
+  rituals. The Eagle of Zeus card has no cap.
+- **Hephaestus Major** returns spells cast by either side.
+- **Asphodel Meadows** answers enemy deaths on either turn.
+- **Hera Minor and Dionysus Major** don't stack with themselves. "One more time" effects do.
+- **Persephone** doesn't repeat her own death.
+- **Athena Minor:** a protected follower can still be sacrificed.
+- **The Milky Way:** the second gain does nothing at full life.
+- **False Thunder** hurts once per spell. **Low Tide** breaks ties at random. **The Hanging Rock** takes the left of two
+  middles. **Spoils of War** also pays on the enemy's turn.
+- **The Golden Touch** replaces the card for that fight only.
+- **Watch:** Fennel Stalk with Aphrodite's Girdle chains until your life is full. Keys of Hades has no cost limit.

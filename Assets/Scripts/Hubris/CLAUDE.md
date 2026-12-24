@@ -22,7 +22,7 @@ release builds unless `HubrisSettings.InReleaseBuilds` is ticked.
 | `HubrisHud.cs` | The counter and the Ire tint. Prefab `Resources/Hubris/HubrisHUD`, loaded by `Ensure()`. |
 | `HubrisLog.cs` | Dev-only CSV of every player turn and Hubris event at `Claude/Hubris/hubris_log.csv`. |
 | `Rewards/` | Beating a god: `GodRewards` (what a win offers, beaten gods, the "relents" banner), `HubrisTrinket<T>` / `HubrisRewardEffect` (built favours, blessings, anathemas), `RewardEffects.cs`, `RewardActions.cs` (The Boulder, `PutCardOnDeckAction`, `WheelTurnAction`). See "God rewards" below. |
-| `Content/` | Every other item from `Docs/Design/HubrisContent.md` as a **draft**: name, cost, stats, text and a borrowed painting or icon, no effect. `DraftContent.cs` has the bases (`DraftFollower`, `DraftSpell`, `DraftRitual` (can't be used), `DraftTrinket` for favours, blessings, anathemas and trinkets) and the markers `IHubrisContent` / `IDraftContent` / `IReferencesCards`. `AcolyteCards.cs`, `HubrisCards.cs` (cards, tokens, companions), `HubrisRituals.cs`, `HubrisRewards.cs`. |
+| `Content/` | Every other item from `Docs/Design/HubrisContent.md` (all built since 24 Dec 2026). `DraftContent.cs` has the bases (`DraftFollower`, `DraftSpell`, `DraftRitual` (can't be used), `DraftTrinket` for favours, blessings, anathemas and trinkets) and the markers `IHubrisContent` / `IDraftContent` / `IReferencesCards`. `AcolyteCards.cs`, `HubrisCards.cs` (cards, tokens, companions), `HubrisRituals.cs`, `HubrisRewards.cs`. |
 
 Tools: `Tools/Hubris/hubris_report.py` (summarises the log), `Tools/Hubris/make_sprites.py` (skull, pip and vignette
 sprites), `Tools/Audio/build_hubris_sounds.py` (the two stings, with a synthesised formant choir; `--no-choir` builds
@@ -96,8 +96,8 @@ These are the only places outside this folder that know about it:
   that shows them alone. Mark any new Hubris class the same way.
 - **Drafts never reach a run:** card, ritual and trinket pools are explicit lists, and no draft is in one. To build a
   draft, give it real behaviour and drop the Draft base, **keeping the class name** (saves store content by class
-  name). Draft rituals take their god from the class name like any ritual; Artemis, Prometheus and Hecate (built) have no
-  `AltarStyle` yet, so their altars use Default. Draft class names (`HestiaMajor`, `HeraMinor`, `Echo`, `Hound`...)
+  name). Draft rituals take their god from the class name like any ritual; Artemis, Prometheus and Hecate have
+  their own `AltarStyle` and ritual theme, like Pan. Draft class names (`HestiaMajor`, `HeraMinor`, `Echo`, `Hound`...)
   are taken: don't add another class with the same name.
 - **Thunderbolts are tokens:** made by Brontes, never in a deck blueprint, so `RefreshDeck` drops them after use.
 - **The counter's layout:** the plaque sits above the upper altar because popups open to the right of followers and
@@ -137,12 +137,8 @@ These are the only places outside this folder that know about it:
 
 - **Built vs draft.** `DraftContent.cs` also has `BuiltFollower` / `BuiltSpell` (real behaviour, borrowed painting,
   `IHubrisContent` but not `IDraftContent`) and `Content/BuiltTrinkets.cs` has `BuiltTrinket<T>`. Turning a draft into
-  a built card keeps its class name (saves). Built so far: Doomed, Atropos, Polyandrion, Triptolemus, Thamyris,
-  Thanatos, Lekythos, Pan Minor, the life-cost set (Blood Oath, Machaira, Nekyia, Ichor,
-  Blood Debt, Strix, Korybant, Cadmus, Hygieia), the discard set (Sibyl, Penelope, Waters of Lethe, Hecate's Torch,
-  Crossroads Offering, Hecate's two rituals and two blessings), and the Acolytes of Zeus, Aphrodite, Hades, Hermes,
-  Hestia, Hera and Hecate
-  (`BuiltAcolyte`: one
+  a built card keeps its class name (saves). Everything with
+  art was built by 24 Dec 2026; no class is a draft now. Acolytes are `BuiltAcolyte`: one
   `MakeTrigger` registered for both On Enter and On Death).
 - **"One more" offerings:** the four places that make offerings add `OneMore.Extra(player, type)` (`OfferingBonus.cs`).
   It sums `Player.OfferingBonus[type]` (a counter player effects raise in Apply and lower in Unapply; not deep-copied,
@@ -166,6 +162,18 @@ These are the only places outside this folder that know about it:
   `CanOffer` decides whether a built card counts as "Yours" in the Library.
 - **`CustomRandom.NextDouble` is broken** (a 31-bit value over `long.MaxValue`, so always about 0). Use `Next` with
   whole-number weights, as `HubrisPools.PickIndex` does.
+
+- **"One more time"** (Eosphorus, Hesperus, Eileithyia, Persephone, Echo of the Pipes, Laurel of Delphi): `OneMoreTime`
+  in `OfferingBonus.cs` counts the extra times. An action that must not repeat overrides `GameAction.CanRepeat`.
+- **Until end of turn:** mark the player effect `IThisTurnEffect`; `Player.RemoveThisTurnEffects` takes it off.
+- **Ripening** (`IRipens`), Pithos storing and Hera Minor's keep all run before the offerings are zeroed.
+- **`Card.StateKey`:** give a card one if it carries hidden state (Ripeness, what the Pithos holds), so the AI's
+  `StateSignature` tells two boards apart.
+- **`StaticEffect.Protected`** (Athena Minor) stops damage and `Die()`, but not a sacrifice.
+- **Rule checks:** in play mode, `Controller.Instance.StartTestChamber(); return HubrisContentTests.Run();` (60 checks, in
+  `Assets/Scripts/Editor/HubrisContentTests*.cs`). Add one with each new piece. Test chamber setups: "One more time",
+  "Ripening and hoarding", "Companions", "Anathemas", "Life as a cost", "Discarding". Load a setup a few seconds after
+  `StartTestChamber`, not in the same call, or the starting hand is dealt over it.
 
 ## God rewards (beating a god)
 

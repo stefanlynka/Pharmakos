@@ -53,7 +53,7 @@ Hades Major
 
 Hephaestus Major
   Blitz cost: Bone 3, Scroll 3
-  Effect: When one of target Player's Followers dies, get a copy of every spell that Player cast on on it. The copies cost 1 less.
+  Effect: When one of your Followers dies, get a copy of every spell cast on it, by either side. The copies cost 1 less.
 
 Hermes Major
   Blitz cost: Scroll 4
@@ -94,3 +94,58 @@ Zeus Minor
 Zeus Major
   Blitz cost: none (Blood 0, Bone 0, Crop 0, Scroll 0)
   Effect: Deal 4 damage to a target
+
+Hubris runs only
+----------------
+
+Artemis Minor
+  Cost: Blood 1, Bone 1, Crop 1
+  Effect: Sacrifice a Follower, then summon a 1/1 Hound with Sprint in its place
+
+Artemis Major
+  Cost: Blood 2, Bone 2, Crop 3
+  Effect: When one of your Beasts kills an enemy, summon a 1/1 Hound with Sprint
+
+Athena Minor
+  Cost: Blood 1, Scroll 2
+  Effect: A Follower can't be damaged or destroyed until your next turn
+
+Dionysus Major
+  Cost: Blood 5, Crop 5
+  Effect: For the rest of this turn, every offering you make is doubled
+
+Hecate Minor
+  Cost: Bone 1, Scroll 1
+  Effect: Discard your hand, then draw that many cards
+
+Hecate Major
+  Cost: Bone 3, Scroll 3
+  Effect: When you discard a card, summon a Doomed (5 times a turn)
+
+Hephaestus Minor
+  Cost: Bone 2, Scroll 1
+  Effect: Add a random free tool spell to your hand
+
+Hera Minor
+  Cost: Blood 1, Crop 1, Scroll 1
+  Effect: Up to 5 of each offering don't disappear at the end of this turn
+
+Hestia Major
+  Cost: Crop 6
+  Effect: Give a Follower +1/+1 for each Follower you have
+
+Muse Major
+  Cost: Scroll 4
+  Effect: Deal damage to your opponent equal to the number of spells you've cast this turn
+
+Pan Minor
+  Cost: Blood 1, Crop 1
+  Effect: Add a Panic to your hand
+
+Pan Major
+  Cost: Blood 3, Crop 3
+  Effect: At the start of your turn, add two Panics to your hand
+
+Prometheus Minor
+  Cost: Blood 1, Scroll 1
+  Effect: Lose 2 life. Add a First Flame to your hand
