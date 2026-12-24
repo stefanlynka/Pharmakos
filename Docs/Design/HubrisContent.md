@@ -155,6 +155,8 @@ a punishment. No more sims for moment-to-moment changes: only when Stefan asks f
 
 ### Z3. Other gods' rules (for later, one line each)
 
+Ares and Apollo now have full pitches in [GodFights.md](GodFights.md), with different rules from the lines below.
+
 So the pattern is known before more gods are built. Each is one rule shown on your board.
 
 | God | Rule |

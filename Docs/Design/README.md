@@ -10,6 +10,7 @@ decision is made, log it below and fix the page it changes.
 | [Catalogue.md](Catalogue.md) | Every follower, spell, ritual, trinket and enemy deck, with where players get it and who uses it. Generated from the code; regenerate after content changes. |
 | [../Hubris.md](../Hubris.md) | The Hubris spec (the hook): the line, the Hecatomb, the Ire, god fights. |
 | [HubrisContent.md](HubrisContent.md) | Content for a run with Hubris (Dec 2026, second pass): Zeus's god fight, favours, blessings for every ritual god, anathemas (curses), the Acolytes, god pools, and the cards, rituals and trinkets that let every offering reach the line. Every item has an ID and a status. |
+| [GodFights.md](GodFights.md) | Pitch (24 Dec 2026): Ares's and Apollo's god fights in full: rules, cards, decks by Hecatomb, who comes when, the look, the art list and what to build. |
 | [../StyleGuide.md](../StyleGuide.md) | Visual rules (not design, but every content pitch has to fit it). |
 
 ## How we write these
