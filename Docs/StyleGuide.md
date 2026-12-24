@@ -203,6 +203,9 @@ is the painted brazier flame: brush-torn tongues in three values, always moving,
    pottery: a dark silhouette is that style's whole idea. The light heart is small: a fifth of the effect or less.
    - *On style:* the brazier flame (oxblood edge, orange body, pale-gold heart low down).
    - *Off style:* one flat mid-value colour (torn coloured paper); mostly pale effects that bloom to white.
+   - **Exception, drifting air:** smoke, fog, incense and mist that hang in a place have soft edges and no outline. Their
+     rim is a darker shade of their own colour, never another hue, and they need no light heart. Still painted strokes,
+     not smoke-puff sprites. Fire, water, embers and quick bursts keep the crisp contour, and so does Zeus's storm.
 3. **One ramp per element.** Fire, water, blood, ink, gold, bone and growth each have one ramp (below), used everywhere
    that element appears. A god's own colour appears only in its ritual, muted like its altar, never neon, never cyan.
    Offering colours keep their meaning (red life and blood, white bone and death, green crops and followers, blue
