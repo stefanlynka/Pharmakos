@@ -162,7 +162,7 @@ public class GodArrivesAction : GameAction
         }
 
         // A god with an opening hand (Zeus: one Lightning) comes down holding it instead of drawing.
-        List<Card> openingHand = HubrisGods.OpeningHand(god);
+        List<Card> openingHand = HubrisGods.OpeningHand(god, crossingsBefore);
         if (openingHand.Count == 0)
             enemy.DrawHand();
         foreach (Card card in openingHand)

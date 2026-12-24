@@ -93,9 +93,9 @@ Bellerophon), he comes down from above, and the thunderbolt is the most readable
 > stands out.* (Herodotus, *Histories* 7.10, paraphrased: the classical text on why gods punish pride.)
 
 **At the start of Zeus's turn, his bolt strikes your follower with the highest attack for 5 damage** (+1 per earlier
-Hecatomb; ties go to the rightmost; with no follower left it strikes you). **His storm gathers:** every second turn
+Hecatomb; ties go to the rightmost; with no follower left it strikes you). **His storm gathers:** every turn
 he plays the usual Twist of Fate card, and his only Twist of Fate buff, *Gathering Storm*, adds a bolt. Bolts strike
-different followers, most attack first. So it's 1 bolt on his turns 1–2, 2 on turns 3–4, 3 on 5–6...
+different followers, most attack first. So it's 1 bolt on his turn 1, 2 on turn 2, 3 on turn 3...
 
 A storm cloud hangs over each follower the next bolts will hit, all through your turn, and moves when attacks change.
 That's the divine intent in its simplest form: the rest of your turn is a puzzle with full information. Counterplay:
@@ -103,14 +103,26 @@ keep attacks level, sacrifice the marked follower for value first, protect it (P
 
 ### Z1. His arrival (Built)
 
-Zeus descends (strike, sweep, reveal) with **Eagle, Nike, Eagle** in his row and **one Lightning** in hand, which he
-casts on his first turn. There's no cloud until he has arrived: during the Ire it read as a mystery. His first bolt
+Zeus descends (strike, sweep, descent) stronger each time (Stefan, 24 Dec: a better row and deck, set by feel; tiers in
+`HubrisGods.zeusTiers`):
+
+| Hecatomb | Row | Hand | Gold a turn |
+|---|---|---|---|
+| 1st | Thureophoros, Eagle, Nike, Eagle, Thureophoros | Lightning | 5 |
+| 2nd | Thureophoros, Eagle, Brontes, Nike, Eagle, Thureophoros | Lightning, Thunderclap | 6 |
+| 3rd on | Thureophoros, White Bull, Brontes, Nike, Steropes, Eagle, Thureophoros | 2 Lightning, Thunderclap | 7 |
+
+He casts the Lightning on his first turn. There's no cloud until he has arrived: during the Ire it read as a mystery. His first bolt
 falls from his portrait; from then on the clouds gather on your turn.
 
-Scaling: 30 health, +10 per earlier Hecatomb. 5 Gold a turn. His altars are Zeus Minor and Zeus Major, the player's own
+Scaling: 30 health, +10 per earlier Hecatomb. His altars are Zeus Minor and Zeus Major, the player's own
 tools in a god's hands.
 
-### Z2. His deck (16 cards, Built)
+### Z2. His deck (Built)
+
+The copies below are the first version's. Since 24 Dec the deck depends on the Hecatomb: the 1st has 4 Eagles, 2
+Thureophoroi, both Cyclopes, Smite and 2 Thunderclaps; the 2nd doubles the Cyclopes, White Bulls and Lightning and adds
+an Acolyte; the 3rd is mostly Cyclopes, 3 White Bulls and 2 Acolytes. `HubrisGods.zeusTiers` is the source.
 
 | ID | Card | Type | Gold | Atk/HP | Text | Copies |
 |---|---|---|---|---|---|---|

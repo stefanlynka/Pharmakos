@@ -176,14 +176,14 @@ public static class DuelSim
             Label = god + (withRule ? "" : " (no rule)") + (crossingsBefore > 0 ? " +" + crossingsBefore : ""),
             Policy = Policy.Ai,
             Health = HubrisGods.Health(crossingsBefore),
-            GoldPerTurn = 5,
+            GoldPerTurn = HubrisGods.GoldPerTurn(god, crossingsBefore),
             CardsPerTurn = 5,
-            TwistInterval = HubrisGods.TwistInterval(god),
+            TwistInterval = HubrisGods.TwistInterval(god, crossingsBefore),
         };
-        side.TwistBuffs.AddRange(HubrisGods.TwistBuffs(god));
-        side.OpeningHand.AddRange(HubrisGods.OpeningHand(god));
-        side.Deck.AddRange(HubrisGods.DeckCards(god));
-        side.StartingRow.AddRange(HubrisGods.EnteringFollowers(god));
+        side.TwistBuffs.AddRange(HubrisGods.TwistBuffs(god, crossingsBefore));
+        side.OpeningHand.AddRange(HubrisGods.OpeningHand(god, crossingsBefore));
+        side.Deck.AddRange(HubrisGods.DeckCards(god, crossingsBefore));
+        side.StartingRow.AddRange(HubrisGods.EnteringFollowers(god, crossingsBefore));
         side.Minor = HubrisGods.GodRitual(god + "Minor");
         side.Major = HubrisGods.GodRitual(god + "Major");
         if (withRule)

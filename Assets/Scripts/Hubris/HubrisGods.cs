@@ -22,21 +22,49 @@ public static class HubrisGods
         /// <summary>Its Twist of Fate buffs and how often (in its own turns) the card comes; none by default.</summary>
         public Func<Trinket>[] TwistBuffs;
         public int TwistInterval = 99;
+        public int GoldPerTurn = 5;
     }
 
-    // Card class names (CardList, ZeusCards). "Name*3" is three copies. Zeus's is his designed deck
-    // (Docs/Design/HubrisContent.md Z2, 16 cards; existing cards wherever one does the job); the others are still
-    // placeholders.
-    static readonly Dictionary<string, GodDef> gods = new Dictionary<string, GodDef>
+    /// <summary>
+    /// Zeus by Hecatomb: his first, second, and third (and later) coming this run. Each brings a wider row, a deck with
+    /// fewer shields and more monsters, and more Gold to play it with. His storm gathers every turn.
+    /// Declared before <see cref="gods"/>, which reads it as it initialises.
+    /// </summary>
+    static readonly GodDef[] zeusTiers =
     {
-        ["Zeus"] = new GodDef
+        new GodDef
         {
-            Deck = new[] { "EagleOfZeus*3", "Thureophoros*3", "Ganymede", "Brontes", "Steropes", "Phalangite", "WhiteBull", "Thunderclap*2", "ShieldOfAjax*2", "Lightning" },
-            Entering = new[] { "EagleOfZeus", "Nike", "EagleOfZeus" },
+            Deck = new[] { "EagleOfZeus*4", "Thureophoros*2", "Ganymede", "Nike", "Brontes", "Steropes", "WhiteBull", "Thunderclap*2", "ShieldOfAjax", "Smite", "Lightning" },
+            Entering = new[] { "Thureophoros", "EagleOfZeus", "Nike", "EagleOfZeus", "Thureophoros" },
             OpeningHand = new[] { "Lightning" },
             TwistBuffs = new Func<Trinket>[] { () => new GatheringStormTrinket() },
-            TwistInterval = 2,
+            TwistInterval = 1,
         },
+        new GodDef
+        {
+            Deck = new[] { "EagleOfZeus*4", "Thureophoros", "Nike", "Brontes*2", "Steropes*2", "WhiteBull*2", "AcolyteOfZeus", "Thunderclap*2", "Lightning*2" },
+            Entering = new[] { "Thureophoros", "EagleOfZeus", "Brontes", "Nike", "EagleOfZeus", "Thureophoros" },
+            OpeningHand = new[] { "Lightning", "Thunderclap" },
+            TwistBuffs = new Func<Trinket>[] { () => new GatheringStormTrinket() },
+            TwistInterval = 1,
+            GoldPerTurn = 6,
+        },
+        new GodDef
+        {
+            Deck = new[] { "EagleOfZeus*3", "Nike*2", "Brontes*2", "Steropes*2", "WhiteBull*3", "AcolyteOfZeus*2", "Thunderclap*2", "Lightning*2" },
+            Entering = new[] { "Thureophoros", "WhiteBull", "Brontes", "Nike", "Steropes", "EagleOfZeus", "Thureophoros" },
+            OpeningHand = new[] { "Lightning", "Lightning", "Thunderclap" },
+            TwistBuffs = new Func<Trinket>[] { () => new GatheringStormTrinket() },
+            TwistInterval = 1,
+            GoldPerTurn = 7,
+        },
+    };
+
+    // Card class names (CardList, ZeusCards). "Name*3" is three copies. Zeus's decks
+    // are in zeusTiers (Docs/Design/HubrisContent.md Z2); the others are still placeholders.
+    static readonly Dictionary<string, GodDef> gods = new Dictionary<string, GodDef>
+    {
+        ["Zeus"] = zeusTiers[0],
         ["Hera"] = new GodDef
         {
             Deck = new[] { "Hydra", "NemeanLion", "Lamia*2", "Peltast*3", "Hoplite*3", "Smite*2", "Blessing*3", "Confusion*2", "Vengeance" },
@@ -154,11 +182,9 @@ public static class HubrisGods
 
     static PlayerDetails Build(string god, int crossingsBefore)
     {
-        if (!gods.TryGetValue(god, out GodDef def))
-        {
+        if (!gods.ContainsKey(god))
             Debug.LogWarning("Hubris: no placeholder deck for " + god + "; using Zeus's.");
-            def = gods["Zeus"];
-        }
+        GodDef def = Def(god, crossingsBefore);
 
         var details = new PlayerDetails
         {
@@ -167,7 +193,7 @@ public static class HubrisGods
             IsBoss = true,
             BaseHealth = Health(crossingsBefore),
             CardsPerTurn = 5,
-            GoldPerTurn = 5,
+            GoldPerTurn = def.GoldPerTurn,
             PortraitName = "",
             FightDisplayName = HubrisRules.DisplayName(god),
             Pool = 1,
@@ -188,25 +214,26 @@ public static class HubrisGods
     }
 
     /// <summary>A fresh copy of the god's deck (DuelSim builds god fights from it).</summary>
-    public static List<Card> DeckCards(string god) => MakeCards(Def(god).Deck);
+    public static List<Card> DeckCards(string god, int crossingsBefore = 0) => MakeCards(Def(god, crossingsBefore).Deck);
 
     /// <summary>Fresh copies of the followers the god comes down with.</summary>
-    public static List<Follower> EnteringFollowers(string god)
+    public static List<Follower> EnteringFollowers(string god, int crossingsBefore = 0)
     {
         var row = new List<Follower>();
-        foreach (Card card in MakeCards(Def(god).Entering))
+        foreach (Card card in MakeCards(Def(god, crossingsBefore).Entering))
             if (card is Follower follower)
                 row.Add(follower);
         return row;
     }
 
     /// <summary>Fresh copies of the hand the god comes down with, or an empty list if it draws as usual.</summary>
-    public static List<Card> OpeningHand(string god) =>
-        Def(god).OpeningHand != null ? MakeCards(Def(god).OpeningHand) : new List<Card>();
+    public static List<Card> OpeningHand(string god, int crossingsBefore = 0) =>
+        Def(god, crossingsBefore).OpeningHand != null ? MakeCards(Def(god, crossingsBefore).OpeningHand) : new List<Card>();
 
     /// <summary>The god's Twist of Fate buffs (fresh) and how often its Twist of Fate comes.</summary>
-    public static List<Trinket> TwistBuffs(string god) => TwistBuffs(Def(god));
-    public static int TwistInterval(string god) => Def(god).TwistInterval;
+    public static List<Trinket> TwistBuffs(string god, int crossingsBefore = 0) => TwistBuffs(Def(god, crossingsBefore));
+    public static int TwistInterval(string god, int crossingsBefore = 0) => Def(god, crossingsBefore).TwistInterval;
+    public static int GoldPerTurn(string god, int crossingsBefore = 0) => Def(god, crossingsBefore).GoldPerTurn;
 
     static List<Trinket> TwistBuffs(GodDef def)
     {
@@ -220,7 +247,12 @@ public static class HubrisGods
     /// <summary>A god's ritual by class name ("ZeusMajor"), or null if it has none.</summary>
     public static Ritual GodRitual(string className) => MakeRitual(className);
 
-    static GodDef Def(string god) => gods.TryGetValue(god, out GodDef def) ? def : gods["Zeus"];
+    static GodDef Def(string god, int crossingsBefore)
+    {
+        if (god != "Zeus" && gods.TryGetValue(god, out GodDef def))
+            return def;
+        return zeusTiers[Mathf.Clamp(crossingsBefore, 0, zeusTiers.Length - 1)];
+    }
 
     static List<Card> MakeCards(string[] entries)
     {
