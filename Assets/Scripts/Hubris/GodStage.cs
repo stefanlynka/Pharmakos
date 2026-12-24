@@ -51,9 +51,13 @@ public class GodStage : MonoBehaviour
         [Tooltip("The colour the board's lights turn to")]
         public Color Light = Color.white;
         [Tooltip("The clouds round the board's edges")]
+        [ColorUsage(false, true)] // the paint shader takes these as linear light; the HDR picker shows them as drawn
         public Color Clouds = Color.grey;
-        [Tooltip("The painted outline round each cloud stroke")]
+        [Tooltip("The painted rim round each cloud stroke. Keep it darker than the clouds")]
+        [ColorUsage(false, true)]
         public Color CloudEdge = Color.black;
+        [Tooltip("0 = a cut edge like the storm's, 1 = the clouds melt away like smoke")]
+        [Range(0f, 1f)] public float CloudSoftness;
         [Tooltip("How bright and coloured the board stays through the god's fight, and how often the far light leaps (0 = never)")]
         public Mood Fight = new Mood();
         [Tooltip("Heard with each far flash (empty = silent)")]
@@ -118,6 +122,8 @@ public class GodStage : MonoBehaviour
     Color stormMaterialColour;
     Color cloudColour, cloudEdge;
     static readonly int ContourColor = Shader.PropertyToID("_ContourColor");
+    static readonly int PaintSoftness = Shader.PropertyToID("_PaintSoftness");
+    float cloudSoftness;
     readonly List<KeyValuePair<MeshRenderer, Material>> restoned = new List<KeyValuePair<MeshRenderer, Material>>();
 
     // ------------------------------------------------------------------------------------- static API ---
@@ -185,6 +191,7 @@ public class GodStage : MonoBehaviour
                 stormMaterial = new Material(layer.Material); // a copy: flashes never touch the asset
                 stormMaterialColour = cloudColour = stormMaterial.color;
                 cloudEdge = stormMaterial.GetColor(ContourColor);
+                cloudSoftness = stormMaterial.GetFloat(PaintSoftness);
             }
             layer.Material = stormMaterial;
             layer.gameObject.SetActive(false);
@@ -212,7 +219,10 @@ public class GodStage : MonoBehaviour
         stormColour = look != null ? look.Light : god == "Zeus" ? zeusStorm : HubrisRules.ColourOf(god);
         cloudColour = look != null ? look.Clouds : stormMaterialColour;
         if (stormMaterial != null)
+        {
             stormMaterial.SetColor(ContourColor, look != null ? look.CloudEdge : cloudEdge);
+            stormMaterial.SetFloat(PaintSoftness, look != null ? look.CloudSoftness : cloudSoftness);
+        }
     }
 
     Mood FightMood => look != null ? look.Fight : godFight;
@@ -556,7 +566,10 @@ public class GodStage : MonoBehaviour
             each.Clear();
         cloudColour = stormMaterialColour;
         if (stormMaterial != null)
+        {
             stormMaterial.SetColor(ContourColor, cloudEdge);
+            stormMaterial.SetFloat(PaintSoftness, cloudSoftness);
+        }
         ApplyStorm();
         holder.gameObject.SetActive(false);
         holder.localPosition = holderHome;

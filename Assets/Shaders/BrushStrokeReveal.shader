@@ -34,6 +34,8 @@ Shader "Pharmakos/BrushStrokeReveal"
         _FlowSpeed ("Flow Speed (along the stroke)", Float) = 0.6
         _FlowStreak ("Flow Streaks", Range(0, 1)) = 0.5
         _FlowErode ("Flow Tears The Edges", Range(0, 1)) = 0.5
+        // Fire wants a crisp cut edge; smoke wants to melt into what's behind it. 0 leaves the stroke as it was.
+        _PaintSoftness ("Soft Edge (smoke)", Range(0, 1)) = 0
     }
 
     SubShader
@@ -104,7 +106,21 @@ Shader "Pharmakos/BrushStrokeReveal"
                 half _FlowSpeed;
                 half _FlowStreak;
                 half _FlowErode;
+                half _PaintSoftness;
             CBUFFER_END
+
+            // Mean alpha over two wide rings: how deep inside the paint this pixel is, falling off gently past the edge
+            float WideInside(float2 uv)
+            {
+                float sum = 0;
+                for (int i = 0; i < 16; i++)
+                {
+                    float angle = i * (PI / 8.0);
+                    float radius = (i % 2) == 0 ? 0.045 : 0.09;
+                    sum += SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, uv + float2(sin(angle), cos(angle)) * radius, 0).a;
+                }
+                return sum / 16.0;
+            }
 
             // 0 at the corner the stroke starts from, 1 at the opposite corner, for any angle.
             float StrokeCoordinate(float2 uv)
@@ -174,11 +190,22 @@ Shader "Pharmakos/BrushStrokeReveal"
                     half2 flow = SAMPLE_TEXTURE2D(_FlowTex, sampler_FlowTex, flowUV).rg;
                     rgb *= lerp(1.0, 0.7 + 0.6 * flow.g, _FlowStreak);
                     // Gaps in the flowing paint tear the edges, so the silhouette licks instead of sitting still
-                    a *= saturate(1.0 - (1.0 - flow.r) * _FlowErode * edge * 1.5);
+                    float torn = saturate(1.0 - (1.0 - flow.r) * _FlowErode * edge * 1.5);
+                    float softAlpha = a;
+                    a *= torn;
 
                     // Crisp painted edges: a dark rim at low opacity reads as a muddy halo, so the soft alpha fringe
                     // is tightened and the contour sits inside the paint
                     a = smoothstep(0.28, 0.42, a);
+
+                    // Soft (smoke): the paint thins out toward its edge and the dark rim is a slow shade, not a line
+                    if (_PaintSoftness > 0.001)
+                    {
+                        float deep = WideInside(input.uv);
+                        softAlpha = saturate(softAlpha * 1.2) * smoothstep(0.2, 0.9, deep) * lerp(1.0, torn, 0.35);
+                        a = lerp(a, softAlpha, _PaintSoftness);
+                        edge = lerp(edge, 1.0 - smoothstep(0.35, 0.95, deep), _PaintSoftness);
+                    }
 
                     // The stroke chars away: a dark band runs ahead of the wipe
                     float charBand = _CharWidth > 0 ? smoothstep(t - s - _CharWidth, t - s, erase) * step(0.001, input.color.g) : 0;

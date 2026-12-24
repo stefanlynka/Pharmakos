@@ -102,6 +102,9 @@ These are the only places outside this folder that know about it:
 - **A god other than Zeus gets a `Look` on the `GodStage` prefab** (light, clouds, cloud outline, fight mood, far sound); its
   holder takes the stone of its `AltarStyle`. Thunder and bolts are Zeus's only; the others have a `GodSet`, which
   `GodStage` finds by its God field and clears in `Restore()`.
+- **`BrushStrokeReveal`'s colours are HDR, so they're read as linear light:** a contour typed as (0.16, 0.06, 0.03) shows
+  as terracotta, not near-black. Keep a rim darker than its paint. `_PaintSoftness` (a `Look`'s Cloud Softness) melts the
+  edge for smoke; 0 leaves the crisp cut that fire and Zeus's storm use.
 - **A start-of-turn action that an effect's `Apply` adds must have a null `DeepCopy`**, or every AI copy gets it twice.
 - **God rules go on in `Dress` without `View.UpdatePlayerBuffs`** (the model runs ahead of the arrival); the arrival
   animation refreshes the buff icons. A rule must reset with the god: `Dress` clears `PlayerEffects` and the delayed

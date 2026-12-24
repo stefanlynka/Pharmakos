@@ -232,7 +232,8 @@ public static class GodSetBuilder
         for (int i = 0; i < at.GetLength(0); i++)
             planted.Add(Plant(Spear(plants, "Spear " + (i + 1)), at[i, 0], at[i, 1], at[i, 2], at[i, 3] + 20f, at[i, 4], 2.3f));
 
-        Material ember = AssetDatabase.LoadAssetAtPath<Material>("Assets/Resources/VFX/Materials/BrushStrokeEmber.mat");
+        // The shared ember paint has a blue contour, which reads as pink pixels on something this small
+        Material ember = Paint("Spark", "BrushStrokeEmber", new Color(3f, 1.6f, 0.7f), new Color(0.09f, 0.012f, 0.004f), 0.75f);
         AmbientStrokes sparks = Layer(set.transform, "Sparks", "FireFlame", ember, new Vector3(0f, -10f, -1.5f), new Vector3(84f, 34f, 1f), 46,
             new Vector2(0.55f, 0.95f), new Vector2(0.35f, 0.85f), 1.3f, 12f, 30f, 0.35f, new Vector2(0.5f, 1.8f), 0.7f, new Vector3(1.1f, 3.4f, -0.8f), -50);
         sparks.Sway = 1.4f;
