@@ -19,10 +19,16 @@ release builds unless `HubrisSettings.InReleaseBuilds` is ticked.
 | `ZeusCards.cs` | Zeus's god-only cards (Docs/Design/HubrisContent.md Z2) and `ZeusTargeting` (`Tallest`; `Struck`: the N tallest, ties rightmost). Each borrows an existing painting (`IPlaceholderArt`). |
 | `ZeusTallestTree.cs` | His rule: `TallestTreeEffectDef` (a start-of-turn delayed action on the god; `Bolts(god)` = 1 + his Gathering Storms) and `TallestTreeStrikeAction`, which picks its targets when it runs (`ZeusTargeting.Struck`). Also `GatheringStormTrinket`, his only Twist of Fate buff (+1 bolt, no state of its own). |
 | `ZeusStormMarker.cs` | The storm clouds, one over each follower (or the player) the next bolts will hit (view only), and `TallestTreeStrikeVfx` (each bolt falls from its cloud). `Instance` is the first cloud and spawns one more from the prefab per extra bolt. Prefab `Resources/Hubris/ZeusStorm` (Ink cloud, Gold glints, a glint light; material `Resources/Hubris/BrushStrokeStorm`), loaded by `HubrisHud.Ensure`. |
+| `GodStage.cs` | The place a god brings (view only): the board's light and storm in the Ire and the god fight, the strike, the shattering of the old holder, the descent of the god's. Prefab `Resources/Hubris/GodStage`. |
+| `HubrisMoment.cs` | The HECATOMB eyes and the arrival title; the `Moment` object on the HubrisHUD prefab. |
 | `HubrisHud.cs` | The counter and the Ire tint. Prefab `Resources/Hubris/HubrisHUD`, loaded by `Ensure()`. |
 | `HubrisLog.cs` | Dev-only CSV of every player turn and Hubris event at `Claude/Hubris/hubris_log.csv`. |
 | `Rewards/` | Beating a god: `GodRewards` (what a win offers, beaten gods, the "relents" banner), `HubrisTrinket<T>` / `HubrisRewardEffect` (built favours, blessings, anathemas), `RewardEffects.cs`, `RewardActions.cs` (The Boulder, `PutCardOnDeckAction`, `WheelTurnAction`). See "God rewards" below. |
 | `Content/` | Every other item from `Docs/Design/HubrisContent.md` (all built since 24 Dec 2026). `DraftContent.cs` has the bases (`DraftFollower`, `DraftSpell`, `DraftRitual` (can't be used), `DraftTrinket` for favours, blessings, anathemas and trinkets) and the markers `IHubrisContent` / `IDraftContent` / `IReferencesCards`. `AcolyteCards.cs`, `HubrisCards.cs` (cards, tokens, companions), `HubrisRituals.cs`, `HubrisRewards.cs`. |
+
+Editor: `Tools > Hubris > Build God Stage` / `Add Moment To HUD` (`Editor/GodStageBuilder.cs`) made the stage prefab, its
+meshes and the moment. Running them again overwrites hand edits to those objects (materials are kept), so prefer
+editing the prefabs. Textures: `Tools/Hubris/make_god_stage.py`.
 
 Tools: `Tools/Hubris/hubris_report.py` (summarises the log), `Tools/Hubris/make_sprites.py` (skull, pip and vignette
 sprites), `Tools/Audio/build_hubris_sounds.py` (the two stings, with a synthesised formant choir; `--no-choir` builds
@@ -50,11 +56,18 @@ These are the only places outside this folder that know about it:
 - **`EndTurnAction.Execute`:** on the human's end turn with the Ire pending, `TryQueueArrival` queues strike → sweep →
   arrival and returns before the turn ends. `GodArrivesAction` adds a fresh `EndTurnAction(human)` last, so the god's
   turn comes next.
-- **`GodArrivesAction`:** a god with an `OpeningHand` (Zeus: one Lightning) gets those cards instead of its first draw.
+- **`GodArrivesAction`:** a god with an `OpeningHand` (Zeus: Lightning) gets those cards instead of its first draw.
 - **`Controller.HandleDevHotkeys`:** Ctrl+Shift+H. **`TestChamberControls`:** the Hubris row; the expanded legend moves
   right of the counter while Hubris is on.
 
 ## Gotchas
+
+- **`GodStage` borrows scene objects and must give them back.** It changes the board's lights, hides the clay frame and the
+  board's back edge, and moves the enemy's deck, offerings, hand and buffs aside. `HubrisRules.ResetFight` calls
+  `GodStage.ResetFight`, which restores everything. Anything new it touches must be restored in `Restore()`. It runs after
+  `TorchFlickerLight` (execution order), which rewrites its light every frame.
+- **The pediment only fits because the back edge is hidden:** that wall overhangs the board from y 34 up. The screen's top
+  is about 10 units above the holder's centre.
 
 - **Player2 is reused, not replaced.** `HubrisGods.Dress` does the following to the same `Player`, then loads the
   god's details and deck:
@@ -89,7 +102,7 @@ These are the only places outside this folder that know about it:
   runtime children, which `Instantiate(liveCloud)` would copy as orphans. They're kept for the fight and fade when
   there are fewer targets.
 - **Zeus's storm gathers through the plain Twist of Fate card:** his `TwistOfFateBuffs` hold only a
-  `GatheringStormTrinket` and his interval is 2 (`HubrisGods`), so the AI plays it first, as always.
+  `GatheringStormTrinket` and his interval is 1 (`HubrisGods`), so the AI plays it first, as always.
 - **Hubris content is in the Library only where Hubris can be on.** Zeus's cards, his storm buff and every draft
   implement `IHubrisContent`; `LibraryCatalog` drops them unless `HubrisContent.ShownInThisBuild` (editor, dev builds,
   or `InReleaseBuilds`). The Library's Side (cards, trinkets) and God (rituals) filters get a last option, **Hubris**,
@@ -122,11 +135,11 @@ These are the only places outside this folder that know about it:
 - **A lower line in runs:** set `ProgressionHandler.HUBRIS_OVERRIDE` (offerings spent in one turn, -1 = off). It
   replaces `HubrisSettings.StartingLine` at run start and on Continue; the line still rises by `LineStep` after each
   Hecatomb. The test chamber row keeps its own line. The Steam pre-flight fails while it's set.
-- **A run:** `Controller.Instance.StartGame()` gives line 50; enter a node with
+- **A run:** `Controller.Instance.StartGame()` gives line 15; enter a node with
   `BeginEncounterFromOverworldNode(node)` (find a `Combat` node at `R == 1`). The counter is hidden until you have a
   ritual.
 - **The soak bot** logs as mode `soak`. To make it cross, set `HUBRIS_OVERRIDE` to about 8 (or lower
-  `HubrisSettings.StartingLine` and set it back to 50 afterwards).
+  `HubrisSettings.StartingLine` and set it back to 15 afterwards).
 - **Time animations from `View.Instance.AnimationHandler.AnimationActionQueue` transitions.** A loop of
   `ScreenCapture.CaptureScreenshot` calls runs well behind its `WaitForSecondsRealtime`, so contact sheets overstate
   the gaps.

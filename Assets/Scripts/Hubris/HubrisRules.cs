@@ -8,7 +8,7 @@ using UnityEngine;
 /// the turn ends, or until the enemy falls, which ends the turn. Then the rival comes down and replaces the enemy
 /// (HubrisActions, HubrisGods), and the fight goes on against the god.
 ///
-/// On in every run when HubrisSettings says so (by default: editor and development builds only, line 50); the test
+/// On in every run when HubrisSettings says so (by default: editor and development builds only); the test
 /// chamber's Hubris row and the Ctrl+Shift+H hotkey switch it by hand. When it's off every hook below returns at once.
 /// Run state (crossings, sated gods, the best turn) is saved with the run (RunSaveData.hubris*).
 /// </summary>
@@ -18,9 +18,9 @@ public static class HubrisRules
     /// <summary>Hubris is on for this run (HubrisSettings, or switched by hand in dev builds).</summary>
     public static bool Enabled { get; private set; }
     /// <summary>The line before any Hecatomb this run (HubrisSettings.StartingLine; the test chamber row's own).</summary>
-    public static int StartingLine { get; private set; } = 50;
+    public static int StartingLine { get; private set; } = 15;
     /// <summary>How much the line rises after each Hecatomb (HubrisSettings.LineStep).</summary>
-    public static int LineStep { get; private set; } = 5;
+    public static int LineStep { get; private set; } = 10;
     /// <summary>A god's health, and what each earlier god adds (HubrisSettings; read here so simulation never loads it).</summary>
     public static int GodHealth { get; private set; } = 30;
     public static int GodHealthStep { get; private set; } = 10;
@@ -181,6 +181,9 @@ public static class HubrisRules
 
     static void ResetFight()
     {
+        GodStage.ResetFight();
+        if (HubrisMoment.Instance != null)
+            HubrisMoment.Instance.Hide();
         ResetTurn();
         IrePending = false;
         ArrivalUnderway = false;
@@ -334,7 +337,7 @@ public static class HubrisRules
         foreach (KeyValuePair<OfferingType, int> cost in ritual.Costs)
             if (cost.Key != OfferingType.Gold && cost.Value > 0)
                 FedOfferings.Add(cost.Key);
-        Rival = ZeusAnswersAll ? "Zeus" : RivalOf(FedGod);
+        Rival = ComingFor(FedGod);
         IrePending = true;
         if (!satedGods.Contains(FedGod))
             satedGods.Add(FedGod);
@@ -463,6 +466,9 @@ public static class HubrisRules
             default: return "Zeus";
         }
     }
+
+    /// <summary>The god who really comes when this one is fed: Zeus while he answers every Hecatomb, else its rival.</summary>
+    public static string ComingFor(string god) => ZeusAnswersAll ? "Zeus" : RivalOf(god);
 
     /// <summary>Player-facing name for a god key ("OldOnes" reads "the Old Ones").</summary>
     public static string DisplayName(string god)

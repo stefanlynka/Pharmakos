@@ -76,8 +76,7 @@ These are the rules every later decision answers to.
 
 ### The line (Proposed numbers; Open until playtested)
 - Must sit above any single ritual's cost (Old Ones costs 12), so only a chain crosses it.
-- **Set to 50 for now** (Stefan, 17 Dec), high on purpose, so normal runs show what typical turns spend before the line
-  is tuned. Each Hecatomb raises it (prototype: +5). Real play data should set both numbers: every editor/dev-build
+- **15, then 25, then 35** (Stefan, 24 Dec; it was 50 while there was no play data). Real play data should set both numbers: every editor/dev-build
   turn is logged (see Prototype), and `Tools/Hubris/hubris_report.py` summarises the log.
 - Watch for stacked escalation: a rising line, sated gods and stronger gods all make the next Hecatomb harder. Sated
   gods may already be enough, so the line may only need to rise slowly.
@@ -262,7 +261,7 @@ Step 1 of the build order. It is **on in every run in the editor and dev builds*
 see how big turns get) and **off in release builds**. All its numbers are in
 `Assets/Resources/Content/Hubris/HubrisSettings.asset`:
 - `InRuns` (on), `InReleaseBuilds` (off: release builds never run it until this is ticked);
-- `StartingLine` (50), `LineStep` (+5 per Hecatomb);
+- `StartingLine` (15), `LineStep` (+10 per Hecatomb);
 - `GodHealth` (30), `GodHealthStep` (+10 per earlier Hecatomb);
 - the two stings' volumes.
 
@@ -282,26 +281,30 @@ see how big turns get) and **off in release builds**. All its numbers are in
 - **Preview:** hovering or selecting an altar ghost-fills the skulls it would light and says how much it adds. If it
   would cross, the last skull and the count pulse and the status names the god who will come. A sated god's altar
   says it won't count.
-- **HECATOMB:** the ritual resolves, then the banner (the fight banner, reused), a short brass call and a brief low
-  choir (`Audio/SFX/Hubris/Hecatomb`), a screen shake and a pulse in the rival's colour. The counter turns to the Ire.
-- **The Ire:** the screen's edges darken toward the rival's colour and pulse slowly under a low drone until the turn
-  ends. The status says who comes and when.
+- **HECATOMB** (`HubrisMoment`): the ritual resolves, the board goes dark, and a pair of painted eyes (the eyes of Greek
+  drinking cups, irises in the rival's colour) opens over it, looks about, finds the player and narrows. HECATOMB lands
+  under them with the brass call and choir (`Audio/SFX/Hubris/Hecatomb`): "The gods have turned their eyes on you. Zeus
+  is coming." Copy and look are on the HubrisHUD prefab.
+- **The Ire** (`GodStage`): the fires sink, the light turns cold, storm clouds close in on the board's edges, with far
+  lightning and low thunder over the drone, until the turn ends. The status says who comes and when.
 - **The arrival**, either way the Decided rules say:
-  1. **Strike:** the edges close in to near black, thunder and gong, and the enemy's portrait burns (if it hasn't
-     already).
+  1. **Strike:** near black; Zeus's bolts fall round the enemy, then on it. The portrait burns (if it hasn't already)
+     and its clay holder shatters. The pieces lie on the board for the rest of the fight.
   2. **Sweep:** the enemy's whole row is crushed at once, without death triggers.
-  3. **Reveal:** "{God} descends" over the middle of the board, a brass chord with choir (`GodArrives`), and the
-     portrait becomes the god's.
+  3. **Descent:** a held breath in the dark, then the god's holder (a marble temple front with its sigil in the
+     pediment) falls from above the camera with the god inside. It lands with dust, a shake, two bolts and the brass
+     chord with choir (`GodArrives`); the god's name crosses the board.
   4. **The god fight:** the god's rituals, deck, health and starting followers are set, and the god takes its turn.
 
-  From the crossing ritual to the god's reveal takes about 6.5 s; the god's turn starts about 11 s after the killing
-  cast (both measured on the animation queue).
+- **The god fight's look** (`GodStage`): until the fight ends the board stays in cold storm light, clouds stand where the
+  board's far edge was, a warm light falls on the god alone, lightning flickers every 6 to 13 s, and the enemy's deck,
+  offerings, hand and buffs stand aside for the wider holder. Other gods light their storm in their own colour.
 - **Zeus's fight** (17 Dec; design in `Design/HubrisContent.md` §2, Z0–Z2). Zeus answers every Hecatomb
-  (`ZeusAnswersEveryHecatomb` in the settings, on). He comes down with Eagle, Nike, Eagle and one Lightning in hand
-  (he casts it on his first turn), and fights with his own 16-card deck (`ZeusCards.cs`, placeholder paintings
+  (`ZeusAnswersEveryHecatomb` in the settings, on). He comes down with a full row and Lightning in hand
+  (he casts it on his first turn), both stronger at the second and third Hecatomb, and fights with his own deck (`ZeusCards.cs`, placeholder paintings
   borrowed from existing cards) and his rule, **the Tallest Tree**: at the start of his turn his bolts strike your
   followers with the most attack (ties: the rightmost), one each, for 5 (+1 per earlier Hecatomb); a bolt with no
-  follower left strikes you. He starts with one bolt, and **his storm gathers**: every second turn of his he plays
+  follower left strikes you. He starts with one bolt, and **his storm gathers**: every turn of his he plays
   a Twist of Fate, whose only buff for him (Gathering Storm) adds a bolt. A painted storm cloud hangs over each target during your
   turn, from his arrival on, and moves with it; the glints inside flicker real light on the card. The bolts fall
   from the clouds (his first, as he arrives, from his portrait), and the clouds re-form on your next turn.
@@ -325,7 +328,7 @@ offerings spent per ritual turn, how many fights would reach each candidate line
 the ten biggest turns with their rituals. It counts only real runs unless `--modes` says otherwise.
 
 **Placeholders, to be replaced** (Stefan, 17 Dec: art, animation and music wait until god content is designed)
-- **God portraits** are the god's ritual painting, in the old holder.
+- **God portraits** are the god's ritual painting.
 - **God decks** other than Zeus's are lists of existing cards (`HubrisGods.cs`). They exist for Hera, Athena,
   Poseidon, Hades, Demeter, Hermes, Apollo and Ares (every rival in the table); any other god would get Zeus's.
 - **Zeus's cards and his rule's icon** borrow existing art (no new art while prototyping); the storm cloud is a first
@@ -333,7 +336,7 @@ the ten biggest turns with their rituals. It counts only real runs unless `--mod
 - **God fights** use the Trials music.
 - **The rival table** is the one above.
 
-**Not built yet:** the god portrait holder and shattering debris, Enter effects beyond a starting row, signature kills,
+**Not built yet:** Enter effects beyond a starting row, signature kills,
 divine intents for gods other than Zeus, blessings and wraths, boss-fight encores, the Throne secret, the counter's final art, sated-altar smoke
 and per-skull notes.
 

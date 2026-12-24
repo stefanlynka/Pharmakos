@@ -43,6 +43,19 @@ static class HubrisSounds
         Play(Drum, 1f, 0.85f);
     }
 
+    /// <summary>One of the bolts before the blow: a short, close crack.</summary>
+    public static void Bolt() => Play(Thunder, 0.45f, 1.15f);
+
+    /// <summary>The eyes find the player: one low drum, before the brass.</summary>
+    public static void Found() => Play(Drum, 0.8f, 0.6f);
+
+    /// <summary>The god's holder lands: thunder under the arrival's brass.</summary>
+    public static void Land()
+    {
+        Play(Drum, 1f, 0.6f);
+        Play(Thunder, 0.8f, 0.7f);
+    }
+
     /// <summary>The god relents: a low gong as its portrait burns (any drone still running stops).</summary>
     public static void Relents()
     {
@@ -125,10 +138,15 @@ public class HecatombMomentAnimation : AnimationAction
         base.Play(onFinish);
 
         HubrisHud.OnHecatomb(fedGod, rival);
+        GodStage.OnHecatomb(rival);
+        // The eyes, the word, the sting and the shake (HubrisMoment); the banner stands in without its prefab.
+        if (HubrisMoment.Instance != null)
+        {
+            HubrisMoment.Instance.PlayHecatomb(rival, CallCallback);
+            return;
+        }
         HubrisSounds.Hecatomb();
         ScreenShakeHandler.Shake(1.2f, 0.6f);
-        PostFXPulse.Ritual(HubrisRules.ColourOf(rival), 1f, 1.6f);
-
         HubrisBanner.Show("Hecatomb", 0.6f, 1.1f, null, CallCallback);
     }
 
@@ -136,14 +154,13 @@ public class HecatombMomentAnimation : AnimationAction
 }
 
 /// <summary>
-/// The god strikes the enemy's side: thunder, the board darkens, the enemy's portrait washes in the god's colour and
-/// burns (if it still stands). The darkness stays for the sweep that follows; GodArrivalAnimation lifts it.
+/// The god strikes the enemy: the fires sink, bolts fall, and the last burns the portrait and shatters its holder
+/// (GodStage.Strike). The dark stays for the sweep that follows; the god's landing (GodArrivalAnimation) lifts it.
 /// </summary>
 public class GodStrikeAnimation : AnimationAction
 {
     readonly Player enemy;
     readonly string god;
-    int pending;
 
     public GodStrikeAnimation(GameAction gameAction, Player enemy, string god) : base(gameAction)
     {
@@ -156,38 +173,17 @@ public class GodStrikeAnimation : AnimationAction
         base.Play(onFinish);
 
         HubrisHud.OnGodDescends(god);
-        HubrisSounds.Strike();
-        ScreenShakeHandler.Shake(1.6f, 0.8f);
-        Color colour = HubrisRules.ColourOf(god);
-        PostFXPulse.Ritual(colour, 1f, 2f);
-
-        pending = 1;
+        // An enemy killed just before the line was crossed left its cards held for a defeat that isn't coming.
+        Controller.Instance.ReleaseCombatCardHoldIfDefeatNotStarted();
         ViewPlayer viewPlayer = View.Instance.GetViewPlayer(enemy);
-        if (viewPlayer != null)
+        GodStage.Ensure();
+        if (GodStage.Instance != null && viewPlayer != null)
         {
-            VfxLibrary.PortraitColorFlash(colour, 1.2f).Play(new VfxContext(null, viewPlayer), null);
-            // An enemy killed during the Ire has burned already; one still standing burns now.
-            if (viewPlayer.GetHealth() > 0)
-            {
-                pending++;
-                viewPlayer.SetHealth(0);
-                viewPlayer.PlayDeathFlames(FinishOne);
-            }
+            GodStage.Instance.Strike(viewPlayer, god, CallCallback);
+            return;
         }
-
-        float from = HubrisBanner.Darkness;
-        Sequence darken = new Sequence();
-        darken.Add(new Tween(p => HubrisBanner.SetDarkness(Mathf.Lerp(from, 0.55f, p)), 0, 1, 0.25f));
-        darken.Add(new Tween(_ => { }, 0, 1, 0.45f));
-        darken.Add(new SequenceAction(FinishOne));
-        darken.Start();
-    }
-
-    void FinishOne()
-    {
-        pending--;
-        if (pending == 0)
-            CallCallback();
+        HubrisSounds.Strike();
+        CallCallback();
     }
 
     protected override void Log() => Debug.LogWarning("GodStrikeAnimation: " + god);
@@ -238,8 +234,8 @@ public class TogetherAnimation : AnimationAction
 }
 
 /// <summary>
-/// The god takes the enemy's place: the banner names it over a dark board, and under it the portrait becomes the god
-/// (its painting, a placeholder), its altars, health and music come in; then the board lights again.
+/// The god takes the enemy's place: its holder falls from above with its portrait inside (GodStage.Descend); as it lands
+/// the god's altars, light and music come in and its name crosses the board.
 /// </summary>
 public class GodArrivalAnimation : AnimationAction
 {
@@ -257,7 +253,22 @@ public class GodArrivalAnimation : AnimationAction
     public override void Play(Action onFinish = null)
     {
         base.Play(onFinish);
-        HubrisBanner.Show(HubrisRules.DisplayName(god) + " descends", 0.6f, 1f, Reveal, CallCallback, HubrisBanner.Middle);
+        ViewPlayer viewPlayer = View.Instance.GetViewPlayer(enemy);
+        if (GodStage.Instance != null && viewPlayer != null)
+            GodStage.Instance.Descend(viewPlayer, god, Dress, Reveal, CallCallback);
+        else
+            HubrisBanner.Show(HubrisRules.DisplayName(god) + " descends", 0.6f, 1f, () => { Dress(); Reveal(); }, CallCallback, HubrisBanner.Middle);
+    }
+
+    /// <summary>The portrait becomes the god's while no one can see it: before the holder falls.</summary>
+    void Dress()
+    {
+        ViewPlayer viewPlayer = View.Instance.GetViewPlayer(enemy);
+        if (viewPlayer == null)
+            return;
+        viewPlayer.SetHealth(health);
+        viewPlayer.SetHeartStrings(0, Player.MaxHeartStrings);
+        HubrisHud.DressPortrait(viewPlayer.ViewPlayerPortrait, god);
     }
 
     void Reveal()
@@ -268,19 +279,12 @@ public class GodArrivalAnimation : AnimationAction
         {
             viewPlayer.ViewMinorRitual.Init(enemy.MinorRitual);
             viewPlayer.ViewMajorRitual.Init(enemy.MajorRitual);
-            viewPlayer.SetHealth(health);
-            viewPlayer.SetHeartStrings(0, Player.MaxHeartStrings);
-            HubrisHud.DressPortrait(viewPlayer.ViewPlayerPortrait, god);
-            // A brief hit of the god's light, not a wash: the painting must read at once.
-            Color hit = colour;
-            hit.a *= 0.5f;
-            VfxLibrary.PortraitColorFlash(hit, 0.35f).Play(new VfxContext(null, viewPlayer), null);
             View.Instance.UpdateResources(enemy);
         }
         View.Instance.UpdatePlayerBuffs();
 
+        HubrisSounds.Land();
         HubrisSounds.Arrived();
-        ScreenShakeHandler.Shake(0.8f, 0.5f);
         PostFXPulse.Ritual(colour, 1f, 1.5f);
         AudioHandler audio = View.Instance.AudioHandler;
         if (audio != null)

@@ -77,7 +77,7 @@ public class HubrisHud : MonoBehaviour
     [Tooltip("The screen's edges, darkened toward the angry god's colour while its Ire looms.")]
     [SerializeField] Image ireTint;
     [Tooltip("How much of the god's light is in the darkened edge (0 = black).")]
-    [SerializeField, Range(0f, 1f)] float ireBrightness = 0.14f;
+    [SerializeField, Range(0f, 1f)] float ireBrightness = 0.035f;
     [SerializeField, Range(0f, 1f)] float ireAlpha = 0.8f;
     [SerializeField, Range(0f, 1f)] float irePulse = 0.3f;
     [SerializeField] float irePulseSpeed = 1.2f;
@@ -112,6 +112,7 @@ public class HubrisHud : MonoBehaviour
         }
         Instantiate(prefab).name = prefab.name;
         ZeusStormMarker.Ensure();
+        GodStage.Ensure();
     }
 
     public static void OnHecatomb(string fedGod, string rival)
@@ -331,7 +332,7 @@ public class HubrisHud : MonoBehaviour
             if (sated)
                 return string.Format(satedStatus, god);
             if (crosses)
-                return string.Format(crossingStatus, god, HubrisRules.DisplayName(HubrisRules.RivalOf(preview.God)));
+                return string.Format(crossingStatus, god, HubrisRules.DisplayName(HubrisRules.ComingFor(preview.God)));
             return string.Format(previewStatus, god, countAfter - HubrisRules.Count);
         }
         if (HubrisRules.Count == 0)
