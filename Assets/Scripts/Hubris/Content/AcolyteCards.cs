@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 // The Acolytes (Docs/Design/HubrisContent.md §8, A1-A18): one per god, Mortal, 1 Gold, 1/1, and an effect that fires
 // both when it enters and when it dies. All rare (IRareCard). Built: Zeus, Aphrodite, Hades, Hermes, Hestia (the starter
-// gods, first Hubris slice) and Hera (with the life-cost cards). The rest are drafts: text and borrowed paintings only, no effect yet (see DraftContent.cs).
+// gods, first Hubris slice) Hera (with the life-cost cards) and Hecate (with the discard set). The rest are drafts: text and borrowed paintings only, no effect yet (see DraftContent.cs).
 
 /// <summary>
 /// A built Acolyte: 1 Gold, 1/1 Mortal; <see cref="MakeTrigger"/> builds its effect once for On Enter and once for On
@@ -195,10 +195,16 @@ public class AcolyteOfArtemis : DraftFollower, IRareCard
         "On Enter and On Death: Summon a 1/1 Hound with Sprint", "Toxotes", IconType.Horn, null, () => new Hound()) { }
 }
 
-public class AcolyteOfHecate : DraftFollower, IRareCard
+public class AcolyteOfHecate : BuiltAcolyte
 {
-    public AcolyteOfHecate() : base("Acolyte of Hecate", 1, FollowerType.Mortal, 1, 1,
-        "On Enter and On Death: Draw a card, then discard a card", "Circe", IconType.Horn) { }
+    public AcolyteOfHecate() : base("Acolyte of Hecate", "Draw 2 cards", "Circe") { }
+
+    protected override TriggeredFollowerEffectInstance MakeTrigger(FollowerEffect def, Follower follower, int offset, EffectTrigger trigger)
+    {
+        DrawCardsInstance draw = new DrawCardsInstance(def, follower, offset, 0, trigger);
+        draw.Init(2);
+        return draw;
+    }
 }
 
 // Third pass (§17, A18): Pan becomes a ritual god.

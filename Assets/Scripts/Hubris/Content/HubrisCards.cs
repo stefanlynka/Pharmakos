@@ -266,18 +266,82 @@ public class PyreOfPatroclus : DraftSpell
 
 // ---- Discard (C23, C32) ----
 
-public class SibylOfCumae : DraftFollower
+// Built. With Hecate Minor she can refill the hand she watched go.
+public class SibylOfCumae : BuiltFollower
 {
+    /// <summary>Its "3 times a turn"; on the card so state copies keep it.</summary>
+    public PerTurnCap Cap;
+
     public SibylOfCumae() : base("Sibyl of Cumae", 2, FollowerType.Mortal, 1, 4,
-        "When you discard a card, draw a card (3 times a turn)", "OracleOfDelphi", IconType.Star) { }
+        "When you discard a card, draw a card (3 times a turn)", "OracleOfDelphi", IconType.Star)
+    {
+        inherentValue = 2;
+    }
+
+    public override void SetupInnateEffects()
+    {
+        base.SetupInnateEffects();
+        CustomEffectDef onDiscard = new CustomEffectDef(EffectTarget.Self);
+        onDiscard.ApplyInstanceAction = (def, follower, offset) =>
+        {
+            SibylInstance draw = new SibylInstance(def, follower, offset, 0, EffectTrigger.OnOwnerDiscards);
+            draw.Init(1);
+            def.EffectInstances.Add(draw);
+        };
+        InnateEffects.Add(onDiscard);
+    }
 }
 
-// She unpicked her weaving every night to keep the suitors waiting. Her suitors are Peltasts.
-public class Penelope : DraftFollower
+public class SibylInstance : DrawCardsInstance
 {
+    public SibylInstance(FollowerEffect def, Follower affectedFollower, int offsetFromOwner = 0, int effectNum = 0,
+        EffectTrigger effectTrigger = EffectTrigger.None) : base(def, affectedFollower, offsetFromOwner, effectNum, effectTrigger) { }
+
+    public override void Trigger(ITarget target = null, int amount = 0)
+    {
+        if (!(AffectedFollower is SibylOfCumae sibyl) || !sibyl.Alive) return;
+        if (!sibyl.Cap.TryUse(sibyl.Owner.GameState)) return;
+        base.Trigger(target, amount);
+    }
+}
+
+// She unpicked her weaving every night to keep the suitors waiting. Her suitors are Peltasts. Built.
+public class Penelope : BuiltFollower
+{
+    /// <summary>Its "3 times a turn"; on the card so state copies keep it.</summary>
+    public PerTurnCap Cap;
+
     public Penelope() : base("Penelope", 2, FollowerType.Mortal, 1, 4,
         "When you discard a card, summon a 1/1 Peltast (3 times a turn)", "Reverie", IconType.Star, null,
-        () => new Peltast()) { }
+        () => new Peltast())
+    {
+        inherentValue = 2;
+    }
+
+    public override void SetupInnateEffects()
+    {
+        base.SetupInnateEffects();
+        CustomEffectDef onDiscard = new CustomEffectDef(EffectTarget.Self);
+        onDiscard.ApplyInstanceAction = (def, follower, offset) =>
+            def.EffectInstances.Add(new PenelopeInstance(def, follower, offset, 0, EffectTrigger.OnOwnerDiscards));
+        InnateEffects.Add(onDiscard);
+    }
+}
+
+public class PenelopeInstance : SummonPeltastInstance
+{
+    public PenelopeInstance(FollowerEffect def, Follower affectedFollower, int offsetFromOwner = 0, int effectNum = 0,
+        EffectTrigger effectTrigger = EffectTrigger.None) : base(def, affectedFollower, offsetFromOwner, effectNum, effectTrigger)
+    {
+        SummonPositionOffset = 1;
+    }
+
+    public override void Trigger(ITarget target = null, int amount = 0)
+    {
+        if (!(AffectedFollower is Penelope penelope) || !penelope.Alive) return;
+        if (!penelope.Cap.TryUse(penelope.Owner.GameState)) return;
+        base.Trigger(target, amount);
+    }
 }
 
 // ---- Ripens (C24-C26): better for each turn it stays in your hand ----

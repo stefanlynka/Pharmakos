@@ -128,6 +128,16 @@ public static class CueTestSetups
         },
         new Setup
         {
+            Name = "Discarding",
+            Hint = "The Hubris discard set. Pick Hecate on the Rituals row: Minor discards your hand and redraws it. Each discard: Sibyl draws, Penelope summons a Peltast, Waters of Lethe makes Scroll, Hecate's Torch burns a random enemy, Crossroads banks Gold (3 times a turn each).",
+            HumanRow = T(typeof(SibylOfCumae), typeof(Penelope)),
+            HumanHand = T(typeof(AcolyteOfHecate), typeof(Hoplite), typeof(Sheep), typeof(BloodOath), typeof(Smite)),
+            HumanTrinkets = T(typeof(WatersOfLetheTrinket), typeof(HecatesTorchTrinket), typeof(CrossroadsOfferingTrinket),
+                typeof(KeysOfHadesBlessing)),
+            AiRow = T(typeof(Hoplite), typeof(Hoplite)),
+        },
+        new Setup
+        {
             Name = "The Price Of...",
             Hint = "All seven sacrifices (heartbeat, then each one's own coda). Tunic of Nessus burns a random enemy and Medea's Potion copies the sacrifice to your hand.",
             HumanRow = T(typeof(Hoplite), typeof(Peltast), typeof(Sheep), typeof(Satyr), typeof(Agamemnon), typeof(Hoplite)),

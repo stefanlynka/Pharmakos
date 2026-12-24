@@ -54,15 +54,90 @@ public class PrometheusMinor : DraftRitual
 }
 
 // R10, Hecate's Supper: food left at the crossroads, an offering thrown away.
-public class HecateMinor : DraftRitual
+// Built.
+public class HecateMinor : Ritual, IHubrisContent
 {
-    public HecateMinor() : base("Hecate\nMinor", "Discard your hand, then draw that many cards", bone: 1, scroll: 1) { }
+    public HecateMinor()
+    {
+        Name = "Hecate\nMinor";
+        Description = "Discard your hand, then draw that many cards";
+        Costs = new Dictionary<OfferingType, int>()
+        {
+            { OfferingType.Blood, 0 },
+            { OfferingType.Bone, 1 },
+            { OfferingType.Crop, 0 },
+            { OfferingType.Scroll, 1 },
+        };
+    }
+
+    public override List<ITarget> GetTargets() => new List<ITarget> { Owner };
+
+    public override void ExecuteEffect(ITarget target)
+    {
+        // The hand as it is now: cards drawn by discard triggers on the way (Sibyl of Cumae) stay.
+        int count = Owner.Hand.Count;
+        if (count == 0) return;
+        Owner.DiscardHand();
+        Owner.GameState.ActionHandler.AddAction(new DrawCardAction(Owner, Owner, count));
+    }
 }
 
-// R11, Dark of the Moon.
-public class HecateMajor : DraftRitual
+// R11, Dark of the Moon. Built (24 Dec 2026: a Doomed, where the draft gave 1 Bone).
+public class HecateMajor : Ritual, IHubrisContent
 {
-    public HecateMajor() : base("Hecate\nMajor", "When you discard a card, gain 1 Bone (3 times a turn)", bone: 3, scroll: 3) { }
+    public const string Text = "When you discard a card, summon a Doomed (3 times a turn)";
+
+    public HecateMajor()
+    {
+        Name = "Hecate\nMajor";
+        Description = Text;
+        Costs = new Dictionary<OfferingType, int>()
+        {
+            { OfferingType.Blood, 0 },
+            { OfferingType.Bone, 3 },
+            { OfferingType.Crop, 0 },
+            { OfferingType.Scroll, 3 },
+        };
+    }
+
+    public override List<ITarget> GetTargets() => new List<ITarget> { Owner };
+
+    public override void ExecuteEffect(ITarget target)
+    {
+        if (target is not Player player) return;
+        Owner.AddPlayerEffect(new HecateMajorEffectDef(Owner, player));
+    }
+}
+
+public class HecateMajorEffectDef : StaticPlayerEffect
+{
+    PerTurnCap cap;
+
+    public HecateMajorEffectDef(Player owner, Player target)
+    {
+        Owner = owner;
+        TargetPlayer = target;
+    }
+
+    public override void Apply() => TargetPlayer.GameState.CardDiscarded += OnDiscard;
+
+    public override void Unapply() => TargetPlayer.GameState.CardDiscarded -= OnDiscard;
+
+    void OnDiscard(Player player, Card card)
+    {
+        if (player != TargetPlayer || !cap.TryUse(TargetPlayer.GameState)) return;
+        Doomed.Summon(TargetPlayer, this);
+    }
+
+    public override PlayerEffect DeepCopy(Player newOwner)
+    {
+        HecateMajorEffectDef copy = (HecateMajorEffectDef)MemberwiseClone();
+        copy.Owner = newOwner.GameState.GetTargetByID<Player>(Owner.GetID());
+        copy.TargetPlayer = newOwner.GameState.GetTargetByID<Player>(TargetPlayer.GetID());
+        return copy;
+    }
+
+    protected override string GetDescription() => HecateMajor.Text;
 }
 
 // R12, Loose the Hounds.

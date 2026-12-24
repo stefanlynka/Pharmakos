@@ -21,6 +21,7 @@ public static class GodRewards
         { "Aphrodite", new Func<Trinket>[] { () => new ErosBlessing(), () => new AphroditesGirdleBlessing(), () => new TheGoldenAppleBlessing() } },
         { "Hermes", new Func<Trinket>[] { () => new CaduceusBlessing(), () => new TheStolenCattleBlessing(), () => new HeraldOfTheGodsBlessing() } },
         { "Hades", new Func<Trinket>[] { () => new CharonsObolBlessing(), () => new AsphodelBlessing(), () => new LordOfTheDeadBlessing() } },
+        { "Hecate", new Func<Trinket>[] { () => new TorchbearerBlessing(), () => new KeysOfHadesBlessing() } },
         { "Hestia", new Func<Trinket>[] { () => new TheHearthBlessing(), () => new FirstPortionBlessing(), () => new HearthWarmthBlessing() } },
     };
 

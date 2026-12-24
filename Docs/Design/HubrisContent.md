@@ -354,7 +354,7 @@ old one where the myth fits, as Hermes and the Muse already share Scroll.
 | R8 | ~~Demeter Major rework: The Granary~~ | | **Cut** (as R7); Gold banking is now a base rule (W12) and Hera's Vow banks offerings | |
 | R9 | **Prometheus Minor: Stolen Fire** *(new god)* | Bl1 Sc1 | Lose 2 life. Add a First Flame to your hand *(0 Gold: deal 3 damage, restore 3 life)* | Blood, Scroll and reach. **Rival: Zeus.** Feeding Prometheus brings Zeus down, the oldest story of hubris there is |
 | R10 | **Hecate Minor: Hecate's Supper** *(new god)* | Bo1 Sc1 | Discard your hand, then draw that many cards | The discard engine. Suppers for Hecate were food left at crossroads: an offering thrown away |
-| R11 | **Hecate Major: Dark of the Moon** *(new god)* | Bo3 Sc3 | Lasting: when you discard a card, gain 1 Bone (3 times a turn) | Discard as fuel |
+| R11 | **Hecate Major: Dark of the Moon** *(new god)* | Bo3 Sc3 | Lasting: when you discard a card, summon a Doomed (3 times a turn) *(24 Dec, Stefan; was 1 Bone)* | Discard as fuel: Crop, Bone and a death |
 | R12 | **Artemis Minor: The Hind at Aulis** *(reworked in §17; was Loose the Hounds)* | Bl1 Bo1 Cr1 | Sacrifice a follower, then summon a 1/1 Hound (Beast, Sprint) in its place | A repeatable sacrifice: Bone, death and sacrifice payoffs, and a body back |
 | R13 | **Artemis Major: Mistress of Beasts** *(Potnia Theron)* | Bl2 Bo2 Cr3 | Lasting: when one of your Beasts kills an enemy follower, summon a 1/1 Hound (Beast, Sprint) | **A chain inside one turn:** each Hound can attack at once, and its kill makes the next Hound. Crop, Bone and face-hit Blood together. The brake is the enemy row and yours |
 
@@ -389,7 +389,7 @@ tokens wherever possible.
 | A14 | **Poseidon** | Blood, Bone, Scroll | Add a free Drown to your hand | Removal that makes Scroll and Bone |
 | A15 | **the Old Ones** | all four | Summon a random 1-Gold Monster | Random bodies (Rat, Siren, Lamia, Keres...). The surprise is the point |
 | A16 | **Artemis** | Blood, Bone, Crop | Summon a 1/1 Hound (Beast, Sprint) | Feeds Mistress of Beasts |
-| A17 | **Hecate** | Bone, Scroll | Draw a card, then discard a card | Two discard triggers a life |
+| A17 | **Hecate** | Bone, Scroll | Draw 2 cards *(24 Dec, Stefan: discarding is free, and a forced discard would need new targeting and confuse the player)* | Cards to throw away |
 
 Where they live (Stefan, 18 Dec; replaces the 17 Dec answer that tied them to your altars):
 - **In the general card pool,** as good fuel for any deck.
@@ -910,3 +910,23 @@ own paintings. **Compiled, not yet played.** Commons, except the Acolyte. Homes 
 
 The test chamber's "Life as a cost" setup has them all.
 
+### 17.12 Built: the discard set and Hecate (24 Dec)
+
+Hubris runs only, with their own art. **Compiled, not yet played.** Reward homes and the rival are Claude's picks:
+
+| Piece | Where |
+|---|---|
+| C23 Sibyl of Cumae | Delphi |
+| C32 Penelope | Seaside Cliffs *(Ithaca's shore)* |
+| A17 Acolyte of Hecate | Every fight, rare |
+| R10 Hecate Minor, R11 Hecate Major | Temples |
+| K1 Waters of Lethe, K2 Hecate's Torch, K3 Crossroads Offering | Trinket rewards and shops, once each |
+| B45 Torchbearer, B46 Keys of Hades | Hecate's blessings: feed a Hecate ritual to a Hecatomb, then beat the god who comes |
+
+- **Rival: Hades** (Hecate lit Persephone's way out of his house). Only matters when `ZeusAnswersEveryHecatomb` is off.
+- **Keys of Hades** still counts as a discard for every other trigger. With a full row it's an ordinary discard and the
+  turn's use is kept. It has no cost limit, so a 6 Gold follower is free: watch it.
+- **Hecate Minor** counts the hand before discarding, so cards the Sibyl draws on the way are extra.
+- **Still to do:** Hecate has no altar style or ritual theme, so she uses the Default ones.
+
+The test chamber has a "Discarding" setup, and the Rituals row has the Hecate pair.

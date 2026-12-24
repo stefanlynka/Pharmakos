@@ -455,6 +455,7 @@ public static class HubrisRules
             case "Hephaestus": return "Ares";
             case "Hestia": return "Poseidon";
             case "Muse": return "Hera";
+            case "Hecate": return "Hades"; // she lit Persephone's way out of his house
             case "OldOnes": return "Zeus";
             default: return "Zeus";
         }

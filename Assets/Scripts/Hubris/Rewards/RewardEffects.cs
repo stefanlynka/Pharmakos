@@ -262,6 +262,50 @@ public class HeraldOfTheGodsEffectDef : HubrisRewardEffect
     }
 }
 
+// ===================================================================================== Blessings: Hecate ===
+
+/// <summary>B45 Torchbearer: when you discard a card, draw a card (3 times a turn).</summary>
+public class TorchbearerEffectDef : HubrisRewardEffect
+{
+    PerTurnCap cap;
+
+    public TorchbearerEffectDef(Player owner) : base(owner) { }
+    protected override void Subscribe() => State.CardDiscarded += OnDiscard;
+    protected override void Unsubscribe() => State.CardDiscarded -= OnDiscard;
+
+    void OnDiscard(Player player, Card card)
+    {
+        if (player == Owner && cap.TryUse(State))
+            Queue(new DrawCardAction(Owner, Owner, 1), true);
+    }
+}
+
+/// <summary>
+/// B46 Keys of Hades: the first follower you discard each turn is summoned instead. It still counts as a discard for
+/// everything else that watches them. With a full row it's an ordinary discard and the turn's use is kept.
+/// </summary>
+public class KeysOfHadesEffectDef : HubrisRewardEffect
+{
+    int usedTurn = -1;
+
+    public KeysOfHadesEffectDef(Player owner) : base(owner) { }
+    protected override void Subscribe() => State.CardDiscarded += OnDiscard;
+    protected override void Unsubscribe() => State.CardDiscarded -= OnDiscard;
+
+    void OnDiscard(Player player, Card card)
+    {
+        if (player != Owner || usedTurn == State.TurnIndex || !(card is Follower follower))
+            return;
+        if (Owner.BattleRow.Followers.Count >= Player.MaxFollowerCount)
+            return;
+        usedTurn = State.TurnIndex;
+        Owner.Graveyard.Remove(card);
+        // Run now, not queued: another discard trigger could fill the row first. DiscardCardAction sees the card has left
+        // the graveyard and skips its own animation, so the card goes straight from the hand to the row.
+        new SummonFollowerAction(follower) { SourceEffect = this }.Execute(State.IsSimulated);
+    }
+}
+
 // ====================================================================================== Blessings: Hades ===
 
 /// <summary>B24 Charon's Obol: the first time each turn one of your followers dies on your turn, gain 1 Gold.</summary>

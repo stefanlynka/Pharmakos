@@ -642,6 +642,7 @@ public class TriggeredEffectPlayHistory : PlayHistoryItem
                 case EffectTrigger.OnAnyFollowerEnter: return "A Follower Entered";
                 case EffectTrigger.OnAnySpellCast: return "Spell Cast";
                 case EffectTrigger.OnOwnerLosesLife: return "Life Lost";
+                case EffectTrigger.OnOwnerDiscards: return "Card Discarded";
                 default: return "Triggered";
             }
         }

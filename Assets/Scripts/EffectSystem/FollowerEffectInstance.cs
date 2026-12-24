@@ -135,6 +135,9 @@ public class TriggeredFollowerEffectInstance: FollowerEffectInstance
             case EffectTrigger.OnOwnerLosesLife:
                 AffectedFollower.Owner.GameState.PlayerHealthChanged += OnPlayerHealthChanged;
                 break;
+            case EffectTrigger.OnOwnerDiscards:
+                AffectedFollower.Owner.GameState.CardDiscarded += OnCardDiscarded;
+                break;
         }
     }
 
@@ -182,6 +185,9 @@ public class TriggeredFollowerEffectInstance: FollowerEffectInstance
             case EffectTrigger.OnOwnerLosesLife:
                 AffectedFollower.Owner.GameState.PlayerHealthChanged -= OnPlayerHealthChanged;
                 break;
+            case EffectTrigger.OnOwnerDiscards:
+                AffectedFollower.Owner.GameState.CardDiscarded -= OnCardDiscarded;
+                break;
         }
     }
 
@@ -206,6 +212,11 @@ public class TriggeredFollowerEffectInstance: FollowerEffectInstance
     private void OnPlayerHealthChanged(Player player, ITarget source, int change)
     {
         if (change < 0 && player == AffectedFollower.Owner && player.IsMyTurn) TriggerFromEvent(player);
+    }
+
+    private void OnCardDiscarded(Player player, Card card)
+    {
+        if (player == AffectedFollower.Owner) TriggerFromEvent(card);
     }
 
     private void TriggerFromEvent(ITarget target)

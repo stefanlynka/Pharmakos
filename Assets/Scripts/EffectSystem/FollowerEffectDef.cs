@@ -28,6 +28,7 @@ public enum EffectTrigger
     OnAnyFollowerEnter,
     OnAnySpellCast,
     OnOwnerLosesLife, // Your life goes down on your turn, by any means
+    OnOwnerDiscards, // A card leaves your hand for the discard
 }
 
 public enum StaticEffect

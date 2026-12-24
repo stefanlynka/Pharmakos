@@ -24,6 +24,80 @@ public abstract class BuiltTrinket<T> : Trinket<T>, IHubrisContent where T : Sta
     }
 }
 
+// ---- The discard trinkets (K1-K3) ----
+
+/// <summary>A discard trinket's effect: <see cref="OnDiscard"/> for each card its owner discards, 3 times a turn.</summary>
+public abstract class DiscardTrinketEffect : HubrisRewardEffect
+{
+    PerTurnCap cap;
+
+    protected DiscardTrinketEffect(Player owner) : base(owner) { }
+    protected override void Subscribe() => State.CardDiscarded += OnCardDiscarded;
+    protected override void Unsubscribe() => State.CardDiscarded -= OnCardDiscarded;
+
+    void OnCardDiscarded(Player player, Card card)
+    {
+        if (player == Owner && cap.TryUse(State))
+            OnDiscard();
+    }
+
+    protected abstract void OnDiscard();
+}
+
+// K1. The river that washes memory away.
+public class WatersOfLetheTrinket : BuiltTrinket<WatersOfLetheTrinketEffectDef>
+{
+    public const string Text = "When you discard a card, gain 1 Scroll (3 times a turn)";
+
+    public WatersOfLetheTrinket() : base("Waters of Lethe", Text, DraftIcons.Lethe) { RepeatTrinket = false; }
+}
+
+public class WatersOfLetheTrinketEffectDef : DiscardTrinketEffect
+{
+    public WatersOfLetheTrinketEffectDef(Player owner) : base(owner) { }
+    protected override void OnDiscard() => Gain(OfferingType.Scroll, 1);
+    protected override string GetDescription() => WatersOfLetheTrinket.Text;
+}
+
+// K2.
+public class HecatesTorchTrinket : BuiltTrinket<HecatesTorchTrinketEffectDef>
+{
+    public const string Text = "When you discard a card, deal 1 damage to a random enemy (3 times a turn)";
+
+    public HecatesTorchTrinket() : base("Hecate's Torch", Text, DraftIcons.Torch) { RepeatTrinket = false; }
+}
+
+public class HecatesTorchTrinketEffectDef : DiscardTrinketEffect
+{
+    public HecatesTorchTrinketEffectDef(Player owner) : base(owner) { }
+    protected override void OnDiscard() => Queue(new DealDamageAction(Owner, RandomEnemy(), 1));
+    protected override string GetDescription() => HecatesTorchTrinket.Text;
+}
+
+// K3. Food left at the crossroads.
+public class CrossroadsOfferingTrinket : BuiltTrinket<CrossroadsOfferingTrinketEffectDef>
+{
+    public const string Text = "For each card you discard this turn, gain 1 Gold next turn (up to 3)";
+
+    public CrossroadsOfferingTrinket() : base("Crossroads Offering", Text, DraftIcons.Crossroads) { RepeatTrinket = false; }
+}
+
+public class CrossroadsOfferingTrinketEffectDef : DiscardTrinketEffect
+{
+    public CrossroadsOfferingTrinketEffectDef(Player owner) : base(owner) { }
+
+    protected override void OnDiscard()
+    {
+        CreateOfferingAction gold = new CreateOfferingAction(Owner, OfferingType.Gold, 1, Owner.ITargetID, Owner.ITargetID)
+        {
+            SourceEffect = this
+        };
+        Owner.StartOfTurnActions.Add(new DelayedGameAction(gold));
+    }
+
+    protected override string GetDescription() => CrossroadsOfferingTrinket.Text;
+}
+
 // K10. The oil flask left at graves. Peltast Trumpet's Bone twin; capped because a Doomed never fills the row, so
 // with a cheap ritual and a Crop refund it would otherwise loop forever.
 public class LekythosTrinket : BuiltTrinket<LekythosTrinketEffectDef>

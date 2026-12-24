@@ -2139,6 +2139,7 @@ public class ProgressionHandler
         {
         }
 
+        HubrisPools.AdjustRituals(ritualRewards);
         return ritualRewards;
     }
 

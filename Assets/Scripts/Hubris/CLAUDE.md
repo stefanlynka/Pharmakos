@@ -96,7 +96,7 @@ These are the only places outside this folder that know about it:
   that shows them alone. Mark any new Hubris class the same way.
 - **Drafts never reach a run:** card, ritual and trinket pools are explicit lists, and no draft is in one. To build a
   draft, give it real behaviour and drop the Draft base, **keeping the class name** (saves store content by class
-  name). Draft rituals take their god from the class name like any ritual; Artemis, Prometheus and Hecate have no
+  name). Draft rituals take their god from the class name like any ritual; Artemis, Prometheus and Hecate (built) have no
   `AltarStyle` yet, so their altars use Default. Draft class names (`HestiaMajor`, `HeraMinor`, `Echo`, `Hound`...)
   are taken: don't add another class with the same name.
 - **Thunderbolts are tokens:** made by Brontes, never in a deck blueprint, so `RefreshDeck` drops them after use.
@@ -139,7 +139,9 @@ These are the only places outside this folder that know about it:
   `IHubrisContent` but not `IDraftContent`) and `Content/BuiltTrinkets.cs` has `BuiltTrinket<T>`. Turning a draft into
   a built card keeps its class name (saves). Built so far: Doomed, Atropos, Polyandrion, Triptolemus, Thamyris,
   Thanatos, Lekythos, Pan Minor, the life-cost set (Blood Oath, Machaira, Nekyia, Ichor,
-  Blood Debt, Strix, Korybant, Cadmus, Hygieia), and the Acolytes of Zeus, Aphrodite, Hades, Hermes, Hestia and Hera
+  Blood Debt, Strix, Korybant, Cadmus, Hygieia), the discard set (Sibyl, Penelope, Waters of Lethe, Hecate's Torch,
+  Crossroads Offering, Hecate's two rituals and two blessings), and the Acolytes of Zeus, Aphrodite, Hades, Hermes,
+  Hestia, Hera and Hecate
   (`BuiltAcolyte`: one
   `MakeTrigger` registered for both On Enter and On Death).
 - **"One more" offerings:** the four places that make offerings add `OneMore.Extra(player, type)` (`OfferingBonus.cs`).
@@ -150,13 +152,16 @@ These are the only places outside this folder that know about it:
 - **Paying life:** use `LifeCost.Pay(owner, n)`; its source is the player, because a follower as the source of a loss
   counts as dealing that damage (On Damage, On Draw Blood, Life Siphon). "When you lose life on your turn" is
   `EffectTrigger.OnOwnerLosesLife`. A lethal payment takes a heartstring and fires no life-change event.
+- **Discard triggers:** `GameState.CardDiscarded` for effects, `EffectTrigger.OnOwnerDiscards` for followers. A trigger
+  that takes the card itself (Keys of Hades) removes it from the graveyard and runs its action at once;
+  `DiscardCardAction` then skips the fly-to-discard animation.
 - **"3 times a turn":** a `PerTurnCap` struct field (on the card or the effect) keyed on `GameState.TurnIndex`, which
   `Player.DoEndOfTurnActions` increments and the GameState copy constructors copy. Being a struct field, it rides
   along with `MemberwiseClone` into the AI's copies.
 - **Doomed** dies through an On Enter `KillFollowerAction`, so "when a follower enters" effects see it before it dies.
   `Doomed.Summon(owner, sourceEffect)` puts one at the end of the row (it fails quietly when the row is full).
 - **`HubrisPools`** changes what a run offers, only while `HubrisRules.Enabled` (release builds draw exactly as before,
-  RNG calls included): cuts, homes for built cards, the general pool (built Acolytes), extra trinkets, and rarity
+  RNG calls included): cuts, homes for built cards, the general pool (built Acolytes), extra trinkets, temple rituals, and rarity
   (`IRareCard`, weighted by `HubrisSettings.RareCardWeight`). Add a card there when it's built; never add a draft.
   `CanOffer` decides whether a built card counts as "Yours" in the Library.
 - **`CustomRandom.NextDouble` is broken** (a 31-bit value over `long.MaxValue`, so always about 0). Use `Next` with

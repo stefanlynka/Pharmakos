@@ -114,6 +114,7 @@ public static class TestChamberControls
         ("DionysusMinor", "AthenaMajor"),
         ("HestiaMinor", "HephaestusMajor"),
         ("MuseMinor", "HeraMajor"),
+        ("HecateMinor", "HecateMajor"),
     };
 
     static void StepRituals(Controller controller, int step)

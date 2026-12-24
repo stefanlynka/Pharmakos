@@ -347,15 +347,15 @@ public class FennelStalkBlessing : DraftBlessing
         "When you gain life on your turn, deal 1 damage to a random enemy", DraftIcons.Prometheus) { }
 }
 
-public class TorchbearerBlessing : DraftBlessing
+public class TorchbearerBlessing : HubrisTrinket<TorchbearerEffectDef>
 {
-    public TorchbearerBlessing() : base("B45", "Hecate", "Torchbearer",
+    public TorchbearerBlessing() : base(DraftTrinketKind.Blessing, "B45", "Hecate", "Torchbearer",
         "When you discard a card, draw a card (3 times a turn)", DraftIcons.Hecate) { }
 }
 
-public class KeysOfHadesBlessing : DraftBlessing
+public class KeysOfHadesBlessing : HubrisTrinket<KeysOfHadesEffectDef>
 {
-    public KeysOfHadesBlessing() : base("B46", "Hecate", "Keys of Hades",
+    public KeysOfHadesBlessing() : base(DraftTrinketKind.Blessing, "B46", "Hecate", "Keys of Hades",
         "The first Follower you discard each turn is summoned instead", DraftIcons.Hecate) { }
 }
 
@@ -467,24 +467,6 @@ public abstract class DraftNewTrinket : DraftTrinket
 {
     protected DraftNewTrinket(string id, string name, string text, string icon)
         : base(DraftTrinketKind.Trinket, id, null, name, text, icon) { }
-}
-
-public class WatersOfLetheTrinket : DraftNewTrinket
-{
-    public WatersOfLetheTrinket() : base("K1", "Waters of Lethe", "When you discard a card, gain 1 Scroll (3 times a turn)",
-        DraftIcons.Lethe) { }
-}
-
-public class HecatesTorchTrinket : DraftNewTrinket
-{
-    public HecatesTorchTrinket() : base("K2", "Hecate's Torch",
-        "When you discard a card, deal 1 damage to a random enemy (3 times a turn)", DraftIcons.Torch) { }
-}
-
-public class CrossroadsOfferingTrinket : DraftNewTrinket
-{
-    public CrossroadsOfferingTrinket() : base("K3", "Crossroads Offering",
-        "For each card you discard this turn, gain 1 Gold next turn (up to 3)", DraftIcons.Crossroads) { }
 }
 
 // A vessel with many cups.

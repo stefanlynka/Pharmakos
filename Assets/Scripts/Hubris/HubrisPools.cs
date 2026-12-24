@@ -10,6 +10,7 @@ public interface IRareCard { }
 /// - Cuts: cards that make nothing extra and trigger nothing leave the player's rewards and the shop (enemies keep them).
 /// - Homes: built Hubris cards join one fight's rewards (and so the shop).
 /// - General: built Acolytes join every fight's rewards and the shop.
+/// - Rituals: built Hubris rituals join the temples' offers.
 /// - Rarity: IRareCard cards weigh HubrisSettings.RareCardWeight against 1 for the rest.
 /// Add a card here once it's built (a draft has no effect and must never reach a run).
 /// </summary>
@@ -24,11 +25,11 @@ public static class HubrisPools
     static readonly Dictionary<ProgressionHandler.DeckName, Func<Card>[]> Homes =
         new Dictionary<ProgressionHandler.DeckName, Func<Card>[]>
     {
-        [ProgressionHandler.DeckName.Delphi] = new Func<Card>[] { () => new Atropos(), () => new Thamyris() },
+        [ProgressionHandler.DeckName.Delphi] = new Func<Card>[] { () => new Atropos(), () => new Thamyris(), () => new SibylOfCumae() },
         [ProgressionHandler.DeckName.Cyclops] = new Func<Card>[] { () => new Machaira() },
         [ProgressionHandler.DeckName.Labyrinth] = new Func<Card>[] { () => new Cadmus(), () => new BloodDebt() },
         [ProgressionHandler.DeckName.Hunt] = new Func<Card>[] { () => new Hygieia() },
-        [ProgressionHandler.DeckName.SeasideCliffs] = new Func<Card>[] { () => new Nekyia() },
+        [ProgressionHandler.DeckName.SeasideCliffs] = new Func<Card>[] { () => new Nekyia(), () => new Penelope() },
         [ProgressionHandler.DeckName.Caves] = new Func<Card>[] { () => new Strix() },
         [ProgressionHandler.DeckName.Trials] = new Func<Card>[] { () => new Ichor(), () => new BloodOath() },
         [ProgressionHandler.DeckName.Troy] = new Func<Card>[] { () => new Polyandrion() },
@@ -40,9 +41,16 @@ public static class HubrisPools
     {
         () => new AcolyteOfZeus(), () => new AcolyteOfAphrodite(), () => new AcolyteOfHades(),
         () => new AcolyteOfHermes(), () => new AcolyteOfHestia(), () => new AcolyteOfHera(),
+        () => new AcolyteOfHecate(),
     };
 
-    static readonly Func<Trinket>[] Trinkets = { () => new LekythosTrinket() };
+    static readonly Func<Trinket>[] Trinkets =
+    {
+        () => new LekythosTrinket(), () => new WatersOfLetheTrinket(), () => new HecatesTorchTrinket(),
+        () => new CrossroadsOfferingTrinket(),
+    };
+
+    static readonly Func<Ritual>[] Rituals = { () => new HecateMinor(), () => new HecateMajor() };
 
     public static bool Active => HubrisRules.Enabled;
 
@@ -85,6 +93,13 @@ public static class HubrisPools
             Trinket trinket = make();
             if (!pool.Exists(t => t != null && t.GetType() == trinket.GetType())) pool.Add(trinket);
         }
+    }
+
+    /// <summary>The rituals a temple can offer.</summary>
+    public static void AdjustRituals(List<Ritual> pool)
+    {
+        if (!Active) return;
+        foreach (Func<Ritual> make in Rituals) pool.Add(make());
     }
 
     /// <summary>

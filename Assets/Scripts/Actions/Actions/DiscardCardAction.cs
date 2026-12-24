@@ -11,6 +11,7 @@ public class DiscardCardAction : GameAction
     public ITarget Source;
     public ITarget Target;
     public Card cardToDiscard;
+    bool wentElsewhere; // a discard trigger took the card (Keys of Hades summons it), so it doesn't fly to the discard
 
     public DiscardCardAction(ITarget source, ITarget target, Card cardToDiscard)
     {
@@ -36,6 +37,7 @@ public class DiscardCardAction : GameAction
         if (player != null )
         {
             player.DiscardCard(cardToDiscard);
+            wentElsewhere = !player.Graveyard.Contains(cardToDiscard);
         }
 
         base.Execute(simulated);
@@ -44,6 +46,7 @@ public class DiscardCardAction : GameAction
     public override List<AnimationAction> GetAnimationActions()
     {
         List<AnimationAction> animationActions = new List<AnimationAction>();
+        if (wentElsewhere) return animationActions;
 
         if (IsStringsOfFateRemoval(cardToDiscard))
         {
