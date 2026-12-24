@@ -58,6 +58,13 @@ public static class SpellCues
             { nameof(FinalRites), Painted("CastRites", "Ink", PaintMotion.Ash, PaintedCastLanding.Card) },
             { nameof(LastingGift), Painted("CastHarvest", "Growth", PaintMotion.Fan) },
 
+            // Life as a cost (Hubris): borrowed sounds, the Blood stroke for what is paid
+            { nameof(BloodOath), Painted("CastPact", "Blood", PaintMotion.Ash, PaintedCastLanding.Card) },
+            { nameof(Machaira), Painted("CastBlade", "Blood", PaintMotion.Slash, impact: "ImpactBlood") },
+            { nameof(Nekyia), Painted("CastHaunt", "Blood", PaintMotion.Spiral, PaintedCastLanding.Row) },
+            { nameof(Ichor), Painted("CastBless", "Gold", PaintMotion.Embers) },
+            { nameof(BloodDebt), Painted("CastDraught", "Blood", PaintMotion.Spiral, PaintedCastLanding.Card) },
+
             // The Price Of... sacrifices: a heartbeat under every one, a different coda each
             { nameof(PriceOfProfit), Price("CastPriceProfit") },
             { nameof(PriceOfKnowledge), Price("CastPriceKnowledge") },

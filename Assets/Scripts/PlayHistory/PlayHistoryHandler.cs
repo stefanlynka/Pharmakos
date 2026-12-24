@@ -641,6 +641,7 @@ public class TriggeredEffectPlayHistory : PlayHistoryItem
                 case EffectTrigger.OnAnyFollowerDeath: return "A Follower Died";
                 case EffectTrigger.OnAnyFollowerEnter: return "A Follower Entered";
                 case EffectTrigger.OnAnySpellCast: return "Spell Cast";
+                case EffectTrigger.OnOwnerLosesLife: return "Life Lost";
                 default: return "Triggered";
             }
         }
@@ -663,6 +664,7 @@ public class TriggeredEffectPlayHistory : PlayHistoryItem
                 case EffectTrigger.OnAttacked: return "shield";
                 case EffectTrigger.OnDamage:
                 case EffectTrigger.OnDamaged: return "fangs";
+                case EffectTrigger.OnOwnerLosesLife:
                 case EffectTrigger.OnDrawBlood: return "blood";
                 case EffectTrigger.OnKill: return "sickle";
                 case EffectTrigger.OnTargeted: return "target";

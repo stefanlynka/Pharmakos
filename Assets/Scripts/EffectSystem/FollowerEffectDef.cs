@@ -27,6 +27,7 @@ public enum EffectTrigger
     OnAnyFollowerDeath,
     OnAnyFollowerEnter,
     OnAnySpellCast,
+    OnOwnerLosesLife, // Your life goes down on your turn, by any means
 }
 
 public enum StaticEffect

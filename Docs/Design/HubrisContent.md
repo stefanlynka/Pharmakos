@@ -891,3 +891,22 @@ Calls made while building (Stefan was away; each is easy to change):
 - **Doomed dies with the ordinary death animation.** The pitch's own short death moment is still to do.
 - **The cut cards still count as "Yours" in the Library**, because release runs still offer them.
 
+### 17.11 Built: life as a cost (24 Dec)
+
+Stefan asked for the whole set except Prometheus, who waits for his event (still a draft). Hubris runs only, with their
+own paintings. **Compiled, not yet played.** Commons, except the Acolyte. Homes (Claude's picks, easy to change in
+`HubrisPools`; Cadmus's was already set in §17.8):
+
+| Fight | Cards |
+|---|---|
+| Cyclops | C2 Machaira |
+| Labyrinth | C37 Cadmus, C29 Blood Debt *(Athens's blood tribute to Minos)* |
+| Hunt | C8 Hygieia *(beside Asclepius)* |
+| Seaside Cliffs | C3 Nekyia *(the Odyssey's coast)* |
+| Caves | C5 Strix |
+| Trials | C1 Blood Oath, C4 Ichor |
+| Bacchanalia | C6 Korybant |
+| Every fight, rare | A2 Acolyte of Hera |
+
+The test chamber's "Life as a cost" setup has them all.
+

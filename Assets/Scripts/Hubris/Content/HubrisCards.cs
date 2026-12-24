@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 // New cards from the Hubris design pass (Docs/Design/HubrisContent.md §9), and the tokens and companions the drafts
 // name. Drafts: text and borrowed paintings only, no effect yet (see DraftContent.cs).
 
@@ -67,58 +69,173 @@ public class Thanatos : BuiltFollower, IOneMoreOffering
     }
 }
 
-// ---- Health as a cost (C1-C8, C29) ----
+// ---- Health as a cost (C1-C8, C29): built, except Prometheus (he waits for his event) ----
 
-public class BloodOath : DraftSpell
+/// <summary>
+/// Paying life. The source is always the player, never the card: a follower that is the source of a loss would count as
+/// dealing that damage (On Damage, On Draw Blood, Life Siphon). A lethal payment takes a heartstring, like any lethal loss.
+/// </summary>
+public static class LifeCost
 {
+    public static void Pay(Player owner, int life) =>
+        owner.GameState.ActionHandler.AddAction(new ChangePlayerHealthAction(owner, owner, -life));
+
+    public static void Heal(Player owner, int life) =>
+        owner.GameState.ActionHandler.AddAction(new ChangePlayerHealthAction(owner, owner, life));
+}
+
+public class BloodOath : BuiltSpell
+{
+    const int life = 2;
+
     public BloodOath() : base("Blood Oath", 0, "Lose 2 life. Draw a card", "StygianPact") { }
+
+    public override void Play(ITarget target)
+    {
+        base.Play(target);
+        LifeCost.Pay(Owner, life);
+        Owner.GameState.ActionHandler.AddAction(new DrawCardAction(Owner, Owner, 1));
+    }
 }
 
 // The sacrificial knife.
-public class Machaira : DraftSpell
+public class Machaira : BuiltSpell
 {
-    public Machaira() : base("Machaira", 0, "Lose 2 life. Deal 3 damage to a Follower", "Vengeance") { }
+    const int life = 2;
+    const int damage = 3;
+
+    public Machaira() : base("Machaira", 0, "Lose 2 life. Deal 3 damage to a Follower", "Vengeance")
+    {
+        HasTargets = true;
+    }
+
+    public override List<ITarget> GetTargets() => new List<ITarget>(ITarget.GetAllFollowers(Owner));
+
+    public override void Play(ITarget target)
+    {
+        base.Play(target);
+        LifeCost.Pay(Owner, life);
+        Owner.GameState.ActionHandler.AddAction(new DealDamageAction(Owner, target, damage));
+    }
 }
 
 // Odysseus's blood-filled trench, where the shades came to drink.
-public class Nekyia : DraftSpell
+public class Nekyia : BuiltSpell
 {
+    const int life = 3;
+    const int shades = 2;
+
     public Nekyia() : base("Nekyia", 1, "Lose 3 life. Summon two Shades", "Haunt", () => new Shade()) { }
+
+    public override void Play(ITarget target)
+    {
+        base.Play(target);
+        LifeCost.Pay(Owner, life);
+        for (int i = 0; i < shades; i++)
+        {
+            Shade shade = new Shade();
+            shade.Init(Owner);
+            Owner.GameState.ActionHandler.AddAction(new SummonFollowerAction(shade));
+        }
+    }
 }
 
-public class Ichor : DraftSpell
+public class Ichor : BuiltSpell
 {
-    public Ichor() : base("Ichor", 1, "Lose 4 life. Give a Follower +3/+3", "LastingGift") { }
+    const int life = 4;
+    const int stats = 3;
+
+    public Ichor() : base("Ichor", 1, "Lose 4 life. Give a Follower +3/+3", "LastingGift")
+    {
+        HasTargets = true;
+    }
+
+    public override List<ITarget> GetTargets() => new List<ITarget>(ITarget.GetAllFollowers(Owner));
+
+    public override void Play(ITarget target)
+    {
+        base.Play(target);
+        LifeCost.Pay(Owner, life);
+        Owner.GameState.ActionHandler.AddAction(new ChangeStatsAction(target, stats, stats));
+    }
 }
 
-public class Strix : DraftFollower
+public class Strix : BuiltFollower
 {
     public Strix() : base("Strix", 1, FollowerType.Monster, 2, 2,
-        "Start of your turn: Lose 1 life and this gains +1/+1", "Siren", IconType.Sundial) { }
+        "Start of your turn: Lose 1 life and this gains +1/+1", "Siren", IconType.Sundial)
+    {
+        inherentValue = 2;
+    }
+
+    public override void DoStartOfMyTurnEffects()
+    {
+        base.DoStartOfMyTurnEffects();
+        if (!Alive) return;
+        LifeCost.Pay(Owner, 1);
+        Owner.GameState.ActionHandler.AddAction(new ChangeStatsAction(this, 1, 1));
+    }
 }
 
-public class Korybant : DraftFollower
+public class Korybant : BuiltFollower
 {
     public Korybant() : base("Korybant", 2, FollowerType.Mortal, 2, 3,
-        "Whenever you lose life on your turn, this gains +1 Attack", "Sarpedon", IconType.Blood) { }
+        "Whenever you lose life on your turn, this gains +1 Attack", "Sarpedon", IconType.Blood)
+    {
+        inherentValue = 1;
+    }
+
+    public override void SetupInnateEffects()
+    {
+        base.SetupInnateEffects();
+        CustomEffectDef onLoss = new CustomEffectDef(EffectTarget.Self);
+        onLoss.ApplyInstanceAction = (def, follower, offset) =>
+        {
+            ChangeStatsInstance gain = new ChangeStatsInstance(def, follower, offset, 0, EffectTrigger.OnOwnerLosesLife);
+            gain.Init(1, 0);
+            def.EffectInstances.Add(gain);
+        };
+        InnateEffects.Add(onLoss);
+    }
 }
 
-// The eagle eats, the liver regrows. Only from his event, never the shop.
+// The eagle eats, the liver regrows. Only from his event, never the shop. Still a draft.
 public class Prometheus : DraftFollower
 {
     public Prometheus() : base("Prometheus", 3, FollowerType.Divine, 2, 6,
         "Start of your turn: Lose 3 life\nEnd of your turn: Gain 3 life", "Chiron", IconType.Sundial) { }
 }
 
-public class Hygieia : DraftFollower
+public class Hygieia : BuiltFollower
 {
+    const int life = 2;
+
     public Hygieia() : base("Hygieia", 2, FollowerType.Divine, 1, 4,
-        "Start of your turn: Gain 2 life", "Asclepius", IconType.Sundial) { }
+        "Start of your turn: Gain 2 life", "Asclepius", IconType.Sundial)
+    {
+        inherentValue = 2;
+    }
+
+    public override void DoStartOfMyTurnEffects()
+    {
+        base.DoStartOfMyTurnEffects();
+        if (Alive) LifeCost.Heal(Owner, life);
+    }
 }
 
-public class BloodDebt : DraftSpell
+public class BloodDebt : BuiltSpell
 {
+    const int life = 3;
+    const int repaid = 6;
+
     public BloodDebt() : base("Blood Debt", 1, "Lose 3 life. At the start of your next turn, gain 6 life", "PriceOfRenewal") { }
+
+    public override void Play(ITarget target)
+    {
+        base.Play(target);
+        LifeCost.Pay(Owner, life);
+        Owner.StartOfTurnActions.Add(new DelayedGameAction(new ChangePlayerHealthAction(Owner, Owner, repaid)));
+    }
 }
 
 // ---- Pop-off pieces for Crop, Scroll and Bone (C14-C17; C13 Aeacus's Prayer was cut) ----
@@ -344,12 +461,43 @@ public class AtroposInstance : TriggeredFollowerEffectInstance
     }
 }
 
-// He sowed the dragon's teeth.
-public class Cadmus : DraftFollower
+// He sowed the dragon's teeth. Built.
+public class Cadmus : BuiltFollower
 {
+    /// <summary>Its "3 times a turn"; on the card so state copies keep it.</summary>
+    public PerTurnCap Cap;
+
     public Cadmus() : base("Cadmus", 2, FollowerType.Mortal, 1, 4,
         "When you lose life on your turn, summon a 1/1 Peltast (3 times a turn)", "Menelaus", IconType.Star, null,
-        () => new Peltast()) { }
+        () => new Peltast())
+    {
+        inherentValue = 2;
+    }
+
+    public override void SetupInnateEffects()
+    {
+        base.SetupInnateEffects();
+        CustomEffectDef onLoss = new CustomEffectDef(EffectTarget.Self);
+        onLoss.ApplyInstanceAction = (def, follower, offset) =>
+            def.EffectInstances.Add(new CadmusInstance(def, follower, offset, 0, EffectTrigger.OnOwnerLosesLife));
+        InnateEffects.Add(onLoss);
+    }
+}
+
+public class CadmusInstance : SummonPeltastInstance
+{
+    public CadmusInstance(FollowerEffect def, Follower affectedFollower, int offsetFromOwner = 0, int effectNum = 0,
+        EffectTrigger effectTrigger = EffectTrigger.None) : base(def, affectedFollower, offsetFromOwner, effectNum, effectTrigger)
+    {
+        SummonPositionOffset = 1;
+    }
+
+    public override void Trigger(ITarget target = null, int amount = 0)
+    {
+        if (!(AffectedFollower is Cadmus cadmus) || !cadmus.Alive) return;
+        if (!cadmus.Cap.TryUse(cadmus.Owner.GameState)) return;
+        base.Trigger(target, amount);
+    }
 }
 
 // Doom itself, a son of Night.

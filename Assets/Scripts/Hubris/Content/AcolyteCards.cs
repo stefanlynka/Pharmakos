@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 // The Acolytes (Docs/Design/HubrisContent.md §8, A1-A18): one per god, Mortal, 1 Gold, 1/1, and an effect that fires
 // both when it enters and when it dies. All rare (IRareCard). Built: Zeus, Aphrodite, Hades, Hermes, Hestia (the starter
-// gods, first Hubris slice). The rest are drafts: text and borrowed paintings only, no effect yet (see DraftContent.cs).
+// gods, first Hubris slice) and Hera (with the life-cost cards). The rest are drafts: text and borrowed paintings only, no effect yet (see DraftContent.cs).
 
 /// <summary>
 /// A built Acolyte: 1 Gold, 1/1 Mortal; <see cref="MakeTrigger"/> builds its effect once for On Enter and once for On
@@ -42,10 +42,27 @@ public class AcolyteOfZeus : BuiltAcolyte
     }
 }
 
-public class AcolyteOfHera : DraftFollower, IRareCard
+public class AcolyteOfHera : BuiltAcolyte
 {
-    public AcolyteOfHera() : base("Acolyte of Hera", 1, FollowerType.Mortal, 1, 1,
-        "On Enter and On Death: Lose 2 life, then gain 2 life", "Medea", IconType.Horn) { }
+    public AcolyteOfHera() : base("Acolyte of Hera", "Lose 2 life, then gain 2 life", "Medea") { }
+
+    protected override TriggeredFollowerEffectInstance MakeTrigger(FollowerEffect def, Follower follower, int offset, EffectTrigger trigger)
+        => new LoseThenGainLifeInstance(def, follower, offset, 0, trigger);
+}
+
+/// <summary>Acolyte of Hera: two separate life changes, so two lots of Blood and two triggers for anything that watches life.</summary>
+public class LoseThenGainLifeInstance : TriggeredFollowerEffectInstance
+{
+    const int life = 2;
+
+    public LoseThenGainLifeInstance(FollowerEffect def, Follower affectedFollower, int offsetFromOwner = 0, int effectNum = 0,
+        EffectTrigger effectTrigger = EffectTrigger.None) : base(def, affectedFollower, offsetFromOwner, effectNum, effectTrigger) { }
+
+    public override void Trigger(ITarget target = null, int amount = 0)
+    {
+        LifeCost.Pay(AffectedFollower.Owner, life);
+        LifeCost.Heal(AffectedFollower.Owner, life);
+    }
 }
 
 public class AcolyteOfAphrodite : BuiltAcolyte

@@ -119,6 +119,15 @@ public static class CueTestSetups
         },
         new Setup
         {
+            Name = "Life as a cost",
+            Hint = "The Hubris life-cost cards. Every time you lose life on your turn, Korybant gains 1 Attack and Cadmus summons a Peltast (3 times a turn). End turn: Strix takes 1 life and grows, Hygieia heals 2, Blood Debt repays 6.",
+            HumanRow = T(typeof(Korybant), typeof(Cadmus)),
+            HumanHand = T(typeof(BloodOath), typeof(Machaira), typeof(Ichor), typeof(BloodDebt), typeof(Nekyia),
+                typeof(AcolyteOfHera), typeof(Strix), typeof(Hygieia)),
+            AiRow = T(typeof(Hoplite), typeof(Hoplite)),
+        },
+        new Setup
+        {
             Name = "The Price Of...",
             Hint = "All seven sacrifices (heartbeat, then each one's own coda). Tunic of Nessus burns a random enemy and Medea's Potion copies the sacrifice to your hand.",
             HumanRow = T(typeof(Hoplite), typeof(Peltast), typeof(Sheep), typeof(Satyr), typeof(Agamemnon), typeof(Hoplite)),

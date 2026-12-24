@@ -25,15 +25,21 @@ public static class HubrisPools
         new Dictionary<ProgressionHandler.DeckName, Func<Card>[]>
     {
         [ProgressionHandler.DeckName.Delphi] = new Func<Card>[] { () => new Atropos(), () => new Thamyris() },
+        [ProgressionHandler.DeckName.Cyclops] = new Func<Card>[] { () => new Machaira() },
+        [ProgressionHandler.DeckName.Labyrinth] = new Func<Card>[] { () => new Cadmus(), () => new BloodDebt() },
+        [ProgressionHandler.DeckName.Hunt] = new Func<Card>[] { () => new Hygieia() },
+        [ProgressionHandler.DeckName.SeasideCliffs] = new Func<Card>[] { () => new Nekyia() },
+        [ProgressionHandler.DeckName.Caves] = new Func<Card>[] { () => new Strix() },
+        [ProgressionHandler.DeckName.Trials] = new Func<Card>[] { () => new Ichor(), () => new BloodOath() },
         [ProgressionHandler.DeckName.Troy] = new Func<Card>[] { () => new Polyandrion() },
-        [ProgressionHandler.DeckName.Bacchanalia] = new Func<Card>[] { () => new Triptolemus() },
+        [ProgressionHandler.DeckName.Bacchanalia] = new Func<Card>[] { () => new Triptolemus(), () => new Korybant() },
         [ProgressionHandler.DeckName.Throne] = new Func<Card>[] { () => new Thanatos() },
     };
 
     static readonly Func<Card>[] General =
     {
         () => new AcolyteOfZeus(), () => new AcolyteOfAphrodite(), () => new AcolyteOfHades(),
-        () => new AcolyteOfHermes(), () => new AcolyteOfHestia(),
+        () => new AcolyteOfHermes(), () => new AcolyteOfHestia(), () => new AcolyteOfHera(),
     };
 
     static readonly Func<Trinket>[] Trinkets = { () => new LekythosTrinket() };

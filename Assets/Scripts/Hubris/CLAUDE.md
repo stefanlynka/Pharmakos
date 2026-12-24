@@ -138,13 +138,18 @@ These are the only places outside this folder that know about it:
 - **Built vs draft.** `DraftContent.cs` also has `BuiltFollower` / `BuiltSpell` (real behaviour, borrowed painting,
   `IHubrisContent` but not `IDraftContent`) and `Content/BuiltTrinkets.cs` has `BuiltTrinket<T>`. Turning a draft into
   a built card keeps its class name (saves). Built so far: Doomed, Atropos, Polyandrion, Triptolemus, Thamyris,
-  Thanatos, Lekythos, Pan Minor, and the Acolytes of Zeus, Aphrodite, Hades, Hermes and Hestia (`BuiltAcolyte`: one
+  Thanatos, Lekythos, Pan Minor, the life-cost set (Blood Oath, Machaira, Nekyia, Ichor,
+  Blood Debt, Strix, Korybant, Cadmus, Hygieia), and the Acolytes of Zeus, Aphrodite, Hades, Hermes, Hestia and Hera
+  (`BuiltAcolyte`: one
   `MakeTrigger` registered for both On Enter and On Death).
 - **"One more" offerings:** the four places that make offerings add `OneMore.Extra(player, type)` (`OfferingBonus.cs`).
   It sums `Player.OfferingBonus[type]` (a counter player effects raise in Apply and lower in Unapply; not deep-copied,
   because copies reapply effects), player effects that implement `IOneMoreOffering`, and followers in the row that do
   (the multipliers, read live so a stolen one helps its new owner). Offerings go to the player whose turn it is, so
   only that player's bonuses count.
+- **Paying life:** use `LifeCost.Pay(owner, n)`; its source is the player, because a follower as the source of a loss
+  counts as dealing that damage (On Damage, On Draw Blood, Life Siphon). "When you lose life on your turn" is
+  `EffectTrigger.OnOwnerLosesLife`. A lethal payment takes a heartstring and fires no life-change event.
 - **"3 times a turn":** a `PerTurnCap` struct field (on the card or the effect) keyed on `GameState.TurnIndex`, which
   `Player.DoEndOfTurnActions` increments and the GameState copy constructors copy. Being a struct field, it rides
   along with `MemberwiseClone` into the AI's copies.
