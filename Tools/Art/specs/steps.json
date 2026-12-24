@@ -1,0 +1,94 @@
+{
+ "run": "steps",
+ "about": "Low step-count ladder on Q8 (2026-12-18): where does plain Flux-dev stop holding the composition?",
+ "seeds": [
+  101,
+  202
+ ],
+ "jobs": [
+  {
+   "name": "Ghost-q8s4",
+   "kind": "card",
+   "subject": "a thin hooded ghost in grey robes reaching out a pale hand, it has no face, dark background, dark scene",
+   "tags": "ghost, hooded, dark",
+   "unet": "flux1-dev-Q8_0.gguf",
+   "steps": 4
+  },
+  {
+   "name": "Cupbearer-q8s4",
+   "kind": "card",
+   "subject": "a pale young cupbearer in dark robes holding up a golden cup that glows in the darkness, dark background, dark scene",
+   "tags": "cupbearer, golden cup, dark",
+   "unet": "flux1-dev-Q8_0.gguf",
+   "steps": 4
+  },
+  {
+   "name": "Ghost-q8s6",
+   "kind": "card",
+   "subject": "a thin hooded ghost in grey robes reaching out a pale hand, it has no face, dark background, dark scene",
+   "tags": "ghost, hooded, dark",
+   "unet": "flux1-dev-Q8_0.gguf",
+   "steps": 6
+  },
+  {
+   "name": "Cupbearer-q8s6",
+   "kind": "card",
+   "subject": "a pale young cupbearer in dark robes holding up a golden cup that glows in the darkness, dark background, dark scene",
+   "tags": "cupbearer, golden cup, dark",
+   "unet": "flux1-dev-Q8_0.gguf",
+   "steps": 6
+  },
+  {
+   "name": "Ghost-q8s8",
+   "kind": "card",
+   "subject": "a thin hooded ghost in grey robes reaching out a pale hand, it has no face, dark background, dark scene",
+   "tags": "ghost, hooded, dark",
+   "unet": "flux1-dev-Q8_0.gguf",
+   "steps": 8
+  },
+  {
+   "name": "Cupbearer-q8s8",
+   "kind": "card",
+   "subject": "a pale young cupbearer in dark robes holding up a golden cup that glows in the darkness, dark background, dark scene",
+   "tags": "cupbearer, golden cup, dark",
+   "unet": "flux1-dev-Q8_0.gguf",
+   "steps": 8
+  },
+  {
+   "name": "Ghost-q8s6c",
+   "kind": "card",
+   "subject": "a thin hooded ghost in grey robes reaching out a pale hand, it has no face, dark background, dark scene",
+   "tags": "ghost, hooded, dark",
+   "unet": "flux1-dev-Q8_0.gguf",
+   "steps": 6,
+   "cache": 0.2
+  },
+  {
+   "name": "Cupbearer-q8s6c",
+   "kind": "card",
+   "subject": "a pale young cupbearer in dark robes holding up a golden cup that glows in the darkness, dark background, dark scene",
+   "tags": "cupbearer, golden cup, dark",
+   "unet": "flux1-dev-Q8_0.gguf",
+   "steps": 6,
+   "cache": 0.2
+  },
+  {
+   "name": "Ghost-q8s8c",
+   "kind": "card",
+   "subject": "a thin hooded ghost in grey robes reaching out a pale hand, it has no face, dark background, dark scene",
+   "tags": "ghost, hooded, dark",
+   "unet": "flux1-dev-Q8_0.gguf",
+   "steps": 8,
+   "cache": 0.2
+  },
+  {
+   "name": "Cupbearer-q8s8c",
+   "kind": "card",
+   "subject": "a pale young cupbearer in dark robes holding up a golden cup that glows in the darkness, dark background, dark scene",
+   "tags": "cupbearer, golden cup, dark",
+   "unet": "flux1-dev-Q8_0.gguf",
+   "steps": 8,
+   "cache": 0.2
+  }
+ ]
+}

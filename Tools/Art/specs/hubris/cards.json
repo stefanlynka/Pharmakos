@@ -1,0 +1,462 @@
+{
+ "group": "Hubris cards",
+ "about": "Draft cards (Hubris/Content/HubrisCards.cs).",
+ "defaults": {
+  "kind": "card",
+  "install": "Cards",
+  "aspect": "2/3",
+  "impasto": 0.5,
+  "guidance": 1.8
+ },
+ "items": [
+  {
+   "name": "Eosphorus",
+   "title": "Eosphorus",
+   "text": "Divine · 1/3\nYour start-of-turn effects happen one more time",
+   "current": "Assets/Resources/Images/Cards/Helios.png",
+   "subject": "a young winged god carrying a blazing torch, rising over the edge of the world at dawn, a single bright morning star above him, a pale sky of gold and rose",
+   "tags": "morning star, dawn, torch"
+  },
+  {
+   "name": "Hesperus",
+   "title": "Hesperus",
+   "text": "Divine · 1/3\nYour end-of-turn effects happen one more time",
+   "current": "Assets/Resources/Images/Cards/Endymion.png",
+   "subject": "a young god holding a small lantern, walking into the dusk, a single bright evening star above him, a sky of deep violet and orange fading into night",
+   "tags": "evening star, dusk, lantern"
+  },
+  {
+   "name": "Eileithyia",
+   "title": "Eileithyia",
+   "text": "Divine · 1/3\nYour On Enter effects happen one more time",
+   "current": "Assets/Resources/Images/Cards/Atalanta.png",
+   "subject": "a gentle goddess of childbirth in deep red robes, holding a burning torch in one hand and raising the other in blessing, warm firelight on her face, dark background, dark scene",
+   "tags": "goddess, torch, red robes"
+  },
+  {
+   "name": "Persephone",
+   "title": "Persephone",
+   "text": "Divine · 1/3\nYour On Death effects happen one more time",
+   "current": "Assets/Resources/Images/Cards/Phantasma.png",
+   "subject": "the young queen of the underworld, pale and solemn, crowned with dark flowers, holding a split pomegranate with glistening red seeds, dark background, dark scene",
+   "tags": "underworld queen, pomegranate",
+   "rounds": [
+    {
+     "subject": "the young queen of the underworld, pale and solemn, crowned with dark flowers, wearing a high-necked black gown with long sleeves that covers her completely, holding a split pomegranate with glistening red seeds, dark background, dark scene",
+     "note": "auto: round 1 drifted to bare skin, so she now wears a high-necked gown"
+    }
+   ]
+  },
+  {
+   "name": "Triptolemus",
+   "title": "Triptolemus",
+   "text": "Mortal · 1/3\nFollowers that enter a row on your turn make one more Crop",
+   "current": "Assets/Resources/Images/Cards/Chariot.png",
+   "subject": "a young man in a winged chariot drawn by serpents, scattering golden grain from a basket over the fields below, a bright golden sky",
+   "tags": "chariot, grain, serpents",
+   "rounds": [
+    {
+     "subject": "a young greek man in a plain tunic scattering golden grain from a basket over a wide golden field, a bright golden sky",
+     "count": 12,
+     "note": "Simpler: no chariot or serpents (Stefan: too complex for Flux)"
+    }
+   ]
+  },
+  {
+   "name": "Thamyris",
+   "title": "Thamyris",
+   "text": "Mortal · 1/3\nYour spells make one more Scroll",
+   "current": "Assets/Resources/Images/Cards/Patroclus.png",
+   "subject": "a proud bard with a cloth tied over his eyes, playing a lyre, scrolls scattered at his feet, candlelight, dark background, dark scene",
+   "tags": "bard, lyre, blindfold, scrolls",
+   "rounds": [
+    {
+     "subject": "a proud bard with a cloth tied over his eyes, playing a small ancient greek lyre with two curved horns and a tortoise-shell body, scrolls scattered at his feet, candlelight, dark background, dark scene",
+     "note": "auto: round 1 drew lutes and guitars; spelled out the lyre"
+    },
+    {
+     "subject": "a proud blind bard with a cloth tied over his eyes, plucking the strings of a small ancient greek harp: a U-shaped wooden frame with two curved arms joined by a crossbar, the strings stretched up and down between them, scrolls scattered at his feet, candlelight, dark background, dark scene",
+     "note": "auto: round 2 still drew lutes; the harp is described by its shape, without the word lyre"
+    }
+   ]
+  },
+  {
+   "name": "Thanatos",
+   "title": "Thanatos",
+   "text": "Divine · 1/3\nFollowers that die on your turn make one more Bone",
+   "current": "Assets/Resources/Images/Cards/Keres.png",
+   "subject": "the god of death, a solemn pale youth with great black wings, holding an extinguished torch pointed at the ground, dark background, dark scene",
+   "tags": "death, black wings, torch"
+  },
+  {
+   "name": "BloodOath",
+   "title": "Blood Oath",
+   "text": "Spell\nLose 2 life. Draw a card",
+   "current": "Assets/Resources/Images/Cards/StygianPact.png",
+   "subject": "two hands clasped over a bronze bowl, blood running from a cut across both palms into the bowl, dark background, dark scene",
+   "tags": "blood oath, hands, bowl"
+  },
+  {
+   "name": "Machaira",
+   "title": "Machaira",
+   "text": "Spell\nLose 2 life. Deal 3 damage to a Follower",
+   "current": "Assets/Resources/Images/Cards/Vengeance.png",
+   "subject": "a curved bronze sacrificial knife lying on a stone altar, its blade wet with blood, a single candle, dark background, dark scene",
+   "tags": "sacrificial knife, altar, blood",
+   "rounds": [
+    {
+     "subject": "close-up of a curved bronze sacrificial knife lying alone on a stone altar, its blade wet with blood, a single candle, nobody in the scene, dark background, dark scene",
+     "note": "auto: round 1 added crowds of priests"
+    }
+   ]
+  },
+  {
+   "name": "Nekyia",
+   "title": "Nekyia",
+   "text": "Spell\nLose 3 life. Summon two Shades",
+   "current": "Assets/Resources/Images/Cards/Haunt.png",
+   "subject": "a hooded figure pouring blood from a bowl into a pit in the earth, pale shades of the dead rising from the pit around him, dark background, dark scene",
+   "tags": "necromancy, shades, pit"
+  },
+  {
+   "name": "Ichor",
+   "title": "Ichor",
+   "text": "Spell\nLose 4 life. Give a Follower +3/+3",
+   "current": "Assets/Resources/Images/Cards/LastingGift.png",
+   "subject": "a wounded hand bleeding shining golden ichor, drops of glowing gold falling into the darkness, dark background, dark scene",
+   "tags": "golden blood, ichor"
+  },
+  {
+   "name": "Strix",
+   "title": "Strix",
+   "text": "Monster · 2/2\nStart of your turn: Lose 1 life and this gains +1/+1",
+   "current": "Assets/Resources/Images/Cards/Siren.png",
+   "subject": "a monstrous owl with a cruel woman's face, ragged feathers, talons dripping with blood, glowing eyes, perched in the night, dark background, dark scene",
+   "tags": "strix, owl monster"
+  },
+  {
+   "name": "Korybant",
+   "title": "Korybant",
+   "text": "Mortal · 2/3\nWhenever you lose life on your turn, this gains +1 Attack",
+   "current": "Assets/Resources/Images/Cards/Sarpedon.jpg",
+   "subject": "a frenzied armed dancer in a crested helmet, beating his spear against his shield, blood on his arms, wild motion, firelight, dark background, dark scene",
+   "tags": "frenzied dancer, shield, spear"
+  },
+  {
+   "name": "Prometheus",
+   "title": "Prometheus",
+   "text": "Divine · 2/6\nStart of your turn: Lose 3 life\nEnd of your turn: Gain 3 life",
+   "current": "Assets/Resources/Images/Cards/Chiron.png",
+   "subject": "the titan prometheus chained to a cliff on a mountain, an eagle tearing at his side, a stolen flame burning in his raised hand, a stormy sky",
+   "tags": "titan, chains, eagle, fire"
+  },
+  {
+   "name": "Hygieia",
+   "title": "Hygieia",
+   "text": "Divine · 1/4\nStart of your turn: Gain 2 life",
+   "current": "Assets/Resources/Images/Cards/Asclepius.png",
+   "subject": "the goddess of health, a calm woman in white robes feeding a serpent from a shallow bowl, soft clean light, a pale background",
+   "tags": "goddess of health, serpent, bowl",
+   "rounds": [
+    {
+     "subject": "the goddess of health, a calm woman in long white robes feeding a large serpent from a shallow bronze bowl, standing in a temple courtyard of marble columns with a garden of cypress trees behind her, warm evening light",
+     "note": "Stefan: the background was pure white, not a real place. Now a temple courtyard with a garden"
+    }
+   ]
+  },
+  {
+   "name": "BloodDebt",
+   "title": "Blood Debt",
+   "text": "Spell\nLose 3 life. At the start of your next turn, gain 6 life",
+   "current": "Assets/Resources/Images/Cards/PriceOfRenewal.png",
+   "subject": "a set of bronze scales, one pan heavy with blood and the other piled with gold coins, dark background, dark scene",
+   "tags": "scales, blood, gold coins"
+  },
+  {
+   "name": "SibyllineLeaves",
+   "title": "Sibylline Leaves",
+   "text": "Spell\nAdd 3 Heralds to your hand",
+   "current": "Assets/Resources/Images/Cards/Scry.png",
+   "subject": "oak leaves written with prophecies, swirling in the wind out of the mouth of a cave, dim golden light, dark background, dark scene",
+   "tags": "prophecy, oak leaves, cave",
+   "rounds": [
+    {
+     "subject": "oak leaves written with prophecies swirling in a deep blue wind out of the mouth of a dark cave, cold blue light glowing between the leaves, dark background, dark scene",
+     "note": "Stefan: very spell heavy, so more blue (Scroll)"
+    }
+   ]
+  },
+  {
+   "name": "Echo",
+   "title": "Echo",
+   "text": "Spell\nAdd a copy of the last spell you cast this turn (not an Echo) to your hand. It costs 0 Gold",
+   "current": "Assets/Resources/Images/Cards/Reflection.png",
+   "subject": "the nymph echo, a pale fading woman whose body dissolves into the rock of a cave wall, her mouth open in a call, dark background, dark scene",
+   "tags": "nymph, fading, cave",
+   "rounds": [
+    {
+     "subject": "the nymph echo, a pale fading young woman wrapped in a grey hooded cloak, her body dissolving into the rock of a cave wall, her mouth open in a call, dark background, dark scene",
+     "note": "auto: round 1 drifted to nudity, so she is now cloaked"
+    },
+    {
+     "subject": "the weeping stone face of a young woman emerging from a cave wall, only her face and one pale hand come out of the rock, her mouth open in a call, the rest of her is rough grey stone, dark background, dark scene",
+     "note": "auto: round 2 still showed bare torsos under the cloak, so only her face and hand emerge from the rock"
+    }
+   ]
+  },
+  {
+   "name": "ApollosPlague",
+   "title": "Apollo's Plague",
+   "text": "Spell\nDeal 1 damage to all Followers. Repeat while any Follower died",
+   "current": "Assets/Resources/Images/Cards/CreateFilth.jpg",
+   "subject": "a rain of glowing arrows falling from the night sky on a sleeping city, a sickly golden light, bodies in the streets, dark scene",
+   "tags": "plague, arrows, city"
+  },
+  {
+   "name": "PyreOfPatroclus",
+   "title": "Pyre of Patroclus",
+   "text": "Spell\nSacrifice all your Followers with 2 or less Attack. Draw a card for each",
+   "current": "Assets/Resources/Images/Cards/FirstFlame.png",
+   "subject": "a towering funeral pyre blazing in the night, warriors' shields and spears thrown into the flames, sparks rising into a dark sky",
+   "tags": "funeral pyre, fire"
+  },
+  {
+   "name": "SibylOfCumae",
+   "title": "Sibyl of Cumae",
+   "text": "Mortal · 1/4\nWhen you discard a card, draw a card (3 times a turn)",
+   "current": "Assets/Resources/Images/Cards/OracleOfDelphi.png",
+   "subject": "an ancient withered prophetess in a dark cave, holding a dim oil lamp, writing on oak leaves, dark background, dark scene",
+   "tags": "prophetess, cave, lamp"
+  },
+  {
+   "name": "Penelope",
+   "title": "Penelope",
+   "text": "Mortal · 1/4\nWhen you discard a card, summon a 1/1 Peltast (3 times a turn)",
+   "current": "Assets/Resources/Images/Cards/Reverie.jpg",
+   "subject": "a patient queen at a loom at night, unpicking the threads of a shroud by candlelight, dark background, dark scene",
+   "tags": "queen, loom, weaving"
+  },
+  {
+   "name": "AgedWine",
+   "title": "Aged Wine",
+   "text": "Spell\nGain 1 Gold\nRipens: +1 Gold",
+   "current": "Assets/Resources/Images/Cards/MacabreFestivities.png",
+   "subject": "a dusty clay amphora of dark red wine with a cup beside it brimming over, candlelight, dark background, dark scene",
+   "tags": "amphora, wine"
+  },
+  {
+   "name": "Pomegranate",
+   "title": "Pomegranate",
+   "text": "Spell\nSummon a Doomed\nRipens: one more Doomed",
+   "current": "Assets/Resources/Images/Cards/Restoration.png",
+   "subject": "a split pomegranate, its glistening red seeds spilling out like drops of blood, dark background, dark scene",
+   "tags": "pomegranate, seeds"
+  },
+  {
+   "name": "SealedProphecy",
+   "title": "Sealed Prophecy",
+   "text": "Spell\nDraw a card\nRipens: +1 card",
+   "current": "Assets/Resources/Images/Cards/PropheticDraught.png",
+   "subject": "a scroll tied with cord and sealed with red wax stamped with an eye, a thin line of light escaping from inside it, dark background, dark scene",
+   "tags": "sealed scroll, prophecy"
+  },
+  {
+   "name": "Pithos",
+   "title": "Pithos",
+   "text": "Object · 0/4\nImmobile\nEnd of your turn: Store your unspent offerings, evenly, up to 8\nOn Death: Whoever's turn it is gains them",
+   "current": "Assets/Resources/Images/Cards/TrojanHorse.jpg",
+   "subject": "a huge clay storage jar sealed with a lid and painted with a black band of figures, grain and bones heaped around its foot, dark background, dark scene",
+   "tags": "storage jar, pithos"
+  },
+  {
+   "name": "Hound",
+   "title": "Hound",
+   "text": "Beast · 1/1\nSprint",
+   "current": "Assets/Resources/Images/Cards/Boar.jpg",
+   "subject": "a lean black hunting hound running at full speed, teeth bared, a dark forest, dark scene",
+   "tags": "hound, hunting dog",
+   "rounds": [
+    {
+     "subject": "a single lean black hunting hound running alone at full speed, teeth bared, no people, a dark forest, dark scene",
+     "note": "auto: round 1 kept adding hunters"
+    },
+    {
+     "subject": "close-up of a lean black greyhound running at full speed through a dark forest, teeth bared, ears back, only the dog, dark scene",
+     "note": "auto: round 2 still added hunters; no hunting words, only the dog"
+    },
+    {
+     "subject": "a black hound leaping toward the viewer with its teeth bared, ears back, lit from the side, plain dark background, dark scene",
+     "note": "Stefan: still had hunters. No forest now, only the dog on a dark background"
+    }
+   ]
+  },
+  {
+   "name": "Phobos",
+   "title": "Phobos",
+   "text": "Divine · 2/1\nSprint\nOn Death: Your opponent loses 2 life",
+   "current": "Assets/Resources/Images/Cards/Fury.png",
+   "subject": "the young god of fear with wild hair and a lion's skin helmet, his eyes wide and blazing, screaming as he charges, red light, dark background, dark scene",
+   "tags": "god of fear, screaming"
+  },
+  {
+   "name": "Deimos",
+   "title": "Deimos",
+   "text": "Divine · 2/1\nSprint\nOn Death: Your opponent loses 2 life",
+   "current": "Assets/Resources/Images/Cards/Erinyes.jpg",
+   "subject": "the young god of dread, gaunt, with hollow shadowed eyes and a dark cloak, a grim terrible stare, cold blue light, dark background, dark scene",
+   "tags": "god of dread, cloak"
+  },
+  {
+   "name": "Talos",
+   "title": "Talos",
+   "text": "Object · 2/6\nTaunt\nWhen you cast a spell on Talos, it gains +2 Attack",
+   "current": "Assets/Resources/Images/Cards/Cyclops.jpg",
+   "subject": "a giant man of bronze striding along a rocky shore, his metal body gleaming, a single vein of glowing molten ichor at his ankle, a sunset sea",
+   "tags": "bronze giant, automaton",
+   "rounds": [
+    {
+     "subject": "a giant automaton of riveted bronze plates, a metal man with a blank bronze face, striding along a rocky shore, a single vein of glowing molten ichor at his ankle, a sunset sea",
+     "note": "auto: round 1 looked like ordinary men, not a bronze giant"
+    }
+   ]
+  },
+  {
+   "name": "TheHearth",
+   "title": "The Hearth",
+   "text": "Object · 0/6\nImmobile\nStart of your turn: Gain 1 Crop for each turn this has stayed alive",
+   "current": "Assets/Resources/Images/Cards/Corridor.jpg",
+   "subject": "a round stone hearth with a low steady fire, bread and a cup of wine laid beside it, a warm glow, dark background, dark scene",
+   "tags": "hearth, fire",
+   "rounds": [
+    {
+     "subject": "a round stone hearth with a low steady fire burning on it, bread and a cup of wine laid beside it, an empty dark room, nobody in the scene, a warm glow, dark background, dark scene",
+     "note": "Stefan: shouldn't contain people"
+    }
+   ]
+  },
+  {
+   "name": "ActaeonsStag",
+   "title": "Actaeon's Stag",
+   "text": "Beast · 0/4\nOn Death: Summon three 1/1 Hounds with Sprint",
+   "current": "Assets/Resources/Images/Cards/GoldenHind.jpg",
+   "subject": "a great stag with a man's anguished eyes, cornered and bleeding, hunting hounds leaping at it, a dark forest",
+   "tags": "stag, hounds",
+   "rounds": [
+    {
+     "subject": "a great stag with a man's anguished eyes, cornered and bleeding, hounds leaping at it, no people, a dark forest, dark scene",
+     "note": "auto: round 1 was crowded with hunters"
+    }
+   ]
+  },
+  {
+   "name": "Eros",
+   "title": "Eros",
+   "text": "Divine · 1/1\nArcher",
+   "current": "Assets/Resources/Images/Cards/Icarus.png",
+   "subject": "the young winged god of love, a mischievous boy with small white wings drawing a golden bow, warm rosy light",
+   "tags": "eros, bow, wings"
+  },
+  {
+   "name": "Cetus",
+   "title": "Cetus",
+   "text": "Monster · 3/5",
+   "current": "Assets/Resources/Images/Cards/Charybdis.png",
+   "subject": "a colossal sea monster rising out of a black stormy sea, scales and fins, jaws open wide, waves crashing, dark scene",
+   "tags": "sea monster, cetus"
+  },
+  {
+   "name": "TheBoulder",
+   "title": "The Boulder",
+   "text": "Spell\nPut this on top of your deck\nWhen you discard it, it goes on top of your deck too",
+   "current": "Assets/Resources/Images/Cards/ThrowStone.jpg",
+   "subject": "a huge round boulder on a steep dark hillside, a man straining with his shoulder against it, a dark sky, dark scene",
+   "tags": "boulder, sisyphus"
+  },
+  {
+   "name": "Doomed",
+   "title": "Doomed",
+   "text": "Mortal · 0/0\nDies as it enters",
+   "current": "Assets/Resources/Images/Cards/Ataphoi.png",
+   "subject": "a pale gaunt man in rags kneeling with his head bowed, a cord noose around his neck, dark background, dark scene",
+   "tags": "doomed man, kneeling",
+   "rounds": [
+    {
+     "subject": "a pale gaunt doomed man in ragged white cloth kneeling with his head bowed, bone white skin, a cord noose around his neck, old white bones scattered on the ground around him, dark background, dark scene",
+     "note": "Stefan: more white, since this is all about the Bone offering"
+    }
+   ]
+  },
+  {
+   "name": "Adonis",
+   "title": "Adonis",
+   "text": "Mortal · 1/3\nWhen another of your Followers dies on your turn, summon a 1/1 Peltast (3 times a turn)",
+   "current": "Assets/Resources/Images/Cards/Podalirius.png",
+   "subject": "a beautiful young hunter lying in the grass, wounded in the thigh, red anemone flowers springing up where his blood falls, soft light",
+   "tags": "young hunter, anemones",
+   "rounds": [
+    {
+     "subject": "a beautiful bare-headed young hunter in a short greek tunic lying in the grass, wounded in the thigh, red anemone flowers springing up where his blood falls, soft light",
+     "note": "auto: round 1 gave him modern hats and shirts"
+    },
+    {
+     "subject": "a beautiful young hunter with short curly hair, wearing a green ancient greek tunic belted at the waist and leather sandals, lying wounded in the grass, a hunting spear beside him, red anemone flowers springing up where his blood falls, soft light",
+     "note": "Stefan: the clothing was wrong. Now a belted green greek tunic (green for Crop)"
+    }
+   ]
+  },
+  {
+   "name": "Atropos",
+   "title": "Atropos",
+   "text": "Divine · 1/4\nWhen you cast a spell, summon a Doomed (3 times a turn)",
+   "current": "Assets/Resources/Images/Cards/Melpomene.png",
+   "subject": "an old fate in dark robes holding open shears about to cut a single glowing thread, dark background, dark scene",
+   "tags": "fate, shears, thread",
+   "rounds": [
+    {
+     "subject": "an old grey-haired woman, the eldest of the three fates, in dark robes, holding open shears about to cut a single glowing thread, dark background, dark scene",
+     "note": "auto: round 1 drew bearded old men; Atropos is a woman"
+    },
+    {
+     "subject": "an old grey-haired woman in dark robes holding a large pair of black iron shears in both hands, a single glowing golden thread hangs between the open blades, dark background, dark scene",
+     "count": 12,
+     "note": "Brute force: shears held in both hands, the thread between the blades"
+    },
+    {
+     "subject": "close up of the gnarled old hands of a fate in dark robes, holding a large pair of black iron shears open around a single glowing golden thread, dark background, dark scene",
+     "count": 12,
+     "note": "Variant: close up of the hands, shears and thread"
+    }
+   ]
+  },
+  {
+   "name": "Cadmus",
+   "title": "Cadmus",
+   "text": "Mortal · 1/4\nWhen you lose life on your turn, summon a 1/1 Peltast (3 times a turn)",
+   "current": "Assets/Resources/Images/Cards/Menelaus.png",
+   "subject": "a warrior king sowing dragon's teeth into a ploughed field, armed men rising out of the furrows behind him, dusk",
+   "tags": "dragon's teeth, warriors",
+   "rounds": [
+    {
+     "subject": "an ancient greek king in a bronze corinthian helmet with a red horsehair crest, a bronze cuirass and a red cloak, sowing dragon's teeth into a ploughed field, armed greek hoplites rising out of the furrows behind him, dusk",
+     "note": "Stefan: didn't look like greek armour or a king. Now a crested corinthian helmet, bronze cuirass and red cloak"
+    }
+   ]
+  },
+  {
+   "name": "Moros",
+   "title": "Moros",
+   "text": "Divine · 1/4\nWhen your opponent loses life on your turn, summon a Doomed (3 times a turn)",
+   "current": "Assets/Resources/Images/Cards/Charon.png",
+   "subject": "a faceless hooded figure of doom, darker than the darkness around it, a broken chain hanging from its hand, dark background, dark scene",
+   "tags": "doom, hooded figure"
+  },
+  {
+   "name": "Polyandrion",
+   "title": "Polyandrion",
+   "text": "Spell\nSummon 3 Doomed",
+   "current": "Assets/Resources/Images/Cards/RiverStyx.png",
+   "subject": "a mass grave beneath a low mound of earth, many pale hands reaching up out of the soil, dark background, dark scene",
+   "tags": "mass grave, hands"
+  }
+ ]
+}

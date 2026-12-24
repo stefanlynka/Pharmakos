@@ -1,0 +1,118 @@
+{
+ "group": "Capsule concepts",
+ "about": "Brainstorm drafts for the Steam capsule / key art (Hubris update). Landscape, house card style; the logo is composited on afterwards. Not installed anywhere.",
+ "defaults": {
+  "kind": "card",
+  "size": [
+   1216,
+   704
+  ],
+  "impasto": 0.5,
+  "guidance": 1.8,
+  "full": true
+ },
+ "items": [
+  {
+   "name": "FaceAndHand",
+   "title": "Hybrid: the god's face over a hand of cards",
+   "subject": "in the lower foreground a hand holding up a fan of five painted cards with pictures of Greek myths, lit by warm firelight from an altar fire, and looming enormous in the darkness above, the stern bearded face of a king of the gods, his eyes hidden behind a glowing band of crackling white static, lightning in his beard, deep darkness, one warm pool of firelight, black and terracotta colours",
+   "tags": "god face, cards, hand, firelight, lightning",
+   "variants": [
+    {},
+    {
+     "subject": "the colossal stern bearded face of a king of the gods filling the dark sky, his eyes hidden behind a glowing band of crackling white static, looking down at a small hand in the lower corner holding up a fan of painted cards over a burning altar, deep darkness, one warm pool of firelight, black and terracotta colours"
+    }
+   ]
+  },
+  {
+   "name": "GodOverAltar",
+   "title": "A god looming over something small",
+   "subject": "a colossal bearded god of the sky towering up out of black storm clouds, a jagged bolt of white lightning raised in his fist, glaring down at a tiny stone altar far below lit by a single fire, a fan of small painted cards lying on the altar, immense scale, deep darkness, black and terracotta colours, one warm pool of firelight, empty dark sky across the top",
+   "tags": "god, lightning, altar, scale",
+   "variants": [
+    {},
+    {
+     "subject": "seen from behind a tiny cloaked figure standing at a small firelit stone altar holding a hand of cards, a colossal bearded god of the sky rising out of the black storm clouds in front of him, a bolt of white lightning in his raised fist, immense scale, deep darkness, black and terracotta colours, one warm pool of firelight, empty dark sky across the top"
+    }
+   ],
+   "rounds": [
+    {
+     "note": "1004 was the pick: bigger god, smaller figure seen from behind, the bolt as the one bright point, room for the title",
+     "subject": "seen from behind, a tiny hooded figure at the bottom left holding up a single painted card beside a small fire on a stone altar, and filling the right side of the sky, an immense bearded god of the sky rising out of black storm clouds from the waist up, far taller than the mountains, his raised fist gripping a blazing white bolt of lightning, glaring down at the tiny figure, empty dark storm sky in the upper left, the lightning is the brightest thing in the painting, deep darkness, black and terracotta colours, warm firelight on the small figure",
+     "variants": [
+      {},
+      {
+       "subject": "seen from behind, a tiny hooded figure at the bottom right holding up a single painted card beside a small fire on a stone altar, and filling the left side of the sky, an immense bearded god of the sky rising out of black storm clouds from the waist up, far taller than the mountains, his raised fist gripping a blazing white bolt of lightning, glaring down at the tiny figure, empty dark storm sky in the upper right, the lightning is the brightest thing in the painting, deep darkness, black and terracotta colours, warm firelight on the small figure"
+      },
+      {
+       "subject": "a vast dark plain at night, a tiny hooded figure seen from behind standing at a small burning altar in the lower middle, holding up a single painted card, and towering over the whole horizon, an immense bearded god of the sky rising out of black storm clouds from the waist up, far taller than the mountains, his raised fist gripping a blazing white bolt of lightning, glaring down at the tiny figure, the god is a hundred times the size of the figure, the lightning is the brightest thing in the painting, deep darkness, black and terracotta colours, warm firelight on the small figure"
+      },
+      {
+       "subject": "seen from behind and below, a tiny hooded figure on a rocky ledge at the bottom holding up a single painted card beside a small altar fire, and leaning down out of the black storm clouds above, the enormous bearded face and shoulders of a god of the sky, his eyes glowing, a bolt of white lightning in his fist, his face lit from below by the fire, the lightning is the brightest thing in the painting, deep darkness, black and terracotta colours, warm firelight on the small figure"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "OfferingHand",
+   "title": "A hand of cards offered to the gods",
+   "subject": "close up of a hand raising a fan of five painted cards with pictures of Greek myths towards a fire burning on a stone altar, embers rising, the huge shadowy face of a bearded god forming in the smoke above, a dark ancient sanctuary, deep darkness, one warm pool of firelight, black and terracotta colours",
+   "tags": "hand, cards, fire, altar",
+   "variants": [
+    {},
+    {
+     "subject": "a hand laying a painted card with a picture of a Greek hero onto a firelit stone altar beside burning offerings, other painted cards fanned beside it, the faint enormous face of a god watching from the darkness above, deep darkness, one warm pool of firelight, black and terracotta colours"
+    }
+   ]
+  },
+  {
+   "name": "GodFace",
+   "title": "One face (faces read fastest)",
+   "subject": "the face of a stern bearded king of the gods emerging from darkness on the right, lit from below by warm firelight, white lightning crackling through his hair and beard, a crown of storm clouds, half of his face in black shadow, the left half of the painting empty darkness",
+   "tags": "god, face, lightning, firelight",
+   "variants": [
+    {},
+    {
+     "subject": "the face of a stern bearded king of the gods emerging from darkness on the right, his eyes hidden behind a glowing band of crackling white static, lit from below by warm firelight, lightning in his beard, half of his face in black shadow, the left half of the painting empty darkness"
+    }
+   ]
+  },
+  {
+   "name": "HecatombBull",
+   "title": "The hecatomb itself (a hundred oxen)",
+   "subject": "a great white bull garlanded with flowers led up stone steps to a huge burning altar at night, a long line of torches and more bulls behind, the colossal shadowy face of a god watching from the smoke rising off the fire, deep darkness, one warm pool of firelight, black and terracotta colours, empty dark sky across the top",
+   "tags": "sacrificial bull, altar, fire, procession",
+   "variants": [
+    {},
+    {
+     "subject": "close on a great white bull garlanded with red ribbons and flowers standing before a blazing altar fire at night, its horns gilded, smoke rising into the dark where the faint enormous face of a god looks down, deep darkness, one warm pool of firelight, black and terracotta colours"
+    }
+   ]
+  },
+  {
+   "name": "PotteryArmy",
+   "title": "Tiny pottery followers, colossal god",
+   "subject": "small black-figure clay warrior figurines painted in black glaze and terracotta standing in a row on a firelit stone table, a colossal hand of a god reaching down out of the darkness above them crackling with white lightning, deep darkness, one warm pool of firelight, black and terracotta colours",
+   "tags": "clay figurines, pottery, god hand, lightning",
+   "variants": [
+    {},
+    {
+     "subject": "a row of small terracotta and black glaze pottery warriors with shields and spears on a stone altar lit by fire, and above them in the darkness the gigantic bearded face of a god looking down, lightning flickering, deep darkness, one warm pool of firelight"
+    }
+   ]
+  },
+  {
+   "name": "Sanctuary",
+   "title": "The game's own place",
+   "subject": "an ancient stone altar in a dark sanctuary at night lit by two burning bronze braziers, painted cards laid out on the altar top, a towering statue of a bearded god behind it rising up into the black, lightning flickering behind the statue, deep darkness, one warm pool of firelight, black and terracotta pottery on the altar",
+   "tags": "altar, braziers, cards, god statue",
+   "variants": [
+    {},
+    {
+     "subject": "a dark ancient temple at night, a stone altar with a few painted cards on it in a pool of firelight from a brazier, behind it in the darkness a colossal god made of storm cloud and lightning leaning over the altar, deep darkness, black and terracotta colours"
+    }
+   ]
+  }
+ ]
+}

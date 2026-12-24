@@ -1,0 +1,770 @@
+{
+ "group": "Icons",
+ "about": "Trinket, favour, blessing and anathema icons (Images/Icons/Trinkets, 349x349): object on white, framed on the marble disc. In game they borrow one icon per god until the code points at these.",
+ "defaults": {
+  "kind": "icon",
+  "install": "Icons/Trinkets",
+  "aspect": "1/1"
+ },
+ "items": [
+  {
+   "name": "CropFavour",
+   "title": "Crop Favour",
+   "group": "Favours",
+   "text": "Followers that enter a row on your turn make one more Crop",
+   "current": "Assets/Resources/Images/Icons/Offerings/Simple/crop.png",
+   "subject": "a golden sheaf of wheat inside a small green laurel wreath",
+   "tags": "wheat, laurel",
+   "rounds": [
+    {
+     "subject": "a sheaf of fresh bright green wheat stalks and leaves tied with a green ribbon, inside a small green laurel wreath",
+     "note": "Crops are green (Stefan): the core Crop colour"
+    }
+   ]
+  },
+  {
+   "name": "ScrollFavour",
+   "title": "Scroll Favour",
+   "group": "Favours",
+   "text": "Your spells make one more Scroll",
+   "current": "Assets/Resources/Images/Icons/Offerings/Simple/scroll.png",
+   "subject": "a rolled parchment scroll inside a small green laurel wreath",
+   "tags": "scroll, laurel",
+   "rounds": [
+    {
+     "subject": "a rolled scroll of deep blue parchment tied with a blue ribbon, inside a small green laurel wreath",
+     "note": "Scrolls are blue (Stefan): the core Scroll colour"
+    }
+   ]
+  },
+  {
+   "name": "BoneFavour",
+   "title": "Bone Favour",
+   "group": "Favours",
+   "text": "Followers that die on your turn make one more Bone",
+   "current": "Assets/Resources/Images/Icons/Offerings/Simple/bone.png",
+   "subject": "a white bone inside a small green laurel wreath",
+   "tags": "bone, laurel"
+  },
+  {
+   "name": "BloodFavour",
+   "title": "Blood Favour",
+   "group": "Favours",
+   "text": "Each change to a life total on your turn makes one more Blood",
+   "current": "Assets/Resources/Images/Icons/Offerings/Simple/blood.png",
+   "subject": "a single teardrop shaped drop of blood inside a small green laurel wreath",
+   "tags": "blood drop, laurel"
+  },
+  {
+   "name": "KeraunosBlessing",
+   "title": "Keraunos (Zeus)",
+   "group": "Blessings",
+   "text": "When you cast a spell, deal 1 damage to a random enemy",
+   "current": "Assets/Resources/Images/Icons/Trinkets/CyclopsEye.png",
+   "subject": "a jagged golden thunderbolt crackling with white light",
+   "tags": "thunderbolt"
+  },
+  {
+   "name": "AetosDiosBlessing",
+   "title": "Aetos Dios (Zeus)",
+   "group": "Blessings",
+   "text": "Each fight starts with an Eagle of Zeus in your row (2/2 Archer, Sprint). Whenever you use a ritual, it gains +1 Attack",
+   "current": "Assets/Resources/Images/Icons/Trinkets/CyclopsEye.png",
+   "subject": "a golden eagle with its wings spread wide",
+   "tags": "eagle"
+  },
+  {
+   "name": "TheFourWindsBlessing",
+   "title": "The Four Winds (Zeus)",
+   "group": "Blessings",
+   "text": "The first time each turn you've made all four offerings, gain 1 of each",
+   "current": "Assets/Resources/Images/Icons/Trinkets/CyclopsEye.png",
+   "subject": "four dark grey storm clouds with puffing faces blowing blue swirls of wind toward each other",
+   "tags": "clouds, wind"
+  },
+  {
+   "name": "QueenOfHeavenBlessing",
+   "title": "Queen of Heaven (Hera)",
+   "group": "Blessings",
+   "text": "Your Hera ritual starts every fight already cast",
+   "current": "Assets/Resources/Images/Icons/Rituals/HeraMajor.png",
+   "subject": "a golden diadem crown with a single peacock feather",
+   "tags": "crown, peacock feather"
+  },
+  {
+   "name": "TheMilkyWayBlessing",
+   "title": "The Milky Way (Hera)",
+   "group": "Blessings",
+   "text": "When you gain life, you gain it again (the second time doesn't repeat)",
+   "current": "Assets/Resources/Images/Icons/Rituals/HeraMajor.png",
+   "subject": "a shallow bronze dish holding a dark blue night sky, a pale band of milky white stars spilling across it",
+   "tags": "night sky, stars, dish"
+  },
+  {
+   "name": "ArgussEyesBlessing",
+   "title": "Argus's Eyes (Hera)",
+   "group": "Blessings",
+   "text": "Whenever your life changes on your turn, gain 1 Scroll",
+   "current": "Assets/Resources/Images/Icons/Rituals/HeraMajor.png",
+   "subject": "a fan of peacock feathers, each eye on the feathers a real staring eye",
+   "tags": "peacock feathers, eyes"
+  },
+  {
+   "name": "TheOwlsEyesBlessing",
+   "title": "The Owl's Eyes (Athena)",
+   "group": "Blessings",
+   "text": "Spells that cost 0 Gold make one more Scroll",
+   "current": "Assets/Resources/Images/Icons/Trinkets/AthenasQuill.png",
+   "subject": "a small grey owl with huge golden eyes",
+   "tags": "owl"
+  },
+  {
+   "name": "TheOliveBranchBlessing",
+   "title": "The Olive Branch (Athena)",
+   "group": "Blessings",
+   "text": "The first spell you cast each turn: add a copy of it to your hand that costs 0 Gold",
+   "current": "Assets/Resources/Images/Icons/Trinkets/AthenasQuill.png",
+   "subject": "an olive branch with silver green leaves and dark olives",
+   "tags": "olive branch"
+  },
+  {
+   "name": "PallassCounselBlessing",
+   "title": "Pallas's Counsel (Athena)",
+   "group": "Blessings",
+   "text": "Your Athena ritual starts every fight already cast",
+   "current": "Assets/Resources/Images/Icons/Trinkets/AthenasQuill.png",
+   "subject": "a bronze corinthian helmet with a dark blue horsehair crest",
+   "tags": "helmet"
+  },
+  {
+   "name": "PhobosAndDeimosBlessing",
+   "title": "Phobos and Deimos (Ares)",
+   "group": "Blessings",
+   "text": "Each fight starts with Phobos and Deimos, Fear and Terror, in your row (2/1, Sprint, On Death: your opponent loses 2 life)",
+   "current": "Assets/Resources/Images/Icons/Rituals/AresMajor.png",
+   "subject": "two bronze theatre masks side by side, one screaming in fear, one with a grim terrible stare",
+   "tags": "masks, fear",
+   "rounds": [
+    {
+     "subject": "two plain bronze greek war helmets side by side, simple and stern, with dark empty eye slits",
+     "note": "Simpler: no faces or expressions (Stefan: the faces looked like bad default AI)"
+    }
+   ]
+  },
+  {
+   "name": "SpoilsOfWarBlessing",
+   "title": "Spoils of War (Ares)",
+   "group": "Blessings",
+   "text": "The first time each turn one of your Followers kills an enemy Follower, gain 1 Gold",
+   "current": "Assets/Resources/Images/Icons/Rituals/AresMajor.png",
+   "subject": "a heap of gold coins spilling out of an upturned bronze helmet",
+   "tags": "gold coins, helmet"
+  },
+  {
+   "name": "TheWarCryBlessing",
+   "title": "The War-Cry (Ares)",
+   "group": "Blessings",
+   "text": "Your Ares rituals start every fight already cast",
+   "current": "Assets/Resources/Images/Icons/Rituals/AresMajor.png",
+   "subject": "a long bronze war trumpet with a red banner hanging from it",
+   "tags": "war trumpet"
+  },
+  {
+   "name": "ErosBlessing",
+   "title": "Eros (Aphrodite)",
+   "group": "Blessings",
+   "text": "When a Follower runs away with another or switches sides, summon a 1/1 Eros (Archer) in your row",
+   "current": "Assets/Resources/Images/Icons/Trinkets/GoldenFleeceTuft.png",
+   "subject": "a small golden bow and a single arrow with pink feathers",
+   "tags": "bow, arrow"
+  },
+  {
+   "name": "AphroditesGirdleBlessing",
+   "title": "Aphrodite's Girdle (Aphrodite)",
+   "group": "Blessings",
+   "text": "When you damage your opponent, gain 1 life",
+   "current": "Assets/Resources/Images/Icons/Trinkets/GoldenFleeceTuft.png",
+   "subject": "an embroidered golden girdle belt set with red gems, coiled in a loop",
+   "tags": "golden belt"
+  },
+  {
+   "name": "TheGoldenAppleBlessing",
+   "title": "The Golden Apple (Aphrodite)",
+   "group": "Blessings",
+   "text": "At the start of your turn, the enemy Follower with the highest Attack attacks its neighbour",
+   "current": "Assets/Resources/Images/Icons/Trinkets/GoldenFleeceTuft.png",
+   "subject": "a shining golden apple with a single leaf",
+   "tags": "golden apple"
+  },
+  {
+   "name": "LaurelOfDelphiBlessing",
+   "title": "Laurel of Delphi (Apollo)",
+   "group": "Blessings",
+   "text": "Your \"next turn\" effects happen one more time",
+   "current": "Assets/Resources/Images/Icons/Trinkets/LyreOfApollo.png",
+   "subject": "a green laurel wreath tied with a golden ribbon",
+   "tags": "laurel wreath"
+  },
+  {
+   "name": "ThePythiasTripodBlessing",
+   "title": "The Pythia's Tripod (Apollo)",
+   "group": "Blessings",
+   "text": "At the start of your turn, gain 1 Scroll for each card you kept in hand (up to 5)",
+   "current": "Assets/Resources/Images/Icons/Trinkets/LyreOfApollo.png",
+   "subject": "a bronze tripod with pale smoke rising from its bowl",
+   "tags": "tripod, smoke"
+  },
+  {
+   "name": "CaduceusBlessing",
+   "title": "Caduceus (Hermes)",
+   "group": "Blessings",
+   "text": "When you discard a card, gain 1 Scroll (3 times a turn)",
+   "current": "Assets/Resources/Images/Icons/Trinkets/HermesSandals.png",
+   "subject": "the caduceus, a short golden staff with two wings at the top and two snakes coiled around it",
+   "tags": "caduceus"
+  },
+  {
+   "name": "TheStolenCattleBlessing",
+   "title": "The Stolen Cattle (Hermes)",
+   "group": "Blessings",
+   "text": "At the start of each fight, add a copy of a random card from your opponent's deck to your hand",
+   "current": "Assets/Resources/Images/Icons/Trinkets/HermesSandals.png",
+   "subject": "a small white cow with a rope halter",
+   "tags": "cow"
+  },
+  {
+   "name": "HeraldOfTheGodsBlessing",
+   "title": "Herald of the Gods (Hermes)",
+   "group": "Blessings",
+   "text": "When you use a Hermes ritual, add a Herald to your hand",
+   "current": "Assets/Resources/Images/Icons/Trinkets/HermesSandals.png",
+   "subject": "a broad brimmed traveller's hat with two small white wings",
+   "tags": "winged hat",
+   "rounds": [
+    {
+     "subject": "a golden herald's staff with two dark snakes twined around it and a pair of small white wings at its top",
+     "note": "Redesign: Hermes's herald staff (caduceus) instead of the traveller's hat"
+    }
+   ]
+  },
+  {
+   "name": "EleusinianMysteriesBlessing",
+   "title": "Eleusinian Mysteries (Demeter)",
+   "group": "Blessings",
+   "text": "When one of your Followers dies on your turn, gain 1 Crop",
+   "current": "Assets/Resources/Images/Icons/Trinkets/DemetersSickle.png",
+   "subject": "a burning torch crossed with a sheaf of golden wheat",
+   "tags": "torch, wheat"
+  },
+  {
+   "name": "TriptolemussChariotBlessing",
+   "title": "Triptolemus's Chariot (Demeter)",
+   "group": "Blessings",
+   "text": "The first Follower you play each turn is summoned twice (the copy is 1/1)",
+   "current": "Assets/Resources/Images/Icons/Trinkets/DemetersSickle.png",
+   "subject": "a small golden chariot with feathered wings on its wheels",
+   "tags": "winged chariot",
+   "rounds": [
+    {
+     "subject": "a single golden chariot wheel with a pair of large golden feathered wings spreading from its hub",
+     "note": "Just the winged wheel, so no horse or goose can come with it"
+    }
+   ]
+  },
+  {
+   "name": "TheTwoGoddessesBlessing",
+   "title": "The Two Goddesses (Demeter)",
+   "group": "Blessings",
+   "text": "Your Demeter ritual starts every fight already cast",
+   "current": "Assets/Resources/Images/Icons/Trinkets/DemetersSickle.png",
+   "subject": "two hands clasped together, one holding a stalk of wheat and the other a pomegranate",
+   "tags": "hands, wheat, pomegranate",
+   "rounds": [
+    {
+     "subject": "a stalk of golden wheat and a split dark red pomegranate lying crossed together",
+     "note": "No hands (Stefan: never in trinket images)"
+    }
+   ]
+  },
+  {
+   "name": "CharonsObolBlessing",
+   "title": "Charon's Obol (Hades)",
+   "group": "Blessings",
+   "text": "The first time each turn one of your Followers dies on your turn, gain 1 Gold",
+   "current": "Assets/Resources/Images/Icons/Rituals/HadesMajor.png",
+   "subject": "a single worn silver coin stamped with an owl",
+   "tags": "silver coin"
+  },
+  {
+   "name": "AsphodelBlessing",
+   "title": "Asphodel Meadows (Hades)",
+   "group": "Blessings",
+   "text": "At the start of your turn, summon a Doomed",
+   "current": "Assets/Resources/Images/Icons/Rituals/HadesMajor.png",
+   "subject": "a stalk of pale grey white asphodel flowers",
+   "tags": "asphodel flowers"
+  },
+  {
+   "name": "LordOfTheDeadBlessing",
+   "title": "Lord of the Dead (Hades)",
+   "group": "Blessings",
+   "text": "Your Hades ritual starts every fight already cast",
+   "current": "Assets/Resources/Images/Icons/Rituals/HadesMajor.png",
+   "subject": "a black iron two pronged bident spear",
+   "tags": "bident",
+   "rounds": [
+    {
+     "subject": "a black iron crown with tall jagged spikes, set with small white bones",
+     "note": "Redesign: a dark crown instead of the bident (Hades is Bone, so white bone)"
+    }
+   ]
+  },
+  {
+   "name": "TheAnvilBlessing",
+   "title": "The Anvil (Hephaestus)",
+   "group": "Blessings",
+   "text": "Spells you cast on your own Followers make one more Scroll",
+   "current": "Assets/Resources/Images/Icons/Rituals/HephaestusMajor.png",
+   "subject": "a heavy black iron anvil",
+   "tags": "anvil"
+  },
+  {
+   "name": "TalosBlessing",
+   "title": "Talos (Hephaestus)",
+   "group": "Blessings",
+   "text": "Each fight starts with Talos in your row (2/6 Object, Taunt). When you cast a spell on Talos, it gains +2 Attack",
+   "current": "Assets/Resources/Images/Icons/Rituals/HephaestusMajor.png",
+   "subject": "the head of a giant bronze statue of a man",
+   "tags": "bronze head, statue"
+  },
+  {
+   "name": "TheForgeFireBlessing",
+   "title": "The Forge Fire (Hephaestus)",
+   "group": "Blessings",
+   "text": "Your Hephaestus ritual starts every fight already cast",
+   "current": "Assets/Resources/Images/Icons/Rituals/HephaestusMajor.png",
+   "subject": "a bronze brazier with bright orange flames",
+   "tags": "brazier, fire"
+  },
+  {
+   "name": "TheTridentBlessing",
+   "title": "The Trident (Poseidon)",
+   "group": "Blessings",
+   "text": "Whenever a Follower dies on your turn, your opponent loses 1 life",
+   "current": "Assets/Resources/Images/Icons/Rituals/PoseidonMajor.png",
+   "subject": "a golden trident",
+   "tags": "trident"
+  },
+  {
+   "name": "LowTideBlessing",
+   "title": "Low Tide (Poseidon)",
+   "group": "Blessings",
+   "text": "At the start of your turn, the Follower with the lowest Attack on each side is drowned",
+   "current": "Assets/Resources/Images/Icons/Rituals/PoseidonMajor.png",
+   "subject": "a spiral seashell on wet sand beside a small retreating wave",
+   "tags": "seashell, sand"
+  },
+  {
+   "name": "EarthShakerBlessing",
+   "title": "Earth-Shaker (Poseidon)",
+   "group": "Blessings",
+   "text": "Your Poseidon ritual starts every fight already cast",
+   "current": "Assets/Resources/Images/Icons/Rituals/PoseidonMajor.png",
+   "subject": "a grey boulder split in two by a jagged glowing crack",
+   "tags": "cracked rock"
+  },
+  {
+   "name": "TheEndlessKraterBlessing",
+   "title": "The Endless Krater (Dionysus)",
+   "group": "Blessings",
+   "text": "When you sacrifice a Follower, gain 2 Crop",
+   "current": "Assets/Resources/Images/Icons/Trinkets/PansFlute.png",
+   "subject": "a wide black figure krater bowl overflowing with dark red wine",
+   "tags": "krater, wine"
+  },
+  {
+   "name": "ThyrsusBlessing",
+   "title": "Thyrsus (Dionysus)",
+   "group": "Blessings",
+   "text": "When you sacrifice a Follower, summon a Satyr (3 times a turn)",
+   "current": "Assets/Resources/Images/Icons/Trinkets/PansFlute.png",
+   "subject": "a thyrsus, a tall fennel staff topped with a pine cone and wrapped in ivy",
+   "tags": "thyrsus, ivy"
+  },
+  {
+   "name": "TheHearthBlessing",
+   "title": "The Hearth (Hestia)",
+   "group": "Blessings",
+   "text": "Each fight starts with the Hearth in your row (0/6 Object, Immobile). Start of your turn: gain 1 Crop for each turn it has stayed alive",
+   "current": "Assets/Resources/Images/Icons/Trinkets/GrowingBounties.png",
+   "subject": "a round stone hearth with a small steady fire",
+   "tags": "hearth, fire"
+  },
+  {
+   "name": "FirstPortionBlessing",
+   "title": "First Portion (Hestia)",
+   "group": "Blessings",
+   "text": "The first time each turn you use a ritual, gain 2 Crop",
+   "current": "Assets/Resources/Images/Icons/Trinkets/GrowingBounties.png",
+   "subject": "a round loaf of bread with the first slice cut away on a clay plate",
+   "tags": "bread"
+  },
+  {
+   "name": "HearthWarmthBlessing",
+   "title": "Hearth-Warmth (Hestia)",
+   "group": "Blessings",
+   "text": "When you use a ritual on a friendly Follower, give its neighbours +1/+1",
+   "current": "Assets/Resources/Images/Icons/Trinkets/GrowingBounties.png",
+   "subject": "two cupped hands holding a small warm flame",
+   "tags": "hands, flame",
+   "rounds": [
+    {
+     "subject": "a small round clay hearth bowl with a warm orange flame burning in it",
+     "note": "No hands (Stefan: never in trinket images)"
+    }
+   ]
+  },
+  {
+   "name": "CalliopesStylusBlessing",
+   "title": "Calliope's Stylus (the Muse)",
+   "group": "Blessings",
+   "text": "When you cast your third spell each turn, draw 3 cards",
+   "current": "Assets/Resources/Images/Icons/Trinkets/Odyssey.png",
+   "subject": "a bronze stylus lying across a wax writing tablet",
+   "tags": "stylus, wax tablet"
+  },
+  {
+   "name": "MnemosyneBlessing",
+   "title": "Mnemosyne (the Muse)",
+   "group": "Blessings",
+   "text": "Your hand refills to one more card",
+   "current": "Assets/Resources/Images/Icons/Trinkets/Odyssey.png",
+   "subject": "a shallow silver bowl of still clear water",
+   "tags": "silver bowl, water"
+  },
+  {
+   "name": "GaiasBroodBlessing",
+   "title": "Gaia's Brood (the Old Ones)",
+   "group": "Blessings",
+   "text": "Your Followers that cost 5 or more Gold cost 2 less",
+   "current": "Assets/Resources/Images/Icons/Trinkets/HydrasScale.png",
+   "subject": "a huge cracked egg with green scales and a clawed hand reaching out of the crack",
+   "tags": "monster egg"
+  },
+  {
+   "name": "TitanBloodBlessing",
+   "title": "Titan Blood (the Old Ones)",
+   "group": "Blessings",
+   "text": "Monsters you play have +1/+1 and Sprint",
+   "current": "Assets/Resources/Images/Icons/Trinkets/HydrasScale.png",
+   "subject": "a stone flask dripping thick dark red blood",
+   "tags": "flask, blood"
+  },
+  {
+   "name": "TheSilverBowBlessing",
+   "title": "The Silver Bow (Artemis)",
+   "group": "Blessings",
+   "text": "Your Archers have +1 Attack",
+   "current": "Assets/Resources/Images/Icons/Trinkets/TheGreatHunt.png",
+   "subject": "a curved silver hunting bow",
+   "tags": "silver bow",
+   "rounds": [
+    {
+     "subject": "a curved hunting bow of dark polished wood with bright silver tips, and a red string",
+     "note": "Darker bow so it shows on the marble (Stefan: silver vanished on white)"
+    }
+   ]
+  },
+  {
+   "name": "ActaeonsStagBlessing",
+   "title": "Actaeon's Stag (Artemis)",
+   "group": "Blessings",
+   "text": "Each fight starts with Actaeon's Stag in your row (0/4 Beast, On Death: summon three 1/1 Hounds with Sprint)",
+   "current": "Assets/Resources/Images/Icons/Trinkets/TheGreatHunt.png",
+   "subject": "the head of a stag with great branching antlers",
+   "tags": "stag head, antlers"
+  },
+  {
+   "name": "FennelStalkBlessing",
+   "title": "Fennel Stalk (Prometheus)",
+   "group": "Blessings",
+   "text": "When you gain life on your turn, deal 1 damage to a random enemy",
+   "current": "Assets/Resources/Images/Icons/Trinkets/PandorasBox.png",
+   "subject": "a hollow green fennel stalk with a small flame burning inside it",
+   "tags": "fennel stalk, flame"
+  },
+  {
+   "name": "TorchbearerBlessing",
+   "title": "Torchbearer (Hecate)",
+   "group": "Blessings",
+   "text": "When you discard a card, draw a card (3 times a turn)",
+   "current": "Assets/Resources/Images/Icons/Trinkets/TwistingCorridors.png",
+   "subject": "a burning wooden torch",
+   "tags": "torch"
+  },
+  {
+   "name": "KeysOfHadesBlessing",
+   "title": "Keys of Hades (Hecate)",
+   "group": "Blessings",
+   "text": "The first Follower you discard each turn is summoned instead",
+   "current": "Assets/Resources/Images/Icons/Trinkets/TwistingCorridors.png",
+   "subject": "an iron ring with three heavy black keys",
+   "tags": "keys"
+  },
+  {
+   "name": "SisyphusAnathema",
+   "title": "The Boulder (Sisyphus)",
+   "group": "Anathemas",
+   "text": "The Boulder joins your deck: a 2 Gold spell that puts itself back on top of your deck, even when discarded",
+   "current": null,
+   "subject": "a huge round grey boulder",
+   "tags": "boulder"
+  },
+  {
+   "name": "TantalusAnathema",
+   "title": "Out of Reach (Tantalus)",
+   "group": "Anathemas",
+   "text": "At the start of your turn, your most or least expensive card in hand (at random) can't be played or discarded this turn",
+   "current": null,
+   "subject": "a branch of ripe red fruit hanging just above a pool of water",
+   "tags": "fruit, water"
+  },
+  {
+   "name": "IxionAnathema",
+   "title": "The Wheel (Ixion)",
+   "group": "Anathemas",
+   "text": "At the start of your turn, your leftmost Follower moves to the right end of your row and takes 1 damage",
+   "current": null,
+   "subject": "a spoked wooden wheel wreathed in fire",
+   "tags": "fiery wheel"
+  },
+  {
+   "name": "TityosAnathema",
+   "title": "The Vultures (Tityos)",
+   "group": "Anathemas",
+   "text": "At the start of your turn, lose 2 life",
+   "current": null,
+   "subject": "a black vulture with its wings half open",
+   "tags": "vulture"
+  },
+  {
+   "name": "SalmoneusAnathema",
+   "title": "False Thunder (Salmoneus)",
+   "group": "Anathemas",
+   "text": "When you damage your opponent or their Followers with a spell, you take 1 damage",
+   "current": null,
+   "subject": "a fake thunderbolt made of bent bronze and rope",
+   "tags": "fake thunderbolt"
+  },
+  {
+   "name": "PhlegyasAnathema",
+   "title": "The Hanging Rock (Phlegyas)",
+   "group": "Anathemas",
+   "text": "At the start of your turn, the Follower in the middle of your row takes 2 damage",
+   "current": null,
+   "subject": "a huge rock hanging from a fraying rope",
+   "tags": "hanging rock"
+  },
+  {
+   "name": "OcnusAnathema",
+   "title": "The Rope (Ocnus)",
+   "group": "Anathemas",
+   "text": "At the end of your turn, discard a random card from your hand",
+   "current": null,
+   "subject": "a long plaited rope with its end frayed and chewed",
+   "tags": "rope"
+  },
+  {
+   "name": "AloadaeAnathema",
+   "title": "Ossa on Pelion (the Aloadae)",
+   "group": "Anathemas",
+   "text": "Your Followers can't have more than 6 Attack",
+   "current": null,
+   "subject": "two small mountains stacked one on top of the other",
+   "tags": "mountains"
+  },
+  {
+   "name": "CronusAnathema",
+   "title": "The Devoured (Cronus)",
+   "group": "Anathemas",
+   "text": "At the end of your turn, the last Follower you played this turn is sacrificed",
+   "current": null,
+   "subject": "a smooth grey stone wrapped in swaddling cloth",
+   "tags": "swaddled stone"
+  },
+  {
+   "name": "ArachneAnathema",
+   "title": "The Web (Arachne)",
+   "group": "Anathemas",
+   "text": "At the start of your turn, a random Follower of yours is webbed: it can't attack this turn",
+   "current": null,
+   "subject": "a spider web with a black spider in its centre",
+   "tags": "spider web, spider"
+  },
+  {
+   "name": "NiobeAnathema",
+   "title": "The Arrows (Niobe)",
+   "group": "Anathemas",
+   "text": "At the end of your turn, if you have 5 or more Followers, your strongest is shot (sacrificed)",
+   "current": null,
+   "subject": "a fan of seven silver arrows",
+   "tags": "arrows"
+  },
+  {
+   "name": "ErysichthonAnathema",
+   "title": "Endless Hunger (Erysichthon)",
+   "group": "Anathemas",
+   "text": "At the end of your turn, if you summoned no Follower this turn, lose 4 life",
+   "current": null,
+   "subject": "an empty cracked clay bowl",
+   "tags": "empty bowl"
+  },
+  {
+   "name": "CassiopeiaAnathema",
+   "title": "Cetus (Cassiopeia)",
+   "group": "Anathemas",
+   "text": "Every fight starts with Cetus, a 3/5 sea monster, on the enemy's side",
+   "current": null,
+   "subject": "the head of a sea monster rising from a wave, jaws open",
+   "tags": "sea monster"
+  },
+  {
+   "name": "EchoAnathema",
+   "title": "The Last Word (Echo)",
+   "group": "Anathemas",
+   "text": "You can't cast the same spell twice in a turn",
+   "current": null,
+   "subject": "a pale stone mask with its mouth open in a call",
+   "tags": "stone mask"
+  },
+  {
+   "name": "MidasAnathema",
+   "title": "The Golden Touch (Midas)",
+   "group": "Anathemas",
+   "text": "At the start of your turn, a random card in your hand turns to gold: it becomes \"0 Gold: gain 1 Gold\"",
+   "current": null,
+   "subject": "a human hand made of solid gold",
+   "tags": "golden hand"
+  },
+  {
+   "name": "ActaeonAnathema",
+   "title": "The Stag (Actaeon)",
+   "group": "Anathemas",
+   "text": "At the start of your turn, a random Follower of yours becomes a stag: your other Followers attack it if it's in front of them",
+   "current": null,
+   "subject": "a pair of branching stag antlers",
+   "tags": "antlers"
+  },
+  {
+   "name": "WatersOfLetheTrinket",
+   "title": "Waters of Lethe",
+   "group": "Trinkets",
+   "text": "When you discard a card, gain 1 Scroll (3 times a turn)",
+   "current": "Assets/Resources/Images/Icons/Trinkets/EverDeeper.png",
+   "subject": "a small clay cup of pale glowing water",
+   "tags": "cup, water"
+  },
+  {
+   "name": "HecatesTorchTrinket",
+   "title": "Hecate's Torch",
+   "group": "Trinkets",
+   "text": "When you discard a card, deal 1 damage to a random enemy (3 times a turn)",
+   "current": "Assets/Resources/Images/Icons/Trinkets/TwistingCorridors.png",
+   "subject": "two crossed burning torches",
+   "tags": "torches"
+  },
+  {
+   "name": "CrossroadsOfferingTrinket",
+   "title": "Crossroads Offering",
+   "group": "Trinkets",
+   "text": "For each card you discard this turn, gain 1 Gold next turn (up to 3)",
+   "current": "Assets/Resources/Images/Icons/Trinkets/GatesBeyond.png",
+   "subject": "a small plate of bread and eggs before a stone crossroads marker",
+   "tags": "offering, crossroads",
+   "rounds": [
+    {
+     "subject": "a small ancient greek terracotta oil lamp with three spouts, a small bright flame burning at each spout",
+     "tags": "oil lamp, three flames",
+     "note": "Redesign (21 Dec): round 1 read as a Christian cross. Three flames for triple Hecate at the three-way crossroads"
+    },
+    {
+     "subject": "a round terracotta plate holding small round honey cakes and two white eggs, a small lit terracotta oil lamp beside them",
+     "tags": "offering, honey cakes, eggs, oil lamp",
+     "note": "Redesign (21 Dec): Hecate's supper, the meal left at the crossroads, with no marker"
+    }
+   ]
+  },
+  {
+   "name": "KernosTrinket",
+   "title": "Kernos",
+   "group": "Trinkets",
+   "text": "The first time each turn you use both your altars, gain 2 Gold",
+   "current": "Assets/Resources/Images/Icons/Trinkets/FuneralAmphora.png",
+   "subject": "a kernos, a ring shaped clay vessel with many small cups joined on top",
+   "tags": "kernos, vessel"
+  },
+  {
+   "name": "CastalianSpringTrinket",
+   "title": "Castalian Spring",
+   "group": "Trinkets",
+   "text": "At the start of your turn, gain 3 life",
+   "current": "Assets/Resources/Images/Icons/Trinkets/VialOfAmbrosia.png",
+   "subject": "clear water pouring from a carved stone lion head spout",
+   "tags": "spring, lion head"
+  },
+  {
+   "name": "PanicInTheRanksBlessing",
+   "title": "Panic in the Ranks (Pan)",
+   "group": "Blessings",
+   "text": "Your Pan ritual starts every fight already cast",
+   "current": "Assets/Resources/Images/Icons/Trinkets/WingsOfIcarus.png",
+   "subject": "a broken spear and a fallen bronze helmet",
+   "tags": "broken spear, helmet"
+  },
+  {
+   "name": "EchoOfThePipesBlessing",
+   "title": "Echo of the Pipes (Pan)",
+   "group": "Blessings",
+   "text": "Your On Attack effects happen one more time",
+   "current": "Assets/Resources/Images/Icons/Trinkets/WingsOfIcarus.png",
+   "subject": "a set of reed pan pipes tied with cord",
+   "tags": "pan pipes"
+  },
+  {
+   "name": "LekythosTrinket",
+   "title": "Lekythos",
+   "group": "Trinkets",
+   "text": "When you use a ritual, summon a Doomed (3 times a turn)",
+   "current": "Assets/Resources/Images/Icons/Trinkets/RodOfAsclepius.png",
+   "subject": "a slender white lekythos oil flask painted with a black figure of a mourner",
+   "tags": "lekythos, flask"
+  },
+  {
+   "name": "AmaltheasHornTrinket",
+   "title": "Amalthea's Horn",
+   "group": "Trinkets",
+   "text": "At the start of your turn, summon a 1/1 Peltast",
+   "current": "Assets/Resources/Images/Icons/Trinkets/PeltastTrumpet.png",
+   "subject": "a goat horn cornucopia overflowing with fruit and grain",
+   "tags": "cornucopia"
+  },
+  {
+   "name": "KnisaTrinket",
+   "title": "Knisa",
+   "group": "Trinkets",
+   "text": "When you use a ritual, deal 1 damage to a random enemy",
+   "current": "Assets/Resources/Images/Icons/Trinkets/CreakingOpen.png",
+   "subject": "a curl of smoke rising from a burning offering of meat on a small stone altar",
+   "tags": "altar, smoke"
+  },
+  {
+   "name": "GatheringStormTrinket",
+   "title": "Gathering Storm",
+   "group": "Trinkets",
+   "text": "Zeus's Twist of Fate buff: adds a bolt to the storm",
+   "current": null,
+   "subject": "a dark swirling storm cloud with lightning flickering inside it",
+   "tags": "storm cloud, lightning"
+  }
+ ]
+}

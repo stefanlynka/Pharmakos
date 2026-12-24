@@ -1,0 +1,25 @@
+{
+  "run": "consistency",
+  "about": "Style-consistency test (2026-12-18): Hubris subjects across the god and card kinds, same seeds for every row. AphroditeGuard re-runs seed 20261218, which came out topless without the clothing guard.",
+  "seeds": [101, 202, 303],
+  "jobs": [
+    {"name": "PanMinor", "kind": "god", "static": "deep green", "tags": "goat horns, pan pipes, forest",
+     "subject": "an ancient greek god, pan, he has curling goat horns and the furred legs of a goat, he has wild curly dark brown hair and a short beard, he is sitting on a mossy rock in a dark forest at night, he is playing a set of reed pan pipes, he has a sly grin, the background is dark tangled trees"},
+    {"name": "PanMajor", "kind": "god", "static": "deep green", "tags": "goat horns, forest, panic",
+     "subject": "an ancient greek god, pan, he has curling goat horns and the furred legs of a goat, he is standing in a moonlit forest clearing with his arms thrown wide, he is laughing wildly, the trees around him are twisted and black, terrified pale faces peer out from between the trees"},
+    {"name": "AphroditeGuard", "kind": "god", "static": "red", "seeds": [20261218, 101, 202, 303],
+     "subject": "a close up of the goddess of love aphrodite looking at the viewer, she is wearing long white greek robes, the background is grey fog, she has long wavy black hair, she has red lips, she has a coy smile, she is standing contrapposto, she is holding out her arms towards the viewer, she is inviting the viewer"},
+    {"name": "EagleOfZeus", "kind": "card", "guard": false, "tags": "eagle, lightning, storm",
+     "subject": "a huge golden eagle diving out of a black storm sky, its wings are spread wide, white lightning crackles along its feathers, the background is dark storm clouds"},
+    {"name": "Brontes", "kind": "card", "tags": "cyclops, forge, thunderbolt",
+     "subject": "a giant one-eyed cyclops smith hammering a glowing white thunderbolt on a black anvil, he has a single huge eye in the middle of his forehead, sparks fly from the hammer, the forge is dark and lit by orange fire"},
+    {"name": "Ganymede", "kind": "card", "tags": "cupbearer, golden cup, wine",
+     "subject": "a beautiful young greek man pouring wine from a golden cup, he has short curly dark hair, he is wearing white and gold traditional greek robes, golden light falls on him from above, the background is dark clouds"},
+    {"name": "AcolyteOfZeus", "kind": "card", "tags": "priest, altar, kneeling",
+     "subject": "a young greek priest in white robes kneeling before a stone altar, he holds a small bronze lightning bolt up in both hands, his head is bowed, the altar is lit by a single shaft of pale light, the background is a dark temple"},
+    {"name": "Doomed", "kind": "card", "tags": "doomed, thread of fate, darkness",
+     "subject": "a pale gaunt mortal in grey rags walking into darkness, a single cut golden thread hangs above his head, he looks hopeless, the background is pitch black"},
+    {"name": "Thunderclap", "kind": "card", "guard": false, "tags": "lightning, shield, blast",
+     "subject": "a single enormous white lightning bolt striking a bronze greek shield lying on rocky ground, the blast throws out a ring of white light and dust, the sky is black"}
+  ]
+}

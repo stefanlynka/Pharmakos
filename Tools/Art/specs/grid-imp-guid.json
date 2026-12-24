@@ -1,0 +1,178 @@
+{
+ "run": "grid-imp-guid",
+ "about": "Style grid (2026-12-18): impasto LoRA model strength 0.2/0.5/0.8 x guidance 1.4/1.8 on June-voice cards, Q8 20 steps. Looking for rougher, less glossy.",
+ "seeds": [
+  101,
+  202
+ ],
+ "jobs": [
+  {
+   "name": "Acolyte-i02-g14",
+   "kind": "card",
+   "tags": "acolyte, kneeling, lightning, dark",
+   "subject": "a hooded acolyte in white robes kneeling with a small crackling lightning bolt held in both hands, the light of the bolt is the only light, dark background, dark scene",
+   "impasto": 0.2,
+   "guidance": 1.4,
+   "unet": "flux1-dev-Q8_0.gguf"
+  },
+  {
+   "name": "Doomed-i02-g14",
+   "kind": "card",
+   "tags": "doomed, thread, dark",
+   "subject": "a gaunt grey figure in tattered robes walking away into the darkness, a single severed golden thread hangs above him, dark background, dark scene",
+   "impasto": 0.2,
+   "guidance": 1.4,
+   "unet": "flux1-dev-Q8_0.gguf"
+  },
+  {
+   "name": "Eagle-i02-g14",
+   "kind": "card",
+   "guard": false,
+   "tags": "eagle, lightning, dark",
+   "subject": "a great golden eagle with its wings spread wide, white lightning crackling through its feathers, dark background, dark scene",
+   "impasto": 0.2,
+   "guidance": 1.4,
+   "unet": "flux1-dev-Q8_0.gguf"
+  },
+  {
+   "name": "Acolyte-i02-g18",
+   "kind": "card",
+   "tags": "acolyte, kneeling, lightning, dark",
+   "subject": "a hooded acolyte in white robes kneeling with a small crackling lightning bolt held in both hands, the light of the bolt is the only light, dark background, dark scene",
+   "impasto": 0.2,
+   "guidance": 1.8,
+   "unet": "flux1-dev-Q8_0.gguf"
+  },
+  {
+   "name": "Doomed-i02-g18",
+   "kind": "card",
+   "tags": "doomed, thread, dark",
+   "subject": "a gaunt grey figure in tattered robes walking away into the darkness, a single severed golden thread hangs above him, dark background, dark scene",
+   "impasto": 0.2,
+   "guidance": 1.8,
+   "unet": "flux1-dev-Q8_0.gguf"
+  },
+  {
+   "name": "Eagle-i02-g18",
+   "kind": "card",
+   "guard": false,
+   "tags": "eagle, lightning, dark",
+   "subject": "a great golden eagle with its wings spread wide, white lightning crackling through its feathers, dark background, dark scene",
+   "impasto": 0.2,
+   "guidance": 1.8,
+   "unet": "flux1-dev-Q8_0.gguf"
+  },
+  {
+   "name": "Acolyte-i05-g14",
+   "kind": "card",
+   "tags": "acolyte, kneeling, lightning, dark",
+   "subject": "a hooded acolyte in white robes kneeling with a small crackling lightning bolt held in both hands, the light of the bolt is the only light, dark background, dark scene",
+   "impasto": 0.5,
+   "guidance": 1.4,
+   "unet": "flux1-dev-Q8_0.gguf"
+  },
+  {
+   "name": "Doomed-i05-g14",
+   "kind": "card",
+   "tags": "doomed, thread, dark",
+   "subject": "a gaunt grey figure in tattered robes walking away into the darkness, a single severed golden thread hangs above him, dark background, dark scene",
+   "impasto": 0.5,
+   "guidance": 1.4,
+   "unet": "flux1-dev-Q8_0.gguf"
+  },
+  {
+   "name": "Eagle-i05-g14",
+   "kind": "card",
+   "guard": false,
+   "tags": "eagle, lightning, dark",
+   "subject": "a great golden eagle with its wings spread wide, white lightning crackling through its feathers, dark background, dark scene",
+   "impasto": 0.5,
+   "guidance": 1.4,
+   "unet": "flux1-dev-Q8_0.gguf"
+  },
+  {
+   "name": "Acolyte-i05-g18",
+   "kind": "card",
+   "tags": "acolyte, kneeling, lightning, dark",
+   "subject": "a hooded acolyte in white robes kneeling with a small crackling lightning bolt held in both hands, the light of the bolt is the only light, dark background, dark scene",
+   "impasto": 0.5,
+   "guidance": 1.8,
+   "unet": "flux1-dev-Q8_0.gguf"
+  },
+  {
+   "name": "Doomed-i05-g18",
+   "kind": "card",
+   "tags": "doomed, thread, dark",
+   "subject": "a gaunt grey figure in tattered robes walking away into the darkness, a single severed golden thread hangs above him, dark background, dark scene",
+   "impasto": 0.5,
+   "guidance": 1.8,
+   "unet": "flux1-dev-Q8_0.gguf"
+  },
+  {
+   "name": "Eagle-i05-g18",
+   "kind": "card",
+   "guard": false,
+   "tags": "eagle, lightning, dark",
+   "subject": "a great golden eagle with its wings spread wide, white lightning crackling through its feathers, dark background, dark scene",
+   "impasto": 0.5,
+   "guidance": 1.8,
+   "unet": "flux1-dev-Q8_0.gguf"
+  },
+  {
+   "name": "Acolyte-i08-g14",
+   "kind": "card",
+   "tags": "acolyte, kneeling, lightning, dark",
+   "subject": "a hooded acolyte in white robes kneeling with a small crackling lightning bolt held in both hands, the light of the bolt is the only light, dark background, dark scene",
+   "impasto": 0.8,
+   "guidance": 1.4,
+   "unet": "flux1-dev-Q8_0.gguf"
+  },
+  {
+   "name": "Doomed-i08-g14",
+   "kind": "card",
+   "tags": "doomed, thread, dark",
+   "subject": "a gaunt grey figure in tattered robes walking away into the darkness, a single severed golden thread hangs above him, dark background, dark scene",
+   "impasto": 0.8,
+   "guidance": 1.4,
+   "unet": "flux1-dev-Q8_0.gguf"
+  },
+  {
+   "name": "Eagle-i08-g14",
+   "kind": "card",
+   "guard": false,
+   "tags": "eagle, lightning, dark",
+   "subject": "a great golden eagle with its wings spread wide, white lightning crackling through its feathers, dark background, dark scene",
+   "impasto": 0.8,
+   "guidance": 1.4,
+   "unet": "flux1-dev-Q8_0.gguf"
+  },
+  {
+   "name": "Acolyte-i08-g18",
+   "kind": "card",
+   "tags": "acolyte, kneeling, lightning, dark",
+   "subject": "a hooded acolyte in white robes kneeling with a small crackling lightning bolt held in both hands, the light of the bolt is the only light, dark background, dark scene",
+   "impasto": 0.8,
+   "guidance": 1.8,
+   "unet": "flux1-dev-Q8_0.gguf"
+  },
+  {
+   "name": "Doomed-i08-g18",
+   "kind": "card",
+   "tags": "doomed, thread, dark",
+   "subject": "a gaunt grey figure in tattered robes walking away into the darkness, a single severed golden thread hangs above him, dark background, dark scene",
+   "impasto": 0.8,
+   "guidance": 1.8,
+   "unet": "flux1-dev-Q8_0.gguf"
+  },
+  {
+   "name": "Eagle-i08-g18",
+   "kind": "card",
+   "guard": false,
+   "tags": "eagle, lightning, dark",
+   "subject": "a great golden eagle with its wings spread wide, white lightning crackling through its feathers, dark background, dark scene",
+   "impasto": 0.8,
+   "guidance": 1.8,
+   "unet": "flux1-dev-Q8_0.gguf"
+  }
+ ]
+}

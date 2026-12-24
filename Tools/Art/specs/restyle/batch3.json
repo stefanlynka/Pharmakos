@@ -1,0 +1,419 @@
+{
+ "group": "Restyle batch 3",
+ "defaults": {
+  "kind": "card",
+  "install": "Cards",
+  "aspect": "2/3",
+  "impasto": 0.5,
+  "guidance": 1.8,
+  "full": true
+ },
+ "items": [
+  {
+   "name": "Drown",
+   "title": "Drown",
+   "text": "Spell · 1\nDestroy target Follower with the lowest Attack among its allies",
+   "current": "Assets/Resources/Images/Cards/Drown.jpg",
+   "subject": "a man in a white tunic sinking through deep dark blue-green water, his arms reaching up toward the faint light of the surface far above, bubbles rising, dark scene",
+   "tags": "drowning, deep water"
+  },
+  {
+   "name": "Ekdromos",
+   "title": "Ekdromos",
+   "text": "Mortal · 1 gold · 2/1\nSprint",
+   "current": "Assets/Resources/Images/Cards/Ekdromos.png",
+   "subject": "a lightly armed young warrior in a short tunic and bronze helmet sprinting across rough ground with a small round shield and a short spear, dust kicked up behind him, dark sky, dark scene",
+   "tags": "runner, skirmisher"
+  },
+  {
+   "name": "Empusa",
+   "title": "Empusa",
+   "text": "Monster · 2 gold · 2/4\nAdjacent Followers have Life Siphon",
+   "current": "Assets/Resources/Images/Cards/Empusa.png",
+   "subject": "a pale demon woman in a long black robe, her hair a mane of flickering flames, one leg of shining bronze showing beneath her robe, standing in a dark ruined colonnade by moonlight, dark scene",
+   "tags": "demon, flaming hair, bronze leg"
+  },
+  {
+   "name": "Endymion",
+   "title": "Endymion",
+   "text": "Mortal · 2 gold · 1/1\nOn Enter: Summon 2 Sheep",
+   "current": "Assets/Resources/Images/Cards/Endymion.png",
+   "subject": "a young shepherd in a dark green cloak asleep on a hillside at night, his flock of sheep resting around him, pale silver moonlight falling on his face, dark scene",
+   "tags": "sleeping shepherd, moonlight, sheep",
+   "rounds": [
+    {
+     "note": "Stefan: more green in the grass, more focus on the starry night sky and the moon",
+     "subject": "a young shepherd in a dark green cloak asleep in lush green grass on a hillside, a few sheep resting near him, above him a vast deep blue night sky full of bright stars and a huge luminous full moon taking up the upper half of the painting, silver moonlight on his face and on the green grass"
+    },
+    {
+     "note": "Stefan: more drafts, same prompt"
+    },
+    {
+     "note": "Stefan: more drafts, same prompt"
+    },
+    {
+     "note": "Stefan: likes draft 3 (4003); have him looking up at the moon, grass and robes a slightly lighter green; Kontext on 4003, repainted lightly",
+     "subject": "a young shepherd in a green cloak sitting awake on a grassy hillside at night, gazing up at a huge luminous full moon, lush fresh green grass, a few sheep near him, a vast deep blue night sky full of stars",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_up_7.png",
+       "denoise": 0.28
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_up_8.png",
+       "denoise": 0.28
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_up_7.png",
+       "denoise": 0.36
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_up_8.png",
+       "denoise": 0.36
+      }
+     ]
+    },
+    {
+     "note": "Stefan: the sheep should be clearly sheep, not white blurs; Kontext on the round 5 bases, repainted lightly",
+     "subject": "a young shepherd in a green cloak sitting awake on a grassy hillside at night, gazing up at a huge luminous full moon, lush fresh green grass, woolly white sheep with dark faces lying around him, a vast deep blue night sky full of stars",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_sheep7_7.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_sheep8_7.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_sheep7_7.png",
+       "denoise": 0.33
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_sheep8_7.png",
+       "denoise": 0.33
+      }
+     ]
+    },
+    {
+     "note": "Stefan: round 6's sheep were overkill, too realistic and unlike the Sheep card art; Kontext gave them cream wool, pale faces and loose impasto like the Sheep card, repainted",
+     "subject": "a young shepherd in a green cloak sitting awake on a grassy hillside at night, gazing up at a huge luminous full moon, lush fresh green grass, a few loosely painted woolly cream-white sheep with pale faces resting near him, a vast deep blue night sky full of stars, thick rough impasto brushwork",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_paleA7_7.png",
+       "denoise": 0.33
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_paleA8_7.png",
+       "denoise": 0.33
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_paleB_7.png",
+       "denoise": 0.33
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_paleA7_7.png",
+       "denoise": 0.42
+      }
+     ]
+    },
+    {
+     "note": "Stefan: the sheep are still too well defined next to the other card art; the sheep blurred in round 7's drafts and repainted at a higher denoise so they come back as loose brushstrokes",
+     "subject": "a young shepherd in a green cloak sitting awake on a grassy hillside at night, gazing up at a huge luminous full moon, lush fresh green grass, a few sheep suggested with loose rough dabs of cream-white paint resting near him, a vast deep blue night sky full of stars, loose expressive impasto brushwork, rough unfinished strokes",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_soft_7001.png",
+       "denoise": 0.45
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_soft_7002.png",
+       "denoise": 0.45
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_soft_7004.png",
+       "denoise": 0.45
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_soft_7001.png",
+       "denoise": 0.55
+      }
+     ]
+    },
+    {
+     "note": "auto: round 8 at 0.45 kept the blur (the sheep looked out of focus); 0.55 (8004) gave loose strokes, so higher denoise",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_soft_7002.png",
+       "denoise": 0.6
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_soft_7004.png",
+       "denoise": 0.6
+      },
+      {
+       "init": "Claude/Art/restyle/Endymion/r7/Endymion_draft_7004.png",
+       "denoise": 0.55
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Endymion_soft_7001.png",
+       "denoise": 0.62
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Erinyes",
+   "title": "Erinyes",
+   "text": "Monster · 2 gold · 1/2\nWhen another Follower dies: Deal 2 damage to the opponent",
+   "current": "Assets/Resources/Images/Cards/Erinyes.jpg",
+   "subject": "three avenging spirits with black wings and dark hooded robes, snakes twisting in their hair, huddled over a fallen man on the ground, one holding a burning torch, their faces hidden in shadow under their hoods, dark scene",
+   "tags": "three furies, torch, snakes"
+  },
+  {
+   "name": "Filth",
+   "title": "Filth",
+   "text": "Object · 1 gold · 0/1\nTaunt\nImmobile\nOn Damaged: Reduce attacker's Attack by 1",
+   "current": "Assets/Resources/Images/Cards/Filth.jpg",
+   "subject": "a heap of filthy dung and rotting straw in a dark stable corner with a pitchfork stuck in it, flies buzzing in a dim shaft of light, dark scene",
+   "tags": "dung heap, stable",
+   "guard": false
+  },
+  {
+   "name": "GoldenHind",
+   "title": "Golden Hind",
+   "text": "Beast · 3 gold · 1/4\nOn Attack: Damage all enemies equal to Golden Hind's Attack",
+   "current": "Assets/Resources/Images/Cards/GoldenHind.jpg",
+   "subject": "a graceful deer with shining golden antlers and bronze hooves leaping through a dark forest at dusk, its golden antlers catching the last light, dark scene",
+   "tags": "golden deer, antlers",
+   "guard": false,
+   "rounds": [
+    {
+     "note": "Stefan: likes how the original has a light sky behind the deer, highlighting its gold",
+     "subject": "a graceful deer with shining golden antlers and a golden coat standing in a dark forest clearing, a bright pale sky glowing through the trees directly behind it so its golden antlers and back stand out against the light, dark trees framing the sides",
+     "variants": [
+      {},
+      {},
+      {
+       "init": "Assets/Resources/Images/Cards/GoldenHind.jpg",
+       "denoise": 0.7
+      },
+      {
+       "init": "Assets/Resources/Images/Cards/GoldenHind.jpg",
+       "denoise": 0.78
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "HarpeOfPerseus",
+   "title": "Harpe of Perseus",
+   "text": "Spell · 1\nGive a Follower +1 Attack and Frenzy",
+   "current": "Assets/Resources/Images/Cards/HarpeOfPerseus.png",
+   "subject": "a bronze sword with a long blade and a hooked sickle-shaped spur curving back from near its tip, standing upright stuck in dark rock, a red cloth tied around its grip, a few small snakes coiling at its foot, dark background, dark scene",
+   "tags": "sickle sword, bronze blade",
+   "guard": false
+  },
+  {
+   "name": "Hector",
+   "title": "Hector",
+   "text": "Mortal · 3 gold · 5/5\nReduce damage taken by 1",
+   "current": "Assets/Resources/Images/Cards/Hector.jpg",
+   "subject": "a noble bearded warrior in a crested bronze helmet pushed back from his face and a large round bronze shield, standing before the great walls of a city at dusk, torches burning on the walls behind him, his face calm and resolute, dark scene",
+   "tags": "prince, bronze helmet, city walls"
+  },
+  {
+   "name": "Helios",
+   "title": "Helios",
+   "text": "Divine · 6 gold · 6/6\nStart of turn: Destroy rightmost enemy\nEnd of turn: Destroy leftmost enemy",
+   "current": "Assets/Resources/Images/Cards/Helios.png",
+   "subject": "the sun god in a golden chariot pulled by four fiery horses, a crown of blazing golden rays around his head, racing across a dark sky with flames trailing behind the horses, dark scene",
+   "tags": "sun god, fiery horses, chariot",
+   "rounds": [
+    {
+     "note": "Stefan: the sky should be bright (on draft 1002); Kontext brightened the sky, repainted lightly in the house style",
+     "subject": "the sun god in a golden chariot pulled by fiery white horses, a crown of blazing golden rays around his head, racing across a bright blazing golden-white sky full of sunlight, flames trailing behind the horses",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Helios_bright_7.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Helios_bright_8.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Helios_bright_7.png",
+       "denoise": 0.35
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Helios_bright_8.png",
+       "denoise": 0.35
+      }
+     ]
+    },
+    {
+     "note": "Stefan: round 2 too bright and washed out; Kontext gave draft 1002 a rich golden-orange sunrise with strong contrast",
+     "subject": "the sun god in a golden chariot pulled by fiery horses, a crown of blazing golden rays around his head, racing across a rich deep golden-orange sunrise sky, saturated warm colours, strong contrast, deep shadows, flames trailing behind the horses",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Helios_gold_7.png",
+       "denoise": 0.3
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Helios_gold_8.png",
+       "denoise": 0.3
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Helios_gold_7.png",
+       "denoise": 0.4
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Helios_gold_8.png",
+       "denoise": 0.4
+      }
+     ]
+    },
+    {
+     "note": "Stefan: the leftmost horse is nonsensical (two hindquarters merged); Kontext rebuilt it as one horse, or removed it, on the round 3 base",
+     "subject": "the sun god in a golden chariot pulled by fiery horses, a crown of blazing golden rays around his head, racing across a rich deep golden-orange sunrise sky, saturated warm colours, strong contrast, deep shadows, flames trailing behind the horses",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Helios_horse_7.png",
+       "denoise": 0.3
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Helios_horse_8.png",
+       "denoise": 0.3
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Helios_nohorse_7.png",
+       "denoise": 0.3
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Helios_horse_7.png",
+       "denoise": 0.38
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Hippeis",
+   "title": "Hippeis",
+   "text": "Mortal · 2 gold · 2/4\n",
+   "current": "Assets/Resources/Images/Cards/Hippeis.png",
+   "subject": "a horseman in a crested bronze helmet and a short red cloak riding a dark horse at a gallop, a spear in his hand, dust rising, dark storm sky, dark scene",
+   "tags": "cavalry, horseman"
+  },
+  {
+   "name": "Hippolyta",
+   "title": "Hippolyta",
+   "text": "Mortal · 2 gold · 3/3\nOn Enter: Grant adjacent Followers +2 attack and Sprint",
+   "current": "Assets/Resources/Images/Cards/Hippolyta.png",
+   "subject": "an amazon queen in a dark red tunic with a golden belt and a gold diadem, riding a rearing black horse and raising a spear above her head, dark sky, dark scene",
+   "tags": "amazon queen, horse, golden belt"
+  },
+  {
+   "name": "Hoplite",
+   "title": "Hoplite",
+   "text": "Mortal · 1 gold · 1/3\n",
+   "current": "Assets/Resources/Images/Cards/Hoplite.png",
+   "subject": "a heavy infantryman in a crested bronze helmet and bronze breastplate standing firm behind a large round bronze shield, his spear upright, a dark smoky battlefield behind him, dark scene",
+   "tags": "hoplite, shield, spear"
+  },
+  {
+   "name": "Hydra",
+   "title": "Hydra",
+   "text": "Monster · 3 gold · 1/6\nHeal damage at end of each turn and Gain that much attack",
+   "current": "Assets/Resources/Images/Cards/Hydra.png",
+   "subject": "a huge water serpent with nine long necks and nine snapping heads rising from a black swamp, its scales dark green, mist and reeds around it, dark scene",
+   "tags": "many-headed serpent, swamp",
+   "guard": false,
+   "rounds": [
+    {
+     "note": "auto: round 1 had one head; many heads added by Kontext, repainted in the house style",
+     "guard": false,
+     "subject": "a hydra, a huge green serpent monster with many heads on long writhing scaly necks rising from one body in a dark swamp, fanged snake heads, dark scene",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Hydra_k1003_7.png",
+       "denoise": 0.3
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Hydra_k1003_7.png",
+       "denoise": 0.4
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Hydra_k1002_7.png",
+       "denoise": 0.3
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Hydra_k1002_7.png",
+       "denoise": 0.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Icarus",
+   "title": "Icarus",
+   "text": "Mortal · 2 gold · 0/7\nAttack equals Icarus' missing health",
+   "current": "Assets/Resources/Images/Cards/Icarus.png",
+   "subject": "a young man with great wings of white feathers falling from the sky, feathers coming loose and scattering around him, a blazing sun above, a dark sea far below, his face calm, dark scene",
+   "tags": "falling, wax wings, sun"
+  },
+  {
+   "name": "Keres",
+   "title": "Keres",
+   "text": "Monster · 1 gold · 0/4\nWhen an adjacent Follower dies: Gain +2 attack",
+   "current": "Assets/Resources/Images/Cards/Keres.png",
+   "subject": "a winged death spirit in a tattered dark red robe with great black bat-like wings, crouching over the fallen on a dark battlefield, her clawed hands stained red, her face in shadow, dark scene",
+   "tags": "death spirit, battlefield"
+  },
+  {
+   "name": "Lamia",
+   "title": "Lamia",
+   "text": "Monster · 1 gold · 1/3\nLife Siphon",
+   "current": "Assets/Resources/Images/Cards/Lamia.png",
+   "subject": "a pale woman in a dark red gown standing in a moonlit grove, the hem of her gown becoming a long serpent tail of dark scales coiled behind her, her lips red, dark scene",
+   "tags": "serpent woman, red gown"
+  },
+  {
+   "name": "LastingGift",
+   "title": "Lasting Gift",
+   "text": "Spell · 0\nSpend all your Crops: Gain that much health",
+   "current": "Assets/Resources/Images/Cards/LastingGift.png",
+   "subject": "two cupped hands holding a split pomegranate with glistening red seeds, golden ears of wheat bound around the wrists, dark background, dark scene",
+   "tags": "pomegranate, wheat, hands"
+  },
+  {
+   "name": "Lightning",
+   "title": "Lightning",
+   "text": "Spell · 2\nDeal 2 Damage to all enemies",
+   "current": "Assets/Resources/Images/Cards/Lightning.jpg",
+   "subject": "a fork of white lightning striking down from a black storm cloud onto a rocky hilltop, the flash lighting a few tiny fleeing warriors, dark scene",
+   "tags": "lightning, storm",
+   "guard": false
+  },
+  {
+   "name": "MareofDiomedes",
+   "title": "Wild Mares",
+   "text": "Beast · 1 gold · 3/1\nSprint",
+   "current": "Assets/Resources/Images/Cards/MareofDiomedes.jpg",
+   "subject": "four wild black horses with red eyes rearing and stampeding, broken bronze chains hanging from their necks, dust and smoke, dark scene",
+   "tags": "wild mares, chains",
+   "guard": false
+  },
+  {
+   "name": "Medea",
+   "title": "Medea",
+   "text": "Mortal · 2 gold · 2/5\nWhen an adjacent Follower kills: Heal that Follower to full health",
+   "current": "Assets/Resources/Images/Cards/Medea.png",
+   "subject": "a dark-haired sorceress in a deep red robe stirring a smoking bronze cauldron, a bunch of green herbs in her other hand, a pale green glow rising from the brew onto her face, dark scene",
+   "tags": "sorceress, cauldron, herbs"
+  }
+ ]
+}

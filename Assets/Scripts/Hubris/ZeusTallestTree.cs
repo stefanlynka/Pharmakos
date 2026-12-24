@@ -162,8 +162,9 @@ public class GatheringStormTrinket : Trinket<GatheringStormTrinketEffectDef>, IH
 
     public override PlayerEffectDescriptionData GetDescriptionData()
     {
+        // Its own icon (Images/Icons/Trinkets/GatheringStorm, found by the base) once it has one; until then, the Sprint bolt.
         PlayerEffectDescriptionData data = base.GetDescriptionData();
-        data.Icon = Resources.Load<Sprite>("Images/Icons/SummaryMono/bolt");
+        if (data.Icon == null) data.Icon = Resources.Load<Sprite>("Images/Icons/SummaryMono/bolt");
         return data;
     }
 }
@@ -190,9 +191,9 @@ public class GatheringStormTrinketEffectDef : TrinketPlayerEffect
 
     public override PlayerEffectDescriptionData GetDescriptionData()
     {
+        // Its own icon (Images/Icons/Trinkets/GatheringStorm, found by the base) once it has one; until then, the Sprint bolt.
         PlayerEffectDescriptionData data = base.GetDescriptionData();
-        // Placeholder icon until it has its own: the Sprint bolt.
-        data.Icon = Resources.Load<Sprite>("Images/Icons/SummaryMono/bolt");
+        if (data.Icon == null) data.Icon = Resources.Load<Sprite>("Images/Icons/SummaryMono/bolt");
         return data;
     }
 

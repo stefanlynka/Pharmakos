@@ -1,0 +1,350 @@
+{
+ "group": "Restyle batch 4",
+ "defaults": {
+  "kind": "card",
+  "install": "Cards",
+  "aspect": "2/3",
+  "impasto": 0.5,
+  "guidance": 1.8,
+  "full": true
+ },
+ "items": [
+  {
+   "name": "Melpomene",
+   "subject": "a solemn muse in a deep blue robe holding a pale tragic theatre mask in one hand, her head bowed, a single candle burning beside her, dark background, dark scene",
+   "tags": "muse, tragic mask"
+  },
+  {
+   "name": "Menelaus",
+   "subject": "a fair-haired king in a bronze helmet and breastplate, wounded and bleeding at the arm, his round shield raised, spearmen rushing up behind him, dark scene",
+   "tags": "king, wounded, spearmen"
+  },
+  {
+   "name": "Minotaur",
+   "subject": "a huge man with the head of a bull, heavy curved horns and a dark hairy hide, wearing a dark leather kilt, standing in a dark stone corridor of a labyrinth, steam breathing from his nostrils, a bronze ring through his nose, dark scene",
+   "tags": "minotaur, labyrinth",
+   "guard": false,
+   "rounds": [
+    {
+     "note": "Stefan: darker, in a labyrinth",
+     "subject": "a huge man with the head of a bull, heavy curved horns and a dark hairy hide, wearing a dark leather kilt, standing in deep darkness in the narrow winding stone corridors of a maze, passages branching away into blackness on every side, lit only by a faint flickering torch, steam breathing from his nostrils, very dark, deep shadows, dark scene",
+     "variants": [
+      {},
+      {
+       "subject": "seen down a long narrow dark corridor of a stone labyrinth, the maze walls turning and branching into black passages, a huge man with the head of a bull and heavy curved horns looming at the far end in deep shadow, faint torchlight on the wet stone, very dark, deep shadows, dark scene"
+      }
+     ]
+    },
+    {
+     "note": "auto: round 2 was no darker than round 1; repainted from the current (very dark) art instead",
+     "subject": "a huge man with the head of a bull and heavy curved horns, a dark hairy hide, standing in near total darkness in a narrow stone corridor of a labyrinth, a maze pattern on the stone floor, only a faint cold light catching his horns and shoulders, almost black, deep shadows, dark scene",
+     "variants": [
+      {
+       "init": "current",
+       "denoise": 0.62
+      },
+      {
+       "init": "current",
+       "denoise": 0.72
+      }
+     ]
+    },
+    {
+     "note": "Stefan: darker, in a labyrinth, and a new image (round 3 copied the old one); two drafts start from a near-black init so the painting stays low-key",
+     "subject": "a huge man with the head of a bull, heavy curved horns and a dark hairy hide, wearing a dark leather kilt, prowling in near total darkness in the narrow winding stone corridors of a labyrinth, passages branching away into blackness, a faint dim torch far behind him catching the edges of his horns and shoulders, low key, almost black, deep shadows, dark scene",
+     "variants": [
+      {},
+      {
+       "init": "Claude/Art/restyle/_kontext/Minotaur_darkinit.png",
+       "denoise": 0.88
+      },
+      {
+       "subject": "looking down a long narrow pitch-dark corridor of a stone labyrinth, the maze walls turning and branching into blackness, a huge man with the head of a bull and heavy curved horns standing close in the foreground, lit only from below by a single dying torch on the floor, almost black, deep shadows, dark scene"
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Minotaur_darkinit.png",
+       "denoise": 0.92
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Myrmidon",
+   "subject": "a warrior in dark bronze armour and a black-crested helmet that hides his face, one of a long line of identical warriors stretching back into the gloom, spears raised, dark scene",
+   "tags": "myrmidon, dark armour",
+   "rounds": [
+    {
+     "note": "Stefan: a single warrior as the central figure, taking up most of the frame",
+     "subject": "a single warrior filling most of the painting, seen from the knees up in the centre, in dark bronze armour and a black-crested helmet that hides his face, a tall spear held upright, a long line of identical warriors small and faint in the gloom far behind him, dark scene"
+    }
+   ]
+  },
+  {
+   "name": "NemeanLion",
+   "subject": "a huge golden lion crouched in the mouth of a cave, broken arrows and a bent sword lying on the rock around it, dark background, dark scene",
+   "tags": "lion, broken arrows, cave",
+   "guard": false
+  },
+  {
+   "name": "OracleOfDelphi",
+   "subject": "a priestess in a white robe and veil seated on a tall bronze tripod over a crack in the temple floor, pale vapours rising around her, holding a laurel branch, dark temple, dark scene",
+   "tags": "oracle, tripod, vapours"
+  },
+  {
+   "name": "Pan",
+   "subject": "the god of the wild with curling goat horns and a shaggy beard, a leopard skin over his shoulders, playing a set of reed pipes in a dark forest at night, his eyes half closed, fireflies around him, dark scene",
+   "tags": "goat god, reed pipes, forest",
+   "rounds": [
+    {
+     "note": "Stefan: a little more mischievous and energetic",
+     "subject": "the god of the wild with curling goat horns, a shaggy beard and furry goat legs with hooves, a leopard skin over his shoulders, leaping and dancing wildly on one hoof in a dark forest at night, playing a set of reed pipes, a sly mischievous grin and glinting eyes, fireflies swirling around him, dark scene"
+    }
+   ]
+  },
+  {
+   "name": "Panic",
+   "subject": "a soldier in a bronze helmet fleeing through a dark forest at night, his shield dropped behind him, the huge shadow of horns looming in the trees, dark scene",
+   "tags": "panic, fleeing, dark forest",
+   "rounds": [
+    {
+     "note": "Stefan: redraft on draft 1004 (note '.'): variations of 1004",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/Panic/r1/Panic_draft_1004.png",
+       "denoise": 0.5
+      },
+      {
+       "init": "Claude/Art/restyle/Panic/r1/Panic_draft_1004.png",
+       "denoise": 0.62
+      }
+     ]
+    },
+    {
+     "note": "Stefan: more drafts, same prompt as round 1",
+     "subject": "a soldier in a bronze helmet fleeing through a dark forest at night, his shield dropped behind him, the huge shadow of horns looming in the trees, dark scene"
+    }
+   ]
+  },
+  {
+   "name": "Paris",
+   "subject": "a handsome young archer in a red Phrygian cap and a dark red cloak drawing a bow and aiming upward, the walls of a city behind him at dusk, dark scene",
+   "tags": "archer, phrygian cap"
+  },
+  {
+   "name": "Patroclus",
+   "subject": "a young warrior lying dying on the battlefield in shining bronze armour, his crested helmet fallen beside him, comrades kneeling around him, dark scene",
+   "tags": "fallen warrior, comrades",
+   "rounds": [
+    {
+     "note": "Stefan: Patroclus as a single central figure, kneeling",
+     "subject": "a single young warrior alone in the centre of the painting, kneeling wounded on one knee on a dark battlefield, in shining bronze armour too grand for him, his crested helmet fallen on the ground beside him, one hand pressed to a bleeding wound at his side, head bowed, smoke and the dim shapes of battle far behind him, dark scene"
+    },
+    {
+     "note": "Stefan: a single central figure kneeling, leaning back, looking up",
+     "subject": "a single young warrior alone in the centre of the painting, kneeling on both knees on a dark battlefield, leaning back with his head tilted up, looking up at the stormy sky, in shining bronze armour too grand for him, his crested helmet fallen on the ground beside him, blood at his side, smoke and the dim shapes of battle far behind him, dark scene",
+     "variants": [
+      {
+       "subject": "a single young warrior alone in the centre of the painting, kneeling on both knees on a dark battlefield, leaning back with his head tilted up, looking up at the stormy sky, in shining bronze armour too grand for him, his crested helmet fallen on the ground beside him, blood at his side, smoke and the dim shapes of battle far behind him, dark scene"
+      },
+      {
+       "init": "current",
+       "denoise": 0.72
+      }
+     ]
+    },
+    {
+     "note": "Stefan: single central figure kneeling, leaning back, looking up, turned towards the viewer",
+     "subject": "a single young warrior alone in the centre of the painting, facing the viewer, his body turned towards us, kneeling on both knees on a dark battlefield, leaning back with his face tilted up towards the stormy sky, in shining bronze armour too grand for him, his crested helmet fallen on the ground in front of him, blood at his side, smoke and the dim shapes of battle far behind him, dark scene",
+     "variants": [
+      {},
+      {
+       "init": "current",
+       "denoise": 0.76
+      }
+     ]
+    },
+    {
+     "note": "auto: round 4 faced the viewer but didn't look up; Kontext tilted his head back on drafts 4002 and 4003, repainted lightly",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Patroclus_up4002_7.png",
+       "denoise": 0.28
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Patroclus_up4003_7.png",
+       "denoise": 0.28
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Patroclus_up4002_7.png",
+       "denoise": 0.38
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Patroclus_up4003_7.png",
+       "denoise": 0.38
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Peltast",
+   "subject": "a young light skirmisher in a short tunic with a crescent-shaped wicker shield, throwing a javelin, dark sky, dark scene",
+   "tags": "peltast, javelin",
+   "rounds": [
+    {
+     "note": "Stefan: as the most basic unit it should look simple, not dynamic",
+     "subject": "a plain young light soldier standing still at ease, in a simple short tunic and leather cap, a small crescent-shaped wicker shield on his arm and two javelins held upright at his side, calm plain pose facing the viewer, simple dark background, dark scene"
+    },
+    {
+     "note": "Stefan: simple, not dynamic; a bit brighter; a simple white Greek tunic",
+     "subject": "a plain young light soldier standing still at ease facing the viewer, in a simple plain white Greek tunic belted at the waist and a leather cap, a small crescent-shaped wicker shield on his arm and two javelins held upright at his side, calm plain pose, a hazy pale sky and dry hills behind him, soft daylight, muted colours",
+     "variants": [
+      {},
+      {
+       "init": "current",
+       "denoise": 0.72
+      }
+     ]
+    },
+    {
+     "note": "Stefan: likes draft 4 (3004) but he can't be looking at the viewer; Kontext turned his gaze away, repainted lightly",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Peltast_away_7.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Peltast_away_8.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Peltast_away_7.png",
+       "denoise": 0.33
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Peltast_away_8.png",
+       "denoise": 0.33
+      }
+     ]
+    },
+    {
+     "note": "Stefan: round 4 looked too far to the side; a three-quarter view that follows how his body faces, eyes just past the viewer (Kontext on 3004, repainted lightly)",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Peltast_34_7.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Peltast_34_8.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Peltast_34_9.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Peltast_34_7.png",
+       "denoise": 0.33
+      }
+     ]
+    },
+    {
+     "note": "auto: round 5 mostly turned too little (only 5002 was a true three-quarter view); Kontext asked for a 30 degree turn",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Peltast_34b_10.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Peltast_34b_11.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Peltast_34b_12.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Peltast_34_8.png",
+       "denoise": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Perseus",
+   "subject": "a young hero in a winged helmet holding up a polished round bronze shield like a mirror and a curved sword, creeping through a dark cave, dark scene",
+   "tags": "hero, mirror shield, cave",
+   "text": "(art not used by any card now)"
+  },
+  {
+   "name": "Phalangite",
+   "subject": "a tight wall of soldiers with interlocked round bronze shields and long spears lowered forward, seen from the front, their helmeted faces in shadow, dust rising, dark scene",
+   "tags": "phalanx, shield wall, spears"
+  },
+  {
+   "name": "Podalirius",
+   "subject": "a young physician in a dark green cloak kneeling beside a wounded soldier and binding his arm with linen, a small leather bag of herbs open beside him, lamplight, dark scene",
+   "tags": "physician, wounded soldier"
+  },
+  {
+   "name": "Prey1",
+   "subject": "a young spotted fawn standing frozen in a dark forest clearing with its ears raised, a hunter's arrow stuck in a tree trunk beside it, dark scene",
+   "tags": "fawn, hunted",
+   "guard": false
+  },
+  {
+   "name": "Prey2",
+   "subject": "a brown hare crouched low in long grass at dusk with its ears up, the shadow of a hunting hound falling across the grass behind it, dark scene",
+   "tags": "hare, hunted",
+   "guard": false
+  },
+  {
+   "name": "Prey3",
+   "subject": "a young wild boar fleeing through dark undergrowth, arrows stuck in the ground around it, dark scene",
+   "tags": "boar, hunted",
+   "guard": false
+  },
+  {
+   "name": "Pyrrhus",
+   "subject": "a young red-haired warrior in blood-spattered bronze armour holding a sword, standing in a burning palace, gold treasure scattered at his feet, dark scene",
+   "tags": "young warrior, burning palace, gold",
+   "rounds": [
+    {
+     "note": "Stefan: armour doesn't look very Greek",
+     "subject": "a young red-haired ancient Greek hoplite warrior in a bronze muscle cuirass moulded like a bare torso, a pteruges skirt of leather strips, bronze greaves on his shins, a bronze corinthian helmet with a tall horsehair crest pushed up on his head, a round bronze hoplon shield and a short leaf-shaped sword spattered with blood, standing in a burning palace with gold treasure scattered at his feet, dark scene"
+    }
+   ]
+  },
+  {
+   "name": "Rat",
+   "subject": "a huge black rat with yellow teeth crouched on a heap of gnawed bones in a dark cave, its tail curled around them, dark scene",
+   "tags": "rat, bones",
+   "guard": false
+  },
+  {
+   "name": "Reflection",
+   "subject": "a young man in a dark blue cloak kneeling at the edge of a still dark pool and gazing at his own reflection in the water, the reflection lit by moonlight, dark scene",
+   "tags": "reflection, still pool",
+   "rounds": [
+    {
+     "note": "Stefan: doesn't feature his reflection in the water",
+     "subject": "a young man in a dark blue cloak lying on his front at the very edge of a still black pool, leaning over the water, and below him in the glassy water his own face is clearly mirrored, upside down, the reflection sharp and moonlit and filling the lower half of the painting, dark scene",
+     "variants": [
+      {},
+      {
+       "subject": "a still black pond seen from above at night: a young man's face looking down from the bank at the top of the painting, and his clear moonlit reflection mirrored upside down in the glassy water filling the lower half, white narcissus flowers at the water's edge, dark scene"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ReleasePrey",
+   "subject": "a small herd of deer bolting out of a broken wooden pen into a dark forest, dark scene",
+   "tags": "deer, released, forest",
+   "guard": false
+  }
+ ]
+}

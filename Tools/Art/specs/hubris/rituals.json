@@ -1,0 +1,236 @@
+{
+ "group": "Rituals",
+ "about": "Ritual paintings (Images/Rituals, 768x768). Prompts copy the god's look from the existing sibling painting (shown as 'in game now'); new gods (Prometheus, Hecate, Artemis, Pan) get their own static colour.",
+ "defaults": {
+  "kind": "god",
+  "install": "Rituals",
+  "aspect": "1/1",
+  "eyes": false
+ },
+ "items": [
+  {
+   "name": "HestiaMajor",
+   "title": "Hestia: The Common Hearth",
+   "text": "Give a Follower +1/+1 for each Follower you have\nCost: 6 Crop",
+   "current": "Assets/Resources/Images/Rituals/HestiaMinor.png",
+   "subject": "an ancient greek goddess, she is an old greek woman, she is wearing simple dark green traditional greek robes, she is standing behind a large round stone hearth with a tall fire, she is holding her hands out over the flames, many simple villagers sit around the hearth warming themselves, her eyes are completely covered by crackling green static, the background is the dark interior of a large wooden hall, she is fully clothed,",
+   "t5": "an impasto oil painting of an ancient greek goddess, she is an old greek woman, she is wearing simple dark green traditional greek robes, she is standing behind a large round stone hearth with a tall fire, she is holding her hands out over the flames, many simple villagers sit around the hearth warming themselves, her eyes are completely covered by crackling green static, the background is the dark interior of a large wooden hall, she is fully clothed, heavy thick brushstrokes,",
+   "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, static covering eyes, dark background,"
+  },
+  {
+   "name": "HeraMinor",
+   "title": "Hera: Hera's Vow",
+   "text": "Up to 5 of each offering don't disappear at the end of this turn\nCost: 1 Blood, 1 Crop, 1 Scroll",
+   "current": "Assets/Resources/Images/Rituals/HeraMajor.png",
+   "subject": "an ancient greek goddess, hera, the queen of the gods, she has long curly brown hair, she wears a golden crown, she is wearing a teal blue traditional greek robe with gold embroidery and a golden bodice, she is standing, she is holding a golden pomegranate to her chest with both hands, a peacock stands beside her, her eyes are covered by a burst of red static, the background is black, she is fully clothed,",
+   "t5": "an impasto oil painting of an ancient greek goddess, hera, the queen of the gods, she has long curly brown hair, she wears a golden crown, she is wearing a teal blue traditional greek robe with gold embroidery and a golden bodice, she is standing, she is holding a golden pomegranate to her chest with both hands, a peacock stands beside her, her eyes are covered by a burst of red static, the background is black, she is fully clothed, heavy thick brushstrokes,",
+   "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, static covering eyes, dark background,",
+   "rounds": [
+    {
+     "t5": "an impasto oil painting of an ancient greek goddess, hera, the queen of the gods, she has long curly brown hair, she wears a golden crown, she is wearing a teal blue traditional greek robe with gold embroidery that covers her from neck to ankle, with long sleeves, her chest and stomach are covered, she is standing, she is holding a golden pomegranate to her chest with both hands, a peacock stands beside her, her eyes are covered by a burst of red static, the background is black, she is fully clothed, heavy thick brushstrokes,",
+     "note": "auto: round 1 turned the golden bodice into bare midriffs and bra tops"
+    },
+    {
+     "t5": "an impasto oil painting of an ancient greek goddess, hera, the queen of the gods, she has long curly brown hair, she wears a golden crown, she is wearing a heavy long-sleeved teal blue gown with gold embroidery, buttoned up to her throat, a wide golden belt at her waist, no skin shows below her neck, she is standing, she is holding a golden pomegranate to her chest with both hands, a peacock stands beside her, her eyes are covered by a burst of red static, the background is black, she is fully clothed, modestly dressed, heavy thick brushstrokes,",
+     "note": "auto: round 2 still showed bare midriffs; now a heavy gown buttoned to the throat"
+    }
+   ]
+  },
+  {
+   "name": "AthenaMinor",
+   "title": "Athena: Pallas's Shield",
+   "text": "A Follower can't be damaged or destroyed until your next turn\nCost: 1 Blood, 2 Scroll",
+   "current": "Assets/Resources/Images/Rituals/AthenaMajor.png",
+   "subject": "a greek goddess, athena, she has short black hair, she is wearing dark blue traditional greek armor with dark red traditional greek robes, she is kneeling behind a large round bronze shield, she is holding the shield up, arrows are breaking against the shield, her eyes are covered by a horizontal line of dark blue and black static, the background is light grey stone, she is fully clothed,",
+   "t5": "an impasto oil painting of a greek goddess, athena, she has short black hair, she is wearing dark blue traditional greek armor with dark red traditional greek robes, she is kneeling behind a large round bronze shield, she is holding the shield up, arrows are breaking against the shield, her eyes are covered by a horizontal line of dark blue and black static, the background is light grey stone, she is fully clothed, heavy thick brushstrokes,",
+   "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, static covering eyes, dark background,",
+   "rounds": [
+    {
+     "t5": "an impasto oil painting of a greek goddess, athena, she has short black hair, she is wearing a dark blue bronze breastplate over long dark red traditional greek robes that cover her from neck to ankle, she is kneeling behind a large round bronze shield, she is holding the shield up, arrows are breaking against the shield, her eyes are covered by a horizontal line of dark blue and black static, the background is light grey stone, she is fully clothed, heavy thick brushstrokes,",
+     "note": "auto: round 1 turned the armour into bra-like tops"
+    },
+    {
+     "subject": "a greek goddess, athena, she is wearing a bronze corinthian helmet pulled low so its eye slits are dark and hide her eyes, a heavy dark blue cloak wrapped around her body over long dark red robes, she is kneeling behind a large round bronze shield, she is holding the shield up, arrows are breaking against the shield, the background is light grey stone, she is fully clothed,",
+     "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, dark background,",
+     "count": 12,
+     "note": "No breastplate (it kept turning into a bra top): a heavy cloak, and a corinthian helmet hides her eyes"
+    }
+   ]
+  },
+  {
+   "name": "HephaestusMinor",
+   "title": "Hephaestus: Forge a Tool",
+   "text": "Add a random free tool spell to your hand\nCost: 2 Bone, 1 Scroll",
+   "current": "Assets/Resources/Images/Rituals/HephaestusMajor.png",
+   "subject": "an ancient greek god, he has medium curly black hair, he is wearing white traditional greek robes, he is sitting at a workbench, he is holding up a curved bronze blade he has just forged, tools hang on the wall behind him, sparks drift in the air, his eyes are covered in a cloud of dark blue static, the background is a dark cave lit by the glow of a forge, he is fully clothed,",
+   "t5": "an impasto oil painting of an ancient greek god, he has medium curly black hair, he is wearing white traditional greek robes, he is sitting at a workbench, he is holding up a curved bronze blade he has just forged, tools hang on the wall behind him, sparks drift in the air, his eyes are covered in a cloud of dark blue static, the background is a dark cave lit by the glow of a forge, he is fully clothed, heavy thick brushstrokes,",
+   "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, static covering eyes, dark background,",
+   "rounds": [
+    {
+     "t5": "an impasto oil painting of an ancient greek god, he has medium curly black hair, he is wearing white traditional greek robes, he is sitting at a workbench, he is holding up a curved bronze blade he has just forged, tools hang on the wall behind him, sparks drift in the air, a thick band of dark blue static completely hides his eyes and the top of his nose, no eyes are visible, the background is a dark cave lit by the glow of a forge, he is fully clothed, heavy thick brushstrokes,",
+     "note": "Stefan: needs the eyes better obscured. A thicker band that hides the eyes and the top of the nose."
+    },
+    {
+     "subject": "an ancient greek god, he has medium curly black hair, he is wearing white traditional greek robes, he is sitting at an anvil, he is holding up a glowing bronze hammer he has just forged, sparks drift in the air, his eyes are covered in a cloud of dark blue static, the background is a dark cave lit by the glow of a forge, he is fully clothed,",
+     "count": 12,
+     "note": "A hammer instead of the blade, no tools on the wall, the shipped Hephaestus static wording"
+    },
+    {
+     "subject": "an ancient greek god, he has medium curly black hair, he is wearing white traditional greek robes, he is sitting at an anvil, he is holding up a glowing bronze hammer he has just forged, sparks drift in the air, his head is bowed over his work and his face is hidden in deep shadow, the background is a dark cave lit by the glow of a forge, he is fully clothed,",
+     "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, dark background,",
+     "count": 12,
+     "note": "Variant: no static, his face hidden in shadow as he bows over the work"
+    },
+    {
+     "subject": "an ancient greek god, he has medium curly black hair, he has a short black beard, he is wearing white traditional greek robes, he is sitting at a black iron anvil, he cradles a glowing white-hot lump of molten bronze in his bare cupped hands, bright orange sparks drift around him, his face is calm and lit from below by the glow, the background is a dark cave lit by the glow of a forge, he is fully clothed,",
+     "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, dark background,",
+     "count": 8,
+     "note": "Redesign (21 Dec): no tool shape; molten bronze in his hands. Eyes left uncovered here: the static band is painted on afterwards (Tools/Art/staticband.py)"
+    },
+    {
+     "subject": "an ancient greek god, he has medium curly black hair, he has a short black beard, he is wearing white traditional greek robes, he leans over a black iron anvil with both hands resting on its edges, a glowing orange-hot bar of bronze lies on the anvil between his hands, sparks drift in the air, his face is calm and lit from below by the glow, the background is a dark cave lit by the glow of a forge, he is fully clothed,",
+     "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, dark background,",
+     "count": 8,
+     "note": "Redesign (21 Dec): the glowing bar lies on the anvil, nothing held. Static painted on afterwards"
+    },
+    {
+     "subject": "an ancient greek god, he has medium curly black hair, he has a short black beard, he is wearing white traditional greek robes, he is sitting behind a dark blue and black anvil, he holds a glowing lump of molten bronze in his cupped hands above the anvil, a few small orange sparks drift around him, his face is calm, the background is a dark blue cave, he is fully clothed,",
+     "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, dark background,",
+     "count": 8,
+     "full": true,
+     "note": "Redo (21 Dec): the drafts' firelit orange drifted from the sibling painting; this keeps the sibling's palette (white robes, a dark blue cave, a blue-black anvil; the molten bronze is the one warm colour) and renders at full quality, so no finish repaint. Static painted on afterwards (staticband.py)"
+    },
+    {
+     "subject": "an ancient greek god, he has medium curly black hair, he has a short black beard, he is wearing white traditional greek robes, he leans over a dark blue and black anvil with both hands resting on its edges, a glowing orange-hot bar of bronze lies on the anvil between his hands, his face is calm, the background is a dark blue cave, he is fully clothed,",
+     "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, dark background,",
+     "count": 8,
+     "full": true,
+     "note": "Redo (21 Dec): the drafts' firelit orange drifted from the sibling painting; this keeps the sibling's palette (white robes, a dark blue cave, a blue-black anvil; the hot bar is the one warm colour) and renders at full quality, so no finish repaint. Static painted on afterwards (staticband.py)"
+    }
+   ]
+  },
+  {
+   "name": "DionysusMajor",
+   "title": "Dionysus: The Bacchanal",
+   "text": "For the rest of this turn, every offering you make is doubled\nCost: 5 Blood, 5 Crop",
+   "current": "Assets/Resources/Images/Rituals/DionysusMinor.png",
+   "subject": "an ancient greek god, he has medium curly brown hair, he has a short beard, he is wearing dark green traditional greek robes, he is standing with his arms raised, he is laughing, he is holding a wooden cup overflowing with wine above his head, wine is splashing, dancing revellers surround him in the firelight, a dark red line of static covers his eyes, the background is dark grapevines, he is fully clothed,",
+   "t5": "an impasto oil painting of an ancient greek god, he has medium curly brown hair, he has a short beard, he is wearing dark green traditional greek robes, he is standing with his arms raised, he is laughing, he is holding a wooden cup overflowing with wine above his head, wine is splashing, dancing revellers surround him in the firelight, a dark red line of static covers his eyes, the background is dark grapevines, he is fully clothed, heavy thick brushstrokes,",
+   "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, static covering eyes, dark background,",
+   "rounds": [
+    {
+     "t5": "an impasto oil painting of an ancient greek god, he has medium curly brown hair, he has a short beard, he is wearing dark green traditional greek robes, he is standing with his arms raised, he is laughing, he is holding a wooden cup overflowing with wine above his head, wine is splashing, dancing revellers surround him in the firelight, a thick band of dark red static completely hides his eyes and the top of his nose, no eyes are visible, the background is dark grapevines, he is fully clothed, heavy thick brushstrokes,",
+     "note": "Stefan: needs the eyes better obscured. A thicker band that hides the eyes and the top of the nose."
+    },
+    {
+     "subject": "an ancient greek god, he has medium curly brown hair, he has a short beard, he is wearing dark green traditional greek robes, he is standing with his arms raised, he is laughing, he is holding a wooden cup overflowing with wine above his head, wine is splashing, dancing revellers surround him in the firelight, his eyes are covered in a cloud of dark red static, the background is dark grapevines, he is fully clothed,",
+     "count": 12,
+     "note": "A cloud of static (Stefan: bands read as bandages or blood)"
+    },
+    {
+     "subject": "an ancient greek god, he has medium curly brown hair, he has a short beard, he is wearing dark green traditional greek robes, he is drinking deeply from a large wooden cup tipped up over his face so the cup hides his eyes, wine spills down his beard, dancing revellers surround him in the firelight, the background is dark grapevines, he is fully clothed,",
+     "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, dark background,",
+     "count": 12,
+     "note": "Variant: no static, the tipped-up cup hides his eyes as he drinks"
+    },
+    {
+     "subject": "an ancient greek god, he has medium curly brown hair, he has a short beard, he is wearing dark green traditional greek robes, he is standing with his arms raised, he is smiling, he is holding a wooden cup overflowing with wine above his head, wine is splashing, dancing revellers surround him in the firelight, the background is dark grapevines, he is fully clothed,",
+     "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, dark background,",
+     "count": 8,
+     "note": "Redesign (21 Dec): round 1's scene with the face uncovered; the static band is painted on afterwards (Tools/Art/staticband.py)"
+    },
+    {
+     "subject": "an ancient greek god, he has medium curly brown hair, he has a short beard, he is wearing dark green traditional greek robes, he is standing with his arms raised, he holds a wooden cup of dark red wine above his head, wine spills from the cup, revellers dance around him in the shadows, the background is deep red with dark grapevines and bunches of dark red grapes, he is fully clothed,",
+     "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, dark background,",
+     "count": 8,
+     "full": true,
+     "note": "Redo (21 Dec): the drafts' firelit orange drifted from the sibling painting; this keeps the sibling's palette (dark green robes against a deep red background of grapevines) and renders at full quality, so no finish repaint. Static painted on afterwards (staticband.py)"
+    }
+   ]
+  },
+  {
+   "name": "MuseMajor",
+   "title": "Muse: Calliope's Epic",
+   "text": "Deal damage to your opponent equal to the number of spells you've cast this turn\nCost: 4 Scroll",
+   "current": "Assets/Resources/Images/Rituals/MuseMinor.png",
+   "subject": "an ancient greek goddess, she is a young woman, she has short black wavy hair, she is wearing light blue traditional greek robes, she is standing on the steps of a marble temple, she is reciting with one arm raised, a long scroll unrolls from her other hand and spills down the steps, her eyes are heavily obscured by black static, there are white marble columns behind her, the sky is pale blue, she is fully clothed,",
+   "t5": "an impasto oil painting of an ancient greek goddess, she is a young woman, she has short black wavy hair, she is wearing light blue traditional greek robes, she is standing on the steps of a marble temple, she is reciting with one arm raised, a long scroll unrolls from her other hand and spills down the steps, her eyes are heavily obscured by black static, there are white marble columns behind her, the sky is pale blue, she is fully clothed, heavy thick brushstrokes,",
+   "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, static covering eyes, dark background,"
+  },
+  {
+   "name": "PrometheusMinor",
+   "title": "Prometheus: Stolen Fire",
+   "text": "Lose 2 life. Add a First Flame to your hand\nCost: 1 Blood, 1 Scroll",
+   "current": null,
+   "subject": "an ancient titan, prometheus, he is a strong bearded man with long dark hair, he is wearing ragged dark brown traditional greek robes, he is crouching, he is shielding a small burning flame inside a hollow fennel stalk with his hand, his eyes are covered by a horizontal line of orange and black static, the background is a dark mountain under a night sky, he is fully clothed,",
+   "t5": "an impasto oil painting of an ancient titan, prometheus, he is a strong bearded man with long dark hair, he is wearing ragged dark brown traditional greek robes, he is crouching, he is shielding a small burning flame inside a hollow fennel stalk with his hand, his eyes are covered by a horizontal line of orange and black static, the background is a dark mountain under a night sky, he is fully clothed, heavy thick brushstrokes,",
+   "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, static covering eyes, dark background,"
+  },
+  {
+   "name": "HecateMinor",
+   "title": "Hecate: Hecate's Supper",
+   "text": "Discard your hand, then draw that many cards\nCost: 1 Bone, 1 Scroll",
+   "current": null,
+   "subject": "an ancient greek goddess, hecate, she has long straight black hair, she is wearing black and deep purple traditional greek robes, she is standing at a crossroads at night, she holds a burning torch in each hand, offerings of bread, eggs and fish lie on the ground at her feet, a black dog sits beside her, her eyes are covered by a horizontal line of purple and black static, the background is the dark night, she is fully clothed,",
+   "t5": "an impasto oil painting of an ancient greek goddess, hecate, she has long straight black hair, she is wearing black and deep purple traditional greek robes, she is standing at a crossroads at night, she holds a burning torch in each hand, offerings of bread, eggs and fish lie on the ground at her feet, a black dog sits beside her, her eyes are covered by a horizontal line of purple and black static, the background is the dark night, she is fully clothed, heavy thick brushstrokes,",
+   "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, static covering eyes, dark background,"
+  },
+  {
+   "name": "HecateMajor",
+   "title": "Hecate: Dark of the Moon",
+   "text": "When you discard a card, gain 1 Bone (3 times a turn)\nCost: 3 Bone, 3 Scroll",
+   "current": null,
+   "subject": "an ancient greek goddess, hecate, she has long straight black hair, she is wearing black and deep purple traditional greek robes, she is sitting on a throne of black stone, a thin crescent moon is going dark behind her head, she holds a large iron key, three black dogs lie at her feet, her eyes are covered by a horizontal line of purple and black static, the background is a black starless sky, she is fully clothed,",
+   "t5": "an impasto oil painting of an ancient greek goddess, hecate, she has long straight black hair, she is wearing black and deep purple traditional greek robes, she is sitting on a throne of black stone, a thin crescent moon is going dark behind her head, she holds a large iron key, three black dogs lie at her feet, her eyes are covered by a horizontal line of purple and black static, the background is a black starless sky, she is fully clothed, heavy thick brushstrokes,",
+   "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, static covering eyes, dark background,"
+  },
+  {
+   "name": "ArtemisMinor",
+   "title": "Artemis: Loose the Hounds",
+   "text": "Sacrifice a Follower, then summon a 1/1 Hound with Sprint in its place\nCost: 1 Blood, 1 Bone, 1 Crop",
+   "current": null,
+   "subject": "an ancient greek goddess, artemis, the huntress, she has long auburn hair tied back, she is wearing a silver grey hunting chiton with a deer skin over her shoulder, she is unleashing two lean black hunting hounds, the hounds are bounding forward, her eyes are covered by a horizontal line of silver and black static, the background is a dark forest under moonlight, she is fully clothed,",
+   "t5": "an impasto oil painting of an ancient greek goddess, artemis, the huntress, she has long auburn hair tied back, she is wearing a silver grey hunting chiton with a deer skin over her shoulder, she is unleashing two lean black hunting hounds, the hounds are bounding forward, her eyes are covered by a horizontal line of silver and black static, the background is a dark forest under moonlight, she is fully clothed, heavy thick brushstrokes,",
+   "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, static covering eyes, dark background,",
+   "rounds": [
+    {
+     "t5": "an impasto oil painting of an ancient greek goddess, artemis, the huntress, she has long auburn hair tied back, she is wearing a long silver grey hunting chiton that covers her from neck to knee, with a deer skin cloak over her shoulders, her chest and stomach are covered, she is unleashing two lean black hunting hounds, the hounds are bounding forward, her eyes are covered by a horizontal line of silver and black static, the background is a dark forest under moonlight, she is fully clothed, heavy thick brushstrokes,",
+     "note": "auto: round 1 drifted to low-cut tops and bare midriffs"
+    }
+   ]
+  },
+  {
+   "name": "ArtemisMajor",
+   "title": "Artemis: Mistress of Beasts",
+   "text": "When one of your Beasts kills an enemy, summon a 1/1 Hound with Sprint\nCost: 2 Blood, 2 Bone, 3 Crop",
+   "current": null,
+   "subject": "an ancient greek goddess, artemis, the mistress of beasts, she has long auburn hair tied back, she is wearing a silver grey hunting chiton with a deer skin over her shoulder, she is standing with her arms spread, she holds a stag by its antlers in one hand and a lion by its mane in the other, wild animals gather around her, her eyes are covered by a horizontal line of silver and black static, the background is a dark forest under moonlight, she is fully clothed,",
+   "t5": "an impasto oil painting of an ancient greek goddess, artemis, the mistress of beasts, she has long auburn hair tied back, she is wearing a silver grey hunting chiton with a deer skin over her shoulder, she is standing with her arms spread, she holds a stag by its antlers in one hand and a lion by its mane in the other, wild animals gather around her, her eyes are covered by a horizontal line of silver and black static, the background is a dark forest under moonlight, she is fully clothed, heavy thick brushstrokes,",
+   "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, static covering eyes, dark background,",
+   "rounds": [
+    {
+     "t5": "an impasto oil painting of an ancient greek goddess, artemis, the mistress of beasts, she has long auburn hair tied back, she is wearing a long silver grey hunting chiton that covers her from neck to knee, with a deer skin cloak over her shoulders, her chest and stomach are covered, she is standing with her arms spread, she holds a stag by its antlers in one hand and a lion by its mane in the other, wild animals gather around her, her eyes are covered by a horizontal line of silver and black static, the background is a dark forest under moonlight, she is fully clothed, heavy thick brushstrokes,",
+     "note": "auto: round 1 drifted to low-cut tops and bare midriffs"
+    }
+   ]
+  },
+  {
+   "name": "PanMinor",
+   "title": "Pan: Pan's Pipes",
+   "text": "Add a Panic to your hand\nCost: 1 Blood, 1 Crop",
+   "current": null,
+   "subject": "an ancient greek god, pan, he has curling goat horns, wild brown hair and a pointed beard, he has the shaggy legs of a goat, he is wearing a rough dark green cloak that covers his chest, he is sitting on a rock playing reed pan pipes, his eyes are covered by a horizontal line of dark green and black static, the background is dark tangled woods, he is fully clothed,",
+   "t5": "an impasto oil painting of an ancient greek god, pan, he has curling goat horns, wild brown hair and a pointed beard, he has the shaggy legs of a goat, he is wearing a rough dark green cloak that covers his chest, he is sitting on a rock playing reed pan pipes, his eyes are covered by a horizontal line of dark green and black static, the background is dark tangled woods, he is fully clothed, heavy thick brushstrokes,",
+   "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, static covering eyes, dark background,"
+  },
+  {
+   "name": "PanMajor",
+   "title": "Pan: Panic Fear",
+   "text": "At the start of your turn, add two Panics to your hand\nCost: 3 Blood, 3 Crop",
+   "current": null,
+   "subject": "an ancient greek god, pan, he has curling goat horns, wild brown hair and a pointed beard, he has the shaggy legs of a goat, he is wearing a rough dark green cloak that covers his chest, he is standing on a hilltop at night, he is shouting with his mouth open wide in a terrible cry, small soldiers flee in panic below him, his eyes are covered by a horizontal line of dark green and black static, the background is a dark stormy sky, he is fully clothed,",
+   "t5": "an impasto oil painting of an ancient greek god, pan, he has curling goat horns, wild brown hair and a pointed beard, he has the shaggy legs of a goat, he is wearing a rough dark green cloak that covers his chest, he is standing on a hilltop at night, he is shouting with his mouth open wide in a terrible cry, small soldiers flee in panic below him, his eyes are covered by a horizontal line of dark green and black static, the background is a dark stormy sky, he is fully clothed, heavy thick brushstrokes,",
+   "clip_l": "oil painting, chiaroscuro, high renaissance, ancient greek, highly saturated color, impasto,\nGreek Mythology, God, static covering eyes, dark background,"
+  }
+ ]
+}

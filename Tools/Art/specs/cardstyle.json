@@ -1,0 +1,31 @@
+{
+  "run": "cardstyle",
+  "about": "Card style test (2026-12-18). Stefan's favourite cards (Ataphoi, Gnaw, Phantasma, Shade, FinalRites: June 2026; TwistOfFate: March) are dark, rough and not glossy. Two recipes on the same Hubris subjects and seeds: J = the June cards (text-to-image, one dark subject, impasto 0.2); T = TwistOfFate (start from a black frame at denoise 0.98, impasto 0.5).",
+  "seeds": [101, 202],
+  "jobs": [
+    {"name": "Brontes-J", "kind": "card", "tags": "cyclops, one eye, thunderbolt, dark",
+     "subject": "a hulking cyclops with one huge glaring eye in the middle of his forehead, he is hunched over a glowing white thunderbolt, dark background, dark scene"},
+    {"name": "Brontes-T", "kind": "card", "init": "black", "impasto": 0.5, "tags": "cyclops, one eye, thunderbolt, dark",
+     "subject": "a hulking cyclops with one huge glaring eye in the middle of his forehead, he is hunched over a glowing white thunderbolt, dark background, dark scene"},
+    {"name": "Ganymede-J", "kind": "card", "tags": "cupbearer, golden cup, dark",
+     "subject": "a pale young cupbearer in dark robes holding up a golden cup that glows in the darkness, dark background, dark scene"},
+    {"name": "Ganymede-T", "kind": "card", "init": "black", "impasto": 0.5, "tags": "cupbearer, golden cup, dark",
+     "subject": "a pale young cupbearer in dark robes holding up a golden cup that glows in the darkness, dark background, dark scene"},
+    {"name": "Acolyte-J", "kind": "card", "tags": "acolyte, kneeling, lightning, dark",
+     "subject": "a hooded acolyte in white robes kneeling with a small crackling lightning bolt held in both hands, the light of the bolt is the only light, dark background, dark scene"},
+    {"name": "Acolyte-T", "kind": "card", "init": "black", "impasto": 0.5, "tags": "acolyte, kneeling, lightning, dark",
+     "subject": "a hooded acolyte in white robes kneeling with a small crackling lightning bolt held in both hands, the light of the bolt is the only light, dark background, dark scene"},
+    {"name": "Doomed-J", "kind": "card", "tags": "doomed, thread, dark",
+     "subject": "a gaunt grey figure in tattered robes walking away into the darkness, a single severed golden thread hangs above him, dark background, dark scene"},
+    {"name": "Doomed-T", "kind": "card", "init": "black", "impasto": 0.5, "tags": "doomed, thread, dark",
+     "subject": "a gaunt grey figure in tattered robes walking away into the darkness, a single severed golden thread hangs above him, dark background, dark scene"},
+    {"name": "Eagle-J", "kind": "card", "guard": false, "tags": "eagle, lightning, dark",
+     "subject": "a great golden eagle with its wings spread wide, white lightning crackling through its feathers, dark background, dark scene"},
+    {"name": "Eagle-T", "kind": "card", "guard": false, "init": "black", "impasto": 0.5, "tags": "eagle, lightning, dark",
+     "subject": "a great golden eagle with its wings spread wide, white lightning crackling through its feathers, dark background, dark scene"},
+    {"name": "Thunderclap-J", "kind": "card", "guard": false, "tags": "lightning, blast, dark",
+     "subject": "a single jagged bolt of white lightning striking the ground, a burst of white light and dust, dark background, dark scene"},
+    {"name": "Thunderclap-T", "kind": "card", "guard": false, "init": "black", "impasto": 0.5, "tags": "lightning, blast, dark",
+     "subject": "a single jagged bolt of white lightning striking the ground, a burst of white light and dust, dark background, dark scene"}
+  ]
+}

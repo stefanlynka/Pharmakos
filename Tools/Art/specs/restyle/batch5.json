@@ -1,0 +1,532 @@
+{
+ "group": "Restyle batch 5",
+ "defaults": {
+  "kind": "card",
+  "install": "Cards",
+  "aspect": "2/3",
+  "impasto": 0.5,
+  "guidance": 1.8,
+  "full": true
+ },
+ "items": [
+  {
+   "name": "Restoration",
+   "title": "Restoration",
+   "text": "Spell · 0\nHeal a Follower to full health. You gain that much Life",
+   "current": "Assets/Resources/Images/Cards/Restoration.png",
+   "subject": "a healer's hands pressing a poultice of green herbs onto a wounded arm, a bronze bowl of water beside them, warm lamplight, dark background, dark scene",
+   "tags": "healing hands, herbs",
+   "rounds": [
+    {
+     "note": "Stefan: closer focus on the herbs",
+     "subject": "close-up of a healer's two hands holding a bundle of fresh green healing herbs and leaves, laurel, sage and small white flowers, pressing them onto a bandaged wounded forearm, the herbs large and in sharp focus filling the centre of the painting, a bronze bowl edge at the bottom, warm lamplight, dark background, dark scene",
+     "variants": [
+      {},
+      {
+       "subject": "close-up of a healer's hands crushing fresh green herbs and small white flowers in a bronze mortar, green juice and torn leaves, a strip of linen bandage beside it, the herbs large and in sharp focus filling the painting, warm lamplight, dark background, dark scene"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Reverie",
+   "title": "Reverie",
+   "text": "Spell · 1\nGive a Follower +3 Health and gain 3 Life",
+   "current": "Assets/Resources/Images/Cards/Reverie.jpg",
+   "subject": "two hands raising clay cups of dark red wine together in a toast over a stone table of fruit, the moon shining on the sea behind, dark scene",
+   "tags": "toast, wine cups, moonlight"
+  },
+  {
+   "name": "RiverStyx",
+   "title": "River Styx",
+   "text": "Spell · 2\nDeal 1 damage to all Characters for each Follower that has died this turn",
+   "current": "Assets/Resources/Images/Cards/RiverStyx.png",
+   "subject": "the black river of the underworld flowing through a vast dark cavern, pale ghostly figures of the dead reaching up out of the dark water, a faint blue glow, dark scene",
+   "tags": "underworld river, ghosts",
+   "guard": false,
+   "rounds": [
+    {
+     "note": "Stefan: make the water stand out more (on draft 1001)",
+     "subject": "the black river of the underworld flowing through a vast dark cavern, the river water glowing a bright eerie cyan blue, luminous and shimmering, standing out sharply against the dark rock, a pale glow in the cave mouth, dark scene",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/RiverStyx_water_7.png",
+       "denoise": 0.3
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/RiverStyx_water_8.png",
+       "denoise": 0.3
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/RiverStyx_water_7.png",
+       "denoise": 0.4
+      },
+      {
+       "init": "Claude/Art/restyle/RiverStyx/r1/RiverStyx_draft_1001.png",
+       "denoise": 0.55
+      }
+     ]
+    },
+    {
+     "note": "Stefan: water to stand out more, but not as bright as round 2; round 1 draft 1001 and round 2 blended, repainted lightly",
+     "subject": "the black river of the underworld flowing through a vast dark cavern, the river water a deep dark teal blue with a soft eerie glow, standing out against the dark rock, a pale moon in the cave mouth, dark scene",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/RiverStyx_mid_2001_45.png",
+       "denoise": 0.3
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/RiverStyx_mid_2002_45.png",
+       "denoise": 0.3
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/RiverStyx_mid_2001_60.png",
+       "denoise": 0.3
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/RiverStyx_mid_2002_60.png",
+       "denoise": 0.3
+      }
+     ]
+    },
+    {
+     "note": "Stefan: water to stand out more but not too bright, and raging",
+     "subject": "the river of the underworld as a raging torrent crashing through a vast dark cavern, churning dark teal-blue water with a soft eerie glow, white foam and spray bursting over black rocks, standing out against the dark rock, a pale moon in the cave mouth, dark scene",
+     "variants": [
+      {},
+      {
+       "init": "Assets/Resources/Images/Cards/RiverStyx.png",
+       "denoise": 0.72
+      }
+     ]
+    },
+    {
+     "note": "Stefan: likes round 4 draft 3 (4003) but the water a darker blue, like the current art's colour balance; teal shifted to deep blue (by hue, and by Kontext), repainted lightly",
+     "subject": "the river of the underworld as a raging torrent crashing through a vast dark cavern, churning deep dark navy blue water, white foam and spray bursting over black rocks, a pale moon in the cave mouth, dark scene",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Styx_blue_c.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Styx_navy_7.png",
+       "denoise": 0.3
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Styx_blue_c.png",
+       "denoise": 0.35
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Styx_blue_a.png",
+       "denoise": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Sarpedon",
+   "title": "Sarpedon",
+   "text": "Mortal · 3 gold · 2/5\nOn Attack: Give Adjacent Followers +1/+1",
+   "current": "Assets/Resources/Images/Cards/Sarpedon.jpg",
+   "subject": "a tall king in bronze armour and a deep blue cloak with a spear and a round shield, standing on a hill under a dark sky raining drops of blood, dark scene",
+   "tags": "king, rain of blood"
+  },
+  {
+   "name": "Satyr",
+   "title": "Satyr",
+   "text": "Mortal · 1 gold · 2/1\nOn Death: Draw a card",
+   "current": "Assets/Resources/Images/Cards/Satyr.jpg",
+   "subject": "a satyr with small curling horns, pointed ears and shaggy goat legs, dancing and playing a double flute in a dark forest, grapes and ivy around him, dark scene",
+   "tags": "satyr, double flute"
+  },
+  {
+   "name": "Scry",
+   "title": "Scry",
+   "text": "Spell · 1\nDraw 2 Cards",
+   "current": "Assets/Resources/Images/Cards/Scry.png",
+   "subject": "a hand touching the surface of dark water in a carved stone bowl, ripples spreading, faint visions of light glowing in the water, dark background, dark scene",
+   "tags": "scrying bowl, hand, water",
+   "rounds": [
+    {
+     "note": "Stefan: water should be more blue",
+     "subject": "a hand touching the surface of bright clear blue water in a carved stone bowl, the water a vivid luminous sapphire blue glowing from within, ripples spreading, faint visions of light in the blue water, dark background, dark scene"
+    },
+    {
+     "note": "Stefan: water more blue; a single hand touching the water is the focal point",
+     "subject": "close up of one single hand reaching down from the top of the picture, one fingertip just touching the surface of vivid luminous sapphire blue water in a carved stone bowl, ripples spreading from the fingertip, only one hand, the hand is the focus, faint visions of light in the blue water, dark background, dark scene",
+     "variants": [
+      {},
+      {
+       "init": "Assets/Resources/Images/Cards/Scry.png",
+       "denoise": 0.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Scylla",
+   "title": "Scylla",
+   "text": "Monster · 5 gold · 0/6\nAt the end of your turn, Deal 1 damage to an adjacent enemy 6 times",
+   "current": "Assets/Resources/Images/Cards/Scylla.png",
+   "subject": "a monster rising out of a dark sea at the foot of a cliff, six long serpent necks ending in snarling dog-like heads, broken oars in the foam, dark storm, dark scene",
+   "tags": "sea monster, six heads",
+   "guard": false
+  },
+  {
+   "name": "Sheep",
+   "title": "Sheep",
+   "text": "Beast · 0 gold · 0/1\nOn Death: Gain 1 Gold",
+   "current": "Assets/Resources/Images/Cards/Sheep.png",
+   "subject": "a single white sheep standing on a dark rocky hillside at dusk, a small bronze bell at its neck, dark scene",
+   "tags": "sheep, hillside",
+   "guard": false,
+   "rounds": [
+    {
+     "note": "Stefan: a little brighter composition, greener grass",
+     "subject": "a single white sheep standing on a green grassy hillside, lush bright green grass, warm golden evening light, a small bronze bell at its neck, distant hills and a pale sky behind"
+    },
+    {
+     "note": "Stefan: likes draft 1 (2001); the sky a bit bluer so the wool stands out; Kontext on 2001, repainted lightly",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Sheep_blue_7.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Sheep_blue_8.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Sheep_blue_7.png",
+       "denoise": 0.33
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Sheep_blue_8.png",
+       "denoise": 0.33
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ShieldofAjax",
+   "title": "Shield of Ajax",
+   "text": "Spell · 1\nGive a Follower +2 Health and Taunt",
+   "current": "Assets/Resources/Images/Cards/ShieldofAjax.png",
+   "subject": "a huge tall shield made of seven layers of oxhide with a bronze rim, standing on its edge against a rock, battered and scratched, dark background, dark scene",
+   "tags": "great shield, oxhide",
+   "guard": false
+  },
+  {
+   "name": "Siren",
+   "title": "Siren",
+   "text": "Monster · 1 gold · 1/1\nOn Attacked:\nDeal 2 damage",
+   "current": "Assets/Resources/Images/Cards/Siren.png",
+   "subject": "a siren, a large dark bird with broad wings and taloned bird feet and the head of a woman, her chest covered in dark feathers, perched on a sea rock and singing, a ship passing on the dark sea below, dark scene",
+   "tags": "siren, bird woman, sea rock",
+   "guard": false,
+   "rounds": [
+    {
+     "note": "auto: round 1 drew plain birds; a woman's head added by Kontext, repainted in the house style",
+     "guard": false,
+     "subject": "a siren, a great dark bird with the head and long black hair of a pale sinister woman, perched on a sea rock, a ship on the dark sea behind, oil painting, dark scene",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Siren_k1002_7.png",
+       "denoise": 0.35
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Siren_k1004_7.png",
+       "denoise": 0.35
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Siren_k1002_7.png",
+       "denoise": 0.45
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Siren_k1004_7.png",
+       "denoise": 0.45
+      }
+     ]
+    },
+    {
+     "note": "Stefan: mermaid look, not the bird look",
+     "guard": true,
+     "subject": "a sinister mermaid, a pale woman with long wet black hair and a long dark green scaled fish tail, wearing a draped dark sea-green robe that fully covers her chest and shoulders, she is fully clothed, sitting on a wave-lashed sea rock and singing, a ship passing on the dark stormy sea behind her, dark scene",
+     "count": 5
+    },
+    {
+     "note": "Stefan: keep the mermaid; a little more colour in her green and the blue of the water",
+     "subject": "a sinister mermaid, a pale woman with long wet black hair and a long rich emerald green scaled fish tail, wearing a draped emerald sea-green robe that fully covers her chest and shoulders, she is fully clothed, sitting on a wave-lashed sea rock and singing, a ship passing on a deep blue stormy sea behind her, rich saturated sea blues and greens, dark scene",
+     "variants": [
+      {},
+      {
+       "init": "Claude/Art/restyle/Siren/r3/Siren_draft_3001.png",
+       "denoise": 0.55
+      }
+     ]
+    },
+    {
+     "note": "Stefan: round 4 draft 2 (4003) is great but the raised hand needs fixing; Kontext fixed the hand, repainted lightly",
+     "count": 4,
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Siren_hand_7.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Siren_hand_8.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Siren_hand_7.png",
+       "denoise": 0.33
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Siren_hand_8.png",
+       "denoise": 0.33
+      }
+     ]
+    },
+    {
+     "note": "Stefan: more drafts, same prompt (new Kontext hand fixes on 4003, repainted)",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Siren_hand_9.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Siren_hand_10.png",
+       "denoise": 0.25
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Siren_hand_9.png",
+       "denoise": 0.33
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Siren_hand_10.png",
+       "denoise": 0.33
+      }
+     ]
+    },
+    {
+     "note": "Stefan: her raised arm and hand still look wrong, and the hand is too big; Kontext changed the pose on 4003 (arm resting on the rock, or reaching to the ship), repainted lightly",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Siren_armdown_7.png",
+       "denoise": 0.28
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Siren_armreach_7.png",
+       "denoise": 0.28
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Siren_armdown_8.png",
+       "denoise": 0.28
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Siren_armreach_8.png",
+       "denoise": 0.28
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Smite",
+   "title": "Smite",
+   "text": "Spell · 1\nDeal 3 Damage to a Follower",
+   "current": "Assets/Resources/Images/Cards/Smite.png",
+   "subject": "a single beam of blinding light striking down from a break in black storm clouds onto a lone warrior on a rock, who staggers back, dark scene",
+   "tags": "divine strike, beam of light",
+   "rounds": [
+    {
+     "note": "Stefan: the smite should do devastating damage to the person, not just a light shining",
+     "subject": "a blinding bolt of divine lightning striking a warrior full in the chest from black storm clouds, the blast hurling him backwards off his feet, his bronze armour cracking and glowing white hot, his shield shattering, fire and sparks bursting around him and the rock exploding beneath him, dark scene",
+     "variants": [
+      {},
+      {
+       "subject": "a terrible column of divine fire and lightning smashing down from black storm clouds onto a warrior, who is thrown to the ground and burning, his armour blasted apart and his spear snapped, the earth around him cratered and on fire, dark scene"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "StygianPact",
+   "title": "Stygian Pact",
+   "text": "Spell · 1\nGive a Follower +1 Attack and Life Siphon",
+   "current": "Assets/Resources/Images/Cards/StygianPact.png",
+   "subject": "a hooded figure kneeling at the bank of a black river and drinking dark water from cupped hands, gold coins glinting as they sink in the water, dark scene",
+   "tags": "pact, black river, coins"
+  },
+  {
+   "name": "StymphalianBird",
+   "title": "Stymphalian Bird",
+   "text": "Beast · 1 gold · 5/1\n",
+   "current": "Assets/Resources/Images/Cards/StymphalianBird.jpg",
+   "subject": "a monstrous bird with feathers of sharp bronze metal, a long cruel beak and bronze talons, diving out of a dark sky over a swamp, its metal feathers glinting, dark scene",
+   "tags": "bronze bird, monster",
+   "guard": false
+  },
+  {
+   "name": "Talaria",
+   "title": "Talaria",
+   "text": "Spell · 0\nGive a Follower Sprint",
+   "current": "Assets/Resources/Images/Cards/Talaria.png",
+   "subject": "a pair of feet in golden winged sandals stepping off a stone ledge into the air, small white wings at the ankles, a few feathers drifting, dark background, dark scene",
+   "tags": "winged sandals",
+   "rounds": [
+    {
+     "note": "Stefan: needs wings on the sandals. Kontext drew whole doves, so this round repaints the current art (which has winged sandals) in the house style",
+     "subject": "close-up of a man's feet and shins in golden sandals, each sandal with a pair of white feathered wings growing from its heel strap at the ankle, standing on a stone floor, a golden tunic hem above, warm lamplight, dark background, dark scene",
+     "variants": [
+      {
+       "init": "Assets/Resources/Images/Cards/Talaria.png",
+       "denoise": 0.55
+      },
+      {
+       "init": "Assets/Resources/Images/Cards/Talaria.png",
+       "denoise": 0.62
+      },
+      {
+       "init": "Assets/Resources/Images/Cards/Talaria.png",
+       "denoise": 0.68
+      },
+      {
+       "init": "Assets/Resources/Images/Cards/Talaria.png",
+       "denoise": 0.74
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Thureophoros",
+   "title": "Thureophoros",
+   "text": "Mortal · 1 gold · 1/4\nTaunt",
+   "current": "Assets/Resources/Images/Cards/Thureophoros.png",
+   "subject": "a soldier crouched behind a tall oval wooden shield with a bronze boss, his spear thrust forward over it, arrows stuck in the shield, standing his ground, dark scene",
+   "tags": "oval shield, spear"
+  },
+  {
+   "name": "Titanomachy",
+   "title": "Titanomachy",
+   "text": "Spell · 1\nIf there are two or more Followers with at least 3 Attack, destroy all Followers",
+   "current": "Assets/Resources/Images/Cards/Titanomachy.png",
+   "subject": "giant titans and gods battling among falling mountains, lightning striking, boulders hurled through the air, tiny figures crushed below, dark storm, dark scene",
+   "tags": "war of titans, lightning"
+  },
+  {
+   "name": "Toxotes",
+   "title": "Toxotes",
+   "text": "Mortal · 1 gold · 1/2\nArcher",
+   "current": "Assets/Resources/Images/Cards/Toxotes.png",
+   "subject": "an archer in a pointed cap and patterned trousers kneeling on a rock and drawing a curved bow, dark scene",
+   "tags": "archer, curved bow"
+  },
+  {
+   "name": "TrojanHorse",
+   "title": "Trojan Horse",
+   "text": "Mortal · 1 gold · 0/2\nOn Death: Summon Three 1/1 Peltasts",
+   "current": "Assets/Resources/Images/Cards/TrojanHorse.jpg",
+   "subject": "a gigantic wooden horse on wheels standing before the dark gates of a city at night, a hatch open in its belly with warriors climbing down a rope, torchlight, dark scene",
+   "tags": "wooden horse, night"
+  },
+  {
+   "name": "Typhon",
+   "title": "Typhon",
+   "text": "Monster · 5 gold · 4/6\nAdjacent Followers and Typhon have 'On Kill: Can attack again'",
+   "current": "Assets/Resources/Images/Cards/Typhon.png",
+   "subject": "a colossal monster with dozens of serpent heads sprouting from his shoulders and serpent coils for legs, great dark wings, fire in his eyes, rising over an erupting volcanic mountain, dark scene",
+   "tags": "giant monster, serpent heads, volcano",
+   "guard": false
+  },
+  {
+   "name": "Vengeance",
+   "title": "Vengeance",
+   "text": "Spell · 3\nDeal 4 Damage (costs 1 less per Follower that died this turn)",
+   "current": "Assets/Resources/Images/Cards/Vengeance.png",
+   "subject": "a pair of bronze scales held up by a dark hooded hand, one pan piled high with small white skulls, a single drop of blood falling from the other, dark background, dark scene",
+   "tags": "scales, skulls, vengeance",
+   "rounds": [
+    {
+     "note": "Stefan: just the skulls on a scale, no person holding it",
+     "subject": "a pair of bronze balance scales standing alone on a dark stone plinth, one pan piled high with small white skulls and weighed down, a single drop of blood falling from the other pan, no people, no hands, dark background, dark scene"
+    }
+   ]
+  },
+  {
+   "name": "WallOfTroy",
+   "title": "Wall of Troy",
+   "text": "Object · 0 gold · 0/3\nTaunt\nImmobile",
+   "current": "Assets/Resources/Images/Cards/WallOfTroy.jpg",
+   "subject": "the towering stone walls of an ancient city at night, huge fitted blocks, torches burning along the battlements, tiny soldiers on top, seen from below, dark scene",
+   "tags": "city walls, torches",
+   "guard": false,
+   "rounds": [
+    {
+     "note": "Stefan: a long extending wall",
+     "subject": "a long massive stone city wall stretching far away into the distance across a dark plain, seen at a low angle so it recedes to the horizon, huge fitted blocks, square towers along its length, torches burning along the battlements, tiny soldiers on top, night, dark scene"
+    },
+    {
+     "note": "Stefan: a long extending wall, seen from below, not above",
+     "subject": "seen from the ground at the very foot of a massive stone city wall, looking up and along it as it stretches far away into the distance, huge fitted blocks towering overhead, square towers along its length, torches burning on the battlements high above, tiny soldiers on top, night sky, worm's eye view, dark scene",
+     "variants": [
+      {},
+      {
+       "init": "Assets/Resources/Images/Cards/WallOfTroy.jpg",
+       "denoise": 0.76
+      }
+     ]
+    },
+    {
+     "note": "Stefan: drafts 2 and 4 (3002, 3004) are good and tall, but no water/coast and no small barrier in front of the wall; Kontext on both, repainted lightly",
+     "subject": "seen from the ground at the very foot of a massive towering stone city wall, looking up and along it as it stretches away, huge fitted blocks, towers, torches burning on the battlements, a dry flat plain and low brown hills beyond, open stone-paved ground at its foot",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Wall_3002_7.png",
+       "denoise": 0.28
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Wall_3004_7.png",
+       "denoise": 0.28
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Wall_3002_7.png",
+       "denoise": 0.36
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Wall_3004_7.png",
+       "denoise": 0.36
+      }
+     ]
+    },
+    {
+     "note": "auto: round 4 still had a low parapet along the path; a second Kontext pass removed it",
+     "variants": [
+      {
+       "init": "Claude/Art/restyle/_kontext/Wall2_3002_7.png",
+       "denoise": 0.28
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Wall2_3004_7.png",
+       "denoise": 0.28
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Wall2_3002_7.png",
+       "denoise": 0.36
+      },
+      {
+       "init": "Claude/Art/restyle/_kontext/Wall2_3004_7.png",
+       "denoise": 0.36
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

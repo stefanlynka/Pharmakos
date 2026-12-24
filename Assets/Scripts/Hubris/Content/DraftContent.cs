@@ -256,8 +256,9 @@ public abstract class DraftTrinket : Trinket<DraftTrinketEffectDef>, IDraftConte
 
     public override PlayerEffectDescriptionData GetDescriptionData()
     {
+        // Its own icon (Images/Icons/Trinkets/{class name}, found by the base) once it has one; until then, the borrowed one.
         PlayerEffectDescriptionData data = base.GetDescriptionData();
-        data.Icon = Resources.Load<Sprite>(iconPath);
+        if (data.Icon == null) data.Icon = Resources.Load<Sprite>(iconPath);
         return data;
     }
 }

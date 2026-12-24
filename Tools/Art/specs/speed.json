@@ -1,0 +1,96 @@
+{
+ "run": "speed",
+ "about": "Speed benchmark (2026-12-18), before any server restart: steps, EasyCache, Q5 vs Q8, same seeds. Timings are in Claude/Art/speed_log.txt.",
+ "seeds": [
+  101,
+  202
+ ],
+ "jobs": [
+  {
+   "name": "Ghost-base",
+   "kind": "card",
+   "subject": "a thin hooded ghost in grey robes reaching out a pale hand, it has no face, dark background, dark scene",
+   "tags": "ghost, hooded, dark"
+  },
+  {
+   "name": "Cupbearer-base",
+   "kind": "card",
+   "subject": "a pale young cupbearer in dark robes holding up a golden cup that glows in the darkness, dark background, dark scene",
+   "tags": "cupbearer, golden cup, dark"
+  },
+  {
+   "name": "Ghost-s10",
+   "kind": "card",
+   "subject": "a thin hooded ghost in grey robes reaching out a pale hand, it has no face, dark background, dark scene",
+   "tags": "ghost, hooded, dark",
+   "steps": 10
+  },
+  {
+   "name": "Cupbearer-s10",
+   "kind": "card",
+   "subject": "a pale young cupbearer in dark robes holding up a golden cup that glows in the darkness, dark background, dark scene",
+   "tags": "cupbearer, golden cup, dark",
+   "steps": 10
+  },
+  {
+   "name": "Ghost-ec",
+   "kind": "card",
+   "subject": "a thin hooded ghost in grey robes reaching out a pale hand, it has no face, dark background, dark scene",
+   "tags": "ghost, hooded, dark",
+   "cache": 0.2
+  },
+  {
+   "name": "Cupbearer-ec",
+   "kind": "card",
+   "subject": "a pale young cupbearer in dark robes holding up a golden cup that glows in the darkness, dark background, dark scene",
+   "tags": "cupbearer, golden cup, dark",
+   "cache": 0.2
+  },
+  {
+   "name": "Ghost-draft",
+   "kind": "card",
+   "subject": "a thin hooded ghost in grey robes reaching out a pale hand, it has no face, dark background, dark scene",
+   "tags": "ghost, hooded, dark",
+   "steps": 10,
+   "cache": 0.2
+  },
+  {
+   "name": "Cupbearer-draft",
+   "kind": "card",
+   "subject": "a pale young cupbearer in dark robes holding up a golden cup that glows in the darkness, dark background, dark scene",
+   "tags": "cupbearer, golden cup, dark",
+   "steps": 10,
+   "cache": 0.2
+  },
+  {
+   "name": "Ghost-q8",
+   "kind": "card",
+   "subject": "a thin hooded ghost in grey robes reaching out a pale hand, it has no face, dark background, dark scene",
+   "tags": "ghost, hooded, dark",
+   "unet": "flux1-dev-Q8_0.gguf"
+  },
+  {
+   "name": "Cupbearer-q8",
+   "kind": "card",
+   "subject": "a pale young cupbearer in dark robes holding up a golden cup that glows in the darkness, dark background, dark scene",
+   "tags": "cupbearer, golden cup, dark",
+   "unet": "flux1-dev-Q8_0.gguf"
+  },
+  {
+   "name": "Ghost-q8s10",
+   "kind": "card",
+   "subject": "a thin hooded ghost in grey robes reaching out a pale hand, it has no face, dark background, dark scene",
+   "tags": "ghost, hooded, dark",
+   "unet": "flux1-dev-Q8_0.gguf",
+   "steps": 10
+  },
+  {
+   "name": "Cupbearer-q8s10",
+   "kind": "card",
+   "subject": "a pale young cupbearer in dark robes holding up a golden cup that glows in the darkness, dark background, dark scene",
+   "tags": "cupbearer, golden cup, dark",
+   "unet": "flux1-dev-Q8_0.gguf",
+   "steps": 10
+  }
+ ]
+}
