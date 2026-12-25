@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4e8a1f9d0b24e5a8c3f2d1b0e9a7c6d, type: 3}
+  m_Name: Gyges
+  m_EditorClassIdentifier: 
+  EventText: "The king was so proud of his wife\u2019s beauty that he hid a guard
+    behind her door to prove it. The guard did as he was told, and he looked. She
+    saw him in her mirror.\nNow she has sent for him. Only one man who has looked
+    at her that way may live, she says, and he can choose which."
+  BackgroundImage: {fileID: 0}
+  ImageStartingPosition: {x: 0, y: 0}
+  ImageStartingScale: {x: 18, y: 18, z: 1}
+  SummaryPosition: 0
+  Options:
+  - OptionText: 'Remind him whose idea it was
+
+      (Gain Card)'
+    Outcome:
+      OutcomeType: 1
+      RewardInfo:
+      - PriceOfReprisal
+      HubrisRewardInfo: []
+      HeartstringCost: 0
+    ResultText: "He stands behind the same door that night. This time the king is
+      the one who doesn\u2019t see him."
+  - OptionText: 'Ask the queen what she would choose
+
+      (Gain Trinket)'
+    Outcome:
+      OutcomeType: 2
+      RewardInfo:
+      - MedeasPotion
+      HubrisRewardInfo: []
+      HeartstringCost: 0
+    ResultText: She thinks about it. Then she hands you a small jar, and tells you
+      that she has kept it since her wedding.
+  Frieze: {fileID: 2800000, guid: b44c8c6992a2c9ce3b3031f229857d8d, type: 3}
+  Title: Gyges
+  LaunchContent: 1

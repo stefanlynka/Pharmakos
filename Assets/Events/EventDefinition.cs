@@ -48,6 +48,10 @@ namespace Pharmakos.Events
         [Tooltip("Shown above the story on the krater stage.")]
         public string Title;
 
+        [Header("Launch content")]
+        [Tooltip("One of the events of the launch content push: met only where Content/ActSettings says Events are on.")]
+        public bool LaunchContent;
+
         public bool UsesKrater => Frieze != null;
     }
 

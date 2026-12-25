@@ -161970,33 +161970,43 @@ PrefabInstance:
     - target: {fileID: 1887632970312222045, guid: 1bd60c1cf521cc2439ec52ec616647dc, type: 3}
       propertyPath: Events.Array.data[13]
       value: 
+      objectReference: {fileID: 11400000, guid: 5a0fa8c6a523cf631805b288aa494428, type: 2}
     - target: {fileID: 1887632970312222045, guid: 1bd60c1cf521cc2439ec52ec616647dc, type: 3}
       propertyPath: Events.Array.data[14]
       value: 
+      objectReference: {fileID: 11400000, guid: 23e87ef5579c283ecac31c8ba7110456, type: 2}
     - target: {fileID: 1887632970312222045, guid: 1bd60c1cf521cc2439ec52ec616647dc, type: 3}
       propertyPath: Events.Array.data[15]
       value: 
+      objectReference: {fileID: 11400000, guid: f0cf0e1c0b23046bc9e5191286f0da0d, type: 2}
     - target: {fileID: 1887632970312222045, guid: 1bd60c1cf521cc2439ec52ec616647dc, type: 3}
       propertyPath: Events.Array.data[16]
       value: 
+      objectReference: {fileID: 11400000, guid: 4beb0da62265415c3b1b451c121a8a0d, type: 2}
     - target: {fileID: 1887632970312222045, guid: 1bd60c1cf521cc2439ec52ec616647dc, type: 3}
       propertyPath: Events.Array.data[17]
       value: 
+      objectReference: {fileID: 11400000, guid: a956a6a60d6ea8d829993e61cacc5311, type: 2}
     - target: {fileID: 1887632970312222045, guid: 1bd60c1cf521cc2439ec52ec616647dc, type: 3}
       propertyPath: Events.Array.data[18]
       value: 
+      objectReference: {fileID: 11400000, guid: bf474baa6837360fabbeef64f7551199, type: 2}
     - target: {fileID: 1887632970312222045, guid: 1bd60c1cf521cc2439ec52ec616647dc, type: 3}
       propertyPath: Events.Array.data[19]
       value: 
+      objectReference: {fileID: 11400000, guid: ef36faddfeb79ae34baae3934fa50fc8, type: 2}
     - target: {fileID: 1887632970312222045, guid: 1bd60c1cf521cc2439ec52ec616647dc, type: 3}
       propertyPath: Events.Array.data[20]
       value: 
+      objectReference: {fileID: 11400000, guid: 3dc22abe985316ffc9af1ec7799d9e5e, type: 2}
     - target: {fileID: 1887632970312222045, guid: 1bd60c1cf521cc2439ec52ec616647dc, type: 3}
       propertyPath: Events.Array.data[21]
       value: 
+      objectReference: {fileID: 11400000, guid: 397ae9e5d6eb92e33b8f3fa9a1fa63a3, type: 2}
     - target: {fileID: 1887632970312222045, guid: 1bd60c1cf521cc2439ec52ec616647dc, type: 3}
       propertyPath: Events.Array.data[22]
       value: 
+      objectReference: {fileID: 11400000, guid: 5fba541b16c772e3ca61f140f99a7619, type: 2}
     - target: {fileID: 1894597618780025814, guid: 1bd60c1cf521cc2439ec52ec616647dc, type: 3}
       propertyPath: m_LocalPosition.x
       value: -150

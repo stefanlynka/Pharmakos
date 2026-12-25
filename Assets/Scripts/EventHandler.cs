@@ -97,10 +97,13 @@ public class EventHandler : MonoBehaviour
 
     /// <summary>
     /// Events offering "become enemy from previous combat" (Pygmalion) need a recorded
-    /// non-tutorial combat this run.
+    /// non-tutorial combat this run. The launch content push's events follow ActSettings.
     /// </summary>
     static bool IsEventAvailable(EventDefinition definition)
     {
+        if (definition.LaunchContent && !ActSettings.Get().EventsOn)
+            return false;
+
         if (!RequiresPreviousCombat(definition))
             return true;
 

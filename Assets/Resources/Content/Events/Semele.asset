@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4e8a1f9d0b24e5a8c3f2d1b0e9a7c6d, type: 3}
+  m_Name: Semele
+  m_EditorClassIdentifier: 
+  EventText: "She carries the child of Zeus, and has never seen his face. He swore
+    by the Styx to give her anything she asked for. She asked to see him as he is.
+    He begged her to choose something else, but even a god can\u2019t break that
+    oath. There is light coming in under the door.\n\u201CYou think I\u2019m a fool,\u201D
+    she says. \u201CWouldn\u2019t you want to know?\u201D"
+  BackgroundImage: {fileID: 0}
+  ImageStartingPosition: {x: 0, y: 0}
+  ImageStartingScale: {x: 18, y: 18, z: 1}
+  SummaryPosition: 0
+  Options:
+  - OptionText: 'Stand with her and watch the door open
+
+      (Gain Card)'
+    Outcome:
+      OutcomeType: 1
+      RewardInfo:
+      - Lightning
+      HubrisRewardInfo: []
+      HeartstringCost: 0
+    ResultText: You see it for less than a heartbeat, and only from the side. She
+      sees all of it. She is smiling.
+  - OptionText: 'Carry the child out of the fire
+
+      (Gain Rituals)'
+    Outcome:
+      OutcomeType: 3
+      RewardInfo:
+      - DionysusMinor
+      - ZeusMinor
+      HubrisRewardInfo: []
+      HeartstringCost: 0
+    ResultText: 
+  - OptionText: 'Hold her hand until he comes
+
+      (Gain 2 Heartstrings)'
+    Outcome:
+      OutcomeType: 8
+      RewardInfo:
+      - 2
+      HubrisRewardInfo: []
+      HeartstringCost: 0
+    ResultText: "\u201CGo,\u201D she says, when the handle turns. \u201CThis one
+      is mine.\u201D"
+  Frieze: {fileID: 2800000, guid: 9fbcea02acbd93245bab1465eed52d0b, type: 3}
+  Title: Semele
+  LaunchContent: 1

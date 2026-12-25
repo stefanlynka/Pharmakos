@@ -78,6 +78,11 @@ the first try came back framed, cracked, crowded or nude, or was refused by fal'
 - 1 (know better): the traveller kneels before a small altar making an offering, head bowed, a thunderbolt emblem above the altar.
 - 2 (this cannot stand): the traveller stands defiant, one fist raised toward a huge eagle in the clouds, a lightning bolt striking down.
 
+## The ten launch events (local, FLUX.2 Klein)
+Actaeon, Semele, Gyges, Selene, the Graeae, Orion, Clytie, Laodamia, Alcestis and Aegeus were painted on this machine
+instead of on fal: their scenes are in `Tools/Events/gen/panels.json`, and `python3 Tools/Events/gen_panels.py` adds the
+same style description and drafts them in ComfyUI (`--pick Actaeon_0=2` keeps one).
+
 ## Composing
 Pandora: `python Tools/Events/compose_frieze.py Assets/Resources/Images/Events/Friezes/Pandora.png Tools/Events/gen/panels/PandoraFrieze_A1.png:656 Tools/Events/gen/panels/PandoraFrieze_B1.png:663 Tools/Events/gen/panels/PandoraFrieze_C1.png:673 --blackout 2:1440,630,1536,673`
 

@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4e8a1f9d0b24e5a8c3f2d1b0e9a7c6d, type: 3}
+  m_Name: Laodamia
+  m_EditorClassIdentifier: 
+  EventText: "Her husband was the first Greek ashore at Troy, and the first to die.
+    The gods were sorry for her, and sent him back for three hours. They stand in
+    the doorway, holding hands. The lamp beside them is nearly out.\n\u201COnly three
+    hours,\u201D you say.\nShe doesn\u2019t look away from him. \u201CWould you have
+    told them no?\u201D"
+  BackgroundImage: {fileID: 0}
+  ImageStartingPosition: {x: 0, y: 0}
+  ImageStartingScale: {x: 18, y: 18, z: 1}
+  SummaryPosition: 0
+  Options:
+  - OptionText: 'You would have taken one look
+
+      (Gain 2 Heartstrings)'
+    Outcome:
+      OutcomeType: 8
+      RewardInfo:
+      - 2
+      HubrisRewardInfo: []
+      HeartstringCost: 0
+    ResultText: "\u201CThen you know,\u201D she says. You leave them the rest of
+      the lamp."
+  - OptionText: 'Follow the god who comes to take him back
+
+      (Gain Rituals)'
+    Outcome:
+      OutcomeType: 3
+      RewardInfo:
+      - HadesMinor
+      - HadesMajor
+      HubrisRewardInfo: []
+      HeartstringCost: 0
+    ResultText: 
+  - OptionText: 'Help her make a likeness of him
+
+      (Copy Card in deck)'
+    Outcome:
+      OutcomeType: 6
+      RewardInfo: []
+      HubrisRewardInfo: []
+      HeartstringCost: 0
+    ResultText: 
+  Frieze: {fileID: 2800000, guid: f553de8090b9d25048c0692bcc1c7e0d, type: 3}
+  Title: Laodamia
+  LaunchContent: 1

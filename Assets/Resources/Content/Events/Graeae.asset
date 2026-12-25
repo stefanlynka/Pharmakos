@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4e8a1f9d0b24e5a8c3f2d1b0e9a7c6d, type: 3}
+  m_Name: Graeae
+  m_EditorClassIdentifier: 
+  EventText: 'Three old sisters sit shoulder to shoulder on the rocks. They have
+    one eye between them. It goes from hand to hand, and whoever holds it tells the
+    others what she sees.
+
+    You come closer while the eye is between one palm
+    and the next. For a moment nobody is looking at anything.'
+  BackgroundImage: {fileID: 0}
+  ImageStartingPosition: {x: 0, y: 0}
+  ImageStartingScale: {x: 18, y: 18, z: 1}
+  SummaryPosition: 0
+  Options:
+  - OptionText: 'Take the eye
+
+      (Gain Trinket)'
+    Outcome:
+      OutcomeType: 2
+      RewardInfo:
+      - CyclopsEye
+      HubrisRewardInfo: []
+      HeartstringCost: 0
+    ResultText: "\u201CSister, do you have it?\u201D \u201CNo, sister. Do you?\u201D
+      You are a long way down the beach before the shouting starts. The eye is warm,
+      and it is looking at you."
+  - OptionText: "Put it in the next sister\u2019s hand\n(Gain Cards)"
+    Outcome:
+      OutcomeType: 1
+      RewardInfo:
+      - Scry
+      - Scry
+      HubrisRewardInfo: []
+      HeartstringCost: 0
+    ResultText: "She fits it into place and turns it on you. \u201COh,\u201D she
+      says. \u201CYou\u2019re going to turn around.\u201D She won\u2019t explain
+      it."
+  Frieze: {fileID: 2800000, guid: 01ec5efa96a9df691b0fdccaeed1cd71, type: 3}
+  Title: The Graeae
+  LaunchContent: 1

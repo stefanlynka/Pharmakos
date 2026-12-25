@@ -213,11 +213,17 @@ def main():
         piece = resized[:, (resized.shape[1] - nw) // 2:(resized.shape[1] - nw) // 2 + nw]
         if args.fit:
             # fade the sides into the black, so a figure the generator cut at its frame doesn't end in a hard edge
-            fade = min(90, nw // 8)
-            ramp = np.ones(nw, np.float32)
-            ramp[:fade] = np.linspace(0, 1, fade)
-            ramp[-fade:] = np.linspace(1, 0, fade)
-            piece = piece * ramp[None, :, None]
+            # (a side where the figures end before the edge isn't cut, so it keeps them at full strength; the ground band
+            # is judged on its own, since it often runs on past them)
+            feet = int(nh * 0.86)
+            ramp = np.ones((nh, nw), np.float32)
+            for side in (1, -1):
+                for rows, touching in ((slice(0, feet), 0.05), (slice(feet, nh), 0.12)):
+                    edge = piece[rows, ::side][:, :6]
+                    cut = (edge.max(axis=2) > 60).any(axis=1).mean() > touching
+                    fade = min(90, nw // 8) if cut else 8
+                    ramp[rows, ::side][:, :fade] *= np.linspace(0, 1, fade)[None, :]
+            piece = piece * ramp[..., None]
         out[y0:strip_bottom, x0:x0 + nw] = piece
 
     out = to_kiln(out)

@@ -17,16 +17,26 @@ OUT = os.path.join(HERE, "..", "..", "Assets", "Resources", "Images", "Events", 
 
 # event -> number of options (the frieze has one more panel, the scene)
 EVENTS = {
+    "Actaeon": 2,
+    "Aegeus": 2,
+    "Alcestis": 2,
     "Belleraphon": 2,
+    "Clytie": 2,
     "Demeter": 4,
+    "Graeae": 2,
+    "Gyges": 2,
+    "Laodamia": 3,
     "Leander": 2,
     "Lynceus": 2,
     "Medusa": 2,
     "Narcissus": 2,
+    "Orion": 2,
     "Penelope": 2,
     "Prometheus": 3,
     "Psyche": 2,
     "Pygmalion": 2,
+    "Selene": 3,
+    "Semele": 3,
     "Tiresias": 2,
     "Zeus": 2,
 }
@@ -34,6 +44,11 @@ EVENTS = {
 # event -> ["panelIndex:x0,y0,x1,y1", ...] boxes painted out of the source panels (stray signatures, specks)
 BLACKOUTS = {
     "Leander": ["0:0,0,1340,85"],  # paper specks along the scene's top edge
+}
+
+# event -> {panelIndex: row}: the ground row to use instead of the one compose_frieze finds (a solid sea looks like ground)
+GROUNDS = {
+    "Aegeus": {0: 640, 1: 624, 2: 624},
 }
 
 
@@ -44,6 +59,8 @@ def compose(event):
     if missing:
         print("skip", event, "- missing", ", ".join(os.path.basename(p) for p in missing))
         return False
+    grounds = GROUNDS.get(event, {})
+    panels = [p + ":%d" % grounds[i] if i in grounds else p for i, p in enumerate(panels)]
     cmd = [sys.executable, os.path.join(HERE, "compose_frieze.py"), os.path.join(OUT, event + ".png"), *panels, "--fit"]
     for b in BLACKOUTS.get(event, []):
         cmd += ["--blackout", b]

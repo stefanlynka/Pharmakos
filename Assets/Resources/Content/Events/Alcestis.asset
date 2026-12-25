@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4e8a1f9d0b24e5a8c3f2d1b0e9a7c6d, type: 3}
+  m_Name: Alcestis
+  m_EditorClassIdentifier: 
+  EventText: "The king let his wife die in his place. Now Heracles has come back
+    from her grave, leading a woman in a veil, and he won\u2019t say who she is.\n\u201CTake
+    her hand,\u201D he tells the king. \u201CDon\u2019t look yet. You\u2019ll have
+    to trust me.\u201D\nThe king stares at the veil. You know who is under it. You
+    also know what happens to people who look too soon."
+  BackgroundImage: {fileID: 0}
+  ImageStartingPosition: {x: 0, y: 0}
+  ImageStartingScale: {x: 18, y: 18, z: 1}
+  SummaryPosition: 0
+  Options:
+  - OptionText: 'Tell the king to wait
+
+      (Gain 2 Heartstrings)'
+    Outcome:
+      OutcomeType: 8
+      RewardInfo:
+      - 2
+      HubrisRewardInfo: []
+      HeartstringCost: 0
+    ResultText: "He waits. It takes three days for her to speak, and he doesn\u2019t
+      once ask her why. You had not known that it could end like this."
+  - OptionText: 'Ask Heracles how he did it
+
+      (Gain Trinket)'
+    Outcome:
+      OutcomeType: 2
+      RewardInfo:
+      - RodOfAsclepius
+      HubrisRewardInfo: []
+      HeartstringCost: 0
+    ResultText: "\u201CI waited by the grave and wrestled Death for her,\u201D he
+      says. \u201CHe\u2019s not so strong. He just isn\u2019t used to anyone holding
+      on.\u201D"
+  Frieze: {fileID: 2800000, guid: 6a1f4c86cb928938b8fa81a1715d7f60, type: 3}
+  Title: Alcestis
+  LaunchContent: 1

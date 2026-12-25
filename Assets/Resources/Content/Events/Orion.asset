@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4e8a1f9d0b24e5a8c3f2d1b0e9a7c6d, type: 3}
+  m_Name: Orion
+  m_EditorClassIdentifier: 
+  EventText: "A giant wades along the shore with a boy on his shoulders. A king put
+    out his eyes. An oracle has told him that if he walks east and turns his face
+    to the sunrise, it will give them back.\n\u201CAre we close?\u201D he asks. The
+    boy looks at the dark horizon, and then at you."
+  BackgroundImage: {fileID: 0}
+  ImageStartingPosition: {x: 0, y: 0}
+  ImageStartingScale: {x: 18, y: 18, z: 1}
+  SummaryPosition: 0
+  Options:
+  - OptionText: "Tell him it isn\u2019t far\n(Gain Card)"
+    Outcome:
+      OutcomeType: 1
+      RewardInfo:
+      - Helios
+      HubrisRewardInfo: []
+      HeartstringCost: 0
+    ResultText: It was very far. But you hear him shout when the light reaches him,
+      and the boy shouting too.
+  - OptionText: 'Take his hand and walk with them
+
+      (Gain 2 Heartstrings)'
+    Outcome:
+      OutcomeType: 8
+      RewardInfo:
+      - 2
+      HubrisRewardInfo: []
+      HeartstringCost: 0
+    ResultText: He asks you what everything looks like. You had stopped noticing
+      most of it.
+  Frieze: {fileID: 2800000, guid: 24151c1b0a16d58d386afaadb75f8a43, type: 3}
+  Title: Orion
+  LaunchContent: 1

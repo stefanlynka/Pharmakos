@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4e8a1f9d0b24e5a8c3f2d1b0e9a7c6d, type: 3}
+  m_Name: Clytie
+  m_EditorClassIdentifier: 
+  EventText: "She loved the sun, and he stopped looking back. So she sat down on
+    the bare rock and watched him cross the sky. She did the same the next day, and
+    the next. She hasn\u2019t eaten or spoken since.\nHer feet have gone into the
+    ground. As you pass, her whole face is turning slowly to the west."
+  BackgroundImage: {fileID: 0}
+  ImageStartingPosition: {x: 0, y: 0}
+  ImageStartingScale: {x: 18, y: 18, z: 1}
+  SummaryPosition: 0
+  Options:
+  - OptionText: 'Look where she is looking
+
+      (Gain Rituals)'
+    Outcome:
+      OutcomeType: 3
+      RewardInfo:
+      - ApolloMinor
+      - ApolloMajor
+      HubrisRewardInfo: []
+      HeartstringCost: 0
+    ResultText: 
+  - OptionText: 'Swear you will never wait like this
+
+      (Remove All 0 and 1 cost
+      Followers from deck)'
+    Outcome:
+      OutcomeType: 12
+      RewardInfo: []
+      HubrisRewardInfo: []
+      HeartstringCost: 0
+    ResultText: "You leave behind everyone who was only keeping you company. The
+      road is quieter. You don\u2019t look back at her, and she doesn\u2019t notice."
+  Frieze: {fileID: 2800000, guid: ead51f945e8466b05baddd4d412fa3c6, type: 3}
+  Title: Clytie
+  LaunchContent: 1
