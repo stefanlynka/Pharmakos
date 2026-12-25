@@ -140,17 +140,27 @@ public class ParticleBurstVfx : VfxEffect
         particleRenderer.sharedMaterial = Material != null ? Material : GetDefaultMaterial();
         particleRenderer.sortingOrder = SortingOrder;
 
-        ParticleSystem.TextureSheetAnimationModule sheet = particleRenderer.GetComponent<ParticleSystem>().textureSheetAnimation;
-        sheet.enabled = Material == null;
-        if (Material == null)
+        ParticleSystem system = particleRenderer.GetComponent<ParticleSystem>();
+        if (Material == null) UseDefaultSheet(system);
+        else
         {
-            sheet.numTilesX = DefaultSheetTiles;
-            sheet.numTilesY = DefaultSheetTiles;
-            sheet.animation = ParticleSystemAnimationType.WholeSheet;
-            sheet.frameOverTime = new ParticleSystem.MinMaxCurve(0f);
-            sheet.startFrame = new ParticleSystem.MinMaxCurve(0f, DefaultSheetTiles * DefaultSheetTiles - 0.001f);
-            sheet.cycleCount = 1;
+            ParticleSystem.TextureSheetAnimationModule sheet = system.textureSheetAnimation;
+            sheet.enabled = false;
         }
+    }
+
+    /// <summary>The default material is a sheet of painted dabs: each particle shows one of them, picked at random.
+    /// Any particle system drawn with GetDefaultMaterial (or a copy) needs this, or every particle shows the whole sheet.</summary>
+    public static void UseDefaultSheet(ParticleSystem system)
+    {
+        ParticleSystem.TextureSheetAnimationModule sheet = system.textureSheetAnimation;
+        sheet.enabled = true;
+        sheet.numTilesX = DefaultSheetTiles;
+        sheet.numTilesY = DefaultSheetTiles;
+        sheet.animation = ParticleSystemAnimationType.WholeSheet;
+        sheet.frameOverTime = new ParticleSystem.MinMaxCurve(0f);
+        sheet.startFrame = new ParticleSystem.MinMaxCurve(0f, DefaultSheetTiles * DefaultSheetTiles - 0.001f);
+        sheet.cycleCount = 1;
     }
 
     public static Material GetDefaultMaterial()
