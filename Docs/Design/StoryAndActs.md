@@ -175,7 +175,7 @@ played by random legal moves to find bugs, not to judge balance.
 | Act two | The diamond past the Styx on the overworld map, `OverworldMapController` | A new run's map looked at; saved on floor 16 and continued: same map, place and deck; switched off, the old map and bosses come back |
 | Gods | Poseidon and Aphrodite: rules, three tiers, cards, portraits, their own stage (rising water and tridents; petals, one arrow) | Rule tests on a bench with simulated copies; arrivals watched; 4 to 5 turns each |
 | Events | Ten, on kraters painted like the others (`Tools/Events/gen_panels.py`) | Each opened on its krater with every option hovered; all 23 options tried |
-| Compendium | A page for each new enemy, shown once it's been met | 15 of the 16 pages looked at |
+| Compendium | A page for each new enemy, shown once it's been met | All 16 pages looked at |
 | Not built | The ending (*Look*), the three opening lines | Section 1: waiting for Stefan |
 
 Where a mark hangs over one of your followers, that's what the rule will take next (`Acts/RuleMarks.cs`): the Bite, the
