@@ -56,6 +56,18 @@ public class OverworldMapController : MonoBehaviour
     [Tooltip("Maximum local Z for the camera (relative to its parent).")]
     public float CameraMaxZ = 80f;
 
+    [Tooltip("Added to CameraMaxZ while the run's map goes on past the Styx (act two).")]
+    public float ActTwoExtraZ = 8.55f;
+
+    [Tooltip("The Throne's node on the short map, right after the Styx. With act two it's an ordinary node; the act's own Throne is at the far end.")]
+    public OverworldMapNode ShortMapThrone;
+
+    [Tooltip("The act two part of the map: its nodes and scenery. Only shown when the run has an act two.")]
+    public GameObject[] ActTwoObjects;
+
+    [Tooltip("What only the short map has, such as the brazier behind its Throne. Hidden when the run has an act two.")]
+    public GameObject[] ShortMapObjects;
+
     [Tooltip("Height of the player icon above the node.")]
     public float PlayerIconHeight = 0.5f;
 
@@ -97,6 +109,7 @@ public class OverworldMapController : MonoBehaviour
     public void SetupOverworldForNewRun(CustomRandom mapRng)
     {
         SetTutorialNodesActive(false);
+        SetActTwo(ActSettings.Get().ActTwoOn);
         _allNodes = Grid != null ? Grid.GetAllNodes() : new OverworldMapNode[0];
         _currentNode = FindStartNode();
         _clearedNodes.Clear();
@@ -110,6 +123,7 @@ public class OverworldMapController : MonoBehaviour
         if (mapRng == null)
             mapRng = new CustomRandom(1);
         OverworldMapNode.AssignEncountersByFloorRules(nodesToAssign.ToArray(), mapRng);
+        DrawBosses(mapRng);
 
         if (_currentNode != null)
             _currentNode.ApplyEncounter(EncounterType.None);
@@ -135,6 +149,7 @@ public class OverworldMapController : MonoBehaviour
     {
         RestoreAuthoredTutorialTypes();
         SetTutorialNodesActive(true);
+        SetActTwo(ActSettings.Get().ActTwoOn);
         _allNodes = Grid != null ? Grid.GetAllNodes() : new OverworldMapNode[0];
         _clearedNodes.Clear();
 
@@ -163,7 +178,9 @@ public class OverworldMapController : MonoBehaviour
             nodesToAssign.Add(node);
         }
         int tutorialMapSeed = Controller.Instance != null ? Controller.starterSeed : 1;
-        OverworldMapNode.AssignEncountersByFloorRules(nodesToAssign.ToArray(), new CustomRandom(tutorialMapSeed));
+        CustomRandom tutorialMapRng = new CustomRandom(tutorialMapSeed);
+        OverworldMapNode.AssignEncountersByFloorRules(nodesToAssign.ToArray(), tutorialMapRng);
+        DrawBosses(tutorialMapRng);
 
         foreach (var node in _allNodes)
         {
@@ -221,6 +238,9 @@ public class OverworldMapController : MonoBehaviour
         }
         else
             SetTutorialNodesActive(false);
+
+        // The map the run started with, whatever ActSettings says now.
+        SetActTwo(save != null && save.nodes != null && save.nodes.Exists(n => n != null && n.r > Acts.FirstActTwoFloor));
 
         _allNodes = Grid != null ? Grid.GetAllNodes() : new OverworldMapNode[0];
         _clearedNodes.Clear();
@@ -510,7 +530,7 @@ public class OverworldMapController : MonoBehaviour
         float focusZ = nodeLocal.z - t * cosPitch;
 
         local.x = Mathf.Clamp(nodeLocal.x, CameraMinX, CameraMaxX);
-        local.z = Mathf.Clamp(focusZ, CameraMinZ, CameraMaxZ);
+        local.z = Mathf.Clamp(focusZ, CameraMinZ, FarthestCameraZ);
         camTransform.localPosition = local;
 
         _cameraPanVelocityLocal = Vector2.zero;
@@ -642,7 +662,7 @@ public class OverworldMapController : MonoBehaviour
         local.y = Mathf.Clamp(local.y, CameraMinY, CameraMaxY);
 
         local.x = Mathf.Clamp(local.x, CameraMinX, CameraMaxX);
-        local.z = Mathf.Clamp(local.z, CameraMinZ, CameraMaxZ);
+        local.z = Mathf.Clamp(local.z, CameraMinZ, FarthestCameraZ);
 
         if (local.x <= CameraMinX && _cameraPanVelocityLocal.x < 0f)
             _cameraPanVelocityLocal.x = 0f;
@@ -650,7 +670,7 @@ public class OverworldMapController : MonoBehaviour
             _cameraPanVelocityLocal.x = 0f;
         if (local.z <= CameraMinZ && _cameraPanVelocityLocal.y < 0f)
             _cameraPanVelocityLocal.y = 0f;
-        if (local.z >= CameraMaxZ && _cameraPanVelocityLocal.y > 0f)
+        if (local.z >= FarthestCameraZ && _cameraPanVelocityLocal.y > 0f)
             _cameraPanVelocityLocal.y = 0f;
 
         t.localPosition = local;
@@ -701,6 +721,47 @@ public class OverworldMapController : MonoBehaviour
     {
         return OverworldMapNode.DevMoveAnywhere
             && (Controller.Instance == null || !Controller.Instance.IsTutorialRun);
+    }
+
+    float FarthestCameraZ => CameraMaxZ + (Acts.ActTwoThisRun ? ActTwoExtraZ : 0f);
+
+    /// <summary>Shows or hides the road past the Styx, and with it moves the Throne to that road's end.</summary>
+    void SetActTwo(bool on)
+    {
+        on &= ActTwoObjects != null && ActTwoObjects.Length > 0;
+        Acts.ActTwoThisRun = on;
+        if (ActTwoObjects != null)
+            foreach (GameObject part in ActTwoObjects)
+                if (part != null) part.SetActive(on);
+        if (ShortMapObjects != null)
+            foreach (GameObject part in ShortMapObjects)
+                if (part != null) part.SetActive(!on);
+        if (ShortMapThrone != null)
+            ShortMapThrone.EncounterType = on ? EncounterType.None : EncounterType.BossThrone;
+    }
+
+    /// <summary>Picks which bosses wait at the end of each act, in place of the ones authored on the nodes.</summary>
+    void DrawBosses(CustomRandom rng)
+    {
+        if (ActSettings.Get().BossesOn)
+            PlaceBosses(ActBosses.DrawActOne(rng), below: Acts.FirstActTwoFloor);
+        if (Acts.ActTwoThisRun)
+            PlaceBosses(ActBosses.DrawActTwo(rng), below: int.MaxValue);
+    }
+
+    void PlaceBosses(List<EncounterType> bosses, int below)
+    {
+        var nodes = new List<OverworldMapNode>();
+        foreach (OverworldMapNode node in _allNodes)
+        {
+            if (node == null || node.EncounterType == EncounterType.BossThrone || !ProgressionHandler.TryGetBossDeckName(node.EncounterType, out _))
+                continue;
+            if (node.R < below && (below < int.MaxValue || node.R >= Acts.FirstActTwoFloor))
+                nodes.Add(node);
+        }
+        nodes.Sort((a, b) => a.Q.CompareTo(b.Q));
+        for (int i = 0; i < nodes.Count && i < bosses.Count; i++)
+            nodes[i].ApplyEncounter(bosses[i]);
     }
 
     void SetTutorialNodesActive(bool active)

@@ -290,6 +290,29 @@ public class Controller : MonoBehaviour
         return true;
     }
 
+    /// <summary>Rebuilds the test chamber fight against a real enemy's deck, row and health on this floor (the legend's
+    /// Enemy row), under the same rules as LoadCueTestSetup. Returns false when it can't now.</summary>
+    public bool LoadChamberEnemy(ProgressionHandler.DeckName enemy, int floor)
+    {
+        if (AnimationHandler.IsAnimating || View.Instance.AnimationHandler.AnimationActionQueue.Count > 0
+            || CanonGameState == null || !CanonGameState.CurrentPlayer.IsHuman
+            || (View.Instance.SelectionHandler != null && View.Instance.SelectionHandler.IsSelectingTarget()))
+        {
+            Debug.Log("Test chamber: wait for the animations to finish on your turn");
+            return false;
+        }
+
+        CueTestSetups.Off();
+        ProgressionHandler.CurrentEnemy = enemy;
+        ProgressionHandler.CurrentFightNumber = floor;
+        ProgressionHandler.CurrentLevel = floor; // your health on that floor
+        Acts.ActTwoThisRun = floor >= Acts.FirstActTwoFloor;
+        PlayHistoryHandler.Clear();
+        ClearLevel();
+        LoadLevel();
+        return true;
+    }
+
     void OnGUI()
     {
         TestChamberControls.Draw(this, CurrentScreen == ScreenName.Game);
@@ -492,6 +515,8 @@ public class Controller : MonoBehaviour
         Player1.Init(0);
 
         ProgressionHandler.LoadEnemy(Player2);
+        BossPhases.OnFightStart(ProgressionHandler.CurrentEnemy);
+        RuleMarks.Ensure();
         ProgressionHandler.RecordLastFoughtEnemy();
         if (!IsTestChamber)
             EncounterRecord.Note(ProgressionHandler.CurrentEnemy);
@@ -1257,6 +1282,9 @@ public class Controller : MonoBehaviour
         ScreenHandler.Instance.HideScreen(ScreenName.StarterBundle);
     }
 
+    /// <summary>The enemy is down but the fight isn't over: something is about to take its place (HubrisRules, BossPhases).</summary>
+    static bool EnemyDeathHeld => HubrisRules.HoldsEnemyDeath || BossPhases.HoldsEnemyDeath;
+
     public bool CheckForPlayerDeath()
     {
         if (opponentDefeatFadeStarted)
@@ -1275,7 +1303,7 @@ public class Controller : MonoBehaviour
             Player1.Health = 1;
             return true;
         }
-        else if (Player2.Health <= 0 && !HubrisRules.HoldsEnemyDeath)
+        else if (Player2.Health <= 0 && !EnemyDeathHeld)
         {
             BeginOpponentDefeatFade();
             return true;
@@ -1289,8 +1317,8 @@ public class Controller : MonoBehaviour
     {
         if (opponentDefeatCompleted || CurrentScreen != ScreenName.Game)
             return;
-        // A Hecatomb's god is coming to take the enemy's place: no defeat yet (HubrisRules).
-        if (HubrisRules.HoldsEnemyDeath)
+        // A Hecatomb's god, or the Unseen, is coming to take the enemy's place: no defeat yet.
+        if (EnemyDeathHeld)
             return;
         if (Player1 != null && Player1.Health <= 0)
             return;
@@ -1318,7 +1346,7 @@ public class Controller : MonoBehaviour
     {
         if (opponentDefeatFadeStarted || CurrentScreen != ScreenName.Game)
             return;
-        if (HubrisRules.HoldsEnemyDeath)
+        if (EnemyDeathHeld)
             return;
         if (Player1 != null && Player1.Health <= 0)
             return;

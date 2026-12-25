@@ -11,6 +11,7 @@ decision is made, log it below and fix the page it changes.
 | [../Hubris.md](../Hubris.md) | The Hubris spec (the hook): the line, the Hecatomb, the Ire, god fights. |
 | [HubrisContent.md](HubrisContent.md) | Content for a run with Hubris (Dec 2026, second pass): Zeus's god fight, favours, blessings for every ritual god, anathemas (curses), the Acolytes, god pools, and the cards, rituals and trinkets that let every offering reach the line. Every item has an ID and a status. |
 | [GodFights.md](GodFights.md) | Built (24 Dec 2026): Ares's and Apollo's god fights in full: rules, cards, decks by Hecatomb, who comes when, the look, the art list and what to build. |
+| [StoryAndActs.md](StoryAndActs.md) | **Pitch, built** (25 Dec 2026): the story and how the game tells it, a second act in the underworld, ten encounters, five bosses, the Throne's second fight, Poseidon and Aphrodite, ten events about looking. |
 | [../StyleGuide.md](../StyleGuide.md) | Visual rules (not design, but every content pitch has to fit it). |
 
 ## How we write these
@@ -59,6 +60,13 @@ Newest first. One line per decision: date, what, who, where it's written.
 
 | Date | Decision | By | Page |
 |---|---|---|---|
+| 2026-12-25 | Stefan asked for about ten more encounters, two more gods, bosses for both acts with a truly final one, and ten events about looking, tied to Orpheus' story. Everything below was designed and built by the agent while he was away: **Pitch**, on in the editor and development builds only, one switch per part in `Content/ActSettings`. | Stefan (the ask), agent (the rest) | [StoryAndActs.md](StoryAndActs.md) |
+| 2026-12-25 | Act two is a second small map past the Styx (about seven more floors, then one of two bosses, then the Throne), so the deck you swapped at the river gets a real run of fights. The alternative was to keep one map and mix the underworld enemies into its late floors: that's what happens with `ActTwo` off. | Agent, pitch | [StoryAndActs.md](StoryAndActs.md) |
+| 2026-12-25 | A run fights three bosses. Act 1 draws two of four to choose from (the Fates and the Gate, plus the Serpent and Argus), act 2 two of three (the Judges, Thanatos, the Eidolon), 40 and 55 Health. Each boss is one rule and one beat of the story, and the rule's next target is marked on the board for a full turn. | Agent, pitch | [StoryAndActs.md](StoryAndActs.md) |
+| 2026-12-25 | The Throne is unchanged until it falls. Then the Unseen stands up in the same fight (30 Health) with the three strongest followers you gave in tribute this run. Undo: `Bosses` off, or `BossPhases.OnFightStart`. | Agent, pitch | [StoryAndActs.md](StoryAndActs.md) |
+| 2026-12-25 | Poseidon and Aphrodite join the Hecatomb gods, and who comes is split four ways by what you neglected, so a ritual costing only Bone now brings Aphrodite (was Apollo) and one costing only Crop brings Poseidon (was Ares). Undo: `HubrisRules.ComingFor` and `HubrisGods.Order`. | Agent, pitch | [StoryAndActs.md](StoryAndActs.md) |
+| 2026-12-25 | The ten new events use the krater and vase panels like the rest, painted locally with FLUX.2 Klein in place of fal's FLUX.2 Pro. They reuse existing outcomes, cards and trinkets; no new outcome types. | Agent, pitch | [StoryAndActs.md](StoryAndActs.md) |
+| 2026-12-25 | The ending (one button, *Look*, and she turns for one second) and three opening lines are written up but not built: it's Stefan's story to approve. | Agent, pitch | [StoryAndActs.md](StoryAndActs.md) |
 | 2026-12-24 | Zeus, Ares and Apollo have their own fight portraits, close-ups with their eyes hidden, instead of their ritual paintings. | Stefan | [GodFights.md](GodFights.md) |
 | 2026-12-24 | The Ares and Apollo cards (Eris, Chryses, Arrows of Smintheus) and icons (Bloodlust, Drums of War, The Far-Shooter, Nine Days) have their own paintings, picked from drafts. The Far-Shooter is an arrow across the sun instead of a silver bow. | Stefan | [GodFights.md](GodFights.md) |
 | 2026-12-24 | The tutorial's second fight always ends in a Hecatomb and a short fight with a gentle Zeus. The line of 8, his strength, the single blessing and not counting it towards the run are the agent's calls, open to change. Built. | Stefan (the idea), agent (details) | [Hubris.md](../Hubris.md) |

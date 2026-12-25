@@ -240,6 +240,13 @@ public static class CueTestSetups
             : ((Current + step) % List.Length + List.Length) % List.Length;
     }
 
+    /// <summary>No setup: the next fight loads its enemy's own deck and row.</summary>
+    public static void Off()
+    {
+        Override = null;
+        Current = -1;
+    }
+
     /// <summary>Fills the rows, hands, trinkets and buffs. Called by Controller.LoadLevel before the turn starts.</summary>
     public static void Apply(Player human, Player ai)
     {

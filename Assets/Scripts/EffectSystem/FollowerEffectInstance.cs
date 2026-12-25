@@ -179,6 +179,9 @@ public class TriggeredFollowerEffectInstance: FollowerEffectInstance
             case EffectTrigger.OnTargeted:
                 AffectedFollower.OnTargetedEffects.Remove(this);
                 break;
+            case EffectTrigger.OnAnyFollowerEnter:
+                AffectedFollower.Owner.GameState.FollowerEnters -= OnEnter;
+                break;
             case EffectTrigger.OnAnyFollowerDeath:
                 AffectedFollower.Owner.GameState.FollowerDies -= OnDeath;
                 break;

@@ -5,7 +5,7 @@ using UnityEngine;
 using static CardHandler;
 using static ProgressionHandler;
 
-public class ProgressionHandler
+public partial class ProgressionHandler
 {
     private const int ENEMY_HEALTH_OVERRIDE = -1; // -1 to disables
     /// <summary>Testing: offerings spent in one turn to make a Hecatomb, for runs (replaces HubrisSettings.StartingLine; the line still rises after each one). -1 to disable.</summary>
@@ -55,6 +55,23 @@ public class ProgressionHandler
         TutorialCombat1,
         TutorialCombat2,
         Archiereus,
+        // The launch content push (Acts/ActEncounters.cs, Acts/ActBosses.cs). Saves store these names; add new ones at the end.
+        Argonauts,
+        Calydon,
+        Colchis,
+        Gorgons,
+        Aeaea,
+        Asphodel,
+        Tartarus,
+        Furies,
+        HouseOfSleep,
+        Elysium,
+        Serpent,
+        Argus,
+        Judges,
+        Thanatos,
+        Eidolon,
+        Unseen,
     }
 
     public int CurrentLevel = 0;
@@ -1748,6 +1765,8 @@ public class ProgressionHandler
 
         AddTutorialDecks();
         AddArchiereusDeck();
+        AddActEncounters();
+        AddActBosses();
 
         // Add enemy decks to their respective pool
         foreach (KeyValuePair<DeckName, PlayerDetails> kvp in DetailsByDeckName)
@@ -1758,7 +1777,7 @@ public class ProgressionHandler
                 //if (!EnemyPools.ContainsKey(kvp.Value.Pool)) EnemyPools[kvp.Value.Pool] = new List<DeckName>();
                 //EnemyPools[kvp.Value.Pool].Add(kvp.Key);
             }
-            else if (kvp.Value.IsBoss)
+            else if (kvp.Value.IsBoss && kvp.Key < DeckName.Argonauts) // the later bosses are drawn by the map (ActBosses)
             {
                 BossPool.Add(kvp.Key);
             }
@@ -2441,15 +2460,15 @@ public class ProgressionHandler
         }
 
         RefillEnemyPoolIfDepleted();
-        if (EnemyPool.Count == 0)
+        List<DeckName> candidates = EnemiesForFloor(CurrentFightNumber);
+        if (candidates.Count == 0)
         {
             Debug.LogError("No fightable enemies available for combat.");
             return;
         }
 
-        int randomTarget = Controller.Instance.MetaRNG.Next(0, EnemyPool.Count);
-        CurrentEnemy = EnemyPool[randomTarget];
-        EnemyPool.RemoveAt(randomTarget);
+        CurrentEnemy = candidates[Controller.Instance.MetaRNG.Next(0, candidates.Count)];
+        EnemyPool.Remove(CurrentEnemy);
     }
 
     /// <summary>Fixed encounter for the tutorial. Does not advance the run level or consume the random enemy pool.</summary>
@@ -2525,8 +2544,7 @@ public class ProgressionHandler
                 deckName = DeckName.Throne;
                 return true;
             default:
-                deckName = DeckName.None;
-                return false;
+                return TryGetActBoss(bossType, out deckName);
         }
     }
 
@@ -2567,7 +2585,7 @@ public class ProgressionHandler
                 if (TryGetFixedBossHealth(deckName, out int bossHealth))
                     newDetails.BaseHealth = bossHealth;
                 else
-                    newDetails.BaseHealth = ENEMY_HEALTH_OVERRIDE > 0 ? ENEMY_HEALTH_OVERRIDE : GetEnemyHealthForFloor(fightNumber);
+                    newDetails.BaseHealth = ENEMY_HEALTH_OVERRIDE > 0 ? ENEMY_HEALTH_OVERRIDE : Mathf.RoundToInt(GetEnemyHealthForFloor(fightNumber) * newDetails.HealthScale);
                 if (deckName != DeckName.TutorialCombat1 && deckName != DeckName.TutorialCombat2)
                     newDetails.GoldPerTurn = fightNumber >= 10 ? 5 : 2 + Mathf.Min(fightPool, 2);
             }
@@ -2687,13 +2705,22 @@ public class ProgressionHandler
     private static bool UsesConfiguredBaseHealth(DeckName deckName) =>
         deckName == DeckName.TestPlayer || deckName == DeckName.TestEnemy;
 
-    private static bool TryGetFixedBossHealth(DeckName deckName, out int health)
+    public static bool TryGetFixedBossHealth(DeckName deckName, out int health)
     {
         switch (deckName)
         {
             case DeckName.Fates:
             case DeckName.TheGate:
                 health = 40;
+                return true;
+            case DeckName.Serpent:
+            case DeckName.Argus:
+                health = ActSettings.Get().ActOneBossHealth;
+                return true;
+            case DeckName.Judges:
+            case DeckName.Thanatos:
+            case DeckName.Eidolon:
+                health = ActSettings.Get().ActTwoBossHealth;
                 return true;
             case DeckName.Throne:
                 health = 50;
@@ -2707,13 +2734,15 @@ public class ProgressionHandler
     public int GetPlayerHealth(bool isHuman = true)
     {
         //return 1;
-        if (Controller.Instance != null && Controller.Instance.IsTestChamber)
+        if (Controller.Instance != null && Controller.Instance.IsTestChamber && UsesConfiguredBaseHealth(CurrentEnemy))
         {
             DeckName deck = isHuman ? DeckName.TestPlayer : DeckName.TestEnemy;
             return DetailsByDeckName[deck].BaseHealth;
         }
 
         if (!isHuman && ENEMY_HEALTH_OVERRIDE > 0) return ENEMY_HEALTH_OVERRIDE;
+
+        if (Acts.ActTwoThisRun && CurrentLevel >= 15) return CurrentLevel >= 19 ? 50 : 45; // past the Styx, the longer road
 
         if (CurrentLevel >= 12) return 40; // floors 9-11 stay at 30 from the formula below; 40 for the final stretch (Throne)
 

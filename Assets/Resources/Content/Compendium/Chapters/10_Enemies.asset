@@ -185,6 +185,122 @@ MonoBehaviour:
         know how this fight ends. Prophecy, sunlight and swift messengers make Delphi
         hard to surprise.
       ImageHeight: 0
+  - Id: enemy-argonauts
+    Title: The Argonauts
+    RequiresEncounter: Argonauts
+    Blocks:
+    - Type: 7
+      Text: Argonauts
+      Image: {fileID: 0}
+      Caption: 'The crew of the Argo sailed to the edge of the world for a golden
+        fleece, and they are in as much of a hurry now as they were then. They''re
+        fast and lightly built: harpies snatch your Gold, and the winged sons of
+        the North Wind keep striking as long as something falls. Survive their first
+        few turns and there isn''t much left of them.'
+      ImageHeight: 0
+  - Id: enemy-calydon
+    Title: Calydon
+    RequiresEncounter: Calydon
+    Blocks:
+    - Type: 7
+      Text: Calydon
+      Image: {fileID: 0}
+      Caption: A king forgot one goddess in his harvest offerings, and she sent a
+        boar the size of an ox to remind him. It tears through three followers at
+        a time, so a wide row is exactly what it wants. Meleager hunts beside it,
+        burning down like the log his life was tied to.
+      ImageHeight: 0
+  - Id: enemy-colchis
+    Title: Colchis
+    RequiresEncounter: Colchis
+    Blocks:
+    - Type: 7
+      Text: Colchis
+      Image: {fileID: 0}
+      Caption: "King Ae\xEBtes sows dragon's teeth, and soldiers climb out of the
+        furrows. Bronze bulls plough beside them and a dragon that never sleeps guards
+        the fleece. The longer the field is left to grow, the worse the harvest."
+      ImageHeight: 0
+  - Id: enemy-gorgons
+    Title: The Gorgons
+    RequiresEncounter: Gorgons
+    Blocks:
+    - Type: 7
+      Text: Gorgons
+      Image: {fileID: 0}
+      Caption: 'Medusa had two sisters, and nobody ever took their heads. Euryale
+        turns your strongest follower to stone as she arrives, and Stheno does the
+        same to anything weaker that dares attack her. Statues can''t defend themselves
+        for long: the sea washes them away.'
+      ImageHeight: 0
+  - Id: enemy-aeaea
+    Title: Aeaea
+    RequiresEncounter: Aeaea
+    Blocks:
+    - Type: 7
+      Text: Aeaea
+      Image: {fileID: 0}
+      Caption: Circe pours the wine herself, and by the end of the cup her guests
+        are walking on four legs. She turns your strongest follower into a pig. Bring
+        more than one you can rely on.
+      ImageHeight: 0
+  - Id: enemy-asphodel
+    Title: The Asphodel Fields
+    RequiresEncounter: Asphodel
+    Blocks:
+    - Type: 7
+      Text: Asphodel
+      Image: {fileID: 0}
+      Caption: 'Most of the dead come here: neither good enough for Elysium nor bad
+        enough for Tartarus. They have no names any more, and there is no end to
+        them. Pull up the meadows they rise from, or be crowded out.'
+      ImageHeight: 0
+  - Id: enemy-tartarus
+    Title: Tartarus
+    RequiresEncounter: Tartarus
+    Blocks:
+    - Type: 7
+      Text: Tartarus
+      Image: {fileID: 0}
+      Caption: The great offenders are still at their punishments. Sisyphus gathers
+        strength every turn until his stone lands, Tantalus reaches for whatever
+        you put in front of him, and Ixion's burning wheel hurts everyone near it.
+        None of them is dangerous yet. All of them will be.
+      ImageHeight: 0
+  - Id: enemy-furies
+    Title: The Furies
+    RequiresEncounter: Furies
+    Blocks:
+    - Type: 7
+      Text: Furies
+      Image: {fileID: 0}
+      Caption: Alecto, Megaera and Tisiphone punish those who break faith with the
+        dead. They charge you for every follower you play and for every one of theirs
+        you kill, so make each one count.
+      ImageHeight: 0
+  - Id: enemy-houseofsleep
+    Title: The House of Sleep
+    RequiresEncounter: HouseOfSleep
+    Blocks:
+    - Type: 7
+      Text: HouseOfSleep
+      Image: {fileID: 0}
+      Caption: By the river of forgetting there is a house with no doors, so that
+        no hinge can creak. Hypnos keeps your strongest follower sleeping, Morpheus
+        walks in wearing its shape, and Phobetor takes a card from your hand as you
+        wake.
+      ImageHeight: 0
+  - Id: enemy-elysium
+    Title: Elysium
+    RequiresEncounter: Elysium
+    Blocks:
+    - Type: 7
+      Text: Elysium
+      Image: {fileID: 0}
+      Caption: The heroes of Troy rest here from both sides of the wall, whole again
+        and with nothing left to fear. Achilles and Hector share a table now. They
+        still remember how to fight.
+      ImageHeight: 0
   - Id: enemy-archiereus
     Title: Archiereus
     RequiresEncounter: Archiereus
@@ -300,6 +416,65 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+  - Id: enemy-serpent
+    Title: The Serpent
+    RequiresEncounter: Serpent
+    Blocks:
+    - Type: 7
+      Text: Serpent
+      Image: {fileID: 0}
+      Caption: You weren't looking where you walked. She was. The serpent in the
+        grass bites at the start of each of its turns, harder every time, and whichever
+        of your followers has the most Health steps in the way. If you have nobody,
+        it finds you.
+      ImageHeight: 0
+  - Id: enemy-argus
+    Title: Argus Panoptes
+    RequiresEncounter: Argus
+    Blocks:
+    - Type: 7
+      Text: Argus
+      Image: {fileID: 0}
+      Caption: Hera's watchman has a hundred eyes and never closes them all. He sees
+        everything and wants none of it. Every third card you play opens another
+        eye, so choose what you let him see.
+      ImageHeight: 0
+  - Id: enemy-judges
+    Title: The Judges
+    RequiresEncounter: Judges
+    Blocks:
+    - Type: 7
+      Text: Judges
+      Image: {fileID: 0}
+      Caption: Minos, Rhadamanthus and Aeacus weigh every life that comes down to
+        them. At the start of each of their turns, if you hold more followers than
+        they do, your rightmost one is found wanting. Stay level, or put someone
+        you can lose at the end of the row.
+      ImageHeight: 0
+  - Id: enemy-thanatos
+    Title: Thanatos
+    RequiresEncounter: Thanatos
+    Blocks:
+    - Type: 7
+      Text: Thanatos
+      Image: {fileID: 0}
+      Caption: 'Death himself, with nothing to do since the throne was left empty.
+        Nothing he takes stays taken: the first time each of his followers dies it
+        wakes again at the end of the turn, barely standing. Everything here has
+        to be killed twice.'
+      ImageHeight: 0
+  - Id: enemy-eidolon
+    Title: The Eidolon
+    RequiresEncounter: Eidolon
+    Blocks:
+    - Type: 7
+      Text: Eidolon
+      Image: {fileID: 0}
+      Caption: 'It looks like her. It isn''t her. An eidolon wears the shape of whoever
+        you most want to see: at the start of each of its turns it summons a copy
+        of your follower with the most Attack. Think twice about what you put in
+        front of it.'
+      ImageHeight: 0
   - Id: enemy-throne
     Title: The Throne
     RequiresEncounter: Throne
@@ -346,4 +521,17 @@ MonoBehaviour:
       Text: Throne:lists
       Image: {fileID: 0}
       Caption: 
+      ImageHeight: 0
+  - Id: enemy-unseen
+    Title: The Unseen
+    RequiresEncounter: Unseen
+    Blocks:
+    - Type: 7
+      Text: Unseen
+      Image: {fileID: 0}
+      Caption: Hades left his throne, and he left something in it. When the Throne
+        falls, the dark that was sitting there stands up. It brings the strongest
+        followers you gave in <link=styx-tribute>Tribute</link> this run, and each
+        turn it raises the last of yours to die. If none has died, another of your
+        tributes answers instead.
       ImageHeight: 0

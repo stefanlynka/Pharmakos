@@ -5,17 +5,18 @@ using UnityEngine;
 
 /// <summary>
 /// The test chamber's dev controls and their legend (top left; dev builds only). One row per thing you can switch,
-/// each changed on its own: pick a row with Up / Down (or 1-7) and change it with Left / Right. F1 shows or hides the
+/// each changed on its own: pick a row with Up / Down (or 1-8) and change it with Left / Right. F1 shows or hides the
 /// legend. Rows: cue setups (CueTestSetups), showcase moments (ShowcaseSetups), the board, the player's two rituals
 /// (one god's pair at a time), the cue / cast volume and Hubris (off, or on with a line; HubrisRules)
-/// and the god a Hecatomb brings (the one you neglected, or a god at a given strength). The legend is
+/// and the god a Hecatomb brings (the one you neglected, or a god at a given strength), and a real enemy or boss with
+/// its own deck, row and health (Shift + Left / Right changes the floor it's met on). The legend is
 /// drawn at 1080p size and scaled up with the screen, so it reads the same at 4K.
 /// Called from Controller.HandleDevHotkeys and OnGUI.
 /// </summary>
 public static class TestChamberControls
 {
-    enum Row { Setup, Showcase, Board, Rituals, Audio, Hubris, God }
-    static readonly string[] RowNames = { "Setup", "Showcase", "Board", "Rituals", "Audio", "Hubris", "God" };
+    enum Row { Setup, Showcase, Board, Rituals, Audio, Hubris, God, Enemy }
+    static readonly string[] RowNames = { "Setup", "Showcase", "Board", "Rituals", "Audio", "Hubris", "God", "Enemy" };
 
     const string ShownPref = "Dev.TestChamberLegend";
     static Row selected;
@@ -64,6 +65,7 @@ public static class TestChamberControls
             case Row.Audio: CueTestSetups.StepVolume(step); break;
             case Row.Hubris: StepHubris(step); break;
             case Row.God: StepGod(step); break;
+            case Row.Enemy: StepEnemy(controller, step, Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift)); break;
         }
     }
 
@@ -92,6 +94,37 @@ public static class TestChamberControls
         int index = (GodIndex + step + count) % count;
         HubrisRules.ChamberGod = index == 0 ? null : HubrisGods.Order[(index - 1) / GodTiers];
         HubrisRules.ChamberTier = index == 0 ? -1 : (index - 1) % GodTiers;
+    }
+
+    // ------------------------------------------------------------------------------------------ enemies ---
+    const int LastFloor = 20;
+    static int enemyFloor;
+
+    /// <summary>Every enemy a run can meet, in the order they're defined. The Unseen comes when the Throne falls.</summary>
+    static List<ProgressionHandler.DeckName> Enemies(Controller controller)
+    {
+        var enemies = new List<ProgressionHandler.DeckName>();
+        foreach (var entry in controller.ProgressionHandler.DetailsByDeckName)
+            if (entry.Value != null && (entry.Value.IsFightableEnemy || entry.Value.IsBoss) && entry.Key != ProgressionHandler.DeckName.Unseen)
+                enemies.Add(entry.Key);
+        return enemies;
+    }
+
+    static void StepEnemy(Controller controller, int step, bool floor)
+    {
+        List<ProgressionHandler.DeckName> enemies = Enemies(controller);
+        int index = enemies.IndexOf(controller.ProgressionHandler.CurrentEnemy);
+        if (floor && index >= 0)
+        {
+            enemyFloor = Mathf.Clamp(enemyFloor + step, 1, LastFloor);
+        }
+        else
+        {
+            index = index < 0 ? (step > 0 ? 0 : enemies.Count - 1) : (index + step + enemies.Count) % enemies.Count;
+            PlayerDetails details = controller.ProgressionHandler.DetailsByDeckName[enemies[index]];
+            enemyFloor = details.IsBoss ? (details.Act == 2 ? 19 : 11) : details.Act == 2 ? 15 : 8;
+        }
+        controller.LoadChamberEnemy(enemies[index], enemyFloor);
     }
 
     // ------------------------------------------------------------------------------------------- boards ---
@@ -197,6 +230,14 @@ public static class TestChamberControls
             case Row.God:
                 return HubrisRules.ChamberGod == null ? "the one you neglected"
                     : HubrisRules.ChamberGod + ",  as at Hecatomb " + (HubrisRules.ChamberTier + 1);
+            case Row.Enemy:
+            {
+                ProgressionHandler progression = controller.ProgressionHandler;
+                List<ProgressionHandler.DeckName> enemies = Enemies(controller);
+                int index = enemies.IndexOf(progression.CurrentEnemy);
+                return index < 0 ? "off  (" + enemies.Count + " enemies)"
+                    : (index + 1) + "/" + enemies.Count + "  " + progression.GetCurrentFightDisplayName() + ",  floor " + progression.CurrentFightNumber + "  (Shift: floor)";
+            }
             default:
             {
                 AudioHandler audio = View.Instance != null ? View.Instance.AudioHandler : null;
@@ -247,7 +288,7 @@ public static class TestChamberControls
         float x = HubrisRules.Enabled ? 316f : 14f, y = 10f;
         CueTestSetups.Setup setup = CueTestSetups.Active;
         string hint = setup != null ? setup.Hint : "Pick Setup (1) or Showcase (2) and press Right to load one.";
-        string keys = "Up / Down or 1-7  pick a row      Left / Right  change it      F1  hide\n"
+        string keys = "Up / Down or 1-8  pick a row      Left / Right  change it      F1  hide\n"
             + "Capture: F5 push-in   F6 slow   F7 hide UI   F8 still      F11 loudness meter";
         float hintHeight = faint.CalcHeight(new GUIContent(hint), width - 8f);
         float keysHeight = faint.CalcHeight(new GUIContent(keys), width - 8f);

@@ -147,8 +147,8 @@ public static class DuelSim
         {
             Label = deckName + " (floor " + floor + ")",
             Policy = Policy.Ai,
-            Health = details.IsBoss
-                ? (deckName == ProgressionHandler.DeckName.Throne ? 50 : 40)
+            Health = ProgressionHandler.TryGetFixedBossHealth(deckName, out int bossHealth)
+                ? bossHealth
                 : ProgressionHandler.GetEnemyHealthForFloor(floor),
             GoldPerTurn = floor >= 10 ? 5 : 2 + Mathf.Min(pool, 2),
             CardsPerTurn = details.CardsPerTurn,

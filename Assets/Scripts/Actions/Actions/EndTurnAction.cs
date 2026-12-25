@@ -25,6 +25,9 @@ public class EndTurnAction : GameAction
         // a fresh EndTurnAction after it, and this one stops here.
         if (!simulated && owner.Health > 0 && HubrisRules.TryQueueArrival(owner, simulated))
             return;
+        // The Throne has fallen: the Unseen takes its place the same way, whoever's turn it is.
+        if (BossPhases.TryQueueArrival(owner, simulated))
+            return;
 
         // Check if either player has died
         if (Controller.Instance.CheckForPlayerDeath())

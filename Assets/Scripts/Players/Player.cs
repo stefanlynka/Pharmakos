@@ -953,6 +953,7 @@ public class Player : ITarget
         if (Controller.Instance != null && ReferenceEquals(this, Controller.Instance.Player2))
         {
             HubrisRules.OnEnemyHealthChanged(this);
+            BossPhases.OnEnemyHealthChanged(this);
             if (Health <= 0)
                 Controller.Instance.HoldCombatCardsForDefeat();
             else
@@ -1079,7 +1080,11 @@ public class PlayerDetails
     public bool IsEnemy = true;
     public bool IsFightableEnemy = true;
     public bool IsBoss = false;
+    /// <summary>1: the living world. 2: the underworld (see ProgressionHandler.EnemiesForFloor).</summary>
+    public int Act = 1;
     public int BaseHealth = 10;
+    /// <summary>Multiplies the health a floor gives a regular enemy (the Argonauts trade health for speed).</summary>
+    public float HealthScale = 1f;
     public int CardsPerTurn = 5;
     public int GoldPerTurn = 3;
     public string PortraitName = "";

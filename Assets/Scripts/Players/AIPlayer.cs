@@ -142,6 +142,7 @@ public class AIPlayer : Player
                 if (Controller.AIDebugMode) Debug.LogWarning("Starting AI Turn");
                 foreach (PlayerDecision playerDecision in playerDecisions.Decisions)
                 {
+                    if (BossPhases.HoldsEnemyDeath) break; // the Throne has fallen: the Unseen comes as this turn ends
                     if (Controller.AIDebugMode) Debug.LogWarning("Decision: " + playerDecision.GetString());
                     bool result;
                     try

@@ -168,7 +168,11 @@ public static class HubrisGods
     /// hand, deck and discard go; the god's health, rituals and deck come in. Returns the god's entering followers
     /// (not yet initialised or summoned) and the old hand (for the view to remove).
     /// </summary>
-    public static void Dress(Player enemy, string god, int crossingsBefore, out List<Follower> entering, out List<Card> removedHand)
+    public static void Dress(Player enemy, string god, int crossingsBefore, out List<Follower> entering, out List<Card> removedHand) =>
+        DressAs(enemy, Build(god, crossingsBefore), 1, GodRule(enemy, god, crossingsBefore), out entering, out removedHand);
+
+    /// <summary>The same for whoever these details describe (the Unseen: BossPhases). The rule may be null.</summary>
+    public static void DressAs(Player enemy, PlayerDetails details, int pool, StaticPlayerEffect rule, out List<Follower> entering, out List<Card> removedHand)
     {
         GameState state = enemy.GameState;
 
@@ -195,7 +199,7 @@ public static class HubrisGods
         if (enemy.MinorRitual != null) state.TargetsByID.Remove(enemy.MinorRitual.ID);
         if (enemy.MajorRitual != null) state.TargetsByID.Remove(enemy.MajorRitual.ID);
 
-        enemy.LoadDetails(Build(god, crossingsBefore), 1);
+        enemy.LoadDetails(details, pool);
         enemy.MinorRitual?.Init(enemy);
         enemy.MajorRitual?.Init(enemy);
         enemy.LoadDeck(enemy.DeckBlueprint);
@@ -214,7 +218,6 @@ public static class HubrisGods
 
         // The god's own rule. Added without View.UpdatePlayerBuffs: the model runs ahead of the arrival, and the
         // arrival animation refreshes the buff icons once the god is on screen.
-        StaticPlayerEffect rule = GodRule(enemy, god, crossingsBefore);
         if (rule != null)
         {
             enemy.PlayerEffects.Add(rule);

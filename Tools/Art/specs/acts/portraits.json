@@ -1,0 +1,152 @@
+{
+ "group": "Act portraits",
+ "about": "Fight portraits for the new encounters, bosses and gods (Docs/Design/StoryAndActs.md). Board: --root Claude/Art/acts.",
+ "defaults": {
+  "kind": "god",
+  "install": "Portraits",
+  "aspect": "1/1",
+  "impasto": 0.3,
+  "guidance": 2.5
+ },
+ "items": [
+  {
+   "name": "Argonauts",
+   "title": "The Argonauts",
+   "subject": "an ancient greek ship with one square sail cutting through a storm wave toward the viewer, rowers and armed heroes crowded at the bow, a carved wooden woman's head on the prow",
+   "tags": "greek ship, storm wave, heroes",
+   "eyes": false,
+   "guard": false
+  },
+  {
+   "name": "Calydon",
+   "title": "Calydon",
+   "subject": "a monstrous black boar's head filling the picture, long curved white tusks, small red eyes, bristles like spears, a ruined orchard behind it",
+   "tags": "giant boar head, tusks",
+   "eyes": false,
+   "guard": false
+  },
+  {
+   "name": "Colchis",
+   "title": "Colchis",
+   "subject": "a golden ram's fleece hanging glowing on a dark oak tree, a huge green serpent coiled around the trunk below it, night",
+   "tags": "golden fleece, serpent, oak",
+   "eyes": false,
+   "guard": false
+  },
+  {
+   "name": "Gorgons",
+   "title": "The Gorgons",
+   "subject": "two gorgon sisters side by side facing the viewer, living green snakes for hair, long dark robes, flat white eyes, grey stone statues of soldiers in the dark around them",
+   "tags": "two gorgons, snakes for hair",
+   "eyes": false
+  },
+  {
+   "name": "Aeaea",
+   "title": "Aeaea",
+   "subject": "a sorceress in a deep violet robe holding out a silver cup toward the viewer, pigs and a lion lying at her feet, a dark forest behind her",
+   "tags": "sorceress, silver cup, pigs",
+   "eyes": false
+  },
+  {
+   "name": "Asphodel",
+   "title": "The Asphodel Fields",
+   "subject": "an endless field of pale white flowers at night, crowds of thin grey ghosts standing in it, all of them facing away from the viewer, mist",
+   "tags": "white flowers, crowd of ghosts",
+   "eyes": false,
+   "guard": false
+  },
+  {
+   "name": "Tartarus",
+   "title": "Tartarus",
+   "subject": "a deep black pit seen from its edge, a burning spoked wheel turning far below, a tiny man pushing a boulder up the slope, red light and smoke",
+   "tags": "black pit, burning wheel, boulder",
+   "eyes": false,
+   "guard": false
+  },
+  {
+   "name": "Furies",
+   "title": "The Furies",
+   "subject": "three black winged women in long dark robes standing together facing the viewer, snakes in their hair, one holding a burning torch, their faces half in shadow",
+   "tags": "three furies, black wings, torch",
+   "eyes": false
+  },
+  {
+   "name": "HouseOfSleep",
+   "title": "The House of Sleep",
+   "subject": "the mouth of a dark cave with a quiet black river running out of it, red poppies growing thick on both banks, a pale sleeping face carved in the rock above",
+   "tags": "cave, black river, red poppies",
+   "eyes": false,
+   "guard": false
+  },
+  {
+   "name": "Elysium",
+   "title": "Elysium",
+   "subject": "ghostly greek heroes in bronze armour and crested helmets standing in a golden wheat field under a pale gold sky, calm and still",
+   "tags": "greek heroes, golden field",
+   "eyes": false,
+   "guard": false
+  },
+  {
+   "name": "Serpent",
+   "title": "The Serpent",
+   "subject": "a tight close-up of an enormous dark green serpent's head facing the viewer out of long grass, slit yellow eyes, open mouth with two long fangs, white wedding flowers crushed under it",
+   "tags": "giant serpent, fangs, grass, white flowers",
+   "eyes": false,
+   "guard": false
+  },
+  {
+   "name": "Argus",
+   "title": "Argus Panoptes",
+   "subject": "a giant man with dozens of open human eyes all over his face, neck and shoulders, every eye staring at the viewer, a rough brown cloak, peacock feathers behind him",
+   "tags": "giant covered in eyes, peacock feathers",
+   "eyes": false
+  },
+  {
+   "name": "Judges",
+   "title": "The Judges",
+   "subject": "three ancient bearded kings in white, black and dark green robes sitting side by side on high stone seats looking down at the viewer, golden scales hanging in front of them",
+   "tags": "three judges, stone seats, golden scales",
+   "eyes": false
+  },
+  {
+   "name": "Thanatos",
+   "title": "Thanatos",
+   "subject": "the ancient greek god of death, a pale young man in a black robe with huge black feathered wings folded around him, a sword hanging from his hand, a black cloth tied over his eyes",
+   "tags": "god of death, black wings, blindfold",
+   "eyes": false
+  },
+  {
+   "name": "Eidolon",
+   "title": "The Eidolon",
+   "subject": "a young bride in a white greek robe and a long white veil covering her whole face, one hand reaching out to the viewer, her edges dissolving into black smoke",
+   "tags": "veiled bride, black smoke",
+   "eyes": false
+  },
+  {
+   "name": "Unseen",
+   "title": "The Unseen",
+   "subject": "a huge dark king shape made of black smoke rising from a throne of bones and skulls, an iron crown, no face at all under the crown, only darkness, dozens of small pale ghosts standing around him, dark red floor",
+   "tags": "faceless king of smoke, iron crown, bone throne",
+   "eyes": false,
+   "guard": false
+  },
+  {
+   "name": "Poseidon",
+   "title": "Poseidon",
+   "subject": "a tight close-up of the face of the ancient greek god poseidon staring down at the viewer, his face fills the picture, a long wet sea green beard, a crown of coral and shells, a dark blue robe closed at his neck, his eyes are hidden behind a band of white sea foam running level across them, a towering dark wave behind him, dark background",
+   "tags": "Poseidon, sea foam covering eyes, wave",
+   "eyes": false,
+   "impasto": 0.3,
+   "guidance": 3.0
+  },
+  {
+   "name": "Aphrodite",
+   "title": "Aphrodite",
+   "subject": "a tight close-up of the face of the ancient greek goddess aphrodite, her face fills the picture, long red gold hair, a wreath of red roses, a rose red robe closed at her neck and covering her shoulders, her eyes are covered by a soft band of pink silk, white doves in the dark behind her, dark background",
+   "tags": "Aphrodite, silk covering eyes, roses",
+   "eyes": false,
+   "impasto": 0.3,
+   "guidance": 3.0
+  }
+ ]
+}

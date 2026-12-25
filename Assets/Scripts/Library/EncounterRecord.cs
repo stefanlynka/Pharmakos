@@ -25,6 +25,10 @@ public static class EncounterRecord
         DeckName.Cyclops, DeckName.Bacchanalia, DeckName.Labyrinth, DeckName.Troy, DeckName.Hunt,
         DeckName.SeasideCliffs, DeckName.Caves, DeckName.Trials, DeckName.Delphi, DeckName.Archiereus,
         DeckName.Fates, DeckName.TheGate, DeckName.Throne,
+        // The launch content push (Assets/Scripts/Acts). The Unseen has no fight of its own: BossPhases notes it as it rises.
+        DeckName.Argonauts, DeckName.Calydon, DeckName.Colchis, DeckName.Gorgons, DeckName.Aeaea,
+        DeckName.Asphodel, DeckName.Tartarus, DeckName.Furies, DeckName.HouseOfSleep, DeckName.Elysium,
+        DeckName.Serpent, DeckName.Argus, DeckName.Judges, DeckName.Thanatos, DeckName.Eidolon, DeckName.Unseen,
     };
 
     public static bool IsSeen(string deckName)

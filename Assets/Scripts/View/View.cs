@@ -75,7 +75,22 @@ public class View : MonoBehaviour
         { DeckName.Archiereus, "Archiereus" },
         { DeckName.Throne, "Throne" },
         { DeckName.Fates, "Fates" },
-        { DeckName.TheGate, "TheGate" }
+        { DeckName.TheGate, "TheGate" },
+        { DeckName.Argonauts, "Cliffs" },
+        { DeckName.Calydon, "Hunt" },
+        { DeckName.Colchis, "Trials" },
+        { DeckName.Gorgons, "Caves" },
+        { DeckName.Aeaea, "Bacchanalia" },
+        { DeckName.Asphodel, "Throne" },
+        { DeckName.Tartarus, "Cyclops" },
+        { DeckName.Furies, "TheGate" },
+        { DeckName.HouseOfSleep, "Fates" },
+        { DeckName.Elysium, "Temple" },
+        { DeckName.Serpent, "Hunt" },
+        { DeckName.Argus, "Labyrinth" },
+        { DeckName.Judges, "Archiereus" },
+        { DeckName.Thanatos, "Throne" },
+        { DeckName.Eidolon, "Fates" }
     };
 
 

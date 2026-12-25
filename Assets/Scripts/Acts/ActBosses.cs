@@ -1,0 +1,110 @@
+using System.Collections.Generic;
+
+// The bosses of the launch content push (Docs/Design/StoryAndActs.md, section 3). Their rules are in BossRules.cs, the
+// Throne's second fight in BossPhases.cs. Always defined, so a saved map can hold them in any build; ActSettings decides
+// whether a new map does (OverworldMapController).
+public partial class ProgressionHandler
+{
+    PlayerDetails AddBoss(DeckName name, int act, string title, DeckName music, Trinket rule, Ritual ritual, int twistInterval, Trinket twist,
+        List<Follower> row, List<Card> deck, params Card[] rewards)
+    {
+        PlayerDetails details = new PlayerDetails
+        {
+            IsFightableEnemy = false,
+            IsBoss = true,
+            Act = act,
+            BaseHealth = 10,
+            Pool = BossPoolNumber,
+            PortraitName = name.ToString(),
+            FightDisplayName = title,
+            PresentationDeck = music,
+            Rewards = new List<Card>(rewards),
+        };
+        SetPool(details, BossPoolNumber, twistInterval, twist, null, rule, row, deck);
+        details.MajorRituals[BossPoolNumber] = ritual;
+        DetailsByDeckName[name] = details;
+        return details;
+    }
+
+    void AddActBosses()
+    {
+        AddBoss(DeckName.Serpent, 1, "The Serpent", DeckName.Caves, new TheBiteTrinket(), new HadesMinor(), 3, new RodOfAsclepiusTrinket(),
+            Row(new Adder(), new Pytho(), new Adder()),
+            MakeDeck(C<Adder>(4), C<Pytho>(3), C<Lamia>(3), C<Hydra>(2), C<Empusa>(2), C<SleeplessDragon>(2), C<Chimera>(1), C<Gnaw>(2)),
+            new Adder(), new Pytho(), new Hydra(), new SleeplessDragon());
+
+        AddBoss(DeckName.Argus, 1, "Argus Panoptes", DeckName.Hunt, new HundredEyesTrinket(), new HeraMajor(), 2, new CyclopsEyeTrinket(),
+            Row(new EyeOfArgus(), new Thureophoros(), new EyeOfArgus()),
+            MakeDeck(C<EyeOfArgus>(3), C<Cyclops>(3), C<Toxotes>(3), C<Atalanta>(2), C<Calchas>(2), C<Sphinx>(2), C<Thureophoros>(2), C<Smite>(2), C<Lightning>(1)),
+            new EyeOfArgus(), new Atalanta(), new Calchas(), new Sphinx());
+
+        AddBoss(DeckName.Judges, 2, "The Judges", DeckName.Delphi, new TheScalesTrinket(), new ZeusMajor(), 2, new VialOfAmbrosiaTrinket(),
+            Row(new Minos(), new Aeacus(), new Rhadamanthus()),
+            MakeDeck(C<Minos>(3), C<Rhadamanthus>(3), C<Aeacus>(3), C<Erinyes>(2), C<Keres>(2), C<Shade>(2), C<Vengeance>(2), C<Smite>(3)),
+            new Minos(), new Rhadamanthus(), new Aeacus());
+
+        AddBoss(DeckName.Thanatos, 2, "Thanatos", DeckName.Throne, new NoSwayTrinket(), new HadesMinor(), 2, new FuneralAmphoraTrinket(),
+            Row(new Keres(), new Erinyes(), new Keres()),
+            MakeDeck(C<Keres>(4), C<Erinyes>(3), C<Phantasma>(3), C<Patroclus>(2), C<Charon>(2), C<Sarpedon>(1), C<Alecto>(2), C<Vengeance>(2)),
+            new Keres(), new Erinyes(), new Sarpedon());
+
+        AddBoss(DeckName.Eidolon, 2, "The Eidolon", DeckName.SeasideCliffs, new WhatYouLoveTrinket(), new AphroditeMajor(), 2, new HermesSandalsTrinket(),
+            Row(new Siren(), new Phantasma(), new Siren()),
+            MakeDeck(C<Phantasma>(4), C<Siren>(3), C<Shade>(3), C<Morpheus>(2), C<Hypnos>(2), C<Phobetor>(2), C<Reflection>(2), C<Haunt>(2)),
+            new Morpheus(), new Hypnos(), new Phobetor(), new Reflection());
+
+        // Never fought on its own: BossPhases puts it in the Throne's place and fills its row from the run's tributes.
+        AddBoss(DeckName.Unseen, 2, "The Unseen", DeckName.Throne, null, new HadesMajor(), 2, new MedeasPotionTrinket(),
+            Row(new NamelessDead(), new NamelessDead(), new NamelessDead()),
+            MakeDeck(C<Erinyes>(4), C<Keres>(3), C<Phantasma>(3), C<NamelessDead>(3), C<Cerberus>(1), C<Vengeance>(2), C<Haunt>(2), C<PriceOfProfit>(2)));
+    }
+
+    /// <summary>The boss a map node of this type leads to, for the bosses of the content push.</summary>
+    static bool TryGetActBoss(EncounterType type, out DeckName deck)
+    {
+        switch (type)
+        {
+            case EncounterType.BossSerpent: deck = DeckName.Serpent; return true;
+            case EncounterType.BossArgus: deck = DeckName.Argus; return true;
+            case EncounterType.BossJudges: deck = DeckName.Judges; return true;
+            case EncounterType.BossThanatos: deck = DeckName.Thanatos; return true;
+            case EncounterType.BossEidolon: deck = DeckName.Eidolon; return true;
+            default: deck = DeckName.None; return false;
+        }
+    }
+}
+
+/// <summary>Which bosses wait at the end of each act of a new run's map.</summary>
+public static class ActBosses
+{
+    static readonly EncounterType[] ActOne = { EncounterType.BossFate, EncounterType.BossGate, EncounterType.BossSerpent, EncounterType.BossArgus };
+    static readonly EncounterType[] ActTwo = { EncounterType.BossJudges, EncounterType.BossThanatos, EncounterType.BossEidolon };
+
+    /// <summary>
+    /// Two different act 1 bosses. While the Fates or the Gate still hold a Styx trinket the player hasn't unlocked, one
+    /// of the two is always offered, so the unlock is never out of reach.
+    /// </summary>
+    public static List<EncounterType> DrawActOne(CustomRandom rng)
+    {
+        var locked = new List<EncounterType>();
+        if (!StyxUnlocks.StringsOfFateUnlocked) locked.Add(EncounterType.BossFate);
+        if (!StyxUnlocks.GatesBeyondUnlocked) locked.Add(EncounterType.BossGate);
+        return DrawTwo(ActOne, locked, rng);
+    }
+
+    public static List<EncounterType> DrawActTwo(CustomRandom rng) => DrawTwo(ActTwo, new List<EncounterType>(), rng);
+
+    static List<EncounterType> DrawTwo(EncounterType[] from, List<EncounterType> oneOfFirst, CustomRandom rng)
+    {
+        var pool = new List<EncounterType>(from);
+        var drawn = new List<EncounterType>();
+        while (drawn.Count < 2)
+        {
+            List<EncounterType> choices = drawn.Count == 0 && oneOfFirst.Count > 0 ? oneOfFirst : pool;
+            EncounterType pick = choices[rng.Next(0, choices.Count)];
+            pool.Remove(pick);
+            drawn.Insert(rng.Next(0, drawn.Count + 1), pick);
+        }
+        return drawn;
+    }
+}

@@ -28,6 +28,11 @@ public class OverworldMapNode : MonoBehaviour
         { EncounterType.BossFate, new List<string> { "OverworldHex", "Green", "Green" } },
         { EncounterType.BossGate, new List<string> { "OverworldHex", "Purple", "Purple" } },
         { EncounterType.BossThrone, new List<string> { "OverworldHex", "Black", "Black" } },
+        { EncounterType.BossSerpent, new List<string> { "OverworldHex", "Green", "Green" } },
+        { EncounterType.BossArgus, new List<string> { "OverworldHex", "Yellow", "Yellow" } },
+        { EncounterType.BossJudges, new List<string> { "OverworldHex", "White", "White" } },
+        { EncounterType.BossThanatos, new List<string> { "OverworldHex", "Purple", "Purple" } },
+        { EncounterType.BossEidolon, new List<string> { "OverworldHex", "Blue", "Blue" } },
         { EncounterType.Styx, new List<string> { "OverworldHex", "Blue", "Blue" } },
         { EncounterType.TutorialCombat1, new List<string> { "OverworldHex", "Red", "Red" } },
         { EncounterType.TutorialCombat2, new List<string> { "OverworldHex", "Red", "Red" } },
@@ -116,6 +121,11 @@ public class OverworldMapNode : MonoBehaviour
             case EncounterType.BossFate:
             case EncounterType.BossGate:
             case EncounterType.BossThrone:
+            case EncounterType.BossSerpent:
+            case EncounterType.BossArgus:
+            case EncounterType.BossJudges:
+            case EncounterType.BossThanatos:
+            case EncounterType.BossEidolon:
                 return "Boss";
             case EncounterType.TutorialCombat1:
             case EncounterType.TutorialCombat2:
@@ -300,6 +310,7 @@ public class OverworldMapNode : MonoBehaviour
         int shopCount = 0;
         if (floor == 4) shopCount = 2;
         else if (floor == 7) shopCount = 2;
+        else if (floor == 16) shopCount = 1; // halfway through act two
         shopCount = Mathf.Min(shopCount, pool.Count);
 
         for (int i = 0; i < shopCount; i++)
@@ -426,4 +437,10 @@ public enum EncounterType
     TutorialCombat2,
     TutorialTemple,
     TutorialMarket,
+    // Run saves store these as numbers: add new ones at the end.
+    BossSerpent,
+    BossArgus,
+    BossJudges,
+    BossThanatos,
+    BossEidolon,
 }

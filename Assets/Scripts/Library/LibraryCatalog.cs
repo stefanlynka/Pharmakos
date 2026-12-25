@@ -68,6 +68,7 @@ public static class LibraryCatalog
                 continue;
             }
             if (details.IsBoss || pair.Key == ProgressionHandler.DeckName.Archiereus) continue;
+            if (!details.IsFightableEnemy && pair.Key >= ProgressionHandler.DeckName.Argonauts) continue; // off in this build (ActSettings)
             AddNames(names, details.Rewards);
         }
         foreach (StarterBundle bundle in definitions.AllStarterBundles)
@@ -146,8 +147,9 @@ public static class LibraryCatalog
     {
         LibrarySettings settings = LibrarySettings.Instance;
         bool hubris = HubrisContent.ShownInThisBuild;
+        bool acts = ActSettings.Get().ShownInLibrary;
         List<T> all = CreateAll<T>()
-            .Where(x => !settings.IsExcluded(kind, x.GetType().Name) && (hubris || !(x is IHubrisContent)))
+            .Where(x => !settings.IsExcluded(kind, x.GetType().Name) && (x is IHubrisContent ? hubris : acts || !(x is IActContent)))
             .ToList();
         all.Sort(order);
         return all;

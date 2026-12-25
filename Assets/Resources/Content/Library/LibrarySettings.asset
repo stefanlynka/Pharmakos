@@ -27,6 +27,10 @@ MonoBehaviour:
   - Roar
   - TwistOfFate
   - Phalangite
+  - Adder
+  - Minos
+  - Rhadamanthus
+  - Aeacus
   TokenCards:
   - Hound
   - Talos
@@ -36,12 +40,17 @@ MonoBehaviour:
   - Cetus
   - TheBoulder
   - Doomed
+  - Swine
+  - NamelessDead
+  - EyeOfArgus
   ExcludedRituals: []
   EnemyRituals: []
   ExcludedTrinkets:
   - GatheringStormTrinket
   - DrumsOfWarTrinket
   - NineDaysTrinket
+  - SpringTideTrinket
+  - TheGirdleTrinket
   EnemyTrinkets:
   - AresMinorTrinket
   - AresMajorTrinket
@@ -53,4 +62,9 @@ MonoBehaviour:
   - CallOfTheSeaTrinket
   - TheLostReturnTrinket
   - CreakingOpenTrinket
+  - TheBiteTrinket
+  - HundredEyesTrinket
+  - TheScalesTrinket
+  - NoSwayTrinket
+  - WhatYouLoveTrinket
   RevealAllInEditor: 1

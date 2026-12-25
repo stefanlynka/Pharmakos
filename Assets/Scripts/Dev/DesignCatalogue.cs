@@ -32,6 +32,12 @@ public static class DesignCatalogue
         ProgressionHandler.DeckName.Cyclops, ProgressionHandler.DeckName.Bacchanalia, ProgressionHandler.DeckName.Labyrinth,
         ProgressionHandler.DeckName.Troy, ProgressionHandler.DeckName.Hunt, ProgressionHandler.DeckName.SeasideCliffs,
         ProgressionHandler.DeckName.Caves, ProgressionHandler.DeckName.Trials, ProgressionHandler.DeckName.Delphi,
+        ProgressionHandler.DeckName.Argonauts, ProgressionHandler.DeckName.Calydon, ProgressionHandler.DeckName.Colchis,
+        ProgressionHandler.DeckName.Gorgons, ProgressionHandler.DeckName.Aeaea, ProgressionHandler.DeckName.Asphodel,
+        ProgressionHandler.DeckName.Tartarus, ProgressionHandler.DeckName.Furies, ProgressionHandler.DeckName.HouseOfSleep,
+        ProgressionHandler.DeckName.Elysium,
+        ProgressionHandler.DeckName.Serpent, ProgressionHandler.DeckName.Argus, ProgressionHandler.DeckName.Judges,
+        ProgressionHandler.DeckName.Thanatos, ProgressionHandler.DeckName.Eidolon, ProgressionHandler.DeckName.Unseen,
         ProgressionHandler.DeckName.Throne, ProgressionHandler.DeckName.TheGate, ProgressionHandler.DeckName.Archiereus,
         ProgressionHandler.DeckName.TutorialCombat1, ProgressionHandler.DeckName.TutorialCombat2,
     };
