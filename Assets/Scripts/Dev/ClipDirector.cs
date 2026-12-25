@@ -229,6 +229,7 @@ public class ClipDirector : MonoBehaviour
         if (mouseOver != null) mouseOver.SendMessage("OnMouseExit", SendMessageOptions.DontRequireReceiver);
         mouseOver = mousePressed = null;
         if (recording) { recording = false; StopAudio(); WriteInfo(); }
+        TakeCamera.Home();
         PointerInput.SetScripted(false);
         SetCursorVisible(false);
         current = null;
@@ -456,7 +457,8 @@ public class ClipDirector : MonoBehaviour
     // Frames are captured in real time (UI and flares run on unscaled time, which Time.captureFramerate doesn't
     // slow), at most MaxCaptureRate a second, read back without stalling the GPU and encoded off the main thread.
     // Each frame's real time goes to times.txt; make_gifs.py resamples to an even frame rate from those.
-    const float MaxCaptureRate = 50f;
+    // On a 60 Hz display 50 takes every second frame (an even 30 fps): set it to 62 for true 60 fps footage.
+    public static float MaxCaptureRate = 50f;
     const int MaxPendingFrames = 30;
     const int JpgQuality = 95;
     int droppedFrames;

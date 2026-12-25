@@ -131,6 +131,10 @@ One command per line, `#` comments.
 | `attack Follower TARGET [away]` | Drag your follower onto a target; marker `attack Follower` |
 | `ritual minor\|major TARGET [away]` | Drag from your altar onto a target; marker `ritual minor` |
 | `endturn [timeout]` | End the turn and wait out the enemy's; markers `end turn`, `enemy turn`, `my turn` |
+| `cam cut X,Y,Z look X,Y,Z [fov F] [roll R]` | Put the board camera there, looking at that point (world positions, below) |
+| `cam move X,Y,Z look X,Y,Z [fov F] [roll R] over S [linear]` | Glide there from wherever it is, over S seconds |
+| `cam home` | Back to the game's own camera (also happens by itself when the take ends) |
+| `now cast Spell T`, `now attack Follower T`, `now ritual minor\|major T` | Make the move at once, without the pointer: for shots where the camera isn't at home |
 | `wait s`, `idle [timeout]`, `myturn [timeout]` | Waits (idle: nothing animating or queued) |
 | `call Type.Member.Method(args)` | Call any static method by reflection |
 | `log text` | A note in the take log |
@@ -138,6 +142,12 @@ One command per line, `#` comments.
 `away` eases the pointer off the target after the release, so the target's hover popup (large at 9:16) doesn't
 cover the payoff, and holds the edit's camera on the release point until the action settles (it would otherwise
 follow the pointer off). Use it on payoff moves.
+
+**Low cinematic angles** (`cam`): the game's camera sits at (0, -19.5, -33.8). The rows are at y 8 (yours) and y 16.8
+(the enemy's), both x -19 to 19; your portrait is at (0, -6.9, 31), the enemy's portrait or a god's temple at
+(0, 28.4, 31.6). A slow push-in from low and to one side looks best, for example
+`cam cut -8,-13,-2 look -1,15,32 fov 46 roll 3` then `cam move -1,-7,0 look 0,17,32 fov 46 over 2.6`. The pointer can't
+reach the hand or the altars from there, so use `now`, and park it at `pt:1.6,1.6` to keep popups away.
 
 Targets: `hand:Card` (`hand:Card.2` the second one, `hand:#N` by index), `human:Follower`, `ai:Follower`,
 `slot:human:N|end`, `player:human|ai`, `altar:minor|major`, `discard`, `ui:Label` (a button's text),
