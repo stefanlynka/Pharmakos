@@ -225,11 +225,12 @@ Stefan picked all seven from drafts; prompts are in `Tools/Art/specs/hubris/godf
 | 5 | **Drums of War** icon | A hide war drum with two bone sticks |
 | 6 | **The Far-Shooter** icon | A black arrow across a golden sun (the brief's silver bow was too thin to read at icon size) |
 | 7 | **Nine Days** icon | Nine arrows stuck in the ground |
-| 8 | **Zeus portrait** | Bearded and wreathed in a storm, his eyes lost in the shadow of his brow |
-| 9 | **Ares portrait** | A dark helmet with a black crest, its eye holes empty, fire behind him |
+| 8 | **Zeus portrait** | Bearded and wreathed in a storm, his cloak pinned on one shoulder, his eyes lost in the shadow of his brow |
+| 9 | **Ares portrait** | A bronze Greek helmet with broad cheek plates and a black crest, its eye holes empty, fire behind him |
 | 10 | **Apollo portrait** | A blue blindfold and laurel, the sun behind his head as a halo |
 
-The portraits (`Images/Portraits/{God}.png`, prompts in `godportraits.json`) are close-ups on purpose: the window is about
+The portraits (`Images/Portraits/{God}.png`, prompts in `godportraits.json`; Zeus's
+collar and Ares's helmet were then changed with `hecatomb_art.py edit` to look more Greek) are close-ups on purpose: the window is about
 140 px wide at 1080p, and the health badge and plinth cover its bottom quarter. A god without one shows his ritual painting.
 
 ### Better with its own art, works without
