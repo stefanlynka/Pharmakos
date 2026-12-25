@@ -46,7 +46,7 @@ public partial class ProgressionHandler
         AddBoss(DeckName.Thanatos, 2, "Thanatos", DeckName.Throne, new NoSwayTrinket(), new HadesMinor(), 2, new FuneralAmphoraTrinket(),
             Row(new Keres(), new Erinyes(), new Keres()),
             MakeDeck(C<Keres>(4), C<Erinyes>(3), C<Phantasma>(3), C<Patroclus>(2), C<Charon>(2), C<Sarpedon>(1), C<Alecto>(2), C<Vengeance>(2)),
-            new Keres(), new Erinyes(), new Sarpedon());
+            new Charon(), new Patroclus(), new Sarpedon());
 
         AddBoss(DeckName.Eidolon, 2, "The Eidolon", DeckName.SeasideCliffs, new WhatYouLoveTrinket(), new AphroditeMajor(), 2, new HermesSandalsTrinket(),
             Row(new Siren(), new Phantasma(), new Siren()),

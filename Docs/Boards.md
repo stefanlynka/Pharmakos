@@ -36,6 +36,11 @@ Underworld.
 | Fates | the Moirai (boss) | dark stone; a warp-weighted loom laid along the far edge (cloth, warp threads in bundles to clay weights, some red, a few cut), spindles, wool | dark wood planks |
 | TheGate | the Gate (boss) | ancient black paving, heaved, cracked, broken and missing in places; Cerberus' claw marks, chains, obols, the glowing Styx along the far edge | wet black flagstones |
 
+The launch encounters (`Docs/Design/StoryAndActs.md`) borrow these boards: Cliffs for the Argonauts, Hunt for Calydon and
+the Serpent, Trials for Colchis, Caves for the Gorgons, Bacchanalia for Aeaea, Labyrinth for Argus, Underworld for
+Tartarus, Throne for Asphodel, Thanatos and the Unseen, TheGate for the Furies, Fates for the House of Sleep and the
+Eidolon, Temple for Elysium, Archiereus for the Judges.
+
 The three boss boards are painted by one recipe: `python Tools/Boards/boards.py Bosses`.
 
 ## Changing a board

@@ -82,7 +82,7 @@ public class View : MonoBehaviour
         { DeckName.Gorgons, "Caves" },
         { DeckName.Aeaea, "Bacchanalia" },
         { DeckName.Asphodel, "Throne" },
-        { DeckName.Tartarus, "Cyclops" },
+        { DeckName.Tartarus, "Underworld" },
         { DeckName.Furies, "TheGate" },
         { DeckName.HouseOfSleep, "Fates" },
         { DeckName.Elysium, "Temple" },
