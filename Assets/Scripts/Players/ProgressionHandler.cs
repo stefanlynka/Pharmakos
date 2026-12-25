@@ -9,7 +9,7 @@ public class ProgressionHandler
 {
     private const int ENEMY_HEALTH_OVERRIDE = -1; // -1 to disables
     /// <summary>Testing: offerings spent in one turn to make a Hecatomb, for runs (replaces HubrisSettings.StartingLine; the line still rises after each one). -1 to disable.</summary>
-    public const int HUBRIS_OVERRIDE = -1;
+    public const int HUBRIS_OVERRIDE = 1;
 
     /// <summary>Pause debug toggle. Enemy players loaded into a combat start at 1 health.</summary>
     public static bool ForceCombatEnemyHealthToOne = false;

@@ -535,6 +535,10 @@ MonoBehaviour:
   - {fileID: 5323119751395240605}
   - {fileID: 5652055744560880848}
   - {fileID: 2775899967009706203}
+  TitleLabel: {fileID: 0}
+  FavourTitle: '{0}''s Favour'
+  BlessingTitle: '{0} Blesses You'
+  AnathemaTitle: '{0} Sentences You'
 --- !u!1 &959942132355438921
 GameObject:
   m_ObjectHideFlags: 0
