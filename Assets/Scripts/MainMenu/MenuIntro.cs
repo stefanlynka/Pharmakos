@@ -81,6 +81,12 @@ public class MenuIntro : MonoBehaviour
         + "material needs emission on, with its albedo as the emission map.")]
     public Renderer[] WallRenderers;
     [ColorUsage(false, true)] public Color WallFlashColor = new Color(0.55f, 0.62f, 0.8f);
+    [Tooltip("Painted light in the air behind the throne (additive quads). It dies to black before the corners, so the "
+        + "gods and the throne stand dark against it and the room's edges stay unseen.")]
+    public Renderer[] GlowRenderers;
+    [ColorUsage(false, true)] public Color GlowColor = new Color(1.1f, 1.25f, 1.6f);
+    [Tooltip("How much of the glow is there before and after the flash.")]
+    [Range(0f, 1f)] public float GlowRest = 0.05f;
     [Tooltip("The cold light on Hades' throne: always on, this many times brighter at the flash's peak.")]
     public Light ThroneLight;
     public float ThroneFlashBoost = 5f;
@@ -304,6 +310,14 @@ public class MenuIntro : MonoBehaviour
                 if (k <= 0.001f) { r.SetPropertyBlock(null); continue; }
                 block.Clear();
                 block.SetColor(EmissionColorId, WallFlashColor * k);
+                r.SetPropertyBlock(block);
+            }
+        if (GlowRenderers != null)
+            foreach (Renderer r in GlowRenderers)
+            {
+                if (r == null) continue;
+                block.Clear();
+                block.SetColor(BaseColorId, GlowColor * Mathf.Lerp(GlowRest, 1f, k));
                 r.SetPropertyBlock(block);
             }
         if (Bolts != null)
