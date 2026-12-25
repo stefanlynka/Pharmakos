@@ -1,0 +1,105 @@
+{
+ "group": "Act rule icons",
+ "about": "Rule icons for the new bosses and gods (Acts/BossRules.cs, Hubris/PoseidonAndAphrodite.cs). Board: --root Claude/Art/acts.",
+ "defaults": {
+  "kind": "icon",
+  "install": "Icons/Trinkets",
+  "aspect": "1/1",
+  "impasto": 0.5,
+  "guidance": 2.5
+ },
+ "items": [
+  {
+   "name": "TheTide",
+   "title": "The Tide",
+   "text": "Poseidon: at the start of his turn, Followers with less Attack than the Tide drown",
+   "subject": "one bold round curling ocean wave, dark teal and sea green, thick and heavy",
+   "tags": "curling wave",
+   "current": "Assets/Resources/Images/Icons/Trinkets/LowTideBlessing.png"
+  },
+  {
+   "name": "SpringTide",
+   "title": "Spring Tide",
+   "text": "The Tide rises by 1 more each turn",
+   "subject": "a large golden full moon standing behind two bold dark teal ocean waves",
+   "tags": "golden moon, waves",
+   "current": "Assets/Resources/Images/Icons/Trinkets/CallOfTheSea.png"
+  },
+  {
+   "name": "EyesOnlyForHer",
+   "title": "Eyes Only for Her",
+   "text": "Aphrodite: the last of your Followers to attack goes over to her side",
+   "subject": "a big deep red rose with one open golden eye at the centre of its petals",
+   "tags": "red rose, golden eye",
+   "current": "Assets/Resources/Images/Icons/Trinkets/ErosBlessing.png"
+  },
+  {
+   "name": "TheGirdle",
+   "title": "The Girdle",
+   "text": "Followers that go over to Aphrodite gain +2 Attack",
+   "subject": "a wide golden woven belt coiled in a loop, fastened by a big red rose",
+   "tags": "golden belt, red rose",
+   "current": "Assets/Resources/Images/Icons/Trinkets/AphroditesGirdleBlessing.png"
+  },
+  {
+   "name": "TheBite",
+   "title": "The Bite",
+   "text": "The Serpent bites whoever steps in the way",
+   "subject": "a coiled dark green snake with its mouth wide open and two long curved fangs, thick bold coils",
+   "tags": "snake, fangs",
+   "current": "Assets/Resources/Images/Icons/Trinkets/RodOfAsclepius.png"
+  },
+  {
+   "name": "HundredEyes",
+   "title": "A Hundred Eyes",
+   "text": "Argus: every 3rd card you play, he summons an Eye",
+   "subject": "a round dark bronze shield covered all over in many open golden eyes",
+   "tags": "bronze shield, eyes",
+   "current": "Assets/Resources/Images/Icons/Trinkets/ArgussEyesBlessing.png"
+  },
+  {
+   "name": "TheScales",
+   "title": "The Scales",
+   "text": "The Judges: if you have more Followers, your rightmost is destroyed",
+   "subject": "an old bronze balance scale with two hanging pans, a red heart in the lower pan",
+   "tags": "balance scale, heart",
+   "current": "Assets/Resources/Images/Icons/Trinkets/TityosAnathema.png"
+  },
+  {
+   "name": "NoSway",
+   "title": "No Sway",
+   "text": "Thanatos's Followers wake once with 1 Health",
+   "subject": "a black iron shackle broken open, a pale blue flame rising out of it",
+   "tags": "broken shackle, blue flame",
+   "current": "Assets/Resources/Images/Icons/Trinkets/AsphodelBlessing.png",
+   "rounds": [
+    {
+     "note": "the shackle doesn't read at all; Thanatos's own emblem does",
+     "subject": "a thick wooden torch held upside down, its head at the bottom, one bold pale blue flame curling up around it",
+     "tags": "inverted torch, pale blue flame"
+    },
+    {
+     "note": "a bare stick: Klein won't light it. The soul as a butterfly, as the Greeks drew it beside Thanatos",
+     "subject": "one large pale blue butterfly seen from above with wide open wings, bold dark veins, a dark body",
+     "tags": "pale blue butterfly"
+    }
+   ]
+  },
+  {
+   "name": "WhatYouLove",
+   "title": "What You Love",
+   "text": "The Eidolon copies your Follower with the most Attack",
+   "subject": "an ornate dark bronze hand mirror, a ghostly blue face in its black glass",
+   "tags": "hand mirror, ghostly face",
+   "current": "Assets/Resources/Images/Icons/Trinkets/EchoAnathema.png"
+  },
+  {
+   "name": "TheDeadAreMine",
+   "title": "The Dead Are Mine",
+   "text": "The Unseen raises your last dead",
+   "subject": "a tall black iron crown resting on a weathered brown skull",
+   "tags": "black crown, skull",
+   "current": "Assets/Resources/Images/Icons/Trinkets/TheLostReturn.png"
+  }
+ ]
+}

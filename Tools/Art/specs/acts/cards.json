@@ -1,0 +1,253 @@
+{
+ "group": "Act cards",
+ "about": "The launch content push's new cards (Docs/Design/StoryAndActs.md, Acts/ActCards.cs). Board: --root Claude/Art/acts.",
+ "defaults": {
+  "kind": "card",
+  "install": "Cards",
+  "aspect": "2/3",
+  "impasto": 0.5,
+  "guidance": 1.8
+ },
+ "items": [
+  {
+   "name": "Harpy",
+   "title": "Harpy",
+   "subject": "a harpy, a ragged grey vulture with huge spread wings and the pale face of an old woman, swooping down with open claws, dark background, dark scene",
+   "tags": "harpy, vulture wings, claws",
+   "guard": false,
+   "current": "Assets/Resources/Images/Cards/Siren.png",
+   "rounds": [
+    {
+     "note": "an eagle, not a harpy: she needs a woman's head",
+     "subject": "a harpy flying straight at the viewer, the head and long wild black hair of a fierce old woman on the body of a huge grey bird, wide ragged wings, open claws, dark background, dark scene",
+     "tags": "harpy, woman's head, bird body, claws"
+    }
+   ]
+  },
+  {
+   "name": "Boreads",
+   "title": "The Boreads",
+   "subject": "two young winged warriors in short white tunics running side by side through a storm wind, feathered wings on their backs, short swords, long hair blown back, dark background, dark scene",
+   "tags": "two winged warriors, storm wind",
+   "current": "Assets/Resources/Images/Cards/Ekdromos.png"
+  },
+  {
+   "name": "CalydonianBoar",
+   "title": "Calydonian Boar",
+   "subject": "a monstrous giant black boar charging straight ahead, long white tusks, burning red eyes, bristles standing up like spears, trampled wheat flying, dark background, dark scene",
+   "tags": "giant black boar, white tusks",
+   "guard": false,
+   "current": "Assets/Resources/Images/Cards/Boar.jpg",
+   "rounds": [
+    {
+     "note": "it grew bull horns",
+     "subject": "a huge wild hog charging straight at the viewer, a long pig snout with two short curved tusks at its mouth, small pointed ears, a tall ridge of black bristles down its back, trampled wheat flying, dark background, dark scene",
+     "tags": "wild hog, pig snout, tusks, bristles"
+    }
+   ]
+  },
+  {
+   "name": "Meleager",
+   "title": "Meleager",
+   "subject": "a young greek hunter in a dark red tunic standing over a fire where a single log is burning, his arm glowing with embers as if he is burning too, holding a boar spear, dark background, dark scene",
+   "tags": "greek hunter, burning log, embers",
+   "current": "Assets/Resources/Images/Cards/Diomedes.png"
+  },
+  {
+   "name": "BronzeBull",
+   "title": "Bronze Bull",
+   "subject": "a huge bull made of beaten bronze plates breathing a jet of orange fire, green patina on its shoulders, smoke, dark background, dark scene",
+   "tags": "bronze bull, breathing fire",
+   "guard": false,
+   "current": "Assets/Resources/Images/Cards/Minotaur.jpg"
+  },
+  {
+   "name": "SleeplessDragon",
+   "title": "Sleepless Dragon",
+   "subject": "a huge green serpent dragon coiled around the trunk of an old oak tree, a golden fleece hanging from a branch, its yellow eyes wide open, dark background, dark scene",
+   "tags": "serpent dragon, oak tree, golden fleece",
+   "guard": false,
+   "current": "Assets/Resources/Images/Cards/Dragon.png"
+  },
+  {
+   "name": "Stheno",
+   "title": "Stheno",
+   "subject": "a gorgon seen from the front, a strong woman in a dark bronze scaled robe, thick living snakes for hair, tusks, her eyes two flat white discs, grey stone statues of soldiers behind her, dark background, dark scene",
+   "tags": "gorgon, snakes for hair, stone soldiers",
+   "current": "Assets/Resources/Images/Cards/Gorgon.jpg",
+   "rounds": [
+    {
+     "note": "horns, not snakes",
+     "subject": "medusa seen from the front, a crown of thick living green snakes writhing on her head, a stern grey face with blank white eyes, a dark bronze scaled robe, dark background, dark scene",
+     "tags": "medusa, green snakes on her head"
+    }
+   ]
+  },
+  {
+   "name": "Euryale",
+   "title": "Euryale",
+   "subject": "a gorgon with great golden wings turning her head to look back over her shoulder, living green snakes for hair, a long dark green robe, pale glowing eyes, dark background, dark scene",
+   "tags": "gorgon, golden wings, snakes for hair",
+   "current": "Assets/Resources/Images/Cards/Gorgon.jpg",
+   "rounds": [
+    {
+     "note": "which head is hers? one woman, plainly",
+     "subject": "medusa with great golden wings, a crown of living green snakes writhing on her head, looking back over her shoulder, a long dark green robe, dark background, dark scene",
+     "tags": "medusa, golden wings, green snakes on her head"
+    }
+   ]
+  },
+  {
+   "name": "Swine",
+   "title": "Swine",
+   "subject": "a fat pink pig looking up sadly, a soldier's bronze helmet lying in the mud beside it, dark background, dark scene",
+   "tags": "pig, bronze helmet, mud",
+   "guard": false,
+   "current": "Assets/Resources/Images/Cards/Boar.jpg"
+  },
+  {
+   "name": "PaleMeadow",
+   "title": "Pale Meadow",
+   "subject": "a field of tall pale white asphodel flowers at night, thin grey ghosts rising from among the stems, mist, dark background, dark scene",
+   "tags": "white flowers, ghosts, mist",
+   "guard": false,
+   "current": "Assets/Resources/Images/Cards/WallOfTroy.jpg"
+  },
+  {
+   "name": "NamelessDead",
+   "title": "Nameless Dead",
+   "subject": "a thin grey ghost standing still, its face smooth and blank without features, a grey burial shroud, dark background, dark scene",
+   "tags": "blank faced ghost, burial shroud",
+   "current": "Assets/Resources/Images/Cards/Shade.png"
+  },
+  {
+   "name": "Sisyphus",
+   "title": "Sisyphus",
+   "subject": "a man in a torn grey loincloth and tunic seen from behind, straining to push an enormous round boulder up a steep black slope, red glow from below, dark background, dark scene",
+   "tags": "man pushing boulder, steep slope",
+   "current": "Assets/Resources/Images/Cards/Hector.jpg"
+  },
+  {
+   "name": "Tantalus",
+   "title": "Tantalus",
+   "subject": "a starved old king standing in dark water up to his chest, reaching up to a branch heavy with red fruit just out of his reach, a tarnished crown, dark background, dark scene",
+   "tags": "starved king, dark water, red fruit",
+   "current": "Assets/Resources/Images/Cards/Icarus.png"
+  },
+  {
+   "name": "Ixion",
+   "title": "Ixion",
+   "subject": "a man in a ragged tunic bound by the arms and legs to a great spoked wheel of fire, spinning in darkness, dark background, dark scene",
+   "tags": "burning wheel, bound man",
+   "current": "Assets/Resources/Images/Cards/Icarus.png"
+  },
+  {
+   "name": "Alecto",
+   "title": "Alecto",
+   "subject": "one of the furies, a black winged woman in a long black robe lunging forward with a burning torch in each hand, small snakes in her hair, dark background, dark scene",
+   "tags": "fury, black wings, burning torches",
+   "current": "Assets/Resources/Images/Cards/Erinyes.jpg"
+  },
+  {
+   "name": "Megaera",
+   "title": "Megaera",
+   "subject": "one of the furies, a tall black winged woman in a dark red robe standing still and pointing one long finger at the viewer, a whip of serpents in her other hand, dark background, dark scene",
+   "tags": "fury, black wings, pointing, whip",
+   "current": "Assets/Resources/Images/Cards/Erinyes.jpg"
+  },
+  {
+   "name": "Tisiphone",
+   "title": "Tisiphone",
+   "subject": "one of the furies, a black winged woman in a long robe soaked in blood sitting on a stone at a gate, a crown of snakes, her face in shadow, dark background, dark scene",
+   "tags": "fury, bloody robe, crown of snakes",
+   "current": "Assets/Resources/Images/Cards/Erinyes.jpg"
+  },
+  {
+   "name": "Hypnos",
+   "title": "Hypnos",
+   "subject": "the ancient greek god of sleep, a pale young man in a deep blue robe with small wings growing from his temples, pouring dark liquid from a horn, red poppies around him, his face lowered in shadow, dark background, dark scene",
+   "tags": "god of sleep, wings on temples, poppies",
+   "current": "Assets/Resources/Images/Cards/Endymion.png"
+  },
+  {
+   "name": "Morpheus",
+   "title": "Morpheus",
+   "subject": "the ancient greek god of dreams, a tall figure in a dark violet robe holding up a white mask of a human face in front of his own face, more masks floating in smoke behind him, dark background, dark scene",
+   "tags": "god of dreams, white mask, smoke",
+   "current": "Assets/Resources/Images/Cards/Reflection.png"
+  },
+  {
+   "name": "Phobetor",
+   "title": "Phobetor",
+   "subject": "a nightmare, a black shape with too many long arms crouching on the end of a sleeping man's bed, two small white eyes, moonlight, dark background, dark scene",
+   "tags": "nightmare, black shape, bed",
+   "current": "Assets/Resources/Images/Cards/Phantasma.png"
+  },
+  {
+   "name": "Adder",
+   "title": "Adder",
+   "subject": "a small brown adder snake coiled in long green grass, its head raised, one drop of venom on its fang, a few white wedding flowers scattered, dark background, dark scene",
+   "tags": "adder, grass, white flowers",
+   "guard": false,
+   "current": "Assets/Resources/Images/Cards/Pytho.png"
+  },
+  {
+   "name": "EyeOfArgus",
+   "title": "Eye of Argus",
+   "subject": "one huge staring human eye with a green and gold iris set in the middle of a peacock feather, dark background, dark scene",
+   "tags": "single huge eye, peacock feather",
+   "guard": false,
+   "current": "Assets/Resources/Images/Cards/Toxotes.png"
+  },
+  {
+   "name": "Minos",
+   "title": "Minos",
+   "subject": "an ancient king with a long grey beard and a black robe sitting on a stone seat, holding up a golden sceptre in judgement, crowds of small grey ghosts at his feet, dark background, dark scene",
+   "tags": "ancient king, golden sceptre, ghosts",
+   "current": "Assets/Resources/Images/Cards/Agamemnon.png"
+  },
+  {
+   "name": "Rhadamanthus",
+   "title": "Rhadamanthus",
+   "subject": "a stern bald old judge in a white robe holding a straight rod in both hands, cold blue light on one side of his face, dark background, dark scene",
+   "tags": "stern judge, white robe, rod",
+   "current": "Assets/Resources/Images/Cards/Menelaus.png"
+  },
+  {
+   "name": "Aeacus",
+   "title": "Aeacus",
+   "subject": "an old bearded judge in a dark green robe holding a heavy ring of iron keys, standing in front of a closed bronze gate, dark background, dark scene",
+   "tags": "old judge, iron keys, bronze gate",
+   "current": "Assets/Resources/Images/Cards/Calchas.png"
+  },
+  {
+   "name": "Hippocamp",
+   "title": "Hippocamp",
+   "subject": "a hippocamp, the front half of a white horse and the tail of a blue green fish, leaping out of a breaking wave, dark background, dark scene",
+   "tags": "hippocamp, sea horse, wave",
+   "guard": false,
+   "current": "Assets/Resources/Images/Cards/Pegasus.png"
+  },
+  {
+   "name": "Triton",
+   "title": "Triton",
+   "subject": "a merman with a blue green fish tail and a dark beard blowing a huge white conch shell, a great wave rising behind him, a dark cloth over his chest, dark background, dark scene",
+   "tags": "merman, conch shell, wave",
+   "current": "Assets/Resources/Images/Cards/Nereid.jpg"
+  },
+  {
+   "name": "Helen",
+   "title": "Helen",
+   "subject": "a woman in a long white and gold robe seen from behind standing on a city wall at night, looking at a thousand burning ships on the sea, dark background, dark scene",
+   "tags": "woman from behind, city wall, burning ships",
+   "current": "Assets/Resources/Images/Cards/Hippolyta.png"
+  },
+  {
+   "name": "Anteros",
+   "title": "Anteros",
+   "subject": "a young man with butterfly wings and long hair in a rose red robe, aiming a golden bow at the viewer, his eyes hidden in shadow, dark background, dark scene",
+   "tags": "butterfly wings, golden bow",
+   "current": "Assets/Resources/Images/Cards/Paris.jpg"
+  }
+ ]
+}
