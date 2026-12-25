@@ -2,7 +2,7 @@
 
 Two more gods for the Hecatomb, next to Zeus (his fight is [HubrisContent.md](HubrisContent.md) §2). **Built**
 (24 Dec 2026): both fights play in Hubris runs with their full engine-made look (G3) and
-their own card paintings and icons (G4). Portraits and music are still borrowed. The numbers are by feel: played for a few turns in
+their own card paintings, icons and portraits (G4). The music is still borrowed. The numbers are by feel: played for a few turns in
 the test chamber, never balanced or simulated.
 
 **Why these two.** Ares fights with Blood and Bone, Apollo with Crop and Scroll. Together they cover each offering once,
@@ -225,14 +225,17 @@ Stefan picked all seven from drafts; prompts are in `Tools/Art/specs/hubris/godf
 | 5 | **Drums of War** icon | A hide war drum with two bone sticks |
 | 6 | **The Far-Shooter** icon | A black arrow across a golden sun (the brief's silver bow was too thin to read at icon size) |
 | 7 | **Nine Days** icon | Nine arrows stuck in the ground |
+| 8 | **Zeus portrait** | Bearded and wreathed in a storm, his eyes lost in the shadow of his brow |
+| 9 | **Ares portrait** | A dark helmet with a black crest, its eye holes empty, fire behind him |
+| 10 | **Apollo portrait** | A blue blindfold and laurel, the sun behind his head as a halo |
+
+The portraits (`Images/Portraits/{God}.png`, prompts in `godportraits.json`) are close-ups on purpose: the window is about
+140 px wide at 1080p, and the health badge and plinth cover its bottom quarter. A god without one shows his ritual painting.
 
 ### Better with its own art, works without
 
 | # | Piece | Now |
 |---|---|---|
-| 8 | **Ares portrait**, 768×768 | His Ares Major painting, which also sits on his altar in the same shot |
-| 9 | **Apollo portrait**, 768×768 | His Apollo Major painting, with the same clash |
-| 10 | **Zeus portrait**, 768×768 | The same problem in the built fight. Worth painting all three as a set |
 | 11 | **God-fight music** | All god fights borrow the Trials track. One theme could serve all three |
 
 ### Already exists

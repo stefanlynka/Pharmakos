@@ -1,7 +1,7 @@
 using UnityEditor;
 
 /// <summary>
-/// New card, ritual and icon art (dropped in by hand or by Tools/Art/board.py) imports the way the existing art does: a
+/// New card, ritual, portrait and icon art (dropped in by hand or by Tools/Art/board.py) imports the way the existing art does: a
 /// single sprite, alpha as transparency, no mipmaps (trinket icons keep Unity's default mipmaps, as theirs have them).
 /// Only on a file's first import (no .meta yet), so anything changed in the inspector afterwards stays.
 /// Without this a new PNG imports as a plain texture and Resources.Load&lt;Sprite&gt; finds nothing.
@@ -12,6 +12,7 @@ public class ArtImportDefaults : AssetPostprocessor
     {
         "Assets/Resources/Images/Cards/",
         "Assets/Resources/Images/Rituals/",
+        "Assets/Resources/Images/Portraits/",
         "Assets/Resources/Images/Icons/",
     };
 

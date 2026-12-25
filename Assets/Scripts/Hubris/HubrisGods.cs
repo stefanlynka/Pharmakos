@@ -353,12 +353,14 @@ public static class HubrisGods
     }
 
     /// <summary>
-    /// The god's face for the enemy portrait, sized to worldSize units across (the old portrait's size): its ritual's
-    /// painting (Images/Rituals/{God}Major, else Minor), else its sigil. A placeholder until gods have portraits.
+    /// The god's face for the enemy portrait, sized to worldSize units across (the old portrait's size): its own
+    /// close-up (Images/Portraits/{God}), else its ritual's painting (Images/Rituals/{God}Major, else Minor), else its sigil.
     /// </summary>
     public static Sprite Portrait(string god, float worldSize)
     {
-        Sprite art = Resources.Load<Sprite>("Images/Rituals/" + god + "Major");
+        Sprite art = Resources.Load<Sprite>("Images/Portraits/" + god);
+        if (art == null)
+            art = Resources.Load<Sprite>("Images/Rituals/" + god + "Major");
         if (art == null)
             art = Resources.Load<Sprite>("Images/Rituals/" + god + "Minor");
         Texture2D texture = art != null ? art.texture : null;
