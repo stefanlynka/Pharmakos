@@ -54,6 +54,8 @@ public static class GodRewards
         { "Zeus", new[] { "EagleOfZeus", "Ganymede", "Nike", "Brontes", "Steropes", "WhiteBull", "Thunderclap" } },
         { "Ares", new[] { "Eris", "DragonOfAres", "Phobos", "Deimos", "Amazon" } },
         { "Apollo", new[] { "Chryses", "ArrowsOfSmintheus", "ApollosPlague" } },
+        { "Poseidon", new[] { "Hippocamp", "Triton" } },
+        { "Aphrodite", new[] { "Helen", "Anteros" } },
     };
 
     public const int BlessingsOffered = 3;

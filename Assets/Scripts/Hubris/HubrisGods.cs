@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// The gods who come down after a Hecatomb: Zeus (Docs/Design/HubrisContent.md Z2), Ares and Apollo
+/// The gods who come down after a Hecatomb: Zeus (Docs/Design/HubrisContent.md Z2), Ares, Apollo, Poseidon and Aphrodite
 /// (Docs/Design/GodFights.md), each with three strengths, by Hecatomb. A god fights with its own rituals, from
 /// RitualList by name ("AresMajor"; a tier can leave an altar empty). <see cref="Dress"/> turns the enemy
 /// player into the god in place, so the fight, the player's board and every ID the view holds stay as they are.
@@ -152,16 +152,84 @@ public static class HubrisGods
         },
     };
 
+    /// <summary>
+    /// Poseidon: big bodies that stand above his own Tide. No Major at his first coming, as Ares; from the second his deck
+    /// has the sacrifices it needs.
+    /// </summary>
+    static readonly GodDef[] poseidonTiers =
+    {
+        new GodDef
+        {
+            Deck = new[] { "Hippocamp*3", "Nereid*3", "Siren*2", "Cyclops*2", "Charybdis*2", "Triton", "Drown*3" },
+            Entering = new[] { "Siren", "Hippocamp", "Cetus", "Hippocamp", "Siren" },
+            OpeningHand = new[] { "Drown" },
+            TwistBuffs = new Func<Trinket>[] { () => new SpringTideTrinket() },
+            TwistInterval = 3,
+            NoMajor = true,
+        },
+        new GodDef
+        {
+            Deck = new[] { "Hippocamp*3", "Nereid*3", "Siren", "Cyclops*2", "Charybdis*2", "Triton*2", "AcolyteOfPoseidon", "PriceOfReprisal*2", "Drown" },
+            Entering = new[] { "Siren", "Hippocamp", "Cetus", "Triton", "Hippocamp", "Siren" },
+            OpeningHand = new[] { "Drown", "Nereid" },
+            TwistBuffs = new Func<Trinket>[] { () => new SpringTideTrinket() },
+            TwistInterval = 2,
+            GoldPerTurn = 6,
+        },
+        new GodDef
+        {
+            Deck = new[] { "Hippocamp*4", "Nereid", "Cyclops*2", "Charybdis*2", "Triton*2", "Scylla", "AcolyteOfPoseidon*2", "PriceOfReprisal*2", "Drown*2" },
+            Entering = new[] { "Siren", "Hippocamp", "Cetus", "Triton", "Cetus", "Hippocamp", "Siren" },
+            OpeningHand = new[] { "Drown", "Drown", "Nereid" },
+            TwistBuffs = new Func<Trinket>[] { () => new SpringTideTrinket() },
+            TwistInterval = 2,
+            GoldPerTurn = 7,
+        },
+    };
+
+    /// <summary>Aphrodite: small and patient; the army she fights with is mostly yours.</summary>
+    static readonly GodDef[] aphroditeTiers =
+    {
+        new GodDef
+        {
+            Deck = new[] { "Eros*3", "Lamia*3", "Paris*2", "Adonis*2", "Siren*2", "Helen", "Anteros", "Endymion", "Smite" },
+            Entering = new[] { "Lamia", "Eros", "Helen", "Eros", "Paris" },
+            OpeningHand = new[] { "Adonis" },
+            TwistBuffs = new Func<Trinket>[] { () => new TheGirdleTrinket() },
+            TwistInterval = 3,
+        },
+        new GodDef
+        {
+            Deck = new[] { "Eros*2", "Lamia*3", "Paris*2", "Adonis*2", "Siren*2", "Helen*2", "Anteros*2", "AcolyteOfAphrodite", "Smite" },
+            Entering = new[] { "Lamia", "Eros", "Helen", "Paris", "Eros", "Adonis" },
+            OpeningHand = new[] { "Adonis", "Paris" },
+            TwistBuffs = new Func<Trinket>[] { () => new TheGirdleTrinket() },
+            TwistInterval = 2,
+            GoldPerTurn = 6,
+        },
+        new GodDef
+        {
+            Deck = new[] { "Eros*2", "Lamia*2", "Paris*3", "Adonis*2", "Helen*3", "Anteros*3", "AcolyteOfAphrodite*2", "Smite" },
+            Entering = new[] { "Lamia", "Eros", "Helen", "Paris", "Helen", "Eros", "Adonis" },
+            OpeningHand = new[] { "Adonis", "Paris", "Helen" },
+            TwistBuffs = new Func<Trinket>[] { () => new TheGirdleTrinket() },
+            TwistInterval = 2,
+            GoldPerTurn = 7,
+        },
+    };
+
     // Card class names; "Name*3" is three copies.
     static readonly Dictionary<string, GodDef[]> gods = new Dictionary<string, GodDef[]>
     {
         ["Zeus"] = zeusTiers,
         ["Ares"] = aresTiers,
         ["Apollo"] = apolloTiers,
+        ["Poseidon"] = poseidonTiers,
+        ["Aphrodite"] = aphroditeTiers,
     };
 
     /// <summary>The gods who can come down, in the order one stands in for another (HubrisRules.ComingFor).</summary>
-    public static readonly string[] Order = { "Zeus", "Ares", "Apollo" };
+    public static readonly string[] Order = { "Zeus", "Ares", "Apollo", "Poseidon", "Aphrodite" };
 
     /// <summary>
     /// Turns the live enemy player into the god, in place (its ID and view stay): its lasting effects, delayed actions,
@@ -227,7 +295,7 @@ public static class HubrisGods
         entering = new List<Follower>(enemy.StartingBattleRow);
     }
 
-    /// <summary>The rule a god fights with, or null. Zeus: the Tallest Tree, +1 damage per earlier Hecatomb. Ares: Bloodlust. Apollo: the Far-Shooter.</summary>
+    /// <summary>The rule a god fights with, or null. Zeus: the Tallest Tree, +1 damage per earlier Hecatomb. Ares: Bloodlust. Apollo: the Far-Shooter. Poseidon: the Tide. Aphrodite: Eyes Only for Her.</summary>
     public static StaticPlayerEffect GodRule(Player god, string name, int crossingsBefore)
     {
         switch (name)
@@ -235,6 +303,8 @@ public static class HubrisGods
             case "Zeus": return new TallestTreeEffectDef(god, TallestTreeDamage(crossingsBefore));
             case "Ares": return new BloodlustEffectDef(god);
             case "Apollo": return new FarShooterEffectDef(god);
+            case "Poseidon": return new TheTideEffectDef(god);
+            case "Aphrodite": return new EyesOnlyForHerEffectDef(god);
             default: return null;
         }
     }

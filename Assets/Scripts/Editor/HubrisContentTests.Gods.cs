@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-// Ares's and Apollo's fights (Docs/Design/GodFights.md): who comes, their decks, rules, Twists and cards.
+// The Hecatomb gods' fights (Docs/Design/GodFights.md): who comes, their decks, rules, Twists and cards.
 // In the bench the AI side (b.A) is the god.
 public static partial class HubrisContentTests
 {
@@ -18,9 +18,14 @@ public static partial class HubrisContentTests
         b.Eq(Who("", OfferingType.Crop, OfferingType.Scroll), "Ares", "Crop and Scroll");
         b.Eq(Who("", OfferingType.Crop, OfferingType.Bone), "Zeus", "a mix");
         b.Eq(Who("", OfferingType.Blood, OfferingType.Bone, OfferingType.Crop, OfferingType.Scroll), "Zeus", "all four");
-        b.Eq(Who("Apollo", OfferingType.Blood), "Zeus", "Apollo beaten");
-        b.Eq(Who("Apollo Zeus", OfferingType.Blood), "Ares", "Apollo and Zeus beaten");
-        b.Eq(Who("Zeus Ares Apollo", OfferingType.Blood), "Apollo", "all beaten");
+        b.Eq(Who("", OfferingType.Crop), "Poseidon", "Crop");
+        b.Eq(Who("", OfferingType.Blood, OfferingType.Crop), "Poseidon", "Blood and Crop");
+        b.Eq(Who("", OfferingType.Bone), "Aphrodite", "Bone");
+        b.Eq(Who("", OfferingType.Bone, OfferingType.Scroll), "Aphrodite", "Bone and Scroll");
+        b.Eq(Who("", OfferingType.Blood, OfferingType.Scroll), "Zeus", "Blood and Scroll");
+        b.Eq(Who("Apollo", OfferingType.Blood), "Poseidon", "Apollo beaten");
+        b.Eq(Who("Apollo Poseidon Aphrodite", OfferingType.Blood), "Zeus", "the last three beaten");
+        b.Eq(Who("Zeus Ares Apollo Poseidon Aphrodite", OfferingType.Blood), "Apollo", "all beaten");
     }
 
     static void EveryGodIsComplete(Bench b)
@@ -37,7 +42,7 @@ public static partial class HubrisContentTests
                 b.Eq(HubrisGods.EnteringFollowers(god, tier).Count, rows[tier], who + " row");
                 b.Check(!HubrisGods.OpeningHand(god, tier).Contains(null), who + " hand");
                 b.Check(HubrisGods.MinorRitual(god, tier) != null, who + " Minor");
-                b.Eq(HubrisGods.MajorRitual(god, tier) != null, god != "Ares" || tier > 0, who + " has its Major");
+                b.Eq(HubrisGods.MajorRitual(god, tier) != null, (god != "Ares" && god != "Poseidon") || tier > 0, who + " has its Major");
                 b.Check(HubrisGods.GodRule(b.A, god, tier) != null, who + " rule");
                 b.Check(HubrisGods.TwistBuffs(god, tier).Count > 0, who + " Twist");
                 b.Eq(HubrisGods.GoldPerTurn(god, tier), 5 + tier, who + " Gold");

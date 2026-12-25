@@ -166,6 +166,8 @@ These are the rules every later decision answers to.
 The god you neglected: Apollo when the ritual that crossed the line costs only Blood or Bone, Ares when it costs only
 Crop or Scroll, Zeus for a mix. A god beaten this run stays away until all three are beaten. Details and reasons:
 [Design/GodFights.md](Design/GodFights.md) G1. (It replaced a table of nine rivals, one per fed god.)
+**Pitch, built 25 Dec 2026:** with Poseidon and Aphrodite the same rule splits four ways, so a ritual costing only Crop
+brings Poseidon and one costing only Bone brings Aphrodite: [Design/StoryAndActs.md](Design/StoryAndActs.md) section 5.
 
 ## The counter (Proposed)
 
@@ -286,7 +288,9 @@ see how big turns get) and **off in release builds**. All its numbers are in
   offerings, hand and buffs stand aside for the wider holder. Ares and Apollo have their
   own look (`looks` on the prefab): ember light, black smoke and far drums; hard gold noon and ochre haze. Their holders are
   cut from their altar's stone. Each has a `GodSet` too: Ares kills the enemy with three thrown spears, plants more round
-  the board, and his row burns as Bloodlust grows; Apollo looses one volley of golden arrows and stands in shafts of sun.
+  the board, and his row burns as Bloodlust grows; Apollo looses one volley of golden arrows and stands in shafts of sun. Poseidon
+  (pitch) puts one trident through the enemy, and painted water covers the ground deeper as his Tide rises; Aphrodite
+  (pitch) needs one arrow, and petals drift over the board.
 - **Zeus's fight** (17 Dec; design in `Design/HubrisContent.md` §2, Z0–Z2). He comes down with a full row and Lightning in hand
   (he casts it on his first turn), both stronger at the second and third Hecatomb, and fights with his own deck (`ZeusCards.cs`, placeholder paintings
   borrowed from existing cards) and his rule, **the Tallest Tree**: at the start of his turn his bolts strike your

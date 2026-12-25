@@ -26,7 +26,7 @@ public class HubrisSettings : ScriptableObject
     [Min(1)] public int GodHealth = 30;
     [Tooltip("Added to a god's health for every god already come down this run.")]
     [Min(0)] public int GodHealthStep = 10;
-    [Tooltip("Who answers a Hecatomb. The Neglected God: Apollo when the ritual costs only Blood or Bone, Ares when it costs only Crop or Scroll, Zeus for a mix (a beaten god stays away until all three are beaten). Or one god every time.")]
+    [Tooltip("Who answers a Hecatomb. The Neglected God: the one whose two offerings the ritual doesn't take. Apollo for Blood (and Bone), Ares for Scroll (and Crop), Poseidon for Crop (and Blood), Aphrodite for Bone (and Scroll), Zeus for any other mix (a beaten god stays away until all five are beaten). Or one god every time.")]
     public GodChoice WhoComes = GodChoice.TheNeglectedGod;
 
     [Header("The first Hecatomb (the tutorial's second fight)")]
@@ -48,7 +48,7 @@ public class HubrisSettings : ScriptableObject
     [Range(0f, 1f)] public float ArrivalVolume = 0.5f;
 
     /// <summary>Names match the god keys (HubrisGods).</summary>
-    public enum GodChoice { TheNeglectedGod, Zeus, Ares, Apollo }
+    public enum GodChoice { TheNeglectedGod, Zeus, Ares, Apollo, Poseidon, Aphrodite }
 
     /// <summary>On in runs for this build: InRuns, and either a debug build (editor, development) or InReleaseBuilds.</summary>
     public bool OnInThisBuild => InRuns && (Debug.isDebugBuild || InReleaseBuilds);

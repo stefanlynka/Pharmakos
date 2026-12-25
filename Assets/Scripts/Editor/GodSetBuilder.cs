@@ -9,7 +9,7 @@ using Object = UnityEngine.Object;
 /// the sparks, sun shafts, haze and row fire, and the flecks on the Sick. Running it again replaces both sets, and hand
 /// edits to them; materials and everything else on the prefab are kept.
 /// </summary>
-public static class GodSetBuilder
+public static partial class GodSetBuilder
 {
     const string Folder = GodStageBuilder.Folder;
     const string Sfx = "Assets/Resources/Audio/SFX/";
@@ -25,7 +25,8 @@ public static class GodSetBuilder
         try
         {
             foreach (GodSet old in root.GetComponentsInChildren<GodSet>(true))
-                Object.DestroyImmediate(old.gameObject);
+                if (old.God == "Ares" || old.God == "Apollo") // the others: GodSetBuilder.SeaAndRose.cs
+                    Object.DestroyImmediate(old.gameObject);
             BuildAres(root.transform);
             BuildApollo(root.transform);
             foreach (GodSet set in root.GetComponentsInChildren<GodSet>(true))

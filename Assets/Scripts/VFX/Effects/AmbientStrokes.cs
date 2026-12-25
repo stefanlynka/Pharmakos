@@ -50,7 +50,10 @@ public class AmbientStrokes : MonoBehaviour
     [Tooltip("The camera the strokes face and that must be on for them to run. Empty: Camera.main")]
     public Camera FacingCamera;
     public string SortingLayerName = "Default";
+    [Tooltip("The first stroke's order; every further stroke takes the next one, so a full layer spans Count orders")]
     public int SortingOrder = 0;
+    [Tooltip("The strokes lie in this object's own plane (paint on the ground) instead of facing the camera")]
+    public bool LieFlat = false;
 
     class Stroke
     {
@@ -133,7 +136,7 @@ public class AmbientStrokes : MonoBehaviour
         if (cam == null || !cam.isActiveAndEnabled) return;
 
         float dt = Time.deltaTime;
-        Quaternion facing = cam.transform.rotation;
+        Quaternion facing = LieFlat ? transform.rotation : cam.transform.rotation;
         for (int i = 0; i < strokes.Count; i++)
         {
             Stroke stroke = strokes[i];

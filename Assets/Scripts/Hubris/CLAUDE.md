@@ -15,12 +15,14 @@ release builds unless `HubrisSettings.InReleaseBuilds` is ticked.
 | `HubrisRules.cs` | Static rules and state: the count, line, sated gods, Ire, arrival, who comes (`ComingFor`), god colours; run start, save and fight-end hooks. |
 | `HubrisActions.cs` | `HecatombCrossAction`, `GodStrikesAction`, `GodSweepAction`, `GodArrivesAction`. |
 | `HubrisAnimations.cs` | Their animations, the shared banner, `HubrisSounds`, and `TogetherAnimation`. |
-| `HubrisGods.cs` | God decks, entering followers, opening hands and Twist of Fate buffs for Zeus, Ares and Apollo, three tiers each (`NoMajor` leaves an altar empty); `Dress` turns the enemy into the god and adds its rule (`GodRule`); portraits. Public `DeckCards` / `EnteringFollowers` / `OpeningHand` / `TwistBuffs` / `TwistInterval` / `MinorRitual` / `MajorRitual` / `GodRule` feed `DuelSim.God`. |
+| `HubrisGods.cs` | God decks, entering followers, opening hands and Twist of Fate buffs for Zeus, Ares, Apollo, Poseidon and Aphrodite, three tiers each (`NoMajor` leaves an altar empty); `Dress` turns the enemy into the god and adds its rule (`GodRule`); portraits. Public `DeckCards` / `EnteringFollowers` / `OpeningHand` / `TwistBuffs` / `TwistInterval` / `MinorRitual` / `MajorRitual` / `GodRule` feed `DuelSim.God`. |
 | `ZeusCards.cs` | Zeus's god-only cards (Docs/Design/HubrisContent.md Z2) and `ZeusTargeting` (`Tallest`; `Struck`: the N tallest, ties rightmost). Each borrows an existing painting (`IPlaceholderArt`). |
 | `ZeusTallestTree.cs` | His rule: `TallestTreeEffectDef` (a start-of-turn delayed action on the god; `Bolts(god)` = 1 + his Gathering Storms) and `TallestTreeStrikeAction`, which picks its targets when it runs (`ZeusTargeting.Struck`). Also `GatheringStormTrinket`, his only Twist of Fate buff (+1 bolt, no state of its own). |
 | `GodRules.cs` | `GodEffect` (base of a god's rule or Twist effect, own icon with a borrowed fallback) and `GodTwistTrinket<T>`. New Twist trinkets go in `LibrarySettings.ExcludedTrinkets`. |
 | `Ares.cs` | Bloodlust, Drums of War, Eris, Dragon of Ares, and `Discord` (the quarrel Eris shares with The Golden Apple). |
 | `Apollo.cs` | **Sick** (`Sickness`, `FallSickAction`, `SicknessBurnsAction`, called from `Player.StartTurn` before that player's own start-of-turn effects), the Far-Shooter, Nine Days, Chryses, Arrows of Smintheus. |
+| `PoseidonAndAphrodite.cs` | The Tide and Spring Tide, Eyes Only for Her and The Girdle (Docs/Design/StoryAndActs.md section 5). Both rules implement `IMarksFollowers`, so `Acts/RuleMarks` hangs their icon over whoever they take next. Their cards (Hippocamp, Triton, Helen, Anteros) are in `Acts/ActCards.cs`. |
+| `TideWater.cs` | The painted water on Poseidon's stage: reads the Tide's height and deepens or drains (view only). |
 | `FallSickAnimation.cs`, `SickHaze.cs`, `ErisApple.cs` | The marks on the board (view only). Prefabs of the same names in `Resources/Hubris`. |
 | `ZeusStormMarker.cs` | The storm clouds, one over each follower (or the player) the next bolts will hit (view only), and `TallestTreeStrikeVfx` (each bolt falls from its cloud). `Instance` is the first cloud and spawns one more from the prefab per extra bolt. Prefab `Resources/Hubris/ZeusStorm` (Ink cloud, Gold glints, a glint light; material `Resources/Hubris/BrushStrokeStorm`), loaded by `HubrisHud.Ensure`. |
 | `GodStage.cs` | The place a god brings (view only): the board's light and storm in the Ire and the god fight, the strike, the shattering of the old holder, the descent of the god's. Prefab `Resources/Hubris/GodStage`. |
@@ -36,6 +38,9 @@ meshes and the moment. Running them again overwrites hand edits to those objects
 editing the prefabs. Textures: `Tools/Hubris/make_god_stage.py`.
 `Build God Sets (Ares, Apollo)` (`Editor/GodSetBuilder.cs`) made the two sets, the arrow prefab and the Sick flecks; it
 replaces only those. `Build God Stage` drops the sets and the per-god `Look`s, so avoid it.
+`Build God Sets (Poseidon, Aphrodite)` (`GodSetBuilder.SeaAndRose.cs`) makes the other two and adds their `Look`s if
+they're missing. A dense `AmbientStrokes` layer takes one sorting order per stroke, so paint on the ground must start
+far below zero and set `LieFlat`, or it draws over the cards.
 
 Tools: `Tools/Hubris/hubris_report.py` (summarises the log), `Tools/Hubris/make_sprites.py` (skull, pip and vignette
 sprites), `Tools/Audio/build_hubris_sounds.py` (the stings, with a synthesised formant choir; `--no-choir` builds

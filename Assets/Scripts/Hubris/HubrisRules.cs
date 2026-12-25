@@ -467,18 +467,23 @@ public static class HubrisRules
     static bool InChamber => Controller.Instance != null && Controller.Instance.IsTestChamber;
 
     /// <summary>
-    /// Who comes for a Hecatomb: the god you neglected (Docs/Design/GodFights.md G1). A ritual that costs only Blood
-    /// and/or Bone brings Apollo (Crop, Scroll), one that costs only Crop and/or Scroll brings Ares (Blood, Bone), and a
-    /// mix brings Zeus. A god already beaten this run gives way to the next in HubrisGods.Order until all are beaten.
+    /// Who comes for a Hecatomb: the god whose two offerings you neglected (Docs/Design/GodFights.md G1). Blood, or Blood
+    /// and Bone, brings Apollo (Crop, Scroll); Scroll, or Crop and Scroll, brings Ares (Blood, Bone); Crop, or Blood and
+    /// Crop, brings Poseidon (Bone, Scroll); Bone, or Bone and Scroll, brings Aphrodite (Blood, Crop); any other mix brings
+    /// Zeus. A god already beaten this run gives way to the next in HubrisGods.Order until all are beaten.
     /// HubrisSettings.WhoComes can name one god for every Hecatomb instead.
     /// </summary>
     public static string ComingFor(ICollection<OfferingType> fedOfferings, IReadOnlyList<string> beaten)
     {
         if (alwaysComes != null)
             return alwaysComes;
-        bool war = fedOfferings.Contains(OfferingType.Blood) || fedOfferings.Contains(OfferingType.Bone);
-        bool peace = fedOfferings.Contains(OfferingType.Crop) || fedOfferings.Contains(OfferingType.Scroll);
-        string god = war == peace ? "Zeus" : war ? "Apollo" : "Ares";
+        bool blood = fedOfferings.Contains(OfferingType.Blood), bone = fedOfferings.Contains(OfferingType.Bone);
+        bool crop = fedOfferings.Contains(OfferingType.Crop), scroll = fedOfferings.Contains(OfferingType.Scroll);
+        string god = blood && !crop && !scroll ? "Apollo"
+            : scroll && !blood && !bone ? "Ares"
+            : crop && !bone && !scroll ? "Poseidon"
+            : bone && !blood && !crop ? "Aphrodite"
+            : "Zeus";
 
         string[] order = HubrisGods.Order;
         int at = Array.IndexOf(order, god);

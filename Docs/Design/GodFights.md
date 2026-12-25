@@ -20,6 +20,11 @@ Acolyte.
 Rules both follow, from Stefan's notes on Zeus: nothing strikes on the god's first turn, no Twist of Fate on his first
 turn, and any strike is marked on your board for a full turn first.
 
+> **Pitch, 25 Dec 2026:** Poseidon and Aphrodite join them ([StoryAndActs.md](StoryAndActs.md) section 5). They're built, and
+> on in the editor and development builds. While they're in, who comes is split four ways: Blood (with or without Bone)
+> brings Apollo, Scroll (with or without Crop) Ares, Crop (with or without Blood) Poseidon, Bone (with or without Scroll)
+> Aphrodite, and any other mix Zeus. The table below is how it was with three gods.
+
 ## Who comes (G1)
 
 **The god you neglected comes** (`HubrisSettings.WhoComes`, which can also name one god for every Hecatomb). It replaces the old rival table, which needs
