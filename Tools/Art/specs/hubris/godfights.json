@@ -1,0 +1,211 @@
+{
+ "group": "God fights: Ares and Apollo",
+ "about": "Needs-painting list of Docs/Design/GodFights.md (G4): two prompt angles per piece. Board: --root Claude/Art/godfights.",
+ "defaults": {},
+ "items": [
+  {
+   "kind": "card",
+   "install": "Cards",
+   "aspect": "2/3",
+   "impasto": 0.5,
+   "guidance": 1.8,
+   "name": "Eris",
+   "title": "Eris",
+   "text": "Divine · 2/4 · 3 Gold\nStart of your turn: The enemy Follower with the most Attack attacks its neighbour",
+   "current": "Assets/Resources/Images/Cards/Erinyes.jpg",
+   "subject": "a gaunt pale goddess with tangled black hair in a ragged dark plum robe that covers her from neck to ankle, holding out one gleaming golden apple in her open palm toward the viewer, a faint sly smile, her eyes in shadow, the golden apple is the only bright thing, dark background, dark scene",
+   "tags": "goddess of strife, golden apple",
+   "variants": [
+    {
+     "subject": "a gaunt pale goddess with tangled black hair in a ragged dark plum robe that covers her from neck to ankle, holding out one gleaming golden apple in her open palm toward the viewer, a faint sly smile, her eyes in shadow, the golden apple is the only bright thing, dark background, dark scene"
+    },
+    {
+     "subject": "a gaunt goddess in a ragged dark plum robe that covers her from neck to ankle, standing still and calm in the foreground with a gleaming golden apple held low in her hand, her face half in shadow with a faint sly smile, behind her in the darkness two soldiers grapple and fight, smoky dull orange gloom, dark scene"
+    }
+   ],
+   "rounds": [
+    {
+     "note": "auto: round 1 drew bare midriffs and orange skies; wrapped in a heavy cloak, close to draft 1007's pose",
+     "subject": "a gaunt older goddess with sharp cheekbones and wild black hair, leaning forward out of the darkness, wrapped in a heavy ragged dark plum cloak that covers her chest, stomach and arms down to the wrists, offering one gleaming golden apple on her open palm, a faint sly smile, her eyes lost in shadow, the golden apple is the only bright thing, dark background, dark scene",
+     "variants": [
+      {
+       "subject": "a gaunt older goddess with sharp cheekbones and wild black hair, leaning forward out of the darkness, wrapped in a heavy ragged dark plum cloak that covers her chest, stomach and arms down to the wrists, offering one gleaming golden apple on her open palm, a faint sly smile, her eyes lost in shadow, the golden apple is the only bright thing, dark background, dark scene"
+      },
+      {
+       "subject": "a gaunt goddess in a heavy ragged dark plum cloak and hood that cover her from head to ankle, holding out one gleaming golden apple on her open palm, her face half in shadow with a faint sly smile, far behind her in the gloom two small dark figures of greek warriors wrestle, dark background, dark scene"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "card",
+   "install": "Cards",
+   "aspect": "2/3",
+   "impasto": 0.5,
+   "guidance": 1.8,
+   "name": "Chryses",
+   "title": "Chryses",
+   "text": "Mortal · 2/3 · 2 Gold\nOn Enter: The enemy Follower with the most Health falls Sick",
+   "current": "Assets/Resources/Images/Cards/Calchas.png",
+   "subject": "an old priest seen from behind on an empty beach, both arms raised to a huge blazing pale gold sun, a tall golden staff wound with white wool ribbons in one hand, long white and ochre yellow robes blowing in the wind, a row of black beached ships in the distance, golden sky, dark sea",
+   "tags": "old priest, beach, sun, staff",
+   "variants": [
+    {
+     "subject": "an old priest seen from behind on an empty beach, both arms raised to a huge blazing pale gold sun, a tall golden staff wound with white wool ribbons in one hand, long white and ochre yellow robes blowing in the wind, a row of black beached ships in the distance, golden sky, dark sea"
+    },
+    {
+     "subject": "an old bald priest with a short white beard kneeling on the sand of a beach, gripping a tall golden staff tied with long white wool ribbons, his face lifted in bitter prayer to a pale gold sun, white and ochre yellow robes, black beached ships behind him, dark golden sky, dark scene"
+    }
+   ]
+  },
+  {
+   "kind": "card",
+   "install": "Cards",
+   "aspect": "2/3",
+   "impasto": 0.5,
+   "guidance": 1.8,
+   "name": "ArrowsOfSmintheus",
+   "title": "Arrows of Smintheus",
+   "text": "Spell · 1 Gold\nDeal 2 Damage to each Sick enemy Follower",
+   "current": "Assets/Resources/Images/Cards/Lightning.jpg",
+   "subject": "long golden arrows falling out of a blinding white sun onto a dark army camp of tents, black mice pouring out of the tents and running across the ground toward the viewer, no people, ochre sky, deep shadows",
+   "tags": "golden arrows, white sun, mice",
+   "variants": [
+    {
+     "subject": "long golden arrows falling out of a blinding white sun onto a dark army camp of tents, black mice pouring out of the tents and running across the ground toward the viewer, no people, ochre sky, deep shadows"
+    },
+    {
+     "subject": "a swarm of black mice running from a dark war tent across bare ground, golden arrows stuck in the earth all around them, a white sun blazing above in a dull ochre sky, no people, close to the ground, dark scene"
+    }
+   ],
+   "guard": false,
+   "rounds": [
+    {
+     "note": "auto: round 1 drew sun rays instead of arrows, blob mice, and Ares's ember orange; fewer things, bigger, in pale dusty gold",
+     "subject": "one large black mouse with a long tail crouching in the foreground beside a long golden arrow stuck upright in the dark earth, more golden arrows standing in the ground behind it, the black outline of a war tent, a small white sun in a pale dusty yellow sky, no people, dark scene",
+     "variants": [
+      {
+       "subject": "one large black mouse with a long tail crouching in the foreground beside a long golden arrow stuck upright in the dark earth, more golden arrows standing in the ground behind it, the black outline of a war tent, a small white sun in a pale dusty yellow sky, no people, dark scene"
+      },
+      {
+       "subject": "a volley of many long golden arrows with feathered ends flying down diagonally across a pale dusty yellow sky, below them a dark army camp of black tents and a few black mice with long tails running away in the foreground, no people, dark scene"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "icon",
+   "install": "Icons/Trinkets",
+   "aspect": "1/1",
+   "impasto": 0.5,
+   "guidance": 2.5,
+   "name": "Bloodlust",
+   "title": "Bloodlust",
+   "text": "Ares's rule: when a Follower dies, the rest of his row gains Attack",
+   "current": "Assets/Resources/Images/Icons/Trinkets/SpoilsOfWarBlessing.png",
+   "subject": "a dark bronze corinthian helmet seen straight from the front, orange fire burning inside it and glowing out of the two eye slits",
+   "tags": "corinthian helmet, burning eyes",
+   "variants": [
+    {
+     "subject": "a dark bronze corinthian helmet seen straight from the front, orange fire burning inside it and glowing out of the two eye slits"
+    },
+    {
+     "subject": "a battered dark bronze corinthian helmet with a short black crest, seen from the front, flames licking out of its eye slits"
+    }
+   ]
+  },
+  {
+   "kind": "icon",
+   "install": "Icons/Trinkets",
+   "aspect": "1/1",
+   "impasto": 0.5,
+   "guidance": 2.5,
+   "name": "DrumsOfWar",
+   "title": "Drums of War",
+   "text": "Bloodlust gives one more Attack",
+   "current": "Assets/Resources/Images/Icons/Trinkets/TheWarCryBlessing.png",
+   "subject": "a round wooden war drum with a stretched brown hide skin laced with rope, two white bone drumsticks crossed on top of it",
+   "tags": "war drum, bone drumsticks",
+   "variants": [
+    {
+     "subject": "a round wooden war drum with a stretched brown hide skin laced with rope, two white bone drumsticks crossed on top of it"
+    },
+    {
+     "subject": "a squat dark bronze war drum with a tan hide drumhead and red cord lacing, two long bones resting across it as drumsticks"
+    }
+   ]
+  },
+  {
+   "kind": "icon",
+   "install": "Icons/Trinkets",
+   "aspect": "1/1",
+   "impasto": 0.5,
+   "guidance": 2.5,
+   "name": "FarShooter",
+   "title": "The Far-Shooter",
+   "text": "At the start of Apollo's turn, if none of your Followers are Sick, your middle Follower falls Sick",
+   "current": "Assets/Resources/Images/Icons/Trinkets/NiobeAnathema.png",
+   "subject": "an ornate dark golden bow with its string pulled back tight and one golden arrow nocked, ready to shoot, side view",
+   "tags": "golden bow, arrow",
+   "variants": [
+    {
+     "subject": "an ornate dark golden bow with its string pulled back tight and one golden arrow nocked, ready to shoot, side view"
+    },
+    {
+     "subject": "a dark steel grey bow bent and fully drawn with one long golden arrow on the string, the bow standing upright"
+    }
+   ],
+   "rounds": [
+    {
+     "note": "auto: round 1's bows were too thin to read at icon size; a thick bow, or a bow across Apollo's sun",
+     "subject": "a round blazing golden sun disc with a thick heavy black bow and one thick arrow across the front of it",
+     "variants": [
+      {
+       "subject": "a round blazing golden sun disc with a thick heavy black bow and one thick arrow across the front of it"
+      },
+      {
+       "subject": "a very thick heavy golden bow with wide curved limbs, short and stout, one fat golden arrow with a broad bronze arrowhead laid across it"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "icon",
+   "install": "Icons/Trinkets",
+   "aspect": "1/1",
+   "impasto": 0.5,
+   "guidance": 2.5,
+   "name": "NineDays",
+   "title": "Nine Days",
+   "text": "Sick deals one more Damage to your opponent's Followers",
+   "current": "Assets/Resources/Images/Icons/Trinkets/NiobeAnathema.png",
+   "subject": "nine dark golden arrows with black feathers stuck upright in a small mound of dark earth",
+   "tags": "arrows stuck in earth",
+   "variants": [
+    {
+     "subject": "nine dark golden arrows with black feathers stuck upright in a small mound of dark earth"
+    },
+    {
+     "subject": "a tight cluster of nine black-feathered arrows driven down into a cracked clod of dark brown soil, seen from the side"
+    }
+   ],
+   "rounds": [
+    {
+     "note": "auto: round 1's arrows read as reeds; short thick arrows with clear feathers",
+     "subject": "nine short thick golden arrows with big black feather fletching, stuck close together in a mound of dark earth, bold and chunky",
+     "variants": [
+      {
+       "subject": "nine short thick golden arrows with big black feather fletching, stuck close together in a mound of dark earth, bold and chunky"
+      },
+      {
+       "subject": "a tight bundle of short thick black arrows with wide golden feather fletching, their heads buried in a clod of dark brown soil, bold and chunky"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
