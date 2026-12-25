@@ -59,6 +59,7 @@ Newest first. One line per decision: date, what, who, where it's written.
 
 | Date | Decision | By | Page |
 |---|---|---|---|
+| 2026-12-24 | The Ares and Apollo cards (Eris, Chryses, Arrows of Smintheus) and icons (Bloodlust, Drums of War, The Far-Shooter, Nine Days) have their own paintings, picked from drafts. The Far-Shooter is an arrow across the sun instead of a silver bow. | Stefan | [GodFights.md](GodFights.md) |
 | 2026-12-24 | The tutorial's second fight always ends in a Hecatomb and a short fight with a gentle Zeus. The line of 8, his strength, the single blessing and not counting it towards the run are the agent's calls, open to change. Built. | Stefan (the idea), agent (details) | [Hubris.md](../Hubris.md) |
 | 2026-12-24 | Ares and Apollo get their full look made in the engine (spears, sparks and a burning row; sun shafts, golden arrows and dark flecks on the Sick), with no new paintings for now. Layout and timing are the agent's picks. | Stefan | [GodFights.md](GodFights.md) |
 | 2026-12-24 | Ares and Apollo are built as god fights, with stand-in art and simple lighting; the full look comes later. The god you neglected answers a Hecatomb. With it, Phobos and Deimos cost 1 Gold (was 0) and Apollo's Plague moves from Troy's rewards to the shop after beating Apollo. Borrowed icons, the look of each fight and the board marks are the agent's picks. | Stefan | [GodFights.md](GodFights.md) |

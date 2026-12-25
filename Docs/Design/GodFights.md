@@ -1,8 +1,8 @@
 # God fights: Ares and Apollo
 
 Two more gods for the Hecatomb, next to Zeus (his fight is [HubrisContent.md](HubrisContent.md) §2). **Built**
-(24 Dec 2026): both fights play in Hubris runs with their full engine-made look (G3). Card and portrait paintings, icons
-and music are still borrowed (G4). The numbers are by feel: played for a few turns in
+(24 Dec 2026): both fights play in Hubris runs with their full engine-made look (G3) and
+their own card paintings and icons (G4). Portraits and music are still borrowed. The numbers are by feel: played for a few turns in
 the test chamber, never balanced or simulated.
 
 **Why these two.** Ares fights with Blood and Bone, Apollo with Crop and Scroll. Together they cover each offering once,
@@ -212,17 +212,19 @@ Ember orange, not red, and ochre, not green: Blood red and Crop green already me
 
 ## Art (G4)
 
-### Needs painting
+### Painted (24 Dec 2026)
 
-| # | Piece | Size | Brief | Stand-in until then |
-|---|---|---|---|---|
-| 1 | **Eris** card | 512×768 | A gaunt, smiling goddess holding out a golden apple, a quarrel breaking out in the dark behind her | Erinyes |
-| 2 | **Chryses** card | 512×768 | An old priest on the beach at Troy, arms raised to the sun, wool ribbons on his gold staff, ships behind him | Calchas |
-| 3 | **Arrows of Smintheus** card | 512×768 | Golden arrows falling out of a white sun onto a dark camp, mice running from the tents | Lightning |
-| 4 | **Bloodlust** icon | trinket icon | A bronze helmet, its eye slits burning | Spoils of War |
-| 5 | **Drums of War** icon | trinket icon | A hide war drum with two bone sticks | The War-Cry |
-| 6 | **The Far-Shooter** icon | trinket icon | A drawn silver bow, seen from the front | The Arrows (Niobe) |
-| 7 | **Nine Days** icon | trinket icon | Nine arrows stuck in the ground | The Arrows (Niobe) |
+Stefan picked all seven from drafts; prompts are in `Tools/Art/specs/hubris/godfights.json`.
+
+| # | Piece | What was painted |
+|---|---|---|
+| 1 | **Eris** card | A sly goddess in a dark purple cloak, holding out a golden-red apple |
+| 2 | **Chryses** card | The priest from behind on the beach, arms and staff raised to a huge sun, ships offshore |
+| 3 | **Arrows of Smintheus** card | A volley of arrows in a yellow sky over dark tents, one black mouse in the open |
+| 4 | **Bloodlust** icon | A bronze helmet from the front, its eye slits burning |
+| 5 | **Drums of War** icon | A hide war drum with two bone sticks |
+| 6 | **The Far-Shooter** icon | A black arrow across a golden sun (the brief's silver bow was too thin to read at icon size) |
+| 7 | **Nine Days** icon | Nine arrows stuck in the ground |
 
 ### Better with its own art, works without
 
