@@ -89,16 +89,17 @@ public static class ActBosses
         var locked = new List<EncounterType>();
         if (!StyxUnlocks.StringsOfFateUnlocked) locked.Add(EncounterType.BossFate);
         if (!StyxUnlocks.GatesBeyondUnlocked) locked.Add(EncounterType.BossGate);
-        return DrawTwo(ActOne, locked, rng);
+        return Draw(2, ActOne, locked, rng);
     }
 
-    public static List<EncounterType> DrawActTwo(CustomRandom rng) => DrawTwo(ActTwo, new List<EncounterType>(), rng);
+    /// <summary>The one boss that closes act 2: every road leads to it.</summary>
+    public static List<EncounterType> DrawActTwo(CustomRandom rng) => Draw(1, ActTwo, new List<EncounterType>(), rng);
 
-    static List<EncounterType> DrawTwo(EncounterType[] from, List<EncounterType> oneOfFirst, CustomRandom rng)
+    static List<EncounterType> Draw(int count, EncounterType[] from, List<EncounterType> oneOfFirst, CustomRandom rng)
     {
         var pool = new List<EncounterType>(from);
         var drawn = new List<EncounterType>();
-        while (drawn.Count < 2)
+        while (drawn.Count < count)
         {
             List<EncounterType> choices = drawn.Count == 0 && oneOfFirst.Count > 0 ? oneOfFirst : pool;
             EncounterType pick = choices[rng.Next(0, choices.Count)];

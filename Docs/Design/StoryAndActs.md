@@ -46,25 +46,32 @@ approve, and because it needs the one painting that has to be right: her face.
 
 ## 2. Two acts
 
-| | Act 1: the living world | Act 2: the underworld |
-|---|---|---|
-| Where | The map as it is, floors 0 to 11 | Past the Styx: floors 13 to 19 |
-| What's wrong | The dead won't stay dead | Nobody is in charge |
-| Fights | The nine we have, plus five | Five of its own |
-| Ends with | One of two bosses, drawn from four | One of two bosses, drawn from three |
-| Then | The Styx | The Throne |
+**Layout decided by Stefan, 26 Dec 2026:** two acts of the same length and size, then a short ending.
 
-- **Act 2 is a small diamond of hexes** past the Styx, 3-4-5-4-3 wide, then two bosses side by side, then the Throne.
-  Crossing the river is already the run's hinge (you swap your deck for what you gave up), so the new deck now gets
-  about five fights to be played with, not one.
+| | Act 1: the living world | Act 2: the underworld | The ending |
+|---|---|---|---|
+| Floors | 1 to 11 | 12 to 22 | 23, 24 and the Throne |
+| Nodes | 47, up to 7 wide | 46, up to 7 wide | 6 |
+| Fights / events / temples / shops on the map | 22 / 10 / 9 / 4 | 22 / 10 / 9 / 4 | 0 / 1 / 1 / 1 |
+| Regular fights on a random route | about 5 | about 5 | none |
+| Closes with | Two different bosses side by side, drawn from four: the player picks | One boss, drawn from three | Two Styx nodes, then a shop, a temple and an event in random order, then the Throne |
+
+- **A run is 25 stops:** 11, 11, the Styx, one last stop, the Throne.
+- **Act 2 follows act 1's floor rules**, counted from its first floor (`OverworldMapNode.AssignEncountersOnFloor`).
+- **The Throne stands a row further on**, because one hex can't touch all three stops. All three lead to it
+  (`OverworldMapController.LeadsTo`).
+- **Act 2 has only five fights of its own**, so a typical route uses them all. After that it draws act 1 fights this run hasn't
+  met, at full strength, before anything repeats.
+- **The Styx now comes after act 2**, so the deck swapped there is used for the Throne alone, and tribute builds up over
+  both acts.
+- **Health (agent's first guess):** act 2's regular enemies go from 35 to 50, below its boss (55).
 - **Each part has its own switch** in `Resources/Content/ActSettings` (encounters, bosses, act two, events): on in the
-  editor and development builds, off in release builds, the same as Hubris. With act two off the map is exactly today's,
-  and the five underworld fights join its late floors (7 and up).
-- **Runs get longer** by about seven nodes. That's the thing to judge first when playing it.
+  editor and development builds, off in release builds, the same as Hubris. With act two off the map is the old one, and
+  the five underworld fights join its late floors (7 and up).
 
 ## 3. Bosses
 
-**How many feel satisfying: a run fights three** (act 1, act 2, final), each a choice of two except the last. For runs to
+**How many feel satisfying: a run fights three** (act 1, act 2, final). Act 1's is a choice of two. For runs to
 differ, each act needs at least three to draw from. So: four in act 1, three in act 2, one final.
 
 | Boss | Act | Story beat | Rule |
@@ -172,7 +179,7 @@ played by random legal moves to find bugs, not to judge balance.
 |---|---|---|
 | Encounters | All ten, `Acts/ActEncounters.cs`; their cards in `Acts/ActCards.cs`. In rewards and the shop when the switch is on | Each played 2 to 5 turns in the test chamber (Enemy row), no errors |
 | Bosses | The Serpent, Argus (40 Health); the Judges, Thanatos, the Eidolon (55); the Throne's second fight, the Unseen (30). `Acts/ActBosses.cs`, `BossRules.cs`, `BossPhases.cs` | Each played 3 to 4 turns; rule tests; the Throne beaten on both sides' turns, the Unseen beaten |
-| Act two | The diamond past the Styx on the overworld map, `OverworldMapController` | A new run's map looked at; saved on floor 16 and continued: same map, place and deck; switched off, the old map and bosses come back |
+| Act two | Rebuilt 26 Dec to Stefan's layout (section 2), `OverworldMapController` | 500 maps built and 5,000 random routes walked: all 25 stops, no dead ends, layout right every time; the map data reloads the same; looked at after act 1, after act 2 and at the last stop; switched off, the old map comes back |
 | Gods | Poseidon and Aphrodite: rules, three tiers, cards, portraits, their own stage (rising water and tridents; petals, one arrow) | Rule tests on a bench with simulated copies; arrivals watched; 4 to 5 turns each |
 | Events | Ten, on kraters painted like the others (`Tools/Events/gen_panels.py`) | Each opened on its krater with every option hovered; all 23 options tried |
 | Compendium | A page for each new enemy, shown once it's been met | All 16 pages looked at |

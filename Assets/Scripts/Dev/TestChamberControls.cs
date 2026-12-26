@@ -97,7 +97,7 @@ public static class TestChamberControls
     }
 
     // ------------------------------------------------------------------------------------------ enemies ---
-    const int LastFloor = 20;
+    const int LastFloor = 26;
     static int enemyFloor;
 
     /// <summary>Every enemy a run can meet, in the order they're defined. The Unseen comes when the Throne falls.</summary>
@@ -122,7 +122,7 @@ public static class TestChamberControls
         {
             index = index < 0 ? (step > 0 ? 0 : enemies.Count - 1) : (index + step + enemies.Count) % enemies.Count;
             PlayerDetails details = controller.ProgressionHandler.DetailsByDeckName[enemies[index]];
-            enemyFloor = details.IsBoss ? (details.Act == 2 ? 19 : 11) : details.Act == 2 ? 15 : 8;
+            enemyFloor = details.IsBoss ? (details.Act == 2 ? 22 : 11) : details.Act == 2 ? 15 : 8;
         }
         controller.LoadChamberEnemy(enemies[index], enemyFloor);
     }

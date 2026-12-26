@@ -56,16 +56,13 @@ public class OverworldMapController : MonoBehaviour
     [Tooltip("Maximum local Z for the camera (relative to its parent).")]
     public float CameraMaxZ = 80f;
 
-    [Tooltip("Added to CameraMaxZ while the run's map goes on past the Styx (act two).")]
-    public float ActTwoExtraZ = 8.55f;
-
-    [Tooltip("The Throne's node on the short map, right after the Styx. With act two it's an ordinary node; the act's own Throne is at the far end.")]
-    public OverworldMapNode ShortMapThrone;
+    [Tooltip("Added to CameraMaxZ while the run's map has an act two.")]
+    public float ActTwoExtraZ = 17.1f;
 
     [Tooltip("The act two part of the map: its nodes and scenery. Only shown when the run has an act two.")]
     public GameObject[] ActTwoObjects;
 
-    [Tooltip("What only the short map has, such as the brazier behind its Throne. Hidden when the run has an act two.")]
+    [Tooltip("What only the short map has: its Styx, the stops after it, its Throne and the brazier behind it. Hidden when the run has an act two.")]
     public GameObject[] ShortMapObjects;
 
     [Tooltip("Height of the player icon above the node.")]
@@ -240,7 +237,7 @@ public class OverworldMapController : MonoBehaviour
             SetTutorialNodesActive(false);
 
         // The map the run started with, whatever ActSettings says now.
-        SetActTwo(save != null && save.nodes != null && save.nodes.Exists(n => n != null && n.r > Acts.FirstActTwoFloor));
+        SetActTwo(save != null && save.nodes != null && save.nodes.Exists(n => n != null && n.r > Acts.ShortMapLastFloor));
 
         _allNodes = Grid != null ? Grid.GetAllNodes() : new OverworldMapNode[0];
         _clearedNodes.Clear();
@@ -420,7 +417,7 @@ public class OverworldMapController : MonoBehaviour
                 // From the encounter being played: show where the player can go next.
                 bool next = displayNode != null
                     && !node.Cleared
-                    && OverworldHexGrid.IsAheadAdjacent(displayNode.Q, displayNode.R, node.Q, node.R);
+                    && LeadsTo(displayNode, node);
                 node.ApplyHexInteractionLayers(next ? layerAccessible : layerDefault,
                     next ? RenderingLayerGreenHighlight : RenderingLayerDefault);
             }
@@ -444,7 +441,7 @@ public class OverworldMapController : MonoBehaviour
             return target != _currentNode;
         if (target.Cleared) return false;
         if (target.IsStart && target.EncounterType == EncounterType.None && _clearedNodes.Count > 0) return false;
-        return OverworldHexGrid.IsAheadAdjacent(_currentNode.Q, _currentNode.R, target.Q, target.R);
+        return LeadsTo(_currentNode, target);
     }
 
     /// <summary>
@@ -725,7 +722,15 @@ public class OverworldMapController : MonoBehaviour
 
     float FarthestCameraZ => CameraMaxZ + (Acts.ActTwoThisRun ? ActTwoExtraZ : 0f);
 
-    /// <summary>Shows or hides the road past the Styx, and with it moves the Throne to that road's end.</summary>
+    /// <summary>
+    /// Whether the road goes from one node to the next: the two hexes ahead that touch it. Act two's Throne stands a row
+    /// further on, centred, and all three stops before it lead there (one hex can't touch all three).
+    /// </summary>
+    static bool LeadsTo(OverworldMapNode from, OverworldMapNode to) =>
+        OverworldHexGrid.IsAheadAdjacent(from.Q, from.R, to.Q, to.R)
+        || (Acts.ActTwoThisRun && to.EncounterType == EncounterType.BossThrone && from.R == Acts.LastStopsFloor);
+
+    /// <summary>Shows act two and everything after it in place of the short map's end, or the other way round.</summary>
     void SetActTwo(bool on)
     {
         on &= ActTwoObjects != null && ActTwoObjects.Length > 0;
@@ -736,8 +741,6 @@ public class OverworldMapController : MonoBehaviour
         if (ShortMapObjects != null)
             foreach (GameObject part in ShortMapObjects)
                 if (part != null) part.SetActive(!on);
-        if (ShortMapThrone != null)
-            ShortMapThrone.EncounterType = on ? EncounterType.None : EncounterType.BossThrone;
     }
 
     /// <summary>Picks which bosses wait at the end of each act, in place of the ones authored on the nodes.</summary>
@@ -802,7 +805,7 @@ public class OverworldMapController : MonoBehaviour
         if (UseFreeMove()) return target != _currentNode;
         if (target.Cleared) return false;
         if (target.IsStart && target.EncounterType == EncounterType.None && _clearedNodes.Count > 0) return false;
-        return OverworldHexGrid.IsAheadAdjacent(_currentNode.Q, _currentNode.R, target.Q, target.R);
+        return LeadsTo(_currentNode, target);
     }
 
     private void TryEnterNode(OverworldMapNode node)

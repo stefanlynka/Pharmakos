@@ -28,7 +28,7 @@ public class ActSettings : ScriptableObject
     public Where Encounters = Where.EditorAndDevBuilds;
     [Tooltip("The new act 1 bosses (the Serpent, Argus) join the Fates and the Gate, and the Throne gets its second fight (the Unseen).")]
     public Where Bosses = Where.EditorAndDevBuilds;
-    [Tooltip("The underworld past the Styx: about seven more floors, with the act 2 bosses. Needs Encounters and Bosses on too. Off: the map is the old one, and the five underworld encounters turn up on the late floors.")]
+    [Tooltip("A second act as long as the first, ending in one act 2 boss, then the Styx, one last stop and the Throne. Needs Encounters and Bosses on too. Off: the map is the old one, and the five underworld encounters turn up on the late floors.")]
     public Where ActTwo = Where.EditorAndDevBuilds;
     [Tooltip("The ten new events about looking.")]
     public Where Events = Where.EditorAndDevBuilds;

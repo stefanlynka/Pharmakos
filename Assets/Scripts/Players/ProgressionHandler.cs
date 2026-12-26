@@ -2699,8 +2699,11 @@ public partial class ProgressionHandler
     }
 
     /// <summary>Non-boss enemy health: 10 on floors 1-2, then +5 every two floors (15 on 3-4, 20 on 5-6, ...).</summary>
+    // Act two climbs slower (35 on its first floor, 50 on its last), so its fights stay below its boss.
     public static int GetEnemyHealthForFloor(int floor) =>
-        10 + (Mathf.Max(1, floor) - 1) / 2 * 5;
+        Acts.ActTwoThisRun && floor >= Acts.FirstActTwoFloor
+            ? 35 + (floor - Acts.FirstActTwoFloor) / 3 * 5
+            : 10 + (Mathf.Max(1, floor) - 1) / 2 * 5;
 
     private static bool UsesConfiguredBaseHealth(DeckName deckName) =>
         deckName == DeckName.TestPlayer || deckName == DeckName.TestEnemy;
@@ -2742,7 +2745,7 @@ public partial class ProgressionHandler
 
         if (!isHuman && ENEMY_HEALTH_OVERRIDE > 0) return ENEMY_HEALTH_OVERRIDE;
 
-        if (Acts.ActTwoThisRun && CurrentLevel >= 15) return CurrentLevel >= 19 ? 50 : 45; // past the Styx, the longer road
+        if (Acts.ActTwoThisRun && CurrentLevel >= 15) return CurrentLevel >= 19 ? 50 : 45; // act two, the longer road
 
         if (CurrentLevel >= 12) return 40; // floors 9-11 stay at 30 from the formula below; 40 for the final stretch (Throne)
 

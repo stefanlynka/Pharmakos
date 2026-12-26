@@ -242,6 +242,7 @@ public class OverworldMapNode : MonoBehaviour
     /// Floor = axial <see cref="R"/>: 0,1,2,….
     /// One shop on R=0, two on R=4 and R=7. From R≥2, one temple per floor except R=7 (none) and R=6 (two).
     /// Among remaining nodes, one event per floor (none on R=4, two on R=6); the rest combat.
+    /// Act 2's floors follow the same rules, counted from its first floor. The floor before the Throne has one of each stop.
     /// </summary>
     public static void AssignEncountersByFloorRules(OverworldMapNode[] nodes, CustomRandom rng)
     {
@@ -301,6 +302,15 @@ public class OverworldMapNode : MonoBehaviour
         pool.Sort(CompareByFloorThenColumn);
         ShuffleInPlace(pool, rng);
 
+        if (Acts.ActTwoThisRun && floor == Acts.LastStopsFloor)
+        {
+            for (int i = 0; i < pool.Count; i++)
+                pool[i].ApplyEncounter(LastStops[i % LastStops.Length]);
+            return;
+        }
+        if (Acts.ActTwoThisRun && floor >= Acts.FirstActTwoFloor)
+            floor -= Acts.FirstActTwoFloor - 1;
+
         if (floor == 0 && pool.Count > 0)
         {
             pool[0].ApplyEncounter(EncounterType.Market);
@@ -310,7 +320,6 @@ public class OverworldMapNode : MonoBehaviour
         int shopCount = 0;
         if (floor == 4) shopCount = 2;
         else if (floor == 7) shopCount = 2;
-        else if (floor == 16) shopCount = 1; // halfway through act two
         shopCount = Mathf.Min(shopCount, pool.Count);
 
         for (int i = 0; i < shopCount; i++)
@@ -346,6 +355,8 @@ public class OverworldMapNode : MonoBehaviour
         foreach (var node in pool)
             node.ApplyEncounter(EncounterType.Combat);
     }
+
+    static readonly EncounterType[] LastStops = { EncounterType.Market, EncounterType.Temple, EncounterType.Event };
 
     static void ShuffleInPlace(List<OverworldMapNode> list, CustomRandom rng)
     {

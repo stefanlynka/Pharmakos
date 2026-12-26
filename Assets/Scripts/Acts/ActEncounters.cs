@@ -136,13 +136,16 @@ public partial class ProgressionHandler
     }
 
     /// <summary>
-    /// The enemies in the pool that belong on this floor. With act two, the living world's before the Styx and the
-    /// underworld's after it; without, the underworld's join from ActSettings.UnderworldFromFloor. When none are left the
-    /// ones that belong here come back.
+    /// The enemies in the pool that belong on this floor. With act two, the living world's in act 1 and the underworld's
+    /// in act 2; without, the underworld's join from ActSettings.UnderworldFromFloor. When act 2 runs out of its own,
+    /// the living world's that this run hasn't met yet turn up there. When none are left at all the ones that belong here
+    /// come back.
     /// </summary>
     List<DeckName> EnemiesForFloor(int floor)
     {
         List<DeckName> fitting = EnemyPool.FindAll(name => BelongsOnFloor(name, floor));
+        if (fitting.Count == 0 && Acts.ActTwoThisRun && floor >= Acts.FirstActTwoFloor)
+            fitting = EnemyPool.FindAll(name => BelongsOnFloor(name, 1));
         if (fitting.Count > 0) return fitting;
 
         foreach (KeyValuePair<DeckName, PlayerDetails> kvp in DetailsByDeckName)
@@ -163,10 +166,16 @@ public partial class ProgressionHandler
 /// <summary>What the rest of the game asks about acts.</summary>
 public static class Acts
 {
-    /// <summary>The first floor past the Styx's own temple and market.</summary>
-    public const int FirstActTwoFloor = 14;
+    /// <summary>The first floor after act 1's bosses. Act 2's floors follow act 1's rules, counted from here.</summary>
+    public const int FirstActTwoFloor = 12;
 
-    /// <summary>Whether this run's map goes past the Styx into the underworld. Set by OverworldMapController from the map itself (a new run asks ActSettings, a saved one has the nodes or hasn't).</summary>
+    /// <summary>After act 2's boss and the two Styx nodes: one shop, one temple and one event, in any order.</summary>
+    public const int LastStopsFloor = 24;
+
+    /// <summary>The last floor of the map without an act two (its Throne).</summary>
+    public const int ShortMapLastFloor = 14;
+
+    /// <summary>Whether this run's map has an act two. Set by OverworldMapController from the map itself (a new run asks ActSettings, a saved one has the nodes or hasn't).</summary>
     public static bool ActTwoThisRun;
 
     [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]

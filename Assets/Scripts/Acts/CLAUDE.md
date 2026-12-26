@@ -27,7 +27,11 @@ a run starts or continues, main thread only.
 - **The second phase works like a god's arrival:** `HoldsEnemyDeath` keeps the fight going at 0 Health, `EndTurnAction`
   asks `TryQueueArrival`, and a fresh `EndTurnAction` follows. On the Throne's own turn `AIPlayer` drops the rest of its
   plan first. `HubrisGods.DressAs` is shared with the gods.
-- **Act two** is `OverworldMapController`'s `ActTwoObjects` (hexes past the Styx) shown instead of `ShortMapObjects`.
+- **Act two** is `OverworldMapController`'s `ActTwoObjects` (floors 12 to 26: act 2, the Styx, the last stops, the Throne)
+  shown instead of `ShortMapObjects` (the old Styx, stops and Throne). The Throne skips a row; movement goes through
+  `LeadsTo`, never `IsAheadAdjacent` directly.
+- **A test that starts a second run without reloading the scene lies:** nodes cleared in the first become ordinary ones,
+  bosses included. The game reloads the scene for every run.
   Pool 3 is the only pool act 2 enemies have.
 - **Encounter types and deck names are saved** (ints and strings): append, never rename or reorder.
 - **Testing:** the test chamber's **Enemy** row loads any enemy or boss. Rule tests:
