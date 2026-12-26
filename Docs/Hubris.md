@@ -147,6 +147,8 @@ These are the rules every later decision answers to.
   anything away. With pillar 5, the blessed god becomes the fuel and the other altar the outlet.
 - Shown on the altar (proposed: grey smoke, no light on the counter).
 - **Open:** sated for the rest of the run, or until the Styx crossing (which already resets the deck).
+- **Leaning (Stefan, 26 Dec 2026):** at most two Hecatombs in act 1 and two in act 2. Pitch with it: sated gods are hungry
+  again in act 2. See [Design/StoryAndActs.md](Design/StoryAndActs.md) section 8.
 
 ### Escalation (Decided)
 - Each Hecatomb raises the line and the next god is stronger. Strong players chain Hecatombs across a run; the first may
