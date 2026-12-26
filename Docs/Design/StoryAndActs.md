@@ -168,7 +168,50 @@ Bone and Scroll, Aphrodite is Blood and Crop.** The rule stays "the god you negl
 | **Alcestis** | A veiled woman, back from the dead. Lift the veil? |
 | **Aegeus** | Watching the sea for a white sail |
 
-## 7. Status
+## 7. Boons (Pitch, not built)
+
+A boon is what a boss gives you for good: beat it once and you can bring its boon into later runs. The Fates (Strings of
+Fate) and the Gate (Gates Beyond) have theirs. These are for the five that don't. Written 26 Dec 2026.
+
+**What makes a good boon.** The two we have don't make fights easier. They change how you shape the run, and they work by
+giving something up. So each of these:
+
+- changes a decision on the map, in a reward or in your deck, more than it adds power;
+- turns the boss's own rule, or its beat of the story, to your side;
+- is safe to carry from the first stop, when the deck is weakest.
+
+Saves store cards by class name only, so nothing here changes a card permanently.
+
+| Boss | Boon | Text | The other option |
+|---|---|---|---|
+| The Serpent | **In Your Place** | The first time each fight you would lose a heartstring, your Follower with the most Health is given in tribute instead | **Shed Skin:** at each temple, the first card you give in tribute is replaced by a card from an enemy you've beaten |
+| Argus | **The Watchman** | On the map, you can see which fight or event waits on the hexes ahead | **Unsleeping:** your opponent's hand is face up |
+| The Judges | **Three Judgments** | Three times a run, have a reward, a shop or a tribute drawn again | **An Equal Share:** when you take a card as a reward, you may give one in tribute |
+| Thanatos | **Not Yet** | Once a run, when you would die, you wake: the fight starts again, you have 1 heartstring, and the cards in your hand are given in tribute | **Death in Chains:** once each fight, a Follower of yours that would die on your opponent's turn survives with 1 Health |
+| The Eidolon | **The Likeness** | Each fight starts with a copy of the Follower in your deck with the most Attack in your row. It has 1 Health | **Twice Seen:** the first card you take as a reward in each act comes with a copy of itself |
+
+### Notes on each
+
+- **In Your Place** is the opening scene as a trade: she steps in the way, and she's gone from your deck. It only counts
+  Followers from your deck, or a summoned 1/1 would pay for it. Close to Pandora's Hope, but it costs you a card.
+- **The Watchman** is the most "looking" of them. Card rewards come from the enemy you beat, so seeing the fight means
+  choosing your rewards: a route becomes a plan. Enemies and events are picked when you enter a node today, so they'd have
+  to be picked earlier and saved.
+- **Three Judgments** gives one appeal per judge. The game has no way to redraw an offer today.
+- **Not Yet** is the premise of the game happening to Orpheus: those who die wake soon after. It's the most powerful of
+  the five and the simplest to understand. If two boons about surviving are too many, use Death in Chains here.
+- **The Likeness** gives a reason to take the 5 and 6 Gold Followers, which the audit found aren't worth a slot in the
+  deck. **Helios is the risk:** he destroys an enemy at the start and end of each turn, so he may need leaving out.
+- **Considered and dropped:** the Judges' rule turned round (your opponent's last Follower is destroyed when they have
+  more). Far too strong to carry from the first fight.
+
+### Open
+
+- **One boon a run, or all of them?** Today you can bring every one you've unlocked. Pitch: one.
+- **Do boons cross the Styx?** Today they don't: the river swaps every trinket you carry, so a boon is left behind just
+  before the Throne. Pitch: boons cross with you.
+
+## 8. Status
 
 Built 25 Dec 2026, all of it **Pitch** until Stefan has played it. Every number below is a first guess: the fights were
 played by random legal moves to find bugs, not to judge balance.
@@ -181,7 +224,7 @@ played by random legal moves to find bugs, not to judge balance.
 | Gods | Poseidon and Aphrodite: rules, three tiers, cards, portraits, their own stage (rising water and tridents; petals, one arrow) | Rule tests on a bench with simulated copies; arrivals watched; 4 to 5 turns each |
 | Events | Ten, on kraters painted like the others (`Tools/Events/gen_panels.py`) | Each opened on its krater with every option hovered; all 23 options tried |
 | Compendium | A page for each new enemy, shown once it's been met | All 16 pages looked at |
-| Not built | The ending (*Look*), the three opening lines | Section 1: waiting for Stefan |
+| Not built | The ending (*Look*), the three opening lines, the five boons (section 7) | Section 1: waiting for Stefan |
 
 Where a mark hangs over one of your followers, that's what the rule will take next (`Acts/RuleMarks.cs`): the Bite, the
 Scales, What You Love, the Tide and Eyes Only for Her all show their target for a full turn first.
