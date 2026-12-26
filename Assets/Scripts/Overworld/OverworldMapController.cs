@@ -417,7 +417,7 @@ public class OverworldMapController : MonoBehaviour
                 // From the encounter being played: show where the player can go next.
                 bool next = displayNode != null
                     && !node.Cleared
-                    && LeadsTo(displayNode, node);
+                    && OverworldHexGrid.IsAheadAdjacent(displayNode.Q, displayNode.R, node.Q, node.R);
                 node.ApplyHexInteractionLayers(next ? layerAccessible : layerDefault,
                     next ? RenderingLayerGreenHighlight : RenderingLayerDefault);
             }
@@ -441,7 +441,7 @@ public class OverworldMapController : MonoBehaviour
             return target != _currentNode;
         if (target.Cleared) return false;
         if (target.IsStart && target.EncounterType == EncounterType.None && _clearedNodes.Count > 0) return false;
-        return LeadsTo(_currentNode, target);
+        return OverworldHexGrid.IsAheadAdjacent(_currentNode.Q, _currentNode.R, target.Q, target.R);
     }
 
     /// <summary>
@@ -722,14 +722,6 @@ public class OverworldMapController : MonoBehaviour
 
     float FarthestCameraZ => CameraMaxZ + (Acts.ActTwoThisRun ? ActTwoExtraZ : 0f);
 
-    /// <summary>
-    /// Whether the road goes from one node to the next: the two hexes ahead that touch it. Act two's Throne stands a row
-    /// further on, centred, and all three stops before it lead there (one hex can't touch all three).
-    /// </summary>
-    static bool LeadsTo(OverworldMapNode from, OverworldMapNode to) =>
-        OverworldHexGrid.IsAheadAdjacent(from.Q, from.R, to.Q, to.R)
-        || (Acts.ActTwoThisRun && to.EncounterType == EncounterType.BossThrone && from.R == Acts.LastStopsFloor);
-
     /// <summary>Shows act two and everything after it in place of the short map's end, or the other way round.</summary>
     void SetActTwo(bool on)
     {
@@ -805,7 +797,7 @@ public class OverworldMapController : MonoBehaviour
         if (UseFreeMove()) return target != _currentNode;
         if (target.Cleared) return false;
         if (target.IsStart && target.EncounterType == EncounterType.None && _clearedNodes.Count > 0) return false;
-        return LeadsTo(_currentNode, target);
+        return OverworldHexGrid.IsAheadAdjacent(_currentNode.Q, _currentNode.R, target.Q, target.R);
     }
 
     private void TryEnterNode(OverworldMapNode node)

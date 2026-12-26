@@ -169,7 +169,7 @@ public static class Acts
     /// <summary>The first floor after act 1's bosses. Act 2's floors follow act 1's rules, counted from here.</summary>
     public const int FirstActTwoFloor = 12;
 
-    /// <summary>After act 2's boss and the two Styx nodes: one shop, one temple and one event, in any order.</summary>
+    /// <summary>After act 2's boss and the two Styx nodes: one shop, one temple and one event, in any order. The floor after it, before the Throne, has a shop and an event.</summary>
     public const int LastStopsFloor = 24;
 
     /// <summary>The last floor of the map without an act two (its Throne).</summary>

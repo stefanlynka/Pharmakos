@@ -242,7 +242,7 @@ public class OverworldMapNode : MonoBehaviour
     /// Floor = axial <see cref="R"/>: 0,1,2,….
     /// One shop on R=0, two on R=4 and R=7. From R≥2, one temple per floor except R=7 (none) and R=6 (two).
     /// Among remaining nodes, one event per floor (none on R=4, two on R=6); the rest combat.
-    /// Act 2's floors follow the same rules, counted from its first floor. The floor before the Throne has one of each stop.
+    /// Act 2's floors follow the same rules, counted from its first floor. After the Styx: one of each stop, then a shop and an event.
     /// </summary>
     public static void AssignEncountersByFloorRules(OverworldMapNode[] nodes, CustomRandom rng)
     {
@@ -302,10 +302,11 @@ public class OverworldMapNode : MonoBehaviour
         pool.Sort(CompareByFloorThenColumn);
         ShuffleInPlace(pool, rng);
 
-        if (Acts.ActTwoThisRun && floor == Acts.LastStopsFloor)
+        if (Acts.ActTwoThisRun && floor >= Acts.LastStopsFloor)
         {
+            EncounterType[] stops = floor == Acts.LastStopsFloor ? LastStops : ThroneSteps;
             for (int i = 0; i < pool.Count; i++)
-                pool[i].ApplyEncounter(LastStops[i % LastStops.Length]);
+                pool[i].ApplyEncounter(stops[i % stops.Length]);
             return;
         }
         if (Acts.ActTwoThisRun && floor >= Acts.FirstActTwoFloor)
@@ -357,6 +358,7 @@ public class OverworldMapNode : MonoBehaviour
     }
 
     static readonly EncounterType[] LastStops = { EncounterType.Market, EncounterType.Temple, EncounterType.Event };
+    static readonly EncounterType[] ThroneSteps = { EncounterType.Market, EncounterType.Event };
 
     static void ShuffleInPlace(List<OverworldMapNode> list, CustomRandom rng)
     {
