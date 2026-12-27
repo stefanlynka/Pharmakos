@@ -176,6 +176,10 @@ The game is dark and grand, and the board must never compete with what the playe
 ## Art cohesion
 
 - Card art and event art share one colour grade *(TBD)*: warm, slightly desaturated, lifted blacks toward Kiln Black.
+- **A card's art is as grand as the card.** Basic followers (Peltast, Hoplite, Hippeis, Myrmidon) are plain: one figure, a simple pose, a soft white and blue sky, brown ground. Drama, dark scenes and strong colour are for the cards that matter.
+- **A spell's art isn't a person.** Show the thing, the place or the force, so a glance tells a spell from a follower.
+- **Sprint is yellow** (a clear lemon yellow, not gold, which is money): Ekdromos, the Chariot and Diomedes' mares stand on it. Nobody rides the Chariot.
+- **Boss boons wear the boss's portrait**, filling the ring with a thin gold line (`Tools/Art/boon_icons.py`). Every other trinket is an object on white marble.
 - 3D props (trinkets, braziers, lyre) are lit warm from firelight; avoid cool rim light and glossy plastic specular.
 - Effects (VFX) follow their own rules: see *Effects (VFX)* below.
 - Nothing important is cut off by the screen edge.

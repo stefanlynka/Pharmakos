@@ -61,6 +61,9 @@ Newest first. One line per decision: date, what, who, where it's written.
 
 | Date | Decision | By | Page |
 |---|---|---|---|
+| 2026-12-27 | Boss boons wear their boss's portrait, filling the ring, so they stand apart from the trinkets on white marble. | Stefan | |
+| 2026-12-27 | Card art follows the card's weight: basic followers are plain (soft white and blue sky, brown ground). Spells don't have a person as the focus, so they read as spells at a glance. Sprint is yellow (not gold), and nobody rides the Chariot. | Stefan | [StyleGuide.md](../StyleGuide.md) |
+| 2026-12-27 | The Watchman explains each hex it names (popup on hover, right-click for the Compendium page), and the Compendium has a page per event, shown once you've met it. | Stefan (the ask), agent (the form) | |
 | 2026-12-27 | Enemies no longer have rituals or collect offerings, only Gold: with the Hecatomb counter on screen there was too much to track, and nothing you could do about enemy rituals. Twist of Fate is the only way an enemy grows during a fight, and the tutorial's second fight now shows one. | Stefan | [Audit.md](Audit.md) |
 | 2026-12-27 | Every enemy has four difficulty pools: first and second half of act 1, first and second half of act 2. Each brings more Gold, a better deck and row, and faster twists. | Stefan (the pools), agent (the numbers: `EnemyPools.cs`) | [StoryAndActs.md](StoryAndActs.md) |
 | 2026-12-27 | Enemies that leaned on a ritual got a gift in its place, most of them new (`Acts/EnemyTwists.cs`). The Hecatomb gods lost their altars too, since twists are meant to be the only growth. Undo for the gods: the `IsHuman` check in `Player.LoadDetails`. | Agent, pitch | [GodFights.md](GodFights.md) |

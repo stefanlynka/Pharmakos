@@ -1,0 +1,85 @@
+{
+ "group": "Plain basics and yellow Sprint",
+ "about": "Starting soldiers get plain pictures; Sprint cards get yellow (Stefan, 27 Dec). Board: --root Claude/Art/december.",
+ "defaults": {
+  "kind": "card",
+  "install": "Cards",
+  "aspect": "2/3",
+  "impasto": 0.5,
+  "guidance": 1.8
+ },
+ "items": [
+  {
+   "name": "Hoplite",
+   "title": "Hoplite",
+   "subject": "a plain greek foot soldier standing still at ease in three-quarter view, looking past the viewer, a bronze helmet without a crest, a simple off-white linen tunic and a plain leather breastplate, a large plain round bronze shield on his arm and one spear held upright, a plain simple pose, a soft pale blue sky with thin white clouds, bare brown dusty ground, even soft daylight, muted colours, a simple uncluttered picture",
+   "tags": "hoplite, round shield, pale sky",
+   "current": "Assets/Resources/Images/Cards/Hoplite.png"
+  },
+  {
+   "name": "Hippeis",
+   "title": "Hippeis",
+   "subject": "a plain greek cavalry rider sitting calmly on a standing brown horse seen from the side, a simple bronze helmet without a crest, an off-white tunic and a short plain brown cloak, one spear held upright, a plain simple pose, a soft pale blue sky with thin white clouds, bare brown dusty ground, even soft daylight, muted colours, a simple uncluttered picture",
+   "tags": "greek horseman, brown horse, pale sky",
+   "current": "Assets/Resources/Images/Cards/Hippeis.png"
+  },
+  {
+   "name": "Myrmidon",
+   "title": "Myrmidon",
+   "subject": "a sturdy greek veteran soldier standing still and square in three-quarter view, looking past the viewer, a dark bronze helmet with a short black crest, dark bronze breastplate over an off-white tunic, a tall spear held upright and a large plain dark round shield, a plain simple pose, a soft pale blue sky with thin white clouds, bare brown dusty ground, even soft daylight, muted colours, a simple uncluttered picture",
+   "tags": "myrmidon, dark bronze armour, pale sky",
+   "current": "Assets/Resources/Images/Cards/Myrmidon.png"
+  },
+  {
+   "name": "Ekdromos",
+   "title": "Ekdromos",
+   "subject": "a plain light greek soldier jogging forward in side view, a simple bronze helmet without a crest, a bright lemon yellow tunic that covers his chest, a small round wooden shield and a short spear, a soft pale sky with thin white clouds, bare brown dusty ground, even soft daylight, a simple uncluttered picture",
+   "tags": "running hoplite, yellow tunic, pale sky",
+   "current": "Assets/Resources/Images/Cards/Ekdromos.png"
+  },
+  {
+   "name": "Chariot",
+   "title": "Chariot",
+   "subject": "an empty two-wheeled greek war chariot with nobody in it, standing alone on open ground, big spoked wooden wheels, a curved red front rail, no driver, no horses, no people, flat vivid lemon yellow sky filling the whole background, bright yellow light, dusty pale ground",
+   "tags": "empty chariot, yellow sky",
+   "current": "Assets/Resources/Images/Cards/Chariot.png",
+   "guard": false,
+   "variants": [
+    {},
+    {
+     "subject": "two white horses galloping and pulling an empty two-wheeled greek war chariot, nobody in the chariot, no driver, no rider, no people, loose reins flying, dust behind the wheels, flat vivid lemon yellow sky filling the whole background, bright yellow light, dusty pale ground",
+     "tags": "empty chariot, white horses, yellow sky"
+    }
+   ],
+   "rounds": [
+    {
+     "note": "auto: drivers crept in, and the wagon had four wheels",
+     "guard": false,
+     "variants": [
+      {
+       "subject": "a close side view of a small light ancient greek racing chariot with two big spoked wheels, its curved red leather front and long wooden pole resting on the ground, abandoned and still, a still life of an old vehicle, flat vivid lemon yellow sky, bright yellow light, pale dusty ground",
+       "tags": "still life, red chariot, spoked wheels, yellow background"
+      },
+      {
+       "subject": "one enormous red spoked chariot wheel spinning fast and throwing up dust, seen very close, the curved red side of an ancient greek chariot above it, flat vivid lemon yellow sky, bright yellow light, pale dusty ground",
+       "tags": "spinning red chariot wheel, dust, yellow background"
+      },
+      {
+       "subject": "two riderless white horses in harness galloping straight toward the viewer, manes flying, the red front rail of a small chariot just behind them, flat vivid lemon yellow sky, bright yellow light, pale dusty ground",
+       "tags": "two white horses galloping, yellow background"
+      }
+     ]
+    }
+   ],
+   "lift": 0.06
+  },
+  {
+   "name": "MareofDiomedes",
+   "title": "MareofDiomedes",
+   "subject": "two wild black mares rearing and running free, long tangled manes, no riders, no people, flat vivid lemon yellow sky filling the whole background, bright yellow light, dusty pale ground",
+   "tags": "wild black horses, yellow sky",
+   "current": "Assets/Resources/Images/Cards/MareofDiomedes.jpg",
+   "guard": false
+  }
+ ]
+}

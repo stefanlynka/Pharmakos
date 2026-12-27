@@ -200,6 +200,24 @@ def cmd_draft(args):
                         shutil.copyfile(os.path.splitext(m)[0] + ".json", os.path.splitext(out)[0] + ".json")
 
 
+def lift(src, dst, amount):
+    """Slide a card painting up by this share of its height, so its subject lands in the strip a card with text shows
+    (14% to 55% from the top). What's under the subject is stretched down to fill the bottom, which the text covers."""
+    if not amount:
+        shutil.copyfile(src, dst)
+        return
+    from PIL import Image
+    im = Image.open(src).convert("RGB")
+    w, h = im.size
+    keep = 0.6  # of the result: the strip and a margin, moved without stretching
+    top, cut = round(amount * h), round((amount + keep) * h)
+    out = im.resize((w, h - round(keep * h)), Image.LANCZOS, box=(0, cut, w, h))
+    full = Image.new("RGB", (w, h))
+    full.paste(im.crop((0, top, w, cut)), (0, 0))
+    full.paste(out, (0, cut - top))
+    full.save(dst)
+
+
 def cmd_finish(args):
     st = ha.load_styles()
     board = load(os.path.join(ROOT, "_items.json"), {"items": []})
@@ -244,7 +262,7 @@ def cmd_finish(args):
                 if icon:
                     frame_icon(painted, final, url)
                 else:
-                    shutil.copyfile(painted, final)
+                    lift(painted, final, it.get("lift", 0))
                 open(stamp, "w").write(p["pick"])
                 done = True
         if done and args.install and it.get("install"):

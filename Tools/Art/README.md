@@ -103,6 +103,17 @@ python3 Tools/Art/board.py finish --install                         # repaint pi
 - Icons (`kind: icon`) are painted on white with the shipped icon recipe, then cut out and framed on the marble disc
   (`board.frame_icon`); the picker shows them framed, and `finish` repaints the raw painting and frames it again.
 
+### Boards so far worth knowing
+
+- `specs/december` (root `Claude/Art/december`): plain basic followers, yellow Sprint cards, spells without people, and the
+  icons of the enemies' Twist of Fate gifts. The rules they follow are in `Docs/StyleGuide.md`, "Art cohesion".
+- What fights the model: "nobody in the chariot" paints a driver, and winged sandals come out as birds. Describe the object
+  as a still life and leave people out of the prompt altogether, even to deny them.
+- **A card with text shows only a strip of its painting**: 14% to 55% from the top, the full width bar 5% each side. Put the
+  subject there. If a good draft has it lower, give the item `"lift": 0.25` in its spec (and in the board's `_items.json`):
+  `finish` slides the painting up by that share and stretches what's under it, which the text covers.
+- **Boss boon icons** aren't painted: `boon_icons.py` crops the boss's portrait into the trinket ring.
+
 ## Editing: Flux Kontext (`edit`)
 
 `edit <png> --name X -i "instruction"` changes an image by instruction (flux1-kontext-dev Q8_0, ~105 s at ~1 MP,

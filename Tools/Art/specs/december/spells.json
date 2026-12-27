@@ -1,0 +1,276 @@
+{
+ "group": "Spells without people",
+ "about": "Spells whose picture was a person (Stefan, 27 Dec). Board: --root Claude/Art/december.",
+ "defaults": {
+  "kind": "card",
+  "install": "Cards",
+  "aspect": "2/3",
+  "impasto": 0.5,
+  "guidance": 1.8
+ },
+ "items": [
+  {
+   "name": "Blessing",
+   "title": "Blessing",
+   "subject": "a simple wooden lyre hanging by its strap from a bronze spear planted upright in bare brown ground, a soft pale blue sky with white clouds, soft daylight, no people",
+   "tags": "lyre, spear, pale sky",
+   "current": "Assets/Resources/Images/Cards/Blessing.png",
+   "guard": false,
+   "rounds": [
+    {
+     "note": "auto: a lyre on a pole says nothing",
+     "guard": false,
+     "variants": [
+      {
+       "subject": "a bronze spear standing upright in brown earth with a green laurel wreath tied around it, a soft pale blue sky with white clouds, even daylight, a simple uncluttered picture",
+       "tags": "spear, laurel wreath, blue sky"
+      },
+      {
+       "subject": "a simple wooden ancient greek lyre standing on a rock, close up, wreathed in green laurel leaves, a soft pale blue sky with white clouds behind, even daylight, a simple uncluttered picture",
+       "tags": "lyre, laurel, blue sky"
+      }
+     ]
+    }
+   ],
+   "lift": 0.05
+  },
+  {
+   "name": "ApollosPlague",
+   "title": "ApollosPlague",
+   "subject": "a swarm of long black arrows raining down out of a sickly yellow sky onto the empty street of an ancient city, closed doors, one huge yellow sun behind smoke, no people, dark background, dark scene",
+   "tags": "black arrows, sickly yellow sky",
+   "current": "Assets/Resources/Images/Cards/ApollosPlague.png",
+   "guard": false,
+   "rounds": [
+    {
+     "note": "auto: yellow belongs to Sprint",
+     "guard": false,
+     "variants": [
+      {
+       "subject": "a dense rain of long black arrows falling from a pale white sun onto the dark rooftops of an ancient city, sickly green mist in the empty streets, dark background, dark scene",
+       "tags": "black arrows, pale sun, green mist"
+      },
+      {
+       "subject": "black arrows stuck in a dry cracked stone well, one dead black crow beside it, sickly green mist, dark background, dark scene",
+       "tags": "arrows, well, crow, green mist"
+      }
+     ]
+    }
+   ],
+   "lift": 0.12
+  },
+  {
+   "name": "DragonTeeth",
+   "title": "DragonTeeth",
+   "subject": "a row of huge ivory dragon fangs planted in a dark ploughed furrow, bronze spear points sprouting out of the soil between them, no people, dark background, dark scene",
+   "tags": "dragon teeth, ploughed earth, spear points",
+   "current": "Assets/Resources/Images/Cards/DragonTeeth.png",
+   "guard": false
+  },
+  {
+   "name": "Drown",
+   "title": "Drown",
+   "subject": "one bronze helmet with a red crest sinking through deep green sea water, a trail of silver bubbles rising from it, faint light far above, no people, dark background, dark scene",
+   "tags": "sinking helmet, deep green water",
+   "current": "Assets/Resources/Images/Cards/Drown.jpg",
+   "guard": false
+  },
+  {
+   "name": "Echo",
+   "title": "Echo",
+   "subject": "the same pale theatre mask repeated five times in a line, each one smaller and fainter than the last, fading away into a black cave, no people, dark background, dark scene",
+   "tags": "repeating masks, black cave",
+   "current": "Assets/Resources/Images/Cards/Echo.png",
+   "guard": false,
+   "rounds": [
+    {
+     "note": "auto: faces read as people",
+     "guard": false,
+     "variants": [
+      {
+       "subject": "rings of pale blue light spreading one after another down a dark rocky cave, like ripples in water, dark background, dark scene",
+       "tags": "ripples of light, dark cave"
+      },
+      {
+       "subject": "one white narcissus flower repeated again and again, each copy fainter, fading back into a black cave, dark background, dark scene",
+       "tags": "white flower, repeated, fading, black"
+      }
+     ]
+    }
+   ],
+   "lift": 0.25
+  },
+  {
+   "name": "Nekyia",
+   "title": "Nekyia",
+   "subject": "a square pit dug in black earth and filled with dark red blood, two pale blue wisps of ghostly smoke rising out of it, the horned skull of a ram beside the pit, no people, dark background, dark scene",
+   "tags": "pit of blood, ghostly smoke, ram skull",
+   "current": "Assets/Resources/Images/Cards/Nekyia.png",
+   "guard": false,
+   "lift": 0.28
+  },
+  {
+   "name": "Panic",
+   "title": "Panic",
+   "subject": "a dropped round bronze shield and a broken spear lying on a forest path, a huge black horned shadow looming between the trees behind them, deep green forest, no people, dark background, dark scene",
+   "tags": "dropped shield, horned shadow, forest",
+   "current": "Assets/Resources/Images/Cards/Panic.jpg",
+   "guard": false,
+   "rounds": [
+    {
+     "note": "auto: the horned figure was the focus",
+     "guard": false,
+     "variants": [
+      {
+       "subject": "bronze shields, spears and one sandal dropped in a hurry on a green forest path, a huge horned shadow lying across the ground, no one there, dark background, dark scene",
+       "tags": "dropped shields, horned shadow, green forest"
+      },
+      {
+       "subject": "a wooden pan flute hanging from a branch in a dark green forest at night, many small yellow animal eyes glowing between the black trees, dark background, dark scene",
+       "tags": "pan flute, dark green forest, glowing eyes"
+      }
+     ]
+    },
+    {
+     "note": "auto: figures again, and the flute was a gourd",
+     "guard": false,
+     "variants": [
+      {
+       "subject": "a flock of black birds bursting upward all at once out of the treetops of a deep green forest, seen from below, dark background, dark scene",
+       "tags": "startled black birds, deep green forest"
+      },
+      {
+       "subject": "a set of panpipes, seven reed pipes of different lengths bound side by side with cord, lying on a mossy rock in a deep green forest, dark background, dark scene",
+       "tags": "panpipes, moss, deep green forest"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Reflection",
+   "title": "Reflection",
+   "subject": "one large white narcissus flower leaning over a still black pool, its exact mirror image in the water below, a full moon, no people, dark background, dark scene",
+   "tags": "white narcissus, mirror image, black pool",
+   "current": "Assets/Resources/Images/Cards/Reflection.png",
+   "guard": false
+  },
+  {
+   "name": "Reverie",
+   "title": "Reverie",
+   "subject": "two cups of red wine and a clay jug on a small stone table with a bunch of purple grapes, the calm dark blue sea and a pale moon behind, no people",
+   "tags": "wine cups, grapes, moonlit sea",
+   "current": "Assets/Resources/Images/Cards/Reverie.jpg",
+   "guard": false,
+   "rounds": [
+    {
+     "note": "auto: modern wine glasses",
+     "guard": false,
+     "variants": [
+      {
+       "subject": "a wide shallow black clay drinking bowl full of dark red wine and a bunch of purple grapes on a stone ledge, the calm dark blue sea and a full pale moon behind",
+       "tags": "clay bowl of wine, grapes, moonlit sea"
+      },
+      {
+       "subject": "an old clay wine jug lying tipped over on a stone ledge, red wine running out, purple grapes, the calm dark blue sea and a full pale moon behind",
+       "tags": "clay jug, spilled wine, grapes, moonlit sea"
+      }
+     ]
+    }
+   ],
+   "lift": 0.28
+  },
+  {
+   "name": "Smite",
+   "title": "Smite",
+   "subject": "one thick straight column of white and orange fire crashing down out of black storm clouds onto a bare rock, stones and sparks thrown outwards, no people, dark background, dark scene",
+   "tags": "pillar of fire, storm clouds",
+   "current": "Assets/Resources/Images/Cards/Smite.png",
+   "guard": false,
+   "lift": 0.2
+  },
+  {
+   "name": "StygianPact",
+   "title": "StygianPact",
+   "subject": "an iron dagger standing upright in shallow black river water, thin red blood winding up around the blade, a few gold coins on the wet stones, no people, dark background, dark scene",
+   "tags": "iron dagger, black river, blood",
+   "current": "Assets/Resources/Images/Cards/StygianPact.png",
+   "guard": false,
+   "lift": 0.25
+  },
+  {
+   "name": "Thunderbolt",
+   "title": "Thunderbolt",
+   "subject": "one huge jagged bolt of blue and white lightning splitting a tall marble column in two, broken marble flying, black storm clouds, no people, dark background, dark scene",
+   "tags": "lightning bolt, shattered column",
+   "current": "Assets/Resources/Images/Cards/Thunderbolt.png",
+   "guard": false
+  },
+  {
+   "name": "Talaria",
+   "title": "Talaria",
+   "subject": "a pair of empty leather sandals with large white feathered wings flying through the air, nobody wearing them, flat vivid lemon yellow background, bright yellow light, no people",
+   "tags": "winged sandals, yellow background",
+   "current": "Assets/Resources/Images/Cards/Talaria.png",
+   "guard": false,
+   "rounds": [
+    {
+     "note": "auto: birds instead of sandals",
+     "guard": false,
+     "variants": [
+      {
+       "subject": "a still life of one old brown leather sandal lying on its side, a small white feather wing sewn to its heel, flat vivid lemon yellow background, bright yellow light",
+       "tags": "still life, brown leather sandal, small white wing, yellow background"
+      },
+      {
+       "subject": "a pair of old brown leather ankle boots standing side by side, a small white wing folded at each heel, flat vivid lemon yellow background, bright yellow light",
+       "tags": "still life, leather boots, small white wings, yellow background"
+      }
+     ]
+    }
+   ],
+   "lift": 0.3
+  },
+  {
+   "name": "TheBoulder",
+   "title": "TheBoulder",
+   "subject": "one enormous round grey boulder rolling down a steep mountainside, smaller stones and dust flying behind it, no people, dark background, dark scene",
+   "tags": "giant boulder, mountainside, dust",
+   "current": "Assets/Resources/Images/Cards/TheBoulder.png",
+   "guard": false
+  },
+  {
+   "name": "Titanomachy",
+   "title": "Titanomachy",
+   "subject": "two mountains crashing together under a burning sky, huge rocks hurled through the air, forked lightning and rivers of lava, no people, dark background, dark scene",
+   "tags": "colliding mountains, lava, lightning",
+   "current": "Assets/Resources/Images/Cards/Titanomachy.png",
+   "guard": false
+  },
+  {
+   "name": "Confusion",
+   "title": "Confusion",
+   "subject": "a tangled ball of white thread lying at the centre of a dark stone maze seen from above, pale grey mist drifting along the walls, no people, dark background, dark scene",
+   "tags": "tangled thread, stone maze",
+   "current": "Assets/Resources/Images/Cards/Confusion.png",
+   "guard": false,
+   "rounds": [
+    {
+     "note": "auto: the ball of thread didn't read",
+     "guard": false,
+     "variants": [
+      {
+       "subject": "a dark stone labyrinth seen from directly above, one bright red thread wandering lost through its passages, dark background, dark scene",
+       "tags": "labyrinth from above, red thread"
+      },
+      {
+       "subject": "a tangled knot of bright red thread hanging in the middle of many dark stone doorways, dark background, dark scene",
+       "tags": "tangled red thread, stone doorways"
+      }
+     ]
+    }
+   ],
+   "lift": 0.25
+  }
+ ]
+}

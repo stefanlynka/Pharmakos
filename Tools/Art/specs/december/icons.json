@@ -1,0 +1,76 @@
+{
+ "group": "Enemy Twist gifts",
+ "about": "The enemies' new Twist of Fate gifts (Acts/EnemyTwists.cs). Board: --root Claude/Art/december.",
+ "defaults": {
+  "kind": "icon",
+  "install": "Icons/Trinkets",
+  "aspect": "1/1",
+  "impasto": 0.5,
+  "guidance": 2.5
+ },
+ "items": [
+  {
+   "name": "EchidnasBrood",
+   "title": "EchidnasBrood",
+   "subject": "a cracked dark green dragon egg with a small green serpent curling out of it",
+   "tags": "green egg, serpent",
+   "current": "Assets/Resources/Images/Icons/Trinkets/GaiasBroodBlessing.png"
+  },
+  {
+   "name": "CircesWine",
+   "title": "CircesWine",
+   "subject": "a wide bronze cup brimming with bright purple wine, purple steam curling up from it",
+   "tags": "bronze cup, purple wine",
+   "current": "Assets/Resources/Images/Icons/Trinkets/TheEndlessKraterBlessing.png"
+  },
+  {
+   "name": "FavourOfTheGods",
+   "title": "FavourOfTheGods",
+   "subject": "a thick golden laurel wreath with a bright orange flame burning in its middle",
+   "tags": "golden laurel wreath, flame",
+   "current": "Assets/Resources/Images/Icons/Trinkets/TheWarCryBlessing.png"
+  },
+  {
+   "name": "SownTeeth",
+   "title": "SownTeeth",
+   "subject": "three big yellowed dragon fangs standing upright in a mound of dark brown earth",
+   "tags": "dragon fangs, brown earth",
+   "current": "Assets/Resources/Images/Icons/Trinkets/TheBite.png"
+  },
+  {
+   "name": "TheCountlessDead",
+   "title": "TheCountlessDead",
+   "subject": "a heap of dark grey human skulls",
+   "tags": "grey skulls",
+   "current": "Assets/Resources/Images/Icons/Trinkets/AsphodelBlessing.png"
+  },
+  {
+   "name": "StoneGaze",
+   "title": "StoneGaze",
+   "subject": "a dark grey stone gorgon mask with green snakes for hair and closed lips",
+   "tags": "gorgon mask, green snakes",
+   "current": "Assets/Resources/Images/Icons/Trinkets/ArgussEyesBlessing.png"
+  },
+  {
+   "name": "TheRiverKeeps",
+   "title": "TheRiverKeeps",
+   "subject": "a dark blue clay jar lying on its side with black and blue water pouring out of it",
+   "tags": "blue jar, dark water",
+   "current": "Assets/Resources/Images/Icons/Trinkets/WatersOfLethe.png"
+  },
+  {
+   "name": "TheRiverBurns",
+   "title": "TheRiverBurns",
+   "subject": "one big curling wave made of orange and red fire",
+   "tags": "wave of fire",
+   "current": "Assets/Resources/Images/Icons/Trinkets/FennelStalkBlessing.png"
+  },
+  {
+   "name": "TheVerdict",
+   "title": "TheVerdict",
+   "subject": "a black iron sword pointing straight down in front of a round red wax seal",
+   "tags": "iron sword, red seal",
+   "current": "Assets/Resources/Images/Icons/Trinkets/ThreeJudgments.png"
+  }
+ ]
+}
