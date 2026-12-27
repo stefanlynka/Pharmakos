@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Pharmakos.Events;
 using UnityEngine;
 using DeckName = ProgressionHandler.DeckName;
 
@@ -12,7 +13,8 @@ public static class EncounterRecord
 {
     const string Key = "Library.Encounters";
     const string VersionKey = "Library.Encounters.Version";
-    const int Version = 1;
+    const int Version = 2; // 2: events
+    const string EventPrefix = "Event:";
 
     static HashSet<string> seen;
 
@@ -44,6 +46,11 @@ public static class EncounterRecord
     // the demo's road ends long before the Throne.
     static bool IsInThisGame(string deckName)
     {
+        if (deckName.StartsWith(EventPrefix))
+        {
+            EventDefinition definition = Resources.Load<EventDefinition>("Content/Events/" + deckName.Substring(EventPrefix.Length));
+            return definition != null && (!definition.LaunchContent || ActSettings.Get().EventsOn);
+        }
         if (!System.Enum.TryParse(deckName, out DeckName deck)) return true;
         if (deck == DeckName.Throne) return !Descents.Demo;
         if (deck < DeckName.Argonauts) return true;
@@ -68,13 +75,24 @@ public static class EncounterRecord
         if (seen.Add(deck.ToString())) Save();
     }
 
-    /// <summary>Dev: every enemy met (true) or none (false).</summary>
+    /// <summary>An event was met: its page appears (EventHandler.BeginEvent).</summary>
+    public static void NoteEvent(string eventName)
+    {
+        EnsureLoaded();
+        if (seen.Add(EventPrefix + eventName)) Save();
+    }
+
+    /// <summary>Dev: every enemy and event met (true) or none (false).</summary>
     public static void SetAll(bool met)
     {
         EnsureLoaded();
         seen.Clear();
         if (met)
+        {
             foreach (DeckName deck in Listed) seen.Add(deck.ToString());
+            foreach (EventDefinition definition in Resources.LoadAll<EventDefinition>("Content/Events"))
+                seen.Add(EventPrefix + definition.name);
+        }
         Save();
     }
 
@@ -100,6 +118,8 @@ public static class EncounterRecord
         if (StyxUnlocks.GatesBeyondUnlocked) seen.Add(DeckName.TheGate.ToString());
 
         if (!RunSave.TryLoad(out RunSaveData save) || save == null) return;
+        if (save.encounteredEvents != null)
+            foreach (string eventName in save.encounteredEvents) seen.Add(EventPrefix + eventName);
         if (!string.IsNullOrEmpty(save.lastFoughtEnemy) && System.Enum.TryParse(save.lastFoughtEnemy, out DeckName last)
             && System.Array.IndexOf(Listed, last) >= 0)
             seen.Add(last.ToString());

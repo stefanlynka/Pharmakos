@@ -23,7 +23,7 @@ public class CompendiumPage
 
     public string Title;
 
-    [Tooltip("Enemy pages: the page (and its contents entry) only appears once the player has fought this enemy. A DeckName, e.g. Cyclops. Empty = always shown.")]
+    [Tooltip("Enemy and event pages: the page (and its contents entry) only appears once the player has met this. An enemy's DeckName (Cyclops), or Event: and an event's asset name (Event:Actaeon). Empty = always shown.")]
     public string RequiresEncounter;
 
     [Tooltip("Which version of the game this page is for. Two pages may share an Id if only one of them ever shows.")]
@@ -31,7 +31,7 @@ public class CompendiumPage
 
     public List<CompendiumBlock> Blocks = new List<CompendiumBlock>();
 
-    /// <summary>In this version of the game, and not about an enemy the player hasn't met.</summary>
+    /// <summary>In this version of the game, and not about an enemy or event the player hasn't met.</summary>
     public bool IsVisible => When.IsNow() && (string.IsNullOrEmpty(RequiresEncounter) || EncounterRecord.IsSeen(RequiresEncounter));
 }
 
@@ -94,6 +94,11 @@ public enum CompendiumBlockType
     /// or ":lists" (the lists only); Caption = the paragraph under the portrait.
     /// </summary>
     Encounter,
+    /// <summary>
+    /// An event's painted frieze, story and choices with what each gives, read from its EventDefinition. Text = the
+    /// event's asset name (e.g. Actaeon).
+    /// </summary>
+    Event,
 }
 
 [Serializable]

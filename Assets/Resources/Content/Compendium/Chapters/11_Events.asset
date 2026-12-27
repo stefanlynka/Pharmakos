@@ -1,0 +1,299 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95f79bb115343504ebfd54cf75da66b8, type: 3}
+  m_Name: 11_Events
+  m_EditorClassIdentifier: 
+  Title: Events
+  Pages:
+  - Id: event-index
+    Title: Events
+    RequiresEncounter: 
+    When: 0
+    Blocks:
+    - Type: 0
+      When: 0
+      Text: The stories you walk into on the way down are recorded here. An event's
+        page appears once you've met it.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      When: 0
+      Text: Reading an event's page
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      When: 0
+      Text: 'Each page has the story, <b>Your Choices</b> and what each one gives.
+        Every choice always gives the same thing, so you can plan for an event you''ve
+        met before. You meet each event at most once in a run.
+
+
+        See <link=node-event>Events
+        on the map</link> for where to find them.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: event-actaeon
+    Title: Actaeon
+    RequiresEncounter: Event:Actaeon
+    When: 0
+    Blocks:
+    - Type: 8
+      When: 0
+      Text: Actaeon
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: event-aegeus
+    Title: Aegeus
+    RequiresEncounter: Event:Aegeus
+    When: 0
+    Blocks:
+    - Type: 8
+      When: 0
+      Text: Aegeus
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: event-alcestis
+    Title: Alcestis
+    RequiresEncounter: Event:Alcestis
+    When: 0
+    Blocks:
+    - Type: 8
+      When: 0
+      Text: Alcestis
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: event-belleraphon
+    Title: Bellerophon
+    RequiresEncounter: Event:Belleraphon
+    When: 0
+    Blocks:
+    - Type: 8
+      When: 0
+      Text: Belleraphon
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: event-clytie
+    Title: Clytie
+    RequiresEncounter: Event:Clytie
+    When: 0
+    Blocks:
+    - Type: 8
+      When: 0
+      Text: Clytie
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: event-demeter
+    Title: Demeter
+    RequiresEncounter: Event:Demeter
+    When: 0
+    Blocks:
+    - Type: 8
+      When: 0
+      Text: Demeter
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: event-graeae
+    Title: The Graeae
+    RequiresEncounter: Event:Graeae
+    When: 0
+    Blocks:
+    - Type: 8
+      When: 0
+      Text: Graeae
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: event-gyges
+    Title: Gyges
+    RequiresEncounter: Event:Gyges
+    When: 0
+    Blocks:
+    - Type: 8
+      When: 0
+      Text: Gyges
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: event-laodamia
+    Title: Laodamia
+    RequiresEncounter: Event:Laodamia
+    When: 0
+    Blocks:
+    - Type: 8
+      When: 0
+      Text: Laodamia
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: event-leander
+    Title: Leander
+    RequiresEncounter: Event:Leander
+    When: 0
+    Blocks:
+    - Type: 8
+      When: 0
+      Text: Leander
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: event-lynceus
+    Title: Lynceus
+    RequiresEncounter: Event:Lynceus
+    When: 0
+    Blocks:
+    - Type: 8
+      When: 0
+      Text: Lynceus
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: event-medusa
+    Title: Medusa
+    RequiresEncounter: Event:Medusa
+    When: 0
+    Blocks:
+    - Type: 8
+      When: 0
+      Text: Medusa
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: event-narcissus
+    Title: Narcissus
+    RequiresEncounter: Event:Narcissus
+    When: 0
+    Blocks:
+    - Type: 8
+      When: 0
+      Text: Narcissus
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: event-orion
+    Title: Orion
+    RequiresEncounter: Event:Orion
+    When: 0
+    Blocks:
+    - Type: 8
+      When: 0
+      Text: Orion
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: event-pandora
+    Title: Pandora
+    RequiresEncounter: Event:Pandora
+    When: 0
+    Blocks:
+    - Type: 8
+      When: 0
+      Text: Pandora
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: event-penelope
+    Title: Penelope
+    RequiresEncounter: Event:Penelope
+    When: 0
+    Blocks:
+    - Type: 8
+      When: 0
+      Text: Penelope
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: event-prometheus
+    Title: Prometheus
+    RequiresEncounter: Event:Prometheus
+    When: 0
+    Blocks:
+    - Type: 8
+      When: 0
+      Text: Prometheus
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: event-psyche
+    Title: Psyche
+    RequiresEncounter: Event:Psyche
+    When: 0
+    Blocks:
+    - Type: 8
+      When: 0
+      Text: Psyche
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: event-pygmalion
+    Title: Pygmalion
+    RequiresEncounter: Event:Pygmalion
+    When: 0
+    Blocks:
+    - Type: 8
+      When: 0
+      Text: Pygmalion
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: event-selene
+    Title: Selene
+    RequiresEncounter: Event:Selene
+    When: 0
+    Blocks:
+    - Type: 8
+      When: 0
+      Text: Selene
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: event-semele
+    Title: Semele
+    RequiresEncounter: Event:Semele
+    When: 0
+    Blocks:
+    - Type: 8
+      When: 0
+      Text: Semele
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: event-tiresias
+    Title: Tiresias
+    RequiresEncounter: Event:Tiresias
+    When: 0
+    Blocks:
+    - Type: 8
+      When: 0
+      Text: Tiresias
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: event-zeus
+    Title: Zeus
+    RequiresEncounter: Event:Zeus
+    When: 0
+    Blocks:
+    - Type: 8
+      When: 0
+      Text: Zeus
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0

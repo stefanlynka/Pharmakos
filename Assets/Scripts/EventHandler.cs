@@ -157,6 +157,8 @@ public class EventHandler : MonoBehaviour
         _eventRunning = true;
         _currentDefinition = eventDefinition;
         _onEventComplete = onEventComplete;
+        if (eventDefinition != null)
+            EncounterRecord.NoteEvent(eventDefinition.name); // its Compendium page
         _usingKrater = eventDefinition != null && eventDefinition.UsesKrater && KraterStage != null;
         if (EventScreenHandler != null)
             EventScreenHandler.HideContinue();

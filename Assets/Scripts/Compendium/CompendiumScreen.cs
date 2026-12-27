@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Pharmakos.Events;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -75,6 +76,15 @@ public class CompendiumScreen : MonoBehaviour
     public string TwistIntro = "When they cast <link=enemy-twist>Twist of Fate</link> it grants:";
     [Tooltip("Above the Twist of Fate gifts when there are several.")]
     public string TwistIntroChoice = "When they cast <link=enemy-twist>Twist of Fate</link> it grants one of:";
+
+    [Header("Event Pages")]
+    public string ChoicesHeading = "Your Choices";
+    [Tooltip("Above the tiles of the cards an event's choices can give.")]
+    public string EventCardsHeading = "Cards";
+    [Tooltip("Height of the frieze across the top, in reference pixels.")]
+    public float FriezeHeight = 200f;
+    [Tooltip("One choice. {0} = its words, {1} = what it gives.")]
+    public string ChoiceFormat = "<b>{0}</b>\n<color=#B4A98C>{1}</color>";
 
     [Header("Sound")]
     public AudioClip PageTurnSound;
@@ -382,6 +392,11 @@ public class CompendiumScreen : MonoBehaviour
                 AddEncounter(block);
                 continue;
             }
+            if (block.Type == CompendiumBlockType.Event)
+            {
+                AddEvent(block);
+                continue;
+            }
 
             CompendiumBlockView template = TemplateFor(block.Type);
             AddBlock(template, view => view.Set(block));
@@ -436,6 +451,65 @@ public class CompendiumScreen : MonoBehaviour
             grid.gameObject.SetActive(true);
             var later = new HashSet<Card>(info.Deck.Where(e => e.LaterOnly).Select(e => e.Item));
             grid.Set(info.Deck.Select(e => e.Item), c => later.Contains(c) ? LaterTileNote : null);
+            blocks.Add(grid.gameObject);
+        }
+    }
+
+    // An event's page: the frieze, the story, each choice with what it gives, then those trinkets, rituals and cards.
+    void AddEvent(CompendiumBlock block)
+    {
+        string eventName = (block.Text ?? "").Trim();
+        EventDefinition definition = Resources.Load<EventDefinition>("Content/Events/" + eventName);
+        if (definition == null) return;
+
+        Sprite frieze = block.Image != null ? block.Image : Resources.Load<Sprite>("Images/Compendium/Events/" + eventName);
+        if (frieze != null)
+            AddBlock(ImageTemplate, view => view.Set(new CompendiumBlock
+            {
+                Type = CompendiumBlockType.Image, Image = frieze, ImageHeight = block.ImageHeight > 0f ? block.ImageHeight : FriezeHeight,
+            }));
+        AddText(TextTemplate, definition.EventText);
+
+        AddText(HeadingTemplate, ChoicesHeading);
+        var cards = new List<Card>();
+        foreach (EventOptionData option in definition.Options)
+        {
+            // The option text ends with a plain "(Gain Card)" line; Describe says which card.
+            string words = (option.OptionText ?? "").Split('\n')[0].Trim();
+            AddText(TextTemplate, string.Format(ChoiceFormat, words, EventOutcomePreview.Describe(option.Outcome)));
+
+            if (option.Outcome.OutcomeType == EventOutcomeType.GainTrinket)
+                foreach (string reward in option.Outcome.Rewards)
+                {
+                    Trinket trinket = EventOutcomePreview.TryCreateTrinket(reward);
+                    if (trinket != null) AddTrinket(trinket, false);
+                }
+            else if (option.Outcome.OutcomeType == EventOutcomeType.GainRituals)
+                foreach (string reward in option.Outcome.Rewards)
+                {
+                    Ritual ritual = EventOutcomePreview.TryCreateRitual(reward);
+                    if (ritual != null)
+                        AddBlock(IconTextTemplate, view => view.Set(new CompendiumBlock
+                        {
+                            Type = CompendiumBlockType.IconText,
+                            Image = Resources.Load<Sprite>("Images/Rituals/" + reward),
+                            Text = ritual.Description,
+                        }));
+                }
+            else if (option.Outcome.OutcomeType == EventOutcomeType.GainCard)
+                foreach (string reward in option.Outcome.Rewards)
+                {
+                    Card card = EventOutcomePreview.TryCreateCard(reward);
+                    if (card != null && !cards.Exists(c => c.GetType() == card.GetType())) cards.Add(card);
+                }
+        }
+
+        if (cards.Count > 0 && CardGridTemplate != null && PageContent != null)
+        {
+            AddText(HeadingTemplate, EventCardsHeading);
+            CompendiumCardGridView grid = Instantiate(CardGridTemplate, PageContent);
+            grid.gameObject.SetActive(true);
+            grid.Set(cards, c => null);
             blocks.Add(grid.gameObject);
         }
     }
