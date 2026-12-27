@@ -1194,6 +1194,7 @@ public class Controller : MonoBehaviour
     {
         IsTutorialRun = false;
         Descents.Begin(descent);
+        HubrisRules.OnRunStart(testChamber: false); // the devotions and the trinket pool below depend on it
         CurrentScreen = ScreenName.StarterBundle;
 
         FirstTimeSetup();
@@ -1793,6 +1794,7 @@ public class Controller : MonoBehaviour
         IsTestChamber = false;
         Descents.Begin(Descent.First);
         TutorialDirector.Reset();
+        HubrisRules.OnRunStart(testChamber: false); // before the trinket pool is made
         FirstTimeSetup();
         BeginFreshPlayerDeck();
 
@@ -1800,7 +1802,6 @@ public class Controller : MonoBehaviour
         StyxRunState.Reset();
         EncounteredEventsThisRun.Clear();
         SacrificedFollowers.Clear();
-        HubrisRules.OnRunStart(testChamber: false);
 
         if (OverworldMapController != null)
             OverworldMapController.SetupOverworldForTutorialRun();
