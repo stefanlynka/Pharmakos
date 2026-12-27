@@ -42,6 +42,7 @@ public enum TutorialFocus
     EndTurn,
     Discard,
     HecatombCounter,
+    EnemyBuffs,
 }
 
 public class TutorialSpriteCue
@@ -553,6 +554,34 @@ public static class TutorialScript
             Text = "You beat a god! Zeus grants you a blessing that lasts the rest of your run.\nMake another Hecatomb and a god will come again. They won't go so easy on you.",
             BlockInput = true,
             TextAnchor = new Vector2(0.5f, 0.745f),
+        },
+        // Played before the beats above, on the enemy's first turn of the second fight (TutorialCombatScript.TwistComesNow)
+        new TutorialBeat
+        {
+            Trigger = TutorialTrigger.CombatTurnStarted,
+            Encounter = EncounterType.TutorialCombat2,
+            Arg = 2,
+            Delay = 0.7f,
+            Duration = -1f,
+            Text = "Your enemy played a Twist of Fate: a gift from the gods that lasts the whole fight. This one gives its Followers +1 Attack.",
+            BlockInput = true,
+            TextAnchor = new Vector2(0.5f, 0.45f),
+            Focus = TutorialFocus.EnemyBuffs,
+            PointAtHole = true,
+            Hole = new Rect(0.3f, 0.78f, 0.12f, 0.16f),
+        },
+        new TutorialBeat
+        {
+            Trigger = TutorialTrigger.CombatTurnStarted,
+            Encounter = EncounterType.TutorialCombat2,
+            Arg = 2,
+            Duration = -1f,
+            Text = "More twists will come. The longer a fight lasts, the stronger your enemy grows, so don't take too long!",
+            BlockInput = true,
+            TextAnchor = new Vector2(0.5f, 0.45f),
+            Focus = TutorialFocus.EnemyPlayer,
+            PointAtHole = true,
+            Hole = new Rect(0.42f, 0.74f, 0.16f, 0.18f),
         },
     };
 

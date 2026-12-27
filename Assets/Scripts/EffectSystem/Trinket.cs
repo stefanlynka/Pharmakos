@@ -15,6 +15,9 @@ public abstract class Trinket
     public bool AvailableAsStartingTrinket = true;
     public OfferingType RelevantOffering = OfferingType.None;
 
+    /// <summary>Does nothing for someone who has no rituals (enemies).</summary>
+    public virtual bool NeedsRituals => RelevantOffering != OfferingType.None;
+
     public abstract void ApplyEffect(Player owner);
 
     // revealWithAnimation keeps the icon hidden until the granting play's animation shows it.
@@ -28,6 +31,8 @@ public abstract class Trinket
         PlayerEffectDescriptionData descriptionData = new PlayerEffectDescriptionData();
         string iconName = GetType().Name.TrimEnd("Trinket");
         descriptionData.Icon = Resources.Load<Sprite>($"Images/Icons/Trinkets/{iconName}");
+        if (descriptionData.Icon == null) // a ritual's effect as a trinket (AresMajorTrinket)
+            descriptionData.Icon = Resources.Load<Sprite>($"Images/Icons/Rituals/{iconName}");
         descriptionData.BuffIconHolder = Owner;
         descriptionData.Description = Description;
         return descriptionData;

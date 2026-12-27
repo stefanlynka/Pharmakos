@@ -277,7 +277,7 @@ public static partial class HubrisContentTests
         b.H.Offerings[OfferingType.Scroll] = 4;
         b.EndTurn();
         b.Kill(jar);
-        b.Eq(b.A.Offerings[OfferingType.Scroll] + "/" + b.Scroll, "4/0", "theirs on their turn");
+        b.Eq(b.A.Offerings[OfferingType.Scroll] + "/" + b.Scroll, "0/0", "enemies collect no offerings, so they're lost on its turn");
     }
 
     static void DeathTriggers(Bench b)

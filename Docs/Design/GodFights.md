@@ -5,6 +5,9 @@ Two more gods for the Hecatomb, next to Zeus (his fight is [HubrisContent.md](Hu
 their own card paintings, icons and portraits (G4). The music is still borrowed. The numbers are by feel: played for a few turns in
 the test chamber, never balanced or simulated.
 
+> Since 27 Dec 2026 no enemy has altars, gods included ([decision log](README.md#decision-log)). The altar rows and the
+> lines about gods using rituals below are the original design; `HubrisGods` still holds the data.
+
 **Why these two.** Ares fights with Blood and Bone, Apollo with Crop and Scroll. Together they cover each offering once,
 and Zeus covers all four. Both already have two rituals, an altar, a sigil, an invocation sound, built blessings and an
 Acolyte.

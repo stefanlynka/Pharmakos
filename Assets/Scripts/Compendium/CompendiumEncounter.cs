@@ -20,7 +20,6 @@ public static class CompendiumEncounter
     public class Info
     {
         public Sprite Portrait;
-        public readonly List<Entry<Ritual>> Rituals = new List<Entry<Ritual>>();
         public readonly List<Entry<Trinket>> StartingTrinkets = new List<Entry<Trinket>>();
         public readonly List<Entry<Trinket>> TwistGifts = new List<Entry<Trinket>>();
         public readonly List<Entry<Card>> Deck = new List<Entry<Card>>();
@@ -45,8 +44,6 @@ public static class CompendiumEncounter
         bool dynamic = deck == DeckName.Fates || deck == DeckName.Archiereus;
         if (!dynamic)
         {
-            Collect(details.MajorRituals, r => new[] { r }, info.Rituals, r => r.GetType());
-            Collect(details.MinorRituals, r => new[] { r }, info.Rituals, r => r.GetType());
             Collect(details.Trinkets, l => l, info.StartingTrinkets, t => t.GetType());
         }
         if (deck != DeckName.Fates)

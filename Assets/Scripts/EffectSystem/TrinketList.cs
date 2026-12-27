@@ -177,6 +177,8 @@ public class AthenasQuillTrinketEffectDef : TrinketPlayerEffect
 // Peltast Trumpet: When you use a ritual: summon a 1/1 peltast
 public class PeltastTrumpetTrinket : Trinket<PeltastTrumpetTrinketEffectDef>
 {
+    public override bool NeedsRituals => true;
+
     public PeltastTrumpetTrinket()
     {
         Name = "Peltast Trumpet";
@@ -234,6 +236,8 @@ public class PeltastTrumpetTrinketEffectDef : TrinketPlayerEffect
 // Golden Fleece Tuft: When you use a ritual: gain 1 gold
 public class GoldenFleeceTuftTrinket : Trinket<GoldenFleeceTuftTrinketEffectDef>
 {
+    public override bool NeedsRituals => true;
+
     public GoldenFleeceTuftTrinket()
     {
         Name = "Golden Fleece Tuft";
@@ -289,6 +293,8 @@ public class GoldenFleeceTuftTrinketEffectDef : TrinketPlayerEffect
 // Lyre of Apollo: When you use a ritual: draw 2 cards
 public class LyreOfApolloTrinket : Trinket<LyreOfApolloTrinketEffectDef>
 {
+    public override bool NeedsRituals => true;
+
     public LyreOfApolloTrinket()
     {
         Name = "Lyre of Apollo";
@@ -344,6 +350,8 @@ public class LyreOfApolloTrinketEffectDef : TrinketPlayerEffect
 // Vial of Ambrosia: When you use a ritual: gain 3 life
 public class VialOfAmbrosiaTrinket : Trinket<VialOfAmbrosiaTrinketEffectDef>
 {
+    public override bool NeedsRituals => true;
+
     public VialOfAmbrosiaTrinket()
     {
         Name = "Vial of Ambrosia";
@@ -1623,6 +1631,8 @@ public class TheLostReturnTrinketEffectDef : TrinketPlayerEffect
 // Odyssey: First time each turn you play a follower, play a spell, and use a ritual, summon Odysseus
 public class OdysseyTrinket : Trinket<OdysseyTrinketEffectDef>
 {
+    public override bool NeedsRituals => true;
+
     public OdysseyTrinket()
     {
         Name = "Odyssey";

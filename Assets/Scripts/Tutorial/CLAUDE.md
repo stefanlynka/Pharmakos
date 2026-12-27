@@ -5,6 +5,8 @@
   tutorial fights (`TutorialCombat1` / `2`); `TutorialPresenter` shows the prompts, `TutorialSpotlight` finds what to light.
 - The rules run ahead of the animations. A prompt about something the player must first see goes in the animation queue
   with a `TutorialCueAction`, not a direct `Raise`.
+- **The second fight shows a Twist of Fate:** the enemy plays one on its first turn (`TutorialCombatScript.TwistComesNow`, called
+  from `AIPlayer.StartTurn`), and two prompts follow on the player's next turn, lighting its new icon (`TutorialFocus.EnemyBuffs`).
 
 ## The guaranteed first Hecatomb (`TutorialHecatomb.cs`)
 

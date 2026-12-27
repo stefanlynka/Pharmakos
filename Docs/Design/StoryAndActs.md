@@ -59,7 +59,7 @@ approve, and because it needs the one painting that has to be right: her face.
 - **A run is 26 stops:** 11, 11, the Styx, two last stops, the Throne.
 - **Act 2 follows act 1's floor rules**, counted from its first floor (`OverworldMapNode.AssignEncountersOnFloor`).
 - **Act 2 has ten fights of its own** (five until 27 Dec), so a typical route meets about half of them. Each has two decks: one
-  for its first half (floors 12 to 16) and a stronger one after that (`Acts.IsLateActTwo`). If they ever run out it draws act 1
+  for its first half (floors 12 to 16) and a stronger one after that (pools 3 and 4, `Players/EnemyPools.cs`). If they ever run out it draws act 1
   fights this run hasn't met before anything repeats.
 - **The Styx now comes after act 2**, so the deck swapped there is used for the Throne alone, and tribute builds up over
   both acts.

@@ -41,7 +41,7 @@ public class CreateOfferingAction : GameAction
     {
         if (Owner != null)
         {
-            made = Owner.MultipliedOffering(Offering, Amount);
+            made = Owner.Collects(Offering) ? Owner.MultipliedOffering(Offering, Amount) : 0;
             Owner.ChangeOffering(Offering, made);
         }
 

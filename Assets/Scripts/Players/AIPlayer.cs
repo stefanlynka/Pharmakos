@@ -32,8 +32,9 @@ public class AIPlayer : Player
         // Increment turn counter
         TurnNumber++;
 
-        // Give TwistOfFate card every X turns (every 3 turns)
-        if (TurnNumber >= TwistOfFateFirstTurn && TurnNumber % TwistOfFateInterval == 0 && TwistOfFateBuffs.Count > 0)
+        // The one way an enemy grows during a fight: a Twist of Fate on its first twist turn, then every TwistOfFateInterval turns.
+        bool twistDue = TurnNumber >= TwistOfFateFirstTurn && (TurnNumber - TwistOfFateFirstTurn) % TwistOfFateInterval == 0;
+        if ((twistDue || TutorialCombatScript.TwistComesNow(this)) && TwistOfFateBuffs.Count > 0)
         {
             // Create a TwistOfFate card and add it to hand
             TwistOfFate twistOfFateCard = new TwistOfFate();

@@ -28,9 +28,9 @@ MonoBehaviour:
     - Type: 0
       When: 0
       Text: Combat is a duel. Each side has a <b>portrait</b> with its health, a
-        <b>Battle Row</b> for its followers, ritual <b>altars</b>, its <b>offerings</b>
-        and <b>Gold</b>, and a <b>deck</b>. Yours are along the bottom and left of
-        the board; the enemy's are along the top.
+        <b>Battle Row</b> for its followers, its <b>Gold</b> and a <b>deck</b>. Yours
+        are along the bottom and left of the board; the enemy's are along the top.
+        You also have ritual <b>altars</b> and the <b>offerings</b> to pay for them.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
@@ -110,8 +110,8 @@ MonoBehaviour:
       ImageHeight: 0
     - Type: 0
       When: 0
-      Text: 'The enemy follows the same rules: gold each turn, a hand of six, offerings
-        and altars. You can''t see its hand, but you can count the cards in it.'
+      Text: 'The enemy gets gold each turn and a hand of six too, but collects no offerings
+        and has no altars. You can''t see its hand, but you can count the cards in it.'
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
@@ -333,7 +333,7 @@ MonoBehaviour:
       ImageHeight: 0
     - Type: 0
       When: 0
-      Text: 'The <b>Play History</b> button lists what happened this turn and last:
+      Text: 'The <b>History</b> button lists what happened this turn and last:
         the cards played, attacks, rituals and every ability that triggered. Use
         it when you miss something in the middle of a turn.'
       Image: {fileID: 0}
@@ -348,14 +348,13 @@ MonoBehaviour:
       When: 0
       Text: 
       Image: {fileID: 21300000, guid: d68c586cf66099342bbe4c11fb95e088, type: 3}
-      Caption: The enemy's portrait, deck, offerings and Gold run along the top of
+      Caption: The enemy's portrait, deck and Gold run along the top of
         the board.
       ImageHeight: 380
     - Type: 0
       When: 0
-      Text: 'The enemy plays by your rules: gold each turn, a hand drawn back up
-        to six, offerings, and two altars of its own. Hover over its altars, trinkets
-        and followers to see what it can do. Each enemy you''ve fought has its own
+      Text: 'The enemy gets gold each turn and a hand drawn back up to six, like you.
+        It has no altars and collects no offerings. Hover over its trinkets and followers to see what it can do. Each enemy you''ve fought has its own
         page under <link=enemy-index>Enemies</link>.'
       Image: {fileID: 0}
       Caption: 
@@ -375,7 +374,7 @@ MonoBehaviour:
       ImageHeight: 0
     - Type: 0
       When: 0
-      Text: Some enemies are favoured by the gods. Every few turns they receive a
+      Text: Enemies are favoured by the gods. Every few turns they receive a
         <link=enemy-twist>Twist of Fate</link>, a free spell that grants them a new
         trinket for the rest of the fight. Long fights favour them, so press your
         advantage.

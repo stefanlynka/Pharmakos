@@ -216,10 +216,12 @@ public class Player : ITarget
         GoldPerTurn = playerDetails.GoldPerTurn;
 
 
-        MinorRitual = playerDetails.MinorRituals.TryGetValue(pool, out Ritual minorRitual) && minorRitual != null
+        // Enemies don't use rituals (nor collect the offerings for them). Theirs stay in the details for "become your last
+        // enemy" (ProgressionHandler.ApplyBecomeLastEnemy).
+        MinorRitual = IsHuman && playerDetails.MinorRituals.TryGetValue(pool, out Ritual minorRitual) && minorRitual != null
             ? minorRitual.MakeBaseCopy()
             : null;
-        MajorRitual = playerDetails.MajorRituals.TryGetValue(pool, out Ritual majorRitual) && majorRitual != null
+        MajorRitual = IsHuman && playerDetails.MajorRituals.TryGetValue(pool, out Ritual majorRitual) && majorRitual != null
             ? majorRitual.MakeBaseCopy()
             : null;
 
@@ -228,6 +230,7 @@ public class Player : ITarget
         {
             foreach (Trinket trinket in playerDetails.Trinkets[pool])
             {
+                if (!IsHuman && trinket.NeedsRituals) continue; // the Fates copy the player's
                 Trinkets.Add(trinket.MakeBaseCopy());
             }
         }
@@ -240,11 +243,7 @@ public class Player : ITarget
                 TwistOfFateBuffs.Add(trinket.MakeBaseCopy());
             }
         }
-        TwistOfFateFirstTurn = 1;
-        if (playerDetails.TwistOfFateIntervals.ContainsKey(pool))
-        {
-            TwistOfFateInterval = playerDetails.TwistOfFateIntervals[pool];
-        }
+        (TwistOfFateFirstTurn, TwistOfFateInterval) = ProgressionHandler.TwistTurns(playerDetails, pool);
 
         DeckBlueprint.Clear();
         List<Card> deck = playerDetails.DeckBlueprint[pool];
@@ -962,8 +961,13 @@ public class Player : ITarget
         //GameState.CurrentPlayer.ChangeOffering(OfferingType.Blood, Mathf.Abs(value));
     }
 
+    /// <summary>Enemies only have Gold: the four offerings are the player's alone.</summary>
+    public bool Collects(OfferingType offeringType) => IsHuman || offeringType == OfferingType.Gold;
+
     public void ChangeOffering(OfferingType offeringType, int amount)
     {
+        if (!Collects(offeringType)) return;
+
         Offerings[offeringType] += amount;
 
         OnOfferingsChange?.Invoke();

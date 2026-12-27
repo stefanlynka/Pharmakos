@@ -288,6 +288,9 @@ absolute difficulty.
 | Throne (boss) | Erinyes, Keres, Cerberus, Charon; Hades Major + Dionysus; Lost Return | | | 0 | 13.6 |
 | The Gate (boss) | Eyes in the Dark, Gnaw, Roar | | | 0 | 3.8 |
 
+> **Out of date since 27 Dec 2026:** enemies no longer have rituals, there are four pools instead of three, and Bacchanalia
+> gets its Ares trinket from pool 3 on. The table above and the notes here describe the game before that.
+
 - **The floor-4 enemy decides more than your deck does.** Against the same starter deck, floor 4 ranges from 80%
   (Seaside) to 0% (Bacchanalia, Troy). Pool 2 is where enemies get their rituals and trinkets, and they don't grow
   evenly.
@@ -311,6 +314,8 @@ How the shipping AI (`AIPlayer`) plays a turn, and what that means for content.
   altar, then attacks in row order. There is no "stop" option in the first three phases: **it plays every card it can
   and uses every altar it can afford**, even when holding would be better.
 - **Followers always go on the right end.** It never chooses a position.
+
+Since 27 Dec 2026 enemies have no altars, so the altar phases and the ritual notes below no longer apply.
 
 Consequences for design:
 

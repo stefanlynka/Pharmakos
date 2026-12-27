@@ -135,13 +135,11 @@ public static class DuelSim
     /// <summary>Player health as ProgressionHandler.GetPlayerHealth gives it, where fightIndex is the run's combat count.</summary>
     public static int PlayerHealthForFight(int fightIndex) => fightIndex >= 12 ? 40 : 15 + fightIndex / 3 * 5;
 
-    /// <summary>An enemy as it is met on a floor: its pool's deck, rituals, trinkets, row and Twist of Fate, and the floor's health and gold.</summary>
+    /// <summary>An enemy as it is met on a floor: its pool's deck, trinkets, row and Twist of Fate, and the floor's health and gold.</summary>
     public static Side Enemy(ProgressionHandler.DeckName deckName, int floor)
     {
         PlayerDetails details = Controller.Instance.ProgressionHandler.DetailsByDeckName[deckName];
         int pool = ProgressionHandler.GetDetailsPool(details, floor);
-        if (!details.DeckBlueprint.ContainsKey(pool))
-            pool = details.DeckBlueprint.Keys.Max();
 
         Side side = new Side
         {
@@ -149,25 +147,23 @@ public static class DuelSim
             Policy = Policy.Ai,
             Health = ProgressionHandler.TryGetFixedBossHealth(deckName, out int bossHealth)
                 ? bossHealth
-                : ProgressionHandler.GetEnemyHealthForFloor(floor),
-            GoldPerTurn = floor >= 10 ? 5 : 2 + Mathf.Min(pool, 2),
+                : Mathf.RoundToInt(ProgressionHandler.GetEnemyHealthForFloor(floor) * details.HealthScale),
+            GoldPerTurn = ProgressionHandler.EnemyGoldForFloor(details, floor),
             CardsPerTurn = details.CardsPerTurn,
         };
         foreach (Card card in details.DeckBlueprint[pool]) side.Deck.Add(card.MakeBaseCopy());
-        if (details.MinorRituals.TryGetValue(pool, out Ritual minor) && minor != null) side.Minor = minor.MakeBaseCopy();
-        if (details.MajorRituals.TryGetValue(pool, out Ritual major) && major != null) side.Major = major.MakeBaseCopy();
         if (details.Trinkets.TryGetValue(pool, out List<Trinket> trinkets))
             foreach (Trinket trinket in trinkets) side.Trinkets.Add(trinket.MakeBaseCopy());
         if (details.TwistOfFateBuffs.TryGetValue(pool, out List<Trinket> twists))
             foreach (Trinket trinket in twists) side.TwistBuffs.Add(trinket.MakeBaseCopy());
-        if (details.TwistOfFateIntervals.TryGetValue(pool, out int interval)) side.TwistInterval = interval;
+        (side.TwistFirstTurn, side.TwistInterval) = ProgressionHandler.TwistTurns(details, pool);
         if (details.StartingBattleRow.TryGetValue(pool, out List<Follower> row))
             foreach (Follower follower in row) side.StartingRow.Add((Follower)follower.MakeBaseCopy());
         return side;
     }
 
     /// <summary>
-    /// A Hubris god as it comes down (HubrisGods): its deck, entering row, rituals, rule, health and gold.
+    /// A Hubris god as it comes down (HubrisGods): its deck, entering row, rule, health and gold.
     /// crossingsBefore is how many gods came down earlier this run. withRule false leaves the rule off (to weigh it).
     /// </summary>
     public static Side God(string god, int crossingsBefore = 0, bool withRule = true)
@@ -186,8 +182,6 @@ public static class DuelSim
         side.OpeningHand.AddRange(HubrisGods.OpeningHand(god, crossingsBefore));
         side.Deck.AddRange(HubrisGods.DeckCards(god, crossingsBefore));
         side.StartingRow.AddRange(HubrisGods.EnteringFollowers(god, crossingsBefore));
-        side.Minor = HubrisGods.MinorRitual(god, crossingsBefore);
-        side.Major = HubrisGods.MajorRitual(god, crossingsBefore);
         if (withRule)
             side.Rule = player => HubrisGods.GodRule(player, god, crossingsBefore);
         return side;

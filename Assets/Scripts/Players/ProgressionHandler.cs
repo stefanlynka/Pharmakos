@@ -17,9 +17,6 @@ public partial class ProgressionHandler
     private const string FORCED_STARTER_BUNDLE_RITUAL = ""; // HestiaMinor // e.g. nameof(HadesMinor); "" to disable
     private const string FORCED_FIRST_EVENT = ""; // EventDefinition asset name, e.g. "Pandora"; "" to disable
     public const int BossPoolNumber = 4;
-    public const int HighestEnemyPoolNumber = 3;
-    /// <summary>An underworld enemy's stronger deck, in the second half of act 2 (Acts.IsLateActTwo). Pool 3 is its first.</summary>
-    public const int LateActTwoPoolNumber = 5;
 
     static readonly HashSet<Type> ShopExcludedCardTypes = new HashSet<Type>
     {
@@ -104,14 +101,6 @@ public partial class ProgressionHandler
         CurrentEnemy != DeckName.None && DetailsByDeckName.TryGetValue(CurrentEnemy, out PlayerDetails currentDetails)
             ? GetDetailsPool(currentDetails)
             : GetFightPool(CurrentFightNumber > 0 ? CurrentFightNumber : CurrentLevel);
-
-    public static int GetFightPool(int fightNumber) =>
-        Mathf.Max(1, Mathf.CeilToInt(fightNumber / 3f));
-
-    public static int GetDetailsPool(PlayerDetails details, int fightNumber) =>
-        details.IsBoss ? BossPoolNumber
-        : details.Act == 2 && Acts.IsLateActTwo(fightNumber) && details.DeckBlueprint.ContainsKey(LateActTwoPoolNumber) ? LateActTwoPoolNumber
-        : Mathf.Min(GetFightPool(fightNumber), HighestEnemyPoolNumber);
 
     public int GetDetailsPool(PlayerDetails details)
     {
@@ -368,31 +357,21 @@ public partial class ProgressionHandler
             {
                 [1] = null,
                 [2] = new ZeusMajor(),
-                [3] = new ZeusMajor(),
             },
             MajorRituals = new Dictionary<int, Ritual>
             {
                 [1] = null,
                 [2] = null,
-                [3] = null,
             },
             Trinkets = new Dictionary<int, List<Trinket>>
             {
                 [1] = new List<Trinket>() {  },
                 [2] = new List<Trinket>() { new CyclopsEyeTrinket() },
-                [3] = new List<Trinket>() { new CyclopsEyeTrinket() }
             },
             TwistOfFateBuffs = new Dictionary<int, List<Trinket>>()
             {
                 [1] = new List<Trinket>() { new CyclopsEyeTrinket() },
                 [2] = new List<Trinket>() { new CyclopsEyeTrinket() },
-                [3] = new List<Trinket>() { new CyclopsEyeTrinket() },
-            },
-            TwistOfFateIntervals = new Dictionary<int, int>()
-            {
-                [1] = 10,
-                [2] = 3,
-                [3] = 2
             },
             DeckBlueprint = new Dictionary<int, List<Card>>
             {
@@ -445,31 +424,6 @@ public partial class ProgressionHandler
                     new ThrowStone(),
                     new ThrowStone(),
                 },
-                [3] = new List<Card>
-                {
-                    new Sheep(),
-                    new Sheep(),
-                    new Sheep(),
-                    new Endymion(),
-                    new Endymion(),
-                    new Cyclops(),
-                    new Cyclops(),
-                    new Cyclops(),
-                    new Cyclops(),
-                    new Cyclops(),
-                    new Cyclops(),
-                    new Cyclops(),
-                    new Cyclops(),
-                    new Cyclops(),
-                    new Cyclops(),
-                    new Cyclops(),
-                    new Cyclops(),
-                    new Cyclops(),
-                    new PriceOfReprisal(),
-                    new PriceOfReprisal(),
-                    new ThrowStone(),
-                    new ThrowStone(),
-                }
             },
             StartingBattleRow = new Dictionary<int, List<Follower>>
             {
@@ -481,15 +435,8 @@ public partial class ProgressionHandler
                 {
                     new Sheep(),
                     new Cyclops(),
-                    new Sheep(),
+                    new Cyclops(),
                 },
-                [3] = new List<Follower>
-                {
-                    new Sheep(),
-                    new Cyclops(),
-                    new Cyclops(),
-                    new Sheep(),
-                }
             },
             Rewards = new List<Card>
             {
@@ -510,31 +457,21 @@ public partial class ProgressionHandler
             {
                 [1] = null,
                 [2] = new DionysusMinor(),
-                [3] = new DionysusMinor(),
             },
             MajorRituals = new Dictionary<int, Ritual>
             {
                 [1] = null,
                 [2] = null,
-                [3] = null,
             },
             Trinkets = new Dictionary<int, List<Trinket>>
             {
                 [1] = new List<Trinket>() {  },
-                [2] = new List<Trinket>() { new AresMinorTrinket() },
-                [3] = new List<Trinket>() { new AresMinorTrinket() }
+                [2] = new List<Trinket>() {  }, // Ares' Sprint waits for pool 3: with it, this was the run's biggest spike
             },
             TwistOfFateBuffs = new Dictionary<int, List<Trinket>>()
             {
                 [1] = new List<Trinket>() { new PansFluteTrinket() },
                 [2] = new List<Trinket>() { new PansFluteTrinket() },
-                [3] = new List<Trinket>() { new PansFluteTrinket() },
-            },
-            TwistOfFateIntervals = new Dictionary<int, int>()
-            {
-                [1] = 10,
-                [2] = 3,
-                [3] = 2
             },
             DeckBlueprint = new Dictionary<int, List<Card>>
             {
@@ -589,34 +526,6 @@ public partial class ProgressionHandler
                     //new PriceOfRenewal(),
                     //new PriceOfRenewal(),
                 },
-                [3] = new List<Card>
-                {
-                    //new Pan(),
-                    //new Boar(),
-                    //new Boar(),
-                    new Boar(),
-                    new Satyr(),
-                    new Satyr(),
-                    new Satyr(),
-                    new Satyr(),
-                    new Satyr(),
-                    new Maenad(),
-                    new Maenad(),
-                    new Maenad(),
-                    new Maenad(),
-                    new Maenad(),
-                    new Pan(),
-                    new Pan(),
-                    new Panic(),
-                    new Panic(),
-                    new Panic(),
-                    new Reverie(),
-                    new Restoration(),
-                    new Restoration(),
-                    new Restoration(),
-                    //new PriceOfRenewal(),
-                    //new PriceOfRenewal(),
-                }
             },
             StartingBattleRow = new Dictionary<int, List<Follower>>
             {
@@ -631,10 +540,6 @@ public partial class ProgressionHandler
                     new Maenad(),
                     new Satyr(),
                 },
-                [3] = new List<Follower>
-                {
-                    new Pan(),
-                }
             },
             Rewards = new List<Card>
             {
@@ -662,31 +567,21 @@ public partial class ProgressionHandler
             {
                 [1] = null,
                 [2] = new HephaestusMajor(),
-                [3] = new HephaestusMajor(),
             },
             MajorRituals = new Dictionary<int, Ritual>
             {
                 [1] = null,
                 [2] = null,
-                [3] = null,
             },
             Trinkets = new Dictionary<int, List<Trinket>>
             {
                 [1] = new List<Trinket>() { },
                 [2] = new List<Trinket>() { new TwistingCorridorsTrinket() },
-                [3] = new List<Trinket>() { new TwistingCorridorsTrinket() }
             },
             TwistOfFateBuffs = new Dictionary<int, List<Trinket>>()
             {
                 [1] = new List<Trinket>() { new EverDeeperTrinket() },
                 [2] = new List<Trinket>() { new EverDeeperTrinket() },
-                [3] = new List<Trinket>() { new EverDeeperTrinket() },
-            },
-            TwistOfFateIntervals = new Dictionary<int, int>()
-            {
-                [1] = 10,
-                [2] = 3,
-                [3] = 2
             },
             DeckBlueprint = new Dictionary<int, List<Card>>
             {
@@ -734,29 +629,6 @@ public partial class ProgressionHandler
                     new Contraption(),
                     new Contraption(),
                 },
-                [3] = new List<Card>
-                {
-                    new Minotaur(),
-                    new Minotaur(),
-                    new Minotaur(),
-                    new Corridor(),
-                    new Corridor(),
-                    new Corridor(),
-                    new Corridor(),
-                    new Corridor(),
-                    new Corridor(),
-                    new Rat(),
-                    new Rat(),
-                    new Rat(),
-                    new Rat(),
-                    new Rat(),
-                    new Icarus(),
-                    new Contraption(),
-                    new Contraption(),
-                    new Contraption(),
-                    new Contraption(),
-                    new Contraption(),
-                }
             },
             StartingBattleRow = new Dictionary<int, List<Follower>>
             {
@@ -768,14 +640,9 @@ public partial class ProgressionHandler
                 },
                 [2] = new List<Follower>
                 {
+                    new Corridor(),
                     new Minotaur(),
                 },
-                [3] = new List<Follower>
-                {
-                    new Corridor(),
-                    new Minotaur(),
-                    new Corridor(),
-                }
             },
             Rewards = new List<Card>
             {
@@ -800,31 +667,21 @@ public partial class ProgressionHandler
             {
                 [1] = null,
                 [2] = new AresMajor(),
-                [3] = new AresMajor(),
             },
             MajorRituals = new Dictionary<int, Ritual>
             {
                 [1] = null,
                 [2] = null,
-                [3] = null,
             },
             Trinkets = new Dictionary<int, List<Trinket>>
             {
                 [1] = new List<Trinket>() { },
                 [2] = new List<Trinket>() { new TheEndlessWallTrinket() },
-                [3] = new List<Trinket>() { new TheEndlessWallTrinket() }
             },
             TwistOfFateBuffs = new Dictionary<int, List<Trinket>>()
             {
                 [1] = new List<Trinket>() { new AresMajorTrinket() },
                 [2] = new List<Trinket>() { new AresMajorTrinket() },
-                [3] = new List<Trinket>() { new AresMajorTrinket() },
-            },
-            TwistOfFateIntervals = new Dictionary<int, int>()
-            {
-                [1] = 10,
-                [2] = 3,
-                [3] = 2
             },
             // This one has to be conditional
             DeckBlueprint = new Dictionary<int, List<Card>>
@@ -870,29 +727,6 @@ public partial class ProgressionHandler
                     new Sarpedon(),
                     new Cassandra(),
                 },
-                [3] = new List<Card>
-                {
-                    new WallOfTroy(),
-                    new WallOfTroy(),
-                    new WallOfTroy(),
-                    new WallOfTroy(),
-                    new Toxotes(),
-                    new Toxotes(),
-                    new Toxotes(),
-                    new Toxotes(),
-                    new Toxotes(),
-                    new Hoplite(),
-                    new Hoplite(),
-                    new Ekdromos(),
-                    new Ekdromos(),
-                    new Hippeis(),
-                    new Hippeis(),
-                    new Chariot(),
-                    new Hector(),
-                    new Paris(),
-                    new Sarpedon(),
-                    new Cassandra(),
-                }
             },
             StartingBattleRow = new Dictionary<int, List<Follower>>
             {
@@ -908,12 +742,6 @@ public partial class ProgressionHandler
                     new Toxotes(),
                     new WallOfTroy(),
                 },
-                [3] = new List<Follower>
-                {
-                    new WallOfTroy(),
-                    new Achilles(),
-                    new WallOfTroy(),
-                }
             },
             Rewards = new List<Card>
             {
@@ -948,31 +776,21 @@ public partial class ProgressionHandler
             {
                 [1] = null,
                 [2] = new AthenaMajor(), // TODO: Add ArtemisMajor. Whenever you cast a spell, summon a prey for target player
-                [3] = new AthenaMajor(),
             },
             MajorRituals = new Dictionary<int, Ritual>
             {
                 [1] = null,
                 [2] = null,
-                [3] = null,
             },
             Trinkets = new Dictionary<int, List<Trinket>>
             {
                 [1] = new List<Trinket>() { },
                 [2] = new List<Trinket>() { new TheGreatHuntTrinket() },
-                [3] = new List<Trinket>() { new TheGreatHuntTrinket() }
             },
             TwistOfFateBuffs = new Dictionary<int, List<Trinket>>()
             {
                 [1] = new List<Trinket>() { new GrowingBountiesTrinket() },
                 [2] = new List<Trinket>() { new GrowingBountiesTrinket() },
-                [3] = new List<Trinket>() { new GrowingBountiesTrinket() },
-            },
-            TwistOfFateIntervals = new Dictionary<int, int>()
-            {
-                [1] = 10,
-                [2] = 3,
-                [3] = 2
             },
             DeckBlueprint = new Dictionary<int, List<Card>>
             {
@@ -1014,28 +832,6 @@ public partial class ProgressionHandler
                     new PriceOfWealth(),
                     new PriceOfWealth(),
                 },
-                [3] = new List<Card>
-                {
-                    new Boar(),
-                    new Boar(),
-                    new Boar(),
-                    new Chariot(),
-                    new Chariot(),
-                    new Atalanta(),
-                    new Atalanta(),
-                    new Atalanta(),
-                    new Atalanta(),
-                    new Endymion(),
-                    new Hippolyta(),
-                    new Melpomene(),
-                    new Lightning(),
-                    new Lightning(),
-                    new ReleasePrey(),
-                    new ReleasePrey(),
-                    new ReleasePrey(),
-                    new PriceOfWealth(),
-                    new PriceOfWealth(),
-                }
             },
             StartingBattleRow = new Dictionary<int, List<Follower>>
             {
@@ -1049,14 +845,9 @@ public partial class ProgressionHandler
                 {
                     new Prey1(),
                     new Atalanta(),
+                    new Boar(),
                     new Prey2(),
                 },
-                [3] = new List<Follower>
-                {
-                    new Prey1(),
-                    new GoldenHind(),
-                    new Prey2(),
-                }
             },
             Rewards = new List<Card>
             {
@@ -1082,31 +873,21 @@ public partial class ProgressionHandler
             {
                 [1] = null,
                 [2] = new PoseidonMinor(), // TODO: Add Poseidon Major (?) Summon Cetus/Nereid every time X?
-                [3] = new PoseidonMinor(),
             },
             MajorRituals = new Dictionary<int, Ritual>
             {
                 [1] = null,
                 [2] = null,
-                [3] = null,
             },
             Trinkets = new Dictionary<int, List<Trinket>>
             {
                 [1] = new List<Trinket>() { },
                 [2] = new List<Trinket>() { new CallOfTheSeaTrinket() },
-                [3] = new List<Trinket>() { new CallOfTheSeaTrinket() }
             },
             TwistOfFateBuffs = new Dictionary<int, List<Trinket>>()
             {
                 [1] = new List<Trinket>() { new CallOfTheSeaTrinket() },
                 [2] = new List<Trinket>() { new CallOfTheSeaTrinket() },
-                [3] = new List<Trinket>() { new CallOfTheSeaTrinket() },
-            },
-            TwistOfFateIntervals = new Dictionary<int, int>()
-            {
-                [1] = 10,
-                [2] = 3,
-                [3] = 2
             },
             DeckBlueprint = new Dictionary<int, List<Card>>
             {
@@ -1151,31 +932,6 @@ public partial class ProgressionHandler
                     //new Drown(),
                     new Drown(),
                 },
-                [3] = new List<Card>
-                {
-                    new Siren(),
-                    new Siren(),
-                    new Siren(),
-                    new Siren(),
-                    new Siren(),
-                    new Nereid(),
-                    new Nereid(),
-                    new Nereid(),
-                    new Nereid(),
-                    new Nereid(),
-                    new Nereid(),
-                    new Nereid(),
-                    new Scylla(),
-                    new Charybdis(),
-                    new Hydra(),
-                    new Panic(),
-                    new Panic(),
-                    //new Panic(),
-                    new PriceOfKnowledge(),
-                    new PriceOfKnowledge(),
-                    //new Drown(),
-                    new Drown(),
-                }
             },
             StartingBattleRow = new Dictionary<int, List<Follower>>
             {
@@ -1187,13 +943,9 @@ public partial class ProgressionHandler
                 [2] = new List<Follower>
                 {
                     new Nereid(),
+                    new Siren(),
                     new Nereid(),
                 },
-                [3] = new List<Follower>
-                {
-                    new Siren(),
-                    new Hydra(),
-                }
             },
             Rewards = new List<Card>
             {
@@ -1219,31 +971,21 @@ public partial class ProgressionHandler
             {
                 [1] = null,
                 [2] = new OldOnesMinor(),
-                [3] = new OldOnesMinor(),
             },
             MajorRituals = new Dictionary<int, Ritual>
             {
                 [1] = null,
                 [2] = null,
-                [3] = null,
             },
             Trinkets = new Dictionary<int, List<Trinket>>
             {
                 [1] = new List<Trinket>() {  },
                 [2] = new List<Trinket>() {  },
-                [3] = new List<Trinket>() {  }
             },
             TwistOfFateBuffs = new Dictionary<int, List<Trinket>>()
             {
-                [1] = new List<Trinket>() { new AresWhetstoneTrinket(), new DemetersSickleTrinket(), new FuneralAmphoraTrinket(), new AthenasQuillTrinket() },
-                [2] = new List<Trinket>() { new AresWhetstoneTrinket(), new DemetersSickleTrinket(), new FuneralAmphoraTrinket(), new AthenasQuillTrinket() },
-                [3] = new List<Trinket>() { new AresWhetstoneTrinket(), new DemetersSickleTrinket(), new FuneralAmphoraTrinket(), new AthenasQuillTrinket() },
-            },
-            TwistOfFateIntervals = new Dictionary<int, int>()
-            {
-                [1] = 10,
-                [2] = 2,
-                [3] = 1
+                [1] = new List<Trinket>() { new EchidnasBroodTrinket() },
+                [2] = new List<Trinket>() { new EchidnasBroodTrinket() },
             },
             DeckBlueprint = new Dictionary<int, List<Card>>
             {
@@ -1287,29 +1029,6 @@ public partial class ProgressionHandler
                     new PriceOfRenewal(),
                     new PriceOfRenewal(),
                 },
-                [3] = new List<Card>
-                {
-                    new Rat(),
-                    new Rat(),
-                    new Pytho(),
-                    new Pytho(),
-                    new Lamia(),
-                    new Lamia(),
-                    new Chimera(),
-                    new Chimera(),
-                    new Sphinx(),
-                    new Sphinx(),
-                    new Empusa(),
-                    new Empusa(),
-                    new Gorgon(),
-                    new Gorgon(),
-                    new Lightning(),
-                    new Lightning(),
-                    new Panic(),
-                    new Panic(),
-                    new PriceOfRenewal(),
-                    new PriceOfRenewal(),
-                }
             },
             StartingBattleRow = new Dictionary<int, List<Follower>>
             {
@@ -1320,14 +1039,9 @@ public partial class ProgressionHandler
                 },
                 [2] = new List<Follower>
                 {
+                    new Lamia(),
                     new Chimera(),
                 },
-                [3] = new List<Follower>
-                {
-                    new Lamia(),
-                    new Gorgon(),
-                    new Lamia(),
-                }
             },
             Rewards = new List<Card>
             {
@@ -1357,31 +1071,21 @@ public partial class ProgressionHandler
             {
                 [1] = null,
                 [2] = new HeraMajor(),
-                [3] = new HeraMajor(),
             },
             MajorRituals = new Dictionary<int, Ritual>
             {
                 [1] = null,
                 [2] = null,
-                [3] = null,
             },
             Trinkets = new Dictionary<int, List<Trinket>>
             {
                 [1] = new List<Trinket>() { },
                 [2] = new List<Trinket>() { new PandorasBoxTrinket() },
-                [3] = new List<Trinket>() { new PandorasBoxTrinket() }
             },
             TwistOfFateBuffs = new Dictionary<int, List<Trinket>>()
             {
                 [1] = new List<Trinket>() { new PandorasBoxTrinket() },
                 [2] = new List<Trinket>() { new PandorasBoxTrinket() },
-                [3] = new List<Trinket>() { new PandorasBoxTrinket() }
-            },
-            TwistOfFateIntervals = new Dictionary<int, int>()
-            {
-                [1] = 10,
-                [2] = 2,
-                [3] = 1
             },
             DeckBlueprint = new Dictionary<int, List<Card>>
             {
@@ -1427,24 +1131,6 @@ public partial class ProgressionHandler
                     new Amazon(),
                     new Amazon(),
                 },
-                [3] = new List<Card>
-                {
-                    new NemeanLion(),
-                    new Hydra(),
-                    new GoldenHind(),
-                    new CreateFilth(),
-                    new CreateFilth(),
-                    new CreateFilth(),
-                    new StymphalianBird(),
-                    new StymphalianBird(),
-                    new StymphalianBird(),
-                    new MareOfDiomedes(),
-                    new MareOfDiomedes(),
-                    new MareOfDiomedes(),
-                    new Hippolyta(),
-                    new Amazon(),
-                    new Amazon(),
-                }
             },
             StartingBattleRow = new Dictionary<int, List<Follower>>
             {
@@ -1457,12 +1143,6 @@ public partial class ProgressionHandler
                 {
                     new NemeanLion(),
                 },
-                [3] = new List<Follower>
-                {
-                    new Amazon(),
-                    new Hippolyta(),
-                    new Amazon(),
-                }
             },
             Rewards = new List<Card>
             {
@@ -1487,31 +1167,21 @@ public partial class ProgressionHandler
             {
                 [1] = null,
                 [2] = new ApolloMajor(),
-                [3] = new ApolloMajor(),
             },
             MajorRituals = new Dictionary<int, Ritual>
             {
                 [1] = null,
                 [2] = null,
-                [3] = null,
             },
             Trinkets = new Dictionary<int, List<Trinket>>
             {
                 [1] = new List<Trinket>() { },
-                [2] = new List<Trinket>() { new LyreOfApolloTrinket() },
-                [3] = new List<Trinket>() { new LyreOfApolloTrinket() }
+                [2] = new List<Trinket>() { new WingsOfIcarusTrinket() },
             },
             TwistOfFateBuffs = new Dictionary<int, List<Trinket>>()
             {
-                [1] = new List<Trinket>() { new VialOfAmbrosiaTrinket(), new PeltastTrumpetTrinket(), new GoldenFleeceTuftTrinket() },
-                [2] = new List<Trinket>() { new VialOfAmbrosiaTrinket(), new PeltastTrumpetTrinket(), new GoldenFleeceTuftTrinket() },
-                [3] = new List<Trinket>() { new VialOfAmbrosiaTrinket(), new PeltastTrumpetTrinket(), new GoldenFleeceTuftTrinket() },
-            },
-            TwistOfFateIntervals = new Dictionary<int, int>()
-            {
-                [1] = 10,
-                [2] = 3,
-                [3] = 2
+                [1] = new List<Trinket>() { new ApolloMajorTrinket() },
+                [2] = new List<Trinket>() { new ApolloMajorTrinket() },
             },
             DeckBlueprint = new Dictionary<int, List<Card>>
             {
@@ -1558,29 +1228,6 @@ public partial class ProgressionHandler
                     new Reflection(),
                     new Reflection(),
                 },
-                [3] = new List<Card>
-                {
-                    new Helios(),
-                    new Helios(),
-                    new OracleOfDelphi(),
-                    new OracleOfDelphi(),
-                    new Ekdromos(),
-                    new Ekdromos(),
-                    new Ekdromos(),
-                    new Sheep(),
-                    new Sheep(),
-                    new Sheep(),
-                    new Sheep(),
-                    new Endymion(),
-                    new Endymion(),
-                    new PriceOfProfit(),
-                    new PriceOfProfit(),
-                    new Talaria(),
-                    new Smite(),
-                    new Smite(),
-                    new Reflection(),
-                    new Reflection(),
-                }
             },
             StartingBattleRow = new Dictionary<int, List<Follower>>
             {
@@ -1596,14 +1243,6 @@ public partial class ProgressionHandler
                     new OracleOfDelphi(),
                     new Sheep(),
                 },
-                [3] = new List<Follower>
-                {
-                    new Sheep(),
-                    new Sheep(),
-                    new OracleOfDelphi(),
-                    new Sheep(),
-                    new Sheep(),
-                }
             },
             Rewards = new List<Card>
             {
@@ -1643,7 +1282,7 @@ public partial class ProgressionHandler
             },
             TwistOfFateBuffs = new Dictionary<int, List<Trinket>>()
             {
-                [4] = new List<Trinket>() { new TunicOfNessusTrinket(), new MedeasPotionTrinket()},
+                [4] = new List<Trinket>() { new HadesMajorTrinket(), new RodOfAsclepiusTrinket() },
             },
             TwistOfFateIntervals = new Dictionary<int, int>()
             {
@@ -1670,7 +1309,7 @@ public partial class ProgressionHandler
                     new Vengeance(),
                     new Vengeance(),
                     //new RiverStyx(),
-                    new LastingGift(),
+                    new Vengeance(),
                     new PriceOfProfit(),
                     new PriceOfProfit(),
                     new PriceOfProfit(),
@@ -1774,6 +1413,7 @@ public partial class ProgressionHandler
 
         AddTutorialDecks();
         AddArchiereusDeck();
+        AddActTwoPools();
         AddActEncounters();
         AddActBosses();
 
@@ -1856,7 +1496,7 @@ public partial class ProgressionHandler
             MinorRituals = new Dictionary<int, Ritual> { [1] = null },
             MajorRituals = new Dictionary<int, Ritual> { [1] = null },
             Trinkets = new Dictionary<int, List<Trinket>> { [1] = new List<Trinket>() },
-            TwistOfFateBuffs = new Dictionary<int, List<Trinket>> { [1] = new List<Trinket>() },
+            TwistOfFateBuffs = new Dictionary<int, List<Trinket>> { [1] = new List<Trinket> { new FavourOfTheGodsTrinket() } }, // on its first turn: TutorialCombatScript.TwistComesNow
             TwistOfFateIntervals = new Dictionary<int, int> { [1] = 10 },
             DeckBlueprint = new Dictionary<int, List<Card>>
             {
@@ -1883,19 +1523,7 @@ public partial class ProgressionHandler
 
     void AddArchiereusDeck()
     {
-        var emptyTrinkets = new Dictionary<int, List<Trinket>>
-        {
-            [1] = new List<Trinket>(),
-            [2] = new List<Trinket>(),
-            [3] = new List<Trinket>(),
-        };
-        var emptyTwists = new Dictionary<int, List<Trinket>>
-        {
-            [1] = new List<Trinket>(),
-            [2] = new List<Trinket>(),
-            [3] = new List<Trinket>(),
-        };
-
+        // One deck, whichever floor his event is on (GetDetailsPool falls back to it).
         DetailsByDeckName[DeckName.Archiereus] = new PlayerDetails
         {
             IsFightableEnemy = false,
@@ -1907,26 +1535,11 @@ public partial class ProgressionHandler
             FightDisplayName = "Archiereus",
             MinorRituals = new Dictionary<int, Ritual>(),
             MajorRituals = new Dictionary<int, Ritual>(),
-            Trinkets = emptyTrinkets,
-            TwistOfFateBuffs = emptyTwists,
-            TwistOfFateIntervals = new Dictionary<int, int>
-            {
-                [1] = 10,
-                [2] = 10,
-                [3] = 10,
-            },
-            DeckBlueprint = new Dictionary<int, List<Card>>
-            {
-                [1] = BuildArchiereusDeck(),
-                [2] = BuildArchiereusDeck(),
-                [3] = BuildArchiereusDeck(),
-            },
-            StartingBattleRow = new Dictionary<int, List<Follower>>
-            {
-                [1] = new List<Follower> { new Sheep() },
-                [2] = new List<Follower> { new Sheep() },
-                [3] = new List<Follower> { new Sheep() },
-            },
+            Trinkets = new Dictionary<int, List<Trinket>> { [1] = new List<Trinket>() },
+            TwistOfFateBuffs = new Dictionary<int, List<Trinket>> { [1] = new List<Trinket> { new PandorasBoxTrinket() } },
+            TwistOfFateIntervals = new Dictionary<int, int> { [1] = 3 },
+            DeckBlueprint = new Dictionary<int, List<Card>> { [1] = BuildArchiereusDeck() },
+            StartingBattleRow = new Dictionary<int, List<Follower>> { [1] = new List<Follower> { new Sheep() } },
             Rewards = new List<Card>(),
         };
     }
@@ -2226,12 +1839,12 @@ public partial class ProgressionHandler
             : "";
 
     /// <summary>The last fought enemy's ritual: the recorded one if available, else the details' one for that pool.</summary>
-    Ritual GetLastFoughtRitual(Dictionary<int, Ritual> detailsRituals, string recordedName)
+    Ritual GetLastFoughtRitual(Dictionary<int, Ritual> detailsRituals, int pool, string recordedName)
     {
         if (LastFoughtRitualsRecorded)
             return RunContent.CreateRitual(recordedName);
 
-        return detailsRituals.TryGetValue(LastFoughtEnemyPoolNum, out Ritual ritual) && ritual != null
+        return detailsRituals.TryGetValue(pool, out Ritual ritual) && ritual != null
             ? ritual.MakeBaseCopy()
             : null;
     }
@@ -2256,7 +1869,7 @@ public partial class ProgressionHandler
             return false;
         }
 
-        int pool = LastFoughtEnemyPoolNum;
+        int pool = NearestPool(enemyDetails, LastFoughtEnemyPoolNum); // saves from before the four pools may name a fifth
         PlayerDetails playerDetails = Controller.Instance.HumanPlayerDetails;
 
         if (!enemyDetails.DeckBlueprint.TryGetValue(pool, out List<Card> enemyDeck) || enemyDeck == null)
@@ -2272,8 +1885,8 @@ public partial class ProgressionHandler
             newDeck.Add(card.MakeBaseCopy());
         playerDetails.DeckBlueprint[0] = newDeck;
 
-        playerDetails.MinorRituals[0] = GetLastFoughtRitual(enemyDetails.MinorRituals, LastFoughtMinorRitualName);
-        playerDetails.MajorRituals[0] = GetLastFoughtRitual(enemyDetails.MajorRituals, LastFoughtMajorRitualName);
+        playerDetails.MinorRituals[0] = GetLastFoughtRitual(enemyDetails.MinorRituals, pool, LastFoughtMinorRitualName);
+        playerDetails.MajorRituals[0] = GetLastFoughtRitual(enemyDetails.MajorRituals, pool, LastFoughtMajorRitualName);
 
         if (!playerDetails.Trinkets.ContainsKey(0))
             playerDetails.Trinkets[0] = new List<Trinket>();
@@ -2570,13 +2183,12 @@ public partial class ProgressionHandler
             if (newDetails.IsEnemy)
             {
                 int fightNumber = CurrentFightNumber > 0 ? CurrentFightNumber : CurrentLevel;
-                int fightPool = GetDetailsPool(newDetails, fightNumber);
                 if (TryGetFixedBossHealth(deckName, out int bossHealth))
                     newDetails.BaseHealth = bossHealth;
                 else
                     newDetails.BaseHealth = ENEMY_HEALTH_OVERRIDE > 0 ? ENEMY_HEALTH_OVERRIDE : Mathf.RoundToInt(GetEnemyHealthForFloor(fightNumber) * newDetails.HealthScale);
                 if (deckName != DeckName.TutorialCombat1 && deckName != DeckName.TutorialCombat2)
-                    newDetails.GoldPerTurn = fightNumber >= 10 ? 5 : 2 + Mathf.Min(fightPool, 2);
+                    newDetails.GoldPerTurn = EnemyGoldForFloor(newDetails, fightNumber);
             }
             else newDetails.BaseHealth = GetPlayerHealth();
         }
@@ -2672,7 +2284,8 @@ public partial class ProgressionHandler
         fatesDetails.TwistOfFateIntervals[pool] = 1;
         fatesDetails.TwistOfFateBuffs[pool] = new List<Trinket>();
         foreach (Trinket trinket in CreateFullTrinketPool())
-            fatesDetails.TwistOfFateBuffs[pool].Add(trinket.MakeBaseCopy());
+            if (!trinket.NeedsRituals && !(trinket is PandorasHopeTrinket)) // enemies have no rituals or heartstrings
+                fatesDetails.TwistOfFateBuffs[pool].Add(trinket.MakeBaseCopy());
 
         fatesDetails.StartingBattleRow[pool] = BuildRandomStartingBattleRow(
             GetFollowersFromDeck(deckCopy),

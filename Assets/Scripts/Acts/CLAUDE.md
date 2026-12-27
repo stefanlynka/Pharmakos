@@ -34,7 +34,14 @@ a run starts or continues, main thread only.
   bosses included, and the old trinkets stay. The game reloads the scene for every run (`Controller.RestartGame`): any button
   that leaves a run must call that, not `GoToStartScreen` (the Success screen's did until 26 Dec 2026). Building a map twice also keeps the first one's node
   types, so a test over many maps must put every node back to its authored type first.
-- **Act 2 enemies have two pools:** 3, and `LateActTwoPoolNumber` (5) from floor 17 (`Acts.IsLateActTwo`). 4 is the bosses'.
+- **Four difficulty pools, by floor** (`Players/EnemyPools.cs`: `GetFightPool`): 1 = floors 1 to 5, 2 = 6 to 11, 3 = 12 to 16,
+  4 = 17 on. Each pool has more Gold (3, 4, 5, 6), a better deck and row, and earlier Twists of Fate (turns 3 6 9, 2 4 6,
+  1 3 5, every turn). Act 2 enemies only have pools 3 and 4 (`NearestPool` picks when a floor asks for one they lack).
+  Bosses keep their own twist interval.
+- **Enemies have no rituals and collect only Gold**, gods included: `Player.LoadDetails` skips both for anyone but the human,
+  and `Player.Collects` drops the offerings. Twist of Fate is the only thing that makes them stronger as a fight goes on, so
+  a new enemy's identity goes in its twist (`Acts/EnemyTwists.cs` has the ones made for enemies). The ritual data stays in
+  the details for "become your last enemy". A trinket that only works with rituals needs `NeedsRituals => true`.
 - **Encounter types and deck names are saved** (ints and strings): append, never rename or reorder.
 - **Testing:** the test chamber's **Enemy** row loads any enemy or boss. Rule tests:
   `Editor/HubrisContentTests.Acts.cs` (`HubrisContentTests.Run()` in play mode, after starting the test chamber).

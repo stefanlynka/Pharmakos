@@ -193,6 +193,10 @@ public static class TutorialCombatScript
         return false;
     }
 
+    /// <summary>The second fight's enemy plays a Twist of Fate on its first turn, so the prompt at the start of the player's next one has something to show.</summary>
+    public static bool TwistComesNow(AIPlayer ai) =>
+        ActiveEncounter == EncounterType.TutorialCombat2 && ai.TurnNumber == 1 && !HubrisRules.GodFight;
+
     static void QueueOpeningHand(Player player)
     {
         QueueDraws(player, "Peltast", "Sheep", "Hoplite", "Chariot", "Blessing", "Smite");

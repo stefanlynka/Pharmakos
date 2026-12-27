@@ -122,6 +122,12 @@ public static class TutorialSpotlight
             case TutorialFocus.EnemyPlayer:
                 Add(targets, enemy != null ? enemy.ViewPlayerPortrait : null);
                 break;
+            case TutorialFocus.EnemyBuffs:
+                if (enemy != null)
+                    foreach (ViewBuff buff in enemy.Buffs)
+                        if (buff != null && buff.ParentObject.activeSelf)
+                            Add(targets, buff);
+                break;
             case TutorialFocus.PlayerHealth:
                 Add(targets, player.ViewPlayerPortrait);
                 break;

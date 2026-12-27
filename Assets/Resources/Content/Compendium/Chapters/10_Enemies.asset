@@ -34,8 +34,7 @@ MonoBehaviour:
       ImageHeight: 0
     - Type: 0
       When: 0
-      Text: <b>Rituals</b> are the altars the enemy brings. <b>Starts With</b> lists
-        the trinkets they have from the first turn. <link=enemy-twist>Twist of Fate</link>
+      Text: <b>Starts With</b> lists the trinkets the enemy has from the first turn. <link=enemy-twist>Twist of Fate</link>
         is the free spell the gods hand them as the fight goes on, and what it grants.
         The <b>Deck</b> shows each card they can draw, once.
       Image: {fileID: 0}
@@ -56,9 +55,10 @@ MonoBehaviour:
     Blocks:
     - Type: 3
       When: 0
-      Text: 'Some foes are favoured by the gods. As a fight wears on, they are handed
+      Text: 'Your foes are favoured by the gods. As a fight wears on, they are handed
         a <b>Twist of Fate</b>: a free spell that grants them a new trinket, which
-        they keep for the rest of the fight.
+        they keep for the rest of the fight. It is the only way they grow: enemies
+        have no altars and collect no offerings.
 
 
         Each enemy''s page lists what
@@ -89,10 +89,10 @@ MonoBehaviour:
       ImageHeight: 0
     - Type: 0
       When: 0
-      Text: 'Early in the descent the gods are slow to act, and a Twist of Fate is
-        rare. The deeper you descend, the faster the tides of each battle turn: near
-        the end a favoured foe may receive one every turn or two, and the bosses
-        at the bottom of the world are favoured every single turn.'
+      Text: 'Early in the descent the gods are slow to act, and a Twist of Fate comes
+        only every third turn. The deeper you descend, the faster the tides of each
+        battle turn: near the end a foe is favoured every single turn. Deeper foes
+        also bring more Gold, stronger cards and a fuller Battle Row.'
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
@@ -429,8 +429,7 @@ MonoBehaviour:
       Text: Archiereus:portrait
       Image: {fileID: 0}
       Caption: The high priest of the temples. Refuse the gods their Tribute and
-        he comes to collect it himself, armed with the faith of the devout and two
-        rituals drawn from the gods' own devotions.
+        he comes to collect it himself, armed with the faith of the devout.
       ImageHeight: 0
     - Type: 1
       When: 0
@@ -441,8 +440,8 @@ MonoBehaviour:
     - Type: 0
       When: 0
       Text: 'You meet Archiereus only by refusing a temple''s Tribute. He has 5 Gold
-        each turn and two rituals chosen at random from the starting devotions''
-        rituals. Beat him and the gods relent: you win a heartstring, a choice of
+        each turn, and every third turn a <b>Twist of Fate</b> hands him Pandora''s
+        Box. Beat him and the gods relent: you win a heartstring, a choice of
         one of three trinkets, and the temple''s rituals all the same.'
       Image: {fileID: 0}
       Caption: 
@@ -475,7 +474,7 @@ MonoBehaviour:
     - Type: 0
       When: 0
       Text: 'The Fates fight with <b>a copy of everything you carry</b> when the
-        fight begins: your deck, your two rituals and your trinkets. Their battle
+        fight begins: your deck and your trinkets, but not your rituals. Their battle
         row starts with followers drawn from your own deck.'
       Image: {fileID: 0}
       Caption: 
@@ -652,12 +651,11 @@ MonoBehaviour:
       ImageHeight: 0
     - Type: 0
       When: 0
-      Text: It doesn't wait for its followers to fall. Its <b>Dionysus</b> ritual
-        sacrifices them for Gold, cards and life, and its <b>Hades</b> ritual raises
-        the last one to die at the end of each of its turns. Every turn its <b>Twist
-        of Fate</b> adds Tunic of Nessus or Medea's Potion, so each sacrifice also
-        deals 2 damage to a random enemy or returns a copy to its hand. The more
-        it sacrifices, the worse each sacrifice gets.
+      Text: And its dead don't stay down. Every turn its <b>Twist of Fate</b> grants
+        <b>Hades Major</b>, which summons a copy of the last follower to die at the
+        end of each of its turns, or <b>Rod of Asclepius</b>, which revives the first
+        of its followers to die on its turn. The longer the fight runs, the less it
+        matters what you kill.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0

@@ -220,6 +220,9 @@ public class ApolloMajor : Ritual
 
 public class ApolloMajorEffectDef : StaticPlayerEffect
 {
+    // Trinket<T> creates its effect with a single Player argument.
+    public ApolloMajorEffectDef(Player owner) : this(owner, owner) { }
+
     public ApolloMajorEffectDef(Player owner, Player target)
     {
         Owner = owner;
@@ -957,6 +960,9 @@ public class HadesMajorEffectDef : StaticPlayerEffect
 {
     SummonLastDeadFollowerAction summonAction;
     DelayedGameAction delayedAction;
+
+    // Trinket<T> creates its effect with a single Player argument.
+    public HadesMajorEffectDef(Player owner) : this(owner, owner) { }
 
     public HadesMajorEffectDef(Player owner, Player target)
     {

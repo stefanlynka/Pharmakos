@@ -267,7 +267,7 @@ public static partial class HubrisContentTests
         {
             PlayerDetails details = entry.Value;
             if (details == null || details.Act != 2 || details.IsBoss) continue;
-            foreach (int pool in new[] { ProgressionHandler.HighestEnemyPoolNumber, ProgressionHandler.LateActTwoPoolNumber })
+            foreach (int pool in new[] { ProgressionHandler.FirstActTwoPool, ProgressionHandler.LateActTwoPool })
             {
                 b.Check(details.DeckBlueprint.ContainsKey(pool) && details.DeckBlueprint[pool].Count >= 15, entry.Key + " pool " + pool);
                 b.Check(details.DeckBlueprint[pool].TrueForAll(card => card != null), entry.Key + " cards " + pool);

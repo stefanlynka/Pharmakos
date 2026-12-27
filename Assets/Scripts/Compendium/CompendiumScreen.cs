@@ -65,7 +65,6 @@ public class CompendiumScreen : MonoBehaviour
     public CompendiumCardGridView CardGridTemplate;
 
     [Header("Enemy Pages")]
-    public string RitualsHeading = "Rituals";
     public string StartingTrinketsHeading = "Starts With";
     public string TwistHeading = "Twist of Fate";
     public string DeckHeading = "Deck";
@@ -416,13 +415,6 @@ public class CompendiumScreen : MonoBehaviour
                 AddText(TextTemplate, block.Caption);
         }
         if (part == "portrait") return;
-
-        if (info.Rituals.Count > 0)
-        {
-            AddText(HeadingTemplate, RitualsHeading);
-            foreach (var entry in info.Rituals)
-                AddText(TextTemplate, "<b>" + entry.Item.Name.Replace("\n", " ") + ":</b> " + entry.Item.Description + Later(entry.LaterOnly));
-        }
 
         if (info.StartingTrinkets.Count > 0)
         {

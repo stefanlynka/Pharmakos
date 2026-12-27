@@ -20,7 +20,8 @@ public partial class ProgressionHandler
             PresentationDeck = music,
             Rewards = new List<Card>(rewards),
         };
-        SetPool(details, BossPoolNumber, twistInterval, twist, null, rule, row, deck);
+        SetPool(details, BossPoolNumber, twist, null, rule, row, deck);
+        details.TwistOfFateIntervals[BossPoolNumber] = twistInterval;
         details.MajorRituals[BossPoolNumber] = ritual;
         DetailsByDeckName[name] = details;
         return details;
@@ -38,23 +39,23 @@ public partial class ProgressionHandler
             MakeDeck(C<EyeOfArgus>(3), C<Cyclops>(3), C<Toxotes>(3), C<Atalanta>(2), C<Calchas>(2), C<Sphinx>(2), C<Thureophoros>(2), C<Smite>(2), C<Lightning>(1)),
             new EyeOfArgus(), new Atalanta(), new Calchas(), new Sphinx());
 
-        AddBoss(DeckName.Judges, 2, "The Judges", DeckName.Delphi, new TheScalesTrinket(), new ZeusMajor(), 2, new VialOfAmbrosiaTrinket(),
+        AddBoss(DeckName.Judges, 2, "The Judges", DeckName.Delphi, new TheScalesTrinket(), new ZeusMajor(), 2, new TheVerdictTrinket(),
             Row(new Minos(), new Aeacus(), new Rhadamanthus()),
             MakeDeck(C<Minos>(3), C<Rhadamanthus>(3), C<Aeacus>(3), C<Erinyes>(2), C<Keres>(2), C<Shade>(2), C<Vengeance>(2), C<Smite>(3)),
             new Minos(), new Rhadamanthus(), new Aeacus());
 
-        AddBoss(DeckName.Thanatos, 2, "Thanatos", DeckName.Throne, new NoSwayTrinket(), new HadesMinor(), 2, new FuneralAmphoraTrinket(),
+        AddBoss(DeckName.Thanatos, 2, "Thanatos", DeckName.Throne, new NoSwayTrinket(), new HadesMinor(), 2, new TheCountlessDeadTrinket(),
             Row(new Keres(), new Erinyes(), new Keres()),
             MakeDeck(C<Keres>(4), C<Erinyes>(3), C<Phantasma>(3), C<Patroclus>(2), C<Charon>(2), C<Sarpedon>(1), C<Alecto>(2), C<Vengeance>(2)),
             new Charon(), new Patroclus(), new Sarpedon());
 
-        AddBoss(DeckName.Eidolon, 2, "The Eidolon", DeckName.SeasideCliffs, new WhatYouLoveTrinket(), new AphroditeMajor(), 2, new HermesSandalsTrinket(),
+        AddBoss(DeckName.Eidolon, 2, "The Eidolon", DeckName.SeasideCliffs, new WhatYouLoveTrinket(), new AphroditeMajor(), 2, new PansFluteTrinket(),
             Row(new Siren(), new Phantasma(), new Siren()),
             MakeDeck(C<Phantasma>(4), C<Siren>(3), C<Shade>(3), C<Morpheus>(2), C<Hypnos>(2), C<Phobetor>(2), C<Reflection>(2), C<Haunt>(2)),
             new Morpheus(), new Hypnos(), new Phobetor(), new Reflection());
 
         // Never fought on its own: BossPhases puts it in the Throne's place and fills its row from the run's tributes.
-        AddBoss(DeckName.Unseen, 2, "The Unseen", DeckName.Throne, null, new HadesMajor(), 2, new MedeasPotionTrinket(),
+        AddBoss(DeckName.Unseen, 2, "The Unseen", DeckName.Throne, null, new HadesMajor(), 3, new HadesMajorTrinket(),
             Row(new NamelessDead(), new NamelessDead(), new NamelessDead()),
             MakeDeck(C<Erinyes>(4), C<Keres>(3), C<Phantasma>(3), C<NamelessDead>(3), C<Cerberus>(1), C<Vengeance>(2), C<Haunt>(2), C<PriceOfProfit>(2)));
     }
