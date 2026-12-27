@@ -200,7 +200,31 @@ Saves store cards by class name only, so nothing here changes a card permanently
 - **Not Yet** used to restart the fight and take your hand. A restart is worth little anyway: the run is saved only on the
   map, so quitting mid-fight and continuing already replays it. Fighting on from the board you have is worth more.
 - **If you already carry the boon of the boss you beat** (pitch): pick any other boon you've unlocked.
-- **Open: do boons cross the Styx?** Today they don't: the river swaps every trinket you carry. Pitch: boons cross with you.
+- **Boons cross the Styx** (Decided, Stefan, 26 Dec 2026). They're a major source of power, so the river doesn't take them.
+  Today it does: it swaps every trinket you carry.
+
+### Trinkets at the river
+
+**Concern (Stefan, 26 Dec 2026):** the hammer (Gates Beyond) shouldn't feel required to beat the Third Descent, and trinkets
+should be useful in all three.
+
+**How it works today.** The river swaps every trinket you carry for the ones you gave away, and the hammer is the only thing
+that gives a trinket away. Without it you reach the far bank with none. Blessings, favours and anathemas are trinkets too,
+so the rewards for every Hecatomb are lost with them. And the hammer costs nothing at the last stop before the river:
+everything you carry is about to be lost, so each trinket hammered there is a free heartstring and crosses as well. The
+same goes for your two rituals, which then wait among the choices at the river.
+
+**Pitch, three parts:**
+
+1. **What a boss or god gave you crosses:** boons, blessings, favours, and anathemas with them. The river takes only what you
+   found or bought.
+2. **Any temple can send a trinket down the river:** give one in place of one of the three cards. Everyone can do it, with no
+   boon. In the First and Second it saves a card you like, or gets rid of an anathema.
+3. **The hammer works once after each fight:** "Once after each fight, you may give a ritual or trinket in tribute for a
+   heartstring". One free trade at the river instead of all of them. Before that, each one costs you the use of it.
+
+**Other ways:** choose two trinkets at the river to keep, as you choose two rituals (simplest, but nothing is given up for
+them); or every trinket crosses (the river then only changes your deck and rituals).
 
 ## 8. The three Descents (not built)
 
@@ -225,8 +249,11 @@ good. The Styx is only tracked in the Third.
 **Leaning (Stefan, 26 Dec 2026):** two in act 1 and two more in act 2. There's no limit today. Pitch, to go with it:
 
 - **Unused ones don't carry over**, or act 2 could have four.
-- **Sated gods are hungry again in act 2.** A fed god's rituals stop counting for the rest of the run, and you have two
-  altars, so act 2's Hecatombs would otherwise need new rituals first.
+- **Fed gods stay fed for the whole run** (Decided, Stefan). The highest peaks belong to players who keep changing their
+  build. Finding one build and leaning on it should work, with a lower ceiling. With two altars, keeping your first two gods
+  means at most two Hecatombs all run; the third and fourth need new gods.
+- **So temples have to make changing possible** (pitch): they offer two random rituals and ignore who is fed, so an offer can
+  be a god who no longer counts. Pitch: fed gods' rituals stop being offered.
 - **The line needs a look:** it rises by 10 each time (15, 25, 35), so a fourth would be 45. Each god also has three
   strengths, so a fourth would be the third with more Health.
 - With five gods and at most four Hecatombs, a run never runs out of gods.
