@@ -178,7 +178,7 @@
      ]
     }
    ],
-   "lift": 0.28
+   "lift": 0.30
   },
   {
    "name": "Smite",
@@ -196,7 +196,7 @@
    "tags": "iron dagger, black river, blood",
    "current": "Assets/Resources/Images/Cards/StygianPact.png",
    "guard": false,
-   "lift": 0.25
+   "lift": 0.13
   },
   {
    "name": "Thunderbolt",

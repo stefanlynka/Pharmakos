@@ -1,0 +1,98 @@
+{
+ "group": "Redrafts from your notes",
+ "about": "Stefan's redraft notes, 27 Dec. Board: --root Claude/Art/dec-redo.",
+ "defaults": {
+  "kind": "card",
+  "install": "Cards",
+  "aspect": "2/3",
+  "impasto": 0.5,
+  "guidance": 1.8
+ },
+ "items": [
+  {
+   "name": "Hippeis",
+   "title": "Hippeis",
+   "subject": "a greek cavalry rider on a dark brown horse cantering toward the viewer in three-quarter view, a worn red cloak streaming behind him, bronze helmet, one spear, dust kicked up by the hooves, a pale blue sky with big white clouds, bare brown dusty ground, daylight, rough thick loose brushstrokes",
+   "tags": "greek horseman, red cloak, pale sky",
+   "guard": false,
+   "variants": [
+    {
+     "subject": "a greek cavalry rider on a dark brown horse cantering toward the viewer in three-quarter view, a worn red cloak streaming behind him, bronze helmet, one spear, dust kicked up by the hooves, a pale blue sky with big white clouds, bare brown dusty ground, daylight, rough thick loose brushstrokes",
+     "tags": "greek horseman, red cloak, pale sky"
+    },
+    {
+     "subject": "a greek cavalry rider reining in a rearing dark brown horse in three-quarter view, off-white tunic, dark cloak flying, one spear raised, dust, a pale blue sky with big white clouds, bare brown dusty ground, daylight, rough thick loose brushstrokes",
+     "tags": "greek horseman, rearing horse, pale sky"
+    }
+   ]
+  },
+  {
+   "name": "Myrmidon",
+   "title": "Myrmidon",
+   "subject": "a huge greek warrior seen close from the waist up, standing square to the viewer, a dark closed corinthian helmet with a tall black horsehair crest, his eyes hidden in shadow, heavy dark bronze armour, a dark red cloak, one hand gripping a spear, a pale blue sky with big white clouds, bare brown dusty ground, daylight, rough thick loose brushstrokes",
+   "tags": "closed corinthian helmet, black crest, dark armour, pale sky",
+   "guard": false,
+   "variants": [
+    {
+     "subject": "a huge greek warrior seen close from the waist up, standing square to the viewer, a dark closed corinthian helmet with a tall black horsehair crest, his eyes hidden in shadow, heavy dark bronze armour, a dark red cloak, one hand gripping a spear, a pale blue sky with big white clouds, bare brown dusty ground, daylight, rough thick loose brushstrokes",
+     "tags": "closed corinthian helmet, black crest, dark armour, pale sky"
+    },
+    {
+     "subject": "a close portrait of a menacing greek warrior from the chest up, seen slightly from below, a dark closed corinthian helmet with a wide black horsehair crest, battered dark bronze breastplate, a tall spear beside him, a pale blue sky with big white clouds, bare brown dusty ground, daylight, rough thick loose brushstrokes",
+     "tags": "closed corinthian helmet, close portrait, pale sky"
+    }
+   ]
+  },
+  {
+   "name": "Ekdromos",
+   "title": "Ekdromos",
+   "subject": "a light greek soldier sprinting straight toward the viewer in three-quarter view, bronze helmet with a yellow crest, a leather breastplate, a yellow cloak flying behind him, a round bronze shield on his arm, dust under his feet, a dark teal stormy sky, warm dust and rocks on the ground, rough thick loose brushstrokes",
+   "tags": "running greek soldier, yellow cloak, storm",
+   "guard": false,
+   "variants": [
+    {
+     "subject": "a light greek soldier sprinting straight toward the viewer in three-quarter view, bronze helmet with a yellow crest, a leather breastplate, a yellow cloak flying behind him, a round bronze shield on his arm, dust under his feet, a dark teal stormy sky, warm dust and rocks on the ground, rough thick loose brushstrokes",
+     "tags": "running greek soldier, yellow cloak, storm"
+    },
+    {
+     "subject": "a light greek soldier charging out of a cloud of dust toward the viewer in three-quarter view, short spear, worn white tunic, a bright yellow sash and yellow helmet crest, streaks of yellow light in a dark stormy sky, rough thick loose brushstrokes",
+     "tags": "running greek soldier, yellow crest, dust"
+    }
+   ]
+  },
+  {
+   "name": "Chariot",
+   "title": "Chariot",
+   "subject": "two dark brown horses galloping in three-quarter view, pulling a small two-wheeled chariot with a yellow painted rail, yellow ribbons flying from the harness, clouds of dust lit yellow by low sun, a dark teal stormy sky, warm dust and rocks on the ground, rough thick loose brushstrokes",
+   "tags": "two galloping horses, two-wheeled chariot, dust, yellow light",
+   "guard": false,
+   "variants": [
+    {
+     "subject": "two dark brown horses galloping in three-quarter view, pulling a small two-wheeled chariot with a yellow painted rail, yellow ribbons flying from the harness, clouds of dust lit yellow by low sun, a dark teal stormy sky, warm dust and rocks on the ground, rough thick loose brushstrokes",
+     "tags": "two galloping horses, two-wheeled chariot, dust, yellow light"
+    },
+    {
+     "subject": "two white horses galloping in three-quarter view with yellow plumes on their heads, pulling a small two-wheeled bronze chariot, loose reins, streaks of yellow light through dark storm clouds, dust, rough thick loose brushstrokes",
+     "tags": "two white horses, yellow plumes, bronze chariot, storm"
+    }
+   ]
+  },
+  {
+   "name": "MareofDiomedes",
+   "title": "MareofDiomedes",
+   "subject": "three wild black mares rearing in a dust storm, bright yellow light breaking through dark clouds behind them and catching the edges of their manes, rough thick loose brushstrokes",
+   "tags": "wild black horses, yellow light, storm",
+   "guard": false,
+   "variants": [
+    {
+     "subject": "three wild black mares rearing in a dust storm, bright yellow light breaking through dark clouds behind them and catching the edges of their manes, rough thick loose brushstrokes",
+     "tags": "wild black horses, yellow light, storm"
+    },
+    {
+     "subject": "two wild black mares fighting and rearing, wild yellow eyes, dark smoky sky with streaks of yellow fire light low on the horizon, dust, rough thick loose brushstrokes",
+     "tags": "wild black horses, yellow eyes, dark sky"
+    }
+   ]
+  }
+ ]
+}
