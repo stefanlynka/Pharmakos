@@ -191,9 +191,9 @@ gods and the Styx. That sets them apart from trinkets. One or two may matter onl
 | The Serpent | **What the Serpent Saw** | After an event, your next move can reach one hex further to either side | Approved |
 | Argus | **The Watchman** | On the map, you can see which fight or event waits on the hexes ahead | Approved |
 | The Judges | **Three Judgments** | After a fight, take three cards instead of two | Approved |
-| The Eidolon | **Two Faces** | When you beat a god, take two blessings instead of one, and both anathemas | Stefan's idea, pitch |
-| Thanatos | **What You Leave Behind** | Trinkets you're offered but don't take wait at the Styx | Stefan's idea, pitch |
-| The Unseen | **The Road Not Taken** | After act 1, you gain the boons of both its bosses, not only the one you fought | Pitch |
+| The Eidolon | **Two Faces** | When you beat a god, take two blessings instead of one, and both anathemas | Approved |
+| Thanatos | **What You Leave Behind** | Trinkets you're offered but don't take wait at the Styx | Approved |
+| The Unseen | **The Road Not Taken** | Start with two random boss boons, even ones you haven't unlocked. Their bosses don't appear on the map | Stefan's version |
 
 Spares, for a boss that wants a different one or a boss still to come:
 
@@ -215,8 +215,10 @@ Spares, for a boss that wants a different one or a boss still to come:
 - **What You Leave Behind:** starting devotions, shops and the Archiereus all count: around six trinkets on a typical route.
   It matters only in the Third Descent, but Thanatos is first beaten at the end of the Second at the earliest, so it unlocks
   when it becomes useful. It doesn't reward temples, and shops can't be chased (four at most).
-- **The Road Not Taken** is the fork at the end of act 1 answered: the boss you turned from still gives you something. It does
-  nothing in the First Descent, and it depends on the act 1 boss giving its boon during the run (above).
+- **The Road Not Taken:** the bosses you never meet have already left you something. There are always enough left to fill the
+  map: act 1 needs two of its four, act 2 one of its three. With the act 1 boss's boon you'd carry three from act 2 on.
+  Pitch: it only gives boons that do something in this Descent (What You Leave Behind only in the Third), and carrying one
+  this way doesn't unlock it; beating its boss does.
 - **The Dead Market** (simulated on 2,000 maps): shops on a random route go from 1.5 to 2.2, and fights from 9.3 to 8.5.
 - **Dropped:** The Likeness, No Sway and The Dead Are Mine (about the fight; they could come back as ordinary trinkets),
   Look Back (Stefan: far too strong), Through the Grass (more pull to temples), Grave Goods (the hammer again), and One Look,
@@ -224,7 +226,8 @@ Spares, for a boss that wants a different one or a boss still to come:
 - **Tested and dropped:** a reward for each temple you walk past. A player hunting for it could pass 11 a run.
 - **The Watchman:** card rewards come from the enemy you beat, so seeing the fight means choosing your rewards. Enemies and
   events are picked when you enter a node today; they'd have to be picked earlier and saved.
-- **If you already carry the boon of the boss you beat** (pitch): pick any other boon you've unlocked.
+- **The boss of any boon you bring stays off the map** (pitch: The Road Not Taken's rule for every boon). You'd never win a
+  boon you already carry, and you'd meet the bosses you haven't beaten more often.
 - **Boons cross the Styx** (Decided, Stefan, 26 Dec 2026). They're a major source of power, so the river doesn't take them.
   Today it does: it swaps every trinket you carry.
 
