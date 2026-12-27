@@ -177,6 +177,15 @@ public static class BoardStyleBuilder
 /// the smoothness mask linear.</summary>
 public class BoardTexturePostprocessor : AssetPostprocessor
 {
+    // Only the ground's colour needs the full 4096: a lane is 60 units wide and a back edge fades to black, so half the size
+    // still has more texels than the screen shows, and there are over thirty boards in the build.
+    static int MaxSize(string file)
+    {
+        if (file == "Ground_Albedo" || file == "Ground_Emission")
+            return 4096;
+        return file.EndsWith("_Emission") ? 1024 : 2048;
+    }
+
     void OnPreprocessTexture()
     {
         if (!assetPath.StartsWith(BoardStyleBuilder.Root + "/"))
@@ -188,7 +197,7 @@ public class BoardTexturePostprocessor : AssetPostprocessor
         ti.wrapMode = TextureWrapMode.Clamp;
         ti.mipmapEnabled = true;
         ti.anisoLevel = 8;
-        ti.maxTextureSize = 4096;
+        ti.maxTextureSize = MaxSize(file);
         ti.textureCompression = TextureImporterCompression.CompressedHQ;
     }
 }

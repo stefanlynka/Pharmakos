@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee711df49b23c1a4b9c8f3e4073f1834, type: 3}
+  m_Name: Furies
+  m_EditorClassIdentifier: 
+  Ground: {fileID: 2100000, guid: 6f4ec1cc554c21ae59d10434ec474360, type: 2}
+  PlayerLane: {fileID: 2100000, guid: 9e12527ded962e989a4464fd7ff945fb, type: 2}
+  EnemyLane: {fileID: 2100000, guid: c6e840e4d4114e0b6962512ac3b5f94c, type: 2}
+  BackEdge: {fileID: 7583596772295557300, guid: 960aa9b50bbc6eca6b1a2be51f0da48c, type: 3}
+  Flicker: 0
+  FlickerSpeed: 1.5

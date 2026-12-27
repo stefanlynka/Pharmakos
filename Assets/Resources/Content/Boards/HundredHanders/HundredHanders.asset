@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee711df49b23c1a4b9c8f3e4073f1834, type: 3}
+  m_Name: HundredHanders
+  m_EditorClassIdentifier: 
+  Ground: {fileID: 2100000, guid: dcd348f66a7b7a081b1bbb729e14904b, type: 2}
+  PlayerLane: {fileID: 2100000, guid: 01dc2b14ed8c59a859b0a7294d12a128, type: 2}
+  EnemyLane: {fileID: 2100000, guid: d70ff2a7424cc5098a1f5d49546e6a98, type: 2}
+  BackEdge: {fileID: 6820825166102605054, guid: 09f1eb5bf25c14b5b82d5a6609da1683, type: 3}
+  Flicker: 0
+  FlickerSpeed: 1.5

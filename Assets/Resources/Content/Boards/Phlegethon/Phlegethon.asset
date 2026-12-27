@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee711df49b23c1a4b9c8f3e4073f1834, type: 3}
+  m_Name: Phlegethon
+  m_EditorClassIdentifier: 
+  Ground: {fileID: 2100000, guid: 22272bbcf019b7010986c72f7e1f81ad, type: 2}
+  PlayerLane: {fileID: 2100000, guid: 9a7e65b3577c27b2281f1c3c9bb625ee, type: 2}
+  EnemyLane: {fileID: 2100000, guid: 3dcb89cb7f4ce113aa81862644d4a6f8, type: 2}
+  BackEdge: {fileID: 3748891138273935001, guid: 953d2b908dc4e52d185aa654e152ec7f, type: 3}
+  Flicker: 0
+  FlickerSpeed: 1.5

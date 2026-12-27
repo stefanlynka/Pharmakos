@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee711df49b23c1a4b9c8f3e4073f1834, type: 3}
+  m_Name: Crossroads
+  m_EditorClassIdentifier: 
+  Ground: {fileID: 2100000, guid: d1e40de32e5197a0393b0278a34eb019, type: 2}
+  PlayerLane: {fileID: 2100000, guid: 00834aebbd4084346974dcf9b595c1d6, type: 2}
+  EnemyLane: {fileID: 2100000, guid: b9a99359a00c3632eb813163d18d2305, type: 2}
+  BackEdge: {fileID: 1701160121794820972, guid: 56a19e7ac853ff9efa7c739c778c6952, type: 3}
+  Flicker: 0
+  FlickerSpeed: 1.5

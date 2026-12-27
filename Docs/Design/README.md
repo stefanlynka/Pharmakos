@@ -61,6 +61,7 @@ Newest first. One line per decision: date, what, who, where it's written.
 
 | Date | Decision | By | Page |
 |---|---|---|---|
+| 2026-12-27 | Every launch encounter and boss is fought on its own board, each built around one motif from its myth (the serpent lying round the arena, footprints that turn into trotters, the Golden Fleece...). | Stefan (the ask), agent (the motifs) | [Boards.md](../Boards.md) |
 | 2026-12-27 | Boss boons wear their boss's portrait, filling the ring, so they stand apart from the trinkets on white marble. | Stefan | |
 | 2026-12-27 | Card art follows the card's weight: basic followers are plain (soft white and blue sky, brown ground). Spells don't have a person as the focus, so they read as spells at a glance. Sprint is yellow (not gold), and nobody rides the Chariot. | Stefan | [StyleGuide.md](../StyleGuide.md) |
 | 2026-12-27 | The Watchman explains each hex it names (popup on hover, right-click for the Compendium page), and the Compendium has a page per event, shown once you've met it. | Stefan (the ask), agent (the form) | |

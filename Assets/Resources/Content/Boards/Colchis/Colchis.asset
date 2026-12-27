@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee711df49b23c1a4b9c8f3e4073f1834, type: 3}
+  m_Name: Colchis
+  m_EditorClassIdentifier: 
+  Ground: {fileID: 2100000, guid: 7c7979c6a18a107eeb4d6e2ba8207df4, type: 2}
+  PlayerLane: {fileID: 2100000, guid: 699370f72ff219a258410f1bcf418b87, type: 2}
+  EnemyLane: {fileID: 2100000, guid: 717ee65873c7c2f428b9a612d51106ef, type: 2}
+  BackEdge: {fileID: 1520384276419324299, guid: 33bf708171011f6098dd6f8c399fa8d3, type: 3}
+  Flicker: 0
+  FlickerSpeed: 1.5

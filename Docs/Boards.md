@@ -36,10 +36,40 @@ Underworld.
 | Fates | the Moirai (boss) | dark stone; a warp-weighted loom laid along the far edge (cloth, warp threads in bundles to clay weights, some red, a few cut), spindles, wool | dark wood planks |
 | TheGate | the Gate (boss) | ancient black paving, heaved, cracked, broken and missing in places; Cerberus' claw marks, chains, obols, the glowing Styx along the far edge | wet black flagstones |
 
-The launch encounters (`Docs/Design/StoryAndActs.md`) borrow these boards: Cliffs for the Argonauts, Hunt for Calydon and
-the Serpent, Trials for Colchis, Caves for the Gorgons, Bacchanalia for Aeaea, Labyrinth for Argus, Underworld for
-Tartarus, Throne for Asphodel, Thanatos and the Unseen, TheGate for the Furies, Fates for the House of Sleep and the
-Eidolon, Temple for Elysium, Archiereus for the Judges.
+### The launch encounters
+
+Painted 2026-12-27 with `launchkit.py`: one hue, one floor, **one signature motif drawn large in the margins** and a back
+edge each. The recipe's docstring tells the story behind each one.
+
+| Board | Hue | Signature motif | Back edge |
+|---|---|---|---|
+| Serpent (boss) | olive | the serpent itself, lying right round the arena in pressed grass | bank of standing grass and thorn |
+| Argus (boss) | teal | a ring of mosaic peacock eyes, all turned on the fight | precinct wall with an eye in every bay |
+| Judges (boss) | cold grey | the court is a balance: beam between the rows, a pan of votes at either end | three empty high seats |
+| Thanatos (boss) | bruise violet | Death's wings carved in the floor, spread to both sides | a street of tombs |
+| Eidolon (boss) | blue-black | still water with rings spreading from the fight | pale veils |
+| Argonauts | weathered wood | the deck of the Argo: gunwales, oars, black water | the Clashing Rocks |
+| Calydon | straw | the ploughed scar where the boar charged round the field | standing wheat, and the hole it came through |
+| Colchis | red-brown | furrows sown with bronze spear points; the Golden Fleece at the top right | black oaks |
+| Gorgons | grey-green | a whirl of scales, as on the Medusa floors of Athens and Rome | ruined colonnade |
+| Aeaea | violet | footprints round the hall that turn into trotters | Circe's house, door open, roses |
+| Asphodel | ashen | white flowers, and trails that never meet | tall pale stalks |
+| Tartarus | iron black | the groove worn by Sisyphus' boulder, the boulder at the top left, chains | the wall of the pit |
+| Furies | dried blood | three barbed scourges, one for each sister | a wall of thorns |
+| HouseOfSleep | indigo | one great cloth, its border of poppies and stars | curtains behind curtains |
+| Elysium | gold-green | a victor's laurel wreath round the arena | white poplars |
+| Lethe | milky green | a gravel bar with the river sliding past on both sides | reeds and willow |
+| Phlegethon | black and ember | the skinned-over river of fire at both sides | basalt wall with threads of fire |
+| Crossroads | blue-grey | three roads meeting; Hecate's wheel in ash, and her supper | bare trees |
+| Garden | dark green | overgrown box hedge lattice, split pomegranates | rose hedge |
+| HundredHanders | bronze-grey | giant handprints pressed into the slabs, all reaching in | Poseidon's bronze wall |
+
+- **`launchkit.Board`** holds the shared steps (`floor`, `lanes`, `put`, `shade`, `foot`, `save`); `ring` / `along` give
+  distance off a line and along it, so a pattern can be laid out straight and comes out bent round the arena.
+- **Tiles** come from FLUX.2 Klein on the local ComfyUI server: prompts in `tiles.json`, made by `gen_tiles.py`, the
+  chosen ones committed in `gen/`.
+- **Things standing at the far edge get lost** (only about 2.5 units of height show at y 36, in the dark). A motif that
+  has to be read (the Fleece, Hecate's wheel, the boulder) is painted on the ground at y 26-28, clear of the enemy's cards.
 
 The three boss boards are painted by one recipe: `python Tools/Boards/boards.py Bosses`.
 
@@ -62,6 +92,8 @@ Things to know:
 - Albedos are painted dark and lifted by `GROUND_GAIN` / `LANE_GAIN` in `boardkit.finish`, because the combat lights
   are dim and warm. Raise or lower those to brighten or darken every board at once.
 - Ground normals are saved at half size: fine relief barely shows at board distance and it keeps the repo light.
+- Import sizes are capped by `BoardTexturePostprocessor.MaxSize`: 4096 for the ground's colour and glow, 2048 for the rest,
+  1024 for lane and back-edge glows. That's 19-52 MB of texture per board (it was 62-67 MB), with no visible difference in game.
 - Emission (embers, torches, candles, the sea's glimmer) flickers by the BoardStyle's Flicker and FlickerSpeed.
 
 ## Back edges (3D)
@@ -133,5 +165,5 @@ The board spec lives in `Docs/StyleGuide.md` ("Board spec"). Two tools enforce i
 - **Check:** capture the boards in game (1920x1080, one `<Board>.png` per board), then
   `python Tools/Boards/check.py <folder>` reports the gap's brightness, spread and saturation, the margin's
   brightness and the top strip's fade to black, and flags anything over the spec's limits. The regions assume the test chamber's layout; an enemy altar
-  or card over a region skews it.
+  or card over a region skews it. The top strip is measured right of the enemy's hand.
 - Static flame geometry is off (`FLAMES = False` in `bekit.py`) until there is an animated flame VFX.

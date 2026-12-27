@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee711df49b23c1a4b9c8f3e4073f1834, type: 3}
+  m_Name: Aeaea
+  m_EditorClassIdentifier: 
+  Ground: {fileID: 2100000, guid: 0badb28a55f3b2963a5ea0a76e2e6ca6, type: 2}
+  PlayerLane: {fileID: 2100000, guid: 2cdd4790f2746a5b48f4b4ce4e848828, type: 2}
+  EnemyLane: {fileID: 2100000, guid: cdfb0e1b895fa4965bea930bdd80403a, type: 2}
+  BackEdge: {fileID: 3784715510286862965, guid: d1f4896d7ff78d8abad66b89adf9d157, type: 3}
+  Flicker: 0
+  FlickerSpeed: 1.5

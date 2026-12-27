@@ -17,7 +17,7 @@ REGIONS = {
     'gap': (0.30, 0.395, 0.70, 0.425),
     'margin': (0.86, 0.18, 0.97, 0.32),
     'cards': (0.30, 0.46, 0.66, 0.55),
-    'top': (0.25, 0.0, 0.75, 0.03),          # the strip along the top edge, which must fade to black
+    'top': (0.47, 0.0, 0.97, 0.03),          # the strip along the top edge, which must fade to black (clear of the enemy's hand)
 }
 W = np.array((0.2126, 0.7152, 0.0722))
 

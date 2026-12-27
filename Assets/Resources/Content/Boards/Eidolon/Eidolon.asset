@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee711df49b23c1a4b9c8f3e4073f1834, type: 3}
+  m_Name: Eidolon
+  m_EditorClassIdentifier: 
+  Ground: {fileID: 2100000, guid: 4c829de16c03eaa8ea05768c5a19813b, type: 2}
+  PlayerLane: {fileID: 2100000, guid: 9608ebedf2a2de3029484a7d4eedda9b, type: 2}
+  EnemyLane: {fileID: 2100000, guid: d6eba537fd5232597a91b8aaa757afa8, type: 2}
+  BackEdge: {fileID: 6445207201649268040, guid: 6e50db073a1f7167d80f245a4e36cdc9, type: 3}
+  Flicker: 0
+  FlickerSpeed: 1.5
