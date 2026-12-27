@@ -387,22 +387,31 @@ MonoBehaviour:
   InstantExit: 0
   Words:
   - Descent: 1
-    Finished: You have finished the First Descent.
-    NextUnlocked: 'The Second Descent is open.
+    Finished: 'She was the last to die. An hour later, and she would have woken beside
+      him.
 
-      The road goes on, through the
-      land of the dead.'
+
+      Far below, in the dark, there is a shape he would know anywhere.
+      He calls her name. It doesn''t turn.'
+    NextUnlocked: The Second Descent is open.
   - Descent: 2
-    Finished: You have finished the Second Descent.
-    NextUnlocked: 'The Third Descent is open.
+    Finished: 'He came all this way to plead with a king, and the throne is empty.
 
-      Only the Styx lies between you
-      and the throne.'
+
+      He
+      kneels to drink from the black water. In it, Eurydice is standing just behind
+      him.'
+    NextUnlocked: The Third Descent is open.
   - Descent: 3
-    Finished: 'You have finished the Third Descent, and the game!
+    Finished: 'Hades watched them, that day on the grass. He had never given up anything
+      for love. So he gave up the throne, and left with Persephone.
 
-      Thanks for
-      playing!'
+
+      There
+      is nobody here to say no. Eurydice turns around.
+
+
+      It lasts an instant.'
     NextUnlocked: 
   DemoWords: 'You have finished the First Descent, and the demo!
 
