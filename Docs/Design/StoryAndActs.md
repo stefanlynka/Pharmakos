@@ -298,6 +298,9 @@ boss's boon mid-run, and a plain menu to choose one. How it works: `Assets/Scrip
   two are on the menu as "In the Full Game, Coming soon", and winning ends on the demo's own words with a wishlist button.
   A demo win still counts as finishing the First, so the full game on the same computer starts with the Second open. A run
   saved by an older demo keeps its whole road.
+  **Its content is the old game's** (Decided, Stefan, 26 Dec 2026): the nine old fights, the Fates and the Gate, the thirteen old
+  events. No new fights, bosses, events, boons or Hubris. That's what a release build gets while the `ActSettings` switches say
+  editor and dev builds; the editor still shows the new content with the flag on.
 
 What each one is in the story (pitch, agreed in outline):
 
