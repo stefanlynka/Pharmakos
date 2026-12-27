@@ -2117,7 +2117,7 @@ public partial class ProgressionHandler
         Trinket randomTrinket = viableTrinkets[randIndex];
         if (!randomTrinket.RepeatTrinket)
         {
-            availableTrinkets.RemoveAt(randIndex);
+            availableTrinkets.Remove(randomTrinket); // randIndex counts viableTrinkets, a shorter list
         }
         //return new PandorasBoxTrinket();
         return randomTrinket;
