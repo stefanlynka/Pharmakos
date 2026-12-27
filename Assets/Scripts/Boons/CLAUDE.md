@@ -32,4 +32,8 @@ old Styx trinkets, taken or left one by one, and the river swaps every trinket.
 - **Testing:** the Serpent's reach only shows with `OverworldMapNode.DevMoveAnywhere` off. Every boon is pickable in the
   editor (`ActSettings.AllBoonsInEditor`). The test chamber unlocks nothing.
 - **Never leave `Time.timeScale` changed when play mode stops:** the editor keeps it in `ProjectSettings/TimeManager.asset`.
-- Icons: `Tools/Art/specs/boons/icons.json`, drafts and picks in `Claude/Art/boons`.
+- **The Watchman explains its names:** hovering a named hex shows `Watchman.Describe` (an enemy's Compendium caption, or what
+  each of an event's choices gives), and right-click opens `Watchman.PageOf`. `OverworldMapController.Update` drives it.
+- **Icons are the boss's portrait**, full bleed in the trinket ring with a thin gold line, so a boon never looks like an
+  ordinary trinket on white marble. `python3 Tools/Art/boon_icons.py` makes them; crops are in its table. The older painted
+  icons (`Tools/Art/specs/boons`) are retired.
