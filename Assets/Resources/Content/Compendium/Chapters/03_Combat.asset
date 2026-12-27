@@ -17,13 +17,16 @@ MonoBehaviour:
   - Id: combat
     Title: The Battlefield
     RequiresEncounter: 
+    When: 0
     Blocks:
     - Type: 2
+      When: 0
       Text: 
       Image: {fileID: 21300000, guid: d68c586cf66099342bbe4c11fb95e088, type: 3}
       Caption: Your side is at the bottom, the enemy's at the top.
       ImageHeight: 470
     - Type: 0
+      When: 0
       Text: Combat is a duel. Each side has a <b>portrait</b> with its health, a
         <b>Battle Row</b> for its followers, ritual <b>altars</b>, its <b>offerings</b>
         and <b>Gold</b>, and a <b>deck</b>. Yours are along the bottom and left of
@@ -32,12 +35,14 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: <b>Bring the enemy's health to 0 to win.</b> If a blow would bring yours
         to 0, you lose a <link=heartstrings>heartstring</link> instead.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: You always take the first turn. Each turn you play cards from your hand,
         attack with your followers and use your rituals, in any order, then press
         <b>End Turn</b>.
@@ -47,18 +52,22 @@ MonoBehaviour:
   - Id: turns
     Title: Turns
     RequiresEncounter: 
+    When: 0
     Blocks:
     - Type: 2
+      When: 0
       Text: 
       Image: {fileID: 21300000, guid: a26b5db3ba141e947a0e6e307a767e3b, type: 3}
       Caption: Your offerings, your Gold and your deck, in the corner of the board.
       ImageHeight: 230
     - Type: 1
+      When: 0
       Text: Gold
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: Cards cost <b>Gold</b>, shown on the large dial in the corner. You have
         <b>4 Gold</b> to spend every turn. It refills when your turn ends, and up
         to 10 Gold you didn't spend carries over to your next turn.
@@ -66,11 +75,13 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 1
+      When: 0
       Text: Drawing
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: You start each combat with <b>six cards</b>. At the end of each of your
         turns you draw back up to six, so whatever you play or discard is replaced.
         You can hold up to ten cards.
@@ -78,11 +89,13 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 1
+      When: 0
       Text: Offerings
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: Everything you do on your turn produces <link=offerings>offerings</link>
         for your rituals. They <b>vanish at the end of your turn</b>, so plan each
         turn to make what your rituals need.
@@ -90,11 +103,13 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 1
+      When: 0
       Text: The enemy's turn
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: 'The enemy follows the same rules: gold each turn, a hand of six, offerings
         and altars. You can''t see its hand, but you can count the cards in it.'
       Image: {fileID: 0}
@@ -103,19 +118,23 @@ MonoBehaviour:
   - Id: playing-cards
     Title: Playing Cards
     RequiresEncounter: 
+    When: 0
     Blocks:
     - Type: 2
+      When: 0
       Text: 
       Image: {fileID: 21300000, guid: 7586a82137a405b449e6a94cf6624492, type: 3}
       Caption: 'Cards you can afford glow: green for followers, blue for spells.'
       ImageHeight: 210
     - Type: 0
+      When: 0
       Text: The number at the top left of a card is its <b>Gold cost</b>. Cards you
         can afford glow.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: '<b>Followers</b> have a green frame. Drag one onto your <b>Battle Row</b>,
         between any two followers already there: neighbours matter, because many
         followers help or harm the ones beside them. You can have up to eight followers.'
@@ -123,6 +142,7 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: <b>Spells</b> have a blue frame. Click one, and the targets it can be
         cast on glow; click a target to cast it. Spells that affect you are cast
         on your own portrait.
@@ -132,8 +152,10 @@ MonoBehaviour:
   - Id: followers
     Title: Followers
     RequiresEncounter: 
+    When: 0
     Blocks:
     - Type: 3
+      When: 0
       Text: The number at the bottom left of a follower is its <b>attack</b>; the
         one at the bottom right is its <b>health</b>. When its health reaches 0,
         it dies.
@@ -141,12 +163,14 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 300
     - Type: 0
+      When: 0
       Text: A follower <b>can't attack the turn it's played</b> unless it has <b>Sprint</b>.
         After that, it can attack once on each of your turns.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: 'Many followers have abilities that trigger when something happens to
         them: when they enter, attack, take damage or die. See <link=triggers>Triggers</link>
         and <link=keywords>Keywords</link>.'
@@ -154,6 +178,7 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: Hover over a follower on the board to read its card and its keywords.
       Image: {fileID: 0}
       Caption: 
@@ -161,24 +186,29 @@ MonoBehaviour:
   - Id: attacking
     Title: Attacking
     RequiresEncounter: 
+    When: 0
     Blocks:
     - Type: 2
+      When: 0
       Text: 
       Image: {fileID: 21300000, guid: 06605231b0beaa242b7a2cf66c74be9b, type: 3}
       Caption: Hover over a ready follower to see everything it can reach.
       ImageHeight: 400
     - Type: 0
+      When: 0
       Text: A follower that can attack <b>glows</b>. Hover over it to see arrows
         to everything it can reach, then click it and click a target.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 1
+      When: 0
       Text: Reach
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: Followers attack across the battlefield, so where they stand matters.
         Both rows are centred, so a row with an odd number of followers lines up
         with another odd row, and an even row with an even one.
@@ -186,23 +216,27 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 4
+      When: 0
       Text: When your follower is <b>in line</b> with the enemy's followers, it can
         attack the one <b>directly across</b> from it and the one <b>to either side</b>.
       Image: {fileID: 21300000, guid: 1e0fe6c155432974d85b862f10d63166, type: 3}
       Caption: 
       ImageHeight: 230
     - Type: 4
+      When: 0
       Text: When they're <b>not aligned</b>, it can attack the <b>two followers in
         front</b> of it.
       Image: {fileID: 21300000, guid: 5de6cd3b75b5e2c47b83ab296f955e2f, type: 3}
       Caption: 
       ImageHeight: 230
     - Type: 1
+      When: 0
       Text: Attacking the enemy
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: If any of the spaces your follower could reach is <b>empty</b>, it can
         attack the <b>enemy player directly</b>. An empty enemy row leaves the enemy
         open to everyone.
@@ -210,22 +244,26 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 1
+      When: 0
       Text: Trading blows
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: When followers fight, both deal their attack to each other at the same
         time. A follower attacking the enemy player takes no damage back.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 1
+      When: 0
       Text: Who to attack
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: 'A follower with <b>Taunt</b> must be attacked before anything else it
         guards: if a Taunt follower is within your follower''s reach, it can attack
         only Taunt followers. <b>Archer</b> and <b>Low Vision</b> change who a follower
@@ -237,14 +275,17 @@ MonoBehaviour:
   - Id: discarding
     Title: Discarding
     RequiresEncounter: 
+    When: 0
     Blocks:
     - Type: 4
+      When: 0
       Text: Don't want a card? During your turn, drag it into the <b>Discard</b>
         bowl, or press <b>Discard All</b> to discard your whole hand.
       Image: {fileID: 21300000, guid: 2efa802e3bb1efe4dbae8302b888a59c, type: 3}
       Caption: 
       ImageHeight: 240
     - Type: 0
+      When: 0
       Text: Discarding costs nothing and gains nothing, but you draw back up to six
         cards at the end of your turn, so discarding is how you dig for the cards
         you need.
@@ -252,6 +293,7 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: 'Sometimes the best turn is a quiet one: discard what doesn''t fit and
         set up an explosive turn next time.'
       Image: {fileID: 0}
@@ -260,8 +302,10 @@ MonoBehaviour:
   - Id: deck-piles
     Title: Your Deck in Combat
     RequiresEncounter: 
+    When: 0
     Blocks:
     - Type: 3
+      When: 0
       Text: Your <b>draw pile</b> sits beside your Gold dial and shows how many cards
         are left in it. Click it to see the cards left to draw (in no particular
         order), or switch to your full deck.
@@ -269,22 +313,26 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 240
     - Type: 0
+      When: 0
       Text: When your draw pile runs out, your <b>whole deck is shuffled</b> into
         a fresh draw pile.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: Click the <b>enemy's</b> pile to see every card they might draw.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 1
+      When: 0
       Text: Play history
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: 'The <b>Play History</b> button lists what happened this turn and last:
         the cards played, attacks, rituals and every ability that triggered. Use
         it when you miss something in the middle of a turn.'
@@ -294,14 +342,17 @@ MonoBehaviour:
   - Id: enemies
     Title: The Enemy
     RequiresEncounter: 
+    When: 0
     Blocks:
     - Type: 2
+      When: 0
       Text: 
       Image: {fileID: 21300000, guid: d68c586cf66099342bbe4c11fb95e088, type: 3}
       Caption: The enemy's portrait, deck, offerings and Gold run along the top of
         the board.
       ImageHeight: 380
     - Type: 0
+      When: 0
       Text: 'The enemy plays by your rules: gold each turn, a hand drawn back up
         to six, offerings, and two altars of its own. Hover over its altars, trinkets
         and followers to see what it can do. Each enemy you''ve fought has its own
@@ -310,17 +361,20 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: Its hand stays hidden, but its deck pile tells you every card it might
         draw.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 1
+      When: 0
       Text: Twist of Fate
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: Some enemies are favoured by the gods. Every few turns they receive a
         <link=enemy-twist>Twist of Fate</link>, a free spell that grants them a new
         trinket for the rest of the fight. Long fights favour them, so press your
@@ -331,24 +385,29 @@ MonoBehaviour:
   - Id: victory
     Title: Victory and Defeat
     RequiresEncounter: 
+    When: 0
     Blocks:
     - Type: 1
+      When: 0
       Text: Winning
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: Bring the enemy's health to 0. You'll usually be offered new cards (see
         <link=node-combat>Combat</link> on the map), then return to the map.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 1
+      When: 0
       Text: Falling
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: 'If damage would bring your health to 0, a <link=heartstrings>heartstring</link>
         breaks instead: <b>you take no damage</b>, and if it''s the enemy''s turn,
         their turn ends at once. Every killing blow costs another heartstring.'
@@ -356,16 +415,19 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: With no heartstrings left, a killing blow ends the run.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 1
+      When: 0
       Text: Your health
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: Your health is full at the start of every combat; you never carry damage
         from one fight to the next. Your starting health grows as you descend.
       Image: {fileID: 0}

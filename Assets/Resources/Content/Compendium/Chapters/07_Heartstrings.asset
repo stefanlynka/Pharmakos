@@ -16,8 +16,11 @@ MonoBehaviour:
   Pages:
   - Id: heartstrings
     Title: Heartstrings
+    RequiresEncounter: 
+    When: 0
     Blocks:
     - Type: 3
+      When: 0
       Text: Your heartstrings are your lives, and your currency. You start each run
         with <b>three</b> and can hold up to <b>six</b>. On the map they are the
         strings of your lyre.
@@ -25,16 +28,19 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 300
     - Type: 4
+      When: 0
       Text: In combat, your heartstrings are the golden strings across your portrait.
       Image: {fileID: 21300000, guid: d35f9645f6c6a0b479d412143fc2bc75, type: 3}
       Caption: 
       ImageHeight: 170
     - Type: 1
+      When: 0
       Text: Surviving a killing blow
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: When damage would bring your health to 0, a heartstring breaks instead.
         <b>You take no damage at all</b>, and if it's the enemy's turn, their turn
         ends at once. Each killing blow breaks another string. With none left, a
@@ -43,11 +49,13 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 1
+      When: 0
       Text: Spending heartstrings
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: The <link=node-market>Market</link> sells cards for one heartstring and
         trinkets for two, and some <link=node-event>events</link> ask for one. Every
         string you spend is a fall you can't survive.
@@ -55,11 +63,13 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 1
+      When: 0
       Text: Gaining heartstrings
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: Many events offer heartstrings. Beating the high priest Archiereus at
         a <link=node-temple>temple</link> gives one, and some <link=trinkets>trinkets</link>
         give them back.

@@ -26,7 +26,50 @@ public class CompendiumPage
     [Tooltip("Enemy pages: the page (and its contents entry) only appears once the player has fought this enemy. A DeckName, e.g. Cyclops. Empty = always shown.")]
     public string RequiresEncounter;
 
+    [Tooltip("Which version of the game this page is for. Two pages may share an Id if only one of them ever shows.")]
+    public CompendiumWhen When;
+
     public List<CompendiumBlock> Blocks = new List<CompendiumBlock>();
+
+    /// <summary>In this version of the game, and not about an enemy the player hasn't met.</summary>
+    public bool IsVisible => When.IsNow() && (string.IsNullOrEmpty(RequiresEncounter) || EncounterRecord.IsSeen(RequiresEncounter));
+}
+
+/// <summary>
+/// The version of the game a page or a block is written for (ActSettings, HubrisSettings), so one book fits them all.
+/// Saved in the chapters as numbers: add at the end.
+/// </summary>
+public enum CompendiumWhen
+{
+    Always,
+    /// <summary>One road to the Throne: Descents are switched off.</summary>
+    WithoutDescents,
+    /// <summary>The demo or the full game.</summary>
+    WithDescents,
+    Demo,
+    /// <summary>Descents, and not the demo.</summary>
+    FullGame,
+    /// <summary>Anything but the demo, whose road never reaches the river.</summary>
+    WithStyx,
+    WithHubris,
+}
+
+public static class CompendiumWhenExtensions
+{
+    public static bool IsNow(this CompendiumWhen when)
+    {
+        bool demo = Descents.Demo;
+        switch (when)
+        {
+            case CompendiumWhen.WithoutDescents: return !Descents.On;
+            case CompendiumWhen.WithDescents: return Descents.On;
+            case CompendiumWhen.Demo: return demo;
+            case CompendiumWhen.FullGame: return Descents.On && !demo;
+            case CompendiumWhen.WithStyx: return !demo;
+            case CompendiumWhen.WithHubris: return HubrisSettings.Get().OnInThisBuild;
+            default: return true;
+        }
+    }
 }
 
 public enum CompendiumBlockType
@@ -57,6 +100,9 @@ public enum CompendiumBlockType
 public class CompendiumBlock
 {
     public CompendiumBlockType Type;
+
+    [Tooltip("Which version of the game this block is for.")]
+    public CompendiumWhen When;
 
     [TextArea(3, 14)]
     public string Text;

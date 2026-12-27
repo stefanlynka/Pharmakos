@@ -192,10 +192,9 @@ public class CompendiumScreen : MonoBehaviour
             Debug.LogWarning("Compendium: no page with id \"" + pageId + "\".");
     }
 
-    // ---- hidden pages (enemies not met yet) ----
+    // ---- hidden pages (enemies not met yet, other versions of the game) ----
 
-    static bool IsVisible(CompendiumPage page) =>
-        page != null && (string.IsNullOrEmpty(page.RequiresEncounter) || EncounterRecord.IsSeen(page.RequiresEncounter));
+    static bool IsVisible(CompendiumPage page) => page != null && page.IsVisible;
 
     List<int> VisiblePages(int chapter)
     {
@@ -207,9 +206,16 @@ public class CompendiumScreen : MonoBehaviour
         return result;
     }
 
-    // A hidden page resolves to the first visible page of its chapter.
+    // The visible page with this id. A hidden page resolves to the first visible page of its chapter.
     bool TryFindVisible(string pageId, out int c, out int p)
     {
+        for (c = 0; c < Book.Chapters.Count; c++)
+            foreach (int visiblePage in VisiblePages(c))
+                if (Book.Chapters[c].Pages[visiblePage].Id == pageId)
+                {
+                    p = visiblePage;
+                    return true;
+                }
         if (!Book.TryFind(pageId, out c, out p)) return false;
         if (IsVisible(Book.Chapters[c].Pages[p])) return true;
         List<int> visible = VisiblePages(c);
@@ -365,6 +371,7 @@ public class CompendiumScreen : MonoBehaviour
 
         foreach (CompendiumBlock block in page.Blocks)
         {
+            if (!block.When.IsNow()) continue;
             if (block.Type == CompendiumBlockType.Keywords)
             {
                 foreach (CompendiumKeywords.Entry keyword in CompendiumKeywords.Entries())

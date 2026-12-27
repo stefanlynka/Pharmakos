@@ -16,13 +16,17 @@ MonoBehaviour:
   Pages:
   - Id: styx
     Title: The River Styx
+    RequiresEncounter: 
+    When: 5
     Blocks:
     - Type: 2
+      When: 0
       Text: 
       Image: {fileID: 21300000, guid: 500a36033275c1c4cbd4210521299eaa, type: 3}
       Caption: The Styx tab of the Status screen shows what waits for you.
       ImageHeight: 420
     - Type: 0
+      When: 1
       Text: 'Everything you give in <b>Tribute</b> during a run drifts down the River
         Styx: cards given up at <link=node-temple>temples</link> or to events, <link=rituals>rituals</link>
         you replace, and trinkets you give away. <link=styx-tribute>Tribute</link>
@@ -30,12 +34,27 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+    - Type: 0
+      When: 4
+      Text: 'In the Third Descent, everything you give in <b>Tribute</b> drifts down
+        the River Styx: cards given up at <link=node-temple>temples</link> or to
+        events, <link=rituals>rituals</link> you replace, and trinkets you give away.
+        <link=styx-tribute>Tribute</link> lists them all.
+
+
+        The First and
+        Second Descents end before the river, so nothing is kept for it there.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
     - Type: 1
+      When: 0
       Text: The Styx deck
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: A deck of twenty cards waits at the river. It begins as ten <b>Shades</b>
         and ten <b>Haunts</b>, weak cards of the dead. Every card you lose takes
         the place of one of them, in the order you lost them; past twenty, they're
@@ -44,11 +63,13 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 1
+      When: 0
       Text: Crossing
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 1
       Text: 'Every path passes the river after the bosses. When you cross, you must
         <b>leave behind everything you carry</b>: your deck, your rituals and your
         trinkets. You take up the Styx deck and every trinket you gave in Tribute,
@@ -57,14 +78,32 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 4
+      Text: 'Every path passes the river after the second boss. When you cross, you
+        must <b>leave behind</b> your deck, your rituals and the trinkets you found
+        or bought. You take up the Styx deck and every trinket you gave in Tribute,
+        and choose up to <b>two</b> of your lost rituals to take with you.
+
+
+        <b>Gifts
+        cross with you:</b> boss boons, and the favours, blessings and anathemas
+        the gods gave you.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      When: 0
       Text: What you bring across is what you'll face the <b>Throne</b> with.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
   - Id: styx-tribute
     Title: Tribute
+    RequiresEncounter: 
+    When: 5
     Blocks:
     - Type: 0
+      When: 0
       Text: In Hecatomb, <b>Tribute</b> is anything you give up to the gods for the
         rest of the run. Each Tribute leaves your deck, your altars or your trinkets
         and drifts down the <link=styx>River Styx</link>, where it waits for the
@@ -73,23 +112,27 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 1
+      When: 0
       Text: What counts
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 5
+      When: 0
       Text: <b>Temples:</b> each <link=node-temple>temple</link> takes three cards
         from your deck, one at a time.
       Image: {fileID: 21300000, guid: 89a6720518aa3444bb7d4bbbafb61ec5, type: 3}
       Caption: 
       ImageHeight: 0
     - Type: 5
+      When: 0
       Text: <b>Replaced rituals:</b> when you <link=rituals-gaining>take a new ritual</link>,
         the one it replaces is given in Tribute.
       Image: {fileID: 21300000, guid: 065c7f65bb594bb40945640d792694e1, type: 3}
       Caption: 
       ImageHeight: 0
     - Type: 5
+      When: 0
       Text: <b>Some events:</b> Medusa turns every follower that costs 0 or 1 to
         stone, and Pygmalion trades your whole deck and both rituals for your last
         opponent's. Everything you lose goes to the Styx.
@@ -97,23 +140,41 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 5
+      When: 1
       Text: <b>Strings of Fate:</b> the first card you discard in each combat is
         given in Tribute. (A <link=styx-unlocks>Gift of the Styx</link>.)
       Image: {fileID: 21300000, guid: c6d336019aea62741a87d5d049f4d6fc, type: 3}
       Caption: 
       ImageHeight: 0
     - Type: 5
+      When: 4
+      Text: <b>Strings of Fate:</b> the first card you discard in each combat is
+        given in Tribute. (A <link=styx-unlocks>boon</link>.)
+      Image: {fileID: 21300000, guid: c6d336019aea62741a87d5d049f4d6fc, type: 3}
+      Caption: 
+      ImageHeight: 0
+    - Type: 5
+      When: 1
       Text: <b>Gates Beyond:</b> on the <b>Status</b> screen you can Tribute a ritual
         or trinket for a heartstring. (A <link=styx-unlocks>Gift of the Styx</link>.)
       Image: {fileID: 21300000, guid: 0434aed4243dfa04cbc27b3a99c1d598, type: 3}
       Caption: 
       ImageHeight: 0
+    - Type: 5
+      When: 4
+      Text: <b>Gates Beyond:</b> on the <b>Status</b> screen you can Tribute a ritual
+        or trinket for a heartstring. (A <link=styx-unlocks>boon</link>.)
+      Image: {fileID: 21300000, guid: 0434aed4243dfa04cbc27b3a99c1d598, type: 3}
+      Caption: 
+      ImageHeight: 0
     - Type: 1
+      When: 0
       Text: What doesn't
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: Cards you discard, followers that die in combat, and followers you <link=triggers>sacrifice</link>
         with cards like the Price Of spells all stay in your deck. None of them reach
         the Styx.
@@ -122,14 +183,18 @@ MonoBehaviour:
       ImageHeight: 0
   - Id: styx-planning
     Title: Planning the Crossing
+    RequiresEncounter: 
+    When: 5
     Blocks:
     - Type: 0
+      When: 0
       Text: Check the <b>Styx</b> tab of the Status screen as you go. It shows exactly
         what you would carry if you crossed now.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: 'Every Tribute does two things: it thins the deck you''re using now and
         builds the deck you''ll use at the end. A strong card given up at a temple
         is a strong card waiting at the river. Give up only weak cards and the Styx
@@ -138,6 +203,7 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: 'Rituals work the same way. A ritual you replace isn''t wasted: it''s
         one more choice at the river.'
       Image: {fileID: 0}
@@ -145,13 +211,17 @@ MonoBehaviour:
       ImageHeight: 0
   - Id: styx-unlocks
     Title: Gifts of the Styx
+    RequiresEncounter: 
+    When: 1
     Blocks:
     - Type: 2
+      When: 0
       Text: 
       Image: {fileID: 21300000, guid: f11ee4dd65d8cf94fa541bb0ca472404, type: 3}
       Caption: The Shears and the Hammer.
       ImageHeight: 340
     - Type: 0
+      When: 0
       Text: Beating each boss for the first time earns a gift that lasts across every
         future run. At the start of each run, after your starting devotion, you choose
         whether to take each one.
@@ -159,6 +229,7 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: '<b>Strings of Fate</b> (the Shears), earned by beating the Fates: the
         first card you discard in each combat is removed from your deck, and drifts
         to the Styx.'
@@ -166,13 +237,15 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: '<b>Gates Beyond</b> (the Hammer), earned by beating the Gate: open the
-        <b>Status</b> screen to Tribute a ritual or trinket for a heartstring. It can''t
-        be used during a fight, or between the last boss and the Styx.'
+        <b>Status</b> screen to Tribute a ritual or trinket for a heartstring. It
+        can''t be used during a fight, or between the last boss and the Styx.'
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: They're also strong ways to send what you'd like to keep down the river.
       Image: {fileID: 0}
       Caption: 

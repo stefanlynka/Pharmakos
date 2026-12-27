@@ -17,19 +17,23 @@ MonoBehaviour:
   - Id: enemy-index
     Title: Enemies
     RequiresEncounter: 
+    When: 0
     Blocks:
     - Type: 0
-      Text: Every foe you meet on the road to the Throne is recorded here. An enemy's
-        page appears once you've fought them.
+      When: 0
+      Text: Every foe you meet on the way down is recorded here. An enemy's page
+        appears once you've fought them.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 1
+      When: 0
       Text: Reading an enemy's page
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: <b>Rituals</b> are the altars the enemy brings. <b>Starts With</b> lists
         the trinkets they have from the first turn. <link=enemy-twist>Twist of Fate</link>
         is the free spell the gods hand them as the fight goes on, and what it grants.
@@ -38,6 +42,7 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: 'Enemies grow stronger the deeper you meet them: anything marked <i>deeper
         in the descent</i> only appears in later fights. See <link=enemies>The Enemy</link>
         for how they play.'
@@ -47,8 +52,10 @@ MonoBehaviour:
   - Id: enemy-twist
     Title: Twist of Fate
     RequiresEncounter: 
+    When: 0
     Blocks:
     - Type: 3
+      When: 0
       Text: 'Some foes are favoured by the gods. As a fight wears on, they are handed
         a <b>Twist of Fate</b>: a free spell that grants them a new trinket, which
         they keep for the rest of the fight.
@@ -60,11 +67,13 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 320
     - Type: 1
+      When: 0
       Text: Time is on their side
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: 'Every Twist of Fate makes the enemy stronger, and its gifts pile up.
         The longer a fight drags on, the further the gods tip it their way: take
         too many turns and you''ll find yourself overwhelmed. Strike while you still
@@ -73,11 +82,13 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 1
+      When: 0
       Text: Deeper, faster
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: 'Early in the descent the gods are slow to act, and a Twist of Fate is
         rare. The deeper you descend, the faster the tides of each battle turn: near
         the end a favoured foe may receive one every turn or two, and the bosses
@@ -88,8 +99,10 @@ MonoBehaviour:
   - Id: enemy-cyclops
     Title: The Cyclops' Pasture
     RequiresEncounter: Cyclops
+    When: 0
     Blocks:
     - Type: 7
+      When: 0
       Text: Cyclops
       Image: {fileID: 0}
       Caption: On a sunlit island the one-eyed shepherds graze their flocks and crush
@@ -100,8 +113,10 @@ MonoBehaviour:
   - Id: enemy-bacchanalia
     Title: Bacchanalia
     RequiresEncounter: Bacchanalia
+    When: 0
     Blocks:
     - Type: 7
+      When: 0
       Text: Bacchanalia
       Image: {fileID: 0}
       Caption: 'Dionysus'' revel has spilled into the hills: maenads, satyrs and
@@ -111,8 +126,10 @@ MonoBehaviour:
   - Id: enemy-labyrinth
     Title: The Labyrinth
     RequiresEncounter: Labyrinth
+    When: 0
     Blocks:
     - Type: 7
+      When: 0
       Text: Labyrinth
       Image: {fileID: 0}
       Caption: Daedalus built the maze beneath Knossos to hold the Minotaur, and
@@ -122,8 +139,10 @@ MonoBehaviour:
   - Id: enemy-troy
     Title: Troy
     RequiresEncounter: Troy
+    When: 0
     Blocks:
     - Type: 7
+      When: 0
       Text: Troy
       Image: {fileID: 0}
       Caption: Ten years of siege, and the walls still stand. Hector, Paris and their
@@ -133,8 +152,10 @@ MonoBehaviour:
   - Id: enemy-hunt
     Title: The Hunt
     RequiresEncounter: Hunt
+    When: 0
     Blocks:
     - Type: 7
+      When: 0
       Text: Hunt
       Image: {fileID: 0}
       Caption: 'Heroes have gathered to hunt in the forests of Calydon: Atalanta,
@@ -144,8 +165,10 @@ MonoBehaviour:
   - Id: enemy-seasidecliffs
     Title: The Seaside Cliffs
     RequiresEncounter: SeasideCliffs
+    When: 0
     Blocks:
     - Type: 7
+      When: 0
       Text: SeasideCliffs
       Image: {fileID: 0}
       Caption: The narrow strait between Scylla and Charybdis, where sirens sing
@@ -155,8 +178,10 @@ MonoBehaviour:
   - Id: enemy-caves
     Title: The Caves
     RequiresEncounter: Caves
+    When: 0
     Blocks:
     - Type: 7
+      When: 0
       Text: Caves
       Image: {fileID: 0}
       Caption: 'Deep under the earth lie the lairs of the monster-children of Typhon
@@ -166,8 +191,10 @@ MonoBehaviour:
   - Id: enemy-trials
     Title: The Trials
     RequiresEncounter: Trials
+    When: 0
     Blocks:
     - Type: 7
+      When: 0
       Text: Trials
       Image: {fileID: 0}
       Caption: 'The labours of Heracles, met from the other side: the Nemean Lion,
@@ -177,8 +204,10 @@ MonoBehaviour:
   - Id: enemy-delphi
     Title: Delphi
     RequiresEncounter: Delphi
+    When: 0
     Blocks:
     - Type: 7
+      When: 0
       Text: Delphi
       Image: {fileID: 0}
       Caption: Apollo's oracle sits above the world's navel, and her priests already
@@ -188,8 +217,10 @@ MonoBehaviour:
   - Id: enemy-argonauts
     Title: The Argonauts
     RequiresEncounter: Argonauts
+    When: 0
     Blocks:
     - Type: 7
+      When: 0
       Text: Argonauts
       Image: {fileID: 0}
       Caption: 'The crew of the Argo sailed to the edge of the world for a golden
@@ -201,8 +232,10 @@ MonoBehaviour:
   - Id: enemy-calydon
     Title: Calydon
     RequiresEncounter: Calydon
+    When: 0
     Blocks:
     - Type: 7
+      When: 0
       Text: Calydon
       Image: {fileID: 0}
       Caption: A king forgot one goddess in his harvest offerings, and she sent a
@@ -213,8 +246,10 @@ MonoBehaviour:
   - Id: enemy-colchis
     Title: Colchis
     RequiresEncounter: Colchis
+    When: 0
     Blocks:
     - Type: 7
+      When: 0
       Text: Colchis
       Image: {fileID: 0}
       Caption: "King Ae\xEBtes sows dragon's teeth, and soldiers climb out of the
@@ -224,8 +259,10 @@ MonoBehaviour:
   - Id: enemy-gorgons
     Title: The Gorgons
     RequiresEncounter: Gorgons
+    When: 0
     Blocks:
     - Type: 7
+      When: 0
       Text: Gorgons
       Image: {fileID: 0}
       Caption: 'Medusa had two sisters, and nobody ever took their heads. Euryale
@@ -236,8 +273,10 @@ MonoBehaviour:
   - Id: enemy-aeaea
     Title: Aeaea
     RequiresEncounter: Aeaea
+    When: 0
     Blocks:
     - Type: 7
+      When: 0
       Text: Aeaea
       Image: {fileID: 0}
       Caption: Circe pours the wine herself, and by the end of the cup her guests
@@ -247,8 +286,10 @@ MonoBehaviour:
   - Id: enemy-asphodel
     Title: The Asphodel Fields
     RequiresEncounter: Asphodel
+    When: 0
     Blocks:
     - Type: 7
+      When: 0
       Text: Asphodel
       Image: {fileID: 0}
       Caption: 'Most of the dead come here: neither good enough for Elysium nor bad
@@ -258,8 +299,10 @@ MonoBehaviour:
   - Id: enemy-tartarus
     Title: Tartarus
     RequiresEncounter: Tartarus
+    When: 0
     Blocks:
     - Type: 7
+      When: 0
       Text: Tartarus
       Image: {fileID: 0}
       Caption: The great offenders are still at their punishments. Sisyphus gathers
@@ -270,8 +313,10 @@ MonoBehaviour:
   - Id: enemy-furies
     Title: The Furies
     RequiresEncounter: Furies
+    When: 0
     Blocks:
     - Type: 7
+      When: 0
       Text: Furies
       Image: {fileID: 0}
       Caption: Alecto, Megaera and Tisiphone punish those who break faith with the
@@ -281,8 +326,10 @@ MonoBehaviour:
   - Id: enemy-houseofsleep
     Title: The House of Sleep
     RequiresEncounter: HouseOfSleep
+    When: 0
     Blocks:
     - Type: 7
+      When: 0
       Text: HouseOfSleep
       Image: {fileID: 0}
       Caption: By the river of forgetting there is a house with no doors, so that
@@ -293,19 +340,92 @@ MonoBehaviour:
   - Id: enemy-elysium
     Title: Elysium
     RequiresEncounter: Elysium
+    When: 0
     Blocks:
     - Type: 7
+      When: 0
       Text: Elysium
       Image: {fileID: 0}
       Caption: The heroes of Troy rest here from both sides of the wall, whole again
         and with nothing left to fear. Achilles and Hector share a table now. They
         still remember how to fight.
       ImageHeight: 0
+  - Id: enemy-lethe
+    Title: The River Lethe
+    RequiresEncounter: Lethe
+    When: 0
+    Blocks:
+    - Type: 7
+      When: 0
+      Text: Lethe
+      Image: {fileID: 0}
+      Caption: One mouthful of this water and you forget your own name. The naiads
+        reach into your hand and take a card as they arrive, and the dead who drank
+        here leave your followers too dazed to hit hard. Play what matters before
+        it slips away.
+      ImageHeight: 0
+  - Id: enemy-phlegethon
+    Title: The River of Fire
+    RequiresEncounter: Phlegethon
+    When: 0
+    Blocks:
+    - Type: 7
+      When: 0
+      Text: Phlegethon
+      Image: {fileID: 0}
+      Caption: Phlegethon burns without a sound and never goes out. While it flows,
+        everyone on your side is scorched at the end of each of its turns, and the
+        cinder shades it spits out burn you once more as they fall. Small followers
+        don't last here.
+      ImageHeight: 0
+  - Id: enemy-crossroads
+    Title: The Crossroads
+    RequiresEncounter: Crossroads
+    When: 0
+    Blocks:
+    - Type: 7
+      When: 0
+      Text: Crossroads
+      Image: {fileID: 0}
+      Caption: Where three roads meet at night, leave something for Hecate and don't
+        look back. Her hounds arrive two at a time, and her torchbearers burn brighter
+        with every spell she casts. Put the torches out first.
+      ImageHeight: 0
+  - Id: enemy-garden
+    Title: The Garden of Persephone
+    RequiresEncounter: Garden
+    When: 0
+    Blocks:
+    - Type: 7
+      When: 0
+      Text: Garden
+      Image: {fileID: 0}
+      Caption: 'She planted it when she thought she''d be staying, and it has run
+        wild since she left. The pomegranate trees shelter whatever grows beside
+        them, and the owl that once told on her still watches everyone who comes
+        in. Break through early: the wall only gets thicker.'
+      ImageHeight: 0
+  - Id: enemy-hundredhanders
+    Title: The Hundred-Handers
+    RequiresEncounter: HundredHanders
+    When: 0
+    Blocks:
+    - Type: 7
+      When: 0
+      Text: HundredHanders
+      Image: {fileID: 0}
+      Caption: Three brothers with a hundred hands and fifty heads each guard the
+        bronze gates of Tartarus. There are never many of them, and there don't need
+        to be. Briareus stands in front and hits everyone near him, and Cottus hits
+        twice as often as he should.
+      ImageHeight: 0
   - Id: enemy-archiereus
     Title: Archiereus
     RequiresEncounter: Archiereus
+    When: 0
     Blocks:
     - Type: 7
+      When: 0
       Text: Archiereus:portrait
       Image: {fileID: 0}
       Caption: The high priest of the temples. Refuse the gods their Tribute and
@@ -313,11 +433,13 @@ MonoBehaviour:
         rituals drawn from the gods' own devotions.
       ImageHeight: 0
     - Type: 1
+      When: 0
       Text: The fight
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: 'You meet Archiereus only by refusing a temple''s Tribute. He has 5 Gold
         each turn and two rituals chosen at random from the starting devotions''
         rituals. Beat him and the gods relent: you win a heartstring, a choice of
@@ -326,6 +448,7 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 7
+      When: 0
       Text: Archiereus:lists
       Image: {fileID: 0}
       Caption: 
@@ -333,8 +456,10 @@ MonoBehaviour:
   - Id: enemy-fates
     Title: The Fates
     RequiresEncounter: Fates
+    When: 0
     Blocks:
     - Type: 7
+      When: 0
       Text: Fates:portrait
       Image: {fileID: 0}
       Caption: Clotho spins the thread of every life, Lachesis measures it, and Atropos
@@ -342,11 +467,13 @@ MonoBehaviour:
         are, because they are about to become you.
       ImageHeight: 0
     - Type: 1
+      When: 0
       Text: A reflection of you
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: 'The Fates fight with <b>a copy of everything you carry</b> when the
         fight begins: your deck, your two rituals and your trinkets. Their battle
         row starts with followers drawn from your own deck.'
@@ -354,6 +481,7 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: Every turn they are handed a <b>Twist of Fate</b>, and each one grants
         them a random trinket from every trinket in the game. The longer the fight
         runs, the further their copy of you outgrows the original.
@@ -361,6 +489,7 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: They have 50 health. Whatever your deck does best, expect it done back
         to you, so think about how your own strategy could be beaten before you choose
         this road. Beating the Fates for the first time earns the <link=styx-unlocks>Strings
@@ -369,6 +498,7 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 7
+      When: 0
       Text: Fates:lists
       Image: {fileID: 0}
       Caption: 
@@ -376,8 +506,10 @@ MonoBehaviour:
   - Id: enemy-thegate
     Title: The Gate
     RequiresEncounter: TheGate
+    When: 0
     Blocks:
     - Type: 7
+      When: 0
       Text: TheGate:portrait
       Image: {fileID: 0}
       Caption: Somewhere below the world there is a gate, and it has been holding
@@ -385,11 +517,13 @@ MonoBehaviour:
         behind it has had all of eternity to grow.
       ImageHeight: 0
     - Type: 1
+      When: 0
       Text: An ever-growing horde
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: 'The Gate starts with a random line of monsters on its battle row and
         a deck built almost entirely to make more: <b>Eyes in the Dark</b> summons
         one or more monsters, <b>Gnaw</b> tears at a follower to heal itself, and
@@ -398,6 +532,7 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: 'Every turn its <b>Twist of Fate</b> grants <b>Creaking Open</b>: one
         more Gold every turn, for the rest of the fight. Each turn it can afford
         more monsters than the last, so a long fight belongs to the Gate. Break through
@@ -406,12 +541,14 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: It has 50 health. Beating the Gate for the first time earns <link=styx-unlocks>Gates
         Beyond</link>.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 7
+      When: 0
       Text: TheGate:lists
       Image: {fileID: 0}
       Caption: 
@@ -419,8 +556,10 @@ MonoBehaviour:
   - Id: enemy-serpent
     Title: The Serpent
     RequiresEncounter: Serpent
+    When: 0
     Blocks:
     - Type: 7
+      When: 0
       Text: Serpent
       Image: {fileID: 0}
       Caption: You weren't looking where you walked. She was. The serpent in the
@@ -431,8 +570,10 @@ MonoBehaviour:
   - Id: enemy-argus
     Title: Argus Panoptes
     RequiresEncounter: Argus
+    When: 0
     Blocks:
     - Type: 7
+      When: 0
       Text: Argus
       Image: {fileID: 0}
       Caption: Hera's watchman has a hundred eyes and never closes them all. He sees
@@ -442,8 +583,10 @@ MonoBehaviour:
   - Id: enemy-judges
     Title: The Judges
     RequiresEncounter: Judges
+    When: 0
     Blocks:
     - Type: 7
+      When: 0
       Text: Judges
       Image: {fileID: 0}
       Caption: Minos, Rhadamanthus and Aeacus weigh every life that comes down to
@@ -454,8 +597,10 @@ MonoBehaviour:
   - Id: enemy-thanatos
     Title: Thanatos
     RequiresEncounter: Thanatos
+    When: 0
     Blocks:
     - Type: 7
+      When: 0
       Text: Thanatos
       Image: {fileID: 0}
       Caption: 'Death himself, with nothing to do since the throne was left empty.
@@ -466,8 +611,10 @@ MonoBehaviour:
   - Id: enemy-eidolon
     Title: The Eidolon
     RequiresEncounter: Eidolon
+    When: 0
     Blocks:
     - Type: 7
+      When: 0
       Text: Eidolon
       Image: {fileID: 0}
       Caption: 'It looks like her. It isn''t her. An eidolon wears the shape of whoever
@@ -478,8 +625,10 @@ MonoBehaviour:
   - Id: enemy-throne
     Title: The Throne
     RequiresEncounter: Throne
+    When: 0
     Blocks:
     - Type: 7
+      When: 0
       Text: Throne:portrait
       Image: {fileID: 0}
       Caption: 'At the bottom of everything stands the throne of the Underworld,
@@ -488,11 +637,13 @@ MonoBehaviour:
         next to fall strikes harder.'
       ImageHeight: 0
     - Type: 1
+      When: 0
       Text: A willing sacrifice
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: 'The Throne begins with Cerberus between two Keres, and almost everything
         it does feeds on death. Its deck rewards every follower that dies: Erinyes
         burn you, Keres grow stronger, Charon collects Gold, and Vengeance gets cheaper.'
@@ -500,6 +651,7 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: It doesn't wait for its followers to fall. Its <b>Dionysus</b> ritual
         sacrifices them for Gold, cards and life, and its <b>Hades</b> ritual raises
         the last one to die at the end of each of its turns. Every turn its <b>Twist
@@ -510,6 +662,7 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: And it remembers you. <b>The Lost Return</b> summons, each turn, a follower
         you gave in <link=styx-tribute>Tribute</link> this run. The Throne has 60
         health. What you carry across the <link=styx>River Styx</link> is all you
@@ -518,6 +671,7 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 7
+      When: 0
       Text: Throne:lists
       Image: {fileID: 0}
       Caption: 
@@ -525,8 +679,10 @@ MonoBehaviour:
   - Id: enemy-unseen
     Title: The Unseen
     RequiresEncounter: Unseen
+    When: 0
     Blocks:
     - Type: 7
+      When: 0
       Text: Unseen
       Image: {fileID: 0}
       Caption: Hades left his throne, and he left something in it. When the Throne

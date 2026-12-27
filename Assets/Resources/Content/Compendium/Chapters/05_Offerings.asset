@@ -16,8 +16,11 @@ MonoBehaviour:
   Pages:
   - Id: offerings
     Title: The Four Offerings
+    RequiresEncounter: 
+    When: 0
     Blocks:
     - Type: 0
+      When: 0
       Text: Everything you do in combat is an offering to the gods. There are four,
         <b>Blood, Bone, Crop and Scroll</b>; they collect in the corner of the board
         as you make them, and pay for your <link=rituals>rituals</link>.
@@ -25,29 +28,34 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 5
+      When: 0
       Text: '<b>Blood</b>: when a player''s life changes on your turn, yours or the
         enemy''s, you gain that much Blood. Healing counts as well as damage.'
       Image: {fileID: 21300000, guid: ece3c1f1002605a49a46f99d30dc6ca6, type: 3}
       Caption: 
       ImageHeight: 0
     - Type: 5
+      When: 0
       Text: '<b>Bone</b>: when a follower dies on your turn, yours or the enemy''s,
         you gain one Bone.'
       Image: {fileID: 21300000, guid: 06bcb989754e8ae47920e9a643361c77, type: 3}
       Caption: 
       ImageHeight: 0
     - Type: 5
+      When: 0
       Text: '<b>Crop</b>: when a follower is summoned on your turn, on either side,
         you gain one Crop.'
       Image: {fileID: 21300000, guid: 3614ecf737125d24a8345f1de1a46e8a, type: 3}
       Caption: 
       ImageHeight: 0
     - Type: 5
+      When: 0
       Text: '<b>Scroll</b>: when you play a spell, you gain one Scroll.'
       Image: {fileID: 21300000, guid: e9282d29cf3be3244a8729268aad6f03, type: 3}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: '<b>Gold</b> isn''t an offering: it''s what you spend on cards, 4 each
         turn (see <link=turns>Turns</link>). It sits beside your offerings on the
         board.
@@ -58,20 +66,25 @@ MonoBehaviour:
       ImageHeight: 0
   - Id: offerings-use
     Title: Using Offerings
+    RequiresEncounter: 
+    When: 0
     Blocks:
     - Type: 2
+      When: 0
       Text: 
       Image: {fileID: 21300000, guid: a26b5db3ba141e947a0e6e307a767e3b, type: 3}
       Caption: Your offerings (Blood, Bone, Crop, Scroll) beside your Gold and your
         deck.
       ImageHeight: 230
     - Type: 0
+      When: 0
       Text: 'Offerings pay for <b>rituals</b>: each ritual''s cost is carved on its
         altar. Cards are paid for with Gold instead.'
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: 'Offerings <b>vanish at the end of your turn</b>, just as unspent Gold
         does. A costly ritual takes a turn built for it: a follower that dies when
         it enters makes Crop and Bone, an attack on the enemy makes Blood, a cheap
@@ -80,12 +93,14 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: It doesn't matter whose follower dies or whose life changes, only that
         it happens on your turn. A trade where both followers die makes two Bones.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: Some <link=trinkets>trinkets</link> make your rituals cost less, or give
         you more Gold.
       Image: {fileID: 0}

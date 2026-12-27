@@ -16,8 +16,11 @@ MonoBehaviour:
   Pages:
   - Id: card-anatomy
     Title: Reading a Card
+    RequiresEncounter: 
+    When: 0
     Blocks:
     - Type: 3
+      When: 0
       Text: '<b>Top left:</b> the Gold cost to play it.
 
         <b>Frame:</b> green
@@ -33,12 +36,14 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 320
     - Type: 0
+      When: 0
       Text: Hover over a card to see a reminder for each keyword it mentions, and
         to read cards it creates.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 2
+      When: 0
       Text: 
       Image: {fileID: 21300000, guid: 1ea61c6e8b3063a4a89f7d3b3384ee94, type: 3}
       Caption: Hovering Atalanta shows the Archer reminder and the Smite she adds
@@ -46,27 +51,35 @@ MonoBehaviour:
       ImageHeight: 330
   - Id: keywords
     Title: Keywords
+    RequiresEncounter: 
+    When: 0
     Blocks:
     - Type: 0
+      When: 0
       Text: Keywords are abilities common enough to have a name. Hover over a follower
         or card with a keyword to see its reminder in the game.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 6
+      When: 0
       Text: 
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
   - Id: triggers
     Title: Triggers
+    RequiresEncounter: 
+    When: 0
     Blocks:
     - Type: 0
+      When: 0
       Text: 'Many abilities begin with a trigger: the moment they happen.'
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: '<b>On Enter</b>: when this follower is played or summoned.
 
         <b>On
@@ -95,11 +108,13 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 1
+      When: 0
       Text: Sacrifice
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 5
       Text: 'Some spells and rituals <b>sacrifice</b> one of your followers: it dies,
         its <b>On Death</b> abilities trigger, and the death produces a Bone like
         any other. A sacrificed follower stays in your deck: only <link=styx-tribute>Tribute</link>
@@ -107,12 +122,24 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+    - Type: 0
+      When: 3
+      Text: 'Some spells and rituals <b>sacrifice</b> one of your followers: it dies,
+        its <b>On Death</b> abilities trigger, and the death produces a Bone like
+        any other. A sacrificed follower stays in your deck: only the Tribute you
+        give at <link=node-temple>temples</link> and some <link=node-event>events</link>
+        takes cards away for good.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
     - Type: 1
+      When: 0
       Text: Abilities that reach further
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: Some followers grant abilities to their <b>neighbours</b> or react when
         an <b>adjacent</b> follower does something. Place them carefully.
       Image: {fileID: 0}
@@ -120,47 +147,72 @@ MonoBehaviour:
       ImageHeight: 0
   - Id: your-deck
     Title: Your Deck
+    RequiresEncounter: 
+    When: 0
     Blocks:
     - Type: 0
+      When: 0
       Text: Your deck changes all through the run.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 1
+      When: 0
       Text: Adding cards
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: Combat rewards, the <link=node-market>Market</link>, and some <link=node-event>events</link>
         add cards.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 1
+      When: 0
       Text: Removing cards
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 1
       Text: <link=node-temple>Temples</link> take three cards each visit, and some
         events remove cards too. Every card you remove drifts down the <link=styx>River
         Styx</link>.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+    - Type: 0
+      When: 3
+      Text: <link=node-temple>Temples</link> take three cards each visit, and some
+        events remove cards too.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      When: 4
+      Text: <link=node-temple>Temples</link> take three cards each visit, and some
+        events remove cards too. In the Third Descent, every card you remove drifts
+        down the <link=styx>River Styx</link>.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
     - Type: 1
+      When: 0
       Text: Seeing your deck
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: The <b>Status</b> button shows your whole deck at any time. In combat,
         click your draw pile.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: A lean deck draws its best cards more often. Take cards that make your
         turns stronger, not just bigger.
       Image: {fileID: 0}

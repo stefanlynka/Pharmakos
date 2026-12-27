@@ -16,13 +16,17 @@ MonoBehaviour:
   Pages:
   - Id: overview
     Title: Welcome to Hecatomb
+    RequiresEncounter: 
+    When: 0
     Blocks:
     - Type: 2
+      When: 0
       Text: 
       Image: {fileID: 21300000, guid: c091806930000f242b6633e1ea00e056, type: 3}
-      Caption: 'The overworld: every hex is an encounter on the road to the Throne.'
+      Caption: 'The overworld: every hex is an encounter on the way down.'
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: 'A <b>hecatomb</b> was the greatest sacrifice the Greeks could make:
         a hundred offerings burned for the gods. Here, you make it one turn at a
         time.'
@@ -30,6 +34,7 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 1
       Text: Each run is a descent toward the <b>Throne</b> of the underworld. You
         cross a map of encounters, fight with a deck of <b>Followers</b> and <b>Spells</b>,
         call on the gods through <b>Rituals</b>, and gather <b>Trinkets</b> that
@@ -38,6 +43,18 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 2
+      Text: 'The dead have stopped staying dead, and Orpheus is going down to find
+        out why. Each run is a <link=descents>Descent</link>: you cross a map of
+        encounters, fight with a deck of <b>Followers</b> and <b>Spells</b>, call
+        on the gods through <b>Rituals</b>, and gather <b>Trinkets</b> that bend
+        the rules in your favour. Beat the boss at the end of the road to win the
+        run.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      When: 1
       Text: You won't get there unchanged. Temples demand Tribute, and everything
         you give up drifts down the <link=styx>River Styx</link>, where it waits
         for you before the final fight.
@@ -45,6 +62,24 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 3
+      Text: You won't get there unchanged. Temples demand Tribute, and what you give
+        up is gone for the rest of the run. And if a single turn grows too powerful,
+        a <link=hecatombs>god</link> will come down to stop you.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      When: 4
+      Text: You won't get there unchanged. Temples demand Tribute, and in the Third
+        Descent everything you give up drifts down the <link=styx>River Styx</link>,
+        where it waits for you before the final fight. And if a single turn grows
+        too powerful, a <link=hecatombs>god</link> will come down to stop you.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      When: 0
       Text: 'This compendium explains each part of the game. Pick a chapter on the
         left, use the arrows below the page to read on, and look for the <b>?</b>
         buttons around the game: each one opens the page about what you''re looking
@@ -54,24 +89,30 @@ MonoBehaviour:
       ImageHeight: 0
   - Id: run
     Title: A Run at a Glance
+    RequiresEncounter: 
+    When: 0
     Blocks:
     - Type: 1
+      When: 0
       Text: Starting out
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: Every run begins with a choice of three <link=devotions>starting devotions</link>,
         each a ritual, three cards and a trinket to add to your starting deck.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 1
+      When: 0
       Text: The descent
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 1
       Text: 'You then cross the <link=map>overworld</link> one row at a time, choosing
         between the hexes ahead of you: <link=node-combat>combats</link>, <link=node-temple>temples</link>,
         <link=node-market>markets</link> and <link=node-event>events</link>. Toward
@@ -80,12 +121,33 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+    - Type: 0
+      When: 3
+      Text: 'You then cross the <link=map>overworld</link> one row at a time, choosing
+        between the hexes ahead of you: <link=node-combat>combats</link>, <link=node-temple>temples</link>,
+        <link=node-market>markets</link> and <link=node-event>events</link>. The
+        road ends at a choice of two <link=node-boss>bosses</link>. Beat one to win.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      When: 4
+      Text: 'You then cross the <link=map>overworld</link> one row at a time, choosing
+        between the hexes ahead of you: <link=node-combat>combats</link>, <link=node-temple>temples</link>,
+        <link=node-market>markets</link> and <link=node-event>events</link>. A <link=node-boss>boss</link>
+        waits at the end of each stretch of road. How far down the road goes depends
+        on the <link=descents>Descent</link> you chose.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
     - Type: 1
+      When: 0
       Text: Losing
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: Your health is full at the start of every combat. If a blow would kill
         you, a <link=heartstrings>heartstring</link> breaks instead. If you take
         a killing blow with no heartstrings left, the run is over.
@@ -93,26 +155,116 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 1
+      When: 0
       Text: What carries over
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 1
       Text: 'Runs are separate: you start each one with the same deck. The only lasting
         rewards are the <link=styx-unlocks>gifts</link> you earn by beating each
         boss for the first time.'
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+    - Type: 0
+      When: 3
+      Text: 'Runs are separate: you start each one with the same deck. What lasts
+        are the <link=styx-unlocks>gifts</link> you earn by beating each boss for
+        the first time.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      When: 4
+      Text: 'Runs are separate: you start each one with the same deck. What lasts
+        are the <link=descents>Descents</link> you''ve opened and the <link=styx-unlocks>boons</link>
+        you earn by beating each boss for the first time.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: descents
+    Title: The Three Descents
+    RequiresEncounter: 
+    When: 2
+    Blocks:
+    - Type: 0
+      When: 0
+      Text: The road down is walked in three <b>Descents</b>, each longer than the
+        last. You choose one from the main menu when you start a new run. Winning
+        a Descent ends the run and opens the next one for good.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      When: 0
+      Text: The First Descent
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      When: 0
+      Text: The living world, where the dead are getting up again. The road ends
+        at a choice of two <link=node-boss>bosses</link>.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      When: 4
+      Text: The Second Descent
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      When: 4
+      Text: 'Past that boss, and down into the land of the dead: new enemies, and
+        a second boss at the end. The first boss you beat gives you its <link=styx-unlocks>boon</link>
+        for the rest of the run.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      When: 4
+      Text: The Third Descent
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      When: 4
+      Text: All the way down. From the first temple on, everything you give in Tribute
+        is carried off by the <link=styx>River Styx</link>. After the second boss
+        you cross it, take up what you gave away, and go on to the <b>Throne</b>.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      When: 3
+      Text: The Second and Third
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      When: 3
+      Text: The demo holds the First Descent. The Second goes on into the land of
+        the dead, and the Third crosses the River Styx to the Throne of the underworld.
+        Both are in the full game, coming soon.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
   - Id: devotions
     Title: Starting Devotions
+    RequiresEncounter: 
+    When: 0
     Blocks:
     - Type: 2
+      When: 0
       Text: 
       Image: {fileID: 21300000, guid: a74a7bef0c01f154a8e6c1543c15b84b, type: 3}
       Caption: Choose one devotion to begin your run.
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: 'Every run starts with the same fifteen-card deck. Before you set out,
         you choose one of three <b>starting devotions</b> to add to it: a god''s
         <link=rituals>ritual</link>, three cards that suit it, and a <link=trinkets>trinket</link>.'
@@ -120,6 +272,7 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: The ritual goes on one of your two altars; the other starts empty until
         a <link=node-temple>temple</link> or an <link=node-event>event</link> offers
         you more.
@@ -127,20 +280,39 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 1
       Text: Once you've beaten a boss, you'll also be offered the <link=styx-unlocks>Gifts
         of the Styx</link> you've earned before the run begins.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+    - Type: 0
+      When: 3
+      Text: Once you've beaten a boss, you'll also be offered the <link=styx-unlocks>gifts</link>
+        you've earned before the run begins.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      When: 4
+      Text: Once you've beaten a boss, you'll also choose one of the <link=styx-unlocks>boons</link>
+        you've earned to bring with you.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
   - Id: controls
     Title: Controls
+    RequiresEncounter: 
+    When: 0
     Blocks:
     - Type: 1
+      When: 0
       Text: Mouse
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: '<b>Hover</b> over almost anything to read about it: cards, followers
         on the board, altars, trinkets and offerings.
 
@@ -157,11 +329,13 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 1
+      When: 0
       Text: Keyboard
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: '<b>Escape</b> opens the pause menu, and closes any viewer or menu that''s
         open.
 
@@ -174,11 +348,13 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 1
+      When: 0
       Text: Buttons in the corner
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 1
       Text: '<b>Status</b> shows your deck, rituals, trinkets and heartstrings, and
         what waits at the Styx. <b>Map</b> shows the overworld during an encounter
         so you can plan your route. Neither lets time pass: combat is frozen while
@@ -186,36 +362,61 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+    - Type: 0
+      When: 2
+      Text: '<b>Status</b> shows your deck, rituals, trinkets and heartstrings. <b>Map</b>
+        shows the overworld during an encounter so you can plan your route. Neither
+        lets time pass: combat is frozen while they''re open.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
   - Id: status-screen
     Title: The Status Screen
+    RequiresEncounter: 
+    When: 0
     Blocks:
     - Type: 2
+      When: 0
       Text: 
       Image: {fileID: 21300000, guid: e1eac633e71e62e4386e45ba91090e9a, type: 3}
       Caption: The Possessions tab.
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: The <b>Status</b> button opens a record of your run.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: <b>Possessions</b> lists every card in your deck, your two rituals, your
         trinkets and your heartstrings.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 1
       Text: <b>The Styx</b> shows what you've given up so far and what you would
         carry to the final fight if you crossed the river now. See <link=styx>The
         River Styx</link>.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+    - Type: 0
+      When: 4
+      Text: In the Third Descent there's a second tab. <b>The Styx</b> shows what
+        you've given up so far and what you would carry to the final fight if you
+        crossed the river now. See <link=styx>The River Styx</link>.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
   - Id: library
     Title: The Library
+    RequiresEncounter: 
+    When: 0
     Blocks:
     - Type: 0
+      When: 0
       Text: The <b>Library</b> keeps a record of every card, ritual and trinket you've
         come across, across all your runs. Open it with the <b>Library</b> button
         below this book, or from the pause menu.
@@ -223,11 +424,13 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 1
+      When: 0
       Text: Discovering
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: 'Anything you see face-up joins the Library: cards in your hand and on
         either side of the battlefield, the spells your enemies cast, and every card,
         ritual and trinket you''re offered, whether you take it or not.
@@ -239,11 +442,13 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 1
+      When: 0
       Text: Filters
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: 'Browse <b>Cards</b>, <b>Rituals</b> and <b>Trinkets</b> with the tabs,
         and narrow the list with the filters above it: a card''s type, cost or <link=keywords>keyword</link>,
         a ritual''s god, and whether something is yours to find or only used by your
@@ -255,8 +460,11 @@ MonoBehaviour:
       ImageHeight: 0
   - Id: saving
     Title: Saving and Continuing
+    RequiresEncounter: 
+    When: 0
     Blocks:
     - Type: 0
+      When: 0
       Text: Your run is saved every time you return to the <b>map</b>. Quit whenever
         you like and choose <b>Continue</b> on the main menu to carry on from the
         map.
@@ -264,6 +472,7 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: Progress inside an encounter isn't saved. If you quit in the middle of
         a combat, temple, market or event, you'll return to the map as you last left
         it and play that encounter again.
@@ -271,6 +480,7 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: <b>Abandon Run</b> on the main menu ends your saved run for good, so
         you can start a new one.
       Image: {fileID: 0}

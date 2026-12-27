@@ -16,8 +16,11 @@ MonoBehaviour:
   Pages:
   - Id: rituals
     Title: Altars and Rituals
+    RequiresEncounter: 
+    When: 0
     Blocks:
     - Type: 3
+      When: 0
       Text: You have two altars at the left of the board, each holding a <b>ritual</b>.
         A ritual's name hints at its weight (a <b>Minor</b> ritual is usually smaller
         and cheaper than a <b>Major</b> one), but either kind can sit on either altar.
@@ -25,6 +28,7 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 380
     - Type: 0
+      When: 0
       Text: A ritual's cost is carved below it in <link=offerings>Blood, Bone, Crop
         and Scroll</link>. When you've made enough offerings on your turn, its altar
         catches fire (see <link=gods>The Gods</link>).
@@ -32,11 +36,13 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 1
+      When: 0
       Text: Using a ritual
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: Click a burning altar, then click its target (or drag from one to the
         other). The offerings are spent and the god answers. Many rituals target
         your own portrait.
@@ -44,37 +50,45 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: A ritual isn't used up. If you can pay for it again in the same turn,
         you can use it again.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: Hover over an altar to read its ritual.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
   - Id: rituals-gaining
     Title: Gaining Rituals
+    RequiresEncounter: 
+    When: 0
     Blocks:
     - Type: 0
+      When: 0
       Text: Your first ritual comes from your <link=devotions>starting devotion</link>,
         which leaves your other altar empty.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: You're offered more after every <link=node-temple>temple</link>, from
         some <link=node-event>events</link>, and after beating Archiereus.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 2
+      When: 0
       Text: 
       Image: {fileID: 21300000, guid: 15413f01c9f57bc4ba7ba18c19d87f10, type: 3}
       Caption: Drag rituals between the offers and your altars.
       ImageHeight: 360
     - Type: 0
+      When: 0
       Text: On the ritual screen, your two altars sit beside the two offered rituals.
         <b>Drag</b> an offered ritual onto one of your altars to swap it in, in either
         slot. Whatever is on your altars when you press Continue is yours.
@@ -82,21 +96,34 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 1
       Text: 'A ritual you replace isn''t lost forever: it drifts down the <link=styx>River
         Styx</link>, where you can reclaim it before the final fight.'
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+    - Type: 0
+      When: 4
+      Text: 'In the Third Descent, a ritual you replace isn''t lost forever: it drifts
+        down the <link=styx>River Styx</link>, where you can reclaim it before the
+        final fight.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
   - Id: gods
     Title: The Gods
+    RequiresEncounter: 
+    When: 0
     Blocks:
     - Type: 2
+      When: 0
       Text: 
       Image: {fileID: 21300000, guid: f340b62b57c9a0d48afef049eeb09fa6, type: 3}
       Caption: Zeus and Poseidon, Hades and Aphrodite, Ares and Hermes, Demeter and
         Apollo, each ready to use.
       ImageHeight: 330
     - Type: 0
+      When: 0
       Text: 'Every ritual belongs to a god, and each god''s altar is dressed in its
         own stone so you can tell them apart at a glance: Zeus in storm slate and
         gold, Poseidon in sea-green marble, Hades in bone, Aphrodite in rose.'
@@ -104,6 +131,7 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: Each god has its own way of winning. Zeus strikes, Hades raises the dead,
         Ares rewards killing, Hermes steals and deals in spells, Demeter thrives
         on the cycle of life and death. Pair a ritual with cards that make its offerings,
@@ -112,8 +140,122 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: The gods you can call on include Aphrodite, Apollo, Ares, Athena, Demeter,
         Dionysus, Hades, Hephaestus, Hera, Hermes, Hestia, Poseidon and Zeus.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: hecatombs
+    Title: Hecatombs
+    RequiresEncounter: 
+    When: 6
+    Blocks:
+    - Type: 2
+      When: 0
+      Text: 
+      Image: {fileID: 21300000, guid: 36c17a5474295c02d9d788e02888ef11, type: 3}
+      Caption: The counter fills as your rituals spend offerings.
+      ImageHeight: 0
+    - Type: 0
+      When: 0
+      Text: The gods don't mind being asked for help. They do mind being outshone.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      When: 0
+      Text: 'The dish at the top left counts the <link=offerings>offerings</link>
+        your rituals spend <b>this turn</b>. Each one lights a mark in its colour,
+        and the count starts again when your turn ends. Fill the whole ring in a
+        single turn and you''ve made a <b>Hecatomb</b>: a sacrifice so great that
+        a god comes down to stop you.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      When: 0
+      Text: Crossing the line
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      When: 0
+      Text: 'Hover over a ritual to see how far it would fill the ring. The dish
+        blazes when your next ritual would complete it, so a Hecatomb is never an
+        accident.
+
+        Your turn carries on afterwards: use what''s left of it
+        to get ready. When it ends, or as soon as your enemy falls, the god strikes
+        them down and takes their place.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      When: 0
+      Text: Which god comes
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      When: 0
+      Text: The one you neglected. It depends on the offerings that ritual was paid
+        with, and each god brings followers and a rule of their own. Your board,
+        your hand and your health stay as they were.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 1
+      When: 0
+      Text: Fed gods
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      When: 0
+      Text: The god whose ritual made the Hecatomb has had their fill. Their rituals
+        still work, but they don't count toward another Hecatomb for the rest of
+        the run, and the ring grows longer each time. To anger the gods again, change
+        your <link=rituals>rituals</link>.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: gods-gifts
+    Title: Beating a God
+    RequiresEncounter: 
+    When: 6
+    Blocks:
+    - Type: 0
+      When: 0
+      Text: 'Gods don''t die. They relent, and they pay what they owe. In place of
+        the enemy''s cards you''re given:'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      When: 0
+      Text: '<b>A favour:</b> more of one of the offerings your ritual was paid with.
+
+        <b>A
+        blessing:</b> one you choose, from the god you fed.
+
+        <b>An anathema:</b>
+        a punishment from the god you beat. They name two, and you choose which one
+        to live with.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      When: 0
+      Text: All three stay with you for the rest of the run, like <link=trinkets>trinkets</link>.
+        The god you beat also adds their own cards to the <link=node-market>market</link>.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      When: 4
+      Text: In the Third Descent they cross the <link=styx>River Styx</link> with
+        you.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0

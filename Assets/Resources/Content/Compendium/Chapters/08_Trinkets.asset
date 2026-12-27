@@ -17,30 +17,36 @@ MonoBehaviour:
   - Id: trinkets
     Title: Trinkets
     RequiresEncounter: 
+    When: 0
     Blocks:
     - Type: 2
+      When: 0
       Text: 
       Image: {fileID: 21300000, guid: 37ff2abfe7281cb4696281b9c5b09cfd, type: 3}
       Caption: Trinkets for sale at a market.
       ImageHeight: 200
     - Type: 0
+      When: 0
       Text: Trinkets are lasting blessings. Each one works for the rest of the run,
         in every combat, without you doing anything.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: Hover over a trinket to read it. In combat yours are beside your portrait;
         the <b>Status</b> screen lists them all.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 1
+      When: 0
       Text: Getting trinkets
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: Your <link=devotions>starting devotion</link> includes one. The <link=node-market>Market</link>
         sells them for two heartstrings, beating Archiereus at a <link=node-temple>temple</link>
         offers a choice of three, and some <link=node-event>events</link> give them.
@@ -48,14 +54,86 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 1
+      When: 0
       Text: Enemies have them too
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
+      When: 0
       Text: Many enemies carry trinkets of their own, and some receive more through
         a <link=enemy-twist>Twist of Fate</link> as the fight goes on. Hover over
         them to see what you're up against.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: styx-unlocks
+    Title: Boons
+    RequiresEncounter: 
+    When: 4
+    Blocks:
+    - Type: 2
+      When: 0
+      Text: 
+      Image: {fileID: 21300000, guid: 055a12f57df01c6ce99984725a620415, type: 3}
+      Caption: The boons you've earned wait on the altar. You bring one into each
+        run.
+      ImageHeight: 0
+    - Type: 0
+      When: 0
+      Text: Every boss guards a <b>boon</b>. Beat one for the first time and its
+        boon is yours for good. At the start of each run, after your starting devotion,
+        you bring <b>one</b> of those you've earned, and the boss it came from won't
+        be on the road.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      When: 0
+      Text: In the Second and Third Descents, the first boss you beat also gives
+        you its boon for the rest of that run.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      When: 0
+      Text: 'Boons don''t win fights for you. They change the run: what you can see
+        on the map, how far you can move, what you''re offered and what it costs.
+        They cross the <link=styx>River Styx</link> with you.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+  - Id: styx-unlocks
+    Title: Gifts
+    RequiresEncounter: 
+    When: 3
+    Blocks:
+    - Type: 2
+      When: 0
+      Text: 
+      Image: {fileID: 21300000, guid: f11ee4dd65d8cf94fa541bb0ca472404, type: 3}
+      Caption: The Shears and the Hammer.
+      ImageHeight: 0
+    - Type: 0
+      When: 0
+      Text: Beating each boss for the first time earns a gift that lasts across every
+        future run. At the start of each run, after your starting devotion, you choose
+        whether to take each one.
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      When: 0
+      Text: '<b>Strings of Fate</b> (the Shears), earned by beating the Fates: the
+        first card you discard in each combat is removed from your deck.'
+      Image: {fileID: 0}
+      Caption: 
+      ImageHeight: 0
+    - Type: 0
+      When: 0
+      Text: '<b>Gates Beyond</b> (the Hammer), earned by beating the Gate: open the
+        <b>Status</b> screen to Tribute a ritual or trinket for a heartstring. It
+        can''t be used during a fight.'
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
