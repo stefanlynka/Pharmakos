@@ -134,8 +134,6 @@ public class Controller : MonoBehaviour
 
     private OverworldMapNode _lastOverworldNodeEntered;
 
-    public const int OverworldStatusDisabledFloor = 11;
-
     private void Awake()
     {
         if (Instance == null)
@@ -1591,10 +1589,30 @@ public class Controller : MonoBehaviour
             HumanPlayerDetails.Trinkets[0].Exists(trinket => trinket is GatesBeyondTrinket);
     }
 
+    /// <summary>Whether the hammer (Gates Beyond) can be used right now, and if not, why.</summary>
+    public enum HammerState { Open, InFight, StyxIsNear }
+
+    /// <summary>
+    /// The hammer is closed during fights, and from the last boss before the Styx until the crossing: the river takes
+    /// everything the player carries, so there it would trade things that are already lost.
+    /// </summary>
+    public HammerState GetHammerState()
+    {
+        ScreenName screen = CurrentScreen == ScreenName.Status ? _screenBeforeStatus : CurrentScreen;
+        if (screen == ScreenName.Game) return HammerState.InFight;
+        if (IsTestChamber || StyxRunState.HasCrossed) return HammerState.Open;
+
+        // The node being played (its rewards included), or the last one finished.
+        int floor = _lastOverworldNodeEntered != null ? _lastOverworldNodeEntered.R : 0;
+        if (OverworldMapController != null && OverworldMapController.CurrentNode != null)
+            floor = Mathf.Max(floor, OverworldMapController.CurrentNode.R);
+        return floor >= Acts.LastBossBeforeStyxFloor ? HammerState.StyxIsNear : HammerState.Open;
+    }
+
     /// <summary>Gates Beyond: sacrifice a trinket to the Styx in exchange for a heartstring.</summary>
     public bool TrySacrificeTrinketForHeartstring(Trinket trinket)
     {
-        if (!HumanPlayerDetails.CanSacrificeForHeartstrings) return false;
+        if (!HumanPlayerDetails.CanSacrificeForHeartstrings || GetHammerState() != HammerState.Open) return false;
         if (!RemoveTrinket(trinket)) return false;
 
         AddHeartstrings(1);
@@ -1605,7 +1623,7 @@ public class Controller : MonoBehaviour
     /// <summary>Gates Beyond: sacrifice the major or minor ritual to the Styx in exchange for a heartstring.</summary>
     public bool TrySacrificeRitualForHeartstring(bool major)
     {
-        if (!HumanPlayerDetails.CanSacrificeForHeartstrings) return false;
+        if (!HumanPlayerDetails.CanSacrificeForHeartstrings || GetHammerState() != HammerState.Open) return false;
 
         Dictionary<int, Ritual> slot = major ? HumanPlayerDetails.MajorRituals : HumanPlayerDetails.MinorRituals;
         Ritual ritual = slot[0];
@@ -2282,7 +2300,7 @@ public class Controller : MonoBehaviour
         return !IsTestChamber
             && OverworldMapController != null
             && OverworldMapController.CurrentNode != null
-            && OverworldMapController.CurrentNode.R == OverworldStatusDisabledFloor;
+            && OverworldMapController.CurrentNode.R == Acts.LastBossBeforeStyxFloor;
     }
 
     public void ToggleStatusScreen()

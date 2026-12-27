@@ -9,7 +9,8 @@ using UnityEngine.UI;
 ///    a ritual or trinket can be selected and then sacrificed with the Hammer button.
 ///  - Styx: the Styx deck, removed rituals, and removed trinkets that await at the river.
 /// Shears (Strings of Fate) and Hammer (Gates Beyond) in BottomInfo are shown when the
-/// player has that boon this run. The Hammer sacrifice button is only active on Current.
+/// player has that boon this run. The Hammer sacrifice button is only active on Current, and not while the hammer
+/// is closed (Controller.GetHammerState): then its text says why.
 /// The static layout is authored in Prefabs/StatusScreen.prefab. ContentScrollView renders
 /// the deck into DeckContent, and the rituals and trinkets into framed images built in SideContent.
 /// The Styx tab tints the backdrop cold (StyxBackdropTint) so the two tabs read as different places.
@@ -32,6 +33,10 @@ public class StatusScreenHandler : MonoBehaviour
     public GameObject ShearsSection;
     public GameObject HammerSection;
     public Button SacrificeButton;
+    [Tooltip("The hammer's text. While the hammer is closed it shows one of the two texts below instead of its own.")]
+    public TextMeshProUGUI HammerText;
+    [TextArea(2, 4)] public string HammerInFightText = "Sacrificial Maul:\nTribute a Ritual or Trinket to gain a Heartstring\n(Not during a fight)";
+    [TextArea(2, 4)] public string HammerStyxIsNearText = "Sacrificial Maul:\nTribute a Ritual or Trinket to gain a Heartstring\n(Not this close to the Styx: cross it first)";
 
     [Header("Templates (inactive in scene, cloned into SideContent)")]
     public TextMeshProUGUI SectionHeaderTemplate;
@@ -78,6 +83,7 @@ public class StatusScreenHandler : MonoBehaviour
     bool isOpen;
     bool styxTabActive;
     bool canSelectForSacrifice;
+    string hammerOpenText;
     Ritual selectedRitual;
     Trinket selectedTrinket;
 
@@ -162,7 +168,7 @@ public class StatusScreenHandler : MonoBehaviour
 
         selectedRitual = null;
         selectedTrinket = null;
-        canSelectForSacrifice = !styxTabActive && HasGatesBeyond();
+        canSelectForSacrifice = !styxTabActive && CanUseHammer();
 
         ContentScrollView.ShowCards(GetSortedDeck(deck), DeckContent != null ? DeckContent.rectTransform : null);
 
@@ -282,7 +288,7 @@ public class StatusScreenHandler : MonoBehaviour
         if (SacrificeButton == null)
             return;
 
-        bool showButton = HasGatesBeyond() && !styxTabActive;
+        bool showButton = CanUseHammer() && !styxTabActive;
         SacrificeButton.gameObject.SetActive(showButton);
         SacrificeButton.interactable = showButton && (selectedRitual != null || selectedTrinket != null);
     }
@@ -350,6 +356,9 @@ public class StatusScreenHandler : MonoBehaviour
 
         if (SacrificeButton == null && HammerSection != null)
             SacrificeButton = HammerSection.GetComponentInChildren<Button>(true);
+
+        if (HammerText != null)
+            hammerOpenText = HammerText.text;
     }
 
     void RefreshBoonSections()
@@ -358,6 +367,17 @@ public class StatusScreenHandler : MonoBehaviour
             ShearsSection.SetActive(HasStringsOfFate());
         if (HammerSection != null)
             HammerSection.SetActive(HasGatesBeyond());
+        if (HammerText != null)
+        {
+            Controller.HammerState state = Controller.Instance.GetHammerState();
+            HammerText.text = state == Controller.HammerState.InFight ? HammerInFightText
+                : state == Controller.HammerState.StyxIsNear ? HammerStyxIsNearText : hammerOpenText;
+        }
+    }
+
+    static bool CanUseHammer()
+    {
+        return HasGatesBeyond() && Controller.Instance.GetHammerState() == Controller.HammerState.Open;
     }
 
     static bool HasStringsOfFate()

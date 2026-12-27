@@ -1894,7 +1894,7 @@ public class GatesBeyondTrinket : Trinket<GatesBeyondTrinketEffectDef>
     public GatesBeyondTrinket()
     {
         Name = "Gates Beyond";
-        Description = "Tribute trinkets and rituals for heartstrings on the overworld";
+        Description = "Tribute trinkets and rituals for heartstrings on the overworld, but not right before the Styx";
         RepeatTrinket = false;
     }
 }
@@ -1932,6 +1932,6 @@ public class GatesBeyondTrinketEffectDef : TrinketPlayerEffect
 
     protected override string GetDescription()
     {
-        return "Tribute trinkets and rituals for heartstrings on the overworld";
+        return "Tribute trinkets and rituals for heartstrings on the overworld, but not right before the Styx";
     }
 }

@@ -313,7 +313,7 @@ Costs are the shipping (Blitz) costs. Bl Blood, Bo Bone, Cr Crop, Sc Scroll.
 | Fennel Stalk |  | <b>Fennel Stalk</b> <i>(Prometheus)</i> / When you gain life on your turn, deal 1 damage to a random enemy | once |  |
 | Funeral Amphora | Bone | Your Rituals cost 1 less Bone | trinket pool, bundle | Caves 1 (twist), Caves 2 (twist), Caves 3 (twist), Thanatos 4 (twist) |
 | Gaia's Brood |  | <b>Gaia's Brood</b> <i>(the Old Ones)</i> / Your Followers that cost 5 or more Gold cost 2 less | once |  |
-| Gates Beyond |  | Tribute trinkets and rituals for heartstrings on the overworld | once |  |
+| Gates Beyond |  | Tribute trinkets and rituals for heartstrings on the overworld, but not right before the Styx | once |  |
 | Gathering Storm |  | The Tallest Tree strikes one more Follower |  |  |
 | Golden Fleece Tuft |  | When you use a ritual: gain 1 gold (5 times a turn) | trinket pool, event: Lynceus | Delphi 1 (twist), Delphi 2 (twist), Delphi 3 (twist) |
 | Growing Bounties |  | Your opponent's Prey deal them more damage |  | Hunt 1 (twist), Hunt 2 (twist), Hunt 3 (twist) |

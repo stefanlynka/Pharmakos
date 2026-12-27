@@ -789,6 +789,17 @@ MonoBehaviour:
   ShearsSection: {fileID: 6851404748940306994}
   HammerSection: {fileID: 1798933056403175259}
   SacrificeButton: {fileID: 774395019737492372}
+  HammerText: {fileID: 9189248659489835152}
+  HammerInFightText: 'Sacrificial Maul:
+
+    Tribute a Ritual or Trinket to gain a Heartstring
+
+    (Not during a fight)'
+  HammerStyxIsNearText: 'Sacrificial Maul:
+
+    Tribute a Ritual or Trinket to gain a Heartstring
+
+    (Not this close to the Styx: cross it first)'
   SectionHeaderTemplate: {fileID: 2181834060009434798}
   EmptyRowTemplate: {fileID: 3390502130288181930}
   SectionFrameTemplate: {fileID: 3255851080509300667}

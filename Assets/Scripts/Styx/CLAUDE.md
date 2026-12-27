@@ -12,3 +12,7 @@
   Choosing once 85% of the drain has crossed. Hold, sweep times, shake and the three sounds' clips and trims are
   inspector fields under Flood / Flood Sounds. `FloodUnder` is rendered to fit the default timing (crash to drain,
   `FLOOD_UNDER_SECONDS` in `Tools/Audio/build_flood_sounds.py`): re-render it if the hold or sweep times change much.
+- **The hammer (Gates Beyond) is closed** during fights, and from the last boss before the Styx until the crossing, its
+  rewards included: the river takes everything you carry, so there it would trade things already lost.
+  `Controller.GetHammerState` decides; the Status screen's hammer text says why (inspector fields). That boss's floor is
+  `Acts.LastBossBeforeStyxFloor` (22, or 11 on the map without an act two), and the Status button is hidden on the map there.

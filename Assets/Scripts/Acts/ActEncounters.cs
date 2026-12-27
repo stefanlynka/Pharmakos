@@ -172,6 +172,9 @@ public static class Acts
     /// <summary>After act 2's boss and the two Styx nodes: one shop, one temple and one event, in any order. The floor after it, before the Throne, has a shop and an event.</summary>
     public const int LastStopsFloor = 24;
 
+    /// <summary>The floor of the last boss before the Styx in this run: act 2's, or act 1's on the map without an act two.</summary>
+    public static int LastBossBeforeStyxFloor => ActTwoThisRun ? LastStopsFloor - 2 : FirstActTwoFloor - 1;
+
     /// <summary>The last floor of the map without an act two (its Throne).</summary>
     public const int ShortMapLastFloor = 14;
 

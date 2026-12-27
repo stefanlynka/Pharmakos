@@ -167,7 +167,8 @@ MonoBehaviour:
       ImageHeight: 0
     - Type: 0
       Text: '<b>Gates Beyond</b> (the Hammer), earned by beating the Gate: open the
-        <b>Status</b> screen to Tribute a ritual or trinket for a heartstring.'
+        <b>Status</b> screen to Tribute a ritual or trinket for a heartstring. It can''t
+        be used during a fight, or between the last boss and the Styx.'
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
