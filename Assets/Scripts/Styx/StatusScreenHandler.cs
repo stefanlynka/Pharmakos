@@ -130,13 +130,14 @@ public class StatusScreenHandler : MonoBehaviour
     public void Open()
     {
         isOpen = true;
-        // Once crossed, nothing more waits at the Styx this run. The Current tab would then be a lone tab
-        // with nothing to switch to, so the whole tab row goes.
-        bool crossed = Controller.Instance.StyxRunState.HasCrossed;
-        StyxTabButton.gameObject.SetActive(!crossed);
-        CurrentTabButton.gameObject.SetActive(!crossed);
+        // Without the Styx tab the Current tab would be a lone tab with nothing to switch to, so the whole tab row goes.
+        StyxTabButton.gameObject.SetActive(StyxAwaits);
+        CurrentTabButton.gameObject.SetActive(StyxAwaits);
         ShowTab(false);
     }
+
+    /// <summary>Something waits at the Styx: this run gets there (Descents), and hasn't crossed it yet.</summary>
+    static bool StyxAwaits => Descents.HasStyx && !Controller.Instance.StyxRunState.HasCrossed;
 
     public void Close()
     {
@@ -150,7 +151,7 @@ public class StatusScreenHandler : MonoBehaviour
 
     void ShowTab(bool styxTab)
     {
-        styxTabActive = styxTab && !Controller.Instance.StyxRunState.HasCrossed;
+        styxTabActive = styxTab && StyxAwaits;
         Rebuild();
     }
 

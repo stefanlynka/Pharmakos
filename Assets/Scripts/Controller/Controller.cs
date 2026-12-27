@@ -358,6 +358,12 @@ public class Controller : MonoBehaviour
             return;
         }
 
+        if (DescentMenu.Current != null)
+        {
+            DescentMenu.Current.Close();
+            return;
+        }
+
         if (CompendiumScreen.IsOpen)
         {
             CompendiumScreen.Instance.Close();
@@ -1039,7 +1045,8 @@ public class Controller : MonoBehaviour
         RunSeed = UnityEngine.Random.Range(1, int.MaxValue);
         starterSeed = RunSeed;
         MetaRNG = new CustomRandom(RunSeed);
-        BugReport.Step("New run: seed " + RunSeed + (IsTestChamber ? " (test chamber)" : "") + ", version " + Application.version);
+        BugReport.Step("New run: seed " + RunSeed + (IsTestChamber ? " (test chamber)" : "")
+            + (Descents.ThisRun != Descent.None ? ", " + Descents.ThisRun + " Descent" : "") + ", version " + Application.version);
         RunHeartStrings = Player.StartingHeartStrings;
         StyxRunState.Reset();
         EncounteredEventsThisRun.Clear();
@@ -1087,6 +1094,7 @@ public class Controller : MonoBehaviour
     public void StartTestChamber()
     {
         IsTestChamber = true;
+        Descents.Resume(Descent.None);
 
         CurrentScreen = ScreenName.Game;
 
@@ -1172,9 +1180,11 @@ public class Controller : MonoBehaviour
         GoToStarterBundleScreen();
     }
 
-    public void GoToStarterBundleScreen()
+    /// <summary>Sets up a new run, starting with the devotions. No Descent given: the furthest one that's open.</summary>
+    public void GoToStarterBundleScreen(Descent descent = Descent.None)
     {
         IsTutorialRun = false;
+        Descents.Begin(descent);
         CurrentScreen = ScreenName.StarterBundle;
 
         FirstTimeSetup();
@@ -1454,8 +1464,18 @@ public class Controller : MonoBehaviour
         ApplyPostEncounterProgression(offerCardPackReward: false);
     }
 
+    /// <summary>The boss just beaten is the end of the road: the Throne, or the last boss of this Descent.</summary>
+    bool RunIsWon => Descents.EndsWith(ProgressionHandler.CurrentEnemy);
+
     void ApplyPostEncounterProgression(bool offerCardPackReward)
     {
+        // Settled before anything is shown: leaving from here on must not bring the last boss back.
+        if (RunIsWon && !IsTestChamber)
+        {
+            Descents.NoteWin();
+            DeleteRunSave();
+        }
+
         if (TryShowStyxTrinketUnlock(offerCardPackReward))
             return;
 
@@ -1464,25 +1484,33 @@ public class Controller : MonoBehaviour
 
     /// <summary>
     /// The first time each boss falls, its boon is unlocked for good (BossBoons) and shown on the
-    /// reveal screen before the usual post-encounter rewards.
+    /// reveal screen before the usual post-encounter rewards. Act 1's boss also gives its boon for the
+    /// rest of the run when the Descent goes on past it, unlocked before or not.
     /// </summary>
     private bool TryShowStyxTrinketUnlock(bool offerCardPackReward)
     {
-        if (IsTestChamber) return false;
+        // The enemy stays the last one fought after a temple, so only a fight that was just won gives anything.
+        if (IsTestChamber || !offerCardPackReward) return false;
         Trinket unlockedTrinket = BossBoons.UnlockFor(ProgressionHandler.CurrentEnemy);
-        if (unlockedTrinket == null) return false;
+        Trinket givenTrinket = BossBoons.GivenBy(ProgressionHandler.CurrentEnemy);
+        if (unlockedTrinket == null && givenTrinket == null) return false;
 
-        // The run is won: leaving from the reveal must not bring the Throne back.
-        if (ProgressionHandler.CurrentEnemy == ProgressionHandler.DeckName.Throne)
-            DeleteRunSave();
+        if (givenTrinket != null)
+        {
+            AddTrinket(givenTrinket);
+            BugReport.Step("Boss boon given: " + givenTrinket.Name);
+        }
 
-        GoToTrinketUnlockScreen(unlockedTrinket, () => ApplyPostEncounterProgressionCore(offerCardPackReward, useScreenTransition: false));
+        TrinketUnlockHandler.Reveal reveal = givenTrinket == null ? TrinketUnlockHandler.Reveal.Unlocked
+            : unlockedTrinket == null ? TrinketUnlockHandler.Reveal.Given : TrinketUnlockHandler.Reveal.UnlockedAndGiven;
+        GoToTrinketUnlockScreen(givenTrinket ?? unlockedTrinket, reveal,
+            () => ApplyPostEncounterProgressionCore(offerCardPackReward, useScreenTransition: false));
         return true;
     }
 
     void ApplyPostEncounterProgressionCore(bool offerCardPackReward, bool useScreenTransition = true)
     {
-        if (ProgressionHandler.CurrentEnemy == ProgressionHandler.DeckName.Throne)
+        if (RunIsWon)
         {
             GameField.SetActive(false);
             SetMainCombatCameraActive(false);
@@ -1594,7 +1622,7 @@ public class Controller : MonoBehaviour
     {
         ScreenName screen = CurrentScreen == ScreenName.Status ? _screenBeforeStatus : CurrentScreen;
         if (screen == ScreenName.Game) return HammerState.InFight;
-        if (IsTestChamber || StyxRunState.HasCrossed) return HammerState.Open;
+        if (IsTestChamber || StyxRunState.HasCrossed || !Descents.HasStyx) return HammerState.Open;
 
         // The node being played (its rewards included), or the last one finished.
         int floor = _lastOverworldNodeEntered != null ? _lastOverworldNodeEntered.R : 0;
@@ -1754,6 +1782,7 @@ public class Controller : MonoBehaviour
     {
         IsTutorialRun = true;
         IsTestChamber = false;
+        Descents.Begin(Descent.First);
         TutorialDirector.Reset();
         FirstTimeSetup();
         BeginFreshPlayerDeck();
@@ -2200,8 +2229,8 @@ public class Controller : MonoBehaviour
         return _statusScreenHandler;
     }
 
-    /// <summary>Reveal screen for a newly unlocked Styx trinket; continues the reward flow afterwards.</summary>
-    public void GoToTrinketUnlockScreen(Trinket trinket, Action onContinue)
+    /// <summary>Reveal screen for a boss boon that was unlocked, or given for this run; continues the reward flow afterwards.</summary>
+    public void GoToTrinketUnlockScreen(Trinket trinket, TrinketUnlockHandler.Reveal reveal, Action onContinue)
     {
         TrinketUnlockHandler trinketUnlockHandler = GetTrinketUnlockHandler();
         if (trinketUnlockHandler == null)
@@ -2218,7 +2247,7 @@ public class Controller : MonoBehaviour
 
         ScreenHandler.Instance.HideScreen(ScreenName.PlayHistoryButton, true);
         ScreenHandler.Instance.ShowScreen(ScreenName.TrinketUnlock);
-        trinketUnlockHandler.Show(trinket, onContinue);
+        trinketUnlockHandler.Show(trinket, reveal, onContinue);
     }
 
     /// <summary>Fades out through the blank screen before running post-trinket-unlock progression.</summary>

@@ -80,6 +80,8 @@ public class TutorialBeat
     public float Duration = 4f;
     public bool BlockInput;
     public string Text;
+    /// <summary>Said instead of Text in a Descent (Descents), where the road ends sooner. Null: the same.</summary>
+    public string DescentText;
     public Vector2 TextAnchor = new Vector2(0.5f, 0.78f);
     public float SecondsPerCharacter = 0.03f;
     public bool ShowCover = true;
@@ -90,6 +92,8 @@ public class TutorialBeat
     public Rect Hole;
     public TutorialSpriteCue[] Sprites;
     public bool Played;
+
+    public string ShownText => DescentText != null && Descents.ThisRun != Descent.None ? DescentText : Text;
 }
 
 /// <summary>
@@ -448,6 +452,7 @@ public static class TutorialScript
             Duration = -1f,
             ShowCover = false,
             Text = "Those are the basics. Near the end of this demo are two bosses. Each one grants a powerful ability once defeated, which you can use on future runs. Past those bosses is the River Styx, and the final boss.\nGood Luck!",
+            DescentText = "Those are the basics. At the end of this road are two bosses, and you choose which one to face. Each one grants a powerful ability once defeated, which you can use on future runs.\nGood Luck!",
             BlockInput = true,
             TextAnchor = new Vector2(0.5f, 0.80f),
         },

@@ -39,6 +39,13 @@ public static class EncounterRecord
         return seen.Contains(deckName);
     }
 
+    /// <summary>Whether the player has really fought it: the editor's reveal-everything setting doesn't count.</summary>
+    public static bool HasMet(DeckName deck)
+    {
+        EnsureLoaded();
+        return seen.Contains(deck.ToString());
+    }
+
     public static void Note(DeckName deck)
     {
         if (deck == DeckName.TutorialCombat1) deck = DeckName.Cyclops;

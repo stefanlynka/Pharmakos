@@ -95,6 +95,8 @@ public static class RunSave
             return false;
 
         controller.RunSeed = save.runSeed;
+        // First: the Styx state and the map depend on it.
+        Descents.Resume((Descent)save.descent);
         controller.MetaRNG.SetSeed(save.metaRngSeed);
         controller.RunHeartStrings = save.heartstrings;
         ApplyPlayer(controller, save);
@@ -122,6 +124,7 @@ public static class RunSave
         {
             version = RunSaveData.CurrentVersion,
             runSeed = controller.RunSeed,
+            descent = (int)Descents.ThisRun,
             metaRngSeed = (int)controller.MetaRNG.CurrentSeed,
             heartstrings = controller.RunHeartStrings,
             isTutorialRun = controller.IsTutorialRun,

@@ -158,7 +158,7 @@ public partial class ProgressionHandler
     {
         // A save from a build with the new encounters on may name ones this build has off.
         if (!DetailsByDeckName.TryGetValue(name, out PlayerDetails details) || !details.IsFightableEnemy) return false;
-        if (Acts.ActTwoThisRun) return details.Act == (floor >= Acts.FirstActTwoFloor ? 2 : 1);
+        if (Acts.ActTwoThisRun || !Descents.HasActTwo) return details.Act == (floor >= Acts.FirstActTwoFloor ? 2 : 1);
         return details.Act == 1 || floor >= ActSettings.Get().UnderworldFromFloor;
     }
 }
@@ -172,11 +172,25 @@ public static class Acts
     /// <summary>After act 2's boss and the two Styx nodes: one shop, one temple and one event, in any order. The floor after it, before the Throne, has a shop and an event.</summary>
     public const int LastStopsFloor = 24;
 
-    /// <summary>The floor of the last boss before the Styx in this run: act 2's, or act 1's on the map without an act two.</summary>
-    public static int LastBossBeforeStyxFloor => ActTwoThisRun ? LastStopsFloor - 2 : FirstActTwoFloor - 1;
+    /// <summary>The bosses that close each act.</summary>
+    public const int ActOneBossFloor = FirstActTwoFloor - 1;
+    public const int ActTwoBossFloor = LastStopsFloor - 2;
+
+    /// <summary>The Throne, on the map with an act two.</summary>
+    public const int ThroneFloor = LastStopsFloor + 2;
 
     /// <summary>The last floor of the map without an act two (its Throne).</summary>
     public const int ShortMapLastFloor = 14;
+
+    /// <summary>The floor of the last boss before the Styx in this run: act 2's, or act 1's on the map without an act two. Out of reach in a Descent with no Styx.</summary>
+    public static int LastBossBeforeStyxFloor =>
+        !Descents.HasStyx ? int.MaxValue : ActTwoThisRun ? ActTwoBossFloor : ActOneBossFloor;
+
+    /// <summary>Where this run's map ends.</summary>
+    public static int LastFloor =>
+        Descents.ThisRun == Descent.First ? ActOneBossFloor
+        : Descents.ThisRun == Descent.Second ? ActTwoBossFloor
+        : ActTwoThisRun ? ThroneFloor : ShortMapLastFloor;
 
     /// <summary>Whether this run's map has an act two. Set by OverworldMapController from the map itself (a new run asks ActSettings, a saved one has the nodes or hasn't).</summary>
     public static bool ActTwoThisRun;

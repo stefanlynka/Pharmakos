@@ -43,8 +43,10 @@ public static class BossBoons
 
         public bool IsCarried => CarriedTrinkets().Exists(Gives);
 
-        /// <summary>Whether it would do anything in a run started now.</summary>
-        public bool Usable => type != typeof(TwoFacesTrinket) || HubrisSettings.Get().OnInThisBuild;
+        /// <summary>Whether it would do anything in this run: Two Faces needs the gods, What You Leave Behind the river.</summary>
+        public bool Usable =>
+            (type != typeof(TwoFacesTrinket) || HubrisSettings.Get().OnInThisBuild)
+            && (type != typeof(WhatYouLeaveBehindTrinket) || Descents.HasStyx);
     }
 
     // In the order they're laid out. The first two are the old Styx trinkets, with StyxUnlocks's keys.
@@ -90,6 +92,16 @@ public static class BossBoons
         return boon.Make();
     }
 
+    public static bool AnyUnlockedInAct(int act) => Array.Exists(all, boon => boon.Unlocked && ActBosses.ActOf(boon.Boss) == act);
+
+#if UNITY_EDITOR
+    /// <summary>For trying the unlocks out: no boon is unlocked, on this machine.</summary>
+    public static void Forget()
+    {
+        foreach (Boon boon in all) boon.SetUnlocked(false);
+    }
+#endif
+
     // ------------------------------------------------------------------------------------------- the run ---
 
     static List<Trinket> CarriedTrinkets()
@@ -129,6 +141,17 @@ public static class BossBoons
             pool.RemoveAt(index);
         }
         return drawn;
+    }
+
+    /// <summary>
+    /// The boon a beaten boss gives for the rest of the run: act 1's, in a Descent that goes on past it. Null if it gives
+    /// none, or the player already carries it.
+    /// </summary>
+    public static Trinket GivenBy(ProgressionHandler.DeckName boss)
+    {
+        if (!On || ActBosses.ActOf(boss) != 1 || (Descents.ThisRun != Descent.Second && Descents.ThisRun != Descent.Third)) return null;
+        Boon boon = Array.Find(all, b => b.Boss == boss);
+        return boon != null && boon.Usable && !boon.IsCarried ? boon.Make() : null;
     }
 
     /// <summary>

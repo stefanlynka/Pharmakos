@@ -4,8 +4,8 @@ Ten encounters, the act bosses, the Throne's second fight and the underworld map
 `Docs/Design/StoryAndActs.md`. The two gods of the same push are in `Assets/Scripts/Hubris/PoseidonAndAphrodite.cs`, the
 ten events in `Resources/Content/Events` (`EventDefinition.LaunchContent`).
 
-**Everything is behind `ActSettings`** (`Resources/Content/ActSettings`): one switch each for encounters, bosses, act two
-and events. "Editor And Dev Builds" is the shipping state until Stefan says otherwise; "Everywhere" ships it. Read when
+**Everything is behind `ActSettings`** (`Resources/Content/ActSettings`): one switch each for encounters, bosses, act two,
+events, boons and Descents. "Editor And Dev Builds" is the shipping state until Stefan says otherwise; "Everywhere" ships it. Read when
 a run starts or continues, main thread only.
 
 | File | Role |
@@ -28,9 +28,10 @@ a run starts or continues, main thread only.
   asks `TryQueueArrival`, and a fresh `EndTurnAction` follows. On the Throne's own turn `AIPlayer` drops the rest of its
   plan first. `HubrisGods.DressAs` is shared with the gods.
 - **Act two** is `OverworldMapController`'s `ActTwoObjects` (floors 12 to 26: act 2, the Styx, the last stops, the Throne)
-  shown instead of `ShortMapObjects` (the old Styx, stops and Throne).
+  shown instead of `ShortMapObjects` (the old Styx, stops and Throne). Which part of it a run has: `Assets/Scripts/Descents`.
 - **A test that starts a second run without reloading the scene lies:** nodes cleared in the first become ordinary ones,
-  bosses included. The game reloads the scene for every run. Building a map twice also keeps the first one's node
+  bosses included, and the old trinkets stay. The game reloads the scene for every run (`Controller.RestartGame`): any button
+  that leaves a run must call that, not `GoToStartScreen` (the Success screen's did until 26 Dec 2026). Building a map twice also keeps the first one's node
   types, so a test over many maps must put every node back to its authored type first.
   Pool 3 is the only pool act 2 enemies have.
 - **Encounter types and deck names are saved** (ints and strings): append, never rename or reorder.

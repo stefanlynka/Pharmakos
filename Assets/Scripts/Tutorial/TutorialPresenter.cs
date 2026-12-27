@@ -248,7 +248,7 @@ public class TutorialPresenter : MonoBehaviour
         ApplyCover(beat);
         bool slideshow = SlideCount(beat) > 0;
         _slide = 0;
-        string activeText = slideshow ? SlideText(beat, 0) : beat.Text;
+        string activeText = slideshow ? SlideText(beat, 0) : beat.ShownText;
         ApplyText(beat, activeText);
         CreateSprites(beat);
 

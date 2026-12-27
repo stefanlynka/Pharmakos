@@ -17,6 +17,8 @@ MonoBehaviour:
   ActTwo: 1
   Events: 1
   Boons: 1
+  Descents: 1
+  AllDescentsInEditor: 1
   AllBoonsInEditor: 1
   BoonBossStaysAway: 1
   UnderworldFromFloor: 7

@@ -179,8 +179,9 @@ Fate) and the Gate (Gates Beyond) have theirs.
 crossing the Styx. Release builds keep the two Styx trinkets, taken or left one by one. In the editor every boon can be picked
 without beating its boss (*All Boons In Editor*). How it works: `Assets/Scripts/Boons/CLAUDE.md`.
 
-**Leaning (Stefan, 26 Dec 2026):** in the Second and Third Descents, beating the act 1 boss gives you its boon for the rest
-of the run, on top of the one you brought, and maybe a choice of trinket.
+**Built 26 Dec 2026** (Stefan's idea): in the Second and Third Descents, beating the act 1 boss gives you its boon for the
+rest of the run, on top of the one you brought, whether or not you had unlocked it. The choice of trinket he floated with it
+isn't built: only worth adding if the boon alone feels thin.
 
 **What makes a good boon.** The two we have change how you shape the run, and they work by giving something up. So a boon
 changes a decision more than it adds power, turns the boss's rule or story to your side, and is safe to carry from the first
@@ -271,10 +272,30 @@ Ten temples are about 31 cards sent ahead, against the 20 the Styx deck starts w
 2. **A temple or event never leads straight to another of its kind.** Chasing temples drops from 10.4 to 8.6, and chasing
    events from 11.7 to 9.5, while a random route barely changes.
 
-## 8. The three Descents (not built)
+## 8. The three Descents
 
 **Decided (Stefan, 26 Dec 2026):** the game is played as three Descents. Winning one ends the run and unlocks the next for
 good. The Styx is only tracked in the Third.
+
+**Built 26 Dec 2026**, for the editor and dev builds (`ActSettings`, *Descents*): the three run lengths, the unlocks, the act 1
+boss's boon mid-run, and a plain menu to choose one. How it works: `Assets/Scripts/Descents/CLAUDE.md`.
+
+| Descent | Stops | Bosses | Styx |
+|---|---|---|---|
+| First | 11 | 1 | Not tracked: no Status tab, no legend row, nothing recorded |
+| Second | 22 | 2 | The same |
+| Third | 26 | 3 | Tracked from the first stop |
+
+- **Small rules (pitch, built):** the tutorial is a First Descent. The First only draws act 1's fights. What You Leave Behind
+  is only offered in the Third. The hammer never closes in the First and Second, since there's no river to protect.
+- **Players from before the Descents** (pitch, built): the first time the game runs with them, anyone who has beaten an act 1
+  boss starts with the Second open, and anyone who has reached the Throne or beaten an act 2 boss with all three. Nobody loses
+  a part of the road they've already walked.
+- **Not built:** the stair under the altar, the opening and closing words below, what's held back until the Second, the limit
+  on Hecatombs, the bundles, and teaching the river at the start of the Third (only its plaque in the menu mentions it).
+  The words on the menu and the Success screen are plain stand-ins. The Third still ends on the demo's own message.
+
+What each one is in the story (pitch, agreed in outline):
 
 | Descent | Is | Opens with | He learns | Ends with |
 |---|---|---|---|---|
@@ -284,7 +305,7 @@ good. The Styx is only tracked in the Third.
 
 - **The dead waking is the setting, not a discovery** (Stefan): it's said in the first lines, and it's why Orpheus gets up
   after every lost run. The mystery is why she didn't (the *He learns* column for the First is a pitch).
-- **Choosing a Descent** (Decided): in the menu temple, the altar scrapes aside and shows a stair going down, with a landing
+- **Choosing a Descent** (Decided; the plain menu stands in for it): in the menu temple, the altar scrapes aside and shows a stair going down, with a landing
   for each Descent. Locked landings are dark. Boons sit in niches on the way.
 - **Held back until the Second** (Decided in principle). Pitch: the five new act 1 fights, the ten new events, Poseidon and
   Aphrodite.

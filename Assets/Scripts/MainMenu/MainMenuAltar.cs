@@ -8,7 +8,7 @@ using UnityEngine.Rendering;
 /// The main menu: an altar top seen from the priest's side, HECATOMB carved into it and a card-shaped groove in the
 /// middle. The options are <see cref="MenuCard"/>s held in a hand along the bottom. Pressing or dragging a card lights
 /// the groove; dropping it there (or just clicking it) lays it in the groove, where it burns and its action runs.
-/// Abandon Run asks first, with the card waiting in the groove.
+/// Abandon Run asks first, with the card waiting in the groove; so does New Run while there's a Descent to choose.
 ///
 /// The altar is a 3D area of its own (3DAreas/MainMenuArea), rendered by <see cref="AltarCamera"/>, an overlay camera in
 /// the Main Camera's stack (before the UI camera) that this component switches on while the Start screen is up (and
@@ -25,6 +25,8 @@ public class MainMenuAltar : MonoBehaviour
     public Transform Hand;
     [Tooltip("Asks before Abandon Run burns.")]
     public ConfirmDialog Dialog;
+    [Tooltip("Choosing a Descent, before New Run burns. Skipped while Descents are off (ActSettings).")]
+    public DescentMenu DescentMenu;
 
     [Header("Abandon prompt")]
     public string AbandonTitle = "Abandon Run?";
@@ -257,7 +259,7 @@ public class MainMenuAltar : MonoBehaviour
     {
         if (busy || InputGuard.IsBlocked || MenuIntro.IsHolding) return false;
         if (StartScreen == null || !StartScreen.IsActive) return false;
-        if (ConfirmDialog.Open != null) return false;
+        if (ConfirmDialog.Open != null || DescentMenu.Current != null) return false;
         if (Controller.Instance != null && Controller.Instance.GamePaused) return false;
         return true;
     }
@@ -501,6 +503,20 @@ public class MainMenuAltar : MonoBehaviour
             }
         }
 
+        Descent descent = Descent.None;
+        if (card.Action == MenuCardAction.NewRun && DescentMenu != null && Descents.On)
+        {
+            DescentMenu.Show(chosen => descent = chosen);
+            while (descent == Descent.None && DescentMenu.Current == DescentMenu)
+                yield return null;
+            if (descent == Descent.None)
+            {
+                slot.State = CardState.InHand;
+                busy = false;
+                yield break;
+            }
+        }
+
         // Burn.
         Groove.SetHighlight(false, false);
         Groove.SetBurning(true);
@@ -525,7 +541,7 @@ public class MainMenuAltar : MonoBehaviour
         Groove.SetBurning(false);
         yield return Wait(ActionDelay);
 
-        Run(card.Action);
+        Run(card.Action, descent);
     }
 
     static readonly Color EmberColor = new Color(1f, 0.55f, 0.2f, 1f);
@@ -578,7 +594,7 @@ public class MainMenuAltar : MonoBehaviour
         }.Play(context, null);
     }
 
-    void Run(MenuCardAction action)
+    void Run(MenuCardAction action, Descent descent)
     {
         Controller controller = Controller.Instance;
         if (controller == null) { busy = false; return; }
@@ -589,7 +605,7 @@ public class MainMenuAltar : MonoBehaviour
                 controller.ContinueRun();
                 break;
             case MenuCardAction.NewRun:
-                controller.GoToStarterBundleScreen();
+                controller.GoToStarterBundleScreen(descent);
                 break;
             case MenuCardAction.Tutorial:
                 controller.LoadTutorialNew();

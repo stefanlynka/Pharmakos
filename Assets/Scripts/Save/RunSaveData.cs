@@ -19,6 +19,8 @@ public class RunSaveData
 
     public int version = CurrentVersion;
     public int runSeed;
+    // Added after v1; absent in older saves (0 = None -> the whole road in one run, as they were).
+    public int descent;
     public int metaRngSeed;
     public int heartstrings;
     public List<string> deck = new List<string>();

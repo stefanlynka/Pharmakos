@@ -385,6 +385,19 @@ MonoBehaviour:
   ManualHide: 0
   InstantEnter: 0
   InstantExit: 0
+  Words:
+  - Descent: 1
+    Finished: You have finished the First Descent.
+    NextUnlocked: 'The Second Descent is open.
+
+      The road goes on, through the
+      land of the dead.'
+  - Descent: 2
+    Finished: You have finished the Second Descent.
+    NextUnlocked: 'The Third Descent is open.
+
+      Only the Styx lies between you
+      and the throne.'
 --- !u!225 &779625098178749469
 CanvasGroup:
   m_ObjectHideFlags: 0

@@ -80,6 +80,13 @@ public static class ActBosses
     static readonly EncounterType[] ActOne = { EncounterType.BossFate, EncounterType.BossGate, EncounterType.BossSerpent, EncounterType.BossArgus };
     static readonly EncounterType[] ActTwo = { EncounterType.BossJudges, EncounterType.BossThanatos, EncounterType.BossEidolon };
 
+    /// <summary>The act this boss closes; 0 for anyone else, the Throne included.</summary>
+    public static int ActOf(ProgressionHandler.DeckName boss)
+    {
+        if (System.Array.Exists(ActOne, node => ProgressionHandler.TryGetBossDeckName(node, out ProgressionHandler.DeckName deck) && deck == boss)) return 1;
+        return System.Array.Exists(ActTwo, node => ProgressionHandler.TryGetBossDeckName(node, out ProgressionHandler.DeckName deck) && deck == boss) ? 2 : 0;
+    }
+
     /// <summary>
     /// Two different act 1 bosses. While any of them still holds a boon the player hasn't unlocked, one of the two is
     /// always offered, so an unlock is never out of reach. Bosses whose boons the run starts with aren't on the map.

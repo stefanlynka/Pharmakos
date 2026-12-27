@@ -56,7 +56,7 @@ public class OverworldMapController : MonoBehaviour
     [Tooltip("Maximum local Z for the camera (relative to its parent).")]
     public float CameraMaxZ = 80f;
 
-    [Tooltip("Added to CameraMaxZ while the run's map has an act two.")]
+    [Tooltip("Added to CameraMaxZ when the run's map goes all the way to the Throne past act two; part of it when it ends sooner.")]
     public float ActTwoExtraZ = 17.1f;
 
     [Tooltip("The act two part of the map: its nodes and scenery. Only shown when the run has an act two.")]
@@ -64,6 +64,12 @@ public class OverworldMapController : MonoBehaviour
 
     [Tooltip("What only the short map has: its Styx, the stops after it, its Throne and the brazier behind it. Hidden when the run has an act two.")]
     public GameObject[] ShortMapObjects;
+
+    [Tooltip("The end of act two's map: the Styx, the last stops and the Throne. Hidden in the Second Descent, which ends at act 2's boss.")]
+    public GameObject[] RiverObjects;
+
+    [Tooltip("The brazier behind the Throne on act two's map. In the First and Second Descents it stands as far behind their last boss instead (moved in play mode only).")]
+    public Transform EndTorch;
 
     [Tooltip("Height of the player icon above the node.")]
     public float PlayerIconHeight = 0.5f;
@@ -111,7 +117,7 @@ public class OverworldMapController : MonoBehaviour
     public void SetupOverworldForNewRun(CustomRandom mapRng)
     {
         SetTutorialNodesActive(false);
-        SetActTwo(ActSettings.Get().ActTwoOn);
+        SetRoad(ActSettings.Get().ActTwoOn);
         _allNodes = Grid != null ? Grid.GetAllNodes() : new OverworldMapNode[0];
         _currentNode = FindStartNode();
         _clearedNodes.Clear();
@@ -153,7 +159,7 @@ public class OverworldMapController : MonoBehaviour
     {
         RestoreAuthoredTutorialTypes();
         SetTutorialNodesActive(true);
-        SetActTwo(ActSettings.Get().ActTwoOn);
+        SetRoad(ActSettings.Get().ActTwoOn);
         _allNodes = Grid != null ? Grid.GetAllNodes() : new OverworldMapNode[0];
         _clearedNodes.Clear();
         _lastStop = EncounterType.None;
@@ -247,8 +253,8 @@ public class OverworldMapController : MonoBehaviour
         else
             SetTutorialNodesActive(false);
 
-        // The map the run started with, whatever ActSettings says now.
-        SetActTwo(save != null && save.nodes != null && save.nodes.Exists(n => n != null && n.r > Acts.ShortMapLastFloor));
+        // The map the run started with, whatever ActSettings says now (RunSave has already set its Descent).
+        SetRoad(save != null && save.nodes != null && save.nodes.Exists(n => n != null && n.r > Acts.ShortMapLastFloor));
 
         _allNodes = Grid != null ? Grid.GetAllNodes() : new OverworldMapNode[0];
         _clearedNodes.Clear();
@@ -762,19 +768,35 @@ public class OverworldMapController : MonoBehaviour
             && (Controller.Instance == null || !Controller.Instance.IsTutorialRun);
     }
 
-    float FarthestCameraZ => CameraMaxZ + (Acts.ActTwoThisRun ? ActTwoExtraZ : 0f);
+    // CameraMaxZ suits the short map and ActTwoExtraZ the longest one; the Descents that end sooner stop in proportion.
+    float FarthestCameraZ => CameraMaxZ + (Acts.LastFloor - Acts.ShortMapLastFloor) * FloorDepth;
 
-    /// <summary>Shows act two and everything after it in place of the short map's end, or the other way round.</summary>
-    void SetActTwo(bool on)
+    /// <summary>Shows the parts of the road this run has: act two, the river and the Throne beyond it, or the short map's end.</summary>
+    void SetRoad(bool actTwo)
     {
-        on &= ActTwoObjects != null && ActTwoObjects.Length > 0;
-        Acts.ActTwoThisRun = on;
-        if (ActTwoObjects != null)
-            foreach (GameObject part in ActTwoObjects)
-                if (part != null) part.SetActive(on);
-        if (ShortMapObjects != null)
-            foreach (GameObject part in ShortMapObjects)
-                if (part != null) part.SetActive(!on);
+        actTwo &= Descents.HasActTwo && ActTwoObjects != null && ActTwoObjects.Length > 0;
+        Acts.ActTwoThisRun = actTwo;
+        SetShown(ActTwoObjects, actTwo);
+        SetShown(RiverObjects, actTwo && Descents.HasStyx);
+        SetShown(ShortMapObjects, !actTwo && Descents.HasStyx);
+        if (EndTorch != null)
+        {
+            if (_endTorchHome == null) _endTorchHome = EndTorch.localPosition;
+            EndTorch.localPosition = _endTorchHome.Value + Vector3.back * (Acts.ThroneFloor - Acts.LastFloor) * FloorDepth;
+            EndTorch.gameObject.SetActive(actTwo || Descents.ThisRun == Descent.First);
+        }
+    }
+
+    Vector3? _endTorchHome;
+
+    /// <summary>Local Z from one floor to the next.</summary>
+    float FloorDepth => ActTwoExtraZ / (Acts.ThroneFloor - Acts.ShortMapLastFloor);
+
+    static void SetShown(GameObject[] parts, bool shown)
+    {
+        if (parts == null) return;
+        foreach (GameObject part in parts)
+            if (part != null) part.SetActive(shown);
     }
 
     /// <summary>Picks which bosses wait at the end of each act, in place of the ones authored on the nodes.</summary>

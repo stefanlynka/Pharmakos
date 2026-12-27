@@ -34,6 +34,12 @@ public class ActSettings : ScriptableObject
     public Where Events = Where.EditorAndDevBuilds;
     [Tooltip("The boss boons: every boss unlocks one, and the player brings one into a run. Needs Bosses on too. Off: only the Fates and the Gate unlock anything (Strings of Fate, Gates Beyond), and the player brings any of those.")]
     public Where Boons = Where.EditorAndDevBuilds;
+    [Tooltip("The three Descents: a run is act 1, both acts, or the whole road to the Throne, and winning one unlocks the next for good. Needs Act Two on too. Off: every run is the whole road.")]
+    public Where Descents = Where.EditorAndDevBuilds;
+
+    [Header("Descents")]
+    [Tooltip("In the editor, every Descent can be chosen, unlocked or not. Builds ignore this. Turn it off to see the locks; this asset's menu (top right) has Lock Descents And Boons Again.")]
+    public bool AllDescentsInEditor = true;
 
     [Header("Boss boons")]
     [Tooltip("In the editor, every boon can be picked at the start of a run, unlocked or not. Builds ignore this.")]
@@ -58,9 +64,20 @@ public class ActSettings : ScriptableObject
     public bool ActTwoOn => On(ActTwo) && EncountersOn && BossesOn;
     public bool EventsOn => On(Events);
     public bool BoonsOn => On(Boons) && BossesOn;
+    public bool DescentsOn => On(Descents) && ActTwoOn;
     public bool ShownInLibrary => EncountersOn || BossesOn;
 
     static bool On(Where where) => where == Where.Everywhere || (where == Where.EditorAndDevBuilds && Debug.isDebugBuild);
+
+#if UNITY_EDITOR
+    [ContextMenu("Lock Descents And Boons Again")]
+    void ForgetUnlocks()
+    {
+        global::Descents.Forget();
+        BossBoons.Forget();
+        Debug.Log("ActSettings: only the First Descent is unlocked now, and no boss boons (on this machine).");
+    }
+#endif
 
     static ActSettings loaded;
 
