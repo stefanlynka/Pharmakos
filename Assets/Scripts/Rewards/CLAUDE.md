@@ -17,12 +17,9 @@ The card reward screen (`3DAreas/CardRewardArea`) hands its cards out on an alta
 - Refitting after a camera move: raycast the camera's viewport corners onto the ground plane (area y 17.34), size the quad 1.1 x the far edge wide and half as deep, centre it between the near and far edges, and put the torches 12 units outside the far edge's half width.
 - **Ground orientation:** the combat board's Plane shows its texture with u running toward -x and v toward the camera; the reward quads are turned (90, 180, 0) to match. At (90, 0, 0) every board showed upside down. The upside-down inscription at the far edge of some boards (Archiereus) is painted that way: it faces the opponent's side in combat too.
 - **Trinket reward** (`3DAreas/TrinketRewardArea`, a much smaller area: the trinkets are 0.88 apart at y 1.9): the altar at uniform scale 1.58 (3.0 wide), its panel top at 1.87, centred at z 0.065 so the pucks sit in the middle of the panel; camera 70 degrees, 2.43 from the panel. It follows the last fight (the Archiereus fight leads here). The old `Altar`, `CarpetHolder (1)` and `BackgroundFloor` are inactive.
-- **Starter bundles** (`3DAreas/StarterBundleArea`): the three bundle rows fill the frame, so the camera (84 degrees) is unchanged and the altar is sized just past the rows (scale 35.5, 21.21, 48: depth stretched 1.35, the most of any screen), its far and near bands under the title and Continue. Run start, so `FollowLastFight` is off (Temple board): `View.CurrentBoardStyle` would still hold the previous run's last fight.
-  Each row's `Background` (it also takes the clicks) is a thin terracotta line painted on the glaze
-  (`RewardAltar_RowFrame`, from `Tools/Altar/row_frame.py`); it was a glossy marble slab until 2026-12-24. The row glow is a
-  filled shape, so the invisible `GlowMask` sheet behind the line hides its middle: without it the selected row turns solid cream.
-- **Near clip planes:** the starter bundle, card reward, ritual reward and Styx cameras use 1.0 (nothing comes that close to
-  them). Card art, costs and icons float only 0.001-0.011 above the card face, and OpenGL (the Linux editor) has no reversed
+- **Starting devotion** (`3DAreas/StarterBundleArea`): no longer an altar (2026-12-27): three gods' shrines, see "Starting devotion" below.
+- **Near clip planes:** the card reward, ritual reward and Styx cameras use 1.0, the starting devotion's 8 (nothing comes that
+  close to them). Card art, costs and icons float only 0.001-0.011 above the card face, and OpenGL (the Linux editor) has no reversed
   depth buffer: at the old 0.01 the depth step 40 units away was about 0.011, so art, costs and stats vanished, far row
   first. At 0.3 the Styx's small ability icons were still cut. Windows builds (reversed depth) shouldn't show this, so
   judge near planes in the Linux editor.
@@ -66,8 +63,8 @@ shade of the body; Ember: crisp, deep red-brown rim).
   comes from fire on screen; `Incense`: a faint gold haze low on the floor (Gold sprites). The ritual reward's haze is
   half as strong: at the same opacity its larger frame showed smears.
 - **Market:** the Fates' loom (see `Assets/Scripts/Shop/CLAUDE.md`), not the altar.
-- **Starting devotion = Hecate's crossroads:** key band (Hecate is the key-bearer); `Atmosphere/InkLayer`, a cold
-  ground fog over the whole floor.
+- **Starting devotion = a hall of shrines:** not the altar (see "Starting devotion" below). It was Hecate's crossroads until
+  2026-12-27. Painted incense (`AmbientStrokes`) was tried behind the statues and dropped: on pure black it read as smears.
 - **Card + trinket rewards = the fight's aftermath:** key band; `Atmosphere`: drifting brown battle smoke (Ink sprites)
   and small embers rising (FireEmber, HDR tint); the side fires turned down to 0.8 and warmer, the fires dying.
 - Edit-mode renders differ from play: particles and strokes only run in play, and the grading saturates warm props.
@@ -93,3 +90,26 @@ The **River Styx landing** (`3DAreas/StyxArea/StyxLanding`, scene objects):
 - `CardRewardArea/CombatBoardEcho` (`RewardBoardEcho`): when the Controller has an `AltarDrop`, it lays a copy of the combat ground (mesh, pose, material with its own tiling) and the board's `BackEdge` round the reward altar exactly as they lay round the dropped altar, and hides `RewardGround`. So the swap from the combat camera to `CardRewardCamera` shows the same ground in the same place. It places itself in `OnEnable`, which runs on every visit (the area is switched off on other screens). With no drop assigned the usual `RewardGround` framing comes back.
 - The area's `Atmosphere` strokes (smoke, embers) have `AmbientStrokes.FadeInOnEnable` 2.5 s, so they rise after the drop instead of popping in with the screen. The embers (`FireEmberLayer`, here and in the trinket reward) start fading the moment they look whole: Hold is negative (-0.65 to -0.55 s), because the paint-in eases out and a stroke already looks complete ~60% of the way through Paint In (with Hold 0 they sat whole for ~0.55 s). 24 of them, life ~2.65 s, so one appears about every 0.11 s.
 - **The offer** (`CardGainRewardHandler`): `CardsOffered` (6) cards rolled from the enemy's reward pool, no card more than `MaxCopiesOffered` (2) times, filling the active holders' slots in order. Any `rewardCount` (2) of the six can be taken; picking past that lets go of the oldest pick. The holders only lay the cards out: `CardRewardHolder.Load(cards, onClick)` routes their clicks to the handler (the card removal screen still uses the holders' own one-per-row picking). With an 11-card pool, about 4 in 5 offers hold a duplicate.
+
+## Starting devotion (2026-12-27)
+
+Three stone shrines side by side, one per god offered, in a dark hall. **The light is the interface:** each shrine has a fire,
+and the fire says what is going on. Rules for what is offered: `Docs/Design/StartingDevotions.md`.
+
+- **Prefabs:** `Prefabs/DevotionShrine.prefab` is one shrine (statue, brazier, ritual on the left, trinket on the right, name and
+  line on the front, three cards below). `Prefabs/StarterBundleArea.prefab` holds three of them (`Sanctuary`), the columns, the
+  floor and the camera. Change the shrine prefab and all three follow.
+- **`DevotionShrine`** owns the look. `Mood`: Dark, Waiting (fire low), Chosen (fire full, the rest of the hall dims), PassedOver
+  (embers). All light levels are inspector fields. `StarterBundleBucket` fills it with content, `StarterBundleHandler` runs
+  the screen: fires light one by one, middle first, and the camera leans toward the chosen shrine.
+- **Nothing is chosen on arrival,** so `SelectedBucket` is null and Continue is off until the player picks.
+- **Clicks:** `ClickArea` is a box *behind* the ritual, cards and trinket, so those keep their own hover popups; they pass their
+  clicks on to it. In front of them it swallowed every popup. Left / Right (or A / D) choose, Enter continues.
+- **Trinket popups use Unity's `OnMouseEnter`,** which follows only the real cursor: `PointerInput.ScriptMove` can't show them.
+  To test one, `SendMessage("OnMouseEnter")`.
+- **Statues:** `Resources/Content/GodStatues.asset` maps a god to its name on the stone, statue, height and turn. A god with no
+  entry gets an empty shrine. Eleven are the altars' sculpted statues, Hades is his empty throne, and Hestia, Hecate, Pan,
+  Artemis, Prometheus and the Muse are reliefs: a painting pushed out into a shallow mesh by `Tools/Devotions/statue_relief.py`.
+  They only hold up from the front, so don't turn them far or move the camera round them.
+- **Tools > Devotion Area** (`Editor/DevotionAreaBuilder.cs`) rebuilds the stone blocks, brazier and statue prefabs. It writes into
+  the existing mesh assets through the mesh API: `EditorUtility.CopySerialized` onto a mesh kept the *old* shape on the GPU.

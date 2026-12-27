@@ -65,7 +65,7 @@ public static class StartingDevotions
         },
         new StartingDevotion
         {
-            Ritual = () => new HestiaMinor(), Line = "Make a crowd of small Followers strong",
+            Ritual = () => new HestiaMinor(), Line = "Make many small Followers strong",
             Synergy = new Func<Card>[] { () => new DragonTeeth(), () => new OracleOfDelphi(), () => new Triptolemus(), () => new AcolyteOfHestia() },
             Cheap = new Func<Card>[] { () => new PriceOfLegacy(), () => new TrojanHorse(), () => new LastingGift() },
             Big = new Func<Card>[] { () => new Agamemnon(), () => new Menelaus(), () => new Hippolyta() },

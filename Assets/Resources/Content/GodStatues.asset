@@ -1,0 +1,123 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9ae6b1ee5dd4581e8cf313165b1168d, type: 3}
+  m_Name: GodStatues
+  m_EditorClassIdentifier: 
+  Statues:
+  - God: Zeus
+    Title: Zeus
+    Statue: {fileID: 3066667133437455640, guid: f0e7684d414a743159ba67c5703bbae4, type: 3}
+    Height: 17
+    Offset: {x: 0, y: 0, z: 0}
+    Turn: 0
+  - God: Hera
+    Title: Hera
+    Statue: {fileID: 7950861985428221946, guid: 42d5e8c830d92dca4827ee145ec9740a, type: 3}
+    Height: 17
+    Offset: {x: 0, y: 0, z: 0}
+    Turn: 0
+  - God: Athena
+    Title: Athena
+    Statue: {fileID: 459252553649142981, guid: 24ec3ae8f14b89ce48672391ffb447d2, type: 3}
+    Height: 17
+    Offset: {x: 0, y: 0, z: 0}
+    Turn: 0
+  - God: Apollo
+    Title: Apollo
+    Statue: {fileID: 2928815481565606768, guid: 45d498c06c8bf960ea8db7336897553b, type: 3}
+    Height: 17
+    Offset: {x: 0, y: 0, z: 0}
+    Turn: 0
+  - God: Hermes
+    Title: Hermes
+    Statue: {fileID: 7820647414883742371, guid: 9ec09891eb38c4afb939c73f6c1e2d0a, type: 3}
+    Height: 17
+    Offset: {x: 0, y: 0, z: 0}
+    Turn: 0
+  - God: Dionysus
+    Title: Dionysus
+    Statue: {fileID: 1726956416076425941, guid: 76007c89cdb4edf7cbdd284220887d43, type: 3}
+    Height: 17
+    Offset: {x: 0, y: 0, z: 0}
+    Turn: 0
+  - God: Poseidon
+    Title: Poseidon
+    Statue: {fileID: 5400307196670623485, guid: 784dceee0677bee3f83bf71f5a1b6c23, type: 3}
+    Height: 17
+    Offset: {x: 0, y: 0, z: 0}
+    Turn: 0
+  - God: Demeter
+    Title: Demeter
+    Statue: {fileID: 3237835567512798554, guid: b549780156d8f2dc09f105994588b7e7, type: 3}
+    Height: 17
+    Offset: {x: 0, y: 0, z: 0}
+    Turn: 0
+  - God: Aphrodite
+    Title: Aphrodite
+    Statue: {fileID: 6821859019758216904, guid: cebd119ef5f9e2e2ba9a7239ee10176d, type: 3}
+    Height: 17
+    Offset: {x: 0, y: 0, z: 0}
+    Turn: 0
+  - God: Ares
+    Title: Ares
+    Statue: {fileID: 321004287805097506, guid: eec85265f068afd278e7045dad5d6fb1, type: 3}
+    Height: 17
+    Offset: {x: 0, y: 0, z: 0}
+    Turn: 0
+  - God: Hephaestus
+    Title: Hephaestus
+    Statue: {fileID: 6655714243517732292, guid: f89be9371e5581515bb0937ee6838018, type: 3}
+    Height: 17
+    Offset: {x: 0, y: 0, z: 0}
+    Turn: 0
+  - God: Hades
+    Title: Hades
+    Statue: {fileID: 1816412453693341972, guid: aa2bda15548d9d5f6bed0d0c15773f34, type: 3}
+    Height: 17
+    Offset: {x: 0, y: 0, z: 0}
+    Turn: 0
+  - God: Hestia
+    Title: Hestia
+    Statue: {fileID: 5910293055734796418, guid: dfd87a4ac8f3ae54ba9ed8295fc819e0, type: 3}
+    Height: 17
+    Offset: {x: 0, y: 0, z: 0}
+    Turn: 0
+  - God: Muse
+    Title: The Muse
+    Statue: {fileID: 4682350294069200539, guid: eb8ebd38af723f4f2bef4a095ec02347, type: 3}
+    Height: 17
+    Offset: {x: 0, y: 0, z: 0}
+    Turn: 0
+  - God: Hecate
+    Title: Hecate
+    Statue: {fileID: 3976556815095049064, guid: a52dda360e26a9586b03b8ded820ea17, type: 3}
+    Height: 17
+    Offset: {x: 0, y: 0, z: 0}
+    Turn: 0
+  - God: Pan
+    Title: Pan
+    Statue: {fileID: 5223127889099275056, guid: 50e0c2a74e999ece38ce7ad67443c3fd, type: 3}
+    Height: 17
+    Offset: {x: 0, y: 0, z: 0}
+    Turn: 0
+  - God: Prometheus
+    Title: Prometheus
+    Statue: {fileID: 7343644222401693880, guid: 9d8d2c5f504fed738a27161b8393d719, type: 3}
+    Height: 17
+    Offset: {x: 0, y: 0, z: 0}
+    Turn: 0
+  - God: Artemis
+    Title: Artemis
+    Statue: {fileID: 7547165207142318867, guid: 46613bdff71961233928031a5a7b4750, type: 3}
+    Height: 17
+    Offset: {x: 0, y: 0, z: 0}
+    Turn: 0

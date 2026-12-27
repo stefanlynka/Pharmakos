@@ -27,7 +27,7 @@ Before, each god had five or six cards of no fixed mix, so one offer could be th
 | **Hades** | Bring back your dead | Charon, Corridor, Erinyes, Acolyte of Hades\* | Price of Wealth, Trojan Horse, Polyandrion\* | Vengeance, Charybdis, River Styx |
 | **Aphrodite** | Lure your enemies away | Asclepius, Lamia, Endymion, Acolyte of Aphrodite\* | Price of Renewal, Satyr, Restoration | Menelaus, Paris, Empusa |
 | **Hermes** | Steal your opponent's cards | Melpomene, Sphinx, Thamyris\*, Acolyte of Hermes\* | Price of Knowledge, Mare of Diomedes, Talaria | Achilles, Pyrrhus, Reflection |
-| **Hestia** | Make a crowd of small Followers strong | Dragon Teeth, Oracle of Delphi, Triptolemus\*, Acolyte of Hestia\* | Price of Legacy, Trojan Horse, Lasting Gift | Agamemnon, Menelaus, Hippolyta |
+| **Hestia** | Make many small Followers strong | Dragon Teeth, Oracle of Delphi, Triptolemus\*, Acolyte of Hestia\* | Price of Legacy, Trojan Horse, Lasting Gift | Agamemnon, Menelaus, Hippolyta |
 | **Apollo** | Save up for one great turn | Cassandra, Oracle of Delphi, Calchas, Acolyte of Apollo\* | Price of Profit, Toxotes, Scry | Helios, Sarpedon, Paris |
 | **Ares** | Attack the moment you arrive | Dragon Teeth, Patroclus, Cadmus\*, Acolyte of Ares\* | Price of Reprisal, Trojan Horse, Harpe of Perseus | Diomedes, Agamemnon, Pyrrhus |
 | **The Muse** | Cast spells, draw more | Melpomene, Calchas, Thamyris\*, Acolyte of the Muse\* | Price of Inspiration, Siren, Scry | Achilles, Cassandra, Reflection |
@@ -76,3 +76,20 @@ offerings he is the dearest devotion, close to the "cheap" line, and was used ab
 - **Prometheus has no Acolyte** (he's a Titan), so his pool has Hephaestus', whose forge he stole the fire from.
 - **No act 2 enemy cards in the pools**, so the demo and the full game offer the same devotions.
 - **The Archiereus** still draws on the old five rituals, so that fight didn't change.
+
+## The screen
+
+A dark hall with a stone shrine for each god offered. **Built 27 Dec 2026** on Stefan's ask for a new 3D area: easy to get
+around, clear, and as much its own place as the other screens.
+
+- **You choose a god, not a row.** Each god sits as a statue behind a brazier. On the stone in front: the ritual on the left, the
+  trinket on the right, the god's name, one line on how they play, and the three cards.
+- **The fires do the talking.** The hall opens dark and the fires light one by one, the middle first. Choosing a god feeds that
+  fire, the other two sink to embers and the camera leans toward the choice.
+- **Nothing is chosen at first,** so Continue waits for a decision. Click anywhere on a shrine, or use Left and Right, then Enter.
+- **Statues.** Gods that already had one on their altar use it. Hades has his empty throne, which is the story. Hestia, Hecate,
+  Pan, Artemis, Prometheus and the Muse had none: theirs are AI paintings turned into shallow sculptures, posed on the sculpted
+  ones so they match. They can be swapped one at a time in `Resources/Content/GodStatues`.
+
+**Tried and dropped:** drifting incense behind the statues (it read as paint smears), and a camera that slides to the chosen
+shrine (Continue covered its cards and the far shrine left the frame; it turns instead).

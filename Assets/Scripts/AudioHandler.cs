@@ -104,6 +104,8 @@ public class AudioHandler : MonoBehaviour
     [Range(0f, 2f)] public float DeathStrikeVolume = 0.7f;
     [Tooltip("A ritual dropped into a new place on the ritual select screen: a stone tablet dragged a short way. Clip: Audio/SFX/Rituals/StoneDrag (Tools/Audio/build_stone_drag.py).")]
     [Range(0f, 2f)] public float StoneDragVolume = 0.5f;
+    [Tooltip("A god's fire catching on the starting devotion screen. Clip: Audio/SFX/Rituals/FlameStart.")]
+    [Range(0f, 2f)] public float DevotionFireVolume = 0.55f;
 
     [Header("Lightning")]
     [Tooltip("Thunder on every lightning strike (Lightning spell, Zeus's invocation; LightningStrikes). Board group. Clip: Audio/SFX/Thunder.")]
@@ -795,6 +797,9 @@ public class AudioHandler : MonoBehaviour
             stoneDragClip = Resources.Load<AudioClip>("Audio/SFX/Rituals/StoneDrag");
         PlayOneShot(stoneDragClip, StoneDragVolume);
     }
+
+    /// <summary>A shrine's fire catching on the starting devotion screen: softer for the ones that light as you arrive.</summary>
+    public void PlayDevotionFire(float scale) => PlayOneShot(flameStartClip, DevotionFireVolume * scale);
 
     const int PitchedVoiceCount = 10;
     readonly List<AudioSource> pitchedVoices = new List<AudioSource>();
