@@ -12,6 +12,8 @@ public class CompendiumCardTile : MonoBehaviour
     public TMP_Text Cost;
     [Tooltip("Small line under the name (e.g. \"deeper\"); hidden when empty.")]
     public TMP_Text Note;
+    [Tooltip("Optional: something behind the note, shown and hidden with it.")]
+    public GameObject NoteBackground;
 
     public void Set(Card card, Color edge, string note)
     {
@@ -24,6 +26,7 @@ public class CompendiumCardTile : MonoBehaviour
             Note.text = note ?? "";
             Note.gameObject.SetActive(!string.IsNullOrEmpty(note));
         }
+        if (NoteBackground != null) NoteBackground.SetActive(!string.IsNullOrEmpty(note));
     }
 
     void SetArt(Sprite sprite)

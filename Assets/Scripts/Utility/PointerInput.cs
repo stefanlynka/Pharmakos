@@ -17,6 +17,7 @@ public static class PointerInput
     // next frame, so every script sees the whole frame the same, whatever its update order.
     static int downFrame = int.MaxValue;
     static int upFrame = -1;
+    static int rightFrame = -1; // a scripted right click lasts one frame
 
     public static Vector3 Position => IsScripted ? scriptedPosition : Input.mousePosition;
 
@@ -25,7 +26,8 @@ public static class PointerInput
                    : Input.GetMouseButton(button);
 
     public static bool GetButtonDown(int button) =>
-        IsScripted ? button == 0 && Time.frameCount == downFrame : Input.GetMouseButtonDown(button);
+        IsScripted ? (button == 0 && Time.frameCount == downFrame) || (button == 1 && Time.frameCount == rightFrame)
+                   : Input.GetMouseButtonDown(button);
 
     public static bool GetButtonUp(int button) =>
         IsScripted ? button == 0 && Time.frameCount == upFrame : Input.GetMouseButtonUp(button);
@@ -56,6 +58,9 @@ public static class PointerInput
         if (!ScriptedHeld) return;
         upFrame = Mathf.Max(Time.frameCount + 1, downFrame + 1);
     }
+
+    /// <summary>A right click on the next frame, for code that polls <see cref="GetButtonDown"/> (UI events only see the left button).</summary>
+    public static void ScriptRightClick() => rightFrame = Time.frameCount + 1;
 
     /// <summary>True from a press until its release, counting ones that land next frame.</summary>
     public static bool ScriptedHeld => downFrame != int.MaxValue && upFrame < downFrame;
