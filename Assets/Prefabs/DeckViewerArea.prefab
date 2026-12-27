@@ -5139,10 +5139,11 @@ MonoBehaviour:
     Columns: 2
     ItemMargin: 2
     ViewPaddingX: 2
-    ViewPaddingY: 2
+    ViewPaddingY: 4.5
   TrinketPixelsPerUnit: 6.3
   TrinketIconScale: 2
   TrinketSummaryGap: 1
+  TrinketNameSize: {x: 340, y: 120}
   TrinketSummaryZ: -0.2
   TrinketCarpetZ: 5
   SideCarpetWidthScale: 2

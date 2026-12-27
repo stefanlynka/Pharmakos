@@ -11,6 +11,15 @@ public class TextPopup : MonoBehaviour
     public RectTransform RectTransform => _rectTransform != null ? _rectTransform : _rectTransform = (RectTransform)transform;
 
     RectTransform _rectTransform;
+    Vector2 _authoredSize;
+
+    /// <summary>A size for this one text (a wide one for a paragraph, a low one for a name); null = as authored.</summary>
+    public void SetSize(Vector2? size)
+    {
+        if (_authoredSize == Vector2.zero)
+            _authoredSize = RectTransform.sizeDelta;
+        RectTransform.sizeDelta = size ?? _authoredSize;
+    }
 
     public void SetText(string text)
     {

@@ -242,8 +242,9 @@ public class PopupScreenHandler : MonoBehaviour
     }
 
     /// <summary>Shows a text popup on the given side of <paramref name="anchor"/>, with fallbacks if it does not fit on screen.</summary>
+    /// <param name="size">The popup's size in canvas units, when the authored square doesn't suit the text.</param>
     /// <param name="showKeywordReminders">Also show reminder popups for keywords named in <paramref name="text"/>, beside this popup.</param>
-    public void ShowTextPopup(string text, Transform anchor, PopupPosition position, Camera worldCamera = null, bool showKeywordReminders = false)
+    public void ShowTextPopup(string text, Transform anchor, PopupPosition position, Camera worldCamera = null, bool showKeywordReminders = false, Vector2? size = null)
     {
         if (HoverGate.ScreenChanging || string.IsNullOrEmpty(text) || anchor == null)
             return;
@@ -254,6 +255,7 @@ public class PopupScreenHandler : MonoBehaviour
         if (popup == null)
             return;
 
+        popup.SetSize(size);
         popup.SetText(text);
         popup.gameObject.SetActive(true);
         popup.SetRaycastTargets(false);
@@ -1234,7 +1236,7 @@ public class PopupScreenHandler : MonoBehaviour
             return;
 
         worldCamera = ResolveWorldCamera(worldCamera);
-        if (worldCamera == null)
+        if (worldCamera == null && !HasOwnScreenRect(anchor))
             return;
 
         Rect targetScreenRect = GetScreenRect(anchor, worldCamera);
@@ -1447,14 +1449,20 @@ public class PopupScreenHandler : MonoBehaviour
         return size;
     }
 
+    // Such an anchor needs no camera, and there may be none: over the map, the status screen has no world camera.
+    static bool HasOwnScreenRect(Transform anchor) => anchor != null && anchor.TryGetComponent(out ScreenRectAnchor _);
+
     static Rect GetScreenRect(Transform target, Camera camera)
     {
-        if (target == null || camera == null)
+        if (target == null)
             return Rect.zero;
 
         // Anchors for items drawn by an offscreen camera (play history) carry their screen rect directly.
         if (target.TryGetComponent(out ScreenRectAnchor screenRectAnchor))
             return screenRectAnchor.ScreenRect;
+
+        if (camera == null)
+            return Rect.zero;
 
         if (!TryGetAnchorBounds(target, out Bounds bounds))
         {
@@ -1946,7 +1954,7 @@ public class PopupScreenHandler : MonoBehaviour
 
     Rect GetAnchorRectInContainer(Transform anchor, Camera camera)
     {
-        if (anchor == null || camera == null)
+        if (anchor == null || (camera == null && !HasOwnScreenRect(anchor)))
             return Rect.zero;
 
         Rect screenRect = GetScreenRect(anchor, camera);

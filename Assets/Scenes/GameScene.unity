@@ -26062,6 +26062,8 @@ MonoBehaviour:
   Offset: {x: 0, y: 0.3, z: -0.76}
   Padding: {x: 2, y: 0.7}
   MaxWidth: 14.1
+  PopupSize: {x: 560, y: 340}
+  ReadMoreText: <size=80%><color=#D9B45A>Right-click to read more</color></size>
 --- !u!114 &324557050 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7057886445217920506, guid: fc4b8bad6d9c0e24a8a7eb9d6496aa57, type: 3}
@@ -162903,7 +162905,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6139984391530462584, guid: 7b004eb78eeb3d84388596245426e9b6, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -258
+      value: -186
       objectReference: {fileID: 0}
     - target: {fileID: 7007046875254017473, guid: 7b004eb78eeb3d84388596245426e9b6, type: 3}
       propertyPath: m_text
@@ -163023,7 +163025,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8802053938218502491, guid: 7b004eb78eeb3d84388596245426e9b6, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -258
+      value: -186
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -167263,7 +167265,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9156553340152500087, guid: 797d01dbf8990dd46b0a867d511ab2c1, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -258
+      value: -186
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -168116,7 +168118,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2785444126799674457, guid: 3def01b7f6d5f9d4cbb9aa730b005846, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -218
+      value: -299
       objectReference: {fileID: 0}
     - target: {fileID: 4815672072130973009, guid: 3def01b7f6d5f9d4cbb9aa730b005846, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target

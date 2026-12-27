@@ -48,6 +48,47 @@ public static class Watchman
         return waiting != null ? waiting.Title : null;
     }
 
+    /// <summary>What to say about a hex when the pointer is on it: an enemy's paragraph from the Compendium, an event's choices.</summary>
+    public static string Describe(OverworldMapNode node)
+    {
+        if (node.EncounterType == EncounterType.Event)
+        {
+            EventDefinition waiting = Events != null ? Events.FindWaiting(node.Waiting) : null;
+            if (waiting == null) return "";
+            var gifts = new List<string>();
+            foreach (EventOptionData option in waiting.Options) gifts.Add(EventOutcomePreview.Describe(option.Outcome));
+            return string.Join("\n<i>or</i>\n", gifts);
+        }
+
+        CompendiumPage page = EnemyPage(node);
+        if (page == null) return "";
+        foreach (CompendiumBlock block in page.Blocks)
+            if (block.Type == CompendiumBlockType.Encounter && !string.IsNullOrEmpty(block.Caption)) return block.Caption;
+        return "";
+    }
+
+    /// <summary>The Compendium page about what waits there, if the player has unlocked it by meeting it before.</summary>
+    public static string PageOf(OverworldMapNode node)
+    {
+        CompendiumPage page = node.EncounterType == EncounterType.Event ? PageAbout("Event:" + node.Waiting) : EnemyPage(node);
+        return page != null && page.IsVisible ? page.Id : null;
+    }
+
+    static CompendiumPage EnemyPage(OverworldMapNode node) =>
+        PageAbout(ProgressionHandler.TryGetBossDeckName(node.EncounterType, out ProgressionHandler.DeckName boss) ? boss.ToString() : node.Waiting);
+
+    static CompendiumPage PageAbout(string encounter)
+    {
+        CompendiumBook book = CompendiumBook.Instance;
+        if (book == null || string.IsNullOrEmpty(encounter)) return null;
+        foreach (CompendiumChapter chapter in book.Chapters)
+        {
+            CompendiumPage page = chapter != null ? chapter.Pages.Find(p => p.RequiresEncounter == encounter) : null;
+            if (page != null) return page;
+        }
+        return null;
+    }
+
     static bool IsStillThere(OverworldMapNode node)
     {
         if (node.Waiting == null) return true;

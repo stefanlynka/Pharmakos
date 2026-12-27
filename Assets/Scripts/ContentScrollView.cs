@@ -85,6 +85,8 @@ public class ContentScrollView : MonoBehaviour
     public float TrinketIconScale = 2f;
     [Tooltip("World units between a trinket's icon and the summary beside it.")]
     public float TrinketSummaryGap = 1f;
+    [Tooltip("Size of the popup naming the trinket under the mouse, in canvas units.")]
+    public Vector2 TrinketNameSize = new Vector2(340f, 120f);
     [Tooltip("Local Z of each trinket's Summary object.")]
     public float TrinketSummaryZ = -0.2f;
     [Tooltip("Local Z of the trinket section's copy of the Carpets backdrop.")]
@@ -174,6 +176,8 @@ public class ContentScrollView : MonoBehaviour
     // scroll bar per view, and a one-card detail section.
     bool _libraryMode;
     int _libraryHoverIndex = -1;
+    Trinket _hoverTrinket;
+    ScreenRectAnchor _trinketNameAnchor;
     Section _detailSection;
     ViewCard _detailCard;
     Scrollbar _boundScrollbar;
@@ -253,7 +257,10 @@ public class ContentScrollView : MonoBehaviour
             UpdatePlayHistoryHover();
         }
         else if (_activeLayout == CardLayout || _activeLayout == LibraryCardLayout)
+        {
             UpdateCardHover();
+            UpdateTrinketHover();
+        }
 
         if (_selectionEnabled && PointerInput.GetButtonDown(0) && !IsPointerOverButton())
             ToggleCardUnderMouse();
@@ -1073,6 +1080,38 @@ public class ContentScrollView : MonoBehaviour
             PopupScreenHandler.Instance.ShowFollowerReferencedCard(follower, anchor, PopupSlot.One);
     }
 
+    // The trinkets beside a deck show their text but not their name: hovering one names it, to its left.
+    void UpdateTrinketHover()
+    {
+        int index = _libraryMode || IsPointerOverButton() ? -1 : GetItemIndexUnderMouse(_trinketSection);
+        Trinket trinket = index >= 0 && index < _shownTrinkets.Count ? _shownTrinkets[index] : null;
+        if (trinket == _hoverTrinket)
+            return;
+
+        HideTrinketName();
+        _hoverTrinket = trinket;
+        if (trinket == null || PopupScreenHandler.Instance == null)
+            return;
+
+        if (_trinketNameAnchor == null)
+        {
+            _trinketNameAnchor = new GameObject("TrinketNameAnchor").AddComponent<ScreenRectAnchor>();
+            _trinketNameAnchor.transform.SetParent(transform, false);
+        }
+        _trinketNameAnchor.ScreenRect = BoundsToScreenRect(
+            GetItemWorldBounds(_trinketSection, index), _trinketSection.ScrollRegion, _trinketSection.Camera);
+        _trinketNameAnchor.Surface = _trinketSection.ScrollRegion;
+        PopupScreenHandler.Instance.ShowTextPopup(
+            GameFonts.InDisplayFont(trinket.Name), _trinketNameAnchor.transform, PopupPosition.Left, size: TrinketNameSize);
+    }
+
+    void HideTrinketName()
+    {
+        _hoverTrinket = null;
+        if (_trinketNameAnchor != null && PopupScreenHandler.Instance != null)
+            PopupScreenHandler.Instance.HideTextPopup(_trinketNameAnchor.transform);
+    }
+
     static Bounds GetItemWorldBounds(Section section, int index)
     {
         Vector3 center = section.Items[index].localPosition + section.ItemOffsets[index];
@@ -1109,9 +1148,12 @@ public class ContentScrollView : MonoBehaviour
             (RectTransform)_playHistoryScrollbar.transform, PointerInput.Position, null);
     }
 
-    // World bounds seen by ScrollCamera, as screen pixels inside the RawImage that shows them.
-    Rect BoundsToScreenRect(Bounds bounds, RectTransform view)
+    // World bounds seen by ScrollCamera (or a side section's own camera), as screen pixels inside the RawImage that
+    // shows them.
+    Rect BoundsToScreenRect(Bounds bounds, RectTransform view, Camera viewCamera = null)
     {
+        if (viewCamera == null)
+            viewCamera = ScrollCamera;
         Rect viewRect = GetScreenRect(view);
         Vector2 min = new Vector2(float.MaxValue, float.MaxValue);
         Vector2 max = new Vector2(float.MinValue, float.MinValue);
@@ -1119,7 +1161,7 @@ public class ContentScrollView : MonoBehaviour
         {
             Vector3 corner = bounds.center + Vector3.Scale(bounds.extents,
                 new Vector3((i & 1) == 0 ? -1f : 1f, (i & 2) == 0 ? -1f : 1f, (i & 4) == 0 ? -1f : 1f));
-            Vector3 viewportPoint = ScrollCamera.WorldToViewportPoint(corner);
+            Vector3 viewportPoint = viewCamera.WorldToViewportPoint(corner);
             Vector2 screenPoint = new Vector2(
                 viewRect.xMin + viewportPoint.x * viewRect.width,
                 viewRect.yMin + viewportPoint.y * viewRect.height);
@@ -1163,6 +1205,7 @@ public class ContentScrollView : MonoBehaviour
 
     void ClearTrinketViews()
     {
+        HideTrinketName();
         foreach (ViewBuff view in _trinketViews)
         {
             if (view != null)

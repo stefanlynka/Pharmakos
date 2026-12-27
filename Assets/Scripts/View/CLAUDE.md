@@ -85,3 +85,8 @@
   and its four offering labels are switched off: scene overrides, the prefab still has all five for the player.
 - The mesh is the Gold tile of `ResourceHolderTerracotta.fbx`: its right half, clipped at the tile's centre (mesh x 0.523) and
   mirrored, so the cut has no open edge. It's centred on its own origin. A new holder model needs a new cut.
+
+## Popups over the status screen
+
+- Things in a deck viewer are drawn to a RawImage, so their popups hang from a `ScreenRectAnchor`. Those need no camera: over the map the main camera is off, and asking for one used to drop the popup at the screen's centre.
+- Hovering a trinket on the status screen names it on the left (`ContentScrollView.UpdateTrinketHover`).

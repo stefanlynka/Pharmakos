@@ -600,6 +600,7 @@ public class OverworldMapController : MonoBehaviour
         if (TutorialPresenter.IsBlocking) return;
 
         UpdateOverworldCamera();
+        UpdateWatchmanHover();
 
         if (IsViewOnly)
         {
@@ -618,6 +619,14 @@ public class OverworldMapController : MonoBehaviour
             if (node != null && CanMoveTo(node))
                 TryEnterNode(node);
         }
+    }
+
+    // The Watchman says more about the hex under the pointer, both when travelling and when only looking at the map.
+    void UpdateWatchmanHover()
+    {
+        if (WatchmanLabels == null || !WatchmanLabels.AnyShown) return;
+        bool blocked = MapIsCovered || HoverGate.ScreenChanging || TutorialPresenter.BlocksGameInput || HoverGate.TopUIUnderPointer() != null;
+        WatchmanLabels.UpdateHover(blocked ? null : GetNodeUnderMouse());
     }
 
     /// <summary>
@@ -660,6 +669,12 @@ public class OverworldMapController : MonoBehaviour
         return OverworldCamera != null ? OverworldCamera : Camera.main;
     }
 
+    /// <summary>The status screen, a deck viewer, the compendium or the pause menu is over the map.</summary>
+    private static bool MapIsCovered =>
+        ContentScrollView.CapturesScrollWheel
+        || CompendiumScreen.BlocksGameInput
+        || (Controller.Instance != null && Controller.Instance.GamePaused);
+
     private void UpdateOverworldCamera()
     {
         var cam = GetOverworldCamera();
@@ -668,14 +683,19 @@ public class OverworldMapController : MonoBehaviour
         var t = cam.transform;
         var local = t.localPosition;
 
-        float h = Input.GetAxisRaw("Horizontal");
-        float v = Input.GetAxisRaw("Vertical");
+        // The map keeps still behind a screen drawn over it: neither the keys, the screen's edges nor the wheel move it.
+        bool covered = MapIsCovered;
+        float h = covered ? 0f : Input.GetAxisRaw("Horizontal");
+        float v = covered ? 0f : Input.GetAxisRaw("Vertical");
         var input = new Vector2(h, v);
         if (input.sqrMagnitude > 1f)
             input.Normalize();
         // Edge pan only applies when the keys aren't held, at its own (slower) speed.
-        if (input.sqrMagnitude < 1e-6f)
+        if (input.sqrMagnitude < 1e-6f && !covered)
             input = ReadScreenEdgePan().normalized * CameraEdgePanSpeedScale;
+
+        if (covered)
+            _cameraPanVelocityLocal = Vector2.zero;
 
         bool hasInput = input.sqrMagnitude > 1e-6f;
         var targetVel = hasInput ? input * CameraPanMaxSpeed : Vector2.zero;
@@ -692,7 +712,7 @@ public class OverworldMapController : MonoBehaviour
             _cameraScrollInitialized = true;
         }
 
-        if (!ContentScrollView.CapturesScrollWheel)
+        if (!covered)
         {
             float scroll = Input.GetAxis("Mouse ScrollWheel");
             if (scroll != 0f)
