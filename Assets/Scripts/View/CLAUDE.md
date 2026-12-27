@@ -78,3 +78,10 @@
 - It plays when `Controller.PlaceScreen` changes, so Status / Pause / deck viewers and the map view don't replay it. It moves only the rendered view (`Camera.worldToCameraMatrix`, rebuilt from the transform every LateUpdate at execution order 31000, reset when done), never the transform: the overworld's panning, screen shake and the altar drop keep working. Orthographic cameras get a widened view instead.
 - **Don't list overlay cameras that draw screen-space UI**: combat's `UICamera` renders `GameCanvas` (Screen Space - Camera); pushed back, the intro's black cover shrank to a box. Only list cameras showing the world.
 - Moving straight from one encounter to another by reflection (event → temple) can leave the combat `Main Camera` on over the new place; that's the test shortcut, not the glide (real play goes through the map).
+
+## The enemy's Gold holder
+
+- Enemies collect only Gold, so the enemy's `Resources4` in `GameScene` (`AI Items`) shows `Models/Meshes/ResourceHolderGoldOnly.asset`
+  and its four offering labels are switched off: scene overrides, the prefab still has all five for the player.
+- The mesh is the Gold tile of `ResourceHolderTerracotta.fbx`: its right half, clipped at the tile's centre (mesh x 0.523) and
+  mirrored, so the cut has no open edge. It's centred on its own origin. A new holder model needs a new cut.

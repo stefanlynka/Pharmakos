@@ -7,7 +7,7 @@ using UnityEngine;
 /// <summary>
 /// Dev-only tools for trailer footage and store screenshots (dev builds and the editor only; called from
 /// Controller.HandleDevHotkeys).
-/// F7 cycles the UI: everything / no buttons (End Turn, Status, Map, ?, Play History... hidden; plaques and popups stay)
+/// F7 cycles the UI: everything / no buttons (End Turn, Status, Map, ?, History... hidden; plaques and popups stay)
 /// / no UI at all (every screen-space canvas off). F6 cycles time: 1x, 0.5x, 0.25x, frozen. F8 saves a still at 2x
 /// resolution (Shift+F8: 4x) to Claude/Captures in the editor, or Captures under persistentDataPath in a build.
 /// F5 plays a slow camera push-in on the combat camera (press again to return).
