@@ -1,11 +1,12 @@
 # Acts (the launch content push, Dec 2026)
 
-Ten encounters, the act bosses, the Throne's second fight and the underworld map. Design, reasons and status:
+Fifteen encounters, the act bosses, the Throne's second fight and the underworld map. Design, reasons and status:
 `Docs/Design/StoryAndActs.md`. The two gods of the same push are in `Assets/Scripts/Hubris/PoseidonAndAphrodite.cs`, the
 ten events in `Resources/Content/Events` (`EventDefinition.LaunchContent`).
 
 **Everything is behind `ActSettings`** (`Resources/Content/ActSettings`): one switch each for encounters, bosses, act two,
-events, boons and Descents. "Editor And Dev Builds" is the shipping state until Stefan says otherwise; "Everywhere" ships it. Read when
+events, boons and Descents. **The demo has none of it** (`IsDemo`: the *Demo* box, or `Dev/PlaytestMode` in the editor), whatever
+the switches say. "Editor And Dev Builds" is the shipping state until Stefan says otherwise; "Everywhere" ships it. Read when
 a run starts or continues, main thread only.
 
 | File | Role |
@@ -13,7 +14,7 @@ a run starts or continues, main thread only.
 | `ActSettings.cs` | The switches and the bosses' health. Also `IActContent`: a card or trinket the Library hides while the content is off. |
 | `ActCards.cs` | Every new card. `ActFollower` takes the text, icon and a borrowed picture (`Images/Cards/<Class>` wins when it exists). `ActTargeting` picks "the most / least Attack or Health" (ties: the rightmost) for every card and rule here. |
 | `ActActions.cs` | Their `GameAction`s. |
-| `ActEncounters.cs` | Partial `ProgressionHandler`: the ten enemies, and which enemies belong on a floor (`EnemiesForFloor`). |
+| `ActEncounters.cs` | Partial `ProgressionHandler`: the fifteen enemies, and which enemies belong on a floor (`EnemiesForFloor`). |
 | `ActBosses.cs` | Partial `ProgressionHandler`: the bosses' decks. `TryGetActBoss` maps map nodes to them. |
 | `BossRules.cs` | One rule per boss, as a trinket + effect (`BossRuleTrinket<T>`, `GodEffect`), so it sits on the enemy's buff row and in the Compendium's "Starts With". |
 | `BossPhases.cs` | The Throne falling and the Unseen rising in the same fight. |
@@ -33,9 +34,12 @@ a run starts or continues, main thread only.
   bosses included, and the old trinkets stay. The game reloads the scene for every run (`Controller.RestartGame`): any button
   that leaves a run must call that, not `GoToStartScreen` (the Success screen's did until 26 Dec 2026). Building a map twice also keeps the first one's node
   types, so a test over many maps must put every node back to its authored type first.
-  Pool 3 is the only pool act 2 enemies have.
+- **Act 2 enemies have two pools:** 3, and `LateActTwoPoolNumber` (5) from floor 17 (`Acts.IsLateActTwo`). 4 is the bosses'.
 - **Encounter types and deck names are saved** (ints and strings): append, never rename or reorder.
 - **Testing:** the test chamber's **Enemy** row loads any enemy or boss. Rule tests:
   `Editor/HubrisContentTests.Acts.cs` (`HubrisContentTests.Run()` in play mode, after starting the test chamber).
-- **Art:** specs in `Tools/Art/specs/acts/` (`cards`, `portraits`, `icons`), drafts and picks in `Claude/Art/acts`.
+- **A new enemy goes in:** `DeckName` (append), `AddActEncounters`, `View.backgroundNamesByDeckName`, `EncounterRecord.Listed`,
+  `DesignCatalogue.RunEnemies`, and a compendium page in `10_Enemies`. Its portrait is `Images/Portraits/<DeckName>`.
+- **Art:** specs in `Tools/Art/specs/acts/` (`cards`, `portraits`, `icons`, and act 2's second five in `cards2`, `portraits2`),
+  drafts and picks in `Claude/Art/acts` and `acts2`.
 - **Boss boons** (`ActSettings.Boons`; needs the bosses on) are in `Assets/Scripts/Boons`, with their own notes.

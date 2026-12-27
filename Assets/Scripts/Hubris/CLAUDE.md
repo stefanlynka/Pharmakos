@@ -5,7 +5,8 @@ is **Hubris**; the moment a turn crosses the line is a **Hecatomb** (the player-
 moment keep the name (`HecatombCrossAction`, `HecatombMomentAnimation`, `QueueHecatombMoment`).
 
 It is on in every run in the editor and dev builds, off in the test chamber until its row switches it on, and off in
-release builds unless `HubrisSettings.InReleaseBuilds` is ticked.
+release builds unless `HubrisSettings.InReleaseBuilds` is ticked. The demo always has it (`ActSettings.IsDemo`), with only Zeus,
+Ares and Apollo unless `ActSettings.DemoHasNewGods` is ticked (`NewGodsOn`, read by `ComingFor` and the Library).
 
 ## Files
 

@@ -58,8 +58,9 @@ approve, and because it needs the one painting that has to be right: her face.
 
 - **A run is 26 stops:** 11, 11, the Styx, two last stops, the Throne.
 - **Act 2 follows act 1's floor rules**, counted from its first floor (`OverworldMapNode.AssignEncountersOnFloor`).
-- **Act 2 has only five fights of its own**, so a typical route uses them all. After that it draws act 1 fights this run hasn't
-  met, at full strength, before anything repeats.
+- **Act 2 has ten fights of its own** (five until 27 Dec), so a typical route meets about half of them. Each has two decks: one
+  for its first half (floors 12 to 16) and a stronger one after that (`Acts.IsLateActTwo`). If they ever run out it draws act 1
+  fights this run hasn't met before anything repeats.
 - **The Styx now comes after act 2**, so the deck swapped there is used for the Throne alone, and tribute builds up over
   both acts.
 - **Health (agent's first guess):** act 2's regular enemies go from 35 to 50, below its boss (55).
@@ -103,7 +104,7 @@ differ, each act needs at least three to draw from. So: four in act 1, three in 
 That makes tribute a decision that comes back, and it's a line for the store page: *the last boss fights you with
 everything you gave up.*
 
-## 4. Ten encounters
+## 4. The encounters
 
 Each asks one question. Three gaps from the [audit](Audit.md) are filled on purpose: an enemy that punishes a wide row,
 one that builds to a big ritual turn, and one that races.
@@ -127,6 +128,14 @@ one that builds to a big ritual turn, and one that races.
 | **The Furies** | Everything you play and every death costs you | Alecto, Megaera, Tisiphone |
 | **The House of Sleep** | Your best follower sleeps, theirs is a copy of it | Hypnos, Morpheus, Phobetor |
 | **Elysium** | The heroes of Troy, at rest and at full strength | none: every hero we have |
+| **The River Lethe** | Your hand and your Followers' Attack wash away. What do you play first? | Naiad of Lethe, The Forgetful |
+| **The River of Fire** | Everything burns a little every turn. Do you have anyone who lasts? | River of Fire, Cinder Shade |
+| **The Crossroads** | Spells feed the archers behind the pack. Can you reach them? | Lampad, Hound of Hecate |
+| **The Garden of Persephone** | A wall that heals and grows. Can you break it early? | Pomegranate Tree, Ascalaphus |
+| **The Hundred-Handers** | Few of them, and enormous. How do you bring one down? | Cottus, Briareus |
+
+The last five were added 27 Dec 2026 (**Pitch**, agent), so act 2 doesn't show the same five fights every run. The Garden is
+Persephone's, left to run wild since she went with Hades: a hint at why the throne is empty.
 
 ## 5. Two gods: Poseidon and Aphrodite
 
@@ -291,16 +300,23 @@ boss's boon mid-run, and a plain menu to choose one. How it works: `Assets/Scrip
 - **Players from before the Descents** (pitch, built): the first time the game runs with them, anyone who has beaten an act 1
   boss starts with the Second open, and anyone who has reached the Throne or beaten an act 2 boss with all three. Nobody loses
   a part of the road they've already walked.
-- **Not built:** the stair under the altar, the opening and closing words below, what's held back until the Second, the limit
-  on Hecatombs, the bundles, and teaching the river at the start of the Third (only its plaque in the menu mentions it).
-  The words on the menu and the Success screen are plain stand-ins.
+- **Opening and closing words** (built 27 Dec 2026, first drafts for Stefan to edit): each Descent opens with a few lines the first
+  time it's chosen (`Prefabs/DescentMenu`, *Openings*), and ends with a few more (`Prefabs/Success Screen`, *Words*). They follow
+  the table below. The demo has neither; *Opening In Demo* on the same prefab adds the first one.
+- **Not built:** the stair under the altar, what's held back until the Second, the limit on Hecatombs, the bundles, and teaching
+  the river at the start of the Third (its plaque in the menu and the compendium mention it).
 - **The demo is the First Descent** (Decided, Stefan, 26 Dec 2026; **built**): *Demo* in `ActSettings`, for any build. The other
   two are on the menu as "In the Full Game, Coming soon", and winning ends on the demo's own words with a wishlist button.
   A demo win still counts as finishing the First, so the full game on the same computer starts with the Second open. A run
   saved by an older demo keeps its whole road.
-  **Its content is the old game's** (Decided, Stefan, 26 Dec 2026): the nine old fights, the Fates and the Gate, the thirteen old
-  events. No new fights, bosses, events, boons or Hubris. That's what a release build gets while the `ActSettings` switches say
-  editor and dev builds; the editor still shows the new content with the flag on.
+  **Its content is the old game's plus Hubris** (Decided, Stefan, 26 Dec 2026): the nine old fights, the Fates and the Gate, the
+  thirteen old events, and Hecatombs. No new fights, bosses, events or boons. The flag decides this by itself, in every kind of
+  build: the other switches don't add anything to the demo.
+  **Its gods are Zeus, Ares and Apollo** (agent's call; *Demo Has New Gods* in `ActSettings` adds the other two): Poseidon and
+  Aphrodite were pitched as held back until the Second, and they give the full game something to promise. Without them the
+  offerings are split as they were before: Blood and Bone bring Apollo, Crop and Scroll bring Ares, a mix brings Zeus.
+- **Playing the demo in the editor** (built 27 Dec 2026): Ctrl+Shift+D on the main menu, or Tools > Playtest. It has its own saved
+  run, so a long run in the full game waits.
 
 What each one is in the story (pitch, agreed in outline):
 
@@ -363,7 +379,9 @@ played by random legal moves to find bugs, not to judge balance.
 | Events | Ten, on kraters painted like the others (`Tools/Events/gen_panels.py`) | Each opened on its krater with every option hovered; all 23 options tried |
 | Compendium | A page for each new enemy, shown once it's been met | All 16 pages looked at |
 | Boons (26 Dec) | All six of section 7, one brought per run, gifts crossing the Styx, an icon each. `Boons/`, `ActSettings.Boons` | Each played in the editor on its own screens: boss draws for every set of boons a run can start with, 84 hexes foreseen the same during and after a stop, a save and Continue, the river, the Throne's reveal. Switched off: the old altar, Library and river |
-| Not built | The ending (*Look*), the three opening lines, the act 1 boss giving its boon mid-run (section 7), the Descents (section 8) | Sections 1, 7 and 8 |
+| Act 2's second five (27 Dec) | Ten new cards, two decks for every act 2 fight | Rule tests; the fight simulator (below); each played a few turns |
+| Compendium (27 Dec) | Pages for the Descents, Hecatombs, beating a god, boons and the five new enemies. Every page and paragraph can be for one version of the game (the demo, the full game, the old road), so the demo's never mentions the Styx | Every page opened in both |
+| Not built | The ending (*Look*) | Section 1 |
 
 Where a mark hangs over one of your followers, that's what the rule will take next (`Acts/RuleMarks.cs`): the Bite, the
 Scales, What You Love, the Tide and Eyes Only for Her all show their target for a full turn first.
