@@ -65,6 +65,20 @@ public sealed class FlickeringFireEffect : MonoBehaviour
     ParticleSystem sparks;
     MaterialPropertyBlock paintedBlock;
 
+    /// <summary>Runtime only: how high the painted fire burns, on top of its authored size. 1 = as authored, 0 = bare coals.</summary>
+    public float Strength
+    {
+        get => strength;
+        set
+        {
+            strength = Mathf.Max(0f, value);
+            if (sparks == null) return;
+            ParticleSystem.EmissionModule emission = sparks.emission;
+            emission.enabled = strength > 0.55f;
+        }
+    }
+    float strength = 1f;
+
 #if UNITY_EDITOR
     void Reset()
     {
@@ -150,7 +164,12 @@ public sealed class FlickeringFireEffect : MonoBehaviour
 
         // The painted flames replace the billboards (kept, so turning Painted off brings them back)
         if (painted)
+        {
+            // Or they'd start again every time their screen is switched off and on.
+            ParticleSystem.MainModule main = flames.main;
+            main.playOnAwake = false;
             flames.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        }
     }
 
     // ---- Painted fire ----
@@ -189,11 +208,12 @@ public sealed class FlickeringFireEffect : MonoBehaviour
         Matrix4x4 bowlMatrix = frame.localToWorldMatrix;
         Matrix4x4 flameMatrix = bowlMatrix
             * Matrix4x4.Translate(new Vector3(0f, CoalEdgeHeight, 0f))
-            * Matrix4x4.Scale(Vector3.one * paintedFlameSize)
+            * Matrix4x4.Scale(Vector3.one * (paintedFlameSize * strength))
             * Matrix4x4.Translate(new Vector3(0f, -CoalEdgeHeight, 0f));
         int layer = gameObject.layer;
         Graphics.DrawMesh(coalMesh, bowlMatrix, coals, layer, null, 0, paintedBlock, false, false);
-        Graphics.DrawMesh(flameMesh, flameMatrix, flame, layer, null, 0, paintedBlock, false, false);
+        if (strength > 0.01f)
+            Graphics.DrawMesh(flameMesh, flameMatrix, flame, layer, null, 0, paintedBlock, false, false);
     }
 
     Transform ResolveBowl()
