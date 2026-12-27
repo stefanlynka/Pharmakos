@@ -23,6 +23,12 @@ public class ActSettings : ScriptableObject
         Everywhere,
     }
 
+    [Header("Demo")]
+    [Tooltip("Tick this for a demo build. Players only get the First Descent; the menu shows the other two as coming in the full game, and winning ends on the demo's own words with a wishlist button. It works in every kind of build, the editor included, whatever the Descents and Act Two switches say. The other switches still decide which fights, bosses and events are in it.")]
+    public bool Demo;
+    [Tooltip("What the demo's wishlist button opens. steam://openurl/ opens the page inside Steam, where the player is signed in. This is the demo's own app number: put the full game's here, since that's the one players wishlist. Empty: no button.")]
+    public string StorePage = "steam://openurl/https://store.steampowered.com/app/4820630/";
+
     [Header("Where each part is on")]
     [Tooltip("The ten new encounters (Argonauts, Calydon, Colchis, Gorgons, Aeaea; Asphodel, Tartarus, Furies, House of Sleep, Elysium), and their cards in rewards and the shop.")]
     public Where Encounters = Where.EditorAndDevBuilds;
@@ -64,7 +70,7 @@ public class ActSettings : ScriptableObject
     public bool ActTwoOn => On(ActTwo) && EncountersOn && BossesOn;
     public bool EventsOn => On(Events);
     public bool BoonsOn => On(Boons) && BossesOn;
-    public bool DescentsOn => On(Descents) && ActTwoOn;
+    public bool DescentsOn => Demo || (On(Descents) && ActTwoOn);
     public bool ShownInLibrary => EncountersOn || BossesOn;
 
     static bool On(Where where) => where == Where.Everywhere || (where == Where.EditorAndDevBuilds && Debug.isDebugBuild);

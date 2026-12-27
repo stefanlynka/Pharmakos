@@ -4,7 +4,8 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Choosing a Descent: opens over the altar while the New Run card waits in the groove (MainMenuAltar). One plaque per
-/// Descent, with an open side and a locked side; every text is in the prefab (Prefabs/DescentMenu). Escape or Back closes it
+/// Descent, with an open side, a locked side and, for the demo, a side that says it's in the full game; every text is in the
+/// prefab (Prefabs/DescentMenu). Escape or Back closes it
 /// and the card goes back to the hand. Author it inactive with its CanvasGroup alpha at 0, like ConfirmDialog.
 /// </summary>
 public class DescentMenu : MonoBehaviour
@@ -19,6 +20,8 @@ public class DescentMenu : MonoBehaviour
         public GameObject OpenSide;
         [Tooltip("Shown while it's locked: how to open it.")]
         public GameObject LockedSide;
+        [Tooltip("Shown in a demo build instead of the locked side: it's in the full game. Empty on the one the demo has.")]
+        public GameObject FullGameSide;
         [Tooltip("The whole plaque, dimmed to Locked Alpha while it's locked.")]
         public CanvasGroup Group;
     }
@@ -52,8 +55,11 @@ public class DescentMenu : MonoBehaviour
         {
             bool open = Descents.IsOpen(plaque.Descent);
             if (plaque.OpenSide != null) plaque.OpenSide.SetActive(open);
-            if (plaque.LockedSide != null) plaque.LockedSide.SetActive(!open);
-            if (plaque.Group != null) plaque.Group.alpha = open ? 1f : LockedAlpha;
+            bool fullGame = !open && Descents.Demo && plaque.FullGameSide != null;
+            if (plaque.FullGameSide != null) plaque.FullGameSide.SetActive(fullGame);
+            if (plaque.LockedSide != null) plaque.LockedSide.SetActive(!open && !fullGame);
+            // What's in the full game is there to be read, not greyed out.
+            if (plaque.Group != null) plaque.Group.alpha = open || fullGame ? 1f : LockedAlpha;
         }
         onChosen = chosen;
         SetVisible(true);

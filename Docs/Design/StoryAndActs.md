@@ -293,7 +293,11 @@ boss's boon mid-run, and a plain menu to choose one. How it works: `Assets/Scrip
   a part of the road they've already walked.
 - **Not built:** the stair under the altar, the opening and closing words below, what's held back until the Second, the limit
   on Hecatombs, the bundles, and teaching the river at the start of the Third (only its plaque in the menu mentions it).
-  The words on the menu and the Success screen are plain stand-ins. The Third still ends on the demo's own message.
+  The words on the menu and the Success screen are plain stand-ins.
+- **The demo is the First Descent** (Decided, Stefan, 26 Dec 2026; **built**): *Demo* in `ActSettings`, for any build. The other
+  two are on the menu as "In the Full Game, Coming soon", and winning ends on the demo's own words with a wishlist button.
+  A demo win still counts as finishing the First, so the full game on the same computer starts with the Second open. A run
+  saved by an older demo keeps its whole road.
 
 What each one is in the story (pitch, agreed in outline):
 

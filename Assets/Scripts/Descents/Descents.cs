@@ -26,6 +26,9 @@ public static class Descents
 
     public static bool On => ActSettings.Get().DescentsOn;
 
+    /// <summary>A demo build (ActSettings.Demo): only the First Descent can be played.</summary>
+    public static bool Demo => ActSettings.Get().Demo;
+
     // ------------------------------------------------------------------------------------------- the run ---
 
     public static Descent ThisRun { get; private set; }
@@ -76,8 +79,8 @@ public static class Descents
         if (ThisRun == Descent.None || ThisRun == Descent.Third) return;
         Descent next = ThisRun + 1;
         if (Unlocked() >= next) return;
-        SetUnlocked(next);
-        JustUnlocked = next;
+        SetUnlocked(next); // in the demo too: the full game finds it already earned
+        if (IsOpen(next)) JustUnlocked = next;
     }
 
     // -------------------------------------------------------------------------------------- the unlocks ---
@@ -85,6 +88,7 @@ public static class Descents
     /// <summary>Whether the player can choose it.</summary>
     public static bool IsOpen(Descent descent)
     {
+        if (Demo) return descent == Descent.First;
 #if UNITY_EDITOR
         if (ActSettings.Get().AllDescentsInEditor) return true;
 #endif

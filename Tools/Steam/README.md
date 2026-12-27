@@ -26,4 +26,8 @@ The scripts never handle your password. SteamCMD remembers the last interactive 
 C:\SteamworksSDK\sdk\tools\ContentBuilder\builder\steamcmd.exe +login <account> +quit
 ```
 
-The demo and the full game are the same build (no demo flag in code). To push the full game too, add its app and depot to `steam.json` and extend `push.ps1`.
+## Demo or full game
+
+One flag decides: **Demo** at the top of `Assets/Resources/Content/ActSettings`. Ticked, players only get the First Descent, the menu shows the other two as coming in the full game, and winning ends on the demo's own words with a wishlist button (**Store Page**, same place, is what it opens; it still has the demo's app number, so put the full game's there). The switches under it still decide which fights, bosses and events are in the build. The pre-flight report says which one you're about to build and what's switched on. `steam.json` points at the demo's app, so tick it before a push there, and commit the change.
+
+To push the full game too, add its app and depot to `steam.json` and extend `push.ps1`.

@@ -1,9 +1,11 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>
 /// Victory screen. The call-to-action copy stays hidden for a moment after the screen appears, then fades in.
-/// At the end of a Descent that has its own words here, they replace what's written in the scene.
+/// At the end of a Descent that has its own words here, they replace what's written in the scene. A demo build
+/// (ActSettings.Demo) has words of its own, and a button to the store page.
 /// </summary>
 public class SuccessScreen : Screen
 {
@@ -35,7 +37,21 @@ public class SuccessScreen : Screen
             Finished = "You have finished the Second Descent.",
             NextUnlocked = "The Third Descent is open.\nOnly the Styx lies between you and the throne.",
         },
+        new DescentWords
+        {
+            Descent = Descent.Third,
+            Finished = "You have finished the Third Descent, and the game!\nThanks for playing!",
+        },
     };
+
+    [Header("Demo builds")]
+    [Tooltip("What winning the demo's one Descent says.")]
+    [TextArea(4, 10)] public string DemoWords =
+        "You have finished the First Descent, and the demo!\n\n"
+        + "The full game goes deeper: two more Descents, with more bosses, rituals and cards. Coming soon.\n\n"
+        + "If you want to help the game grow, please wishlist it and leave a review with what you'd like to see. Thanks for playing!";
+    [Tooltip("Opens ActSettings' Store Page. Only shown in demo builds.")]
+    public Button WishlistButton;
 
     TextMeshProUGUI _callToAction;
     float _alpha;
@@ -46,18 +62,39 @@ public class SuccessScreen : Screen
     {
         CacheCallToAction();
         SetAlpha(0f);
+        if (WishlistButton != null)
+            WishlistButton.onClick.AddListener(OpenStorePage);
     }
 
     public override void Enter(bool instant = false)
     {
         CacheCallToAction();
         // Leaving this screen reloads the scene, so the text written there comes back by itself.
-        DescentWords words = System.Array.Find(Words, w => w.Descent != Descent.None && w.Descent == Descents.ThisRun);
-        if (words != null && _callToAction != null)
-            _callToAction.text = Descents.JustUnlocked != Descent.None ? words.Finished + "\n\n" + words.NextUnlocked : words.Finished;
+        string text = TextFor(Descents.ThisRun);
+        if (text != null && _callToAction != null)
+            _callToAction.text = text;
+        if (WishlistButton != null)
+            WishlistButton.gameObject.SetActive(Descents.Demo && !string.IsNullOrEmpty(ActSettings.Get().StorePage));
 
         BeginCallToActionFade();
         base.Enter(instant);
+    }
+
+    /// <summary>What to say at the end of this Descent. Null: what's written in the scene.</summary>
+    string TextFor(Descent descent)
+    {
+        if (Descents.Demo)
+            return descent == Descent.First ? DemoWords : null; // null: a run saved before the Descents, which went to the Throne
+
+        DescentWords words = System.Array.Find(Words, w => w.Descent != Descent.None && w.Descent == descent);
+        if (words == null) return null;
+        return Descents.JustUnlocked != Descent.None ? words.Finished + "\n\n" + words.NextUnlocked : words.Finished;
+    }
+
+    void OpenStorePage()
+    {
+        BugReport.Step("Store page opened from the Success screen");
+        Application.OpenURL(ActSettings.Get().StorePage);
     }
 
     public override void Exit(bool instant = false)

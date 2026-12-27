@@ -22,7 +22,12 @@ ends the run and unlocks the next for good. Design: `Docs/Design/StoryAndActs.md
 - **Act 1's boss** gives its boon in the Second and Third (`BossBoons.GivenBy`), only after a fight that was just won:
   `CurrentEnemy` stays the last one fought through temples and shops.
 - **Winning:** `Controller.ApplyPostEncounterProgression` settles it first (`NoteWin`, save deleted), then shows the boon, then
-  Success (`SuccessScreen.Words`; the Third keeps the scene's own text).
+  Success (`SuccessScreen.Words`; `None` keeps the scene's own text).
+
+- **Demo builds** (`ActSettings.Demo`, off by default): `Descents.On` whatever the other switches say, only the First is open
+  (even with *All Descents In Editor*), the menu shows each plaque's `FullGameSide`, and `SuccessScreen` uses `DemoWords` and
+  its wishlist button. `NoteWin` still saves the unlock, but `JustUnlocked` stays None. An older save (`None`) plays on to the
+  Throne and ends on the scene's own text. `ReleaseBuild.Preflight` says which kind of build it is.
 
 ## Things to know
 

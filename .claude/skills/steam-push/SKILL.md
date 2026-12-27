@@ -17,7 +17,7 @@ Never: set a build live on the default branch, change `setLive` without being as
 
 ## 2. Pre-flight
 
-`execute_code`: `return ReleaseBuild.Preflight();`. It must start with `PREFLIGHT OK`. On `FAIL` lines, stop and report them. Don't "fix" a dirty scene by saving it without asking: it may hold the developer's work.
+`execute_code`: `return ReleaseBuild.Preflight();`. It must start with `PREFLIGHT OK`. On `FAIL` lines, stop and report them. Read the `note` lines too: the app in `steam.json` is the demo's, so if they say it's not a demo build, ask the developer whether to turn on **Demo** in `Content/ActSettings` before going on. Don't "fix" a dirty scene by saving it without asking: it may hold the developer's work.
 
 ## 3. Version
 

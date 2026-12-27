@@ -86,6 +86,17 @@ public static class ReleaseBuild
         if (ProgressionHandler.HUBRIS_OVERRIDE > 0)
             fails.Add("FAIL ProgressionHandler.HUBRIS_OVERRIDE is " + ProgressionHandler.HUBRIS_OVERRIDE + ": every run's Hecatomb line would be that.");
 
+        // Not failures: which game this build is.
+        ActSettings content = ActSettings.Get();
+        notes.Add(content.Demo
+            ? "note DEMO build: only the First Descent can be played (ActSettings, Demo)."
+            : "note Not a demo build: the demo flag is off (ActSettings, Demo).");
+        notes.Add("note Launch content in release builds: " + string.Join(", ", new[]
+        {
+            "encounters " + InRelease(content.Encounters), "bosses " + InRelease(content.Bosses), "act two " + InRelease(content.ActTwo),
+            "events " + InRelease(content.Events), "boons " + InRelease(content.Boons), "Descents " + InRelease(content.Descents),
+        }) + ".");
+
         string defines = PlayerSettings.GetScriptingDefineSymbolsForGroup(BuildTargetGroup.Standalone);
         if (!string.IsNullOrEmpty(defines)) notes.Add("note Scripting define symbols: " + defines);
         if (EditorUserBuildSettings.development) notes.Add("note Development Build is ticked in Build Settings; the release build ignores it.");
@@ -157,6 +168,8 @@ public static class ReleaseBuild
         }
         return sb.ToString().TrimEnd();
     }
+
+    static string InRelease(ActSettings.Where where) => where == ActSettings.Where.Everywhere ? "on" : "off";
 
     static bool IsSelfActiveUpToScreen(Transform t)
     {
