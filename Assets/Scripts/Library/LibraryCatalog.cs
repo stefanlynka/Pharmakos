@@ -16,8 +16,9 @@ public static class LibraryCatalog
     static HashSet<string> collectibleCards;
     static HashSet<string> collectibleTrinkets;
 
+    /// <summary>Builds the lists again when they're next asked for (the content switches changed).</summary>
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetStatics()
+    public static void Forget()
     {
         cards = null;
         rituals = null;
@@ -147,10 +148,11 @@ public static class LibraryCatalog
     {
         LibrarySettings settings = LibrarySettings.Instance;
         bool hubris = HubrisContent.ShownInThisBuild;
+        bool newGods = hubris && ActSettings.Get().NewGodsOn; // Poseidon's and Aphrodite's cards are both kinds
         bool acts = ActSettings.Get().ShownInLibrary;
         bool boons = BossBoons.On;
         List<T> all = CreateAll<T>()
-            .Where(x => !settings.IsExcluded(kind, x.GetType().Name) && (x is IHubrisContent ? hubris : x is IBoonContent ? boons : acts || !(x is IActContent)))
+            .Where(x => !settings.IsExcluded(kind, x.GetType().Name) && (x is IHubrisContent ? (x is IActContent ? newGods : hubris) : x is IBoonContent ? boons : acts || !(x is IActContent)))
             .ToList();
         all.Sort(order);
         return all;

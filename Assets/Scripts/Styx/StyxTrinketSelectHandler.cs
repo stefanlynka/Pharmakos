@@ -15,6 +15,10 @@ public class StyxTrinketSelectHandler : MonoBehaviour
     public Button ContinueButton;
     public StyxTrinketArea Area;
 
+    [Header("Boss boons off, and no Styx in this run (the demo)")]
+    public string NoStyxTitle = "Gifts";
+    [TextArea] public string NoStyxSubtitle = "Choose which gifts to begin this run with. You may take both, one, or neither.";
+
     [Header("Boss boons")]
     [Tooltip("The screen's title and the line under it. What's written on them in the scene shows when boss boons are off.")]
     public TMP_Text TitleLabel;
@@ -51,7 +55,10 @@ public class StyxTrinketSelectHandler : MonoBehaviour
             Area.ShowBoons(BossBoons.Offered(), pickable: true);
         }
         else
+        {
+            if (!Descents.HasStyx) SetTexts(NoStyxTitle, NoStyxSubtitle);
             Area.ShowUnlocked();
+        }
 
         Camera selectionCamera = Area.AreaCamera;
         if (View.Instance != null && View.Instance.MenuSelectionHandler != null)

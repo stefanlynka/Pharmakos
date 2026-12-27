@@ -7,7 +7,7 @@ public static class RunSave
 {
     public const string FileName = "run-save.json";
 
-    public static string Path => System.IO.Path.Combine(Application.persistentDataPath, FileName);
+    public static string Path => System.IO.Path.Combine(Application.persistentDataPath, PlaytestMode.SaveFile);
 
     public static bool HasSave()
     {

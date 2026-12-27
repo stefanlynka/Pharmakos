@@ -28,15 +28,27 @@ public static class EncounterRecord
         // The launch content push (Assets/Scripts/Acts). The Unseen has no fight of its own: BossPhases notes it as it rises.
         DeckName.Argonauts, DeckName.Calydon, DeckName.Colchis, DeckName.Gorgons, DeckName.Aeaea,
         DeckName.Asphodel, DeckName.Tartarus, DeckName.Furies, DeckName.HouseOfSleep, DeckName.Elysium,
+        DeckName.Lethe, DeckName.Phlegethon, DeckName.Crossroads, DeckName.Garden, DeckName.HundredHanders,
         DeckName.Serpent, DeckName.Argus, DeckName.Judges, DeckName.Thanatos, DeckName.Eidolon, DeckName.Unseen,
     };
 
     public static bool IsSeen(string deckName)
     {
-        if (string.IsNullOrEmpty(deckName)) return false;
+        if (string.IsNullOrEmpty(deckName) || !IsInThisGame(deckName)) return false;
         if (LibraryRecord.DevRevealAll) return true;
         EnsureLoaded();
         return seen.Contains(deckName);
+    }
+
+    // The launch content's enemies have no pages while they're switched off (ActSettings; the demo has none of them), and
+    // the demo's road ends long before the Throne.
+    static bool IsInThisGame(string deckName)
+    {
+        if (!System.Enum.TryParse(deckName, out DeckName deck)) return true;
+        if (deck == DeckName.Throne) return !Descents.Demo;
+        if (deck < DeckName.Argonauts) return true;
+        ActSettings settings = ActSettings.Get();
+        return ActBosses.ActOf(deck) != 0 || deck == DeckName.Unseen ? settings.BossesOn : settings.EncountersOn;
     }
 
     /// <summary>Whether the player has really fought it: the editor's reveal-everything setting doesn't count.</summary>

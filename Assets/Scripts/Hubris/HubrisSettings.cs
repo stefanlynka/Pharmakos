@@ -12,7 +12,7 @@ public class HubrisSettings : ScriptableObject
     [Header("Where it's on")]
     [Tooltip("Hubris is part of every run in the editor and in development builds.")]
     public bool InRuns = true;
-    [Tooltip("Also in release builds (what Steam players get). Leave off until the system is ready to ship.")]
+    [Tooltip("Also in release builds (what Steam players get). Leave off until the system is ready to ship. The demo (ActSettings, Demo) has Hubris whatever this says.")]
     public bool InReleaseBuilds = false;
 
     [Header("The line")]
@@ -50,8 +50,8 @@ public class HubrisSettings : ScriptableObject
     /// <summary>Names match the god keys (HubrisGods).</summary>
     public enum GodChoice { TheNeglectedGod, Zeus, Ares, Apollo, Poseidon, Aphrodite }
 
-    /// <summary>On in runs for this build: InRuns, and either a debug build (editor, development) or InReleaseBuilds.</summary>
-    public bool OnInThisBuild => InRuns && (Debug.isDebugBuild || InReleaseBuilds);
+    /// <summary>On in runs for this build: InRuns, and a debug build (editor, development), the demo, or InReleaseBuilds.</summary>
+    public bool OnInThisBuild => InRuns && (Debug.isDebugBuild || InReleaseBuilds || ActSettings.Get().IsDemo);
 
     static HubrisSettings loaded;
 

@@ -27,6 +27,8 @@ public static class HubrisRules
     public static int TutorialGodHealth { get; private set; } = 12;
     /// <summary>The god who comes for every Hecatomb (HubrisSettings.WhoComes), or null: the one you neglected.</summary>
     static string alwaysComes;
+    /// <summary>Whether Poseidon and Aphrodite can come (ActSettings.NewGodsOn: not in the demo).</summary>
+    static bool newGodsCome = true;
     /// <summary>The test chamber's God row: the god who comes there and how strong (0 = as at the 1st Hecatomb), or null / -1 for the game's own.</summary>
     public static string ChamberGod;
     public static int ChamberTier = -1;
@@ -143,6 +145,7 @@ public static class HubrisRules
         GodHealthStep = settings.GodHealthStep;
         TutorialGodHealth = settings.TutorialGodHealth;
         alwaysComes = settings.WhoComes == HubrisSettings.GodChoice.TheNeglectedGod ? null : settings.WhoComes.ToString();
+        newGodsCome = ActSettings.Get().NewGodsOn;
         return settings;
     }
 
@@ -472,6 +475,9 @@ public static class HubrisRules
     /// Crop, brings Poseidon (Bone, Scroll); Bone, or Bone and Scroll, brings Aphrodite (Blood, Crop); any other mix brings
     /// Zeus. A god already beaten this run gives way to the next in HubrisGods.Order until all are beaten.
     /// HubrisSettings.WhoComes can name one god for every Hecatomb instead.
+    ///
+    /// Without Poseidon and Aphrodite (the demo; ActSettings.NewGodsOn) it's split as it was before them: only Blood and
+    /// Bone brings Apollo, only Crop and Scroll brings Ares, a mix of both kinds Zeus.
     /// </summary>
     public static string ComingFor(ICollection<OfferingType> fedOfferings, IReadOnlyList<string> beaten)
     {
@@ -484,13 +490,15 @@ public static class HubrisRules
             : crop && !bone && !scroll ? "Poseidon"
             : bone && !blood && !crop ? "Aphrodite"
             : "Zeus";
+        if (!newGodsCome)
+            god = (blood || bone) == (crop || scroll) ? "Zeus" : blood || bone ? "Apollo" : "Ares";
 
         string[] order = HubrisGods.Order;
         int at = Array.IndexOf(order, god);
         for (int i = 0; i < order.Length; i++)
         {
             string next = order[(at + i) % order.Length];
-            if (!Contains(beaten, next))
+            if (!Contains(beaten, next) && (newGodsCome || !HubrisGods.IsNew(next)))
                 return next;
         }
         return god;

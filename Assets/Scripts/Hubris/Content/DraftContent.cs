@@ -25,9 +25,9 @@ public static class HubrisContent
 {
     /// <summary>
     /// Whether the Library lists Hubris content: the editor and development builds, or a release build with Hubris
-    /// ticked on for it (<see cref="HubrisSettings.InReleaseBuilds"/>). Main thread only (loads the settings asset).
+    /// ticked on for it (<see cref="HubrisSettings.InReleaseBuilds"/>), or the demo. Main thread only (loads the settings asset).
     /// </summary>
-    public static bool ShownInThisBuild => Debug.isDebugBuild || HubrisSettings.Get().InReleaseBuilds;
+    public static bool ShownInThisBuild => Debug.isDebugBuild || HubrisSettings.Get().OnInThisBuild;
 
     public static Dictionary<OfferingType, int> GoldCost(int gold) => new Dictionary<OfferingType, int>()
     {

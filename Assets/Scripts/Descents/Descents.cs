@@ -26,8 +26,8 @@ public static class Descents
 
     public static bool On => ActSettings.Get().DescentsOn;
 
-    /// <summary>A demo build (ActSettings.Demo): only the First Descent can be played.</summary>
-    public static bool Demo => ActSettings.Get().Demo;
+    /// <summary>The demo (ActSettings.IsDemo): only the First Descent can be played.</summary>
+    public static bool Demo => ActSettings.Get().IsDemo;
 
     // ------------------------------------------------------------------------------------------- the run ---
 

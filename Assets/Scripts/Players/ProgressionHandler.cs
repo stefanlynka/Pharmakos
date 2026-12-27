@@ -9,13 +9,13 @@ public partial class ProgressionHandler
 {
     private const int ENEMY_HEALTH_OVERRIDE = -1; // -1 to disables
     /// <summary>Testing: offerings spent in one turn to make a Hecatomb, for runs (replaces HubrisSettings.StartingLine; the line still rises after each one). -1 to disable.</summary>
-    public const int HUBRIS_OVERRIDE = 1;
+    public const int HUBRIS_OVERRIDE = -1;
 
     /// <summary>Pause debug toggle. Enemy players loaded into a combat start at 1 health.</summary>
     public static bool ForceCombatEnemyHealthToOne = false;
     private const DeckName FORCED_FIRST_ENEMY = DeckName.None; // DeckName.None to disable
     private const string FORCED_STARTER_BUNDLE_RITUAL = ""; // HestiaMinor // e.g. nameof(HadesMinor); "" to disable
-    private const string FORCED_FIRST_EVENT = "Pandora"; // EventDefinition asset name, e.g. "Pandora"; "" to disable
+    private const string FORCED_FIRST_EVENT = ""; // EventDefinition asset name, e.g. "Pandora"; "" to disable
     public const int BossPoolNumber = 4;
     public const int HighestEnemyPoolNumber = 3;
     /// <summary>An underworld enemy's stronger deck, in the second half of act 2 (Acts.IsLateActTwo). Pool 3 is its first.</summary>

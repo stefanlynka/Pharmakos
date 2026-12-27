@@ -13,6 +13,9 @@ public class TrinketUnlockHandler : MonoBehaviour
     public Button ContinueButton;
     public StyxTrinketUnlockArea Area;
 
+    [Tooltip("The title when boss boons are off and the run has no Styx (the demo).")]
+    public string NoStyxTitle = "A Gift Has Been Unlocked";
+
     [Header("Boss boons")]
     [Tooltip("The screen's title. What's written on it in the scene shows when boss boons are off (ActSettings.Boons).")]
     public TMP_Text TitleLabel;
@@ -53,6 +56,8 @@ public class TrinketUnlockHandler : MonoBehaviour
 
         if (BossBoons.On && TitleLabel != null)
             TitleLabel.text = reveal == Reveal.Given ? GivenTitle : BoonTitle;
+        else if (!Descents.HasStyx && TitleLabel != null)
+            TitleLabel.text = NoStyxTitle;
         if (SubtitlePlaque != null)
             SubtitlePlaque.SetActive(BossBoons.On);
         if (SubtitleLabel != null)

@@ -231,6 +231,9 @@ public static class HubrisGods
     /// <summary>The gods who can come down, in the order one stands in for another (HubrisRules.ComingFor).</summary>
     public static readonly string[] Order = { "Zeus", "Ares", "Apollo", "Poseidon", "Aphrodite" };
 
+    /// <summary>The two gods of the launch content push, which the demo leaves out (ActSettings.NewGodsOn).</summary>
+    public static bool IsNew(string god) => god == "Poseidon" || god == "Aphrodite";
+
     /// <summary>
     /// Turns the live enemy player into the god, in place (its ID and view stay): its lasting effects, delayed actions,
     /// hand, deck and discard go; the god's health, rituals and deck come in. Returns the god's entering followers

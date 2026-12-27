@@ -237,6 +237,13 @@ public class Controller : MonoBehaviour
             StartTestChamber();
         }
 
+        // Ctrl+Shift+D on the main menu: play the demo instead of the full game, or back (PlaytestMode).
+        if (Input.GetKeyDown(KeyCode.D) && CanStartTestChamberFromHotkey())
+        {
+            PlaytestMode.Toggle();
+            return;
+        }
+
         // Ctrl+Shift+N: replay the Ninefold studio splash (prototype; StudioSplash).
         if (Input.GetKeyDown(KeyCode.N) && StudioSplash.Instance != null && !StudioSplash.IsPlaying)
             StudioSplash.Instance.Play();
@@ -314,6 +321,8 @@ public class Controller : MonoBehaviour
     void OnGUI()
     {
         TestChamberControls.Draw(this, CurrentScreen == ScreenName.Game);
+        if (!CaptureMode.HideDevOverlays && CanStartTestChamberFromHotkey())
+            PlaytestMode.DrawLabel();
     }
 
     // Ctrl+Shift+F9 / Ctrl+Shift+F10: mark every Library entry discovered / forget them all (refreshes an open Library).

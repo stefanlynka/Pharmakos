@@ -24,8 +24,10 @@ public class ActSettings : ScriptableObject
     }
 
     [Header("Demo")]
-    [Tooltip("Tick this for a demo build. Players only get the First Descent; the menu shows the other two as coming in the full game, and winning ends on the demo's own words with a wishlist button. It works in every kind of build, the editor included, whatever the Descents and Act Two switches say. The other switches still decide which fights, bosses and events are in it.")]
+    [Tooltip("Tick this for a demo build. Players only get the First Descent, with the old game's fights, bosses and events, plus Hubris. None of the content switched below is in it, whatever they say. The menu shows the other two Descents as coming in the full game, and winning ends on the demo's own words with a wishlist button. To playtest the demo without ticking this: Ctrl+Shift+D on the main menu, or Tools > Playtest.")]
     public bool Demo;
+    [Tooltip("Poseidon and Aphrodite can answer a Hecatomb in the demo too. Off: only Zeus, Ares and Apollo do, and the other two wait for the full game.")]
+    public bool DemoHasNewGods = false;
     [Tooltip("What the demo's wishlist button opens. steam://openurl/ opens the page inside Steam, where the player is signed in. This is the demo's own app number: put the full game's here, since that's the one players wishlist. Empty: no button.")]
     public string StorePage = "steam://openurl/https://store.steampowered.com/app/4820630/";
 
@@ -70,10 +72,16 @@ public class ActSettings : ScriptableObject
     public bool ActTwoOn => On(ActTwo) && EncountersOn && BossesOn;
     public bool EventsOn => On(Events);
     public bool BoonsOn => On(Boons) && BossesOn;
-    public bool DescentsOn => Demo || (On(Descents) && ActTwoOn);
+    public bool DescentsOn => IsDemo || (On(Descents) && ActTwoOn);
     public bool ShownInLibrary => EncountersOn || BossesOn;
 
-    static bool On(Where where) => where == Where.Everywhere || (where == Where.EditorAndDevBuilds && Debug.isDebugBuild);
+    /// <summary>The demo is being played: a demo build, or the editor or a development build set to it (PlaytestMode).</summary>
+    public bool IsDemo => Demo || PlaytestMode.Demo;
+    /// <summary>Whether Poseidon and Aphrodite come down when Hubris is on.</summary>
+    public bool NewGodsOn => !IsDemo || DemoHasNewGods;
+
+    // The demo is the old game's content, so none of these parts is in it.
+    bool On(Where where) => !IsDemo && (where == Where.Everywhere || (where == Where.EditorAndDevBuilds && Debug.isDebugBuild));
 
 #if UNITY_EDITOR
     [ContextMenu("Lock Descents And Boons Again")]

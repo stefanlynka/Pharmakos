@@ -28,8 +28,9 @@ public static class CompendiumEncounter
 
     static ProgressionHandler definitions;
 
+    /// <summary>Reads the definitions again when they're next asked for (the content switches changed).</summary>
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetStatics() => definitions = null;
+    public static void Forget() => definitions = null;
 
     public static bool TryGet(string deckName, out Info info)
     {

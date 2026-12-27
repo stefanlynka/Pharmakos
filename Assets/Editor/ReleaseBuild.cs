@@ -89,12 +89,13 @@ public static class ReleaseBuild
         // Not failures: which game this build is.
         ActSettings content = ActSettings.Get();
         notes.Add(content.Demo
-            ? "note DEMO build: only the First Descent can be played (ActSettings, Demo)."
+            ? "note DEMO build: only the First Descent, with the old game's content plus Hubris (gods: " + (content.DemoHasNewGods ? "all five" : "Zeus, Ares, Apollo") + "). The launch content below is left out."
             : "note Not a demo build: the demo flag is off (ActSettings, Demo).");
         notes.Add("note Launch content in release builds: " + string.Join(", ", new[]
         {
             "encounters " + InRelease(content.Encounters), "bosses " + InRelease(content.Bosses), "act two " + InRelease(content.ActTwo),
             "events " + InRelease(content.Events), "boons " + InRelease(content.Boons), "Descents " + InRelease(content.Descents),
+            "Hubris " + (HubrisSettings.Get().InRuns && (HubrisSettings.Get().InReleaseBuilds || content.Demo) ? "on" : "off"),
         }) + ".");
 
         string defines = PlayerSettings.GetScriptingDefineSymbolsForGroup(BuildTargetGroup.Standalone);
