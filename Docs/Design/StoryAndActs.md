@@ -188,17 +188,32 @@ Saves store cards by class name only, so nothing here changes a card permanently
 | Argus | **The Watchman** | On the map, you can see which fight or event waits on the hexes ahead | Approved |
 | The Judges | **Three Judgments** | Three times a run, have a reward, a shop or a tribute drawn again | Approved |
 | The Eidolon | **The Likeness** | Each fight starts with copies of two random Followers from your deck in your row. They have 1 Health | Stefan's version |
-| The Serpent | **In Your Place** | After a fight that cost you a heartstring, you may give a Follower of your choice in tribute to get one back | Pitch, reworked |
-| Thanatos | **Not Yet** | Once a run, when you would die, you may give up a ritual or a trinket of your choice and fight on at full health | Pitch, reworked |
+| The Serpent | **Through the Grass** | After you give tribute at a temple, your next move can go one hex further | Stefan's idea, pitch |
+| Thanatos | **Grave Goods** | At each temple, you may trade a trinket for one of two others. The one you give waits at the Styx | Pitch |
+| The Unseen | **Look Back** | Once an act, you may give a Follower of your choice in tribute to go back for the hex you didn't take | Pitch |
 
+Spares, for a boss that wants a different one or a boss still to come:
+
+| Boon | Text |
+|---|---|
+| **Another Face** | After each Hecatomb, choose one of two rituals from gods you haven't fed |
+| **In Your Place** | After a fight that cost you a heartstring, you may give a Follower of your choice in tribute to get one back |
+| **Not Yet** | Once a run, when you would die, you may give up a ritual or a trinket of your choice and fight on at full health |
+
+- **Through the Grass:** up to five hexes to choose from instead of two, but going further skips a stop. It can't pass a boss
+  or the river. Watch for hopping from temple to temple: nearly every floor has one, so a route could skip most fights. A
+  thin deck may be punishment enough.
+- **Grave Goods** are what the Greeks buried with the dead to use on the other side. In every Descent it turns a trinket
+  that doesn't suit you into one that might; in the Third the old one is waiting across the river as well. Only for trinkets
+  you found or bought, or it would be a free way out of an anathema.
+- **Look Back** is the myth as a rule: looking back costs you someone. It's worth one extra stop an act. The final boss has no
+  boon today, and this would be a reason to go down again after winning.
+- **Another Face** is made for the fed-god rule: each Hecatomb hands you the way to the next one.
+- **In Your Place and Not Yet are spares now:** they catch you when you fall, where the others change how you travel and build.
 - **The Watchman:** card rewards come from the enemy you beat, so seeing the fight means choosing your rewards. Enemies and
   events are picked when you enter a node today; they'd have to be picked earlier and saved.
 - **The Likeness:** starting Followers can attack on the first turn, and their On Enter effects go off. That may be the fun
   of it; it's the first thing to watch. Two random picks also reward a small, strong deck.
-- **In Your Place** used to take your healthiest Follower in the middle of a fight. Now it's a calm choice afterwards, from
-  the whole deck, and you can say no.
-- **Not Yet** used to restart the fight and take your hand. A restart is worth little anyway: the run is saved only on the
-  map, so quitting mid-fight and continuing already replays it. Fighting on from the board you have is worth more.
 - **If you already carry the boon of the boss you beat** (pitch): pick any other boon you've unlocked.
 - **Boons cross the Styx** (Decided, Stefan, 26 Dec 2026). They're a major source of power, so the river doesn't take them.
   Today it does: it swaps every trinket you carry.
@@ -208,23 +223,16 @@ Saves store cards by class name only, so nothing here changes a card permanently
 **Concern (Stefan, 26 Dec 2026):** the hammer (Gates Beyond) shouldn't feel required to beat the Third Descent, and trinkets
 should be useful in all three.
 
-**How it works today.** The river swaps every trinket you carry for the ones you gave away, and the hammer is the only thing
-that gives a trinket away. Without it you reach the far bank with none. Blessings, favours and anathemas are trinkets too,
-so the rewards for every Hecatomb are lost with them. And the hammer costs nothing at the last stop before the river:
-everything you carry is about to be lost, so each trinket hammered there is a free heartstring and crosses as well. The
-same goes for your two rituals, which then wait among the choices at the river.
+The river swaps every trinket you carry for the ones you gave away, and the hammer is the only thing that gives a trinket
+away. Blessings, favours and anathemas are trinkets too, so today they're lost with the rest.
 
-**Pitch, three parts:**
-
-1. **What a boss or god gave you crosses:** boons, blessings, favours, and anathemas with them. The river takes only what you
-   found or bought.
-2. **Any temple can send a trinket down the river:** give one in place of one of the three cards. Everyone can do it, with no
-   boon. In the First and Second it saves a card you like, or gets rid of an anathema.
-3. **The hammer works once after each fight:** "Once after each fight, you may give a ritual or trinket in tribute for a
-   heartstring". One free trade at the river instead of all of them. Before that, each one costs you the use of it.
-
-**Other ways:** choose two trinkets at the river to keep, as you choose two rituals (simplest, but nothing is given up for
-them); or every trinket crosses (the river then only changes your deck and rituals).
+- **Gifts cross** (Decided, Stefan, 26 Dec 2026; not built): boons, blessings, favours, and anathemas with them. The river
+  takes only what you found or bought.
+- **The hammer is closed during fights, and from the last boss before the Styx until you cross** (Decided, Stefan, 26 Dec
+  2026; **built**). The trinket, the Status screen and the compendium all say so. Otherwise everything you were about to lose
+  could be traded for heartstrings and cross as well.
+- **Grave Goods** (above) is a second way to send trinkets ahead, so the hammer has competition. With gifts crossing as well,
+  the earlier pitch that every temple takes trinkets from anyone isn't needed.
 
 ## 8. The three Descents (not built)
 
