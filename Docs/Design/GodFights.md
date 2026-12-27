@@ -36,7 +36,8 @@ nine gods.
 | Only Crop and/or Scroll | Hestia, Hermes, the Muse, Apollo | **Ares** |
 | A mix of both pairs | Zeus, Hera, Athena, Poseidon, Demeter, Dionysus, Hephaestus, the Old Ones, Pan, Artemis, Prometheus, Hecate | **Zeus** |
 
-- Of the five starting devotions, two bring Apollo, two bring Ares and one brings Zeus.
+- Of the ten starting devotions without Hubris rituals, three bring Apollo (Aphrodite, Hades, Ares), four bring Ares
+  (Hestia, Hermes, the Muse, Apollo) and three bring Zeus. See [StartingDevotions.md](StartingDevotions.md).
 - **A god you've already beaten this run doesn't come back** until you've beaten all three. If he would, the next one in
   the order Zeus, Ares, Apollo comes instead.
 - The strength tier follows the Hecatomb, not the god: Ares at your 2nd Hecatomb uses his 2nd tier.

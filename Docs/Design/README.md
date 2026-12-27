@@ -11,6 +11,7 @@ decision is made, log it below and fix the page it changes.
 | [../Hubris.md](../Hubris.md) | The Hubris spec (the hook): the line, the Hecatomb, the Ire, god fights. |
 | [HubrisContent.md](HubrisContent.md) | Content for a run with Hubris (Dec 2026, second pass): Zeus's god fight, favours, blessings for every ritual god, anathemas (curses), the Acolytes, god pools, and the cards, rituals and trinkets that let every offering reach the line. Every item has an ID and a status. |
 | [GodFights.md](GodFights.md) | Built (24 Dec 2026): Ares's and Apollo's god fights in full: rules, cards, decks by Hecatomb, who comes when, the look, the art list and what to build. |
+| [StartingDevotions.md](StartingDevotions.md) | The starting devotions (27 Dec 2026): the shape every pool shares, all 17 pools, the two held back and why, and the simulated win rates. |
 | [StoryAndActs.md](StoryAndActs.md) | **Pitch, built** (25 Dec 2026): the story and how the game tells it, a second act in the underworld, ten encounters, five bosses, the Throne's second fight, Poseidon and Aphrodite, ten events about looking. |
 | [../StyleGuide.md](../StyleGuide.md) | Visual rules (not design, but every content pitch has to fit it). |
 
@@ -132,6 +133,8 @@ Newest first. One line per decision: date, what, who, where it's written.
 | 2026-12-26 | The demo is the First Descent only: a flag in ActSettings, for demo builds. The menu shows the other two Descents as coming in the full game, and winning has its own words and a wishlist button. Off for now. | Stefan (the demo), agent (the wording, the button) | [StoryAndActs.md](StoryAndActs.md) |
 | 2026-12-26 | The demo has only the old content: no new fights, bosses, events, boons or Hubris. | Stefan | [StoryAndActs.md](StoryAndActs.md) |
 | 2026-12-26 | The demo includes Hubris, for the First Descent. Still no new fights, bosses, events or boons. | Stefan | [StoryAndActs.md](StoryAndActs.md) |
-| 2026-12-27 | The demo's gods are Zeus, Ares and Apollo; Poseidon and Aphrodite wait for the full game. A tick box in ActSettings adds them. | Agent (to confirm) | [StoryAndActs.md](StoryAndActs.md) |
+| 2026-12-27 | The demo's gods are Zeus, Ares and Apollo; Poseidon and Aphrodite wait for the full game. A tick box in ActSettings adds them. | Stefan | [StoryAndActs.md](StoryAndActs.md) |
 | 2026-12-27 | Act 2 has five more fights (the River Lethe, the River of Fire, the Crossroads, the Garden of Persephone, the Hundred-Handers), and each of its ten fights has an early and a late deck. Editor and dev builds only. | Agent (pitch, to be played) | [StoryAndActs.md](StoryAndActs.md) |
 | 2026-12-27 | First drafts of the words that open and close each Descent, from the agreed table. | Agent (to be edited) | [StoryAndActs.md](StoryAndActs.md) |
+| 2026-12-27 | Starting devotions: wider pools that all share one shape, and a devotion for every god's Minor ritual that is a single, fairly cheap effect (not the Old Ones, not Demeter). | Stefan (the brief), agent (the pools) | [StartingDevotions.md](StartingDevotions.md) |
+| 2026-12-27 | Artemis's and Prometheus's devotions are written but not offered: both rituals pay for themselves without end. Pitch: 2 Bone and 2 Scroll in their costs. | Agent, waiting for Stefan | [StartingDevotions.md](StartingDevotions.md) |

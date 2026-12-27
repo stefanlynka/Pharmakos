@@ -132,34 +132,20 @@ public class StarterBundleHandler : MonoBehaviour
 }
 
 
-
-
-
+/// <summary>A starting devotion as a run offers it: the god's ritual, the cards drawn for it and a trinket.</summary>
 public class StarterBundle
-
 {
-
     public Ritual Ritual;
-
-    public List<Card> Cards = new List<Card>();
-
+    public List<Card> Cards;
     public Trinket Trinket;
+    /// <summary>How this god plays, in a few words.</summary>
+    public string Line;
 
-
-
-    public StarterBundle(Ritual ritual, List<Card> cards, Trinket trinket)
-
+    public StarterBundle(Ritual ritual, List<Card> cards, Trinket trinket, string line = "")
     {
-
         Ritual = ritual;
-
         Cards = cards;
-
         Trinket = trinket;
-
+        Line = line;
     }
-
 }
-
-
-

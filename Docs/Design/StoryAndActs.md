@@ -312,7 +312,7 @@ boss's boon mid-run, and a plain menu to choose one. How it works: `Assets/Scrip
   **Its content is the old game's plus Hubris** (Decided, Stefan, 26 Dec 2026): the nine old fights, the Fates and the Gate, the
   thirteen old events, and Hecatombs. No new fights, bosses, events or boons. The flag decides this by itself, in every kind of
   build: the other switches don't add anything to the demo.
-  **Its gods are Zeus, Ares and Apollo** (agent's call; *Demo Has New Gods* in `ActSettings` adds the other two): Poseidon and
+  **Its gods are Zeus, Ares and Apollo** (Stefan, 27 Dec 2026; *Demo Has New Gods* in `ActSettings` adds the other two): Poseidon and
   Aphrodite were pitched as held back until the Second, and they give the full game something to promise. Without them the
   offerings are split as they were before: Blood and Bone bring Apollo, Crop and Scroll bring Ares, a mix brings Zeus.
 - **Playing the demo in the editor** (built 27 Dec 2026): Ctrl+Shift+D on the main menu, or Tools > Playtest. It has its own saved
@@ -363,7 +363,8 @@ unlocked one after each run, won or lost, so early runs are less overwhelming. P
 | The Old Ones | One huge turn | Old Ones Minor, their Acolyte, Typhon, Echidna, Scylla, Hydra's Scale |
 
 - **Each unlock should be met at once:** the next run is sure to offer something from the new bundle.
-- **Devotions:** there are five today (Zeus, Hades, Aphrodite, Hermes, Hestia). The gods above would each need one.
+- **Devotions:** every god above has one now except the Old Ones and the restless dead (two are held back); see
+  [StartingDevotions.md](StartingDevotions.md).
 
 ## 9. Status
 

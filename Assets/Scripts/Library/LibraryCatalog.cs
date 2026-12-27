@@ -72,8 +72,7 @@ public static class LibraryCatalog
             if (!details.IsFightableEnemy && pair.Key >= ProgressionHandler.DeckName.Argonauts) continue; // off in this build (ActSettings)
             AddNames(names, details.Rewards);
         }
-        foreach (StarterBundle bundle in definitions.AllStarterBundles)
-            if (bundle != null) AddNames(names, bundle.Cards);
+        AddNames(names, StartingDevotions.AllCards());
         AddNames(names, definitions.GetShopCardPool());
         return collectibleCards = names;
     }

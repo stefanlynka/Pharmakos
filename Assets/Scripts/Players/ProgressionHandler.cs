@@ -139,7 +139,6 @@ public partial class ProgressionHandler
     // In memory only: a resumed save starts with an empty set (persisting it would change the save format).
     readonly HashSet<Type> seenRituals = new HashSet<Type>();
 
-    List<StarterBundle> starterBundles = new List<StarterBundle>();
 
     List<Trinket> availableTrinkets = new List<Trinket>();
     readonly Dictionary<Type, int> starterDeckCounts = new Dictionary<Type, int>();
@@ -1794,7 +1793,6 @@ public partial class ProgressionHandler
         }
 
         SetupTrinkets();
-        SetupStarterBundles();
         RememberStarterDeckCounts();
     }
 
@@ -1970,12 +1968,11 @@ public partial class ProgressionHandler
         if (!details.DeckBlueprint.ContainsKey(pool))
             details.DeckBlueprint[pool] = BuildArchiereusDeck();
 
-        var rituals = new List<Ritual>();
-        foreach (StarterBundle bundle in starterBundles)
+        // The five gods a run could start with when this fight was made; the devotions added since aren't his.
+        var rituals = new List<Ritual>
         {
-            if (bundle?.Ritual != null)
-                rituals.Add(bundle.Ritual.MakeBaseCopy());
-        }
+            new ZeusMinor(), new HadesMinor(), new AphroditeMinor(), new HermesMinor(), new HestiaMinor(),
+        };
 
         details.MajorRituals[pool] = TakeRandomRitual(rituals);
         details.MinorRituals[pool] = TakeRandomRitual(rituals);
@@ -1993,65 +1990,6 @@ public partial class ProgressionHandler
     }
 
     private List<Trinket> alreadyDisplayedTrinkets = new List<Trinket>();
-    private void SetupStarterBundles()
-    {
-        starterBundles.Clear();
-        alreadyDisplayedTrinkets.Clear();
-
-        Trinket randomTrinket = GetRandomTrinket(new List<Ritual> { new ZeusMinor() }, forStartingBundle: true);
-        alreadyDisplayedTrinkets.Add(randomTrinket);
-        starterBundles.Add(new StarterBundle(
-            new ZeusMinor(), // ZeusMinor
-            new List<Card> { 
-                new PriceOfReprisal(),
-                new Patroclus(),
-                new Atalanta(),
-            },
-            randomTrinket));
-
-        randomTrinket = GetRandomTrinket(new List<Ritual> { new HadesMinor() }, forStartingBundle: true);
-        alreadyDisplayedTrinkets.Add(randomTrinket);
-        starterBundles.Add(new StarterBundle(
-            new HadesMinor(), // HadesMinor
-            new List<Card> {
-                new Charon(),
-                new Corridor(),
-                new Vengeance(),
-            },
-            randomTrinket));
-
-        randomTrinket = GetRandomTrinket(new List<Ritual> { new AphroditeMinor() }, forStartingBundle: true);
-        alreadyDisplayedTrinkets.Add(randomTrinket);
-        starterBundles.Add(new StarterBundle(
-            new AphroditeMinor(), // AphroditeMinor
-            new List<Card> {
-                new Asclepius(),
-                new Restoration(),
-                new Lamia()
-            },
-            randomTrinket));
-
-        randomTrinket = GetRandomTrinket(new List<Ritual> { new HermesMinor() }, forStartingBundle: true);
-        alreadyDisplayedTrinkets.Add(randomTrinket);
-        starterBundles.Add(new StarterBundle(
-            new HermesMinor(),
-            new List<Card> {
-                new Talaria(),
-                new PriceOfKnowledge(),
-                new Melpomene(),
-            }, randomTrinket));
-
-        randomTrinket = GetRandomTrinket(new List<Ritual> { new HestiaMinor() }, forStartingBundle: true);
-        alreadyDisplayedTrinkets.Add(randomTrinket);
-        starterBundles.Add(new StarterBundle(
-            new HestiaMinor(),
-            new List<Card> {
-                new PriceOfLegacy(),
-                new Hippolyta(),
-                new DragonTeeth(),
-            }, randomTrinket));
-    }
-
     private List<Trinket> CreateFullTrinketPool()
     {
         return new List<Trinket>
@@ -2083,9 +2021,6 @@ public partial class ProgressionHandler
     /// (the run's own pool shrinks as it hands trinkets out). Fresh instances.
     /// </summary>
     public List<Trinket> FullTrinketPool() => CreateFullTrinketPool();
-
-    /// <summary>Every starting devotion bundle; a run offers three of them (<see cref="GetStarterBundles"/>).</summary>
-    public IReadOnlyList<StarterBundle> AllStarterBundles => starterBundles;
 
     private void SetupTrinkets()
     {
@@ -2806,19 +2741,23 @@ public partial class ProgressionHandler
         return 15 + Mathf.FloorToInt(CurrentLevel / 3f) * 5; // CurrentPool * 5;
     }
 
+    /// <summary>
+    /// The three starting devotions this run offers (StartingDevotions), each with its cards and a trinket. Drawn here, so
+    /// only the trinkets actually shown leave the run's pool.
+    /// </summary>
     public List<StarterBundle> GetStarterBundles()
     {
-        List<StarterBundle> allBundles = new List<StarterBundle>(starterBundles);
-        
-        List<StarterBundle> bundles = new List<StarterBundle>();
+        CustomRandom rng = Controller.Instance.MetaRNG;
+        List<StartingDevotion> available = StartingDevotions.Available();
+        var offered = new List<StartingDevotion>();
 
         if (!string.IsNullOrEmpty(FORCED_STARTER_BUNDLE_RITUAL))
         {
-            StarterBundle forced = allBundles.Find(b => b.Ritual != null && b.Ritual.GetType().Name == FORCED_STARTER_BUNDLE_RITUAL);
+            StartingDevotion forced = System.Array.Find(StartingDevotions.All, d => d.Ritual().GetType().Name == FORCED_STARTER_BUNDLE_RITUAL);
             if (forced != null)
             {
-                bundles.Add(forced);
-                allBundles.Remove(forced);
+                offered.Add(forced);
+                available.Remove(forced);
             }
             else
             {
@@ -2826,14 +2765,22 @@ public partial class ProgressionHandler
             }
         }
 
-        while (bundles.Count < 3 && allBundles.Count > 0)
+        while (offered.Count < StartingDevotions.Offered && available.Count > 0)
         {
-            int randIndex = Controller.Instance.MetaRNG.Next(0, allBundles.Count);
-            StarterBundle starterBundle = allBundles[randIndex];
-            bundles.Add(starterBundle);
-            allBundles.RemoveAt(randIndex);
+            int index = rng.Next(0, available.Count);
+            offered.Add(available[index]);
+            available.RemoveAt(index);
         }
 
+        alreadyDisplayedTrinkets.Clear();
+        var bundles = new List<StarterBundle>();
+        foreach (StartingDevotion devotion in offered)
+        {
+            Ritual ritual = devotion.Ritual();
+            Trinket trinket = GetRandomTrinket(new List<Ritual> { ritual }, forStartingBundle: true);
+            alreadyDisplayedTrinkets.Add(trinket);
+            bundles.Add(new StarterBundle(ritual, StartingDevotions.DrawCards(devotion, rng), trinket, devotion.Line));
+        }
         return bundles;
     }
 
