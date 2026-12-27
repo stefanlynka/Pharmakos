@@ -176,7 +176,7 @@ public static class DuelSim
             GoldPerTurn = HubrisGods.GoldPerTurn(god, crossingsBefore),
             CardsPerTurn = 5,
             TwistInterval = HubrisGods.TwistInterval(god, crossingsBefore),
-            TwistFirstTurn = HubrisGods.TwistFirstTurn,
+            TwistFirstTurn = Mathf.Max(HubrisGods.TwistFirstTurn, HubrisGods.TwistInterval(god, crossingsBefore)),
         };
         side.TwistBuffs.AddRange(HubrisGods.TwistBuffs(god, crossingsBefore));
         side.OpeningHand.AddRange(HubrisGods.OpeningHand(god, crossingsBefore));

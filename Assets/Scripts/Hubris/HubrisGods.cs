@@ -4,8 +4,8 @@ using UnityEngine;
 
 /// <summary>
 /// The gods who come down after a Hecatomb: Zeus (Docs/Design/HubrisContent.md Z2), Ares, Apollo, Poseidon and Aphrodite
-/// (Docs/Design/GodFights.md), each with three strengths, by Hecatomb. A god fights with its own rituals, from
-/// RitualList by name ("AresMajor"; a tier can leave an altar empty). <see cref="Dress"/> turns the enemy
+/// (Docs/Design/GodFights.md), each with three strengths, by Hecatomb. The rituals below are data only since 27 Dec 2026:
+/// no enemy gets any (Player.LoadDetails), gods included. <see cref="Dress"/> turns the enemy
 /// player into the god in place, so the fight, the player's board and every ID the view holds stay as they are.
 /// </summary>
 public static class HubrisGods
@@ -283,7 +283,7 @@ public static class HubrisGods
         foreach (OfferingType type in new List<OfferingType>(enemy.RitualCostReductions.Keys))
             enemy.RitualCostReductions[type] = 0;
         enemy.TurnNumber = 0;
-        enemy.TwistOfFateFirstTurn = TwistFirstTurn;
+        enemy.TwistOfFateFirstTurn = Mathf.Max(TwistFirstTurn, enemy.TwistOfFateInterval); // every 3 turns: 3, 6, 9
         enemy.CurrentHeartStrings = 0;
         enemy.ApplyTrinketBuffs();
 
