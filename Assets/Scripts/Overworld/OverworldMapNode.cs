@@ -53,6 +53,10 @@ public class OverworldMapNode : MonoBehaviour
     [HideInInspector]
     public bool Cleared;
 
+    /// <summary>The Watchman (Boons/Watchman.cs): the enemy or event already decided for this hex, by name. Null: not yet.</summary>
+    [System.NonSerialized]
+    public string Waiting;
+
     public Vector2Int Axial => new Vector2Int(Q, R);
 
     private OverworldHexGrid _grid;

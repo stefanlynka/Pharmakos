@@ -7,8 +7,9 @@ using UnityEngine;
 /// </summary>
 public static class StyxUnlocks
 {
-    const string StringsOfFateKey = "StyxUnlock_StringsOfFate";
-    const string GatesBeyondKey = "StyxUnlock_GatesBeyond";
+    // Also the first two boss boons' keys (Boons/BossBoons.cs)
+    public const string StringsOfFateKey = "StyxUnlock_StringsOfFate";
+    public const string GatesBeyondKey = "StyxUnlock_GatesBeyond";
 
     public static bool StringsOfFateUnlocked => PlayerPrefs.GetInt(StringsOfFateKey, 0) == 1;
     public static bool GatesBeyondUnlocked => PlayerPrefs.GetInt(GatesBeyondKey, 0) == 1;

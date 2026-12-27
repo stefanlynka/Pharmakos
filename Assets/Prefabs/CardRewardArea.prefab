@@ -25987,6 +25987,8 @@ MonoBehaviour:
   rewardCount: 2
   CardsOffered: 6
   MaxCopiesOffered: 2
+  TitleLabel: {fileID: 0}
+  BoonTitle: ADD up to {0} cards to your deck
 --- !u!1 &9010737476934168387
 GameObject:
   m_ObjectHideFlags: 0

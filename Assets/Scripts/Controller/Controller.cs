@@ -744,7 +744,7 @@ public class Controller : MonoBehaviour
                     ScreenHandler.Instance.ShowScreen(ScreenName.Event, true, true);
                     ScreenHandler.Instance.HideScreen(ScreenName.PlayHistoryButton, true);
                     ShowStatusButton();
-                    EventHandler.BeginRandomEvent(() => StartNextLevel());
+                    EventHandler.BeginRandomEvent(() => StartNextLevel(), node.Waiting);
                 }, () => {}, FadeOverworldLegendOut);
                 View.Instance.AnimationHandler.AddAnimationActionToQueue(transitionAnimation);
             }
@@ -761,7 +761,7 @@ public class Controller : MonoBehaviour
         else if (ProgressionHandler.TryGetBossDeckName(node.EncounterType, out _))
             ProgressionHandler.SetupBossEncounter(node.EncounterType, fightNumber);
         else
-            ProgressionHandler.SetupNextCombatEnemy(fightNumber);
+            ProgressionHandler.SetupNextCombatEnemy(fightNumber, node.Waiting);
 
         EncounterType begunEncounter = node.EncounterType;
         ScreenTransitionAnimation combatTransitionAnimation = new ScreenTransitionAnimation(null, () =>
@@ -1046,6 +1046,7 @@ public class Controller : MonoBehaviour
         SacrificedFollowers.Clear();
         HubrisRules.OnRunStart(IsTestChamber);
         FirstTimeSetup();
+        BossBoons.OnRunStart(IsTestChamber);
 
         if (!IsTestChamber && OverworldMapController != null)
         {
@@ -1462,25 +1463,18 @@ public class Controller : MonoBehaviour
     }
 
     /// <summary>
-    /// First-time Fates/Gate boss kills permanently unlock a Styx trinket and show the
+    /// The first time each boss falls, its boon is unlocked for good (BossBoons) and shown on the
     /// reveal screen before the usual post-encounter rewards.
     /// </summary>
     private bool TryShowStyxTrinketUnlock(bool offerCardPackReward)
     {
-        Trinket unlockedTrinket = null;
-
-        if (ProgressionHandler.CurrentEnemy == ProgressionHandler.DeckName.Fates && !StyxUnlocks.StringsOfFateUnlocked)
-        {
-            StyxUnlocks.UnlockStringsOfFate();
-            unlockedTrinket = new StringsOfFateTrinket();
-        }
-        else if (ProgressionHandler.CurrentEnemy == ProgressionHandler.DeckName.TheGate && !StyxUnlocks.GatesBeyondUnlocked)
-        {
-            StyxUnlocks.UnlockGatesBeyond();
-            unlockedTrinket = new GatesBeyondTrinket();
-        }
-
+        if (IsTestChamber) return false;
+        Trinket unlockedTrinket = BossBoons.UnlockFor(ProgressionHandler.CurrentEnemy);
         if (unlockedTrinket == null) return false;
+
+        // The run is won: leaving from the reveal must not bring the Throne back.
+        if (ProgressionHandler.CurrentEnemy == ProgressionHandler.DeckName.Throne)
+            DeleteRunSave();
 
         GoToTrinketUnlockScreen(unlockedTrinket, () => ApplyPostEncounterProgressionCore(offerCardPackReward, useScreenTransition: false));
         return true;
@@ -1665,9 +1659,11 @@ public class Controller : MonoBehaviour
         foreach (Card card in oldDeck)
             StyxRunState.RecordRemovedCard(card);
 
-        // Trinket swap.
-        List<Trinket> oldTrinkets = new List<Trinket>(HumanPlayerDetails.Trinkets[0]);
-        HumanPlayerDetails.Trinkets[0] = new List<Trinket>(StyxRunState.RemovedTrinkets);
+        // Trinket swap. What a boss or a god gave stays with the player (BossBoons).
+        List<Trinket> oldTrinkets = HumanPlayerDetails.Trinkets[0].FindAll(trinket => !BossBoons.CrossesStyx(trinket));
+        List<Trinket> kept = HumanPlayerDetails.Trinkets[0].FindAll(BossBoons.CrossesStyx);
+        HumanPlayerDetails.Trinkets[0] = kept;
+        kept.AddRange(StyxRunState.RemovedTrinkets);
         StyxRunState.RemovedTrinkets.Clear();
         StyxRunState.RemovedTrinkets.AddRange(oldTrinkets);
 
@@ -2121,11 +2117,12 @@ public class Controller : MonoBehaviour
 
         TrinketRewardHandler handler = TrinketRewardHandler;
         string fed = HubrisRules.DisplayName(reward.FedGod);
+        bool twoFaces = BossBoons.Carrying<TwoFacesTrinket>();
         List<TrinketRewardHandler.Stage> stages = new List<TrinketRewardHandler.Stage>();
         if (reward.Favour != null)
             stages.Add(new TrinketRewardHandler.Stage { Title = string.Format(handler.FavourTitle, fed), Trinkets = new List<Trinket> { reward.Favour } });
-        stages.Add(new TrinketRewardHandler.Stage { Title = string.Format(handler.BlessingTitle, HubrisRules.DisplayName(reward.BlessingGod)), Trinkets = reward.Blessings });
-        stages.Add(new TrinketRewardHandler.Stage { Title = string.Format(handler.AnathemaTitle, HubrisRules.DisplayName(reward.God)), Trinkets = reward.Anathemas });
+        stages.Add(new TrinketRewardHandler.Stage { Title = string.Format(handler.BlessingTitle, HubrisRules.DisplayName(reward.BlessingGod)), Trinkets = reward.Blessings, Take = twoFaces ? 2 : 1 });
+        stages.Add(new TrinketRewardHandler.Stage { Title = string.Format(handler.AnathemaTitle, HubrisRules.DisplayName(reward.God)), Trinkets = reward.Anathemas, Take = twoFaces ? reward.Anathemas.Count : 1 });
 
         handler.gameObject.SetActive(true);
         ScreenHandler.Instance.HideScreen(ScreenName.PlayHistoryButton, true);

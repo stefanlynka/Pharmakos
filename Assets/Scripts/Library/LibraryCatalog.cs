@@ -85,7 +85,7 @@ public static class LibraryCatalog
 
         var names = new HashSet<string>();
         AddNames(names, definitions.FullTrinketPool());
-        AddNames(names, StyxUnlocks.GetUnlockableTrinkets());
+        AddNames(names, BossBoons.Obtainable().ConvertAll(boon => boon.Make()));
         return collectibleTrinkets = names;
     }
 
@@ -148,8 +148,9 @@ public static class LibraryCatalog
         LibrarySettings settings = LibrarySettings.Instance;
         bool hubris = HubrisContent.ShownInThisBuild;
         bool acts = ActSettings.Get().ShownInLibrary;
+        bool boons = BossBoons.On;
         List<T> all = CreateAll<T>()
-            .Where(x => !settings.IsExcluded(kind, x.GetType().Name) && (x is IHubrisContent ? hubris : acts || !(x is IActContent)))
+            .Where(x => !settings.IsExcluded(kind, x.GetType().Name) && (x is IHubrisContent ? hubris : x is IBoonContent ? boons : acts || !(x is IActContent)))
             .ToList();
         all.Sort(order);
         return all;

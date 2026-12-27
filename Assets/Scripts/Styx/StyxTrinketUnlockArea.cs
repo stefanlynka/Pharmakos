@@ -3,16 +3,20 @@ using UnityEngine;
 /// <summary>
 /// Reveal altar for a newly unlocked Styx trinket. Shears are Strings of Fate and the
 /// hammer is Gates Beyond. Only the unlocked object is shown, and hovering it describes
-/// the effect. Nothing on this altar is selected or highlighted.
+/// the effect. The other boss boons are shown on a trinket puck. Nothing on this altar is
+/// selected or highlighted.
 /// </summary>
 public class StyxTrinketUnlockArea : MonoBehaviour
 {
     public Camera AreaCamera;
     public StyxTrinketOption Shears;
     public StyxTrinketOption Hammer;
+    [Tooltip("Shows any boon that has no model of its own (BossBoons).")]
+    public ViewBuff BoonPuck;
 
     void Awake()
     {
+        SetPuck(null);
         Prepare(Shears);
         Prepare(Hammer);
         if (AreaCamera != null)
@@ -36,12 +40,21 @@ public class StyxTrinketUnlockArea : MonoBehaviour
         bool showHammer = trinket is GatesBeyondTrinket;
         Configure(Shears, showShears ? trinket : null);
         Configure(Hammer, showHammer ? trinket : null);
+        SetPuck(showShears || showHammer ? null : trinket);
+    }
+
+    void SetPuck(Trinket boon)
+    {
+        if (BoonPuck == null) return;
+        BoonPuck.SetVisible(boon != null);
+        if (boon != null) StyxTrinketArea.ShowBoon(BoonPuck, boon);
     }
 
     public void Hide()
     {
         Configure(Shears, null);
         Configure(Hammer, null);
+        SetPuck(null);
 
         if (AreaCamera != null)
             AreaCamera.enabled = false;

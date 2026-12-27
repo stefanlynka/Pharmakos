@@ -73,6 +73,9 @@ public class OverworldMapController : MonoBehaviour
 
     public PlayerLyre PlayerLyre;
 
+    [Tooltip("The Watchman's name plaques, shown over the hexes ahead.")]
+    public WatchmanLabels WatchmanLabels;
+
     [Header("Overworld lights")]
     [Tooltip("World-space offset along the row axis from the leftmost/rightmost hex center for side lights (grid local ±X).")]
     public float SideLightRowInset = 2.5f;
@@ -85,6 +88,8 @@ public class OverworldMapController : MonoBehaviour
     private HashSet<Vector2Int> _clearedNodes = new HashSet<Vector2Int>();
     private OverworldMapNode[] _allNodes;
     private OverworldMapNode _hoveredAccessibleNode;
+    // What the last finished stop was: ShowMap blanks the hex itself. For What the Serpent Saw.
+    private EncounterType _lastStop;
 
     // Map view (opened from another screen): the player can look around but not travel.
     private OverworldMapNode _viewOnlyFocusNode;
@@ -110,6 +115,7 @@ public class OverworldMapController : MonoBehaviour
         _allNodes = Grid != null ? Grid.GetAllNodes() : new OverworldMapNode[0];
         _currentNode = FindStartNode();
         _clearedNodes.Clear();
+        _lastStop = EncounterType.None;
 
         var nodesToAssign = new List<OverworldMapNode>(_allNodes.Length);
         foreach (var node in _allNodes)
@@ -131,6 +137,7 @@ public class OverworldMapController : MonoBehaviour
         {
             if (node == null) continue;
             node.Cleared = false;
+            node.Waiting = null;
         }
 
         RefreshHexInteractionLayers();
@@ -149,6 +156,7 @@ public class OverworldMapController : MonoBehaviour
         SetActTwo(ActSettings.Get().ActTwoOn);
         _allNodes = Grid != null ? Grid.GetAllNodes() : new OverworldMapNode[0];
         _clearedNodes.Clear();
+        _lastStop = EncounterType.None;
 
         _currentNode = null;
         foreach (var node in _allNodes)
@@ -183,6 +191,7 @@ public class OverworldMapController : MonoBehaviour
         {
             if (node == null) continue;
             node.Cleared = false;
+            node.Waiting = null;
         }
 
         RefreshHexInteractionLayers();
@@ -218,12 +227,14 @@ public class OverworldMapController : MonoBehaviour
                     r = node.R,
                     encounter = (int)node.EncounterType,
                     cleared = node.Cleared,
+                    waiting = node.Waiting,
                 });
             }
         }
 
         save.currentQ = _currentNode != null ? _currentNode.Q : 0;
         save.currentR = _currentNode != null ? _currentNode.R : 0;
+        save.lastStop = (int)_lastStop;
     }
 
     public void ApplySavedMap(RunSaveData save)
@@ -248,6 +259,7 @@ public class OverworldMapController : MonoBehaviour
             if (node == null) continue;
             byAxial[node.Axial] = node;
             node.Cleared = false;
+            node.Waiting = null;
         }
 
         if (save != null && save.nodes != null)
@@ -264,6 +276,7 @@ public class OverworldMapController : MonoBehaviour
 
                 node.ApplyEncounter((EncounterType)saved.encounter);
                 node.Cleared = saved.cleared;
+                node.Waiting = string.IsNullOrEmpty(saved.waiting) ? null : saved.waiting;
                 if (saved.cleared)
                     _clearedNodes.Add(key);
             }
@@ -274,6 +287,7 @@ public class OverworldMapController : MonoBehaviour
             _currentNode = current;
         if (_currentNode == null)
             _currentNode = FindStartNode();
+        _lastStop = save != null ? (EncounterType)save.lastStop : EncounterType.None;
 
         RefreshHexInteractionLayers();
         ResetHexVisualScales();
@@ -317,6 +331,7 @@ public class OverworldMapController : MonoBehaviour
         PositionSideLightsForCurrentRow();
         SetLights(true);
         RefreshPlayerLyre();
+        LookAhead();
         TutorialDirector.Raise(TutorialTrigger.OverworldShown, completed);
         if (styxAhead)
             TutorialDirector.Raise(TutorialTrigger.OverworldShown, EncounterType.Styx);
@@ -346,6 +361,7 @@ public class OverworldMapController : MonoBehaviour
         PositionSideLightsForCurrentRow();
         SetLights(true);
         RefreshPlayerLyre();
+        LookAhead();
     }
 
     public void HideMap()
@@ -368,6 +384,7 @@ public class OverworldMapController : MonoBehaviour
             _currentNode = completedNode;
             _clearedNodes.Add(completedNode.Axial);
             completedNode.Cleared = true;
+            _lastStop = completedNode.EncounterType;
         }
 
         ShowMap();
@@ -375,6 +392,33 @@ public class OverworldMapController : MonoBehaviour
 
     /// <summary>The node the player stands on for display: the map view's focus, else <see cref="CurrentNode"/>.</summary>
     OverworldMapNode DisplayNode => IsViewOnly && _viewOnlyFocusNode != null ? _viewOnlyFocusNode : _currentNode;
+
+    /// <summary>
+    /// Whether the player can go from one hex to the other next: the two hexes it touches ahead, and after an event, with
+    /// What the Serpent Saw, one further to either side.
+    /// </summary>
+    bool IsNextStop(OverworldMapNode from, OverworldMapNode target)
+    {
+        // The stop being played (the map view), or the one just finished: its own hex is blank by then.
+        EncounterType stop = from.EncounterType != EncounterType.None ? from.EncounterType : _lastStop;
+        int further = stop == EncounterType.Event && BossBoons.Carrying<WhatTheSerpentSawTrinket>() ? 1 : 0;
+        return OverworldHexGrid.IsAhead(from.Q, from.R, target.Q, target.R, further);
+    }
+
+    /// <summary>The Watchman: decides and labels what waits on the hexes the player can go to next.</summary>
+    void LookAhead()
+    {
+        if (WatchmanLabels == null) return;
+
+        var ahead = new List<OverworldMapNode>();
+        OverworldMapNode from = DisplayNode;
+        if (from != null && BossBoons.Carrying<TheWatchmanTrinket>())
+            foreach (OverworldMapNode node in _allNodes)
+                if (node != null && !node.Cleared && IsNextStop(from, node))
+                    ahead.Add(node);
+        Watchman.Foresee(ahead);
+        WatchmanLabels.Show(ahead);
+    }
 
     private OverworldMapNode FindStartNode()
     {
@@ -415,9 +459,7 @@ public class OverworldMapController : MonoBehaviour
             else if (IsViewOnly)
             {
                 // From the encounter being played: show where the player can go next.
-                bool next = displayNode != null
-                    && !node.Cleared
-                    && OverworldHexGrid.IsAheadAdjacent(displayNode.Q, displayNode.R, node.Q, node.R);
+                bool next = displayNode != null && !node.Cleared && IsNextStop(displayNode, node);
                 node.ApplyHexInteractionLayers(next ? layerAccessible : layerDefault,
                     next ? RenderingLayerGreenHighlight : RenderingLayerDefault);
             }
@@ -441,7 +483,7 @@ public class OverworldMapController : MonoBehaviour
             return target != _currentNode;
         if (target.Cleared) return false;
         if (target.IsStart && target.EncounterType == EncounterType.None && _clearedNodes.Count > 0) return false;
-        return OverworldHexGrid.IsAheadAdjacent(_currentNode.Q, _currentNode.R, target.Q, target.R);
+        return IsNextStop(_currentNode, target);
     }
 
     /// <summary>
@@ -797,7 +839,7 @@ public class OverworldMapController : MonoBehaviour
         if (UseFreeMove()) return target != _currentNode;
         if (target.Cleared) return false;
         if (target.IsStart && target.EncounterType == EncounterType.None && _clearedNodes.Count > 0) return false;
-        return OverworldHexGrid.IsAheadAdjacent(_currentNode.Q, _currentNode.R, target.Q, target.R);
+        return IsNextStop(_currentNode, target);
     }
 
     private void TryEnterNode(OverworldMapNode node)

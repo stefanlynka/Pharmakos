@@ -8,6 +8,8 @@ public class MapNodeSave
     public int r;
     public int encounter;
     public bool cleared;
+    // Added after v1; absent in older saves (null -> nothing decided yet): the enemy or event The Watchman shows here.
+    public string waiting;
 }
 
 [Serializable]
@@ -45,6 +47,8 @@ public class RunSaveData
     public List<string> seenRituals = new List<string>();
     public int currentQ;
     public int currentR;
+    // Added after v1; absent in older saves (0 = None -> What the Serpent Saw adds nothing to the next move).
+    public int lastStop;
     public List<MapNodeSave> nodes = new List<MapNodeSave>();
     public bool isTutorialRun;
     public List<int> tutorialBeatsPlayed = new List<int>();

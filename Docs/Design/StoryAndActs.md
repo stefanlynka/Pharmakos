@@ -168,12 +168,16 @@ Bone and Scroll, Aphrodite is Blood and Crop.** The rule stays "the god you negl
 | **Alcestis** | A veiled woman, back from the dead. Lift the veil? |
 | **Aegeus** | Watching the sea for a white sail |
 
-## 7. Boons (not built)
+## 7. Boons
 
 A boon is what a boss gives you for good: beat it once and you can bring its boon into later runs. The Fates (Strings of
 Fate) and the Gate (Gates Beyond) have theirs.
 
 **Decided (Stefan, 26 Dec 2026):** you bring one boon into a run.
+
+**Built 26 Dec 2026**, for the editor and dev builds (`ActSettings`, *Boons*): all six below, one brought per run, and gifts
+crossing the Styx. Release builds keep the two Styx trinkets, taken or left one by one. In the editor every boon can be picked
+without beating its boss (*All Boons In Editor*). How it works: `Assets/Scripts/Boons/CLAUDE.md`.
 
 **Leaning (Stefan, 26 Dec 2026):** in the Second and Third Descents, beating the act 1 boss gives you its boon for the rest
 of the run, on top of the one you brought, and maybe a choice of trinket.
@@ -188,12 +192,12 @@ gods and the Styx. That sets them apart from trinkets. One or two may matter onl
 
 | Boss | Boon | Text | State |
 |---|---|---|---|
-| The Serpent | **What the Serpent Saw** | After an event, your next move can reach one hex further to either side | Approved |
-| Argus | **The Watchman** | On the map, you can see which fight or event waits on the hexes ahead | Approved |
-| The Judges | **Three Judgments** | After a fight, take three cards instead of two | Approved |
-| The Eidolon | **Two Faces** | When you beat a god, take two blessings instead of one, and both anathemas | Approved |
-| Thanatos | **What You Leave Behind** | Trinkets you're offered but don't take wait at the Styx | Approved |
-| The Unseen | **The Road Not Taken** | Start with two random boss boons, even ones you haven't unlocked. Their bosses don't appear on the map | Stefan's version |
+| The Serpent | **What the Serpent Saw** | After an event, your next move can reach one hex further to either side | Built |
+| Argus | **The Watchman** | On the map, you can see which fight or event waits on the hexes ahead | Built |
+| The Judges | **Three Judgments** | After a fight, take three cards instead of two | Built |
+| The Eidolon | **Two Faces** | When you beat a god, take two blessings instead of one, and both anathemas | Built |
+| Thanatos | **What You Leave Behind** | Trinkets you're offered but don't take wait at the Styx | Built |
+| The Unseen | **The Road Not Taken** | Start with two random boss boons, even ones you haven't unlocked. Their bosses don't appear on the map | Built |
 
 Spares, for a boss that wants a different one or a boss still to come:
 
@@ -206,6 +210,7 @@ Spares, for a boss that wants a different one or a boss still to come:
 - **What the Serpent Saw:** four hexes to choose from instead of two, and no stop is skipped or gained. It also tells a story:
   each event shows one more memory of the day she died, from the grass, in order and kept between runs. The last one shows
   what only the serpent saw: she looked at it, then at him, and stepped in; and someone else was watching from the trees.
+  There are seven, and the words are a first draft for Stefan to edit: `Resources/Content/SerpentMemories`.
   It hints at Hades without holding the main story back from players who never take it.
 - **Three Judgments:** six cards are offered and you take two today, so this changes one number. It also makes fights a better
   stop, which is where temples need the competition.
@@ -217,19 +222,20 @@ Spares, for a boss that wants a different one or a boss still to come:
   when it becomes useful. It doesn't reward temples, and shops can't be chased (four at most).
 - **The Road Not Taken:** the bosses you never meet have already left you something. There are always enough left to fill the
   map: act 1 needs two of its four, act 2 one of its three. With the act 1 boss's boon you'd carry three from act 2 on.
-  Pitch: it only gives boons that do something in this Descent (What You Leave Behind only in the Third), and carrying one
-  this way doesn't unlock it; beating its boss does.
+  Built with two small rules: it only gives boons that do something in this run (Two Faces needs Hubris; once there are
+  Descents, What You Leave Behind only in the Third), and carrying one this way doesn't unlock it; beating its boss does.
 - **The Dead Market** (simulated on 2,000 maps): shops on a random route go from 1.5 to 2.2, and fights from 9.3 to 8.5.
 - **Dropped:** The Likeness, No Sway and The Dead Are Mine (about the fight; they could come back as ordinary trinkets),
   Look Back (Stefan: far too strong), Through the Grass (more pull to temples), Grave Goods (the hammer again), and One Look,
   The Cap of Hades, Another Face, In Your Place and Not Yet (each needs a new choice screen or button).
 - **Tested and dropped:** a reward for each temple you walk past. A player hunting for it could pass 11 a run.
-- **The Watchman:** card rewards come from the enemy you beat, so seeing the fight means choosing your rewards. Enemies and
-  events are picked when you enter a node today; they'd have to be picked earlier and saved.
-- **The boss of any boon you bring stays off the map** (pitch: The Road Not Taken's rule for every boon). You'd never win a
-  boon you already carry, and you'd meet the bosses you haven't beaten more often.
+- **The Watchman:** card rewards come from the enemy you beat, so seeing the fight means choosing your rewards. It names the
+  fight, boss or event on every hex you can go to next, on the map and on the map opened during a stop. What it names is
+  what you get, and it's saved with the map.
+- **The boss of any boon you bring stays off the map** (pitch, built: The Road Not Taken's rule for every boon; *Boon Boss
+  Stays Away* turns it off). You never win a boon you already carry. Bosses whose boon you haven't won come first on the map.
 - **Boons cross the Styx** (Decided, Stefan, 26 Dec 2026). They're a major source of power, so the river doesn't take them.
-  Today it does: it swaps every trinket you carry.
+  Built.
 
 ### Trinkets at the river
 
@@ -237,9 +243,9 @@ Spares, for a boss that wants a different one or a boss still to come:
 should be useful in all three.
 
 The river swaps every trinket you carry for the ones you gave away, and the hammer is the only thing that gives a trinket
-away. Blessings, favours and anathemas are trinkets too, so today they're lost with the rest.
+away. Blessings, favours and anathemas are trinkets too, so without the rule below they're lost with the rest.
 
-- **Gifts cross** (Decided, Stefan, 26 Dec 2026; not built): boons, blessings, favours, and anathemas with them. The river
+- **Gifts cross** (Decided, Stefan, 26 Dec 2026; **built** with the boons): boons, blessings, favours, and anathemas with them. The river
   takes only what you found or bought.
 - **The hammer is closed during fights, and from the last boss before the Styx until you cross** (Decided, Stefan, 26 Dec
   2026; **built**). The trinket, the Status screen and the compendium all say so. Otherwise everything you were about to lose
@@ -328,7 +334,8 @@ played by random legal moves to find bugs, not to judge balance.
 | Gods | Poseidon and Aphrodite: rules, three tiers, cards, portraits, their own stage (rising water and tridents; petals, one arrow) | Rule tests on a bench with simulated copies; arrivals watched; 4 to 5 turns each |
 | Events | Ten, on kraters painted like the others (`Tools/Events/gen_panels.py`) | Each opened on its krater with every option hovered; all 23 options tried |
 | Compendium | A page for each new enemy, shown once it's been met | All 16 pages looked at |
-| Not built | The ending (*Look*), the three opening lines, the five boons (section 7), the Descents (section 8) | Sections 1, 7 and 8 |
+| Boons (26 Dec) | All six of section 7, one brought per run, gifts crossing the Styx, an icon each. `Boons/`, `ActSettings.Boons` | Each played in the editor on its own screens: boss draws for every set of boons a run can start with, 84 hexes foreseen the same during and after a stop, a save and Continue, the river, the Throne's reveal. Switched off: the old altar, Library and river |
+| Not built | The ending (*Look*), the three opening lines, the act 1 boss giving its boon mid-run (section 7), the Descents (section 8) | Sections 1, 7 and 8 |
 
 Where a mark hangs over one of your followers, that's what the rule will take next (`Acts/RuleMarks.cs`): the Bite, the
 Scales, What You Love, the Tide and Eyes Only for Her all show their target for a full turn first.

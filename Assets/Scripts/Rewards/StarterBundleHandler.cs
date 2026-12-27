@@ -79,8 +79,10 @@ public class StarterBundleHandler : MonoBehaviour
 
         //Controller.Instance.HideStarterBundleScreen();
 
-        // If any Styx trinkets are unlocked, let the player pick starting Styx trinkets first.
-        if (StyxUnlocks.AnyUnlocked)
+        BossBoons.NoteDevotionsNotTaken(StarterBundles.FindAll(b => b != SelectedBucket.StarterBundle).ConvertAll(b => b.Trinket));
+
+        // Any boss boons (or Styx trinkets) unlocked: the player picks what to bring first.
+        if (BossBoons.Offered().Count > 0)
             Controller.Instance.GoToStyxTrinketSelectScreen();
         else
             Controller.Instance.StartGame();

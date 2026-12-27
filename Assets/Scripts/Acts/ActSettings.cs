@@ -32,6 +32,14 @@ public class ActSettings : ScriptableObject
     public Where ActTwo = Where.EditorAndDevBuilds;
     [Tooltip("The ten new events about looking.")]
     public Where Events = Where.EditorAndDevBuilds;
+    [Tooltip("The boss boons: every boss unlocks one, and the player brings one into a run. Needs Bosses on too. Off: only the Fates and the Gate unlock anything (Strings of Fate, Gates Beyond), and the player brings any of those.")]
+    public Where Boons = Where.EditorAndDevBuilds;
+
+    [Header("Boss boons")]
+    [Tooltip("In the editor, every boon can be picked at the start of a run, unlocked or not. Builds ignore this.")]
+    public bool AllBoonsInEditor = true;
+    [Tooltip("The boss of the boon the player brings isn't on that run's map, so a run never leads to a boon it already has. The Road Not Taken always leaves its boons' bosses out.")]
+    public bool BoonBossStaysAway = true;
 
     [Header("Without act two")]
     [Tooltip("The first floor the underworld encounters can turn up on when there's no act two.")]
@@ -49,6 +57,7 @@ public class ActSettings : ScriptableObject
     public bool BossesOn => On(Bosses);
     public bool ActTwoOn => On(ActTwo) && EncountersOn && BossesOn;
     public bool EventsOn => On(Events);
+    public bool BoonsOn => On(Boons) && BossesOn;
     public bool ShownInLibrary => EncountersOn || BossesOn;
 
     static bool On(Where where) => where == Where.Everywhere || (where == Where.EditorAndDevBuilds && Debug.isDebugBuild);

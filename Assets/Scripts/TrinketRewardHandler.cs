@@ -9,12 +9,14 @@ public class TrinketRewardHandler : MonoBehaviour
 
     /// <summary>
     /// A god fight's reward (Hubris, GodRewards) runs on this screen in stages: each has its title and its trinkets, and
-    /// Continue takes the highlighted one. The titles are written here; {0} is the god's name.
+    /// Continue takes the highlighted ones. The titles are written here; {0} is the god's name.
     /// </summary>
     public class Stage
     {
         public string Title;
         public List<Trinket> Trinkets = new List<Trinket>();
+        /// <summary>How many of them are taken (Two Faces takes more than one). Always exactly this many are lit.</summary>
+        public int Take = 1;
     }
 
     [Header("God fight reward (Hubris)")]
@@ -29,6 +31,9 @@ public class TrinketRewardHandler : MonoBehaviour
 
     List<Trinket> trinkets = new List<Trinket>();
     Trinket[] slotTrinkets = new Trinket[0];
+    // The lit trinkets, oldest first: picking another lets go of the oldest.
+    readonly List<ViewBuff> picks = new List<ViewBuff>();
+    int take = 1;
     List<Stage> stages;
     int stageIndex;
     Action onStagesDone;
@@ -48,7 +53,7 @@ public class TrinketRewardHandler : MonoBehaviour
         stages = null;
         onStagesDone = null;
         SetTitle(null);
-        ShowTrinkets(Controller.Instance.ProgressionHandler.GetRandomShopTrinkets(ViewBuffs.Count));
+        ShowTrinkets(Controller.Instance.ProgressionHandler.GetRandomShopTrinkets(ViewBuffs.Count), 1);
     }
 
     /// <summary>A god fight's reward: each stage in turn, then onDone. Stages with no trinkets are skipped.</summary>
@@ -75,7 +80,7 @@ public class TrinketRewardHandler : MonoBehaviour
     {
         Stage stage = stages[stageIndex];
         SetTitle(stage.Title);
-        ShowTrinkets(stage.Trinkets);
+        ShowTrinkets(stage.Trinkets, stage.Take);
     }
 
     void SetTitle(string title)
@@ -101,13 +106,13 @@ public class TrinketRewardHandler : MonoBehaviour
         return TitleLabel;
     }
 
-    void ShowTrinkets(List<Trinket> shown)
+    void ShowTrinkets(List<Trinket> shown, int toTake)
     {
         continuing = false;
         trinkets = shown;
         slotTrinkets = SlotsFor(trinkets);
-
-        ViewBuff first = null;
+        take = Mathf.Max(1, toTake);
+        picks.Clear();
         for (int i = 0; i < ViewBuffs.Count; i++)
         {
             ViewBuff viewBuff = ViewBuffs[i];
@@ -125,12 +130,12 @@ public class TrinketRewardHandler : MonoBehaviour
 
             viewBuff.SetBuffData(trinket.MyEffect, trinket.GetDescriptionData());
             viewBuff.SetOnClick(ViewBuffClicked);
-            if (first == null)
-                first = viewBuff;
+            if (picks.Count < take)
+            {
+                picks.Add(viewBuff);
+                viewBuff.SetHighlight(true);
+            }
         }
-
-        if (first != null)
-            first.SetHighlight(true);
 
         ActivateMenuSelection();
     }
@@ -190,16 +195,16 @@ public class TrinketRewardHandler : MonoBehaviour
         return slots;
     }
 
-    Trinket GetSelectedTrinket()
+    List<Trinket> GetSelectedTrinkets()
     {
+        var selected = new List<Trinket>();
         for (int i = 0; i < ViewBuffs.Count && i < slotTrinkets.Length; i++)
-        {
-            ViewBuff viewBuff = ViewBuffs[i];
-            if (viewBuff != null && slotTrinkets[i] != null && viewBuff.IsHighlighted())
-                return slotTrinkets[i];
-        }
+            if (slotTrinkets[i] != null && picks.Contains(ViewBuffs[i]))
+                selected.Add(slotTrinkets[i]);
 
-        return trinkets.Count > 0 ? trinkets[0] : null;
+        if (selected.Count == 0 && trinkets.Count > 0)
+            selected.Add(trinkets[0]);
+        return selected;
     }
 
     public void Continue()
@@ -209,9 +214,9 @@ public class TrinketRewardHandler : MonoBehaviour
 
         continuing = true;
 
-        Trinket selected = GetSelectedTrinket();
-        if (selected != null)
-            Controller.Instance.AddTrinket(selected.MakeBaseCopy());
+        List<Trinket> selected = GetSelectedTrinkets();
+        foreach (Trinket trinket in selected)
+            Controller.Instance.AddTrinket(trinket.MakeBaseCopy());
 
         if (stages != null)
         {
@@ -219,6 +224,7 @@ public class TrinketRewardHandler : MonoBehaviour
             return;
         }
 
+        BossBoons.LeaveBehind(trinkets.FindAll(trinket => !selected.Contains(trinket)));
         Controller.Instance.ContinueFromTrinketReward();
     }
 
@@ -257,15 +263,15 @@ public class TrinketRewardHandler : MonoBehaviour
 
     public void ViewBuffClicked(ViewBuff clickedViewBuff)
     {
-        if (continuing || clickedViewBuff == null)
+        if (continuing || clickedViewBuff == null || picks.Contains(clickedViewBuff))
             return;
 
-        foreach (ViewBuff viewBuff in ViewBuffs)
+        while (picks.Count >= take)
         {
-            if (viewBuff == null)
-                continue;
-
-            viewBuff.SetHighlight(viewBuff == clickedViewBuff);
+            picks[0].SetHighlight(false);
+            picks.RemoveAt(0);
         }
+        picks.Add(clickedViewBuff);
+        clickedViewBuff.SetHighlight(true);
     }
 }

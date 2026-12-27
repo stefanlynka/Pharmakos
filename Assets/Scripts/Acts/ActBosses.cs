@@ -81,25 +81,28 @@ public static class ActBosses
     static readonly EncounterType[] ActTwo = { EncounterType.BossJudges, EncounterType.BossThanatos, EncounterType.BossEidolon };
 
     /// <summary>
-    /// Two different act 1 bosses. While the Fates or the Gate still hold a Styx trinket the player hasn't unlocked, one
-    /// of the two is always offered, so the unlock is never out of reach.
+    /// Two different act 1 bosses. While any of them still holds a boon the player hasn't unlocked, one of the two is
+    /// always offered, so an unlock is never out of reach. Bosses whose boons the run starts with aren't on the map.
     /// </summary>
-    public static List<EncounterType> DrawActOne(CustomRandom rng)
+    public static List<EncounterType> DrawActOne(CustomRandom rng) => Draw(2, ActOne, rng);
+
+    /// <summary>The one boss that closes act 2, by the same rules: every road leads to it.</summary>
+    public static List<EncounterType> DrawActTwo(CustomRandom rng) => Draw(1, ActTwo, rng);
+
+    static List<EncounterType> Draw(int count, EncounterType[] act, CustomRandom rng)
     {
-        var locked = new List<EncounterType>();
-        if (!StyxUnlocks.StringsOfFateUnlocked) locked.Add(EncounterType.BossFate);
-        if (!StyxUnlocks.GatesBeyondUnlocked) locked.Add(EncounterType.BossGate);
-        return Draw(2, ActOne, locked, rng);
+        HashSet<EncounterType> leftOut = BossBoons.BossesLeftOut();
+        List<EncounterType> stillLocked = BossBoons.BossesStillLocked();
+        var pool = new List<EncounterType>();
+        foreach (EncounterType boss in act)
+            if (!leftOut.Contains(boss)) pool.Add(boss);
+        return Draw(count, pool, pool.FindAll(stillLocked.Contains), rng);
     }
 
-    /// <summary>The one boss that closes act 2: every road leads to it.</summary>
-    public static List<EncounterType> DrawActTwo(CustomRandom rng) => Draw(1, ActTwo, new List<EncounterType>(), rng);
-
-    static List<EncounterType> Draw(int count, EncounterType[] from, List<EncounterType> oneOfFirst, CustomRandom rng)
+    static List<EncounterType> Draw(int count, List<EncounterType> pool, List<EncounterType> oneOfFirst, CustomRandom rng)
     {
-        var pool = new List<EncounterType>(from);
         var drawn = new List<EncounterType>();
-        while (drawn.Count < count)
+        while (drawn.Count < count && pool.Count > 0)
         {
             List<EncounterType> choices = drawn.Count == 0 && oneOfFirst.Count > 0 ? oneOfFirst : pool;
             EncounterType pick = choices[rng.Next(0, choices.Count)];

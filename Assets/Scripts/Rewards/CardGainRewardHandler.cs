@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class CardGainRewardHandler : MonoBehaviour
@@ -12,9 +13,16 @@ public class CardGainRewardHandler : MonoBehaviour
     public int CardsOffered = 6;
     [Tooltip("The most copies of one card the offer may hold.")]
     public int MaxCopiesOffered = 2;
+    [Tooltip("The screen's title. Its own text is for rewardCount cards.")]
+    public TMP_Text TitleLabel;
+    [Tooltip("The title when a boon changes how many cards may be taken. {0}: how many.")]
+    public string BoonTitle = "ADD up to {0} cards to your deck";
 
     Camera activeSelectionCamera;
-    // Picked cards, oldest first: picking past rewardCount lets go of the oldest pick.
+    // What this offer allows: rewardCount, and one more with Three Judgments.
+    int cardsToTake;
+    string authoredTitle;
+    // Picked cards, oldest first: picking past cardsToTake lets go of the oldest pick.
     readonly List<ViewCard> picks = new List<ViewCard>();
 
     void OnDisable()
@@ -25,6 +33,8 @@ public class CardGainRewardHandler : MonoBehaviour
     public void Load(int levelCompleted)
     {
         picks.Clear();
+        cardsToTake = rewardCount + (BossBoons.Carrying<ThreeJudgmentsTrinket>() ? 1 : 0);
+        ShowTitle();
         List<Card> offer = RollOffer();
 
         int next = 0;
@@ -40,6 +50,13 @@ public class CardGainRewardHandler : MonoBehaviour
         }
 
         ActivateMenuSelection();
+    }
+
+    void ShowTitle()
+    {
+        if (TitleLabel == null) return;
+        if (authoredTitle == null) authoredTitle = TitleLabel.text;
+        TitleLabel.text = cardsToTake == rewardCount ? authoredTitle : string.Format(BoonTitle, cardsToTake);
     }
 
     // CardsOffered cards from the enemy's reward pool, no card more than MaxCopiesOffered times. Each pick comes from a
@@ -76,9 +93,9 @@ public class CardGainRewardHandler : MonoBehaviour
             return;
         }
 
-        if (rewardCount <= 0)
+        if (cardsToTake <= 0)
             return;
-        while (picks.Count >= rewardCount)
+        while (picks.Count >= cardsToTake)
         {
             picks[0].SetHighlight(false);
             picks.RemoveAt(0);

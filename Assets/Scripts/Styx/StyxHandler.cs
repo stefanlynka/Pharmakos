@@ -269,7 +269,10 @@ public class StyxHandler : MonoBehaviour
     void ShowStyxContent()
     {
         StyxRunState styx = Controller.Instance.StyxRunState;
-        ShowContent(styx.GetStyxDeck(), styx.RemovedRituals, true, styx.RemovedTrinkets);
+        // What a boss or a god gave the player is still theirs on the far side (BossBoons)
+        List<Trinket> trinkets = Controller.Instance.HumanPlayerDetails.Trinkets[0].FindAll(BossBoons.CrossesStyx);
+        trinkets.AddRange(styx.RemovedTrinkets);
+        ShowContent(styx.GetStyxDeck(), styx.RemovedRituals, true, trinkets);
 
         chosenRituals.Clear();
         for (int i = 0; i < ritualViews.Count && chosenRituals.Count < MaxChosenRituals; i++)

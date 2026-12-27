@@ -101,11 +101,14 @@ public class OverworldHexGrid : MonoBehaviour
     /// Adjacent hex that lies "ahead" along map progression: +R in axial space (matches local +Z from <see cref="AxialToLocal"/>).
     /// From (q,r) these are exactly (q-1,r+1) and (q,r+1).
     /// </summary>
-    public static bool IsAheadAdjacent(int qCurrent, int rCurrent, int qTarget, int rTarget)
-    {
-        if (!AreAdjacent(qCurrent, rCurrent, qTarget, rTarget)) return false;
-        return rTarget == rCurrent + 1 && (qTarget == qCurrent || qTarget == qCurrent - 1);
-    }
+    public static bool IsAheadAdjacent(int qCurrent, int rCurrent, int qTarget, int rTarget) =>
+        IsAhead(qCurrent, rCurrent, qTarget, rTarget, 0);
+
+    /// <summary>The same, reaching <paramref name="furtherToEachSide"/> hexes past those two along the next row.</summary>
+    public static bool IsAhead(int qCurrent, int rCurrent, int qTarget, int rTarget, int furtherToEachSide) =>
+        rTarget == rCurrent + 1
+        && qTarget >= qCurrent - 1 - furtherToEachSide
+        && qTarget <= qCurrent + furtherToEachSide;
 
     public OverworldMapNode[] GetAllNodes()
     {

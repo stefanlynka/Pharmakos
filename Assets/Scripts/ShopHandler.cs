@@ -155,6 +155,7 @@ public class ShopHandler : MonoBehaviour
 
     public void EndShop()
     {
+        BossBoons.LeaveBehind(UnsoldTrinkets());
         ClearDisplayedStock();
         _shopCards.Clear();
         _shopTrinkets.Clear();
@@ -167,6 +168,14 @@ public class ShopHandler : MonoBehaviour
 
         if (View.Instance != null && View.Instance.MenuSelectionHandler != null)
             View.Instance.MenuSelectionHandler.Deactivate();
+    }
+
+    List<Trinket> UnsoldTrinkets()
+    {
+        var unsold = new List<Trinket>();
+        for (int i = 0; i < _shopTrinkets.Count; i++)
+            if (!_soldTrinketSlots.Contains(i)) unsold.Add(_shopTrinkets[i]);
+        return unsold;
     }
 
     void BuildShopStock()

@@ -15627,6 +15627,7 @@ MonoBehaviour:
   AreaCamera: {fileID: 8834966103264408275}
   Shears: {fileID: 5593737550224626197}
   Hammer: {fileID: 6047435675846141313}
+  BoonPuck: {fileID: 0}
 --- !u!1 &4826500653963525309
 GameObject:
   m_ObjectHideFlags: 0

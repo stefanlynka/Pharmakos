@@ -1,16 +1,22 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Shown the first time the player defeats the Fates or Gate boss. The unlocked
-/// trinket is the shears or hammer in StyxTrinketUnlockArea; hovering it shows the effect.
+/// Shown the first time the player defeats each boss that unlocks something (BossBoons). The unlocked
+/// boon stands on StyxTrinketUnlockArea; hovering it shows the effect.
 /// </summary>
 public class TrinketUnlockHandler : MonoBehaviour
 {
     [Header("Scene References")]
     public Button ContinueButton;
     public StyxTrinketUnlockArea Area;
+
+    [Header("Boss boons")]
+    [Tooltip("The screen's title. What's written on it in the scene shows when boss boons are off (ActSettings.Boons).")]
+    public TMP_Text TitleLabel;
+    public string BoonTitle = "A Boss Boon Has Been Unlocked";
 
     Action onContinue;
 
@@ -33,6 +39,8 @@ public class TrinketUnlockHandler : MonoBehaviour
             return;
         }
 
+        if (BossBoons.On && TitleLabel != null)
+            TitleLabel.text = BoonTitle;
         Area.Show(trinket);
 
         Camera selectionCamera = Area.AreaCamera;

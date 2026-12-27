@@ -37,3 +37,4 @@ a run starts or continues, main thread only.
 - **Testing:** the test chamber's **Enemy** row loads any enemy or boss. Rule tests:
   `Editor/HubrisContentTests.Acts.cs` (`HubrisContentTests.Run()` in play mode, after starting the test chamber).
 - **Art:** specs in `Tools/Art/specs/acts/` (`cards`, `portraits`, `icons`), drafts and picks in `Claude/Art/acts`.
+- **Boss boons** (`ActSettings.Boons`; needs the bosses on) are in `Assets/Scripts/Boons`, with their own notes.

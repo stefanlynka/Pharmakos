@@ -2217,14 +2217,16 @@ public partial class ProgressionHandler
         return formatted.ToString();
     }
 
-    public string GetCurrentFightDisplayName()
+    public string GetCurrentFightDisplayName() => GetFightDisplayName(CurrentEnemy);
+
+    public string GetFightDisplayName(DeckName enemy)
     {
-        if (CurrentEnemy != DeckName.None
-            && DetailsByDeckName.TryGetValue(CurrentEnemy, out PlayerDetails details)
+        if (enemy != DeckName.None
+            && DetailsByDeckName.TryGetValue(enemy, out PlayerDetails details)
             && !string.IsNullOrEmpty(details.FightDisplayName))
             return details.FightDisplayName;
 
-        return FormatDeckNameAsFightName(GetPresentedDeck(CurrentEnemy));
+        return FormatDeckNameAsFightName(GetPresentedDeck(enemy));
     }
 
     public DeckName GetPresentedDeck(DeckName deckName)
@@ -2376,10 +2378,17 @@ public partial class ProgressionHandler
     /// </summary>
     public bool TryTakeForcedFirstEvent(out string eventName)
     {
+        bool forced = IsFirstEventForced(out eventName);
+        hasTakenForcedFirstEvent |= forced;
+        return forced;
+    }
+
+    /// <summary>The forced first event, if it's still to come. Doesn't use it up.</summary>
+    public bool IsFirstEventForced(out string eventName)
+    {
         eventName = FORCED_FIRST_EVENT;
         if (string.IsNullOrEmpty(eventName) || hasTakenForcedFirstEvent)
             return false;
-        hasTakenForcedFirstEvent = true;
         return true;
     }
 
@@ -2441,13 +2450,48 @@ public partial class ProgressionHandler
 
     private bool hasSetupFirstCombat = false;
 
-    public void SetupNextCombatEnemy(int floorFightNumber = -1)
+    /// <summary>
+    /// The Watchman (Boons/Watchman.cs): the enemy a fight on this floor would be, decided before the player goes there. It
+    /// stays in the pool until it's fought. <paramref name="alreadySeen"/>: enemies waiting on the hexes beside it.
+    /// </summary>
+    public string ForeseeEnemy(int floor, CustomRandom rng, HashSet<string> alreadySeen)
+    {
+        if (!hasSetupFirstCombat && FORCED_FIRST_ENEMY != DeckName.None)
+            return FORCED_FIRST_ENEMY.ToString();
+
+        RefillEnemyPoolIfDepleted();
+        List<DeckName> candidates = EnemiesForFloor(Mathf.Max(1, floor));
+        List<DeckName> unseen = candidates.FindAll(name => !alreadySeen.Contains(name.ToString()));
+        if (unseen.Count > 0) candidates = unseen;
+        return candidates.Count > 0 ? candidates[rng.Next(0, candidates.Count)].ToString() : null;
+    }
+
+    /// <summary>Whether a foreseen enemy is still there to be fought.</summary>
+    public bool IsStillWaiting(string enemy) => TryGetWaitingEnemy(enemy, out _);
+
+    bool TryGetWaitingEnemy(string enemy, out DeckName deck)
+    {
+        deck = DeckName.None;
+        return !string.IsNullOrEmpty(enemy) && Enum.TryParse(enemy, out deck) && EnemyPool.Contains(deck);
+    }
+
+    /// <summary><paramref name="waiting"/>: the enemy The Watchman already showed on this hex, if any.</summary>
+    public void SetupNextCombatEnemy(int floorFightNumber = -1, string waiting = null)
     {
         CurrentLevel++;
         CurrentFightNumber = floorFightNumber >= 0 ? floorFightNumber : CurrentLevel;
 
         bool isFirstCombat = !hasSetupFirstCombat;
         hasSetupFirstCombat = true;
+
+        // What the map named is what's here, whatever else would be picked now
+        if (TryGetWaitingEnemy(waiting, out DeckName foreseen))
+        {
+            CurrentEnemy = foreseen;
+            EnemyPool.Remove(foreseen);
+            return;
+        }
+
         if (isFirstCombat && FORCED_FIRST_ENEMY != DeckName.None)
         {
             if (DetailsByDeckName.ContainsKey(FORCED_FIRST_ENEMY))

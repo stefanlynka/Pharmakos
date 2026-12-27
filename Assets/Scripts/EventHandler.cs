@@ -47,7 +47,8 @@ public class EventHandler : MonoBehaviour
         ? KraterStage.StageCamera
         : EventCamera;
 
-    public void BeginRandomEvent(System.Action onEventComplete)
+    /// <summary><paramref name="waiting"/>: the event The Watchman already showed on this hex, if any (an asset name).</summary>
+    public void BeginRandomEvent(System.Action onEventComplete, string waiting = null)
     {
         if (Events == null || Events.Count == 0)
         {
@@ -58,8 +59,20 @@ public class EventHandler : MonoBehaviour
 
         var encountered = Controller.Instance.EncounteredEventsThisRun;
 
-        // Testing: ProgressionHandler.FORCED_FIRST_EVENT picks the run's first event.
         ProgressionHandler progression = Controller.Instance.ProgressionHandler;
+
+        // What the map named is what's here, whatever else would be picked now.
+        EventDefinition foreseen = FindWaiting(waiting);
+        if (foreseen != null)
+        {
+            if (progression != null && progression.IsFirstEventForced(out string next) && next == foreseen.name)
+                progression.TryTakeForcedFirstEvent(out _);
+            encountered.Add(foreseen);
+            BeginEvent(foreseen, onEventComplete);
+            return;
+        }
+
+        // Testing: ProgressionHandler.FORCED_FIRST_EVENT picks the run's first event.
         if (progression != null && progression.TryTakeForcedFirstEvent(out string forcedName))
         {
             EventDefinition forced = Events.Find(e => e != null && e.name == forcedName);
@@ -75,13 +88,7 @@ public class EventHandler : MonoBehaviour
             }
         }
 
-        var pool = new List<EventDefinition>();
-        foreach (var e in Events)
-        {
-            if (e != null && !encountered.Contains(e) && IsEventAvailable(e))
-                pool.Add(e);
-        }
-
+        List<EventDefinition> pool = AvailableEvents();
         if (pool.Count == 0)
         {
             Debug.LogWarning("EventHandler: all events have already been encountered this run.");
@@ -94,6 +101,29 @@ public class EventHandler : MonoBehaviour
         encountered.Add(def);
         BeginEvent(def, onEventComplete);
     }
+
+    List<EventDefinition> AvailableEvents() =>
+        Events.FindAll(e => e != null && !Controller.Instance.EncounteredEventsThisRun.Contains(e) && IsEventAvailable(e));
+
+    /// <summary>
+    /// The Watchman (Boons/Watchman.cs): the event a hex will hold, decided before the player goes there. It isn't used up
+    /// until it's met. <paramref name="alreadySeen"/>: events waiting on the hexes beside it.
+    /// </summary>
+    public string ForeseeEvent(CustomRandom rng, HashSet<string> alreadySeen)
+    {
+        ProgressionHandler progression = Controller.Instance.ProgressionHandler;
+        if (progression != null && progression.IsFirstEventForced(out string forced) && FindWaiting(forced) != null)
+            return forced;
+
+        List<EventDefinition> pool = AvailableEvents();
+        List<EventDefinition> unseen = pool.FindAll(e => !alreadySeen.Contains(e.name));
+        if (unseen.Count > 0) pool = unseen;
+        return pool.Count > 0 ? pool[rng.Next(0, pool.Count)].name : null;
+    }
+
+    /// <summary>A foreseen event, if it can still be met; null otherwise.</summary>
+    public EventDefinition FindWaiting(string eventName) =>
+        string.IsNullOrEmpty(eventName) ? null : AvailableEvents().Find(e => e.name == eventName);
 
     /// <summary>
     /// Events offering "become enemy from previous combat" (Pygmalion) need a recorded
@@ -313,7 +343,25 @@ public class EventHandler : MonoBehaviour
         }
 
         ApplyOutcome(option.Outcome);
-        if (string.IsNullOrEmpty(option.ResultText) || EventScreenHandler == null)
+        CloseKraterEvent(option.ResultText);
+    }
+
+    /// <summary>
+    /// Ends a krater event on its closing text and, with What the Serpent Saw, the next memory. With neither, it ends at once.
+    /// </summary>
+    void CloseKraterEvent(string resultText)
+    {
+        if (EventScreenHandler == null)
+        {
+            CompleteAndReturn();
+            return;
+        }
+
+        string memory = SerpentMemories.TellNext();
+        string closing = string.IsNullOrEmpty(memory) ? resultText
+            : string.IsNullOrEmpty(resultText) ? "<i>" + memory + "</i>"
+            : resultText + "\n\n<i>" + memory + "</i>";
+        if (string.IsNullOrEmpty(closing))
         {
             CompleteAndReturn();
             return;
@@ -321,7 +369,7 @@ public class EventHandler : MonoBehaviour
 
         if (_sequenceRoutine != null)
             StopCoroutine(_sequenceRoutine);
-        _sequenceRoutine = StartCoroutine(ShowResult(option.ResultText));
+        _sequenceRoutine = StartCoroutine(ShowResult(closing));
     }
 
     IEnumerator ShowResult(string resultText)
@@ -403,7 +451,10 @@ public class EventHandler : MonoBehaviour
         if (selected != null)
             Controller.Instance.AddCardsToPlayerDeck(new List<Card> { selected.MakeBaseCopy() });
 
-        CompleteAndReturn();
+        if (_usingKrater)
+            CloseKraterEvent(null);
+        else
+            CompleteAndReturn();
     }
 
     void ApplyOutcome(EventOutcomeData outcome)

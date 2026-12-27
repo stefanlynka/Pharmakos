@@ -16,6 +16,9 @@ MonoBehaviour:
   Bosses: 1
   ActTwo: 1
   Events: 1
+  Boons: 1
+  AllBoonsInEditor: 1
+  BoonBossStaysAway: 1
   UnderworldFromFloor: 7
   ActOneBossHealth: 40
   ActTwoBossHealth: 55

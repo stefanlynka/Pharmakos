@@ -20285,6 +20285,9 @@ MonoBehaviour:
   AreaCamera: {fileID: 283106733631793643}
   Shears: {fileID: 8811000000000000004}
   Hammer: {fileID: 8812000000000000004}
+  BoonSlots: []
+  BoonsInOneRow: 4
+  BoonSpacing: {x: 0.4, y: 0.4}
 --- !u!1 &5091263909017600593
 GameObject:
   m_ObjectHideFlags: 0

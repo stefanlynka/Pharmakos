@@ -1,0 +1,76 @@
+{
+ "group": "Boss boon icons",
+ "about": "Icons for the boss boons (Boons/BossBoons.cs). Board: --root Claude/Art/boons.",
+ "defaults": {
+  "kind": "icon",
+  "install": "Icons/Trinkets",
+  "aspect": "1/1",
+  "impasto": 0.5,
+  "guidance": 2.5
+ },
+ "items": [
+  {
+   "name": "WhatTheSerpentSaw",
+   "title": "What the Serpent Saw",
+   "text": "After an event, your next move can reach one hex further to either side",
+   "subject": "one large open golden serpent eye with a thin black vertical pupil, set in a ring of thick dark green snake scales",
+   "tags": "serpent eye, green scales",
+   "current": "Assets/Resources/Images/Icons/Trinkets/TheBite.png"
+  },
+  {
+   "name": "TheWatchman",
+   "title": "The Watchman",
+   "text": "On the map, you can see which fight or event waits on the hexes ahead",
+   "subject": "a burning bronze brazier with one large open golden eye in the middle of its bold orange flames",
+   "tags": "bronze brazier, eye in flames",
+   "current": "Assets/Resources/Images/Icons/Trinkets/HundredEyes.png"
+  },
+  {
+   "name": "ThreeJudgments",
+   "title": "Three Judgments",
+   "text": "After a fight, take three cards instead of two",
+   "subject": "a wide dark bronze bowl holding three large round pebbles, one black, one deep red, one golden",
+   "tags": "bronze bowl, three pebbles",
+   "current": "Assets/Resources/Images/Icons/Trinkets/TheScales.png"
+  },
+  {
+   "name": "TwoFaces",
+   "title": "Two Faces",
+   "text": "When you beat a god, take two blessings instead of one, and both anathemas",
+   "subject": "two ancient greek theatre masks joined side by side, the left one golden and smiling, the right one dark blue and weeping",
+   "tags": "two theatre masks, gold and blue",
+   "current": "Assets/Resources/Images/Icons/Trinkets/WhatYouLove.png"
+  },
+  {
+   "name": "WhatYouLeaveBehind",
+   "title": "What You Leave Behind",
+   "text": "Trinkets you're offered but don't take wait at the Styx",
+   "subject": "a small dark wooden rowing boat heaped high with golden cups and golden jewellery",
+   "tags": "wooden boat, golden treasure",
+   "current": "Assets/Resources/Images/Icons/Trinkets/NoSway.png"
+  },
+  {
+   "name": "TheRoadNotTaken",
+   "title": "The Road Not Taken",
+   "text": "Start with two random boss boons, even ones you haven't unlocked. Their bosses don't appear on the map",
+   "subject": "a thick forked tree branch shaped like the letter Y, its left arm covered in bright green leaves, its right arm bare, black and burnt",
+   "tags": "forked branch, green leaves, burnt wood",
+   "current": "Assets/Resources/Images/Icons/Trinkets/EyesOnlyForHer.png",
+   "rounds": [
+    {
+     "note": "The branch reads as a tree: two ways on, one of them lit",
+     "variants": [
+      {
+       "subject": "two tall dark stone doorways standing side by side, the left doorway filled with bright golden light, the right doorway filled with deep black shadow",
+       "tags": "two stone doorways, golden light"
+      },
+      {
+       "subject": "a dark stone road that splits into two roads, the left road glowing bright gold, the right road black and cracked, seen from above",
+       "tags": "forked road, gold and black"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
