@@ -45,7 +45,7 @@ public class HubrisMoment : MonoBehaviour
     [SerializeField] TMP_Text title;
     [SerializeField] TMP_Text subtitle;
     [SerializeField] string arrivalTitle = "{0}";
-    [SerializeField] string arrivalSubtitle = "You have angered the gods";
+    [SerializeField] string arrivalSubtitle = "You have angered the Gods";
     [SerializeField, Range(0f, 1f)] float arrivalDarkness = 0.45f;
     [SerializeField] float arrivalSeconds = 1.3f;
 

@@ -79,7 +79,7 @@ public class ThreeJudgmentsTrinketEffectDef : BoonTrinketEffect
 /// <summary>The Eidolon's. Controller.GoToGodReward. Offered only where Hubris is on.</summary>
 public class TwoFacesTrinket : BoonTrinket<TwoFacesTrinketEffectDef>
 {
-    public const string Text = "When you beat a god, take two blessings instead of one, and both anathemas";
+    public const string Text = "When you beat a God, take two blessings instead of one, and both anathemas";
     public TwoFacesTrinket() : base("Two Faces", Text) { }
 }
 public class TwoFacesTrinketEffectDef : BoonTrinketEffect

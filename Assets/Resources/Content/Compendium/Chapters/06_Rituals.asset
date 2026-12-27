@@ -44,7 +44,7 @@ MonoBehaviour:
     - Type: 0
       When: 0
       Text: Click a burning altar, then click its target (or drag from one to the
-        other). The offerings are spent and the god answers. Many rituals target
+        other). The offerings are spent and the God answers. Many rituals target
         your own portrait.
       Image: {fileID: 0}
       Caption: 
@@ -124,7 +124,7 @@ MonoBehaviour:
       ImageHeight: 330
     - Type: 0
       When: 0
-      Text: 'Every ritual belongs to a god, and each god''s altar is dressed in its
+      Text: 'Every ritual belongs to a God, and each God''s altar is dressed in its
         own stone so you can tell them apart at a glance: Zeus in storm slate and
         gold, Poseidon in sea-green marble, Hades in bone, Aphrodite in rose.'
       Image: {fileID: 0}
@@ -132,7 +132,7 @@ MonoBehaviour:
       ImageHeight: 0
     - Type: 0
       When: 0
-      Text: Each god has its own way of winning. Zeus strikes, Hades raises the dead,
+      Text: Each God has its own way of winning. Zeus strikes, Hades raises the dead,
         Ares rewards killing, Hermes steals and deals in spells, Demeter thrives
         on the cycle of life and death. Pair a ritual with cards that make its offerings,
         and your deck will begin to fit together.
@@ -141,7 +141,7 @@ MonoBehaviour:
       ImageHeight: 0
     - Type: 0
       When: 0
-      Text: The gods you can call on include Aphrodite, Apollo, Ares, Athena, Demeter,
+      Text: The Gods you can call on include Aphrodite, Apollo, Ares, Athena, Demeter,
         Dionysus, Hades, Hephaestus, Hera, Hermes, Hestia, Poseidon and Zeus.
       Image: {fileID: 0}
       Caption: 
@@ -159,7 +159,7 @@ MonoBehaviour:
       ImageHeight: 0
     - Type: 0
       When: 0
-      Text: The gods don't mind being asked for help. They do mind being outshone.
+      Text: The Gods don't mind being asked for help. They do mind being outshone.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
@@ -169,7 +169,7 @@ MonoBehaviour:
         your rituals spend <b>this turn</b>. Each one lights a mark in its colour,
         and the count starts again when your turn ends. Fill the whole ring in a
         single turn and you''ve made a <b>Hecatomb</b>: a sacrifice so great that
-        a god comes down to stop you.'
+        a God comes down to stop you.'
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
@@ -186,36 +186,36 @@ MonoBehaviour:
         accident.
 
         Your turn carries on afterwards: use what''s left of it
-        to get ready. When it ends, or as soon as your enemy falls, the god strikes
+        to get ready. When it ends, or as soon as your enemy falls, the God strikes
         them down and takes their place.'
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 1
       When: 0
-      Text: Which god comes
+      Text: Which God comes
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
       When: 0
       Text: The one you neglected. It depends on the offerings that ritual was paid
-        with, and each god brings followers and a rule of their own. Your board,
+        with, and each God brings followers and a rule of their own. Your board,
         your hand and your health stay as they were.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 1
       When: 0
-      Text: Fed gods
+      Text: Fed Gods
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
     - Type: 0
       When: 0
-      Text: The god whose ritual made the Hecatomb has had their fill. Their rituals
+      Text: The God whose ritual made the Hecatomb has had their fill. Their rituals
         still work, but they don't count toward another Hecatomb for the rest of
-        the run, and the ring grows longer each time. To anger the gods again, change
+        the run, and the ring grows longer each time. To anger the Gods again, change
         your <link=rituals>rituals</link>.
       Image: {fileID: 0}
       Caption: 
@@ -237,10 +237,10 @@ MonoBehaviour:
       Text: '<b>A favour:</b> more of one of the offerings your ritual was paid with.
 
         <b>A
-        blessing:</b> one you choose, from the god you fed.
+        blessing:</b> one you choose, from the God you fed.
 
         <b>An anathema:</b>
-        a punishment from the god you beat. They name two, and you choose which one
+        a punishment from the God you beat. They name two, and you choose which one
         to live with.'
       Image: {fileID: 0}
       Caption: 
@@ -248,7 +248,7 @@ MonoBehaviour:
     - Type: 0
       When: 0
       Text: All three stay with you for the rest of the run, like <link=trinkets>trinkets</link>.
-        The god you beat also adds their own cards to the <link=node-market>market</link>.
+        The God you beat also adds their own cards to the <link=node-market>market</link>.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0

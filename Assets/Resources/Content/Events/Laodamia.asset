@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Laodamia
   m_EditorClassIdentifier: 
   EventText: "Her husband was the first Greek ashore at Troy, and the first to die.
-    The gods were sorry for her, and sent him back for three hours. They stand in
+    The Gods were sorry for her, and sent him back for three hours. They stand in
     the doorway, holding hands. The lamp beside them is nearly out.\n\u201COnly three
     hours,\u201D you say.\nShe doesn\u2019t look away from him. \u201CWould you have
     told them no?\u201D"
@@ -33,7 +33,7 @@ MonoBehaviour:
       HeartstringCost: 0
     ResultText: "\u201CThen you know,\u201D she says. You leave them the rest of
       the lamp."
-  - OptionText: 'Follow the god who comes to take him back
+  - OptionText: 'Follow the God who comes to take him back
 
       (Gain Rituals)'
     Outcome:

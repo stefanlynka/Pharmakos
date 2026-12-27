@@ -191,7 +191,7 @@ MonoBehaviour:
     Blocks:
     - Type: 4
       When: 1
-      Text: At a temple the gods demand <b>Tribute</b>. Three times, you're shown
+      Text: At a temple the Gods demand <b>Tribute</b>. Three times, you're shown
         three cards from your deck and must give one up. The card is <b>removed from
         your deck</b> and drifts down the <link=styx>River Styx</link>.
       Image: {fileID: 21300000, guid: 89a6720518aa3444bb7d4bbbafb61ec5, type: 3}
@@ -199,7 +199,7 @@ MonoBehaviour:
       ImageHeight: 150
     - Type: 4
       When: 2
-      Text: At a temple the gods demand <b>Tribute</b>. Three times, you're shown
+      Text: At a temple the Gods demand <b>Tribute</b>. Three times, you're shown
         three cards from your deck and must give one up. The card is <b>removed from
         your deck</b> for the rest of the run.
       Image: {fileID: 21300000, guid: 89a6720518aa3444bb7d4bbbafb61ec5, type: 3}
@@ -207,7 +207,7 @@ MonoBehaviour:
       ImageHeight: 150
     - Type: 0
       When: 0
-      Text: Once you've paid all three Tributes, the gods answer with <link=rituals-gaining>new
+      Text: Once you've paid all three Tributes, the Gods answer with <link=rituals-gaining>new
         rituals</link> to choose from.
       Image: {fileID: 0}
       Caption: 
@@ -216,11 +216,11 @@ MonoBehaviour:
       When: 0
       Text: 
       Image: {fileID: 21300000, guid: bc40e4d6d4f309f49820537181954607, type: 3}
-      Caption: The gods demand Tribute.
+      Caption: The Gods demand Tribute.
       ImageHeight: 0
     - Type: 1
       When: 0
-      Text: Refusing the gods
+      Text: Refusing the Gods
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
@@ -435,7 +435,7 @@ MonoBehaviour:
       When: 4
       Text: At the river you <b>leave behind</b> your deck, your rituals and the
         trinkets you found or bought, and take up what you gave away during the run
-        instead. What bosses and gods gave you, their boons, blessings and anathemas,
+        instead. What bosses and Gods gave you, their boons, blessings and anathemas,
         crosses with you.
       Image: {fileID: 0}
       Caption: 

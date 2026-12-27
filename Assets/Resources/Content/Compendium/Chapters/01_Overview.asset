@@ -28,7 +28,7 @@ MonoBehaviour:
     - Type: 0
       When: 0
       Text: 'A <b>hecatomb</b> was the greatest sacrifice the Greeks could make:
-        a hundred offerings burned for the gods. Here, you make it one turn at a
+        a hundred offerings burned for the Gods. Here, you make it one turn at a
         time.'
       Image: {fileID: 0}
       Caption: 
@@ -37,7 +37,7 @@ MonoBehaviour:
       When: 1
       Text: Each run is a descent toward the <b>Throne</b> of the underworld. You
         cross a map of encounters, fight with a deck of <b>Followers</b> and <b>Spells</b>,
-        call on the gods through <b>Rituals</b>, and gather <b>Trinkets</b> that
+        call on the Gods through <b>Rituals</b>, and gather <b>Trinkets</b> that
         bend the rules in your favour. Beat the Throne to win the run.
       Image: {fileID: 0}
       Caption: 
@@ -47,7 +47,7 @@ MonoBehaviour:
       Text: 'The dead have stopped staying dead, and Orpheus is going down to find
         out why. Each run is a <link=descents>Descent</link>: you cross a map of
         encounters, fight with a deck of <b>Followers</b> and <b>Spells</b>, call
-        on the gods through <b>Rituals</b>, and gather <b>Trinkets</b> that bend
+        on the Gods through <b>Rituals</b>, and gather <b>Trinkets</b> that bend
         the rules in your favour. Beat the boss at the end of the road to win the
         run.'
       Image: {fileID: 0}
@@ -65,7 +65,7 @@ MonoBehaviour:
       When: 3
       Text: You won't get there unchanged. Temples demand Tribute, and what you give
         up is gone for the rest of the run. And if a single turn grows too powerful,
-        a <link=hecatombs>god</link> will come down to stop you.
+        a <link=hecatombs>God</link> will come down to stop you.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
@@ -74,7 +74,7 @@ MonoBehaviour:
       Text: You won't get there unchanged. Temples demand Tribute, and in the Third
         Descent everything you give up drifts down the <link=styx>River Styx</link>,
         where it waits for you before the final fight. And if a single turn grows
-        too powerful, a <link=hecatombs>god</link> will come down to stop you.
+        too powerful, a <link=hecatombs>God</link> will come down to stop you.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
@@ -266,7 +266,7 @@ MonoBehaviour:
     - Type: 0
       When: 0
       Text: 'Every run starts with the same fifteen-card deck. Before you set out,
-        you choose one of three <b>starting devotions</b> to add to it: a god''s
+        you choose one of three <b>starting devotions</b> to add to it: a God''s
         <link=rituals>ritual</link>, three cards that suit it, and a <link=trinkets>trinket</link>.'
       Image: {fileID: 0}
       Caption: 
@@ -451,7 +451,7 @@ MonoBehaviour:
       When: 0
       Text: 'Browse <b>Cards</b>, <b>Rituals</b> and <b>Trinkets</b> with the tabs,
         and narrow the list with the filters above it: a card''s type, cost or <link=keywords>keyword</link>,
-        a ritual''s god, and whether something is yours to find or only used by your
+        a ritual''s God, and whether something is yours to find or only used by your
         enemies.
 
         Hover over a follower to see its keyword reminders.'

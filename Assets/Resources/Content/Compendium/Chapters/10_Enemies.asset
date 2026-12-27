@@ -35,7 +35,7 @@ MonoBehaviour:
     - Type: 0
       When: 0
       Text: <b>Starts With</b> lists the trinkets the enemy has from the first turn. <link=enemy-twist>Twist of Fate</link>
-        is the free spell the gods hand them as the fight goes on, and what it grants.
+        is the free spell the Gods hand them as the fight goes on, and what it grants.
         The <b>Deck</b> shows each card they can draw, once.
       Image: {fileID: 0}
       Caption: 
@@ -55,7 +55,7 @@ MonoBehaviour:
     Blocks:
     - Type: 3
       When: 0
-      Text: 'Your foes are favoured by the gods. As a fight wears on, they are handed
+      Text: 'Your foes are favoured by the Gods. As a fight wears on, they are handed
         a <b>Twist of Fate</b>: a free spell that grants them a new trinket, which
         they keep for the rest of the fight. It is the only way they grow: enemies
         have no altars and collect no offerings.
@@ -75,7 +75,7 @@ MonoBehaviour:
     - Type: 0
       When: 0
       Text: 'Every Twist of Fate makes the enemy stronger, and its gifts pile up.
-        The longer a fight drags on, the further the gods tip it their way: take
+        The longer a fight drags on, the further the Gods tip it their way: take
         too many turns and you''ll find yourself overwhelmed. Strike while you still
         have the advantage.'
       Image: {fileID: 0}
@@ -89,7 +89,7 @@ MonoBehaviour:
       ImageHeight: 0
     - Type: 0
       When: 0
-      Text: 'Early in the descent the gods are slow to act, and a Twist of Fate comes
+      Text: 'Early in the descent the Gods are slow to act, and a Twist of Fate comes
         only every third turn. The deeper you descend, the faster the tides of each
         battle turn: near the end a foe is favoured every single turn. Deeper foes
         also bring more Gold, stronger cards and a fuller Battle Row.'
@@ -238,7 +238,7 @@ MonoBehaviour:
       When: 0
       Text: Calydon
       Image: {fileID: 0}
-      Caption: A king forgot one goddess in his harvest offerings, and she sent a
+      Caption: A king forgot one Goddess in his harvest offerings, and she sent a
         boar the size of an ox to remind him. It tears through three followers at
         a time, so a wide row is exactly what it wants. Meleager hunts beside it,
         burning down like the log his life was tied to.
@@ -428,7 +428,7 @@ MonoBehaviour:
       When: 0
       Text: Archiereus:portrait
       Image: {fileID: 0}
-      Caption: The high priest of the temples. Refuse the gods their Tribute and
+      Caption: The high priest of the temples. Refuse the Gods their Tribute and
         he comes to collect it himself, armed with the faith of the devout.
       ImageHeight: 0
     - Type: 1
@@ -441,7 +441,7 @@ MonoBehaviour:
       When: 0
       Text: 'You meet Archiereus only by refusing a temple''s Tribute. He has 5 Gold
         each turn, and every third turn a <b>Twist of Fate</b> hands him Pandora''s
-        Box. Beat him and the gods relent: you win a heartstring, a choice of
+        Box. Beat him and the Gods relent: you win a heartstring, a choice of
         one of three trinkets, and the temple''s rituals all the same.'
       Image: {fileID: 0}
       Caption: 

@@ -527,7 +527,7 @@ MonoBehaviour:
   title: {fileID: 926601651634395566}
   subtitle: {fileID: 5508301068976692542}
   arrivalTitle: '{0}'
-  arrivalSubtitle: You have angered the gods
+  arrivalSubtitle: You have angered the Gods
   arrivalDarkness: 0.45
   arrivalSeconds: 1.3
 --- !u!1 &2269875331026692080

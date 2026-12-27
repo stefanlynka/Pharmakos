@@ -87,7 +87,7 @@ MonoBehaviour:
 
         <b>Gifts
         cross with you:</b> boss boons, and the favours, blessings and anathemas
-        the gods gave you.'
+        the Gods gave you.'
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
@@ -104,7 +104,7 @@ MonoBehaviour:
     Blocks:
     - Type: 0
       When: 0
-      Text: In Hecatomb, <b>Tribute</b> is anything you give up to the gods for the
+      Text: In Hecatomb, <b>Tribute</b> is anything you give up to the Gods for the
         rest of the run. Each Tribute leaves your deck, your altars or your trinkets
         and drifts down the <link=styx>River Styx</link>, where it waits for the
         crossing.
