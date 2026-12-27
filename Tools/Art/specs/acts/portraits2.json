@@ -1,0 +1,52 @@
+{
+ "group": "Act 2 portraits, second set",
+ "about": "Fight portraits for act 2's second five fights. Board: --root Claude/Art/acts2.",
+ "defaults": {
+  "kind": "god",
+  "install": "Portraits",
+  "aspect": "1/1",
+  "impasto": 0.3,
+  "guidance": 2.5
+ },
+ "items": [
+  {
+   "name": "Lethe",
+   "title": "The River Lethe",
+   "subject": "a still black river at night seen from its bank, pale hands and faces just under the surface looking up, white poppies floating on the water, mist",
+   "tags": "black river, faces under water, white poppies",
+   "eyes": false,
+   "guard": false
+  },
+  {
+   "name": "Phlegethon",
+   "title": "The River of Fire",
+   "subject": "a river of fire pouring over a black cliff toward the viewer, burning human figures wading in it with their arms raised, red smoke",
+   "tags": "river of fire, burning figures",
+   "eyes": false,
+   "guard": false
+  },
+  {
+   "name": "Crossroads",
+   "title": "The Crossroads",
+   "subject": "three hooded women in long black robes standing back to back where three roads meet at night, each holding a burning torch, black dogs sitting around them, a crescent moon",
+   "tags": "three hooded women, torches, black dogs",
+   "eyes": false
+  },
+  {
+   "name": "Garden",
+   "title": "The Garden of Persephone",
+   "subject": "an empty stone throne wrapped in dead flowers in the middle of a dark garden, black trees heavy with red pomegranates all around it, one split fruit lying on the seat",
+   "tags": "empty throne, dead flowers, pomegranates",
+   "eyes": false,
+   "guard": false
+  },
+  {
+   "name": "HundredHanders",
+   "title": "The Hundred-Handers",
+   "subject": "three giants with dozens of arms each standing shoulder to shoulder in front of a colossal bronze gate, holding boulders over their heads, red light from the crack in the gate",
+   "tags": "many-armed giants, bronze gate, boulders",
+   "eyes": false,
+   "guard": false
+  }
+ ]
+}

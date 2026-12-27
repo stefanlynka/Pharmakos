@@ -408,6 +408,158 @@ public class Phobetor : ActFollower
     }
 }
 
+// =================================================================================================== Lethe ===
+
+// One mouthful, and you forget why you came down.
+public class NaiadOfLethe : ActFollower
+{
+    public NaiadOfLethe() : base("Naiad of Lethe", 2, FollowerType.Divine, 2, 4, "On Enter: Your opponent discards a random card", "Nereid", IconType.Horn, 1) { }
+
+    public override void SetupInnateEffects()
+    {
+        base.SetupInnateEffects();
+        On(EffectTrigger.OnEnter, (self, _) =>
+        {
+            Player opponent = self.Owner.GetOtherPlayer();
+            if (opponent.Hand.Count == 0) return;
+            Card card = opponent.Hand[self.Owner.GameState.RNG.Next(0, opponent.Hand.Count)];
+            Queue(self, new DiscardCardAction(self, opponent, card));
+        });
+    }
+}
+
+// They drank too deep. Touch them and you start to forget as well.
+public class TheForgetful : ActFollower
+{
+    public TheForgetful() : base("The Forgetful", 2, FollowerType.Mortal, 2, 5, "On Damage: Reduce target's Attack by 2", "Shade", IconType.Fangs, 3) { }
+
+    public override void SetupInnateEffects()
+    {
+        base.SetupInnateEffects();
+        On(EffectTrigger.OnDamage, (self, touched) =>
+        {
+            if (touched is Follower follower && follower.Alive) Queue(self, new ChangeStatsAction(follower, -2, 0));
+        });
+    }
+}
+
+// ============================================================================================== Phlegethon ===
+
+public class RiverOfFire : ActFollower
+{
+    public RiverOfFire() : base("River of Fire", 3, FollowerType.Object, 0, 5, "Immobile\nEnd of your turn: Deal 1 damage to all enemies", "WallOfTroy", IconType.Sundial, 5,
+        new[] { StaticEffect.Immobile }) { }
+
+    public override void DoEndOfMyTurnEffects()
+    {
+        base.DoEndOfMyTurnEffects();
+        if (Alive) BurnEnemies(this);
+    }
+
+    /// <summary>1 damage to each enemy Follower, then to the enemy.</summary>
+    public static void BurnEnemies(Follower from)
+    {
+        Player enemy = from.Owner.GetOtherPlayer();
+        foreach (Follower follower in new List<Follower>(enemy.BattleRow.Followers))
+            Queue(from, new DealDamageAction(from.Owner, follower, 1));
+        Queue(from, new DealDamageAction(from.Owner, enemy, 1));
+    }
+}
+
+// Burnt all the way through, and still walking.
+public class CinderShade : ActFollower
+{
+    public CinderShade() : base("Cinder Shade", 1, FollowerType.Monster, 1, 1, "On Death: Deal 1 damage to all enemies", "Ataphoi", IconType.Skull, 1) { }
+
+    public override void SetupInnateEffects()
+    {
+        base.SetupInnateEffects();
+        On(EffectTrigger.OnDeath, (self, _) => RiverOfFire.BurnEnemies(self));
+    }
+}
+
+// ========================================================================================== the Crossroads ===
+
+// The nymphs who light Hecate's way. Look at the torches too long and you go mad.
+public class Lampad : ActFollower
+{
+    public Lampad() : base("Lampad", 2, FollowerType.Divine, 2, 3, "Archer\nWhen you cast a spell: Gain +1 Attack", "AcolyteOfHecate", IconType.Scroll, 3,
+        new[] { StaticEffect.RangedAttacker }) { }
+
+    public override void SetupInnateEffects()
+    {
+        base.SetupInnateEffects();
+        On(EffectTrigger.OnAnySpellCast, (self, _) => Queue(self, new ChangeStatsAction(self, 1, 0)));
+    }
+}
+
+// You hear them before she comes.
+public class HoundOfHecate : ActFollower
+{
+    public HoundOfHecate() : base("Hound of Hecate", 2, FollowerType.Beast, 2, 3, "On Enter: Summon a 1/1 Hound with Sprint", "Hound", IconType.Horn, 1,
+        null, () => new Hound()) { }
+
+    public override void SetupInnateEffects()
+    {
+        base.SetupInnateEffects();
+        On(EffectTrigger.OnEnter, (self, _) =>
+        {
+            Hound hound = new Hound();
+            hound.Init(self.Owner);
+            Queue(self, new SummonFollowerAction(hound));
+        });
+    }
+}
+
+// ================================================================================ the Garden of Persephone ===
+
+// He saw her eat the seeds, and he told. She made him an owl for it.
+public class Ascalaphus : ActFollower
+{
+    public Ascalaphus() : base("Ascalaphus", 2, FollowerType.Beast, 1, 5, "When an enemy Follower enters: You gain 2 life", "Strix", IconType.Star, 3) { }
+
+    public override void SetupInnateEffects()
+    {
+        base.SetupInnateEffects();
+        On(EffectTrigger.OnAnyFollowerEnter, (self, entered) =>
+        {
+            if (entered is Follower follower && follower.Owner != self.Owner) Queue(self, new ChangePlayerHealthAction(self.Owner, self, 2));
+        });
+    }
+}
+
+// Nobody has picked them since she left.
+public class PomegranateTree : ActFollower
+{
+    public PomegranateTree() : base("Pomegranate Tree", 2, FollowerType.Object, 0, 5, "Taunt\nImmobile\nEnd of your turn: Adjacent Followers gain +1 Health", "WallOfTroy", IconType.Sundial, 4,
+        new[] { StaticEffect.Taunt, StaticEffect.Immobile })
+    {
+        AffectsAdjacent = true;
+    }
+
+    public override void DoEndOfMyTurnEffects()
+    {
+        base.DoEndOfMyTurnEffects();
+        if (!Alive) return;
+        foreach (Follower neighbour in GetAllAdjacentFollowers())
+            Queue(this, new ChangeStatsAction(neighbour, 0, 1));
+    }
+}
+
+// ====================================================================================== the Hundred-Handers ===
+
+// Three hundred rocks at a throw, between the three of them.
+public class Cottus : ActFollower
+{
+    public Cottus() : base("Cottus", 4, FollowerType.Monster, 3, 8, "Frenzy", "Cyclops", IconType.Sword, 4, new[] { StaticEffect.Frenzy }) { }
+}
+
+public class Briareus : ActFollower
+{
+    public Briareus() : base("Briareus", 5, FollowerType.Monster, 4, 10, "Taunt\nOnAttack: Also damage the target's neighbours", "Typhon", IconType.Target, 5,
+        new[] { StaticEffect.Taunt, StaticEffect.Cleave }) { }
+}
+
 // =============================================================================================== the bosses ===
 
 // Small, in the grass, and enough.

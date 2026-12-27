@@ -36,6 +36,8 @@ public static class DesignCatalogue
         ProgressionHandler.DeckName.Gorgons, ProgressionHandler.DeckName.Aeaea, ProgressionHandler.DeckName.Asphodel,
         ProgressionHandler.DeckName.Tartarus, ProgressionHandler.DeckName.Furies, ProgressionHandler.DeckName.HouseOfSleep,
         ProgressionHandler.DeckName.Elysium,
+        ProgressionHandler.DeckName.Lethe, ProgressionHandler.DeckName.Phlegethon, ProgressionHandler.DeckName.Crossroads,
+        ProgressionHandler.DeckName.Garden, ProgressionHandler.DeckName.HundredHanders,
         ProgressionHandler.DeckName.Serpent, ProgressionHandler.DeckName.Argus, ProgressionHandler.DeckName.Judges,
         ProgressionHandler.DeckName.Thanatos, ProgressionHandler.DeckName.Eidolon, ProgressionHandler.DeckName.Unseen,
         ProgressionHandler.DeckName.Throne, ProgressionHandler.DeckName.TheGate, ProgressionHandler.DeckName.Archiereus,

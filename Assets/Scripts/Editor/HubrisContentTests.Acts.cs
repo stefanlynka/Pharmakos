@@ -182,4 +182,97 @@ public static partial class HubrisContentTests
         b.NextTurn();
         b.Eq(b.A.BattleRow.Followers.Count, 3, "until there are none left");
     }
+
+    // ----------------------------------------------------------------------------- act 2's second five ---
+
+    static void LetheTakesACardAndStrength(Bench b)
+    {
+        b.Hand<Peltast>(b.H);
+        b.Hand<Hoplite>(b.H);
+        b.Put<NaiadOfLethe>(b.A);
+        b.Eq(b.H.Hand.Count, 1, "one card gone");
+        b.Put<NaiadOfLethe>(b.A);
+        b.Put<NaiadOfLethe>(b.A);
+        b.Eq(b.H.Hand.Count, 0, "an empty hand is fine");
+        b.Put<Peltast>(b.H).ChangeStats(4, 9);
+        b.Copy();
+        b.Attack(b.Put<TheForgetful>(b.A), Mine(b, 0));
+        b.Eq(Row(b.H), "Peltast3/8", "2 less Attack");
+    }
+
+    static void TheRiverBurnsEveryone(Bench b)
+    {
+        b.Put<Hoplite>(b.H);
+        b.Put<Peltast>(b.H);
+        b.Put<CinderShade>(b.A);
+        b.Put<RiverOfFire>(b.A);
+        int hoplite = Mine(b, 0).CurrentHealth;
+        b.Copy();
+        b.Kill(Theirs(b, 0));
+        b.Eq(b.H.BattleRow.Followers.Count, 1, "the shade's death takes the Peltast");
+        b.Eq(b.H.Health, 49, "and 1 from me");
+        b.EndTurn();
+        b.Eq(b.H.Health, 49, "not at the end of my turn");
+        b.EndTurn();
+        b.Eq(b.H.Health, 48, "the river at the end of its own");
+        b.Eq(Mine(b, 0).CurrentHealth, hoplite - 2, "and the row again");
+        b.Eq(b.A.Health, 50, "never its own side");
+    }
+
+    static void TheCrossroadsListensForItsOwnSpells(Bench b)
+    {
+        b.Put<Lampad>(b.H);
+        b.Put<Lampad>(b.A);
+        b.Cast<Scry>();
+        b.Copy();
+        b.Cast<Scry>();
+        b.Eq(Row(b.H), "Lampad4/3", "two spells");
+        b.Eq(Row(b.A), "Lampad2/3", "not the other side's");
+        b.Put<HoundOfHecate>(b.A);
+        b.Eq(Row(b.A), "Lampad2/3 HoundOfHecate2/3 Hound1/1", "brings a hound");
+    }
+
+    static void TheGardenGrows(Bench b)
+    {
+        b.Put<Hoplite>(b.A);
+        b.Put<PomegranateTree>(b.A);
+        b.Put<Ascalaphus>(b.A);
+        b.Put<Hoplite>(b.A);
+        int hoplite = Theirs(b, 0).CurrentHealth;
+        b.Copy();
+        b.Put<Peltast>(b.H);
+        b.Eq(b.A.Health, 52, "2 life for mine");
+        b.Put<Peltast>(b.A);
+        b.Eq(b.A.Health, 52, "none for its own");
+        b.EndTurn();
+        b.EndTurn();
+        b.Eq(Theirs(b, 0).CurrentHealth, hoplite + 1, "the left neighbour");
+        b.Eq(Theirs(b, 1).CurrentHealth, 5, "not itself");
+        b.Eq(Theirs(b, 2).CurrentHealth, 6, "the right neighbour");
+        b.Eq(Theirs(b, 3).CurrentHealth, hoplite, "nobody further");
+    }
+
+    static void BriareusSweepsTheRow(Bench b)
+    {
+        for (int i = 0; i < 4; i++) b.Put<Peltast>(b.H).ChangeStats(0, 9);
+        b.Attack(b.Put<Briareus>(b.A), Mine(b, 1));
+        b.Eq(string.Join(" ", b.H.BattleRow.Followers.Select(f => f.CurrentHealth)), "6 6 6 10", "the target and both neighbours");
+        b.Check(b.Put<Cottus>(b.A).HasStaticEffect(StaticEffect.Frenzy), "Cottus has Frenzy");
+    }
+
+    /// <summary>Every enemy has a deck for each pool the map can ask for, and all its cards can be made.</summary>
+    static void EveryEnemyHasItsDecks(Bench b)
+    {
+        foreach (var entry in Controller.Instance.ProgressionHandler.DetailsByDeckName)
+        {
+            PlayerDetails details = entry.Value;
+            if (details == null || details.Act != 2 || details.IsBoss) continue;
+            foreach (int pool in new[] { ProgressionHandler.HighestEnemyPoolNumber, ProgressionHandler.LateActTwoPoolNumber })
+            {
+                b.Check(details.DeckBlueprint.ContainsKey(pool) && details.DeckBlueprint[pool].Count >= 15, entry.Key + " pool " + pool);
+                b.Check(details.DeckBlueprint[pool].TrueForAll(card => card != null), entry.Key + " cards " + pool);
+                b.Check(details.TwistOfFateBuffs.ContainsKey(pool), entry.Key + " twist " + pool);
+            }
+        }
+    }
 }

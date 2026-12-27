@@ -1,0 +1,106 @@
+{
+ "group": "Act 2, second set",
+ "about": "Two cards for each of act 2's second five fights, and the last two borrowed paintings. Board: --root Claude/Art/acts2.",
+ "defaults": {
+  "kind": "card",
+  "install": "Cards",
+  "aspect": "2/3",
+  "impasto": 0.5,
+  "guidance": 1.8
+ },
+ "items": [
+  {
+   "name": "NaiadOfLethe",
+   "title": "Naiad of Lethe",
+   "subject": "a pale drowned young woman rising from still black water, long wet dark hair hanging over her eyes, a long grey robe that covers her from neck to ankle, water pouring out of her cupped hands, dark background, dark scene",
+   "tags": "river nymph, black water, wet hair",
+   "current": "Assets/Resources/Images/Cards/Nereid.png"
+  },
+  {
+   "name": "TheForgetful",
+   "title": "The Forgetful",
+   "subject": "a crowd of thin grey ghosts kneeling at the edge of a black river and drinking from their hands, their faces smooth and blank like worn stone, dark background, dark scene",
+   "tags": "grey ghosts drinking, black river",
+   "guard": false,
+   "current": "Assets/Resources/Images/Cards/Shade.png"
+  },
+  {
+   "name": "RiverOfFire",
+   "title": "River of Fire",
+   "subject": "a wide river of burning orange fire winding between black cliffs, flames leaping from the surface, thick black smoke, dark background, dark scene",
+   "tags": "river of fire, black cliffs",
+   "guard": false,
+   "current": "Assets/Resources/Images/Cards/WallOfTroy.png"
+  },
+  {
+   "name": "CinderShade",
+   "title": "Cinder Shade",
+   "subject": "a burnt black human figure made of charcoal and glowing red cracks, walking out of a fire, sparks and ash flying off its shoulders, dark background, dark scene",
+   "tags": "charcoal figure, glowing cracks, embers",
+   "guard": false,
+   "current": "Assets/Resources/Images/Cards/Ataphoi.png"
+  },
+  {
+   "name": "Lampad",
+   "title": "Lampad",
+   "subject": "a pale nymph in a long black robe that covers her from neck to ankle, holding a burning torch up high in each hand, her eyes lost in the shadow of a dark hood, a night road behind her, dark background, dark scene",
+   "tags": "torch-bearing nymph, black robe, two torches",
+   "current": "Assets/Resources/Images/Cards/AcolyteOfHecate.png"
+  },
+  {
+   "name": "HoundOfHecate",
+   "title": "Hound of Hecate",
+   "subject": "a huge lean black dog howling at a crossroads at night, one burning torch planted in the ground behind it, a thin crescent moon, dark background, dark scene",
+   "tags": "black dog howling, crossroads, torch",
+   "guard": false,
+   "current": "Assets/Resources/Images/Cards/Hound.png"
+  },
+  {
+   "name": "Ascalaphus",
+   "title": "Ascalaphus",
+   "subject": "a screech owl with a man's old lined face and round staring orange eyes, sitting on a branch among red pomegranates, dark background, dark scene",
+   "tags": "owl with a man's face, pomegranates",
+   "guard": false,
+   "current": "Assets/Resources/Images/Cards/Strix.png"
+  },
+  {
+   "name": "PomegranateTree",
+   "title": "Pomegranate Tree",
+   "subject": "an old twisted tree with black bark, heavy with split red pomegranates glowing like embers, roots gripping grey rock, pale flowers at its foot, dark background, dark scene",
+   "tags": "twisted tree, split red pomegranates",
+   "guard": false,
+   "current": "Assets/Resources/Images/Cards/WallOfTroy.png"
+  },
+  {
+   "name": "Cottus",
+   "title": "Cottus",
+   "subject": "a giant with dozens of muscular arms fanned out all around his body, each hand gripping a boulder, a rough brown hide around him, seen from below, dark background, dark scene",
+   "tags": "many-armed giant, boulders",
+   "guard": false,
+   "current": "Assets/Resources/Images/Cards/Cyclops.png"
+  },
+  {
+   "name": "Briareus",
+   "title": "Briareus",
+   "subject": "an enormous bearded giant with many heads and a great wheel of arms spreading out behind him, standing in front of a tall bronze gate, tiny soldiers at his feet, dark background, dark scene",
+   "tags": "giant with many heads and arms, bronze gate",
+   "guard": false,
+   "current": "Assets/Resources/Images/Cards/Typhon.png"
+  },
+  {
+   "name": "DragonOfAres",
+   "title": "Dragon of Ares",
+   "subject": "a huge dark red serpent dragon with a golden crest coiled around a spring in a rocky cave, bloody jaws open, three rows of teeth, broken spears and bronze helmets under it, dark background, dark scene",
+   "tags": "red serpent dragon, golden crest, spring",
+   "guard": false,
+   "current": "Assets/Resources/Images/Cards/Dragon.png"
+  },
+  {
+   "name": "TouchedGold",
+   "title": "Touched by Midas",
+   "subject": "a man's hand and forearm turning to solid gold as it touches a red rose, the rose already half gold, gold dust falling, dark background, dark scene",
+   "tags": "hand turning to gold, rose",
+   "guard": false
+  }
+ ]
+}

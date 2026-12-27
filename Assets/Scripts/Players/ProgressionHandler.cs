@@ -18,6 +18,8 @@ public partial class ProgressionHandler
     private const string FORCED_FIRST_EVENT = "Pandora"; // EventDefinition asset name, e.g. "Pandora"; "" to disable
     public const int BossPoolNumber = 4;
     public const int HighestEnemyPoolNumber = 3;
+    /// <summary>An underworld enemy's stronger deck, in the second half of act 2 (Acts.IsLateActTwo). Pool 3 is its first.</summary>
+    public const int LateActTwoPoolNumber = 5;
 
     static readonly HashSet<Type> ShopExcludedCardTypes = new HashSet<Type>
     {
@@ -72,6 +74,12 @@ public partial class ProgressionHandler
         Thanatos,
         Eidolon,
         Unseen,
+        // Act 2's second five
+        Lethe,
+        Phlegethon,
+        Crossroads,
+        Garden,
+        HundredHanders,
     }
 
     public int CurrentLevel = 0;
@@ -101,7 +109,9 @@ public partial class ProgressionHandler
         Mathf.Max(1, Mathf.CeilToInt(fightNumber / 3f));
 
     public static int GetDetailsPool(PlayerDetails details, int fightNumber) =>
-        details.IsBoss ? BossPoolNumber : Mathf.Min(GetFightPool(fightNumber), HighestEnemyPoolNumber);
+        details.IsBoss ? BossPoolNumber
+        : details.Act == 2 && Acts.IsLateActTwo(fightNumber) && details.DeckBlueprint.ContainsKey(LateActTwoPoolNumber) ? LateActTwoPoolNumber
+        : Mathf.Min(GetFightPool(fightNumber), HighestEnemyPoolNumber);
 
     public int GetDetailsPool(PlayerDetails details)
     {

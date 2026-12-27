@@ -90,7 +90,12 @@ public class View : MonoBehaviour
         { DeckName.Argus, "Labyrinth" },
         { DeckName.Judges, "Archiereus" },
         { DeckName.Thanatos, "Throne" },
-        { DeckName.Eidolon, "Fates" }
+        { DeckName.Eidolon, "Fates" },
+        { DeckName.Lethe, "Caves" },
+        { DeckName.Phlegethon, "Underworld" },
+        { DeckName.Crossroads, "Hunt" },
+        { DeckName.Garden, "Bacchanalia" },
+        { DeckName.HundredHanders, "TheGate" }
     };
 
 

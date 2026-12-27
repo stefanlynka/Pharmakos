@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-// The ten encounters of the launch content push (Docs/Design/StoryAndActs.md, section 4): five in act 1, five in the
+// The encounters of the launch content push (Docs/Design/StoryAndActs.md, section 4): five in act 1, ten in the
 // underworld. Always defined, so a run saved in any build can load them; ActSettings.Encounters decides whether they're
 // drawn and whether their cards reach rewards and the shop.
 public partial class ProgressionHandler
@@ -102,37 +102,88 @@ public partial class ProgressionHandler
         SetPool(aeaea, 3, 2, new VialOfAmbrosiaTrinket(), new AphroditeMinor(), null, Row(new Swine(), new NemeanLion(), new Swine()),
             MakeDeck(C<Circe>(4), C<Swine>(3), C<Boar>(3), C<NemeanLion>(2), C<Medea>(2), C<Satyr>(2), C<GoldenHind>(1), C<Panic>(2)));
 
-        // ------------------------------------------------------------------- act 2: the underworld (pool 3 only)
+        // -------------------------------------------- act 2: the underworld (pool 3, then the late pool from halfway)
+        const int early = HighestEnemyPoolNumber, late = LateActTwoPoolNumber;
 
         // A crowd that keeps coming.
         PlayerDetails asphodel = AddEncounter(DeckName.Asphodel, 2, "The Asphodel Fields", DeckName.Throne,
             new PaleMeadow(), new Charon(), new Phantasma(), new MacabreFestivities(), new FinalRites(), new Vengeance());
-        SetPool(asphodel, 3, 2, new PeltastTrumpetTrinket(), new HadesMinor(), null, Row(new PaleMeadow(), new Keres()),
+        SetPool(asphodel, early, 3, new PeltastTrumpetTrinket(), new HadesMinor(), null, Row(new PaleMeadow(), new NamelessDead()),
+            MakeDeck(C<PaleMeadow>(3), C<Shade>(4), C<Phantasma>(3), C<Ataphoi>(3), C<Keres>(2), C<Charon>(2), C<MacabreFestivities>(1)));
+        SetPool(asphodel, late, 2, new PeltastTrumpetTrinket(), new HadesMinor(), new RodOfAsclepiusTrinket(), Row(new PaleMeadow(), new Keres()),
             MakeDeck(C<PaleMeadow>(4), C<Shade>(3), C<Phantasma>(3), C<Keres>(3), C<Ataphoi>(2), C<Charon>(2), C<MacabreFestivities>(2)));
 
         // Slow engines that get worse every turn.
         PlayerDetails tartarus = AddEncounter(DeckName.Tartarus, 2, "Tartarus", DeckName.Cyclops,
             new Sisyphus(), new Tantalus(), new Ixion(), new Icarus(), new ThrowStone(), new CreateFilth(), new PriceOfReprisal());
-        SetPool(tartarus, 3, 2, new RodOfAsclepiusTrinket(), new ZeusMajor(), new WingsOfIcarusTrinket(), Row(new Tantalus(), new Sisyphus()),
+        SetPool(tartarus, early, 3, new RodOfAsclepiusTrinket(), new ZeusMajor(), null, Row(new Tantalus(), new Filth()),
+            MakeDeck(C<Sisyphus>(3), C<Tantalus>(4), C<Ixion>(3), C<Icarus>(2), C<CreateFilth>(2), C<ThrowStone>(4)));
+        SetPool(tartarus, late, 2, new RodOfAsclepiusTrinket(), new ZeusMajor(), null, Row(new Tantalus(), new Filth()),
             MakeDeck(C<Sisyphus>(4), C<Tantalus>(4), C<Ixion>(3), C<Icarus>(1), C<Cerberus>(1), C<CreateFilth>(2), C<ThrowStone>(4)));
 
         // Everything you play and every death costs you.
         PlayerDetails furies = AddEncounter(DeckName.Furies, 2, "The Furies", DeckName.Throne,
             new Alecto(), new Megaera(), new Tisiphone(), new Vengeance(), new PriceOfReprisal(), new RiverStyx());
-        SetPool(furies, 3, 2, new AresMajorTrinket(), new AresMinor(), null, Row(new Megaera(), new Erinyes()),
-            MakeDeck(C<Alecto>(3), C<Megaera>(3), C<Tisiphone>(3), C<Erinyes>(4), C<Keres>(2), C<Siren>(2), C<Vengeance>(2)));
+        SetPool(furies, early, 3, new WingsOfIcarusTrinket(), null, null, Row(new Megaera(), new Shade()),
+            MakeDeck(C<Alecto>(1), C<Megaera>(3), C<Tisiphone>(2), C<Erinyes>(1), C<Keres>(2), C<Siren>(4), C<Shade>(4), C<Vengeance>(1)));
+        SetPool(furies, late, 2, new WingsOfIcarusTrinket(), new AresMinor(), null, Row(new Megaera(), new Siren()),
+            MakeDeck(C<Alecto>(2), C<Megaera>(3), C<Tisiphone>(2), C<Erinyes>(2), C<Keres>(2), C<Siren>(3), C<Shade>(4), C<Vengeance>(1)));
 
         // Your best Follower sleeps, and theirs is a copy of it.
         PlayerDetails sleep = AddEncounter(DeckName.HouseOfSleep, 2, "The House of Sleep", DeckName.Delphi,
             new Hypnos(), new Morpheus(), new Phobetor(), new Endymion(), new Reflection(), new Reverie(), new Scry(), new PropheticDraught());
-        SetPool(sleep, 3, 2, new PansFluteTrinket(), new ZeusMinor(), null, Row(new Hypnos(), new Phantasma()),
+        SetPool(sleep, early, 3, new PansFluteTrinket(), new ZeusMinor(), null, Row(new Phantasma(), new Phantasma()),
+            MakeDeck(C<Hypnos>(2), C<Morpheus>(2), C<Phobetor>(2), C<Phantasma>(4), C<Endymion>(2), C<Shade>(4), C<Haunt>(3)));
+        SetPool(sleep, late, 2, new PansFluteTrinket(), new ZeusMinor(), null, Row(new Hypnos(), new Phantasma()),
             MakeDeck(C<Hypnos>(3), C<Morpheus>(3), C<Phobetor>(3), C<Phantasma>(3), C<Endymion>(2), C<Shade>(2), C<Haunt>(2), C<Reflection>(1)));
 
         // The heroes of Troy, at rest and at full strength.
         PlayerDetails elysium = AddEncounter(DeckName.Elysium, 2, "Elysium", DeckName.Troy,
             new Achilles(), new Patroclus(), new Hector(), new Sarpedon(), new Diomedes(), new Menelaus(), new Agamemnon(), new Pyrrhus(), new ShieldOfAjax(), new HarpeOfPerseus());
-        SetPool(elysium, 3, 2, new AresMajorTrinket(), new AthenaMajor(), null, Row(new Patroclus(), new Achilles()),
+        SetPool(elysium, early, 3, new AresMajorTrinket(), new AthenaMajor(), null, Row(new Patroclus(), new Hoplite()),
+            MakeDeck(C<Achilles>(1), C<Patroclus>(3), C<Hector>(1), C<Sarpedon>(2), C<Diomedes>(2), C<Menelaus>(2), C<Agamemnon>(1), C<Pyrrhus>(2), C<Hoplite>(3), C<ShieldOfAjax>(2)));
+        SetPool(elysium, late, 2, new AresMajorTrinket(), new AthenaMajor(), null, Row(new Patroclus(), new Achilles()),
             MakeDeck(C<Achilles>(2), C<Patroclus>(2), C<Hector>(2), C<Sarpedon>(2), C<Diomedes>(2), C<Menelaus>(2), C<Agamemnon>(1), C<Pyrrhus>(2), C<Hippolyta>(1), C<ShieldOfAjax>(2), C<HarpeOfPerseus>(1)));
+
+        // Your hand and your Followers' strength wash away, and the river keeps copies of your cards (Hermes).
+        PlayerDetails lethe = AddEncounter(DeckName.Lethe, 2, "The River Lethe", DeckName.SeasideCliffs,
+            new NaiadOfLethe(), new TheForgetful(), new Melpomene(), new Cassandra(), new Scry(), new Drown(), new PropheticDraught());
+        SetPool(lethe, early, 3, new VialOfAmbrosiaTrinket(), new HermesMinor(), null, Row(new TheForgetful(), new Shade()),
+            MakeDeck(C<NaiadOfLethe>(3), C<TheForgetful>(3), C<Shade>(3), C<Phantasma>(3), C<Siren>(3), C<Rat>(2), C<Haunt>(3)));
+        SetPool(lethe, late, 2, new VialOfAmbrosiaTrinket(), new HermesMinor(), new HermesSandalsTrinket(), Row(new TheForgetful(), new Phantasma()),
+            MakeDeck(C<NaiadOfLethe>(4), C<TheForgetful>(4), C<Phobetor>(2), C<Phantasma>(3), C<Siren>(3), C<Haunt>(3), C<Drown>(1)));
+
+        // Everything burns a little, every turn. Small Followers don't last.
+        PlayerDetails phlegethon = AddEncounter(DeckName.Phlegethon, 2, "The River of Fire", DeckName.Cyclops,
+            new RiverOfFire(), new CinderShade(), new BronzeBull(), new Chimera(), new Icarus(), new Lightning(), new PriceOfReprisal());
+        SetPool(phlegethon, early, 3, new WingsOfIcarusTrinket(), new PrometheusMinor(), null, Row(new CinderShade(), new Shade()),
+            MakeDeck(C<RiverOfFire>(1), C<CinderShade>(5), C<BronzeBull>(1), C<Icarus>(2), C<Meleager>(2), C<Shade>(5), C<ThrowStone>(2)));
+        SetPool(phlegethon, late, 2, new WingsOfIcarusTrinket(), new PrometheusMinor(), null, Row(new RiverOfFire(), new CinderShade()),
+            MakeDeck(C<RiverOfFire>(2), C<CinderShade>(5), C<BronzeBull>(2), C<Icarus>(2), C<Meleager>(3), C<Shade>(3), C<Lightning>(1)));
+
+        // Night, hounds and torches: spells feed the archers behind the pack.
+        PlayerDetails crossroads = AddEncounter(DeckName.Crossroads, 2, "The Crossroads", DeckName.Hunt,
+            new Lampad(), new HoundOfHecate(), new Empusa(), new Medea(), new Atalanta(), new Smite(), new Panic(), new Titanomachy());
+        SetPool(crossroads, early, 3, new PandorasBoxTrinket(), new PanMinor(), null, Row(new Lampad(), new Lamia()),
+            MakeDeck(C<Lampad>(3), C<HoundOfHecate>(3), C<Lamia>(3), C<Empusa>(2), C<Shade>(2), C<Haunt>(4), C<Smite>(1), C<Panic>(1)));
+        SetPool(crossroads, late, 2, new PandorasBoxTrinket(), new PanMinor(), null, Row(new Lampad(), new Empusa()),
+            MakeDeck(C<Lampad>(3), C<HoundOfHecate>(4), C<Empusa>(3), C<Lamia>(3), C<Haunt>(3), C<Smite>(2), C<Panic>(1)));
+
+        // She left it when she left with him, and it hasn't stopped growing. Break the wall before it's too thick.
+        PlayerDetails garden = AddEncounter(DeckName.Garden, 2, "The Garden of Persephone", DeckName.Bacchanalia,
+            new PomegranateTree(), new Ascalaphus(), new GoldenHind(), new Asclepius(), new Boar(), new Reverie(), new Restoration(), new LastingGift());
+        SetPool(garden, early, 3, new RodOfAsclepiusTrinket(), new HestiaMinor(), null, Row(new PomegranateTree(), new Boar()),
+            MakeDeck(C<PomegranateTree>(3), C<Ascalaphus>(3), C<Boar>(4), C<Satyr>(3), C<Medea>(2), C<NemeanLion>(1), C<Reverie>(2)));
+        SetPool(garden, late, 2, new RodOfAsclepiusTrinket(), new HestiaMinor(), null, Row(new PomegranateTree(), new Ascalaphus()),
+            MakeDeck(C<PomegranateTree>(4), C<Ascalaphus>(3), C<GoldenHind>(2), C<NemeanLion>(3), C<Boar>(2), C<Medea>(2), C<CalydonianBoar>(1), C<Reverie>(2)));
+
+        // Few of them, and enormous.
+        PlayerDetails hundredHanders = AddEncounter(DeckName.HundredHanders, 2, "The Hundred-Handers", DeckName.Throne,
+            new Briareus(), new Cottus(), new ThrowStone(), new CreateFilth(), new ShieldOfAjax(), new HarpeOfPerseus(), new StygianPact());
+        SetPool(hundredHanders, early, 3, new CyclopsEyeTrinket(), new AresMinor(), null, Row(new Cyclops(), new Cyclops()),
+            MakeDeck(C<Cottus>(3), C<Briareus>(2), C<Cyclops>(5), C<Hippeis>(3), C<CreateFilth>(2), C<ThrowStone>(3)));
+        SetPool(hundredHanders, late, 2, new CyclopsEyeTrinket(), new AresMinor(), null, Row(new Cyclops(), new Cyclops()),
+            MakeDeck(C<Cottus>(3), C<Briareus>(2), C<Cerberus>(1), C<Cyclops>(5), C<Hippeis>(2), C<CreateFilth>(2), C<ThrowStone>(3)));
     }
 
     /// <summary>
@@ -178,6 +229,9 @@ public static class Acts
 
     /// <summary>The Throne, on the map with an act two.</summary>
     public const int ThroneFloor = LastStopsFloor + 2;
+
+    /// <summary>The second half of act 2, where its enemies bring their stronger decks (ProgressionHandler.LateActTwoPoolNumber).</summary>
+    public static bool IsLateActTwo(int floor) => ActTwoThisRun && floor >= FirstActTwoFloor + 5;
 
     /// <summary>The last floor of the map without an act two (its Throne).</summary>
     public const int ShortMapLastFloor = 14;
