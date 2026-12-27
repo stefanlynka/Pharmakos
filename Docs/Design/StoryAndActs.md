@@ -182,41 +182,34 @@ of the run, on top of the one you brought, and maybe a choice of trinket.
 changes a decision more than it adds power, turns the boss's rule or story to your side, and is safe to carry from the first
 stop. **Anything it takes from you, you choose** (Stefan: being robbed at random, at a bad time, is only frustrating).
 **No boon may make one kind of stop the best route** (Stefan, 26 Dec 2026): temples are already the best way to prepare for
-the Styx, so nothing more should hang on them. Saves store cards by class name only, so nothing here changes a card permanently.
+the Styx, so nothing more should hang on them. **No new buttons or menus** (Stefan, 26 Dec 2026): a boon should simply
+happen, or change something you already do. Saves store cards by class name only, so nothing here changes a card permanently.
 
 | Boss | Boon | Text | State |
 |---|---|---|---|
 | Argus | **The Watchman** | On the map, you can see which fight or event waits on the hexes ahead | Approved |
-| The Judges | **Three Judgments** | Three times a run, have a reward, a shop or a tribute drawn again | Approved |
+| The Judges | **Three Judgments** | After a fight, take three cards instead of two | Pitch: the approved version (redraw an offer three times a run) needs a button on three screens |
 | The Eidolon | **The Likeness** | Each fight starts with copies of two random Followers from your deck in your row. They have 1 Health | Stefan's version |
-| The Serpent | **What the Serpent Saw** | After an event, your next move can reach one hex further to either side, but not to another event | Stefan's idea (events, movement, story), pitch |
-| Thanatos | **Grave Goods** | In shops, you can pay with a trinket instead of heartstrings. It waits for you at the Styx | Pitch, moved from temples to shops |
-| The Unseen | **One Look** | Once each fight, look through your deck and draw the card you want most. You can't play it until your next turn | Pitch |
+| The Serpent | **What the Serpent Saw** | After an event, your next move can reach one hex further to either side | Approved |
+| Thanatos | **No Sway** | The first of your Followers to die each turn wakes at the end of it with 1 Health | Pitch |
+| The Unseen | **The Dead Are Mine** | The first enemy Follower to die each fight rises on your side | Pitch |
 
-Spares, for a boss that wants a different one or a boss still to come:
-
-| Boon | Text |
-|---|---|
-| **All Four Roads** | Each time you've finished a fight, a temple, an event and a shop, gain a heartstring and start again |
-| **The Cap of Hades** | Once an act, you may walk past a fight unseen and take one card from its rewards |
-| **Another Face** | After each Hecatomb, choose one of two rituals from gods you haven't fed |
-| **In Your Place** | After a fight that cost you a heartstring, you may give a Follower of your choice in tribute to get one back |
-| **Not Yet** | Once a run, when you would die, you may give up a ritual or a trinket of your choice and fight on at full health |
-
+- **The simplest boon is the boss's own rule on your side.** You've just fought it, so there's nothing to learn. The Likeness
+  works this way, and No Sway and The Dead Are Mine follow it.
 - **What the Serpent Saw:** four hexes to choose from instead of two, and no stop is skipped or gained. It also tells a story:
   each event shows one more memory of the day she died, from the grass, in order and kept between runs. The last one shows
   what only the serpent saw: she looked at it, then at him, and stepped in; and someone else was watching from the trees.
   It hints at Hades without holding the main story back from players who never take it.
-- **Why not to another event:** otherwise reach leads to events, which give more reach. Someone chasing events on today's map
-  can visit 11.7 of 22 stops as events; free reach makes that about 15, and this version 12.4.
-- **Grave Goods** are what the Greeks buried with the dead to use on the other side. One trinket buys one thing, a card or
-  another trinket, so it's useful in every Descent. Shops can't be chased far: 1.5 on a typical route, 4 at most over both
-  acts. Only trinkets you found or bought, or it would be a free way out of an anathema.
-- **One Look** is the theme of the game as a rule: to look at something is to show you want it. It doesn't touch the map.
-  Watch it with big combos, since it makes them reliable; the final boss's boon can afford to be strong.
-- **All Four Roads** rewards the opposite of chasing one stop. **The Cap of Hades** is his cap of invisibility.
-- **Dropped:** Look Back (Stefan: far too strong; in the Third Descent the tribute was a gain, not a price) and Through the
-  Grass (more pull to temples).
+- **No Sway:** close to the Rod of Asclepius (your turn only, revives at once), but it works on both turns and wakes at the
+  end. Watch it with sacrifices and On Death effects.
+- **The Dead Are Mine:** no button, but still a choice: which enemy do you kill first? The Unseen's own rule raises one every
+  turn, which would be too much here.
+- **Three Judgments:** six cards are offered and you take two today, so this changes one number. It also makes fights a better
+  stop, which is where temples need the competition.
+- **Spares:** **All Four Roads** (each time you've finished a fight, a temple, an event and a shop, gain a heartstring; it
+  needs a small tracker) and **Unsleeping** (your opponent's hand is face up).
+- **Dropped:** Look Back (Stefan: far too strong), Through the Grass (more pull to temples), Grave Goods (the hammer again),
+  One Look, The Cap of Hades, Another Face, In Your Place and Not Yet (each needs a new choice screen or button).
 - **The Watchman:** card rewards come from the enemy you beat, so seeing the fight means choosing your rewards. Enemies and
   events are picked when you enter a node today; they'd have to be picked earlier and saved.
 - **The Likeness:** starting Followers can attack on the first turn, and their On Enter effects go off. That may be the fun
@@ -238,8 +231,8 @@ away. Blessings, favours and anathemas are trinkets too, so today they're lost w
 - **The hammer is closed during fights, and from the last boss before the Styx until you cross** (Decided, Stefan, 26 Dec
   2026; **built**). The trinket, the Status screen and the compendium all say so. Otherwise everything you were about to lose
   could be traded for heartstrings and cross as well.
-- **Grave Goods** (above) is a second way to send trinkets ahead, so the hammer has competition. With gifts crossing as well,
-  the earlier pitch that every temple takes trinkets from anyone isn't needed.
+- **Sending trinkets ahead stays the hammer's job.** With gifts crossing, a player without it still reaches the Throne with
+  their boons and blessings.
 
 ### Temples and the Styx
 
@@ -254,9 +247,8 @@ of stop. Measured on 2,000 simulated maps, 22 stops over both acts:
 
 Ten temples are about 31 cards sent ahead, against the 20 the Styx deck starts with. Two pitches, not built:
 
-1. **What you turn away from waits too** (Third Descent only): after a fight, choose one card you didn't take, and it drifts
-   to the Styx. Fights are the most common stop, so every route builds the Styx deck. Each reward asks two questions: which
-   card for now, and which for later.
+1. **What you turn away from waits too** (Third Descent only): after a fight, one of the cards you didn't take, at random,
+   drifts to the Styx. Fights are the most common stop, so every route builds the Styx deck, with nothing new to click.
 2. **A temple or event never leads straight to another of its kind.** Chasing temples drops from 10.4 to 8.6, and chasing
    events from 11.7 to 9.5, while a random route barely changes.
 
