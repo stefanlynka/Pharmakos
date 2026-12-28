@@ -201,7 +201,7 @@ public class AltarDropTransition : MonoBehaviour
         combatCamera = Camera.main;
         cameraPosition = combatCamera.transform.position;
         cameraRotation = combatCamera.transform.rotation;
-        cameraFov = combatCamera.fieldOfView;
+        cameraFov = AspectFitCamera.AuthoredFieldOfView(combatCamera);
         altarPosition = Altar.position;
         altarRotation = Altar.rotation;
         RecordLights();
@@ -271,7 +271,7 @@ public class AltarDropTransition : MonoBehaviour
         Vector3 endPosition;
         Quaternion endRotation;
         RewardCameraPose(out endPosition, out endRotation);
-        float endFov = RewardCamera.fieldOfView;
+        float endFov = AspectFitCamera.AuthoredFieldOfView(RewardCamera);
         Vector3 startPosition = combatCamera.transform.position;
         Quaternion startRotation = combatCamera.transform.rotation;
         float move = 0f;

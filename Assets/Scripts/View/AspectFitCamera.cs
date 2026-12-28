@@ -21,6 +21,18 @@ public class AspectFitCamera : MonoBehaviour
     float authoredFieldOfView;
     float lastAspect = -1f;
 
+    /// <summary>
+    /// The field of view the camera was authored with. Code that stores a field of view to tween or restore must read it
+    /// here: on a narrow screen Camera.fieldOfView is already widened, and setting it back would widen it again.
+    /// </summary>
+    public static float AuthoredFieldOfView(Camera camera)
+    {
+        AspectFitCamera fit = camera.GetComponent<AspectFitCamera>();
+        return fit != null && fit.lastAspect > 0f && Mathf.Approximately(camera.fieldOfView, fit.appliedFieldOfView)
+            ? fit.authoredFieldOfView
+            : camera.fieldOfView;
+    }
+
     void Awake()
     {
         cam = GetComponent<Camera>();

@@ -19,6 +19,8 @@ public class ContentScrollView : MonoBehaviour
     public bool IsSelectableCopy;
 
     const string ContentLayerName = "DeckViewer";
+    // Shape of the RenderTextures/DeckViewer texture, which the carpet's borders and the layouts' padding are authored for.
+    const float CaptureAspect = 16f / 9f;
     const string RitualPrefabPath = "Prefabs/View/ViewRitual3";
     const string TrinketPrefabPath = "Prefabs/View/ViewBuff";
 
@@ -140,6 +142,7 @@ public class ContentScrollView : MonoBehaviour
         // (its tiles repeat seamlessly), the lights exactly, so a long list never scrolls off the end of it.
         public Transform Carpets;
         public float CarpetBaseZ;
+        public float CarpetBaseWidth;
         public float CarpetPeriod;
         public Transform Lights;
         public float LightsBaseZ;
@@ -175,6 +178,7 @@ public class ContentScrollView : MonoBehaviour
     // Library: no hover popups on the card grid (the Library shows the hovered card in its own panel), an external
     // scroll bar per view, and a one-card detail section.
     bool _libraryMode;
+    float _borderScale = 1f; // carpet and side padding width, relative to the 16:9 they are authored for (FitCaptureTo)
     int _libraryHoverIndex = -1;
     Trinket _hoverTrinket;
     ScreenRectAnchor _trinketNameAnchor;
@@ -367,15 +371,7 @@ public class ContentScrollView : MonoBehaviour
         ClearInternal();
         _libraryMode = library;
         _libraryHoverIndex = -1;
-        // The Library's grid isn't 16:9: render the capture at the grid's aspect (the texture stretches back to it).
-        if (ScrollCamera != null)
-        {
-            Rect region = scrollRegion != null ? scrollRegion.rect : default;
-            if (library && region.height > 1f)
-                ScrollCamera.aspect = region.width / region.height;
-            else
-                ScrollCamera.ResetAspect();
-        }
+        FitCaptureTo(scrollRegion != null ? scrollRegion : GetContentView(ScreenName.DeckViewerScreen), fitBorders: !library);
         _activeLayout = library ? LibraryCardLayout : CardLayout;
         _mainSection.ScrollRegion = scrollRegion;
         RaisePopupsAbove(scrollRegion);
@@ -389,7 +385,7 @@ public class ContentScrollView : MonoBehaviour
     {
         ClearInternal();
         _libraryMode = false;
-        if (ScrollCamera != null) ScrollCamera.ResetAspect();
+        FitCaptureTo(GetPlayHistoryView(), fitBorders: true);
         _activeLayout = PlayHistoryLayout;
         _mainSection.ScrollRegion = null;
         RaisePopupsAbovePlayHistory();
@@ -519,7 +515,32 @@ public class ContentScrollView : MonoBehaviour
         _isActive = false;
         _libraryMode = false;
         BindScrollbarInternal(null, false);
-        if (ScrollCamera != null) ScrollCamera.ResetAspect();
+        FitCaptureTo(null, fitBorders: false);
+    }
+
+    // The capture texture is 16:9 and stretches over whatever image shows it, whose shape differs from screen to screen
+    // and with the monitor's. Rendering at that image's aspect undoes the stretch, so cards keep their proportions.
+    // With fitBorders the carpet is made narrower or wider to match, so its patterned borders stay at the image's edges.
+    void FitCaptureTo(RectTransform image, bool fitBorders)
+    {
+        _borderScale = 1f;
+        if (ScrollCamera != null)
+        {
+            Rect rect = image != null ? image.rect : default;
+            if (rect.width > 1f && rect.height > 1f)
+            {
+                ScrollCamera.aspect = rect.width / rect.height;
+                if (fitBorders) _borderScale = ScrollCamera.aspect / CaptureAspect;
+            }
+            else
+                ScrollCamera.ResetAspect();
+        }
+
+        if (_mainSection.Carpets == null)
+            return;
+        Vector3 scale = _mainSection.Carpets.localScale;
+        scale.x = _mainSection.CarpetBaseWidth * _borderScale;
+        _mainSection.Carpets.localScale = scale;
     }
 
     // ---- Library: close-up section and external scroll bars ----
@@ -872,9 +893,11 @@ public class ContentScrollView : MonoBehaviour
     object _hoverSubject;
 
     // The RawImage the play history is drawn into.
-    static RectTransform GetPlayHistoryView()
+    static RectTransform GetPlayHistoryView() => GetContentView(ScreenName.PlayHistoryScreen);
+
+    static RectTransform GetContentView(ScreenName screenName)
     {
-        if (ScreenHandler.Instance == null || !ScreenHandler.Instance.TryGetScreen(ScreenName.PlayHistoryScreen, out Screen screen))
+        if (ScreenHandler.Instance == null || !ScreenHandler.Instance.TryGetScreen(screenName, out Screen screen))
             return null;
 
         ContentScrollScreenHandler handler = screen.GetComponent<ContentScrollScreenHandler>();
@@ -1269,7 +1292,7 @@ public class ContentScrollView : MonoBehaviour
         GetCameraViewSize(
             section.Camera,
             section.Container,
-            layout.ViewPaddingX,
+            layout.ViewPaddingX * _borderScale,
             layout.ViewPaddingY,
             out float viewWidth,
             out float viewDepth);
@@ -1412,7 +1435,7 @@ public class ContentScrollView : MonoBehaviour
             if (copy.name == "Carpets")
             {
                 Vector3 scale = copy.transform.localScale;
-                scale.x *= SideCarpetWidthScale;
+                scale.x = _mainSection.CarpetBaseWidth * SideCarpetWidthScale;
                 copy.transform.localScale = scale;
                 // The main view may be scrolled, which moves its carpet and lights: copy them from where they rest.
                 SetLocalZ(copy.transform, _mainSection.CarpetBaseZ);
@@ -1465,6 +1488,7 @@ public class ContentScrollView : MonoBehaviour
         if (section.Carpets != null)
         {
             section.CarpetBaseZ = section.Carpets.localPosition.z;
+            section.CarpetBaseWidth = section.Carpets.localScale.x;
             section.CarpetPeriod = CarpetTileSpacing(section.Carpets, root);
         }
         if (section.Lights != null)
