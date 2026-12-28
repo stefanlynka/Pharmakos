@@ -35,7 +35,7 @@ public class ViewResources : MonoBehaviour
     {
         this.player = player;
 
-        GoldLabel.SetSummaryText("Used to play cards. You have " + player.GoldPerTurn + " gold to spend each turn");
+        GoldLabel.SetSummaryText("Used to play cards. Gain " + player.GoldPerTurn + " each turn and save up to " + Player.MaxBankedGold);
         BloodLabel.SetSummaryText("When a Player's life changes on your turn, gain that much Blood");
         BonesLabel.SetSummaryText("When a Follower dies on your turn, gain one Bone");
         CropsLabel.SetSummaryText("When a Follower is summoned on your turn, gain one Crop");

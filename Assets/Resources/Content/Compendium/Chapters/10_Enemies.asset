@@ -245,7 +245,7 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
-      Text: They have 50 health. Whatever your deck does best, expect it done back
+      Text: They have 40 health. Whatever your deck does best, expect it done back
         to you, so think about how your own strategy could be beaten before you choose
         this road. Beating the Fates for the first time earns the <link=styx-unlocks>Strings
         of Fate</link>.
@@ -290,7 +290,7 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
-      Text: It has 50 health. Beating the Gate for the first time earns <link=styx-unlocks>Gates
+      Text: It has 40 health. Beating the Gate for the first time earns <link=styx-unlocks>Gates
         Beyond</link>.
       Image: {fileID: 0}
       Caption: 
@@ -336,7 +336,7 @@ MonoBehaviour:
       ImageHeight: 0
     - Type: 0
       Text: And it remembers you. <b>The Lost Return</b> summons, each turn, a follower
-        you gave in <link=styx-tribute>Tribute</link> this run. The Throne has 60
+        you gave in <link=styx-tribute>Tribute</link> this run. The Throne has 50
         health. What you carry across the <link=styx>River Styx</link> is all you
         have against it; beat it and the run is won.
       Image: {fileID: 0}

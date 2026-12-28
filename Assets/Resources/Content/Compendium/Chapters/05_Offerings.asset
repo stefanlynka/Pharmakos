@@ -72,8 +72,8 @@ MonoBehaviour:
       Caption: 
       ImageHeight: 0
     - Type: 0
-      Text: 'Offerings <b>vanish at the end of your turn</b>, just as unspent Gold
-        does. A costly ritual takes a turn built for it: a follower that dies when
+      Text: 'Unlike Gold, offerings <b>vanish at the end of your turn</b>.
+        A costly ritual takes a turn built for it: a follower that dies when
         it enters makes Crop and Bone, an attack on the enemy makes Blood, a cheap
         spell makes Scroll.'
       Image: {fileID: 0}
