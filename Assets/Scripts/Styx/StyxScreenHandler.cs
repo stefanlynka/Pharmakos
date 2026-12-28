@@ -21,6 +21,8 @@ public class StyxScreenHandler : MonoBehaviour
     [Header("Text")]
     [TextArea] public string OfferingText = "You must leave what you have taken,\nand take what you have left.";
     [TextArea] public string ChoosingText = "This is what you will bring to the Final Boss.\nChoose up to two rituals to take with you.";
+    [Tooltip("Instead of ChoosingText when you never left a ritual behind, so there are none to choose from.")]
+    [TextArea] public string NoRitualsText = "You left no rituals behind.\nThis is all you take with you.";
     public string CrossButtonText = "Cross the Styx";
     public string ContinueButtonText = "Continue";
 
@@ -61,9 +63,9 @@ public class StyxScreenHandler : MonoBehaviour
         SetButton(null, false);
     }
 
-    public void ShowChoosing()
+    public void ShowChoosing(bool anyRituals)
     {
-        SetInstruction(ChoosingText, instant: false);
+        SetInstruction(anyRituals ? ChoosingText : NoRitualsText, instant: false);
         SetButton(ContinueButtonText, true);
     }
 
