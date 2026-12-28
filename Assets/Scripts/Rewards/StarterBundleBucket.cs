@@ -19,6 +19,15 @@ public class StarterBundleBucket : MonoBehaviour
 
     public ViewBuff ViewTrinket;
 
+    [Range(0f, 1f)]
+    [Tooltip("How strongly this row glows while the pointer is over it and it isn't the chosen one (the chosen row's glow is 1).")]
+    public float HoverGlow = 0.35f;
+    [Tooltip("Seconds the hover glow takes to fade in or out.")]
+    public float HoverFade = 0.12f;
+
+    bool selected;
+    float hover;
+
     void Awake()
     {
         EnsureCardHighlight();
@@ -69,10 +78,40 @@ public class StarterBundleBucket : MonoBehaviour
 
     public void SetSelected(bool selected)
     {
-        EnsureCardHighlight();
+        this.selected = selected;
+        ApplyGlow();
+    }
 
-        if (CardHighlightEffect != null)
-            CardHighlightEffect.SetActive(selected);
+    void OnDisable()
+    {
+        hover = 0f;
+    }
+
+    void Update()
+    {
+        float target = IsHovered() ? 1f : 0f;
+        if (Mathf.Approximately(hover, target))
+            return;
+
+        hover = Mathf.MoveTowards(hover, target, Time.unscaledDeltaTime / Mathf.Max(0.01f, HoverFade));
+        ApplyGlow();
+    }
+
+    /// <summary>The pointer is over the row or any of its pieces: clicking any of them picks this bundle.</summary>
+    bool IsHovered()
+    {
+        ViewTarget over = MenuSelectionHandler.Instance != null ? MenuSelectionHandler.Instance.CurrentHover : null;
+        return over != null && (over == ViewTarget || over.transform.IsChildOf(transform));
+    }
+
+    void ApplyGlow()
+    {
+        EnsureCardHighlight();
+        if (CardHighlightEffect == null)
+            return;
+
+        CardHighlightEffect.IntensityScale = selected ? 1f : hover * HoverGlow;
+        CardHighlightEffect.SetActive(selected || hover > 0f);
     }
 
     // The glow preset (ChoiceLarge) is assigned on the Highlight object in the prefab. Its band is widened in the
