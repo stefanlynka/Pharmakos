@@ -118,9 +118,11 @@ public class GameOverScreen : Screen
 
         bool god = HubrisRules.GodFight && !string.IsNullOrEmpty(HubrisRules.CurrentGod);
         FightName.text = god ? HubrisRules.DisplayName(HubrisRules.CurrentGod) : progression.GetCurrentFightDisplayName();
-        Sprite portrait = controller.Player2 != null && controller.Player2.PlayerDetails != null
+        // A god shows the face it wore on the board.
+        Sprite portrait = god ? HubrisGods.Portrait(HubrisRules.CurrentGod, 1f)
+            : controller.Player2 != null && controller.Player2.PlayerDetails != null
             ? Resources.Load<Sprite>("Images/Portraits/" + controller.Player2.PlayerDetails.PortraitName) : null;
-        Portrait.transform.parent.gameObject.SetActive(portrait != null && !god);
+        Portrait.transform.parent.gameObject.SetActive(portrait != null);
         Portrait.sprite = portrait;
 
         AgainLabel.text = controller.IsTutorialRun ? TutorialLabel : NewRunLabel;
