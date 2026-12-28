@@ -51,4 +51,5 @@ price pucks and loom model are inactive, not deleted). The stock hangs on thread
   the camera). It rests on `LyreStand` (child of `LyreAndShears`, so they move together): a turned black-glaze column
   on a tripod with a curved cradle under the soundbox, built by `Tools/Blender/build_lyre_stand.py`
   (`Resources/Models/Meshes/LyreStand.fbx`, materials `LoomPost` + `LyreStandLine`). Its foot is behind Continue.
-- **Title** (`ShopScreen.prefab/ShopText`): anchored bottom centre at x -170 (under the carpet), scale 0.62.
+- **Title** (`ShopScreen.prefab/ShopText`): anchored bottom centre at x -170 (under the carpet), scale 0.62. Its `Price` line
+  says what the threads mean (one heartstring each); reword it if the threads stop being the price.
