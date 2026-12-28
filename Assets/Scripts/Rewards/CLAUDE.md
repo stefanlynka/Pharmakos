@@ -62,8 +62,8 @@ shade of the body; Ember: crisp, deep red-brown rim).
   half as strong: at the same opacity its larger frame showed smears.
 - **Market:** the Fates' loom (see `Assets/Scripts/Shop/CLAUDE.md`), not the altar.
 - **Starting devotion = Hecate's crossroads:** key band (Hecate is the key-bearer); `Atmosphere/InkLayer`, a cold
-- **Devotion rows** glow faintly under the pointer (`StarterBundleBucket.HoverGlow`), wherever on the row it is; the chosen row keeps the full glow.
   ground fog over the whole floor.
+- **Devotion rows** glow faintly under the pointer (`StarterBundleBucket.HoverGlow`), wherever on the row it is; the chosen row keeps the full glow.
 - **Card + trinket rewards = the fight's aftermath:** key band; `Atmosphere`: drifting brown battle smoke (Ink sprites)
   and small embers rising (FireEmber, HDR tint); the side fires turned down to 0.8 and warmer, the fires dying.
 - Edit-mode renders differ from play: particles and strokes only run in play, and the grading saturates warm props.
