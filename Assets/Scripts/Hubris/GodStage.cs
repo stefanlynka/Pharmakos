@@ -197,12 +197,18 @@ public class GodStage : MonoBehaviour
             layer.gameObject.SetActive(false);
         }
 
+        FindLights();
+    }
+
+    // The stage is made with the HUD, which can be before the board is switched on (Find skips what's off), so this
+    // is tried again when a god's look is taken.
+    void FindLights()
+    {
+        if (lights.Count > 0) return;
         GameObject root = GameObject.Find(LightsPath);
-        if (root == null)
-            Debug.LogWarning("GodStage: no lights at " + LightsPath);
-        else
-            foreach (Light light in root.GetComponentsInChildren<Light>(true))
-                lights.Add(new BoardLight { Light = light, Color = light.color, Intensity = light.intensity, Flickers = light.GetComponent<TorchFlickerLight>() != null });
+        if (root == null) return;
+        foreach (Light light in root.GetComponentsInChildren<Light>(true))
+            lights.Add(new BoardLight { Light = light, Color = light.color, Intensity = light.intensity, Flickers = light.GetComponent<TorchFlickerLight>() != null });
     }
 
     void OnDestroy()
@@ -214,6 +220,8 @@ public class GodStage : MonoBehaviour
 
     void TakeLook(string god)
     {
+        FindLights();
+        if (lights.Count == 0) Debug.LogWarning("GodStage: no lights at " + LightsPath);
         look = Array.Find(looks, l => l.God == god);
         set = Array.Find(sets, s => s.God == god);
         stormColour = look != null ? look.Light : god == "Zeus" ? zeusStorm : HubrisRules.ColourOf(god);
