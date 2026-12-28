@@ -483,6 +483,8 @@ public class ContentScrollView : MonoBehaviour
                     descriptionData = new PlayerEffectDescriptionData { Description = hiddenText ?? "", Icon = null };
                 view.SetBuffData(trinket.MyEffect, descriptionData);
                 view.SetVisible(true);
+                if (!veiled && view.SummaryText != null)
+                    view.SummaryText.text = GameFonts.WithDisplayTitle(GameFonts.TrinketText(trinket.Name, descriptionData.Description));
                 if (veiled)
                 {
                     if (view.SummaryText != null) view.SummaryText.alpha *= hiddenTextAlpha;
