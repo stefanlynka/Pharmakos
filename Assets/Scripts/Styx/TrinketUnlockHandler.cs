@@ -1,16 +1,19 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
 /// Shown the first time the player defeats the Fates or Gate boss. The unlocked
-/// trinket is the shears or hammer in StyxTrinketUnlockArea; hovering it shows the effect.
+/// trinket is the shears or hammer in StyxTrinketUnlockArea, with its name and effect on the plaque below it.
 /// </summary>
 public class TrinketUnlockHandler : MonoBehaviour
 {
     [Header("Scene References")]
     public Button ContinueButton;
     public StyxTrinketUnlockArea Area;
+    public TMP_Text NameText;
+    public TMP_Text DescriptionText;
 
     Action onContinue;
 
@@ -34,6 +37,8 @@ public class TrinketUnlockHandler : MonoBehaviour
         }
 
         Area.Show(trinket);
+        if (NameText != null) NameText.text = trinket.Name;
+        if (DescriptionText != null) DescriptionText.text = trinket.Description;
 
         Camera selectionCamera = Area.AreaCamera;
         if (View.Instance != null && View.Instance.MenuSelectionHandler != null)
