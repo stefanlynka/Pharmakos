@@ -27,6 +27,22 @@ public class AspectFitCamera : MonoBehaviour
         authoredFieldOfView = cam.fieldOfView;
     }
 
+    void OnEnable()
+    {
+        // Before anything frames itself with this camera's view (the map picks its starting spot as it opens).
+        Fit();
+    }
+
+    /// <summary>
+    /// The camera's 16:9 field of view, which is what a camera move should read and write: the widened one is put on top
+    /// afterwards, and writing that back would widen it twice.
+    /// </summary>
+    public static float AuthoredFieldOfView(Camera camera)
+    {
+        AspectFitCamera fit = camera.GetComponent<AspectFitCamera>();
+        return fit != null && fit.lastAspect > 0f ? fit.authoredFieldOfView : camera.fieldOfView;
+    }
+
     void OnDisable()
     {
         if (cam != null) cam.fieldOfView = authoredFieldOfView;
@@ -34,6 +50,11 @@ public class AspectFitCamera : MonoBehaviour
     }
 
     void LateUpdate()
+    {
+        Fit();
+    }
+
+    void Fit()
     {
         if (cam == null || cam.orthographic) return;
 

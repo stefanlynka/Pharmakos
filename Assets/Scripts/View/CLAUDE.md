@@ -6,6 +6,7 @@
 - `DeckViewer.MyButton` references the scene's `MyDeckButtonScreen/DeckButton`. `TutorialSpotlight` finds End Turn by its label text "End Turn", so keep that label.
 - One `ButtonFeedback` per button. Duplicates fight over the label colour every frame.
 - **Cards cast real shadows** (`CardBasic`, `TextBack*`, `StatDivider` are ShadowCasting On). Under a hard spot light with no fill, like the temple's overhead `OverworldMainLight`, a card flying high above a surface throws a pitch-black rectangle that can sweep in before the card is on screen. `TempleHandler` therefore switches a card's casters off while it's in the air and back on within `ShadowLandingDistance` of a slot (and on pool release). Do the same for any new screen that flies cards over a lit surface.
+- **Other screen shapes:** `AspectFitCamera` (on both combat cameras and every 3D screen camera) keeps the 16:9 width on narrower screens such as the Steam Deck by widening the vertical FOV at runtime. Code that moves a camera's FOV must read `AspectFitCamera.AuthoredFieldOfView(cam)`, not `cam.fieldOfView`, or the widening is applied twice and sticks. Screen cameras clear to black, never the skybox: taller or wider views see past the edge of a place. **Tools > Display > Add Aspect Fit To Screen Cameras** does both; add a new screen's camera to its list. Check new screens at 1280x800.
 
 ## Highlights
 
