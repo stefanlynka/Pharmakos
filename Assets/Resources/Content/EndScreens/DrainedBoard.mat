@@ -33,7 +33,7 @@ Material:
     - _Colour: 0.12
     - _Drain: 0
     - _Edge: 0.05
-    - _Light: 0.24
+    - _Light: 0.17
     m_Colors:
     - _Tint: {r: 0.93, g: 0.86, b: 0.76, a: 1}
   m_BuildTextureStacks: []

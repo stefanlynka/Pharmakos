@@ -66128,8 +66128,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -455.3, y: 319.8}
-  m_SizeDelta: {x: 287.9, y: 129.1}
+  m_AnchoredPosition: {x: -455.3, y: 322}
+  m_SizeDelta: {x: 236, y: 84}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &780121239
 MonoBehaviour:
@@ -78198,7 +78198,7 @@ MonoBehaviour:
   DimBrightness: 0.5
   LabelColor: {r: 0.007, g: 0.0056, b: 0.0052, a: 1}
   RewardColor: '#070504'
-  RewardSizePercent: 76
+  RewardSizePercent: 70
 --- !u!1 &1102828366
 GameObject:
   m_ObjectHideFlags: 0
@@ -79187,7 +79187,7 @@ MonoBehaviour:
   DimBrightness: 0.5
   LabelColor: {r: 0.007, g: 0.0056, b: 0.0052, a: 1}
   RewardColor: '#070504'
-  RewardSizePercent: 76
+  RewardSizePercent: 70
 --- !u!1 &1142811457
 GameObject:
   m_ObjectHideFlags: 0
@@ -86454,7 +86454,7 @@ MonoBehaviour:
   DimBrightness: 0.5
   LabelColor: {r: 0.007, g: 0.0056, b: 0.0052, a: 1}
   RewardColor: '#070504'
-  RewardSizePercent: 76
+  RewardSizePercent: 70
 --- !u!1 &1253211709
 GameObject:
   m_ObjectHideFlags: 0
@@ -86794,6 +86794,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4726692789630496244, guid: 335180799149210438c7771f125fdf6e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5797586424516021828, guid: 335180799149210438c7771f125fdf6e, type: 3}
+      propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7462807169327442004, guid: 335180799149210438c7771f125fdf6e, type: 3}
@@ -110585,8 +110589,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.22503662, y: 0.5}
-  m_SizeDelta: {x: -90.45005, y: -71.599976}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: -20, y: -16}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1703153934
 MonoBehaviour:
@@ -110635,13 +110639,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 42.65
-  m_fontSizeBase: 36
+  m_fontSize: 34
+  m_fontSizeBase: 34
   m_fontWeight: 400
-  m_enableAutoSizing: 1
+  m_enableAutoSizing: 0
   m_fontSizeMin: 12
   m_fontSizeMax: 72
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -124883,7 +124887,7 @@ MonoBehaviour:
   DimBrightness: 0.5
   LabelColor: {r: 0.007, g: 0.0056, b: 0.0052, a: 1}
   RewardColor: '#070504'
-  RewardSizePercent: 76
+  RewardSizePercent: 70
 --- !u!1 &1903942446
 GameObject:
   m_ObjectHideFlags: 0
@@ -124962,8 +124966,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 173.5, y: 319.8}
-  m_SizeDelta: {x: 287.9, y: 129.1}
+  m_AnchoredPosition: {x: 173.5, y: 322}
+  m_SizeDelta: {x: 190, y: 84}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &1910981007
 MonoBehaviour:
@@ -137110,8 +137114,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.22503662, y: 0.5}
-  m_SizeDelta: {x: -90.45005, y: -71.599976}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: -20, y: -16}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2056111081
 MonoBehaviour:
@@ -137160,13 +137164,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 41.3
-  m_fontSizeBase: 36
+  m_fontSize: 34
+  m_fontSizeBase: 34
   m_fontWeight: 400
-  m_enableAutoSizing: 1
+  m_enableAutoSizing: 0
   m_fontSizeMin: 12
   m_fontSizeMax: 72
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -153553,6 +153557,18 @@ PrefabInstance:
     - target: {fileID: 7330798667087684751, guid: 1e15ef0f4307c8b4da4c80f819342eee, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7424678981455669838, guid: 1e15ef0f4307c8b4da4c80f819342eee, type: 3}
+      propertyPath: StyxBackdropTint.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7424678981455669838, guid: 1e15ef0f4307c8b4da4c80f819342eee, type: 3}
+      propertyPath: StyxBackdropTint.g
+      value: 0.95
+      objectReference: {fileID: 0}
+    - target: {fileID: 7424678981455669838, guid: 1e15ef0f4307c8b4da4c80f819342eee, type: 3}
+      propertyPath: StyxBackdropTint.r
+      value: 0.55
       objectReference: {fileID: 0}
     - target: {fileID: 8123456789012345001, guid: 1e15ef0f4307c8b4da4c80f819342eee, type: 3}
       propertyPath: m_IsActive

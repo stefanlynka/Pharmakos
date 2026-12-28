@@ -88,7 +88,7 @@ namespace Pharmakos.Events
             {
                 Label.text = string.IsNullOrEmpty(reward)
                     ? choice
-                    : choice + "\n<size=" + RewardSizePercent + "%><color=" + RewardColor + ">" + GameFonts.InDisplayFont(reward) + "</color></size>";
+                    : choice + "\n<size=" + RewardSizePercent + "%><color=" + RewardColor + ">" + "<b>" + GameFonts.InDisplayFont(reward) + "</b></color></size>";
             }
             state = State.Idle;
             blend = 0f;

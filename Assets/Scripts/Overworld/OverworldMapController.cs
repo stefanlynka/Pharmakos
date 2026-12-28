@@ -57,6 +57,14 @@ public class OverworldMapController : MonoBehaviour
     [Tooltip("Maximum local Z for the camera (relative to its parent).")]
     public float CameraMaxZ = 80f;
 
+    [Tooltip("How high up the screen the current hex sits when the map opens (0 = bottom, 0.5 = middle), so the road ahead fills the rest.")]
+    [Range(0.1f, 0.5f)]
+    public float CurrentNodeScreenHeight = 0.27f;
+
+    [Tooltip("Near the end of the road the view stops moving on once the last row is this high up the screen.")]
+    [Range(0.5f, 1f)]
+    public float LastRowScreenHeight = 0.86f;
+
     [Tooltip("Height of the player icon above the node.")]
     public float PlayerIconHeight = 0.5f;
 
@@ -486,8 +494,8 @@ public class OverworldMapController : MonoBehaviour
     }
 
     /// <summary>
-    /// Pans the overworld camera so the view center falls on <see cref="_currentNode"/>.
-    /// Keeps the current zoom height (local Y).
+    /// Pans the overworld camera so <see cref="_currentNode"/> sits at <see cref="CurrentNodeScreenHeight"/>, with the
+    /// rows ahead above it. Keeps the current zoom height (local Y).
     /// </summary>
     void CenterCameraOnCurrentNode()
     {
@@ -504,20 +512,31 @@ public class OverworldMapController : MonoBehaviour
         Vector3 nodeLocal = camParent.InverseTransformPoint(displayNode.transform.position);
         Vector3 local = camTransform.localPosition;
 
-        float pitchRad = camTransform.localEulerAngles.x * Mathf.Deg2Rad;
-        float sinPitch = Mathf.Sin(pitchRad);
-        if (Mathf.Abs(sinPitch) < 1e-4f)
-            return;
+        float focusZ = CameraZToSee(cam, nodeLocal, CurrentNodeScreenHeight);
 
-        float cosPitch = Mathf.Cos(pitchRad);
-        float t = (nodeLocal.y - local.y) / (-sinPitch);
-        float focusZ = nodeLocal.z - t * cosPitch;
+        Vector3 last = nodeLocal;
+        foreach (OverworldMapNode node in _allNodes)
+        {
+            if (node == null || !node.gameObject.activeInHierarchy) continue;
+            Vector3 position = camParent.InverseTransformPoint(node.transform.position);
+            if (position.z > last.z) last = position;
+        }
+        focusZ = Mathf.Min(focusZ, CameraZToSee(cam, last, LastRowScreenHeight));
 
         local.x = Mathf.Clamp(nodeLocal.x, CameraMinX, CameraMaxX);
         local.z = Mathf.Clamp(focusZ, CameraMinZ, CameraMaxZ);
         camTransform.localPosition = local;
 
         _cameraPanVelocityLocal = Vector2.zero;
+    }
+
+    /// <summary>The camera's local Z that puts a point (in its parent's space) at a height on the screen, 0 to 1.</summary>
+    static float CameraZToSee(Camera cam, Vector3 point, float screenHeight)
+    {
+        Vector3 local = cam.transform.localPosition;
+        float halfView = Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad);
+        float pitch = cam.transform.localEulerAngles.x * Mathf.Deg2Rad + Mathf.Atan((0.5f - screenHeight) * 2f * halfView);
+        return point.z - (local.y - point.y) / Mathf.Tan(Mathf.Max(pitch, 0.1f));
     }
 
     public void RefreshHeartstrings()
