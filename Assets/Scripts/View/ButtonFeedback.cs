@@ -127,6 +127,20 @@ public class ButtonFeedback : MonoBehaviour, IPointerEnterHandler, IPointerExitH
             labelBaseColors[i] = labels[i] != null ? labels[i].color : Color.white;
     }
 
+    /// <summary>Colours a tab: the clay's tint and the label's resting colour (hover still warms the label).</summary>
+    public static void PaintTab(Button button, Color clay, Color label)
+    {
+        if (button == null) return;
+        if (button.targetGraphic != null) button.targetGraphic.color = clay;
+
+        foreach (TMP_Text text in button.GetComponentsInChildren<TMP_Text>(true))
+            text.color = label;
+        ButtonFeedback feedback = button.GetComponent<ButtonFeedback>();
+        if (feedback == null) return;
+        feedback.CaptureLabelColors();
+        feedback.Apply();
+    }
+
     bool Interactable => selectable == null || selectable.IsInteractable();
 
     // True while InputGuard's click-catcher overlay has stolen the pointer from us but the mouse is still

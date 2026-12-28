@@ -1748,7 +1748,9 @@ MonoBehaviour:
 
     and take what you have
     left.'
-  ChoosingText: You may only take two rituals with you.
+  ChoosingText: 'You may only take
+
+    two rituals with you.'
   CrossButtonText: Cross the Styx
   ContinueButtonText: Continue
   TextFadeDuration: 0.4
