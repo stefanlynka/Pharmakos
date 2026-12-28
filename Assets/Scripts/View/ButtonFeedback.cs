@@ -32,6 +32,7 @@ public class ButtonFeedback : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     Selectable selectable;
     TMP_Text[] labels;
     Color[] labelBaseColors;
+    Color[] labelAuthoredColors;
     Vector3 baseScale;
     bool hovered;
     bool pressed;
@@ -41,10 +42,12 @@ public class ButtonFeedback : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 
     void Awake()
     {
+        if (labels != null) return; // ShowTab got here first
         selectable = GetComponent<Selectable>();
         baseScale = transform.localScale;
         labels = GetComponentsInChildren<TMP_Text>(true);
         CaptureLabelColors();
+        labelAuthoredColors = labelBaseColors;
     }
 
     void OnEnable()
@@ -125,6 +128,23 @@ public class ButtonFeedback : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         labelBaseColors = new Color[labels.Length];
         for (int i = 0; i < labels.Length; i++)
             labelBaseColors[i] = labels[i] != null ? labels[i].color : Color.white;
+    }
+
+    /// <summary>
+    /// Shows a button used as a tab: its clay in <paramref name="fill"/>, and its label in the authored colour while it's
+    /// the open tab or <paramref name="unselectedLabel"/> while it isn't (dark letters vanish on the darker clay).
+    /// </summary>
+    public static void ShowTab(Button tab, bool selected, Color fill, Color unselectedLabel)
+    {
+        if (tab == null) return;
+        if (tab.targetGraphic != null) tab.targetGraphic.color = fill;
+        ButtonFeedback feedback = tab.GetComponent<ButtonFeedback>();
+        if (feedback == null) return;
+        if (feedback.labels == null) feedback.Awake(); // its screen hasn't been on yet
+        feedback.labelBaseColors = selected
+            ? feedback.labelAuthoredColors
+            : System.Array.ConvertAll(feedback.labelAuthoredColors, _ => unselectedLabel);
+        feedback.Apply();
     }
 
     bool Interactable => selectable == null || selectable.IsInteractable();

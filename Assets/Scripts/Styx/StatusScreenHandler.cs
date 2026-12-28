@@ -75,6 +75,8 @@ public class StatusScreenHandler : MonoBehaviour
     [Header("Tab Colors")]
     public Color TabColor = new Color(0.64f, 0.64f, 0.64f, 1f);
     public Color TabSelectedColor = Color.white;
+    [Tooltip("Label of a tab that isn't open: light, since dark letters vanish on its darker clay.")]
+    public Color TabLabelColor = new Color(0.91f, 0.863f, 0.761f, 1f);
 
     const float HeaderTopPadding = 6f;
     const float HeaderSpacing = 12f;
@@ -157,8 +159,8 @@ public class StatusScreenHandler : MonoBehaviour
 
     void Rebuild()
     {
-        CurrentTabButton.targetGraphic.color = styxTabActive ? TabColor : TabSelectedColor;
-        StyxTabButton.targetGraphic.color = styxTabActive ? TabSelectedColor : TabColor;
+        ButtonFeedback.ShowTab(CurrentTabButton, !styxTabActive, styxTabActive ? TabColor : TabSelectedColor, TabLabelColor);
+        ButtonFeedback.ShowTab(StyxTabButton, styxTabActive, styxTabActive ? TabSelectedColor : TabColor, TabLabelColor);
         List<Card> deck = styxTabActive
             ? Controller.Instance.StyxRunState.GetStyxDeck()
             : Controller.Instance.HumanPlayerDetails.DeckBlueprint[0];

@@ -107,6 +107,8 @@ public class LibraryScreen : MonoBehaviour
     [Header("Tab Colors")]
     public Color TabColor = new Color(0.64f, 0.64f, 0.64f, 1f);
     public Color TabSelectedColor = Color.white;
+    [Tooltip("Label of a tab that isn't open: light, since dark letters vanish on its darker clay.")]
+    public Color TabLabelColor = new Color(0.91f, 0.863f, 0.761f, 1f);
 
     bool open;
     Screen screen;
@@ -375,11 +377,8 @@ public class LibraryScreen : MonoBehaviour
         }
     }
 
-    void SetTabColor(Button button, bool selected)
-    {
-        if (button != null && button.targetGraphic != null)
-            button.targetGraphic.color = selected ? TabSelectedColor : TabColor;
-    }
+    void SetTabColor(Button button, bool selected) =>
+        ButtonFeedback.ShowTab(button, selected, selected ? TabSelectedColor : TabColor, TabLabelColor);
 
     static bool Seen(Card card) => LibraryRecord.IsSeen(LibraryRecord.Kind.Card, card.GetType().Name);
 

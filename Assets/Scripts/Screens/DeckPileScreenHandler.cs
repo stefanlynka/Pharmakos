@@ -47,6 +47,8 @@ public class DeckPileScreenHandler : MonoBehaviour
     [Header("Tab Colors")]
     public Color TabColor = new Color(0.64f, 0.64f, 0.64f, 1f);
     public Color TabSelectedColor = Color.white;
+    [Tooltip("Label of a tab that isn't open: light, since dark letters vanish on its darker clay.")]
+    public Color TabLabelColor = new Color(0.91f, 0.863f, 0.761f, 1f);
 
     Player shownPlayer;
     bool fullDeckTab;
@@ -159,8 +161,8 @@ public class DeckPileScreenHandler : MonoBehaviour
                 : cards.Count == 1 ? DrawPileSingularSubtitle
                 : string.Format(DrawPileSubtitle, cards.Count);
 
-            if (DrawPileTab != null) DrawPileTab.targetGraphic.color = fullDeckTab ? TabColor : TabSelectedColor;
-            if (FullDeckTab != null) FullDeckTab.targetGraphic.color = fullDeckTab ? TabSelectedColor : TabColor;
+            ButtonFeedback.ShowTab(DrawPileTab, !fullDeckTab, fullDeckTab ? TabColor : TabSelectedColor, TabLabelColor);
+            ButtonFeedback.ShowTab(FullDeckTab, fullDeckTab, fullDeckTab ? TabSelectedColor : TabColor, TabLabelColor);
         }
 
         ContentScrollView.ShowCards(Sorted(cards), DeckContent != null ? DeckContent.rectTransform : null);
