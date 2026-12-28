@@ -254,7 +254,7 @@ public abstract class DraftTrinket : Trinket<DraftTrinketEffectDef>, IDraftConte
         AvailableAsStartingTrinket = false;
 
         // The Library's trinket cells are small: one title line, with the god or sinner in brackets.
-        Description = "<b>" + name + "</b>" + (source != null ? " <i>(" + source + ")</i>" : "") + "\n" + text;
+        Description = HubrisHeading.For(name, source) + "\n" + text;
     }
 
     public override PlayerEffectDescriptionData GetDescriptionData()
@@ -288,4 +288,15 @@ public class DraftTrinketEffectDef : TrinketPlayerEffect
     }
 
     protected override string GetDescription() => "A draft: no effect yet";
+}
+
+/// <summary>The opening of a favour's, blessing's or anathema's text: its name, and under it, smaller, whose it is.</summary>
+public static class HubrisHeading
+{
+    public static string For(string name, string source)
+    {
+        string heading = "<b>" + name + "</b>";
+        return string.IsNullOrEmpty(source) ? heading
+            : heading + "\n<size=80%><i>" + char.ToUpperInvariant(source[0]) + source.Substring(1) + "</i></size>";
+    }
 }
