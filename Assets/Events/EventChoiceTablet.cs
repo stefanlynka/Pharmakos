@@ -54,6 +54,8 @@ namespace Pharmakos.Events
         public string RewardColor = "#070504";
         [Tooltip("Reward line size, percent of the choice text.")]
         public int RewardSizePercent = 76;
+        [Tooltip("Bold, with the letters drawn a little closer: Cinzel's thin strokes fade out at this size, and the reward is what the choice hangs on.")]
+        public bool RewardBold = true;
 
         public int OptionIndex { get; private set; } = -1;
         public bool Selectable { get; private set; }
@@ -86,9 +88,11 @@ namespace Pharmakos.Events
             Selectable = selectable;
             if (Label != null)
             {
+                string rewardLine = GameFonts.InDisplayFont(reward);
+                if (RewardBold) rewardLine = "<b><cspace=-0.05em>" + rewardLine + "</cspace></b>";
                 Label.text = string.IsNullOrEmpty(reward)
                     ? choice
-                    : choice + "\n<size=" + RewardSizePercent + "%><color=" + RewardColor + ">" + GameFonts.InDisplayFont(reward) + "</color></size>";
+                    : choice + "\n<size=" + RewardSizePercent + "%><color=" + RewardColor + ">" + rewardLine + "</color></size>";
             }
             state = State.Idle;
             blend = 0f;
