@@ -65,6 +65,10 @@ public class OverworldMapController : MonoBehaviour
     [Range(0.5f, 1f)]
     public float LastRowScreenHeight = 0.86f;
 
+    [Range(0f, 1f)]
+    [Tooltip("How far the map can be panned: the first and last rows never pass this height on the screen (0 bottom, 1 top), so some of the road always shows. Camera Min/Max Z still apply.")]
+    public float PanLimitScreenHeight = 0.5f;
+
     [Tooltip("Height of the player icon above the node.")]
     public float PlayerIconHeight = 0.5f;
 
@@ -81,6 +85,12 @@ public class OverworldMapController : MonoBehaviour
     private float _cameraScrollTargetY;
     private float _cameraScrollSmoothVelocity;
     private bool _cameraScrollInitialized;
+    // The button that opened the map is often at the bottom of the screen, inside the edge strip. Edge panning waits
+    // until the cursor has left the strip once, so the map doesn't slide away as it opens.
+    private bool _edgePanArmed;
+    // The rows furthest from and nearest to the end of the road, in the camera parent's space.
+    private Vector3 _firstRowLocal;
+    private Vector3 _lastRowLocal;
     private OverworldMapNode _currentNode;
     private HashSet<Vector2Int> _clearedNodes = new HashSet<Vector2Int>();
     private OverworldMapNode[] _allNodes;
@@ -514,13 +524,18 @@ public class OverworldMapController : MonoBehaviour
 
         float focusZ = CameraZToSee(cam, nodeLocal, CurrentNodeScreenHeight);
 
+        Vector3 first = nodeLocal;
         Vector3 last = nodeLocal;
         foreach (OverworldMapNode node in _allNodes)
         {
             if (node == null || !node.gameObject.activeInHierarchy) continue;
             Vector3 position = camParent.InverseTransformPoint(node.transform.position);
             if (position.z > last.z) last = position;
+            if (position.z < first.z) first = position;
         }
+        _firstRowLocal = first;
+        _lastRowLocal = last;
+        _edgePanArmed = false;
         focusZ = Mathf.Min(focusZ, CameraZToSee(cam, last, LastRowScreenHeight));
 
         local.x = Mathf.Clamp(nodeLocal.x, CameraMinX, CameraMaxX);
@@ -665,15 +680,19 @@ public class OverworldMapController : MonoBehaviour
         local.y = Mathf.Clamp(local.y, CameraMinY, CameraMaxY);
 
         local.x = Mathf.Clamp(local.x, CameraMinX, CameraMaxX);
-        local.z = Mathf.Clamp(local.z, CameraMinZ, CameraMaxZ);
+        // The limits below are measured from the camera where it stood at the start of this frame.
+        float minZ = Mathf.Max(CameraMinZ, CameraZToSee(cam, _firstRowLocal, PanLimitScreenHeight));
+        float maxZ = Mathf.Min(CameraMaxZ, CameraZToSee(cam, _lastRowLocal, PanLimitScreenHeight));
+        if (maxZ < minZ) maxZ = minZ;
+        local.z = Mathf.Clamp(local.z, minZ, maxZ);
 
         if (local.x <= CameraMinX && _cameraPanVelocityLocal.x < 0f)
             _cameraPanVelocityLocal.x = 0f;
         if (local.x >= CameraMaxX && _cameraPanVelocityLocal.x > 0f)
             _cameraPanVelocityLocal.x = 0f;
-        if (local.z <= CameraMinZ && _cameraPanVelocityLocal.y < 0f)
+        if (local.z <= minZ && _cameraPanVelocityLocal.y < 0f)
             _cameraPanVelocityLocal.y = 0f;
-        if (local.z >= CameraMaxZ && _cameraPanVelocityLocal.y > 0f)
+        if (local.z >= maxZ && _cameraPanVelocityLocal.y > 0f)
             _cameraPanVelocityLocal.y = 0f;
 
         t.localPosition = local;
@@ -711,7 +730,9 @@ public class OverworldMapController : MonoBehaviour
         else if (mouse.y >= screenHeight - margin)
             z = 1f;
 
-        return new Vector2(x, z);
+        if (x == 0f && z == 0f)
+            _edgePanArmed = true;
+        return _edgePanArmed ? new Vector2(x, z) : Vector2.zero;
     }
 
     static bool IsPointerOverButton()
