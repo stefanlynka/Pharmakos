@@ -34775,6 +34775,24 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 504926022}
   m_Mesh: {fileID: 4300000, guid: 7f531f0e9e20b4b47a2a1459f6746bc7, type: 2}
+--- !u!1 &509249000 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4663376125739109402, guid: 3def01b7f6d5f9d4cbb9aa730b005846, type: 3}
+  m_PrefabInstance: {fileID: 8264667377998604289}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &509249006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 509249000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f22c42e6a9696d84ab61f292548deff7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Delay: 1
 --- !u!1001 &509434645
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -154838,7 +154856,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4663376125739109402, guid: 3def01b7f6d5f9d4cbb9aa730b005846, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 509249006}
   m_SourcePrefab: {fileID: 100100000, guid: 3def01b7f6d5f9d4cbb9aa730b005846, type: 3}
 --- !u!114 &8264667377998604290 stripped
 MonoBehaviour:
