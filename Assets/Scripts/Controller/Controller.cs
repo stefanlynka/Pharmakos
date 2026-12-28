@@ -1302,6 +1302,7 @@ public class Controller : MonoBehaviour
         if (Player1.Health <= 0)
         {
             HubrisRules.OnFightEnded(won: false);
+            LayHandToRest();
             // The defeat screen keeps the board as it was at the killing blow.
             if (ScreenHandler.Instance.TryGetScreen(ScreenName.GameOver, out Screen gameOver))
                 (gameOver as GameOverScreen)?.HoldBoard();
@@ -1320,6 +1321,13 @@ public class Controller : MonoBehaviour
         }
 
         return false;
+    }
+
+    // The board stops updating when a fight ends: without this a hovered card stays raised over what follows.
+    static void LayHandToRest()
+    {
+        View.Instance.SelectionHandler.CurrentHover = null;
+        View.Instance.Player1.HandHandler.UpdateHand();
     }
 
     // The live opponent has been killed. Card views stay until the defeat fade is black.
@@ -1377,9 +1385,7 @@ public class Controller : MonoBehaviour
         View.Instance.TurnIsEnding = false;
         View.Instance.WaitingForTurnBanner = false;
         View.Instance.DoingEndOfTurnActions = false;
-        // The board stops updating here: lay the hand to rest first, or a hovered card stays raised over the animation.
-        View.Instance.SelectionHandler.CurrentHover = null;
-        View.Instance.Player1.HandHandler.UpdateHand();
+        LayHandToRest();
 
         // A god beaten (Hubris): "{God} relents" over the board, then the fade to its reward (GodRewards).
         if (GodRewards.Pending != null)
