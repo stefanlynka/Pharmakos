@@ -5016,7 +5016,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8088018381419965121
 Transform:
   m_ObjectHideFlags: 0
@@ -10125,7 +10125,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &798603356418554975
 Transform:
   m_ObjectHideFlags: 0
@@ -21131,7 +21131,7 @@ PrefabInstance:
     - target: {fileID: 3319936077550225983, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: Art
       value: 
-      objectReference: {fileID: 21300000, guid: 4324627da17b234458d1f074c482f6fa, type: 3}
+      objectReference: {fileID: 21300000, guid: dd34e8130847a354680ff86e952384ec, type: 3}
     - target: {fileID: 3319936077550225983, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: Title
       value: Tutorial
@@ -21151,7 +21151,7 @@ PrefabInstance:
     - target: {fileID: 3980712797846512865, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 4324627da17b234458d1f074c482f6fa, type: 3}
+      objectReference: {fileID: 21300000, guid: dd34e8130847a354680ff86e952384ec, type: 3}
     - target: {fileID: 3980712797846512865, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: m_WasSpriteAssigned
       value: 1
@@ -21449,7 +21449,7 @@ PrefabInstance:
     - target: {fileID: 3319936077550225983, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: Art
       value: 
-      objectReference: {fileID: 21300000, guid: 827dec8aa3952f94fb39e2e6b660fcb5, type: 3}
+      objectReference: {fileID: 21300000, guid: c5d4a27e88ffff54fbdf5c4be308bdea, type: 3}
     - target: {fileID: 3319936077550225983, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: Title
       value: Abandon Run
@@ -21469,7 +21469,7 @@ PrefabInstance:
     - target: {fileID: 3980712797846512865, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 827dec8aa3952f94fb39e2e6b660fcb5, type: 3}
+      objectReference: {fileID: 21300000, guid: c5d4a27e88ffff54fbdf5c4be308bdea, type: 3}
     - target: {fileID: 3980712797846512865, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: m_WasSpriteAssigned
       value: 1
@@ -21555,7 +21555,7 @@ PrefabInstance:
     - target: {fileID: 3319936077550225983, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: Art
       value: 
-      objectReference: {fileID: 21300000, guid: 7a5d45f50ee59a1409e15c625e21146c, type: 3}
+      objectReference: {fileID: 21300000, guid: a0b6535a9d0158d4799d0fddd7a8e620, type: 3}
     - target: {fileID: 3319936077550225983, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: Title
       value: Options
@@ -21575,7 +21575,7 @@ PrefabInstance:
     - target: {fileID: 3980712797846512865, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 7a5d45f50ee59a1409e15c625e21146c, type: 3}
+      objectReference: {fileID: 21300000, guid: a0b6535a9d0158d4799d0fddd7a8e620, type: 3}
     - target: {fileID: 3980712797846512865, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: m_WasSpriteAssigned
       value: 1
@@ -21661,7 +21661,7 @@ PrefabInstance:
     - target: {fileID: 3319936077550225983, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: Art
       value: 
-      objectReference: {fileID: 21300000, guid: 270fb624ab2230a4da378b709dbc923e, type: 3}
+      objectReference: {fileID: 21300000, guid: 7a61ab7c649606eadb4ac263fd78d138, type: 3}
     - target: {fileID: 3319936077550225983, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: Title
       value: Continue
@@ -21677,7 +21677,7 @@ PrefabInstance:
     - target: {fileID: 3980712797846512865, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 270fb624ab2230a4da378b709dbc923e, type: 3}
+      objectReference: {fileID: 21300000, guid: 7a61ab7c649606eadb4ac263fd78d138, type: 3}
     - target: {fileID: 3980712797846512865, guid: be59f3fa8f5eed041b48b0520522d8e5, type: 3}
       propertyPath: m_WasSpriteAssigned
       value: 1

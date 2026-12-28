@@ -76,6 +76,7 @@ public class MenuCard : ViewCard
         }
         if (ArtRenderer != null && ArtRenderer.sprite != Art)
             ArtRenderer.sprite = Art;
+        isCostShown = false; // no cost on a menu card, so no notch cut out of the art for one
         ApplyArtLayout(hasFlavour);
     }
 
