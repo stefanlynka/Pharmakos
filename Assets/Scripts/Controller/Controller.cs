@@ -1351,6 +1351,9 @@ public class Controller : MonoBehaviour
             View.Instance.AudioHandler.FadeToMenuMusicAfterCombat();
     }
 
+    /// <summary>The enemy has been beaten and the board is on its way out: nothing on it reacts to the mouse.</summary>
+    public bool FightWonEnding => opponentDefeatFadeStarted && CurrentScreen == ScreenName.Game;
+
     // Starts the fade as soon as the killing blow's flames do. The board stays up until the overlay is black.
     public void BeginOpponentDefeatFade()
     {
@@ -1374,6 +1377,9 @@ public class Controller : MonoBehaviour
         View.Instance.TurnIsEnding = false;
         View.Instance.WaitingForTurnBanner = false;
         View.Instance.DoingEndOfTurnActions = false;
+        // The board stops updating here: lay the hand to rest first, or a hovered card stays raised over the animation.
+        View.Instance.SelectionHandler.CurrentHover = null;
+        View.Instance.Player1.HandHandler.UpdateHand();
 
         // A god beaten (Hubris): "{God} relents" over the board, then the fade to its reward (GodRewards).
         if (GodRewards.Pending != null)

@@ -12,7 +12,7 @@ using UnityEngine.EventSystems;
 /// Hover is off when:
 /// <list type="bullet">
 /// <item>a screen change is under way (<see cref="ScreenChanging"/>: requested, covering, or revealing);</item>
-/// <item>for 3D (world) things: the board is darkened, the game is paused, or a full-screen view is open
+/// <item>for 3D (world) things: the board is darkened, the fight has just been won, the game is paused, or a full-screen view is open
 /// over the world (deck viewers, compendium, map view, tutorial cover), or the pointer is over any UI
 /// that takes clicks;</item>
 /// <item>for UI things (popups anchored inside a screen, like the deck viewer): the topmost UI under the
@@ -81,7 +81,7 @@ public static class HoverGate
     public static bool WorldCovered =>
         ScreenChanging
         || BoardDarkness > CoverThreshold
-        || (Controller.Instance != null && Controller.Instance.GamePaused)
+        || (Controller.Instance != null && (Controller.Instance.GamePaused || Controller.Instance.FightWonEnding))
         || ContentScrollView.BlocksGameInput
         || CompendiumScreen.BlocksGameInput
         || OverworldMapView.BlocksGameInput
