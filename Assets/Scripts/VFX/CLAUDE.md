@@ -81,3 +81,4 @@
   mist has its own `BrushStrokeMist`. Contours and `_Color` are HDR (linear), so they show lighter than typed.
 - **A camera-facing stroke low over a floor is sliced straight where it dips under it** (the altar drop's dust did, so
   it now lies flat on the board). Lay it flat or lift it toward the camera.
+- **`FlickeringFireEffect`** switches its old `Flames` particles off while `painted` is on. Stopping them isn't enough: they play on awake whenever their area is switched back on.

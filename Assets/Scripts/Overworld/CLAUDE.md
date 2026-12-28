@@ -27,3 +27,4 @@
 
 - `OverworldMapNode.AssignEncountersByFloorRules` decides each floor's mix (shops on R=0/4/7, temples, events, the rest combat). Node encounters are saved per node in `RunSaveData.nodes`, so changing these rules doesn't alter existing saves.
 - The legend (`Resources/Prefabs/Overworld/OverworldLegend.prefab`) carries the map's compendium ? button, so its CanvasGroup is interactable, `3DAreas/OverworldScreen` has a GraphicRaycaster, and every other legend graphic has Raycast Target off. Map clicks are physics raycasts that ignore UI, so keep Raycast Target off on any new legend graphic.
+- **Opening view:** `CenterCameraOnCurrentNode` puts your hex at `CurrentNodeScreenHeight` (0.27 of the way up) so the road ahead fills the screen, and stops at the end of the road once the last row is at `LastRowScreenHeight`. The gold outline round every hex in the editor is `OverworldMapNode.DevMoveAnywhere`; set it to false at runtime for a true picture of the map.

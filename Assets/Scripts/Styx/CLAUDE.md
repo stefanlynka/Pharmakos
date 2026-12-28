@@ -12,3 +12,4 @@
   Choosing once 85% of the drain has crossed. Hold, sweep times, shake and the three sounds' clips and trims are
   inspector fields under Flood / Flood Sounds. `FloodUnder` is rendered to fit the default timing (crash to drain,
   `FLOOD_UNDER_SECONDS` in `Tools/Audio/build_flood_sounds.py`): re-render it if the hold or sweep times change much.
+- **Gifts of the Styx and the trinket unlock** (`3DAreas/StyxTrinketArea`, `StyxTrinketUnlockArea`) stand on the reward altar with a wave band, with `StyxLanding` (river light, mist, mooring post) for the place. The old `Altar`, `CarpetHolder (1)`, `BackgroundFloor` and torches are inactive, not deleted. `TrinketUnlockHandler.Show` fills the name and description on the `Details` plaque.

@@ -153560,15 +153560,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7424678981455669838, guid: 1e15ef0f4307c8b4da4c80f819342eee, type: 3}
       propertyPath: StyxBackdropTint.b
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7424678981455669838, guid: 1e15ef0f4307c8b4da4c80f819342eee, type: 3}
-      propertyPath: StyxBackdropTint.g
       value: 0.95
       objectReference: {fileID: 0}
     - target: {fileID: 7424678981455669838, guid: 1e15ef0f4307c8b4da4c80f819342eee, type: 3}
+      propertyPath: StyxBackdropTint.g
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7424678981455669838, guid: 1e15ef0f4307c8b4da4c80f819342eee, type: 3}
       propertyPath: StyxBackdropTint.r
-      value: 0.55
+      value: 0.62
       objectReference: {fileID: 0}
     - target: {fileID: 8123456789012345001, guid: 1e15ef0f4307c8b4da4c80f819342eee, type: 3}
       propertyPath: m_IsActive

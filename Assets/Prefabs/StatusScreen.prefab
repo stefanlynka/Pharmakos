@@ -798,7 +798,7 @@ MonoBehaviour:
   StyxTitle: What Waits at the Styx
   StyxSubtitle: What you give up drifts here. Cross the Styx to trade all you carry
     for it.
-  StyxBackdropTint: {r: 0.55, g: 0.95, b: 1, a: 1}
+  StyxBackdropTint: {r: 0.62, g: 0.8, b: 0.95, a: 1}
   HeartstringHeldColor: {r: 0.851, g: 0.706, b: 0.353, a: 1}
   HeartstringMissingColor: {r: 0.32, g: 0.28, b: 0.24, a: 0.6}
   TrinketSectionHeight: 470
