@@ -27,10 +27,10 @@ public class PointerBaseInput : UnityEngine.EventSystems.BaseInput
             if (input == null) input = system.gameObject.AddComponent<PointerBaseInput>();
             module.inputOverride = input;
         }
-        else if (input != null)
+        else if (input != null && module.inputOverride == input)
         {
-            if (module.inputOverride == input) module.inputOverride = null;
-            Destroy(input);
+            // The component stays: destroyed at the end of the frame, it would die under a take started in this same one.
+            module.inputOverride = null;
         }
     }
 }
