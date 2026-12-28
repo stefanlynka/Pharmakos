@@ -36,6 +36,8 @@ public class TrinketBase : MonoBehaviour
     static readonly int BaseMapId = Shader.PropertyToID("_BaseMap");
     static readonly int BaseMapStId = Shader.PropertyToID("_BaseMap_ST");
     static readonly int EmissionMapId = Shader.PropertyToID("_EmissionMap");
+    static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+    static readonly int EmissionColorId = Shader.PropertyToID("_EmissionColor");
 
     MeshRenderer meshRenderer;
     MaterialPropertyBlock block;
@@ -88,6 +90,29 @@ public class TrinketBase : MonoBehaviour
 
         // local x stays x, mesh height (local y) runs along the parent's z, mesh z along the parent's y
         transform.localScale = new Vector3(radiusX / parentScale.x, height / MeshHeight / parentScale.z, radiusY / parentScale.y);
+    }
+
+    /// <summary>Darkens the whole puck, <paramref name="brightness"/> times its authored look (an undiscovered trinket in the Library).</summary>
+    public void SetBrightness(float brightness)
+    {
+        if (meshRenderer == null)
+            meshRenderer = GetComponent<MeshRenderer>();
+        if (block == null)
+            block = new MaterialPropertyBlock();
+
+        Material[] materials = meshRenderer.sharedMaterials;
+        for (int i = 0; i < materials.Length; i++)
+        {
+            if (materials[i] == null) continue;
+            meshRenderer.GetPropertyBlock(block, i);
+            foreach (int id in new[] { BaseColorId, EmissionColorId })
+            {
+                if (!materials[i].HasProperty(id)) continue;
+                Color color = materials[i].GetColor(id);
+                block.SetColor(id, new Color(color.r * brightness, color.g * brightness, color.b * brightness, color.a));
+            }
+            meshRenderer.SetPropertyBlock(block, i);
+        }
     }
 
     // The inlay's UVs cover the art's full 0..1 square; the sprite's rect in its texture (atlases) becomes the tiling.

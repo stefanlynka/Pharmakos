@@ -337,13 +337,13 @@ public class ContentScrollView : MonoBehaviour
 
     /// <summary>The Library's ritual grid: a side section laid out with <paramref name="layout"/>; hidden rituals are veiled.</summary>
     public static void ShowLibraryRituals(List<Ritual> rituals, RawImage target, ContentScrollSectionLayout layout,
-        float pixelsPerUnit, Predicate<Ritual> hidden, string hiddenText) =>
-        Instance?.ShowRitualsInternal(rituals, target, layout, pixelsPerUnit, hidden, hiddenText);
+        float pixelsPerUnit, Predicate<Ritual> hidden, string hiddenText, float hiddenTextAlpha) =>
+        Instance?.ShowRitualsInternal(rituals, target, layout, pixelsPerUnit, hidden, hiddenText, hiddenTextAlpha);
 
     /// <summary>The Library's trinket grid, like <see cref="ShowLibraryRituals"/>; hidden trinkets show a blank base.</summary>
     public static void ShowLibraryTrinkets(List<Trinket> trinkets, RawImage target, ContentScrollSectionLayout layout,
-        float pixelsPerUnit, Predicate<Trinket> hidden, string hiddenText) =>
-        Instance?.ShowTrinketsInternal(trinkets, target, layout, pixelsPerUnit, hidden, hiddenText);
+        float pixelsPerUnit, Predicate<Trinket> hidden, string hiddenText, float hiddenTextAlpha, float hiddenBrightness) =>
+        Instance?.ShowTrinketsInternal(trinkets, target, layout, pixelsPerUnit, hidden, hiddenText, hiddenTextAlpha, hiddenBrightness);
 
     /// <summary>
     /// Tints the Carpets backdrop (main view and side sections) until the next Show or Hide clears it.
@@ -393,7 +393,7 @@ public class ContentScrollView : MonoBehaviour
     }
 
     void ShowRitualsInternal(List<Ritual> rituals, RawImage target, ContentScrollSectionLayout layout = null,
-        float pixelsPerUnit = -1f, Predicate<Ritual> hidden = null, string hiddenText = null)
+        float pixelsPerUnit = -1f, Predicate<Ritual> hidden = null, string hiddenText = null, float hiddenTextAlpha = 1f)
     {
         layout ??= RitualLayout;
         if (pixelsPerUnit < 0f) pixelsPerUnit = RitualPixelsPerUnit;
@@ -417,7 +417,7 @@ public class ContentScrollView : MonoBehaviour
                 view.Init(ritual, false);
                 view.SetHighlight(false);
                 if (hidden != null && hidden(ritual))
-                    VeilRitual(view, hiddenText);
+                    VeilRitual(view, hiddenText, hiddenTextAlpha);
 
                 _ritualViews.Add(view);
                 AddSideItem(section, ritualObject.transform);
@@ -428,16 +428,25 @@ public class ContentScrollView : MonoBehaviour
     }
 
     // An undiscovered ritual: its god's altar, with the rules and costs replaced.
-    static void VeilRitual(ViewRitual view, string text)
+    static void VeilRitual(ViewRitual view, string text, float textAlpha)
     {
         if (view.Title != null) view.Title.text = "";
-        if (view.Description != null) view.Description.text = text ?? "";
+        if (view.Description != null)
+        {
+            view.Description.text = text ?? "";
+            view.Description.alpha *= textAlpha;
+        }
         foreach (TextMeshPro cost in new[] { view.BloodText, view.BonesText, view.CropsText, view.ScrollsText })
-            if (cost != null) cost.text = "?";
+        {
+            if (cost == null) continue;
+            cost.text = "?";
+            cost.alpha *= textAlpha;
+        }
     }
 
     void ShowTrinketsInternal(List<Trinket> trinkets, RawImage target, ContentScrollSectionLayout layout = null,
-        float pixelsPerUnit = -1f, Predicate<Trinket> hidden = null, string hiddenText = null)
+        float pixelsPerUnit = -1f, Predicate<Trinket> hidden = null, string hiddenText = null,
+        float hiddenTextAlpha = 1f, float hiddenBrightness = 1f)
     {
         layout ??= TrinketLayout;
         if (pixelsPerUnit < 0f) pixelsPerUnit = TrinketPixelsPerUnit;
@@ -469,10 +478,16 @@ public class ContentScrollView : MonoBehaviour
                 trinketObject.name = "Trinket_" + trinket.Name;
                 trinketObject.transform.localScale = Vector3.one * (layout.ItemScale * TrinketIconScale);
                 ViewBuff view = trinketObject.GetComponent<ViewBuff>();
-                if (hidden != null && hidden(trinket))
+                bool veiled = hidden != null && hidden(trinket);
+                if (veiled)
                     descriptionData = new PlayerEffectDescriptionData { Description = hiddenText ?? "", Icon = null };
                 view.SetBuffData(trinket.MyEffect, descriptionData);
                 view.SetVisible(true);
+                if (veiled)
+                {
+                    if (view.SummaryText != null) view.SummaryText.alpha *= hiddenTextAlpha;
+                    view.GetComponentInChildren<TrinketBase>(true)?.SetBrightness(hiddenBrightness);
+                }
                 // Hover popups can't reach into a render texture, so the description is always shown, like the cards
                 view.SetSummaryForced(true);
                 PlaceSummaryBesideIcon(view);
