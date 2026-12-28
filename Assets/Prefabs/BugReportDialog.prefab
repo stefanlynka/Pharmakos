@@ -266,8 +266,10 @@ MonoBehaviour:
   SendButton: {fileID: 9095079723573469661}
   CancelLabel: {fileID: 3590785858296138221}
   WebhookResource: Secrets/DiscordWebhook
-  StatusIdle: Sends your description, a screenshot, the game's log files and your
-    run save to the developer.
+  StatusIdle: 'Sends your description, a screenshot, the game''s log files
+
+    and
+    your run save to the developer.'
   StatusSending: "Sending\u2026"
   StatusSent: Sent. Thank you, this really helps!
   StatusFailed: 'Couldn''t send the report. Its folder has opened: please share those
@@ -744,8 +746,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Sends your description, a screenshot, the game's log files and your run
-    save to the developer.
+  m_text: 'Sends your description, a screenshot, the game''s log files
+
+    and your
+    run save to the developer.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ff3e69b4be619bf43817ab6cc61454ab, type: 2}
   m_sharedMaterial: {fileID: 2736570632344991359, guid: ff3e69b4be619bf43817ab6cc61454ab, type: 2}
