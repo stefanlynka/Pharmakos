@@ -507,7 +507,7 @@ public class EffectPlayHistoryComponent : PlayHistoryComponent
     public EffectPlayHistoryComponent(StaticPlayerEffect effect)
     {
         SetDescription(effect.GetDescriptionData());
-        Name = GetTrinketName(effect);
+        Name = Trinket.NameOf(effect);
     }
 
     void SetDescription(PlayerEffectDescriptionData data)
@@ -518,28 +518,6 @@ public class EffectPlayHistoryComponent : PlayHistoryComponent
         Icon = data.Icon;
         Description = data.Description;
         HoverCard = data.HoverCard;
-    }
-
-    // Trinket effects are named <X>TrinketEffectDef after their <X>Trinket, which holds the display name.
-    static string GetTrinketName(StaticPlayerEffect effect)
-    {
-        string typeName = effect.GetType().Name;
-        const string suffix = "EffectDef";
-        if (!(effect is TrinketPlayerEffect) || !typeName.EndsWith(suffix))
-            return null;
-
-        Type trinketType = effect.GetType().Assembly.GetType(typeName.Substring(0, typeName.Length - suffix.Length));
-        if (trinketType == null || !typeof(Trinket).IsAssignableFrom(trinketType) || trinketType.IsAbstract)
-            return null;
-
-        try
-        {
-            return (Activator.CreateInstance(trinketType) as Trinket)?.Name;
-        }
-        catch (Exception)
-        {
-            return null;
-        }
     }
 
     public override PlayHistoryComponentType GetComponentType()

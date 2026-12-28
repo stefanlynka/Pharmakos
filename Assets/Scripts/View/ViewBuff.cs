@@ -27,6 +27,7 @@ public class ViewBuff : MonoBehaviour
     private int amount = 0;
     private bool summaryForced = false;
     private string summaryDescription = string.Empty;
+    private string trinketName;
     private Card hoverCard;
     private PopupSlot hoverPopupSlot = PopupSlot.One;
 
@@ -37,6 +38,7 @@ public class ViewBuff : MonoBehaviour
         Icon.sprite = descriptionData.Icon;
         summaryDescription = descriptionData.Description;
         hoverCard = descriptionData.HoverCard;
+        trinketName = descriptionData.Title ?? (playerEffect != null ? Trinket.NameOf(playerEffect) : null);
 
         if (SummaryText != null)
             SummaryText.text = summaryDescription;
@@ -106,7 +108,7 @@ public class ViewBuff : MonoBehaviour
         if (string.IsNullOrEmpty(summaryDescription))
             return;
 
-        PopupScreenHandler.Instance?.ShowTextPopup(summaryDescription, transform, SummaryPosition, showKeywordReminders: true);
+        PopupScreenHandler.Instance?.ShowTextPopup(GameFonts.TrinketText(trinketName, summaryDescription), transform, SummaryPosition, showKeywordReminders: true);
     }
 
     void HideHoverSummary()

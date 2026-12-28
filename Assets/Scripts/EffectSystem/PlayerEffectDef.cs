@@ -96,6 +96,7 @@ public abstract class TrinketPlayerEffect : StaticPlayerEffect
 public class PlayerEffectDescriptionData
 {
     public Player BuffIconHolder; // Who has the buff icon appear next to them
+    public string Title; // A trinket's name; null when there is none to show (the view then looks it up from the effect)
     public string Description;
     public Sprite Icon;
     public Card HoverCard;
