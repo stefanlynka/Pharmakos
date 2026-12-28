@@ -35,6 +35,16 @@ public static class EncounterRecord
         return seen.Contains(deckName);
     }
 
+    /// <summary>False until the player's first fight ever, tutorial included (the dev reveal doesn't count).</summary>
+    public static bool AnyFought
+    {
+        get
+        {
+            EnsureLoaded();
+            return seen.Count > 0;
+        }
+    }
+
     public static void Note(DeckName deck)
     {
         if (deck == DeckName.TutorialCombat1) deck = DeckName.Cyclops;

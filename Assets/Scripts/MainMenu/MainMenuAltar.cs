@@ -31,6 +31,20 @@ public class MainMenuAltar : MonoBehaviour
     [TextArea(2, 4)] public string AbandonBody = "Your saved run will be lost for good.";
     public string AbandonConfirmLabel = "Abandon";
 
+    [Header("First run prompt")]
+    [Tooltip("A player who has never fought anyone is offered the tutorial when they burn New Run. Escape takes the card back.")]
+    public bool OfferTutorialOnFirstRun = true;
+    public string FirstRunTitle = "New to Hecatomb?";
+    [TextArea(2, 4)] public string FirstRunBody = "The tutorial teaches the game as you play. You can find it on this menu at any time.";
+    public string FirstRunTutorialLabel = "Tutorial";
+    public string FirstRunSkipLabel = "New Run";
+
+    [Header("Tutorial over a saved run")]
+    [Tooltip("The tutorial is a run of its own and takes the save's place, so burning Tutorial with a run to continue asks first.")]
+    public string ReplaceRunTitle = "Start the Tutorial?";
+    [TextArea(2, 4)] public string ReplaceRunBody = "It will replace your saved run for good.";
+    public string ReplaceRunConfirmLabel = "Tutorial";
+
     [Header("Hand")]
     [Tooltip("Distance between neighbouring cards' centres.")]
     public float CardSpacing = 5.4f;
@@ -486,13 +500,25 @@ public class MainMenuAltar : MonoBehaviour
         yield return Move(t, seat, seatRotation, AltarScale(slot), DropDuration, EaseInQuad);
         PlaySound(AudioHandler.SoundEffectType.Bump);
 
-        if (card.Action == MenuCardAction.Abandon && Dialog != null)
+        MenuCardAction action = card.Action;
+        bool abandoning = action == MenuCardAction.Abandon;
+        bool replacingRun = action == MenuCardAction.Tutorial && RunSave.HasSave();
+        bool offerTutorial = action == MenuCardAction.NewRun && OfferTutorialOnFirstRun && !EncounterRecord.AnyFought;
+        if ((abandoning || replacingRun || offerTutorial) && Dialog != null)
         {
-            bool? answer = null;
-            Dialog.Show(AbandonTitle, AbandonBody, AbandonConfirmLabel, () => answer = true);
+            MenuCardAction? answer = null;
+            if (abandoning)
+                Dialog.Show(AbandonTitle, AbandonBody, AbandonConfirmLabel, () => answer = MenuCardAction.Abandon);
+            else if (replacingRun)
+                Dialog.Show(ReplaceRunTitle, ReplaceRunBody, ReplaceRunConfirmLabel, () => answer = MenuCardAction.Tutorial);
+            else
+                Dialog.Show(FirstRunTitle, FirstRunBody, FirstRunTutorialLabel, () => answer = MenuCardAction.Tutorial,
+                    FirstRunSkipLabel, () => answer = MenuCardAction.NewRun);
             while (answer == null && ConfirmDialog.Open == Dialog)
                 yield return null;
-            if (answer != true)
+            if (answer.HasValue)
+                action = answer.Value;
+            else
             {
                 // Cancelled: the card goes back to the hand.
                 slot.State = CardState.InHand;
@@ -525,7 +551,7 @@ public class MainMenuAltar : MonoBehaviour
         Groove.SetBurning(false);
         yield return Wait(ActionDelay);
 
-        Run(card.Action);
+        Run(action);
     }
 
     static readonly Color EmberColor = new Color(1f, 0.55f, 0.2f, 1f);
