@@ -16,12 +16,14 @@ MonoBehaviour:
   Pages:
   - Id: styx
     Title: The River Styx
+    RequiresEncounter: 
     Blocks:
     - Type: 2
       Text: 
       Image: {fileID: 21300000, guid: 500a36033275c1c4cbd4210521299eaa, type: 3}
       Caption: The Styx tab of the Status screen shows what waits for you.
       ImageHeight: 420
+      NoFrame: 0
     - Type: 0
       Text: 'Everything you give in <b>Tribute</b> during a run drifts down the River
         Styx: cards given up at <link=node-temple>temples</link> or to events, <link=rituals>rituals</link>
@@ -30,11 +32,13 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 1
       Text: The Styx deck
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       Text: A deck of twenty cards waits at the river. It begins as ten <b>Shades</b>
         and ten <b>Haunts</b>, weak cards of the dead. Every card you lose takes
@@ -43,11 +47,13 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 1
       Text: Crossing
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       Text: 'Every path passes the river after the bosses. When you cross, you must
         <b>leave behind everything you carry</b>: your deck, your rituals and your
@@ -56,13 +62,16 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       Text: What you bring across is what you'll face the <b>Throne</b> with.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
   - Id: styx-tribute
     Title: Tribute
+    RequiresEncounter: 
     Blocks:
     - Type: 0
       Text: In Hecatomb, <b>Tribute</b> is anything you give up to the gods for the
@@ -72,23 +81,27 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 1
       Text: What counts
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 5
       Text: <b>Temples:</b> each <link=node-temple>temple</link> takes three cards
         from your deck, one at a time.
       Image: {fileID: 21300000, guid: 89a6720518aa3444bb7d4bbbafb61ec5, type: 3}
       Caption: 
       ImageHeight: 0
+      NoFrame: 1
     - Type: 5
       Text: <b>Replaced rituals:</b> when you <link=rituals-gaining>take a new ritual</link>,
         the one it replaces is given in Tribute.
       Image: {fileID: 21300000, guid: 065c7f65bb594bb40945640d792694e1, type: 3}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 5
       Text: <b>Some events:</b> Medusa turns every follower that costs 0 or 1 to
         stone, and Pygmalion trades your whole deck and both rituals for your last
@@ -96,23 +109,27 @@ MonoBehaviour:
       Image: {fileID: 21300000, guid: 6514a827206c27f458993efdbc164c27, type: 3}
       Caption: 
       ImageHeight: 0
+      NoFrame: 1
     - Type: 5
       Text: <b>Strings of Fate:</b> the first card you discard in each combat is
         given in Tribute. (A <link=styx-unlocks>Gift of the Styx</link>.)
       Image: {fileID: 21300000, guid: c6d336019aea62741a87d5d049f4d6fc, type: 3}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 5
       Text: <b>Gates Beyond:</b> on the <b>Status</b> screen you can Tribute a ritual
         or trinket for a heartstring. (A <link=styx-unlocks>Gift of the Styx</link>.)
       Image: {fileID: 21300000, guid: 0434aed4243dfa04cbc27b3a99c1d598, type: 3}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 1
       Text: What doesn't
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       Text: Cards you discard, followers that die in combat, and followers you <link=triggers>sacrifice</link>
         with cards like the Price Of spells all stay in your deck. None of them reach
@@ -120,8 +137,10 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
   - Id: styx-planning
     Title: Planning the Crossing
+    RequiresEncounter: 
     Blocks:
     - Type: 0
       Text: Check the <b>Styx</b> tab of the Status screen as you go. It shows exactly
@@ -129,6 +148,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       Text: 'Every Tribute does two things: it thins the deck you''re using now and
         builds the deck you''ll use at the end. A strong card given up at a temple
@@ -137,20 +157,24 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       Text: 'Rituals work the same way. A ritual you replace isn''t wasted: it''s
         one more choice at the river.'
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
   - Id: styx-unlocks
     Title: Gifts of the Styx
+    RequiresEncounter: 
     Blocks:
     - Type: 2
       Text: 
       Image: {fileID: 21300000, guid: f11ee4dd65d8cf94fa541bb0ca472404, type: 3}
       Caption: The Shears and the Hammer.
       ImageHeight: 340
+      NoFrame: 0
     - Type: 0
       Text: Beating each boss for the first time earns a gift that lasts across every
         future run. At the start of each run, after your starting devotion, you choose
@@ -158,6 +182,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       Text: '<b>Strings of Fate</b> (the Shears), earned by beating the Fates: the
         first card you discard in each combat is removed from your deck, and drifts
@@ -165,14 +190,17 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       Text: '<b>Gates Beyond</b> (the Hammer), earned by beating the Gate: open the
         <b>Status</b> screen to Tribute a ritual or trinket for a heartstring.'
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       Text: They're also strong ways to send what you'd like to keep down the river.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
