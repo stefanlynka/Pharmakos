@@ -198,6 +198,29 @@ public class ViewResources : MonoBehaviour
         return true;
     }
 
+    /// <summary>
+    /// The player tried something they can't pay for: every offering they're short of shakes and flushes. False (and no
+    /// feedback) when they have enough, so something else was in the way.
+    /// </summary>
+    public bool ShowShortfall(IEnumerable<KeyValuePair<OfferingType, int>> costs)
+    {
+        bool isShort = false;
+        foreach (KeyValuePair<OfferingType, int> cost in costs)
+        {
+            if (GetDisplayedAmount(cost.Key) >= cost.Value)
+                continue;
+
+            isShort = true;
+            OfferingLabel label = GetOfferingLabel(cost.Key);
+            if (label != null)
+                label.PlayShortfall();
+        }
+
+        if (isShort && View.Instance != null && View.Instance.AudioHandler != null)
+            View.Instance.AudioHandler.PlayCannotAfford();
+        return isShort;
+    }
+
     void SyncRitualReadyState()
     {
         if (player == null || View.Instance == null)

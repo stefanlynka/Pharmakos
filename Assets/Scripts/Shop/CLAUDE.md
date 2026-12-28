@@ -42,6 +42,8 @@ price pucks and loom model are inactive, not deleted). The stock hangs on thread
 - **Pluck**: a thread that lights under the cursor plays `AudioHandler.PlayThreadPluck` (harp notes in the strum's
   key, rising left to right across the loom; a trinket's pair plucks two neighbouring notes). Rendered by
   `Tools/Audio/build_thread_pluck.py`; volume `AudioHandler.ThreadPluckVolume`.
+- **Can't afford it:** the item doesn't light on hover, and clicking it swings it on its thread (`HangingString.Jolt`) with the
+  lowest pluck an octave down (`AudioHandler.PlayCannotAfford`, `CannotAffordVolume`).
 - **Lit strings** share `HeartstringGlowing.mat` with the lyre (warm gold emission ~3.2; at 42 it blew out to white),
   and the lyre's resting strings are `Heartstring.mat` (soft gold). Both are only used by the lyre and the loom.
 - **Light**: the main spot now faces the loom from in front and above (intensity 4.5, warm); the two torches stand

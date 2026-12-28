@@ -19,10 +19,22 @@ public class OfferingLabel : MonoBehaviour
     public float CollectAttackDuration = 0.1f;
     public float CollectDecayDuration = 2f;
 
+    [Header("Shortfall (you tried something you can't pay for)")]
+    [Tooltip("The amount flushes this colour and fades back.")]
+    public Color ShortfallColor = new Color(0.9f, 0.16f, 0.12f);
+    [Tooltip("How far the counter shakes sideways, in its own units.")]
+    public float ShortfallShake = 0.16f;
+    public float ShortfallDuration = 0.6f;
+    [Tooltip("Shakes per second.")]
+    public float ShortfallRate = 9f;
+
     string summaryDescription = string.Empty;
     float baseSpotlightIntensity;
     Vector3 baseScale;
     Coroutine collectPulseRoutine;
+    Coroutine shortfallRoutine;
+    Vector3 shortfallRestPosition;
+    Color shortfallRestColor;
     bool hoverEnabled = true;
 
     public void SetHoverEnabled(bool enabled)
@@ -90,6 +102,44 @@ public class OfferingLabel : MonoBehaviour
         collectPulseRoutine = null;
     }
 
+    /// <summary>Shakes the counter and flushes its amount: this is what you're short of.</summary>
+    public void PlayShortfall()
+    {
+        if (!isActiveAndEnabled)
+            return;
+
+        EndShortfall();
+        shortfallRestPosition = transform.localPosition;
+        if (OfferingAmount != null)
+            shortfallRestColor = OfferingAmount.color;
+        shortfallRoutine = StartCoroutine(ShortfallRoutine());
+    }
+
+    IEnumerator ShortfallRoutine()
+    {
+        for (float elapsed = 0f; elapsed < ShortfallDuration; elapsed += Time.deltaTime)
+        {
+            float fade = 1f - elapsed / ShortfallDuration;
+            float shake = ShortfallShake * fade * fade * Mathf.Sin(elapsed * ShortfallRate * Mathf.PI * 2f);
+            transform.localPosition = shortfallRestPosition + transform.localRotation * new Vector3(shake, 0f, 0f);
+            if (OfferingAmount != null)
+                OfferingAmount.color = Color.Lerp(shortfallRestColor, ShortfallColor, Mathf.Clamp01(fade * 2f));
+            yield return null;
+        }
+        EndShortfall();
+    }
+
+    void EndShortfall()
+    {
+        if (shortfallRoutine == null)
+            return;
+        StopCoroutine(shortfallRoutine);
+        shortfallRoutine = null;
+        transform.localPosition = shortfallRestPosition;
+        if (OfferingAmount != null)
+            OfferingAmount.color = shortfallRestColor;
+    }
+
     float GetCollectPulseT()
     {
         if (Spotlight != null && !Mathf.Approximately(CollectPeakIntensity, baseSpotlightIntensity))
@@ -134,6 +184,7 @@ public class OfferingLabel : MonoBehaviour
         }
 
         SetCollectPulse(0f);
+        EndShortfall();
         HideHoverSummary();
     }
 

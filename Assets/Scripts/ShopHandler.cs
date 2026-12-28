@@ -277,7 +277,11 @@ public class ShopHandler : MonoBehaviour
     void TryPurchaseCard(int slot, ViewCard clicked)
     {
         if (slot < 0 || slot >= _shopCards.Count) return;
-        if (!Controller.Instance.TrySpendHeartstrings(CardCost)) return;
+        if (!Controller.Instance.TrySpendHeartstrings(CardCost))
+        {
+            Refuse(slot < CardStrings.Length ? CardStrings[slot] : null);
+            return;
+        }
 
         Controller.Instance.AddCardsToPlayerDeck(new List<Card> { _shopCards[slot].MakeBaseCopy() });
         MarkCardSold(slot, clicked);
@@ -289,7 +293,11 @@ public class ShopHandler : MonoBehaviour
     void TryPurchaseTrinket(int slot)
     {
         if (slot < 0 || slot >= _shopTrinkets.Count) return;
-        if (!Controller.Instance.TrySpendHeartstrings(TrinketCost)) return;
+        if (!Controller.Instance.TrySpendHeartstrings(TrinketCost))
+        {
+            Refuse(slot < TrinketStrings.Length ? TrinketStrings[slot] : null);
+            return;
+        }
 
         Controller.Instance.AddTrinket(_shopTrinkets[slot].MakeBaseCopy());
         MarkTrinketSold(slot);
@@ -642,6 +650,14 @@ public class ShopHandler : MonoBehaviour
             return;
 
         PlayerLyre.SetHeartstrings(Controller.Instance.RunHeartStrings, highlightedCount);
+    }
+
+    // Not enough heartstrings: the item swings on its thread and a low, short string answers.
+    void Refuse(HangingString thread)
+    {
+        if (thread != null) thread.Jolt();
+        if (View.Instance != null && View.Instance.AudioHandler != null)
+            View.Instance.AudioHandler.PlayCannotAfford();
     }
 
     void PlayPurchaseStrum()

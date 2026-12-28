@@ -96,6 +96,8 @@ public class AudioHandler : MonoBehaviour
     [Range(0f, 2f)] public float RitualInvocationVolume = 0.45f;
     [Tooltip("The shop's thread pluck when an item is hovered (ShopHandler).")]
     [Range(0f, 2f)] public float ThreadPluckVolume = 0.5f;
+    [Tooltip("Volume of the low string heard when you can't afford something: a market item, a card or a ritual.")]
+    [Range(0f, 1f)] public float CannotAffordVolume = 0.8f;
     [Tooltip("Minor rituals play at this fraction of RitualInvocationVolume, so Majors land harder.")]
     [Range(0f, 1f)] public float MinorRitualVolumeScale = 0.8f;
 
@@ -180,6 +182,7 @@ public class AudioHandler : MonoBehaviour
 
     const string RitualInvocationPath = "Audio/SFX/Rituals/Invocations/";
     AudioSource ritualInvocationSource;
+    AudioSource cannotAffordSource;
     readonly Dictionary<string, AudioClip> ritualInvocationClips = new Dictionary<string, AudioClip>();
 
     AudioClip flameStartClip;
@@ -966,18 +969,42 @@ public class AudioHandler : MonoBehaviour
         if (lastThreadPluckTime >= 0f && now - lastThreadPluckTime < 0.05f)
             return;
         lastThreadPluckTime = now;
-
-        if (threadPluckClips == null)
-        {
-            threadPluckClips = new AudioClip[ThreadPluckNotes];
-            for (int i = 0; i < ThreadPluckNotes; i++)
-                threadPluckClips[i] = Resources.Load<AudioClip>(ThreadPluckPath + i);
-        }
+        LoadThreadPlucks();
 
         count = Mathf.Clamp(count, 1, ThreadPluckNotes);
         int first = Mathf.Clamp(Mathf.RoundToInt(Mathf.Clamp01(position01) * (ThreadPluckNotes - count)), 0, ThreadPluckNotes - count);
         for (int k = 0; k < count; k++)
             PlayOneShot(threadPluckClips[first + k], ThreadPluckVolume * (k == 0 ? 1f : 0.8f));
+    }
+
+    void LoadThreadPlucks()
+    {
+        if (threadPluckClips != null) return;
+        threadPluckClips = new AudioClip[ThreadPluckNotes];
+        for (int i = 0; i < ThreadPluckNotes; i++)
+            threadPluckClips[i] = Resources.Load<AudioClip>(ThreadPluckPath + i);
+    }
+
+    /// <summary>
+    /// Something you can't afford (a market item, a card, a ritual): the loom's lowest pluck an octave down, on a voice
+    /// of its own (so it can be pitched, and a second click restarts it instead of piling up).
+    /// </summary>
+    public void PlayCannotAfford()
+    {
+        LoadThreadPlucks();
+        if (threadPluckClips[0] == null) return;
+        if (cannotAffordSource == null)
+        {
+            cannotAffordSource = gameObject.AddComponent<AudioSource>();
+            cannotAffordSource.playOnAwake = false;
+            cannotAffordSource.spatialBlend = 0f;
+            cannotAffordSource.loop = false;
+            cannotAffordSource.pitch = 0.5f;
+            cannotAffordSource.outputAudioMixerGroup = SoundEffectSource != null ? SoundEffectSource.outputAudioMixerGroup : null;
+            cannotAffordSource.clip = threadPluckClips[0];
+        }
+        cannotAffordSource.volume = CannotAffordVolume;
+        cannotAffordSource.Play();
     }
 
     public float PlayHeartstringStrum()

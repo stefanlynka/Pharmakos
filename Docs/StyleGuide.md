@@ -95,6 +95,7 @@ Body`; `GameFonts.WithDisplayTitle` turns the leading bold title into Cinzel, an
 | Ritual usable | Ritual on the altar can be used | Fire (`Altar` preset), unchanged |
 | Hover | Mouse over | Brighten + lift; no colour change of its own |
 | Unavailable | Can't use | No glow |
+| Can't afford *(proposed)* | You tried to use something you can't pay for | What's missing answers, not the thing you clicked: the counters you're short of shake and flush red for 0.6 s. In the market the item swings on its thread. Both with one low lyre string. |
 | Triggered *(proposed)* | A card's triggered ability just fired (On Death, On Attack, start of turn...) | Brief **Votive Gold** flare (`Triggered` preset, ~0.45 s) with a small scale pulse, then back to its state's glow. Never stays lit. Static/passive abilities never flash. See `Assets/Scripts/Cues/CLAUDE.md`. |
 
 Use the five offering colours (Gold, Blood, Bone, Crop, Scroll) only for offerings, the Ready glow of what produces them, and their themes (see Palette rules); never for interaction states.
