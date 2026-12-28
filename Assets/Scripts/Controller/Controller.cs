@@ -932,6 +932,16 @@ public class Controller : MonoBehaviour
     {
         optionsOpenedFromStart = ScreenHandler.Instance.CurrentScreen != null
             && ScreenHandler.Instance.CurrentScreen.Name == ScreenName.Start;
+        // The screen's backdrop: from the pause menu, the still taken as the game paused; from the main menu, one taken now.
+        if (optionsOpenedFromStart)
+            StartCoroutine(CaptureThenShowOptions());
+        else
+            ScreenHandler.Instance.ShowScreen(ScreenName.Options, true);
+    }
+
+    IEnumerator CaptureThenShowOptions()
+    {
+        yield return BugReport.CaptureAtEndOfFrame();
         ScreenHandler.Instance.ShowScreen(ScreenName.Options, true);
     }
 

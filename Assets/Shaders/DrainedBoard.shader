@@ -40,15 +40,18 @@ Shader "Pharmakos/UI/DrainedBoard"
                 return o;
             }
 
+            // Two rings of eight, the inner one turned half a step, so lettering softens instead of doubling.
             half3 Sample(float2 uv)
             {
                 float2 r = _Blur * _Drain * float2(9.0 / 16.0, 1.0) / 1080.0;
                 half3 c = tex2D(_MainTex, uv).rgb * 2.0;
-                c += tex2D(_MainTex, uv + r * float2(1, 0)).rgb + tex2D(_MainTex, uv - r * float2(1, 0)).rgb;
-                c += tex2D(_MainTex, uv + r * float2(0, 1)).rgb + tex2D(_MainTex, uv - r * float2(0, 1)).rgb;
-                c += tex2D(_MainTex, uv + r * float2(0.7, 0.7)).rgb + tex2D(_MainTex, uv - r * float2(0.7, 0.7)).rgb;
-                c += tex2D(_MainTex, uv + r * float2(0.7, -0.7)).rgb + tex2D(_MainTex, uv - r * float2(0.7, -0.7)).rgb;
-                return c * 0.1;
+                for (int k = 0; k < 8; k++)
+                {
+                    float a = k * 0.7853982;
+                    c += tex2D(_MainTex, uv + r * float2(cos(a), sin(a))).rgb;
+                    c += tex2D(_MainTex, uv + r * 0.55 * float2(cos(a + 0.3926991), sin(a + 0.3926991))).rgb * 1.5;
+                }
+                return c / 22.0;
             }
 
             fixed4 frag(v2f i) : SV_Target
@@ -61,7 +64,7 @@ Shader "Pharmakos/UI/DrainedBoard"
                 float2 d = (i.uv - 0.5) * 2.0;
                 half edge = smoothstep(0.25, 1.35, length(d));
                 c *= lerp(1.0, lerp(_Light, _Edge, edge), smoothstep(0.15, 1.0, _Drain));
-                return fixed4(c, i.color.a);
+                return fixed4(c * i.color.rgb, i.color.a);
             }
             ENDCG
         }
