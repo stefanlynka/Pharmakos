@@ -21,7 +21,7 @@ made in-house from the layers, or added to the quote if the artist prefers to la
 | 1 | **Key art, landscape master** | Painted at least 7680 × 2480 equivalent detail, with spare canvas on every side; layered PSD (sky, god, lightning, figure, altar and fire, ground, each separate) | Every wide asset crops from it: Library Hero (3.1 : 1), Main and Header (16 : 9, 2.1 : 1), event header, banners. Layers allow parallax in trailers and text overrides later |
 | 2 | **Key art, vertical version** | Recomposed for 2 : 3, same layers | Library Capsule (600 × 900) and Vertical Capsule (748 × 896) can't be cropped from a wide painting without losing the scale contrast |
 | 3 | **Logo (wordmark)** | Vector master (SVG or AI), plus the textured painted version as transparent PNG at 4000 px wide; single-colour versions (Bone, Kiln Black, Terracotta); a simplified version for tiny sizes | Valve: the logo must read at 120 × 45. The style guide wants one master that the store art, the menu altar carving, the splash and end cards all come from |
-| 4 | **Logomark / icon** | One symbol that works alone at 32 px, vector + PNG | App and shortcut icons, social avatars, the game's .exe icon |
+| 4 | **Logomark / icon** | One symbol that works alone at 32 px, vector + PNG | App and shortcut icons, social avatars, the game's .exe icon (stand-in until then: the ox skull from `Tools/Icons/app_icon.py`, set in Player Settings) |
 
 **Logo decision (yours):** either the artist designs a new wordmark and the menu altar's carving is remade from it, or
 the artist redraws the existing carved HECATOMB from the menu altar as the vector master. The current store lettering
