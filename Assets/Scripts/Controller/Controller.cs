@@ -134,6 +134,9 @@ public class Controller : MonoBehaviour
 
     private OverworldMapNode _lastOverworldNodeEntered;
 
+    /// <summary>The hex of the encounter the run is in, or was in last (the map's CurrentNode only moves once one is done).</summary>
+    public OverworldMapNode EncounterNode => _lastOverworldNodeEntered;
+
     public const int OverworldStatusDisabledFloor = 11;
 
     private void Awake()
@@ -163,6 +166,14 @@ public class Controller : MonoBehaviour
     {
         //FirstTimeSetup();
         GoToStartScreen();
+
+        AfterRestart next = afterRestart;
+        afterRestart = AfterRestart.Menu;
+        // Stay black until the run's own first screen: the menu isn't worth a glimpse.
+        if (next != AfterRestart.Menu && ScreenHandler.Instance.TryGetScreen(ScreenName.Blank, out Screen cover))
+            cover.Enter(true);
+        if (next == AfterRestart.NewRun) GoToStarterBundleScreen();
+        else if (next == AfterRestart.Tutorial) LoadTutorialNew();
     }
 
     private void Update()
@@ -893,6 +904,18 @@ public class Controller : MonoBehaviour
         View.ClearPools();
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
+
+    // Set by the defeat and victory screens' second button; the reloaded scene picks it up in Start.
+    enum AfterRestart { Menu, NewRun, Tutorial }
+    static AfterRestart afterRestart;
+
+    /// <summary>Straight into another run (the tutorial again, if that was the run), without stopping at the menu.</summary>
+    public void PlayAgain()
+    {
+        afterRestart = IsTutorialRun ? AfterRestart.Tutorial : AfterRestart.NewRun;
+        RestartGame();
+    }
+
     // Options opens from the pause menu or the start menu; Back returns to whichever it came from.
     bool optionsOpenedFromStart;
 
@@ -1073,6 +1096,8 @@ public class Controller : MonoBehaviour
         BugReport.Step("Run lost");
         DeleteRunSave();
         CurrentScreen = ScreenName.GameOver;
+        HideStatusButton();
+        ScreenHandler.Instance.HideScreen(ScreenName.PlayHistoryButton, true);
 
         ScreenHandler.Instance.ShowScreen(ScreenName.GameOver);
     }
@@ -1267,6 +1292,9 @@ public class Controller : MonoBehaviour
         if (Player1.Health <= 0)
         {
             HubrisRules.OnFightEnded(won: false);
+            // The defeat screen keeps the board as it was at the killing blow.
+            if (ScreenHandler.Instance.TryGetScreen(ScreenName.GameOver, out Screen gameOver))
+                (gameOver as GameOverScreen)?.HoldBoard();
             ClearLevel();
             GameRunning = false;
             FadeOutCombatMusic();
@@ -1468,6 +1496,7 @@ public class Controller : MonoBehaviour
             SetMainCombatCameraActive(false);
             DeleteRunSave();
             CurrentScreen = ScreenName.Success;
+            HideStatusButton();
             ScreenHandler.Instance.HideScreen(ScreenName.PlayHistoryButton, true);
             ScreenHandler.Instance.ShowScreen(ScreenName.Success);
             if (View.Instance != null && View.Instance.AudioHandler != null)
