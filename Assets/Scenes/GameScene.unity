@@ -7593,6 +7593,7 @@ MonoBehaviour:
   CameraMaxZ: 17.5
   CurrentNodeScreenHeight: 0.27
   LastRowScreenHeight: 0.86
+  PanLimitScreenHeight: 0.5
   PlayerIconHeight: 0.25
   AccessibleHexHoverScale: 1.1
   PlayerLyre: {fileID: 1371184107}
@@ -20286,6 +20287,9 @@ MonoBehaviour:
   KnotSize: 0.011
   SwayDegrees: 0.6
   SwayPeriod: 6
+  JoltDegrees: 2.2
+  JoltDuration: 0.7
+  JoltRate: 4.5
   Lit: 0
   Lift: 0
   Retract: 0
@@ -20436,6 +20440,9 @@ MonoBehaviour:
   KnotSize: 0.011
   SwayDegrees: 0.6
   SwayPeriod: 6
+  JoltDegrees: 2.2
+  JoltDuration: 0.7
+  JoltRate: 4.5
   Lit: 0
   Lift: 0
   Retract: 0
@@ -35148,6 +35155,17 @@ MonoBehaviour:
   FanArcLift: 0.6
   FanDepthStep: 0.05
   FanSmoothing: 14
+--- !u!114 &522856559 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1089266841097526706, guid: 2ddf7cb8eae48264a82a76146abc7d66, type: 3}
+  m_PrefabInstance: {fileID: 927422099}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &523867014
 GameObject:
   m_ObjectHideFlags: 0
@@ -41827,6 +41845,9 @@ MonoBehaviour:
   KnotSize: 0.011
   SwayDegrees: 0.6
   SwayPeriod: 6
+  JoltDegrees: 2.2
+  JoltDuration: 0.7
+  JoltRate: 4.5
   Lit: 0
   Lift: 0
   Retract: 0
@@ -42105,6 +42126,9 @@ MonoBehaviour:
   KnotSize: 0.011
   SwayDegrees: 0.6
   SwayPeriod: 6
+  JoltDegrees: 2.2
+  JoltDuration: 0.7
+  JoltRate: 4.5
   Lit: 0
   Lift: 0
   Retract: 0
@@ -59563,6 +59587,9 @@ MonoBehaviour:
   KnotSize: 0.011
   SwayDegrees: 0.6
   SwayPeriod: 6
+  JoltDegrees: 2.2
+  JoltDuration: 0.7
+  JoltRate: 4.5
   Lit: 0
   Lift: 0
   Retract: 0
@@ -59744,6 +59771,9 @@ MonoBehaviour:
   KnotSize: 0.011
   SwayDegrees: 0.6
   SwayPeriod: 6
+  JoltDegrees: 2.2
+  JoltDuration: 0.7
+  JoltRate: 4.5
   Lit: 0
   Lift: 0
   Retract: 0
@@ -73723,11 +73753,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1442558165868321064, guid: 2ddf7cb8eae48264a82a76146abc7d66, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 180
+      value: 320
       objectReference: {fileID: 0}
     - target: {fileID: 1442558165868321064, guid: 2ddf7cb8eae48264a82a76146abc7d66, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 75
+      value: 80
       objectReference: {fileID: 0}
     - target: {fileID: 1442558165868321064, guid: 2ddf7cb8eae48264a82a76146abc7d66, type: 3}
       propertyPath: m_LocalPosition.x
@@ -73763,7 +73793,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1442558165868321064, guid: 2ddf7cb8eae48264a82a76146abc7d66, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 1442558165868321064, guid: 2ddf7cb8eae48264a82a76146abc7d66, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -73819,6 +73849,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 1442558165868321064, guid: 2ddf7cb8eae48264a82a76146abc7d66, type: 3}
   m_PrefabInstance: {fileID: 927422099}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &927422102 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4949218398337824127, guid: 2ddf7cb8eae48264a82a76146abc7d66, type: 3}
+  m_PrefabInstance: {fileID: 927422099}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &928222458
 GameObject:
   m_ObjectHideFlags: 0
@@ -75321,6 +75362,9 @@ MonoBehaviour:
   KnotSize: 0.011
   SwayDegrees: 0.6
   SwayPeriod: 6
+  JoltDegrees: 2.2
+  JoltDuration: 0.7
+  JoltRate: 4.5
   Lit: 0
   Lift: 0
   Retract: 0
@@ -77367,6 +77411,9 @@ MonoBehaviour:
   KnotSize: 0.011
   SwayDegrees: 0.6
   SwayPeriod: 6
+  JoltDegrees: 2.2
+  JoltDuration: 0.7
+  JoltRate: 4.5
   Lit: 0
   Lift: 0
   Retract: 0
@@ -79224,6 +79271,17 @@ MonoBehaviour:
   FanArcLift: 0.6
   FanDepthStep: 0.05
   FanSmoothing: 14
+--- !u!114 &1136864045 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 736471026196494716, guid: 2c85eb58ba819e04584cc538a1dbc0cc, type: 3}
+  m_PrefabInstance: {fileID: 6274431266145399958}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1139856976
 GameObject:
   m_ObjectHideFlags: 0
@@ -87990,6 +88048,7 @@ MonoBehaviour:
   RumbleStartTime: 5
   RitualInvocationVolume: 1
   ThreadPluckVolume: 0.5
+  CannotAffordVolume: 0.8
   MinorRitualVolumeScale: 0.8
   DeathStrikeVolume: 0.6
   StoneDragVolume: 0.5
@@ -92022,6 +92081,9 @@ MonoBehaviour:
   KnotSize: 0.011
   SwayDegrees: 0.6
   SwayPeriod: 6
+  JoltDegrees: 2.2
+  JoltDuration: 0.7
+  JoltRate: 4.5
   Lit: 0
   Lift: 0
   Retract: 0
@@ -122855,6 +122917,9 @@ MonoBehaviour:
   KnotSize: 0.011
   SwayDegrees: 0.6
   SwayPeriod: 6
+  JoltDegrees: 2.2
+  JoltDuration: 0.7
+  JoltRate: 4.5
   Lit: 0
   Lift: 0
   Retract: 0
@@ -137047,6 +137112,7 @@ MonoBehaviour:
   Title: {fileID: 1050749373}
   Body: {fileID: 1238246876}
   ConfirmLabel: {fileID: 1661911893}
+  CancelLabel: {fileID: 0}
   Group: {fileID: 2051029227}
   FadeDuration: 0.15
 --- !u!225 &2051029227
@@ -137687,6 +137753,9 @@ MonoBehaviour:
   KnotSize: 0.011
   SwayDegrees: 0.6
   SwayPeriod: 6
+  JoltDegrees: 2.2
+  JoltDuration: 0.7
+  JoltRate: 4.5
   Lit: 0
   Lift: 0
   Retract: 0
@@ -145659,6 +145728,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2065159696}
     m_Modifications:
+    - target: {fileID: 674841230162098633, guid: 45a9b0a01ca7f8841ae97c169f81dc23, type: 3}
+      propertyPath: ContinueLabel
+      value: 
+      objectReference: {fileID: 1136864045}
     - target: {fileID: 2280562393307541358, guid: 45a9b0a01ca7f8841ae97c169f81dc23, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4.875
@@ -151636,6 +151709,7 @@ GameObject:
   - component: {fileID: 2637184736907020184}
   - component: {fileID: 6022414105634647638}
   - component: {fileID: 8811223344556600205}
+  - component: {fileID: 8811223344556600206}
   m_Layer: 5
   m_Name: SelectableDeckViewerScreen
   m_TagString: Untagged
@@ -155646,6 +155720,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ContentImage: {fileID: 8811223344556600204}
+--- !u!114 &8811223344556600206
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5760249585541676448}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a5eca5127325d940ac906f9673ff465, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ContinueButton: {fileID: 927422102}
+  ContinueLabel: {fileID: 522856559}
+  SkipText: Skip
+  TakeText: Copy Card
 --- !u!224 &8944814857601439681 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4944938667165299055, guid: 86c7bbc03934291499ba12aa0014bec5, type: 3}

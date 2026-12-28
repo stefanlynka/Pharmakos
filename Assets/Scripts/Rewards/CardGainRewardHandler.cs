@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class CardGainRewardHandler : MonoBehaviour
@@ -12,6 +13,12 @@ public class CardGainRewardHandler : MonoBehaviour
     public int CardsOffered = 6;
     [Tooltip("The most copies of one card the offer may hold.")]
     public int MaxCopiesOffered = 2;
+
+    [Header("Continue button")]
+    [Tooltip("The screen's Continue label. It reads SkipText while nothing is picked, so the reward can't be given up by accident.")]
+    public TMP_Text ContinueLabel;
+    public string SkipText = "Skip";
+    public string ContinueText = "Continue";
 
     Camera activeSelectionCamera;
     // Picked cards, oldest first: picking past rewardCount lets go of the oldest pick.
@@ -40,6 +47,13 @@ public class CardGainRewardHandler : MonoBehaviour
         }
 
         ActivateMenuSelection();
+        RefreshContinueLabel();
+    }
+
+    void RefreshContinueLabel()
+    {
+        if (ContinueLabel != null)
+            ContinueLabel.text = picks.Count > 0 ? ContinueText : SkipText;
     }
 
     // CardsOffered cards from the enemy's reward pool, no card more than MaxCopiesOffered times. Each pick comes from a
@@ -73,6 +87,7 @@ public class CardGainRewardHandler : MonoBehaviour
         if (picks.Remove(viewCard))
         {
             viewCard.SetHighlight(false);
+            RefreshContinueLabel();
             return;
         }
 
@@ -85,6 +100,7 @@ public class CardGainRewardHandler : MonoBehaviour
         }
         picks.Add(viewCard);
         viewCard.SetHighlight(true, HighlightState.Choice);
+        RefreshContinueLabel();
     }
 
     void ActivateMenuSelection()

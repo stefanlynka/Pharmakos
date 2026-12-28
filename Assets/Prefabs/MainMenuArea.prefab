@@ -15653,6 +15653,15 @@ MonoBehaviour:
   AbandonTitle: Abandon Run?
   AbandonBody: Your saved run will be lost for good.
   AbandonConfirmLabel: Abandon
+  OfferTutorialOnFirstRun: 1
+  FirstRunTitle: New to Hecatomb?
+  FirstRunBody: The tutorial teaches the game as you play. You can find it on this
+    menu at any time.
+  FirstRunTutorialLabel: Tutorial
+  FirstRunSkipLabel: New Run
+  ReplaceRunTitle: Start the Tutorial?
+  ReplaceRunBody: It takes the place of your saved run, which will be lost for good.
+  ReplaceRunConfirmLabel: Tutorial
   CardSpacing: 5.4
   FanAngle: 3.5
   FanArc: 0.22
