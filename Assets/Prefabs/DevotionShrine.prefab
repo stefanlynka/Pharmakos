@@ -11507,7 +11507,7 @@ MonoBehaviour:
   m_fontSizeBase: 12.52
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 9.25
+  m_fontSizeMin: 7.3
   m_fontSizeMax: 20
   m_fontStyle: 0
   m_HorizontalAlignment: 2
@@ -27536,7 +27536,7 @@ MonoBehaviour:
   m_fontSizeBase: 12.52
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 9.25
+  m_fontSizeMin: 7.3
   m_fontSizeMax: 20
   m_fontStyle: 0
   m_HorizontalAlignment: 2
@@ -29463,7 +29463,7 @@ MonoBehaviour:
   m_fontSizeBase: 12.52
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 9.25
+  m_fontSizeMin: 7.3
   m_fontSizeMax: 20
   m_fontStyle: 0
   m_HorizontalAlignment: 2
