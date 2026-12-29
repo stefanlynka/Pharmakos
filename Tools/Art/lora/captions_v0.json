@@ -1,0 +1,18 @@
+{
+ "about": "Style LoRA v0: shipped card art in the look Stefan likes (the June cards plus TwistOfFate, and Herald, Pegasus, Odysseus for lit scenes). Captions describe content only, so the LoRA takes the painting style. MacabreFestivities is left out: busy, lit crowd.",
+ "trigger": "hcmbpaint",
+ "images": {
+  "Ataphoi": "a pale white ghost in tattered robes with its arms spread wide, floating in darkness, dark background",
+  "EyesInTheDark": "dozens of glowing yellow eyes staring out of black darkness, two large eyes in the middle, dark background",
+  "FinalRites": "a dead woman in a blue dress lying on a stone slab seen from above, pale skin, dark scene",
+  "Gnaw": "a horned black beast with long fangs devouring raw red meat, red background",
+  "Haunt": "a pale ghostly hand reaching out of deep blue darkness, dark background",
+  "Phantasma": "a faceless hooded figure in white robes drifting in darkness, dark background",
+  "PropheticDraught": "blue smoke rising out of a dark hole in glowing red ground, dark scene",
+  "Shade": "a faceless hooded spirit in tattered white robes reaching out a hand, green background",
+  "TwistOfFate": "a bloodied muscular man sitting on a chair, his head a burst of red threads, dark background",
+  "Herald": "a hand raising a golden trumpet against a blue sky with white clouds",
+  "Pegasus": "a white winged horse rearing in a golden cloudy sky",
+  "Odysseus": "a laughing crowned man in green robes hauling on a red sail rope aboard a ship, a stormy green sea, golden sky"
+ }
+}
