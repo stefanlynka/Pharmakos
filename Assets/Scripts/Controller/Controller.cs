@@ -134,9 +134,6 @@ public class Controller : MonoBehaviour
 
     private OverworldMapNode _lastOverworldNodeEntered;
 
-    /// <summary>The hex of the encounter the run is in, or was in last (the map's CurrentNode only moves once one is done).</summary>
-    public OverworldMapNode EncounterNode => _lastOverworldNodeEntered;
-
     private void Awake()
     {
         if (Instance == null)
@@ -947,10 +944,10 @@ public class Controller : MonoBehaviour
     enum AfterRestart { Menu, NewRun, Tutorial }
     static AfterRestart afterRestart;
 
-    /// <summary>Straight into another run (the tutorial again, if that was the run), without stopping at the menu.</summary>
+    /// <summary>Straight into another run (the tutorial again, if that was the run and it was lost), without stopping at the menu.</summary>
     public void PlayAgain()
     {
-        afterRestart = IsTutorialRun ? AfterRestart.Tutorial : AfterRestart.NewRun;
+        afterRestart = IsTutorialRun && CurrentScreen != ScreenName.Success ? AfterRestart.Tutorial : AfterRestart.NewRun;
         RestartGame();
     }
 
@@ -1350,9 +1347,6 @@ public class Controller : MonoBehaviour
         {
             HubrisRules.OnFightEnded(won: false);
             LayHandToRest();
-            // The defeat screen keeps the board as it was at the killing blow.
-            if (ScreenHandler.Instance.TryGetScreen(ScreenName.GameOver, out Screen gameOver))
-                (gameOver as GameOverScreen)?.HoldBoard();
             ClearLevel();
             GameRunning = false;
             FadeOutCombatMusic();

@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -121,8 +120,6 @@ public class OverworldMapController : MonoBehaviour
 
     public OverworldMapNode CurrentNode => _currentNode;
 
-    /// <summary>Hexes with something on them that this run has finished.</summary>
-    public int ClearedEncounterCount => _allNodes.Count(n => n != null && n.Cleared && !n.IsStart);
     public bool IsActive { get; private set; }
 
     /// <summary>True while the map is shown for viewing only (see <see cref="ShowMapViewOnly"/>).</summary>

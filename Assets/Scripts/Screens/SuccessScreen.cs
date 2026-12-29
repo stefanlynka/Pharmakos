@@ -3,9 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Victory screen: Hades' throne in the menu's temple, empty, with the gods seated either side of it and lightning in the
-/// windows (<see cref="Shot"/>: the screen's own camera and lights in 3DAreas/MenuTemple, on only while this shows). The
-/// call-to-action copy stays hidden for a moment after the screen appears, then fades in.
+/// Victory screen. The call-to-action copy stays hidden for a moment after the screen appears, then fades in.
 /// At the end of a Descent that has its own words here, they replace what's written in the scene. A demo build
 /// (ActSettings.Demo) has words of its own, and a button to the store page.
 /// </summary>
@@ -55,22 +53,6 @@ public class SuccessScreen : Screen
     [Tooltip("Opens ActSettings' Store Page. Only shown in demo builds.")]
     public Button WishlistButton;
 
-    public RunSummary Summary;
-
-    [Header("The throne")]
-    [Tooltip("Holds this screen's camera and extra lights; inactive in the scene.")]
-    public GameObject Shot;
-    [Tooltip("The temple's lightning belongs to the menu's opening flight; it is borrowed here.")]
-    public MenuIntro Lightning;
-    public float FirstStrikeDelay = 0.5f;
-    [Tooltip("Seconds between strikes, picked at random in this range.")]
-    public Vector2 StrikeEvery = new Vector2(7f, 13f);
-    [Range(0f, 1f)] public float StrikeStrength = 0.8f;
-    [Range(0f, 1f)] public float ThunderVolume = 0.45f;
-
-    float _nextStrike;
-    float _sinceStrike = -1f;
-
     TextMeshProUGUI _callToAction;
     float _alpha;
     float _targetAlpha;
@@ -95,9 +77,6 @@ public class SuccessScreen : Screen
             WishlistButton.gameObject.SetActive(Descents.Demo && !string.IsNullOrEmpty(ActSettings.Get().StorePage));
 
         BeginCallToActionFade();
-        if (Summary != null) Summary.Fill();
-        if (Shot != null) Shot.SetActive(true);
-        _nextStrike = FirstStrikeDelay;
         base.Enter(instant);
     }
 
@@ -121,12 +100,6 @@ public class SuccessScreen : Screen
     public override void Exit(bool instant = false)
     {
         base.Exit(instant);
-        if (Shot != null && Shot.activeSelf)
-        {
-            Shot.SetActive(false);
-            _sinceStrike = -1f;
-            if (Lightning != null) Lightning.PoseLightning(-1f, 0f);
-        }
         _delay = 0f;
         _targetAlpha = _alpha;
         if (instant)
@@ -136,7 +109,6 @@ public class SuccessScreen : Screen
     protected override void Update()
     {
         base.Update();
-        if (IsActive) UpdateLightning();
 
         if (_callToAction == null)
             return;
@@ -153,25 +125,6 @@ public class SuccessScreen : Screen
         float duration = Mathf.Max(0.01f, CallToActionFadeDuration);
         _alpha = Mathf.MoveTowards(_alpha, _targetAlpha, Time.deltaTime / duration);
         _callToAction.alpha = _alpha;
-    }
-
-    void UpdateLightning()
-    {
-        if (Lightning == null) return;
-
-        _nextStrike -= Time.deltaTime;
-        if (_nextStrike <= 0f)
-        {
-            _nextStrike = Random.Range(StrikeEvery.x, StrikeEvery.y);
-            _sinceStrike = 0f;
-            Lightning.PlayThunderAt(ThunderVolume);
-        }
-        if (_sinceStrike < 0f) return;
-
-        _sinceStrike += Time.deltaTime;
-        // Off with the Screen Flashes option, like every other flash.
-        Lightning.PoseLightning(_sinceStrike, StrikeStrength * GameSettings.ScreenFlashScale);
-        if (_sinceStrike > Lightning.LightningDuration) _sinceStrike = -1f;
     }
 
     void BeginCallToActionFade()
