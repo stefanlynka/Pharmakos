@@ -244,8 +244,9 @@ public class OverworldMapNode : MonoBehaviour
 
     /// <summary>
     /// Floor = axial <see cref="R"/>: 0,1,2,….
-    /// One shop on R=0, two on R=4 and R=7. From R≥2, one temple per floor except R=7 (none) and R=6 (two).
-    /// Among remaining nodes, one event per floor (none on R=4, two on R=6); the rest combat.
+    /// One shop on R=0, two on R=4 and R=7. From R≥2, one temple per floor (two on R=6).
+    /// Among remaining nodes, one event per floor (none on R=4, two on R=5 and R=6); the rest combat.
+    /// Temples never touch each other, on their floor or across floors, and events are never left / right neighbours.
     /// Act 2's floors follow the same rules, counted from its first floor. After the Styx: one of each stop, then a shop and an event.
     /// </summary>
     public static void AssignEncountersByFloorRules(OverworldMapNode[] nodes, CustomRandom rng)
@@ -267,10 +268,16 @@ public class OverworldMapNode : MonoBehaviour
             list.Add(node);
         }
 
+        // Temples so far, the ones authored on nodes included, so each floor's keep clear of them.
+        var temples = new List<OverworldMapNode>();
+        foreach (var node in ordered)
+            if (node != null && (node.EncounterType == EncounterType.Temple || node.EncounterType == EncounterType.TutorialTemple))
+                temples.Add(node);
+
         var floors = new List<int>(byFloor.Keys);
         floors.Sort();
         foreach (int floor in floors)
-            AssignEncountersOnFloor(byFloor[floor], floor, rng);
+            AssignEncountersOnFloor(byFloor[floor], floor, rng, temples);
     }
 
     static int CompareByFloorThenColumn(OverworldMapNode a, OverworldMapNode b)
@@ -286,7 +293,7 @@ public class OverworldMapNode : MonoBehaviour
     /// 
     /// Assigns encounters to the nodes on a given floor.
     /// 
-    static void AssignEncountersOnFloor(List<OverworldMapNode> floorNodes, int floor, CustomRandom rng)
+    static void AssignEncountersOnFloor(List<OverworldMapNode> floorNodes, int floor, CustomRandom rng, List<OverworldMapNode> temples)
     {
         var pool = new List<OverworldMapNode>();
         foreach (var node in floorNodes)
@@ -322,6 +329,16 @@ public class OverworldMapNode : MonoBehaviour
             pool.RemoveAt(0);
         }
 
+        // Temples first: they have the least room, since they may not touch the ones on the floor below.
+        int templeTarget = 0;
+        if (floor >= 2)
+            templeTarget = floor == 6 ? 2 : 1; // the floor before the second set of shops gets an extra temple
+        List<OverworldMapNode> floorTemples = PickApart(pool, templeTarget, temples, rng);
+        foreach (var node in floorTemples)
+            node.ApplyEncounter(EncounterType.Temple);
+        temples.AddRange(floorTemples);
+
+        ShuffleInPlace(pool, rng);
         int shopCount = 0;
         if (floor == 4) shopCount = 2;
         else if (floor == 7) shopCount = 2;
@@ -331,31 +348,11 @@ public class OverworldMapNode : MonoBehaviour
             pool[i].ApplyEncounter(EncounterType.Market);
         pool.RemoveRange(0, shopCount);
 
-        int templeTarget = 0;
-        if (floor >= 2 && floor != 7)
-        {
-            // The floor before the second set of shops gets an extra temple.
-            templeTarget = floor == 6 ? 2 : 1;
-
-            // bool oddFloor = (r & 1) != 0;
-            // templeTarget = oddFloor
-            //     ? Mathf.CeilToInt(nTotal / 3f)
-            //     : Mathf.FloorToInt(nTotal / 3f);
-        }
-        templeTarget = Mathf.Clamp(templeTarget, 0, pool.Count);
-        ShuffleInPlace(pool, rng);
-        for (int i = 0; i < templeTarget; i++)
-            pool[i].ApplyEncounter(EncounterType.Temple);
-        pool.RemoveRange(0, templeTarget);
-
-        int eventTarget = 1; //Mathf.CeilToInt(pool.Count / 4f);
+        int eventTarget = 1;
         if (floor == 4) eventTarget = 0;
-        else if (floor == 6) eventTarget = 2;
-        eventTarget = Mathf.Min(eventTarget, pool.Count);
-        ShuffleInPlace(pool, rng);
-        for (int i = 0; i < eventTarget; i++)
-            pool[i].ApplyEncounter(EncounterType.Event);
-        pool.RemoveRange(0, eventTarget);
+        else if (floor == 5 || floor == 6) eventTarget = 2; // the floor after the first set of shops, and the one after it
+        foreach (var node in PickApart(pool, eventTarget, null, rng))
+            node.ApplyEncounter(EncounterType.Event);
 
         foreach (var node in pool)
             node.ApplyEncounter(EncounterType.Combat);
@@ -363,6 +360,44 @@ public class OverworldMapNode : MonoBehaviour
 
     static readonly EncounterType[] LastStops = { EncounterType.Market, EncounterType.Temple, EncounterType.Event };
     static readonly EncounterType[] ThroneSteps = { EncounterType.Market, EncounterType.Event };
+
+    /// <summary>
+    /// Takes up to <paramref name="count"/> random nodes out of the pool, none touching another or any of
+    /// <paramref name="keepClearOf"/>. Every way of placing them is equally likely; if the floor has no room for them
+    /// all, as many as fit are placed.
+    /// </summary>
+    static List<OverworldMapNode> PickApart(List<OverworldMapNode> pool, int count, List<OverworldMapNode> keepClearOf, CustomRandom rng)
+    {
+        var open = pool.FindAll(node => keepClearOf == null || !keepClearOf.Exists(other => Touching(node, other)));
+        var choices = new List<List<OverworldMapNode>>();
+        for (int size = Mathf.Min(count, open.Count); size > 0 && choices.Count == 0; size--)
+            CollectApart(open, size, 0, new List<OverworldMapNode>(), choices);
+        if (choices.Count == 0)
+            return new List<OverworldMapNode>();
+
+        List<OverworldMapNode> picked = choices[rng.Next(0, choices.Count)];
+        pool.RemoveAll(picked.Contains);
+        return picked;
+    }
+
+    // Every group of `size` nodes from `open` (from index `from` on) in which no two touch.
+    static void CollectApart(List<OverworldMapNode> open, int size, int from, List<OverworldMapNode> group, List<List<OverworldMapNode>> found)
+    {
+        if (group.Count == size)
+        {
+            found.Add(new List<OverworldMapNode>(group));
+            return;
+        }
+        for (int i = from; i < open.Count; i++)
+        {
+            if (group.Exists(other => Touching(open[i], other))) continue;
+            group.Add(open[i]);
+            CollectApart(open, size, i + 1, group, found);
+            group.RemoveAt(group.Count - 1);
+        }
+    }
+
+    static bool Touching(OverworldMapNode a, OverworldMapNode b) => OverworldHexGrid.AreAdjacent(a.Q, a.R, b.Q, b.R);
 
     static void ShuffleInPlace(List<OverworldMapNode> list, CustomRandom rng)
     {
