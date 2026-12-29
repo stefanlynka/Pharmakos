@@ -11,7 +11,8 @@ public interface IRareCard { }
 /// - Homes: built Hubris cards join one fight's rewards (and so the shop).
 /// - General: built Acolytes join every fight's rewards and the shop.
 /// - Rituals: built Hubris rituals join the temples' offers.
-/// - Rarity: IRareCard cards weigh HubrisSettings.RareCardWeight against 1 for the rest.
+/// - Rarity: IRareCard cards weigh HubrisSettings.RareCardWeight against 1 for the rest, and all the Acolytes together
+///   are at most HubrisSettings.AcolyteChance of the draws.
 /// Add a card here once it's built (a draft has no effect and must never reach a run).
 /// </summary>
 public static class HubrisPools
@@ -120,22 +121,36 @@ public static class HubrisPools
     {
         if (!Active) return rng.Next(0, pool.Count);
 
-        // Whole-number weights (a common card is 300) drawn with rng.Next: CustomRandom.NextDouble only reaches ~1e-9.
-        int rareWeight = Math.Max(1, (int)Math.Round(HubrisSettings.Get().RareCardWeight * CommonWeight));
-        int total = 0;
-        foreach (Card card in pool) total += Weight(card, rareWeight);
+        // Whole-number weights drawn with rng.Next: CustomRandom.NextDouble only reaches ~1e-9.
+        HubrisSettings settings = HubrisSettings.Get();
+        int rareWeight = Math.Max(1, (int)Math.Round(settings.RareCardWeight * CommonWeight));
+        int acolytes = 0, others = 0;
+        foreach (Card card in pool)
+        {
+            if (card is BuiltAcolyte) acolytes++;
+            else others += Weight(card, rareWeight, 0);
+        }
+        int acolyteWeight = rareWeight;
+        if (acolytes > 0 && others > 0)
+        {
+            float share = settings.AcolyteChance / (1f - settings.AcolyteChance);
+            acolyteWeight = Math.Min(rareWeight, (int)Math.Round(others * share / acolytes));
+        }
+
+        int total = others + acolytes * acolyteWeight;
         int roll = rng.Next(0, total);
         for (int i = 0; i < pool.Count; i++)
         {
-            roll -= Weight(pool[i], rareWeight);
+            roll -= Weight(pool[i], rareWeight, acolyteWeight);
             if (roll < 0) return i;
         }
         return pool.Count - 1;
     }
 
-    const int CommonWeight = 300;
+    const int CommonWeight = 30000;
 
-    static int Weight(Card card, int rareWeight) => card is IRareCard ? rareWeight : CommonWeight;
+    static int Weight(Card card, int rareWeight, int acolyteWeight) =>
+        card is BuiltAcolyte ? acolyteWeight : card is IRareCard ? rareWeight : CommonWeight;
 
     static void AddMissing(List<Card> pool, Func<Card>[] makers)
     {

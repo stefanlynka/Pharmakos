@@ -40,6 +40,8 @@ public class HubrisSettings : ScriptableObject
     [Header("Card pools")]
     [Tooltip("How likely a rare card (every Acolyte; Eosphorus, Hesperus, Persephone, Eileithyia) is to fill a card reward or shop slot, against 1 for any other card. 1/3: a third as likely.")]
     [Range(0.05f, 1f)] public float RareCardWeight = 1f / 3f;
+    [Tooltip("The most often one card offered may be an Acolyte, all 18 together. They're in every fight's rewards, so by weight alone they'd fill over a third of a reward. 0.05: about one reward of six cards in four shows one.")]
+    [Range(0f, 0.5f)] public float AcolyteChance = 0.05f;
 
     [Header("Sound")]
     [Tooltip("The HECATOMB sting (Audio/SFX/Hubris/Hecatomb, on the SFX source).")]

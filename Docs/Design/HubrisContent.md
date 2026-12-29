@@ -855,7 +855,7 @@ Everything a run with Hubris needs. **Bold** is new in this pass; the rest are e
 5. A beaten god's unique cards join the shop (Zeus's pool, §3).
 6. The AI values multipliers, timing doublers, Acolytes and the Pithos as kill targets.
 7. Run-save fields for any new run state (additive, no version bump).
-8. **Rarity** (new, 18 Dec): card rewards and the shop weight cards, so some turn up less often. Rare: every Acolyte
+8. **Rarity** (new, 18 Dec; Acolytes rarer still since 29 Dec, see below): card rewards and the shop weight cards, so some turn up less often. Rare: every Acolyte
    and the four "happen one more time" cards (Eosphorus, Hesperus, Persephone, Eileithyia). Today every card in a pool
    is equally likely.
 
@@ -898,7 +898,9 @@ Calls made while building (Stefan was away; each is easy to change):
 - **Homes for the multipliers** (the page gave none): Thamyris at Delphi (the Muses' bard; Scroll), Triptolemus at the
   Bacchanalia (Demeter's prince; Crop), Thanatos at the Throne (Bone). Atropos and Polyandrion are where §17.8 put them.
 - **The general pool** is every fight's card rewards plus the shop: the five built Acolytes join each fight's choices,
-  weighted down as rare. Rarity uses one weight, `HubrisSettings.RareCardWeight` (1/3), in the inspector.
+  weighted down as rare. Rarity uses one weight, `HubrisSettings.RareCardWeight` (1/3), in the inspector. With all
+  eighteen Acolytes built that made about 4 in 10 cards offered an Acolyte, so together they are now at most
+  `HubrisSettings.AcolyteChance` (5%) of the cards drawn: about one offer of six in four holds one.
 - **A multiplier counts the follower that brings it in**: Triptolemus entering makes 2 Crop. It's in the row when
   its own Crop is made, and the text ("Followers that enter a row") covers it.
 - Pan Minor and Pan Major joined the temples on 24 Dec (§17.13).
