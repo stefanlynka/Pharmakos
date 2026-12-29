@@ -268,6 +268,29 @@ public static class ShortsScript
                 take.Mark("my turn");
                 break;
 
+            case "now":
+            {
+                // now cast|attack|ritual X Y: the same move without the pointer or the wait after it, for shots where
+                // the camera isn't at home (the pointer couldn't reach the altar or the hand).
+                string what = Arg(1), who = Arg(2), on = Arg(3);
+                take.Do(() => MoveNow(what, who, on), "now " + rest);
+                take.Mark("now " + what + " " + who);
+                break;
+            }
+
+            // ---------------------------------------------------------------- camera
+            case "cam":
+            {
+                // cam cut X,Y,Z look X,Y,Z [fov F] [roll R] | cam move ... over SECONDS [linear] | cam home
+                string how = Arg(1).ToLowerInvariant();
+                if (how == "home") { take.Do(TakeCamera.Home, "cam home"); break; }
+                Vector3 position = Point(Arg(2)), look = Point(Option(words, "look") ?? throw new Exception("cam needs look X,Y,Z"));
+                float fov = Number(words, "fov", 45f), roll = Number(words, "roll", 0f), over = how == "cut" ? 0f : Number(words, "over", 2f);
+                bool linear = words.Contains("linear");
+                take.Do(() => TakeCamera.Move(position, look, fov, roll, over, linear), "cam " + rest);
+                break;
+            }
+
             // ---------------------------------------------------------------- timing and escape hatches
             case "wait": take.Wait(Num(1, 1f)); break;
             case "idle": WaitIdle(take, Num(1, 20f)); break;
@@ -276,6 +299,41 @@ public static class ShortsScript
             case "log": take.Note(rest); break;
             default: throw new Exception("unknown command " + verb);
         }
+    }
+
+    static string Option(string[] words, string name)
+    {
+        int i = Array.IndexOf(words, name);
+        return i >= 0 && i + 1 < words.Length ? words[i + 1] : null;
+    }
+
+    static float Number(string[] words, string name, float fallback)
+    {
+        string value = Option(words, name);
+        return value == null ? fallback : float.Parse(value, CultureInfo.InvariantCulture);
+    }
+
+    static Vector3 Point(string text)
+    {
+        float[] v = text.Split(',').Select(p => float.Parse(p, CultureInfo.InvariantCulture)).ToArray();
+        if (v.Length != 3) throw new Exception("a point is X,Y,Z: " + text);
+        return new Vector3(v[0], v[1], v[2]);
+    }
+
+    /// <summary>Makes a move through the AI's own execution path (Player.DoDecision), so no pointer is needed.</summary>
+    static void MoveNow(string what, string who, string on)
+    {
+        Player human = Controller.Instance.CanonGameState.Human;
+        int target = GameTarget(on)?.GetID() ?? -1;
+        PlayerDecision decision;
+        switch (what)
+        {
+            case "cast": decision = new PlaySpellDecision(FindCard(View.Instance.Player1.HandHandler.ViewCards, who, "your hand").Card.ID, target); break;
+            case "attack": decision = new AttackWithFollowerDecision(FindCard(View.Instance.Player1.BattleRow.Followers, who, "your row").Follower.ID, target); break;
+            case "ritual": decision = new UseRitualDecision((who == "major" ? human.MajorRitual : human.MinorRitual).ID, target); break;
+            default: throw new Exception("now cast, attack or ritual, not " + what);
+        }
+        if (!human.DoDecision(decision)) ClipDirector.LogLine($"warning: now {what} {who} {on} was refused");
     }
 
     /// <summary>Before a drag: logs a warning (in Status and the console) if the game won't accept that target, with the ones it would.</summary>

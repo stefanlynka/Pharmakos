@@ -197,6 +197,7 @@ public class FireGlow
             renderer.lengthScale = settings.EmberLength;
             renderer.velocityScale = settings.EmberStreak;
             renderer.sharedMaterial = GetEmberMaterial(settings.EmberBrightness);
+            ParticleBurstVfx.UseDefaultSheet(embers);
             int layerID = SortingLayer.NameToID(settings.EmberSortingLayer);
             if (SortingLayer.IsValid(layerID)) renderer.sortingLayerID = layerID;
             renderer.sortingOrder = settings.EmberSortingOrder;

@@ -1,8 +1,8 @@
 # God fights: Ares and Apollo
 
 Two more gods for the Hecatomb, next to Zeus (his fight is [HubrisContent.md](HubrisContent.md) §2). **Built**
-(24 Dec 2026): both fights play in Hubris runs with their full engine-made look (G3). Card and portrait paintings, icons
-and music are still borrowed (G4). The numbers are by feel: played for a few turns in
+(24 Dec 2026): both fights play in Hubris runs with their full engine-made look (G3) and
+their own card paintings, icons and portraits (G4). The music is still borrowed. The numbers are by feel: played for a few turns in
 the test chamber, never balanced or simulated.
 
 **Why these two.** Ares fights with Blood and Bone, Apollo with Crop and Scroll. Together they cover each offering once,
@@ -212,25 +212,31 @@ Ember orange, not red, and ochre, not green: Blood red and Crop green already me
 
 ## Art (G4)
 
-### Needs painting
+### Painted (24 Dec 2026)
 
-| # | Piece | Size | Brief | Stand-in until then |
-|---|---|---|---|---|
-| 1 | **Eris** card | 512×768 | A gaunt, smiling goddess holding out a golden apple, a quarrel breaking out in the dark behind her | Erinyes |
-| 2 | **Chryses** card | 512×768 | An old priest on the beach at Troy, arms raised to the sun, wool ribbons on his gold staff, ships behind him | Calchas |
-| 3 | **Arrows of Smintheus** card | 512×768 | Golden arrows falling out of a white sun onto a dark camp, mice running from the tents | Lightning |
-| 4 | **Bloodlust** icon | trinket icon | A bronze helmet, its eye slits burning | Spoils of War |
-| 5 | **Drums of War** icon | trinket icon | A hide war drum with two bone sticks | The War-Cry |
-| 6 | **The Far-Shooter** icon | trinket icon | A drawn silver bow, seen from the front | The Arrows (Niobe) |
-| 7 | **Nine Days** icon | trinket icon | Nine arrows stuck in the ground | The Arrows (Niobe) |
+Stefan picked all seven from drafts; prompts are in `Tools/Art/specs/hubris/godfights.json`.
+
+| # | Piece | What was painted |
+|---|---|---|
+| 1 | **Eris** card | A sly goddess in a dark purple cloak, holding out a golden-red apple |
+| 2 | **Chryses** card | The priest from behind on the beach, arms and staff raised to a huge sun, ships offshore |
+| 3 | **Arrows of Smintheus** card | A volley of arrows in a yellow sky over dark tents, one black mouse in the open |
+| 4 | **Bloodlust** icon | A bronze helmet from the front, its eye slits burning |
+| 5 | **Drums of War** icon | A hide war drum with two bone sticks |
+| 6 | **The Far-Shooter** icon | A black arrow across a golden sun (the brief's silver bow was too thin to read at icon size) |
+| 7 | **Nine Days** icon | Nine arrows stuck in the ground |
+| 8 | **Zeus portrait** | Bearded and wreathed in a storm, his cloak pinned on one shoulder, his eyes lost in the shadow of his brow |
+| 9 | **Ares portrait** | A bronze Greek helmet with broad cheek plates and a black crest, its eye holes empty, fire behind him |
+| 10 | **Apollo portrait** | A blue blindfold and laurel, the sun behind his head as a halo |
+
+The portraits (`Images/Portraits/{God}.png`, prompts in `godportraits.json`; Zeus's
+collar and Ares's helmet were then changed with `hecatomb_art.py edit` to look more Greek) are close-ups on purpose: the window is about
+140 px wide at 1080p, and the health badge and plinth cover its bottom quarter. A god without one shows his ritual painting.
 
 ### Better with its own art, works without
 
 | # | Piece | Now |
 |---|---|---|
-| 8 | **Ares portrait**, 768×768 | His Ares Major painting, which also sits on his altar in the same shot |
-| 9 | **Apollo portrait**, 768×768 | His Apollo Major painting, with the same clash |
-| 10 | **Zeus portrait**, 768×768 | The same problem in the built fight. Worth painting all three as a set |
 | 11 | **God-fight music** | All god fights borrow the Trials track. One theme could serve all three |
 
 ### Already exists

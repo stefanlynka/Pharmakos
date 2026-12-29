@@ -317,7 +317,7 @@ offerings spent per ritual turn, how many fights would reach each candidate line
 the ten biggest turns with their rituals. It counts only real runs unless `--modes` says otherwise.
 
 **Placeholders, to be replaced** (Stefan, 17 Dec: art, animation and music wait until god content is designed)
-- **God portraits** are the god's ritual painting.
+- **God portraits:** Zeus, Ares and Apollo have their own (`Images/Portraits/{God}`); any other god shows the ritual painting.
 - **The gods' new cards, rule icons and Twist of Fate icons** borrow existing art (no new art while prototyping); the storm cloud is a first
   pass with the Ink strokes, darkened.
 - **God fights** use the Trials music.

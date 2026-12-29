@@ -1,0 +1,152 @@
+{
+ "group": "God portraits",
+ "about": "Zeus, Ares and Apollo portraits for the god fights (Docs/Design/GodFights.md G4, 8-10): one set, close-ups, three ways to hide the eyes each. Board: --root Claude/Art/godportraits.",
+ "defaults": {},
+ "items": [
+  {
+   "kind": "god",
+   "install": "Portraits",
+   "aspect": "1/1",
+   "impasto": 0.3,
+   "guidance": 3.0,
+   "name": "Zeus",
+   "title": "Zeus portrait",
+   "text": "God fight portrait. Light: a cold blue storm",
+   "current": "Assets/Resources/Images/Rituals/ZeusMajor.png",
+   "subject": "a close-up head and shoulders portrait of the ancient greek god zeus, seen from slightly below, he looms over the viewer and looks down at them, his face is large and in the upper half of the picture, long wavy blonde hair, a full blonde beard, a green laurel crown, a heavy white robe with gold trim covering his shoulders and chest, regal and cold, black storm clouds behind him lit from inside by cold blue lightning, dark background",
+   "tags": "Zeus, storm, lightning, static covering eyes, dark background",
+   "variants": [
+    {
+     "subject": "a close-up head and shoulders portrait of the ancient greek god zeus, seen from slightly below, he looms over the viewer and looks down at them, his face is large and in the upper half of the picture, long wavy blonde hair, a full blonde beard, a green laurel crown, a heavy white robe with gold trim covering his shoulders and chest, regal and cold, black storm clouds behind him lit from inside by cold blue lightning, dark background",
+     "eyes": true,
+     "static": "white"
+    },
+    {
+     "subject": "a close-up head and shoulders portrait of the ancient greek god zeus, seen from slightly below, he looms over the viewer and looks down at them, his face is large and in the upper half of the picture, long wavy blonde hair, a full blonde beard, a green laurel crown, a heavy white robe with gold trim covering his shoulders and chest, regal and cold, a crackling bolt of white lightning runs level across his eyes and hides them completely, black storm clouds behind him lit from inside by cold blue lightning, dark background",
+     "eyes": false
+    },
+    {
+     "subject": "a close-up head and shoulders portrait of the ancient greek god zeus, seen from slightly below, he looms over the viewer and looks down at them, his face is large and in the upper half of the picture, long wavy blonde hair, a full blonde beard, a green laurel crown, a heavy white robe with gold trim covering his shoulders and chest, regal and cold, his heavy brow throws a solid black shadow over his eyes so they cannot be seen, one side of his face lit by a cold blue flash, black storm clouds behind him lit from inside by cold blue lightning, dark background",
+     "eyes": false
+    }
+   ],
+   "rounds": [
+    {
+     "note": "Tight crop: in the fight's small window the wide ones shrink to a figure, and the health badge covers the bottom",
+     "subject": "a tight close-up of the face of the ancient greek god zeus staring down at the viewer, his face fills the picture, the top of his head touches the top edge, cropped at the collar, his eyes are covered by a black band with a crackling bolt of white lightning running level through it, long wavy blonde hair, a full blonde beard, a green laurel crown, a heavy white robe with gold trim closed at his neck, black storm clouds behind him lit by cold blue lightning, dark background",
+     "variants": [
+      {
+       "subject": "a tight close-up of the face of the ancient greek god zeus staring down at the viewer, his face fills the picture, the top of his head touches the top edge, cropped at the collar, his eyes are covered by a black band with a crackling bolt of white lightning running level through it, long wavy blonde hair, a full blonde beard, a green laurel crown, a heavy white robe with gold trim closed at his neck, black storm clouds behind him lit by cold blue lightning, dark background",
+       "eyes": false
+      },
+      {
+       "subject": "a tight close-up of the face of the ancient greek god zeus staring down at the viewer, his face fills the picture, the top of his head touches the top edge, cropped at the collar, a blinding bolt of white lightning runs level across his eyes and hides them, long wavy blonde hair, a full blonde beard, a green laurel crown, a heavy white robe with gold trim closed at his neck, black storm clouds behind him lit by cold blue lightning, dark background",
+       "eyes": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "god",
+   "install": "Portraits",
+   "aspect": "1/1",
+   "impasto": 0.3,
+   "guidance": 3.0,
+   "name": "Ares",
+   "title": "Ares portrait",
+   "text": "God fight portrait. Light: low ember orange, a city burning behind the board",
+   "current": "Assets/Resources/Images/Rituals/AresMajor.png",
+   "subject": "a tight close-up of the face of a young greek god of war staring down at the viewer, his face fills the picture, the top of his head touches the top edge, cropped at the collar, his eyes are covered by a thick level band of black smoke full of glowing orange sparks, short curly black hair, no beard, a faint smirk, black and dark bronze ancient greek armour with a high collar, a dark crimson cloak at his neck, black smoke and drifting sparks behind him, lit from below by low ember orange firelight, dark background",
+   "tags": "Ares, war, embers, smoke, eyes hidden, dark background",
+   "variants": [
+    {
+     "subject": "a tight close-up of the face of a young greek god of war staring down at the viewer, his face fills the picture, the top of his head touches the top edge, cropped at the collar, his eyes are covered by a thick level band of black smoke full of glowing orange sparks, short curly black hair, no beard, a faint smirk, black and dark bronze ancient greek armour with a high collar, a dark crimson cloak at his neck, black smoke and drifting sparks behind him, lit from below by low ember orange firelight, dark background",
+     "eyes": false
+    },
+    {
+     "subject": "a tight close-up of the face of a young greek god of war staring down at the viewer, his face fills the picture, the top of his head touches the top edge, cropped at the collar, he wears a dark bronze corinthian helmet with a black crest that hides his face, the eye slits are empty and black, black and dark bronze ancient greek armour with a high collar, a dark crimson cloak at his neck, black smoke and drifting sparks behind him, lit from below by low ember orange firelight, dark background",
+     "eyes": false
+    },
+    {
+     "subject": "a tight close-up of the face of a young greek god of war staring down at the viewer, his face fills the picture, the top of his head touches the top edge, cropped at the collar, his eyes are covered by a level streak of black and orange static, short curly black hair, no beard, a faint smirk, black and dark bronze ancient greek armour with a high collar, a dark crimson cloak at his neck, black smoke and drifting sparks behind him, lit from below by low ember orange firelight, dark background",
+     "eyes": false
+    }
+   ],
+   "rounds": [
+    {
+     "note": "Harder, older face and more firelight, so he reads in the small window",
+     "subject": "a tight close-up of the face of the greek god of war ares, a hard cruel man with a square jaw, a broken nose and dark stubble, staring down at the viewer, his face fills the picture, the top of his head touches the top edge, cropped at the collar, short curly black hair, his eyes are covered by a level streak of thick black paint and orange sparks, a faint smirk, black and dark bronze ancient greek armour with a high collar, a dark crimson cloak at his neck, strong orange firelight across his cheeks and jaw, a burning orange sky full of sparks and black smoke behind him",
+     "variants": [
+      {
+       "subject": "a tight close-up of the face of the greek god of war ares, a hard cruel man with a square jaw, a broken nose and dark stubble, staring down at the viewer, his face fills the picture, the top of his head touches the top edge, cropped at the collar, short curly black hair, his eyes are covered by a level streak of thick black paint and orange sparks, a faint smirk, black and dark bronze ancient greek armour with a high collar, a dark crimson cloak at his neck, strong orange firelight across his cheeks and jaw, a burning orange sky full of sparks and black smoke behind him",
+       "eyes": false
+      },
+      {
+       "subject": "a tight close-up of the face of the greek god of war ares, a hard cruel man with a square jaw, a broken nose and dark stubble, staring down at the viewer, his face fills the picture, the top of his head touches the top edge, cropped at the collar, he wears a dark bronze corinthian helmet with a black crest, the eye slits are empty and black, his smirking mouth and jaw show below, black and dark bronze ancient greek armour with a high collar, a dark crimson cloak at his neck, strong orange firelight across his cheeks and jaw, a burning orange sky full of sparks and black smoke behind him",
+       "eyes": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "god",
+   "install": "Portraits",
+   "aspect": "1/1",
+   "impasto": 0.3,
+   "guidance": 3.0,
+   "name": "Apollo",
+   "title": "Apollo portrait",
+   "text": "God fight portrait. Light: hard pale-gold noon",
+   "current": "Assets/Resources/Images/Rituals/ApolloMajor.png",
+   "subject": "a tight close-up of the face of the greek god apollo staring down at the viewer, his face fills the picture, the top of his head touches the top edge, cropped at the collar, his eyes are covered by a blue cloth blindfold, wavy brown hair, a short beard, a green laurel crown, a white and blue robe closed at his neck, calm and expressionless, a huge pale gold sun directly behind his head like a halo, a dark ochre sky, hard noon light",
+   "tags": "Apollo, sun, laurel, eyes hidden, ochre background",
+   "variants": [
+    {
+     "subject": "a tight close-up of the face of the greek god apollo staring down at the viewer, his face fills the picture, the top of his head touches the top edge, cropped at the collar, his eyes are covered by a blue cloth blindfold, wavy brown hair, a short beard, a green laurel crown, a white and blue robe closed at his neck, calm and expressionless, a huge pale gold sun directly behind his head like a halo, a dark ochre sky, hard noon light",
+     "eyes": false
+    },
+    {
+     "subject": "a tight close-up of the face of the greek god apollo staring down at the viewer, his face fills the picture, the top of his head touches the top edge, cropped at the collar, his eyes are covered by a level blaze of white gold sunlight, wavy brown hair, a short beard, a green laurel crown, a white and blue robe closed at his neck, calm and expressionless, a huge pale gold sun directly behind his head like a halo, a dark ochre sky, hard noon light",
+     "eyes": false
+    },
+    {
+     "subject": "a tight close-up of the face of the greek god apollo staring down at the viewer, his face fills the picture, the top of his head touches the top edge, cropped at the collar, his eyes are covered by a level streak of black and gold static, wavy brown hair, a short beard, a green laurel crown, a white and blue robe closed at his neck, calm and expressionless, a huge pale gold sun directly behind his head like a halo, a dark ochre sky, hard noon light",
+     "eyes": false
+    }
+   ],
+   "rounds": [
+    {
+     "note": "Pale noon gold instead of orange, which is Ares's colour",
+     "subject": "a tight close-up of the face of the greek god apollo staring down at the viewer, his face fills the picture, the top of his head touches the top edge, cropped at the collar, his eyes are covered by a blue cloth blindfold, wavy brown hair, a short beard, a green laurel crown, his white robe and a strip of blue cloth closed at his neck, calm and expressionless, a huge white sun directly behind his head like a halo, a pale cream and light yellow sky, bright hard noon light, pale background",
+     "variants": [
+      {
+       "subject": "a tight close-up of the face of the greek god apollo staring down at the viewer, his face fills the picture, the top of his head touches the top edge, cropped at the collar, his eyes are covered by a blue cloth blindfold, wavy brown hair, a short beard, a green laurel crown, his white robe and a strip of blue cloth closed at his neck, calm and expressionless, a huge white sun directly behind his head like a halo, a pale cream and light yellow sky, bright hard noon light, pale background",
+       "eyes": false
+      },
+      {
+       "subject": "a tight close-up of the face of the greek god apollo staring down at the viewer, his face fills the picture, the top of his head touches the top edge, cropped at the collar, his eyes are covered by a blue cloth blindfold, curly golden hair, clean shaven, young and beautiful, a green laurel crown, his white robe and a strip of blue cloth closed at his neck, calm and expressionless, a huge white sun directly behind his head like a halo, a pale cream and light yellow sky, bright hard noon light, pale background",
+       "eyes": false
+      }
+     ]
+    },
+    {
+     "note": "Between the two: gold sky, deep shadows, rough paint",
+     "subject": "a tight close-up of the face of the greek god apollo staring down at the viewer, his face fills the picture, the top of his head touches the top edge, cropped at the collar, his eyes are covered by a dark blue cloth blindfold, wavy brown hair, a short beard, a green laurel crown, his white robe and a strip of dark blue cloth closed at his neck, calm and expressionless, a huge blazing pale gold sun directly behind his head like a halo, a deep golden yellow and dark olive brown sky, hard light and deep shadows on his face, chiaroscuro",
+     "variants": [
+      {
+       "subject": "a tight close-up of the face of the greek god apollo staring down at the viewer, his face fills the picture, the top of his head touches the top edge, cropped at the collar, his eyes are covered by a dark blue cloth blindfold, wavy brown hair, a short beard, a green laurel crown, his white robe and a strip of dark blue cloth closed at his neck, calm and expressionless, a huge blazing pale gold sun directly behind his head like a halo, a deep golden yellow and dark olive brown sky, hard light and deep shadows on his face, chiaroscuro",
+       "eyes": false
+      },
+      {
+       "subject": "a tight close-up of the face of the greek god apollo staring down at the viewer, his face fills the picture, the top of his head touches the top edge, cropped at the collar, his eyes are covered by a dark blue cloth blindfold, curly golden hair, clean shaven, young and beautiful, a green laurel crown, his white robe and a strip of dark blue cloth closed at his neck, calm and expressionless, a huge blazing pale gold sun directly behind his head like a halo, a deep golden yellow and dark olive brown sky, hard light and deep shadows on his face, chiaroscuro",
+       "eyes": false
+      }
+     ],
+     "impasto": 0.45
+    }
+   ]
+  }
+ ]
+}

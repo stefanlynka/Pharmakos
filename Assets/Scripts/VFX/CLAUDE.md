@@ -10,7 +10,9 @@
   wide) and light intensity is multiplied by the anchor's scale squared (URP lights fall off with distance squared),
   so one preset fits the temple's small cards (scale 0.15) and the board's (1.2). Particle colours are 8-bit, so ember
   brightness for bloom lives on a material copy (`EmberBrightness` → `_BaseColor`), not in the colours. Embers leave
-  the anchor when the fire ends so the last ones finish rising after the card is hidden. Water floods have no glow.
+  the anchor when the fire ends so the last ones finish rising after the card is hidden. The default particle
+  material is a 2x2 sheet of dabs: any system drawn with it needs `ParticleBurstVfx.UseDefaultSheet`, or each particle
+  shows all four. Water floods have no glow.
 - **Fire heat:** those burns also set `HeatFolders` (`FireEmber` / `FireFlame` / `FireCore`, the painted fire strokes
   gradient-mapped by `Tools/VFX/build_stroke_sets.py`). Each stroke's heat picks its set: `HeatOverTime` (flares gold,
   burns orange, smoulders oxblood), `HeatByHeight` (low strokes hotter, tips cooler) and `HeatJitter`. Later strokes paint
