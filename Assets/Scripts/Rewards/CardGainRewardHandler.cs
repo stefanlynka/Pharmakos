@@ -133,7 +133,7 @@ public class CardGainRewardHandler : MonoBehaviour
 
         SetRewardCameraActive(true);
         activeSelectionCamera = selectionCamera;
-        View.Instance.MenuSelectionHandler.Activate(selectionCamera, () => false);
+        View.Instance.MenuSelectionHandler.Activate(selectionCamera, () => false, MenuSelectionHandler.CardHover.EnlargedInCorner);
     }
 
     // Only this screen's selection: the cleanup runs after the next screen (often the trinket reward) may have started its own.
@@ -182,7 +182,7 @@ public class CardGainRewardHandler : MonoBehaviour
         DeactivateMenuSelection();
 
         foreach (CardRewardHolder holder in CardRewardHolders)
-            if (holder != null && holder.gameObject.activeInHierarchy)
+            if (holder != null) // not only active ones: this place has usually been switched off by now
                 holder.Cleanup();
         View.Instance.Clear();
         gameObject.SetActive(false);

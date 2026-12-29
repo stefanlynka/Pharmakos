@@ -27,6 +27,8 @@ public class AltarKeyBand : MonoBehaviour
     [Tooltip("Lines, corner panels and rosettes: the RewardAltar_BandFrame atlas.")]
     public Material FrameMaterial;
     public Material SkirtMaterial;
+    [Tooltip("Optional: age laid over the whole top, band and panel (transparent; RewardAltar_Wear, Tools/Altar/altar_wear.py). None: as new.")]
+    public Material WearMaterial;
 
     [Header("Band, in the altar's native units")]
     [Tooltip("Half extents (x, z) of the frame's outer edge: the outside of the sculpt's outer terracotta line, inside the altar's rounded rim.")]
@@ -37,6 +39,8 @@ public class AltarKeyBand : MonoBehaviour
     public float Top = 0.2756f;
     [Tooltip("How far the black skirt reaches down the frame's outer and inner edges.")]
     public float SkirtDepth = 0.005f;
+    [Tooltip("Height of the panel inside the band; the wear lies just above it.")]
+    public float PanelTop = 0.2661f;
 
     [Header("Frame, as fractions of the band's narrower side")]
     [Tooltip("Thickness of the outer and inner terracotta lines.")]
@@ -55,10 +59,13 @@ public class AltarKeyBand : MonoBehaviour
     const float RosetteU0 = 0f, RosetteU1 = 0.5f;
     // The rosette rides this far above the corner fill, so the two never fight
     const float RosetteLift = 0.0004f;
+    // And the wear above that
+    const float WearLift = 0.0008f;
 
     Mesh bandMesh;
     Mesh frameMesh;
     Mesh skirtMesh;
+    Mesh wearMesh;
     Vector3 builtScale;
     int builtShape;
 
@@ -67,6 +74,7 @@ public class AltarKeyBand : MonoBehaviour
         DestroyMesh(ref bandMesh);
         DestroyMesh(ref frameMesh);
         DestroyMesh(ref skirtMesh);
+        DestroyMesh(ref wearMesh);
     }
 
     void OnValidate()
@@ -79,7 +87,7 @@ public class AltarKeyBand : MonoBehaviour
         if (BandMaterial == null) return;
 
         Vector3 scale = transform.lossyScale;
-        int shape = (OuterHalfExtents, InnerHalfExtents, Top, SkirtDepth, LineFraction, SeparatorFraction, RosetteFill, PeriodPerWidth).GetHashCode();
+        int shape = (OuterHalfExtents, InnerHalfExtents, Top, SkirtDepth, LineFraction, SeparatorFraction, RosetteFill, (PeriodPerWidth, PanelTop)).GetHashCode();
         if (bandMesh == null || scale != builtScale || shape != builtShape)
         {
             Build(scale);
@@ -94,6 +102,8 @@ public class AltarKeyBand : MonoBehaviour
             Graphics.DrawMesh(frameMesh, matrix, FrameMaterial, layer, null, 0, null, false, true);
         if (SkirtMaterial != null)
             Graphics.DrawMesh(skirtMesh, matrix, SkirtMaterial, layer, null, 0, null, false, true);
+        if (WearMaterial != null)
+            Graphics.DrawMesh(wearMesh, matrix, WearMaterial, layer, null, 0, null, false, true);
     }
 
     void Build(Vector3 scale)
@@ -101,6 +111,7 @@ public class AltarKeyBand : MonoBehaviour
         if (bandMesh == null) bandMesh = NewMesh("AltarKeyBand");
         if (frameMesh == null) frameMesh = NewMesh("AltarKeyBandFrame");
         if (skirtMesh == null) skirtMesh = NewMesh("AltarKeyBandSkirt");
+        if (wearMesh == null) wearMesh = NewMesh("AltarKeyBandWear");
 
         var band = new MeshParts();
         var frame = new MeshParts();
@@ -159,6 +170,15 @@ public class AltarKeyBand : MonoBehaviour
         Ring(skirt, ox, oz, top, down, true);
         Ring(skirt, ix, iz, top, down, false);
 
+        // The wear: one picture over the whole top, seen from above, stepping down from the band to the panel
+        var wear = new MeshParts();
+        WearRect(wear, -ox, ox, iz, oz, Top);
+        WearRect(wear, -ox, ox, -oz, -iz, Top);
+        WearRect(wear, ix, ox, -iz, iz, Top);
+        WearRect(wear, -ox, -ix, -iz, iz, Top);
+        WearRect(wear, -ix, ix, -iz, iz, PanelTop);
+        wear.Apply(wearMesh);
+
         band.Apply(bandMesh);
         frame.Apply(frameMesh);
         skirt.Apply(skirtMesh);
@@ -173,6 +193,15 @@ public class AltarKeyBand : MonoBehaviour
         Vector3 top = Vector3.up * Top;
         parts.Quad(new Vector3(xa, 0, za) + top, new Vector3(xb, 0, za) + top, new Vector3(xb, 0, zb) + top, new Vector3(xa, 0, zb) + top,
             Vector3.up, uv, uv, uv, uv);
+    }
+
+    void WearRect(MeshParts parts, float xa, float xb, float za, float zb, float height)
+    {
+        Vector3 up = Vector3.up * (height + WearLift);
+        float u0 = xa / OuterHalfExtents.x * 0.5f + 0.5f, u1 = xb / OuterHalfExtents.x * 0.5f + 0.5f;
+        float v0 = za / OuterHalfExtents.y * 0.5f + 0.5f, v1 = zb / OuterHalfExtents.y * 0.5f + 0.5f;
+        parts.Quad(new Vector3(xa, 0, za) + up, new Vector3(xb, 0, za) + up, new Vector3(xb, 0, zb) + up, new Vector3(xa, 0, zb) + up,
+            Vector3.up, new Vector2(u0, v0), new Vector2(u1, v0), new Vector2(u1, v1), new Vector2(u0, v1));
     }
 
     static void Ring(MeshParts skirt, float hx, float hz, Vector3 top, Vector3 down, bool outward)

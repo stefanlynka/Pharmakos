@@ -846,17 +846,26 @@ public class PopupScreenHandler : MonoBehaviour
             return;
         }
 
-        ShowCardPopup(follower, anchor, PopupPosition.Right, slot);
-        bool hasReference = TryShowFollowerReferencePopup(follower, anchor, slot, null, out PopupSlot referenceSlot);
+        ShowCornerCardPopup(follower, anchor, slot);
+    }
+
+    /// <summary>
+    /// A card enlarged in the top right corner of the screen, its keyword reminders to its left and the card it names
+    /// (followers) below it: a follower hovered in combat, or an offered card on the card reward screen.
+    /// </summary>
+    public void ShowCornerCardPopup(Card card, Transform anchor, PopupSlot slot, Camera worldCamera = null)
+    {
+        ShowCardPopup(card, anchor, PopupPosition.Right, slot, worldCamera);
+        bool hasReference = TryShowFollowerReferencePopup(card as Follower, anchor, slot, worldCamera, out PopupSlot referenceSlot);
         if (GetImageAnchor(slot) == anchor)
-            LayoutCornerColumn(slot, hasReference ? referenceSlot : (PopupSlot?)null, anchor);
+            LayoutCornerColumn(slot, hasReference ? referenceSlot : (PopupSlot?)null, anchor, worldCamera);
     }
 
     /// <summary>
     /// Pins a card popup to the top right corner of the screen with its keyword reminders stacked to its left,
     /// and the card it names (if any) below it, with that card's reminders to its left too.
     /// </summary>
-    void LayoutCornerColumn(PopupSlot slot, PopupSlot? referenceSlot, Transform anchor)
+    void LayoutCornerColumn(PopupSlot slot, PopupSlot? referenceSlot, Transform anchor, Camera worldCamera)
     {
         Rect screenBounds = GetContainerLocalScreenBounds();
         PopupCardUnit main = GetCardUnit(slot);
@@ -864,7 +873,7 @@ public class PopupScreenHandler : MonoBehaviour
             return;
 
         // The reminders reach over the right end of the rows; they must not hide the follower being hovered.
-        Rect hovered = GetAnchorRectInContainer(anchor, ResolveWorldCamera(null));
+        Rect hovered = GetAnchorRectInContainer(anchor, ResolveWorldCamera(worldCamera));
         Vector2 corner = ScreenPointToContainerLocal(new Vector2(UnityEngine.Screen.width, UnityEngine.Screen.height)) - Vector2.one * CornerMargin;
         float faceBottom = PlaceCornerUnit(main, corner.x, corner.y, screenBounds.yMax, hovered, screenBounds.xMin, out float remindersBottom);
 

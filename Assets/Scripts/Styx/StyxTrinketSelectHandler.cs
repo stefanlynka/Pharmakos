@@ -62,7 +62,7 @@ public class StyxTrinketSelectHandler : MonoBehaviour
 
         Camera selectionCamera = Area.AreaCamera;
         if (View.Instance != null && View.Instance.MenuSelectionHandler != null)
-            View.Instance.MenuSelectionHandler.Activate(selectionCamera, () => false, blockAfterClick: false);
+            View.Instance.MenuSelectionHandler.Activate(selectionCamera, () => false);
 
         Screen screen = GetComponent<Screen>();
         if (screen != null)

@@ -48,7 +48,7 @@ public class StarterBundleHandler : MonoBehaviour
     public void Load()
     {
         if (View.Instance.MenuSelectionHandler != null)
-            View.Instance.MenuSelectionHandler.Activate(StarterBundleCamera, () => false, blockAfterClick: false, showCardPopups: true);
+            View.Instance.MenuSelectionHandler.Activate(StarterBundleCamera, () => false, MenuSelectionHandler.CardHover.EnlargedBeside);
 
         StarterBundles = Controller.Instance.ProgressionHandler.GetStarterBundles();
         BucketsByTarget.Clear();

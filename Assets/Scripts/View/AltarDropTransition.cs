@@ -8,7 +8,8 @@ using UnityEngine.UI;
 /// The card reward entrance after a won fight: the HUD fades while the enemy burns, the player's portrait hops off
 /// the bottom of the screen, the reward altar falls onto the board, and its impact throws every card, ritual, pile
 /// and portrait off the board. The combat camera then glides into the card reward camera's pose relative to the
-/// altar, so the swap to the card reward screen (which stands the same altar on the same board) is a short crossfade.
+/// altar while the board's light turns into the reward screen's, so the swap to that screen (the same altar on the same
+/// board) shows nothing but its cards arriving.
 ///
 /// The board is left exactly as it was: every launched transform, the camera and the dimmed lights are recorded
 /// before anything moves and put back at the swap, before the fight is cleared. Launched poses are written in
@@ -36,6 +37,10 @@ public class AltarDropTransition : MonoBehaviour
     public List<Transform> LaunchChildrenOf = new List<Transform>();
     [Tooltip("Board lights dimmed while the altar takes the stage, and restored at the swap.")]
     public List<Light> DimLights = new List<Light>();
+    [Tooltip("The card reward screen's lights. Copies of them come up round the dropped altar while the camera moves in and the board's lights go out, so both sides of the swap are lit the same and the background doesn't fade from one to the other.")]
+    public List<Light> RewardLights = new List<Light>();
+    [Tooltip("Parts of the combat board the card reward screen doesn't have (the two rows' lanes). Knocked out at the impact, under the dust.")]
+    public List<GameObject> HideAtImpact = new List<GameObject>();
 
     [Header("Timing (seconds from the killing blow)")]
     public float HudFadeDuration = 0.6f;
@@ -111,7 +116,7 @@ public class AltarDropTransition : MonoBehaviour
     [Header("Light")]
     [Tooltip("DimLights end at this fraction of their intensity.")]
     [Range(0f, 1f)] public float DimTo = 0.45f;
-    [Tooltip("The board lights come back to this fraction while the camera moves in (the board is clear by then), so the last frame's light is close to the card reward screen's and the crossfade doesn't jump.")]
+    [Tooltip("Without Reward Lights: the board lights come back to this fraction while the camera moves in, so the last frame's light is close to the card reward screen's.")]
     [Range(0f, 2f)] public float LitAfterImpact = 1f;
     public float UpLightIntensity = 300f;
 
@@ -164,6 +169,11 @@ public class AltarDropTransition : MonoBehaviour
     readonly List<float> lightIntensities = new List<float>();
     readonly List<bool> lightFlickers = new List<bool>();
     float lightFactor = 1f;
+    // The reward screen's lights as they stand round the dropped altar, and how far they have come up (0-1).
+    readonly List<Light> litCopies = new List<Light>();
+    readonly List<float> litIntensities = new List<float>();
+    float rewardLight;
+    readonly List<GameObject> hidden = new List<GameObject>();
     Camera combatCamera;
     Vector3 cameraPosition;
     Quaternion cameraRotation;
@@ -272,6 +282,9 @@ public class AltarDropTransition : MonoBehaviour
         Quaternion endRotation;
         RewardCameraPose(out endPosition, out endRotation);
         float endFov = AspectFitCamera.AuthoredFieldOfView(RewardCamera);
+        CopyRewardLights();
+        float boardLightEnd = litCopies.Count > 0 ? 0f : LitAfterImpact;
+        float upLightStart = UpLight != null ? UpLight.intensity : 0f;
         Vector3 startPosition = combatCamera.transform.position;
         Quaternion startRotation = combatCamera.transform.rotation;
         float move = 0f;
@@ -285,7 +298,10 @@ public class AltarDropTransition : MonoBehaviour
             combatCamera.transform.SetPositionAndRotation(Vector3.Lerp(startPosition, endPosition, t),
                 Quaternion.Slerp(startRotation, endRotation, t));
             combatCamera.fieldOfView = Mathf.Lerp(cameraFov, endFov, t);
-            SetLightFactor(Mathf.Lerp(DimTo, LitAfterImpact, t));
+            SetLightFactor(Mathf.Lerp(DimTo, boardLightEnd, t));
+            rewardLight = t;
+            if (UpLight != null && litCopies.Count > 0)
+                UpLight.intensity = Mathf.Lerp(upLightStart, 0f, t);
             yield return null;
         }
 
@@ -299,7 +315,8 @@ public class AltarDropTransition : MonoBehaviour
             yield return null;
         }
 
-        // Hold the last combat frame on screen, swap underneath it, then let it fade.
+        // Hold the last combat frame on screen, swap underneath it, then let it fade. Both sides show the same altar,
+        // board and light, so all that seems to happen is the cards coming up.
         yield return new WaitForEndOfFrame();
         Texture2D still = CaptureStill();
         Crossfade.texture = still;
@@ -392,6 +409,46 @@ public class AltarDropTransition : MonoBehaviour
                 continue;
             light.intensity = lightFlickers[i] ? light.intensity * lightFactor : lightIntensities[i] * lightFactor;
         }
+
+        for (int i = 0; i < litCopies.Count; i++)
+        {
+            Light light = litCopies[i];
+            if (light == null)
+                continue;
+            bool flickers = light.TryGetComponent(out TorchFlickerLight flicker) && flicker.isActiveAndEnabled;
+            light.intensity = (flickers ? light.intensity : litIntensities[i]) * rewardLight;
+        }
+    }
+
+    // The reward area's lights, standing round the dropped altar as they stand round the reward screen's.
+    void CopyRewardLights()
+    {
+        rewardLight = 0f;
+        Quaternion toAltar = altarRotation * Quaternion.Inverse(RewardAltar.rotation);
+        foreach (Light source in RewardLights)
+        {
+            if (source == null || !source.enabled || !source.gameObject.activeSelf)
+                continue;
+            Light copy = Instantiate(source, transform);
+            copy.name = source.name + " (drop)";
+            copy.transform.SetPositionAndRotation(altarPosition + toAltar * (source.transform.position - RewardAltar.position),
+                toAltar * source.transform.rotation);
+            if (copy.TryGetComponent(out TorchFlickerLight flicker))
+                flicker.RecalculateBaseline(); // it read its place as it was made
+            litCopies.Add(copy);
+            litIntensities.Add(source.intensity);
+            copy.intensity = source.intensity;
+        }
+    }
+
+    void ClearRewardLights()
+    {
+        foreach (Light copy in litCopies)
+            if (copy != null)
+                Destroy(copy.gameObject);
+        litCopies.Clear();
+        litIntensities.Clear();
+        rewardLight = 0f;
     }
 
     void RecordFlyers()
@@ -410,6 +467,11 @@ public class AltarDropTransition : MonoBehaviour
                 if (child.gameObject.activeInHierarchy && child.GetComponentInChildren<Renderer>() != null)
                     AddFlyer(child);
         }
+        // Cards lying elsewhere: the spell that struck the killing blow is still held up over the board.
+        if (View.Instance != null)
+            foreach (ViewCard card in View.Instance.CardMap.Values)
+                if (card != null && card.gameObject.activeInHierarchy && !flyers.Exists(f => card.transform.IsChildOf(f.Transform)))
+                    AddFlyer(card.transform);
     }
 
     void AddFlyer(Transform target)
@@ -450,6 +512,15 @@ public class AltarDropTransition : MonoBehaviour
         foreach (Flyer flyer in flyers)
             if (!flyer.Flying && flyer.Transform != null)
                 LaunchFromAltar(flyer);
+
+        // The whole object: a lane's carved edge is drawn by its LaneEdge, not by a renderer
+        foreach (GameObject part in HideAtImpact)
+        {
+            if (part == null || !part.activeSelf)
+                continue;
+            part.SetActive(false);
+            hidden.Add(part);
+        }
 
         PaintImpactDust();
         ThrowShards();
@@ -791,6 +862,11 @@ public class AltarDropTransition : MonoBehaviour
     {
         ClearShards();
         ClearDust();
+        ClearRewardLights();
+        foreach (GameObject part in hidden)
+            if (part != null)
+                part.SetActive(true);
+        hidden.Clear();
         foreach (Flyer flyer in flyers)
         {
             if (flyer.Transform == null)

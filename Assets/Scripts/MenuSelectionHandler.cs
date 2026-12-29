@@ -7,6 +7,17 @@ using UnityEngine;
 /// </summary>
 public class MenuSelectionHandler : MonoBehaviour
 {
+    /// <summary>What a hovered card shows.</summary>
+    public enum CardHover
+    {
+        /// <summary>Only its keyword reminders and any card it names (cards big enough to read where they lie).</summary>
+        Reminders,
+        /// <summary>The card enlarged, beside it.</summary>
+        EnlargedBeside,
+        /// <summary>The card enlarged in the top right corner of the screen, as in combat.</summary>
+        EnlargedInCorner,
+    }
+
     public static MenuSelectionHandler Instance { get; private set; }
 
     const int TargetLayerIndex = 6;
@@ -14,8 +25,10 @@ public class MenuSelectionHandler : MonoBehaviour
 
     Camera _selectionCamera;
     Func<bool> _blockInput;
-    bool _blockAfterClick = true;
-    bool _showCardPopups;
+    CardHover _cardHover;
+    // The last thing clicked, and until when clicking it again does nothing (see HandleMouseInputs).
+    ViewTarget _lastClicked;
+    float _lastClickedUntil;
 
     public bool IsActive { get; private set; }
     public ViewTarget CurrentHover { get; private set; }
@@ -43,19 +56,15 @@ public class MenuSelectionHandler : MonoBehaviour
 
     /// <param name="camera">Camera used for screen-point rays (e.g. altar / event camera). Falls back to Camera.main.</param>
     /// <param name="blockInput">When this returns true, clicks are ignored (e.g. during animations).</param>
-    /// <param name="blockAfterClick">Whether a click blocks further clicks for <see cref="InputGuard.ClickBlockDuration"/>.
-    /// Pass false on screens whose clicks only select (the starting devotion): switching quickly between options
-    /// must not drop the second click. Their Continue button still guards itself.</param>
-    /// <param name="showCardPopups">Hovering a card shows it enlarged (with its keyword reminders beside it), for screens
-    /// whose cards are too small to read (the starting devotion). Otherwise a hovered follower only gets its reminders.</param>
-    public void Activate(Camera camera = null, Func<bool> blockInput = null, bool blockAfterClick = true, bool showCardPopups = false)
+    /// <param name="cardHover">What hovering a card shows.</param>
+    public void Activate(Camera camera = null, Func<bool> blockInput = null, CardHover cardHover = CardHover.Reminders)
     {
         HideCardPopups();
         IsActive = true;
         _selectionCamera = camera;
         _blockInput = blockInput;
-        _blockAfterClick = blockAfterClick;
-        _showCardPopups = showCardPopups;
+        _cardHover = cardHover;
+        _lastClicked = null;
         enabled = true;
     }
 
@@ -65,8 +74,8 @@ public class MenuSelectionHandler : MonoBehaviour
         IsActive = false;
         _selectionCamera = null;
         _blockInput = null;
-        _blockAfterClick = true;
-        _showCardPopups = false;
+        _cardHover = CardHover.Reminders;
+        _lastClicked = null;
         CurrentHover = null;
         enabled = false;
     }
@@ -134,11 +143,16 @@ public class MenuSelectionHandler : MonoBehaviour
             return;
 
         Camera camera = GetSelectionCamera();
-        if (_showCardPopups)
+        if (_cardHover != CardHover.Reminders)
         {
             _popupCard = hovered;
             _popupAnchor = hovered.transform;
             _popupIsCard = true;
+            if (_cardHover == CardHover.EnlargedInCorner)
+            {
+                PopupScreenHandler.Instance.ShowCornerCardPopup(hovered.Card, _popupAnchor, PopupSlot.One, camera);
+                return;
+            }
             PopupScreenHandler.Instance.ShowCardPopup(hovered.Card, _popupAnchor, PopupPosition.Right, PopupSlot.One, camera);
             if (hovered.Card is Follower shownFollower)
                 PopupScreenHandler.Instance.ShowFollowerReferencedCard(shownFollower, _popupAnchor, PopupSlot.One, camera);
@@ -207,12 +221,14 @@ public class MenuSelectionHandler : MonoBehaviour
         if (!PointerInput.GetButtonDown(0)) return;
         if (InputGuard.IsBlocked) return;
 
-        if (CurrentHover != null)
-        {
-            if (_blockAfterClick)
-                InputGuard.BlockFor(InputGuard.ClickBlockDuration);
-            CurrentHover.OnClick?.Invoke(CurrentHover);
-        }
+        if (CurrentHover == null) return;
+
+        // An accidental double click must not act twice on one thing (pick a card and drop it again), but a quick click
+        // on something else is always meant, so only the same target is guarded.
+        if (CurrentHover == _lastClicked && Time.unscaledTime < _lastClickedUntil) return;
+        _lastClicked = CurrentHover;
+        _lastClickedUntil = Time.unscaledTime + InputGuard.ClickBlockDuration;
+        CurrentHover.OnClick?.Invoke(CurrentHover);
     }
 
     /// <summary>Camera used for menu screen-point rays; falls back to <see cref="Camera.main"/>.</summary>

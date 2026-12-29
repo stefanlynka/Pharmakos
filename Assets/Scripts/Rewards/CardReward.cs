@@ -15,6 +15,7 @@ public class CardReward : MonoBehaviour
             {
                 View.Instance.ReleaseCard(ViewCard);
                 ViewCard.transform.parent = null;
+                ViewCard.transform.localScale = Vector3.one; // this slot's scale isn't the pool's
             }
 
             ViewCard = View.Instance.MakeNewViewCard(card, false);
@@ -29,6 +30,7 @@ public class CardReward : MonoBehaviour
 
         ViewCard.Load(card, CardClicked);
         ViewCard.SetDescriptiveMode(true);
+        ViewCard.SetHighlight(false); // the slot keeps its card between visits, and the last pick may still be lit
 
         if (ViewCard.CardCollider != null) ViewCard.CardCollider.enabled = clickable;
     }
