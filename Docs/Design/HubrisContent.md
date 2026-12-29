@@ -516,13 +516,13 @@ makes holding a plan, not a leftover.
 
 | ID | Card | Type | Gold | Atk/HP | Text |
 |---|---|---|---|---|---|
-| C27 | **Pithos** *(the storage jar; Pandora's "box" was one)* | Object | 1 | 0/4 | Immobile. At the end of your turn, it fills with your unspent offerings, evenly, until it holds 8. On Death: whoever's turn it is gains them |
+| C27 | **Pithos** *(the storage jar; Pandora's "box" was one)* | Object | 1 | 0/4 | Immobile. At the end of your turn, it fills with your unspent offerings until it holds 8. On Death: you gain them |
 | C28 | ~~Nemesis~~ | | | | **Cut** |
 
-**Pithos (Stefan's numbers):** "evenly" means one of each kind in turn, skipping kinds you've run out of. With 5 Blood,
+**Pithos (Stefan's numbers):** it fills one of each kind in turn, skipping kinds you've run out of. With 5 Blood,
 8 Crop and 2 Bone unspent it takes 2 Bone, 3 Blood and 3 Crop. You can watch it fill with coloured offerings over two
-or three turns, then break it yourself on the big turn (sacrifice: Bone too). But if the enemy breaks it on *their*
-turn, the offerings are theirs. Setup, payoff and risk in one card.
+or three turns, then break it yourself on the big turn (sacrifice: Bone too). If the
+enemy breaks it on their turn, the offerings are still yours (29 Dec 2026; they used to go to whoever's turn it was).
 
 ## 10. New trinkets
 

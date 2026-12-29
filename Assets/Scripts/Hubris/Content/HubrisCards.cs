@@ -559,7 +559,7 @@ public class Pithos : BuiltFollower
     int blood, bone, crop, scroll;
 
     public Pithos() : base("Pithos", 1, FollowerType.Object, 0, 4,
-        "Immobile\nEnd of your turn: Store your unspent offerings, evenly, up to 8\nOn Death: Whoever's turn it is gains them",
+        "Immobile\nEnd of your turn: Store your unspent offerings, up to 8\nOn Death: You gain them",
         "TrojanHorse", IconType.Sundial, new[] { StaticEffect.Immobile })
     {
         inherentValue = 1;
@@ -567,8 +567,6 @@ public class Pithos : BuiltFollower
 
     public int Stored => blood + bone + crop + scroll;
     public override int StateKey => blood + 10 * bone + 100 * crop + 1000 * scroll;
-    // The AI wants to break a full jar on its own turn, and to keep its own.
-    public override int GetUtility() => base.GetUtility() + Stored / 2;
 
     public int Holds(OfferingType type)
     {
@@ -618,7 +616,7 @@ public class Pithos : BuiltFollower
         foreach (OfferingType type in kinds)
             if (Holds(type) > 0) held.Add(Holds(type) + " " + type);
         // In place of the storing rule, not under it: the full text and a count don't fit the card.
-        return "Immobile\nHolds " + string.Join(", ", held) + " (up to " + Capacity + ")\nOn Death: Whoever's turn it is gains them";
+        return "Immobile\nHolds " + string.Join(", ", held) + " (up to " + Capacity + ")\nOn Death: You gain them";
     }
 
     public override void SetupInnateEffects()
@@ -642,7 +640,7 @@ public class Pithos : BuiltFollower
             GameState state = pithos.Owner.GameState;
             foreach (OfferingType type in kinds)
                 if (pithos.Holds(type) > 0)
-                    state.ActionHandler.AddAction(new CreateOfferingAction(state.CurrentPlayer, type, pithos.Holds(type), pithos.ID, state.CurrentPlayer.ITargetID));
+                    state.ActionHandler.AddAction(new CreateOfferingAction(state.Human, type, pithos.Holds(type), pithos.ID, state.Human.ITargetID));
         }
     }
 }

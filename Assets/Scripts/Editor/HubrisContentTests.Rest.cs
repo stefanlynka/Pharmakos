@@ -271,13 +271,15 @@ public static partial class HubrisContentTests
         b.Eq(b.Blood + "/" + b.Crop + "/" + b.Bone, "6/2/1", "mine on my turn");
     }
 
-    static void PithosBreaksForTheEnemy(Bench b)
+    static void PithosBreaksOnTheEnemysTurn(Bench b)
     {
         Pithos jar = b.Put<Pithos>(b.H);
         b.H.Offerings[OfferingType.Scroll] = 4;
         b.EndTurn();
         b.Kill(jar);
-        b.Eq(b.A.Offerings[OfferingType.Scroll] + "/" + b.Scroll, "0/0", "enemies collect no offerings, so they're lost on its turn");
+        b.Eq(b.A.Offerings[OfferingType.Scroll] + "/" + b.Scroll, "0/4", "mine on its turn too");
+        b.EndTurn();
+        b.Eq(b.Scroll, 4, "still mine when my turn starts");
     }
 
     static void DeathTriggers(Bench b)
