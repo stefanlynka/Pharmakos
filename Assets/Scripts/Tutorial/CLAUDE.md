@@ -16,8 +16,8 @@ Only while Hubris is on; with it off (release builds, for now) the old tutorial 
   reach the tutorial's line. An enemy that would die sooner stays at 1 health and the altars fill at once
   (`LimitEnemyLoss`, from `Player.ChangeHealth`). The gift returns every turn until the Hecatomb is made.
 - **The god** is `HubrisGods.TutorialTier` (-1): always Ares, weak, no rituals, no Twist of Fate (the player has only
-  Zeus's rituals, so Ares is the jealous one). The win gives one
-  blessing pick: no favour, no anathema.
+  Zeus's rituals, so Ares is the jealous one). The win gives a
+  regular trinket pick (`GodRewards.LessonTrinkets`, none of them for sale at the tutorial market), then the fight's cards.
 - **It doesn't count:** Crossings, sated gods and beaten gods stay empty, so the next line is the run's normal first one.
   The road after the two scripted fights follows normal Hubris rules.
 - **Prompts:** `RitualReady` and `EndTurnHovered` are held back during the Ire and arrival, and HECATOMB clears any prompt

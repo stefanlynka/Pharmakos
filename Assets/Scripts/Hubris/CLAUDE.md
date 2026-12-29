@@ -103,7 +103,7 @@ These are the only places outside this folder that know about it:
   run start and on load, because simulation (AI planning, DuelSim) runs on worker threads and must not load assets.
 - **Changing the settings asset in play mode changes the asset.** It's a ScriptableObject: a value set from code in
   play mode stays after play mode ends. Set it back.
-- **A won god fight replaces the enemy's card reward** with the god's (see "God rewards" below). `CurrentEnemy` never
+- **A won god fight gives the god's reward, then the enemy's own** (see "God rewards" below). `CurrentEnemy` never
   changes, so anything else keyed on the enemy (the Throne, the boss check) still sees the original one.
 - **The sweep is not a death.** `GodSweepAction` removes followers like an elopement: no On Death effects, no Bone, no
   death counts.
@@ -233,7 +233,7 @@ These are the only places outside this folder that know about it:
   which marks the god beaten and rolls `GodRewards.Pending` on `MetaRNG`: a favour (one of the fed ritual's non-Gold
   offerings, recorded in `Cross`), up to 3 blessings of the fed god (none built → Zeus's) and 2 anathemas, all unowned.
   `Controller.BeginOpponentDefeatFade` plays "{God} relents" (`GodRewards.PlayRelents`, no altar drop) and
-  `ApplyPostEncounterProgressionCore` sends a Pending reward to `GoToGodReward` instead of the card pack.
+  `ApplyPostEncounterProgressionCore` sends a Pending reward to `GoToGodReward` first.
 - **The screen is the trinket reward screen in stages.** `TrinketRewardHandler.LoadStages` shows one stage per pick
   (empty stages skipped); the title label and the three title formats (`FavourTitle`, `BlessingTitle`,
   `AnathemaTitle`) are inspector fields; 1 trinket sits in the middle slot, 2 in the outer slots. `Load()`/`Hide()`
@@ -256,8 +256,9 @@ These are the only places outside this folder that know about it:
   the effect's own `Apply` adds a fresh one on every copy, so a copied hook would fire twice.
 - **Beaten gods** are saved as `RunSaveData.hubrisBeatenGods`; `HubrisPools.AdjustShop` adds their card pools
   (`GodRewards.cardPools`, Zeus's seven, not his Acolyte) and `CanOffer` counts them for the Library.
-- **After the reward** `ContinueFromGodReward` calls `StartNextLevel()` like the card reward does (its own transition;
-  wrapping it in a second one left the board dark). In the test chamber `ShowNextLevel` takes the reward screen down
+- **After the reward** `ContinueFromGodReward` clears Pending and goes back through `ApplyPostEncounterProgressionCore` for
+  the fight's own reward (cards; the Archiereus's heartstring, trinket and rituals). After a boss, which has none left, it
+  calls `StartNextLevel()` like the card reward does (its own transition; wrapping it in a second one left the board dark). In the test chamber `ShowNextLevel` takes the reward screen down
   and lifts the darkness itself, because the test chamber has no fight banner to do it.
 - **Test it:** cross in the test chamber as above and end the turn; on your turn in Zeus's fight queue
   `new ChangePlayerHealthAction(AI, Human, -AI.Health)` (`CanonGameState.Human` / `.AI`). Then call

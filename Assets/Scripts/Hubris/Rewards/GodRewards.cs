@@ -5,7 +5,8 @@ using UnityEngine;
 /// <summary>
 /// The reward for beating a god (Docs/Design/HubrisContent.md §3): "{God} relents", then a favour (one of the fed god's
 /// ritual offerings, at random), a pick of one of up to three blessings from the fed god's pool (Zeus's if the fed god
-/// has none built), and an anathema chosen from two of the punishments of Tartarus. It replaces the enemy's card reward.
+/// has none built), and an anathema chosen from two of the punishments of Tartarus. The enemy's own reward (its cards)
+/// comes after it. The tutorial's god gives a regular trinket pick instead of all three.
 /// After a god is beaten, its unique cards join the shop for the rest of the run.
 ///
 /// The picks are made as the fight is won (<see cref="OnGodFightWon"/>, from HubrisRules.OnFightEnded) with the run's
@@ -60,6 +61,7 @@ public static class GodRewards
 
     public const int BlessingsOffered = 3;
     public const int AnathemasOffered = 2;
+    public const int LessonTrinketsOffered = 3;
 
     static Trinket Favour(OfferingType type)
     {
@@ -91,6 +93,8 @@ public static class GodRewards
         /// <summary>The god whose blessings are offered: the fed god's, or Zeus's when the fed god has none to give.</summary>
         public string BlessingGod;
         public List<Trinket> Anathemas = new List<Trinket>();
+        /// <summary>The tutorial's god only: a regular trinket pick, in place of the favour, blessing and anathema.</summary>
+        public List<Trinket> Trinkets = new List<Trinket>();
     }
 
     public static void ResetRun()
@@ -146,7 +150,8 @@ public static class GodRewards
     {
         if (string.IsNullOrEmpty(god))
             return;
-        // The tutorial's Ares leaves a blessing and nothing else: no favour, no anathema, and he isn't counted as beaten.
+        // The tutorial's Ares isn't counted as beaten and leaves a regular trinket: about what a starting devotion gives, so
+        // playing the tutorial is never the better way to start a run.
         bool lesson = TutorialHecatomb.Armed;
         if (!lesson && !beatenGods.Contains(god))
             beatenGods.Add(god);
@@ -156,6 +161,16 @@ public static class GodRewards
         HashSet<Type> owned = OwnedTrinketTypes(controller);
 
         Reward reward = new Reward { God = god, FedGod = fedGod };
+        if (lesson)
+        {
+            reward.Trinkets = LessonTrinkets(controller);
+            Pending = reward;
+            string gift = HubrisRules.DisplayName(god) + " beaten (tutorial): trinkets " + Names(reward.Trinkets);
+            Debug.Log(gift);
+            BugReport.Step(gift);
+            HubrisLog.Event("reward", gift);
+            return;
+        }
 
         // The favour: one of the fed god's ritual offerings.
         List<OfferingType> offerings = new List<OfferingType>();
@@ -165,8 +180,7 @@ public static class GodRewards
                     offerings.Add(type);
         if (offerings.Count == 0)
             offerings.AddRange(new[] { OfferingType.Blood, OfferingType.Bone, OfferingType.Crop, OfferingType.Scroll });
-        if (!lesson)
-            reward.Favour = Favour(offerings[rng.Next(0, offerings.Count)]);
+        reward.Favour = Favour(offerings[rng.Next(0, offerings.Count)]);
 
         // Blessings: the fed god's, or Zeus's when the fed god has none built (or none you don't have).
         reward.BlessingGod = fedGod;
@@ -179,8 +193,7 @@ public static class GodRewards
         reward.Blessings = PickRandom(blessings, BlessingsOffered, rng);
 
         // Anathemas: two of the six you don't carry yet.
-        if (!lesson)
-            reward.Anathemas = PickRandom(Unowned(anathemas, owned), AnathemasOffered, rng);
+        reward.Anathemas = PickRandom(Unowned(anathemas, owned), AnathemasOffered, rng);
 
         Pending = reward;
 
@@ -189,6 +202,17 @@ public static class GodRewards
         Debug.Log(summary);
         BugReport.Step(summary);
         HubrisLog.Event("reward", summary);
+    }
+
+    /// <summary>Regular trinkets, none of them for sale at the tutorial's market right after.</summary>
+    static List<Trinket> LessonTrinkets(Controller controller)
+    {
+        if (controller == null || controller.ProgressionHandler == null)
+            return new List<Trinket>();
+        List<Trinket> forSale = TutorialScript.MarketTrinkets();
+        List<Trinket> offered = controller.ProgressionHandler.GetRandomShopTrinkets(LessonTrinketsOffered + forSale.Count);
+        offered.RemoveAll(trinket => forSale.Exists(sold => sold.GetType() == trinket.GetType()));
+        return offered.GetRange(0, Mathf.Min(LessonTrinketsOffered, offered.Count));
     }
 
     /// <summary>The reward has been shown and taken (or skipped).</summary>

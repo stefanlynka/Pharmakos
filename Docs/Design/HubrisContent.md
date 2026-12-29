@@ -182,7 +182,7 @@ anathema chosen from two.
    moment, and it means an anathema is never a pure feel-bad after the hardest fight of the run.
 5. **His pool opens** (below).
 
-The god's reward replaces the original enemy's card reward.
+The original enemy's own reward (its cards) comes after the god's (Stefan, 29 Dec 2026; it was replaced before).
 
 **"Anathema" is the player-facing word for a curse** (Stefan, 17 Dec). It's a find for this game in particular: in
 Greek, an *anathema* was first an offering set up in a temple, a thing devoted to a god, and only later a thing

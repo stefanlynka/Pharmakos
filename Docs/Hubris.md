@@ -45,7 +45,7 @@ Using that many rituals in one turn is offering too much to one god. The others 
 1. **Jealousy:** one god receives so great a sacrifice and they get nothing.
 2. **Indignation at hubris:** a mortal shouldn't hold so much power.
 
-So the god who comes is never the one you fed, and the fed god is the one who blesses you afterwards. Copy about a
+So the god who comes is never the one you fed, and (outside the tutorial) the fed god is the one who blesses you afterwards. Copy about a
 Hecatomb should carry both reasons (the tutorial's prompts and the Library's *Which God comes* do).
 
 ## Pillars
@@ -131,8 +131,8 @@ These are the rules every later decision answers to.
   green Crop, blue Scroll), which carry meaning on the board.
 - **Losing:** a killing blow snaps a heartstring as in any fight. Crossing the line on your last heartstring is all-in,
   which is a good moment, not a problem.
-- **Winning:** "Hera relents." Rewards below. The god's reward replaces the original enemy's card reward (as
-  prototyped, 18 Dec).
+- **Winning:** "Hera relents." Rewards below, and then whatever the original enemy would have given (Stefan, 29 Dec; until
+  then the god's reward replaced it).
 
 ### Rewards (Decided shape, Open contents)
 - A **blessing** from the fed god: a lasting buff for the run, strong enough to take the engine to new heights. Should
@@ -227,7 +227,9 @@ Proposed adjustments:
   several runs, they'll feel misled inside the refund window. **Built (24 Dec 2026):** in the tutorial's second fight the
   altars fill on turn 4, or as soon as the enemy would die (it clings to life at 1 health), with enough to reach a line
   of 8. A gentle Ares comes: 12 health, a Peltast and an Amazon, 1 Gold a turn, no Twist of Fate, and Bloodlust. Beating him gives a
-  pick of one blessing. It's a lesson, so it doesn't raise the run's line or count him as beaten.
+  regular trinket pick, then the fight's own cards. That's about what a starting devotion gives, so the tutorial is never the
+  better way to start a run (Stefan, 29 Dec 2026); the prompt promises far greater rewards for gods beaten outside it. It's a
+  lesson, so it doesn't raise the run's line or count him as beaten.
   Code: `Assets/Scripts/Tutorial/TutorialHecatomb.cs`.
 - **Test it on new players.** Watch three to five people who've never played go through the first run without help.
 
@@ -320,7 +322,7 @@ see how big turns get) and **off in release builds**. All its numbers are in
 - **Sated gods and escalation:** the fed god is sated for the run. The line follows `Lines`.
 - **Saved:** a run save keeps the Hecatomb count, the sated gods and the run's best turn (three additive
   `RunSaveData` fields; older saves load with none).
-- **Winning the god fight:** "{God} relents" over the board, then the god's reward replaces the enemy's card reward:
+- **Winning the god fight:** "{God} relents" over the board, then the god's reward and after it the fight's own (its cards):
   a favour, a pick of the fed god's blessings and a pick of two anathemas, on the trinket reward screen in stages
   (Docs/Design/HubrisContent.md §3–§6). A beaten god's cards join the shop for the rest of the run, and beaten gods
   are saved (`hubrisBeatenGods`).

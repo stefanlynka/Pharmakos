@@ -1587,7 +1587,7 @@ public class Controller : MonoBehaviour
             return;
         }
 
-        // A god fight's reward replaces the enemy's card reward.
+        // A god's reward comes first; the fight's own follows it (ContinueFromGodReward comes back here).
         if (offerCardPackReward && GodRewards.Pending != null)
         {
             GoToGodReward();
@@ -2193,8 +2193,8 @@ public class Controller : MonoBehaviour
     }
 
     /// <summary>
-    /// The reward for beating a god (Hubris, GodRewards): the favour, the blessing pick and the anathema pick, as stages of
-    /// the trinket reward screen. Its titles are inspector fields on TrinketRewardHandler.
+    /// The reward for beating a god (Hubris, GodRewards): the favour, the blessing pick and the anathema pick (the tutorial's:
+    /// a plain trinket pick), as stages of the trinket reward screen. Its titles are inspector fields on TrinketRewardHandler.
     /// </summary>
     void GoToGodReward()
     {
@@ -2211,6 +2211,7 @@ public class Controller : MonoBehaviour
         List<TrinketRewardHandler.Stage> stages = new List<TrinketRewardHandler.Stage>();
         if (reward.Favour != null)
             stages.Add(new TrinketRewardHandler.Stage { Title = string.Format(handler.FavourTitle, fed), Trinkets = new List<Trinket> { reward.Favour } });
+        stages.Add(new TrinketRewardHandler.Stage { Trinkets = reward.Trinkets }); // the tutorial's: no title, so the screen's own
         stages.Add(new TrinketRewardHandler.Stage { Title = string.Format(handler.BlessingTitle, HubrisRules.DisplayName(reward.BlessingGod)), Trinkets = reward.Blessings, Take = twoFaces ? 2 : 1 });
         stages.Add(new TrinketRewardHandler.Stage { Title = string.Format(handler.AnathemaTitle, HubrisRules.DisplayName(reward.God)), Trinkets = reward.Anathemas, Take = twoFaces ? reward.Anathemas.Count : 1 });
 
@@ -2223,12 +2224,27 @@ public class Controller : MonoBehaviour
         TutorialDirector.Raise(TutorialTrigger.GodRewardShown, TutorialCombatScript.ActiveEncounter);
     }
 
-    // Like the card reward's Continue: StartNextLevel's own transition takes the screen down (TearDownOverworldEncounter
-    // in runs, ShowNextLevel in the test chamber). Wrapping it in a second transition left the next fight's board dark.
+    // The god took the place of an enemy whose own reward is still owed: cards, or the Archiereus's heartstring, trinket and
+    // rituals. A boss has none after its boon, and StartNextLevel's own transition takes the screen down
+    // (TearDownOverworldEncounter in runs, ShowNextLevel in the test chamber): wrapping that in a second one left the next
+    // fight's board dark.
     void ContinueFromGodReward()
     {
         GodRewards.ClearPending();
-        StartNextLevel();
+        if (ProgressionHandler.IsCurrentEnemyBoss())
+        {
+            StartNextLevel();
+            return;
+        }
+
+        ScreenTransitionAnimation transitionAnimation = new ScreenTransitionAnimation(null, () =>
+        {
+            if (TrinketRewardHandler != null)
+                TrinketRewardHandler.Hide();
+            ScreenHandler.Instance.HideScreen(ScreenName.TrinketRewardScreen, true);
+            ApplyPostEncounterProgressionCore(offerCardPackReward: true, useScreenTransition: false);
+        });
+        View.Instance.AnimationHandler.AddAnimationActionToQueue(transitionAnimation);
     }
 
     public void ContinueFromTrinketReward()

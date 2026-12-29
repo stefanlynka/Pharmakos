@@ -549,7 +549,7 @@ public static class TutorialScript
             Encounter = EncounterType.TutorialCombat2,
             Duration = -1f,
             ShowCover = false,
-            Text = "You beat a God! Zeus, pleased with your gift, grants you a blessing for the rest of your run.\nMake another Hecatomb and another jealous God will come. They won't go so easy on you.",
+            Text = "You beat a God! Choose a trinket: it will help you in every fight for the rest of your run.\nOutside this tutorial the Gods won't go so easy on you, but defeating one earns far greater rewards.",
             BlockInput = true,
             TextAnchor = new Vector2(0.5f, 0.745f),
         },

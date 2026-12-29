@@ -229,8 +229,8 @@ MonoBehaviour:
     Blocks:
     - Type: 0
       When: 0
-      Text: 'Gods don''t die. They relent, and they pay what they owe. In place of
-        the enemy''s cards you''re given:'
+      Text: 'Gods don''t die. They relent, and they pay what they owe. Before
+        the enemy''s own rewards, you''re given:'
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
