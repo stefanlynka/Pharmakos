@@ -216,6 +216,8 @@ public class SelectionHandler
             View.Instance.Player1.HandHandler.RemoveCard(HeldCard);
             View.ApplyCombatCardScale(HeldCard.transform);
             ApplyHeldCardPosition();
+            // Silent: picking up a card you can't pay for is also how you discard it.
+            ShowCardShortfall(HeldCard, playSound: false);
         }
         else if (viewSpell != null)
         {
@@ -230,6 +232,7 @@ public class SelectionHandler
             View.Instance.Player1.HandHandler.RemoveCard(HeldCard);
             View.ApplyCombatCardScale(HeldCard.transform);
             ApplyHeldCardPosition();
+            ShowCardShortfall(HeldCard, playSound: false);
         }
     }
 
@@ -261,6 +264,14 @@ public class SelectionHandler
         }
 
         return;
+    }
+
+    /// <summary>If you can't pay for this card, flushes its cost and the counters you're short on.</summary>
+    static void ShowCardShortfall(ViewCard viewCard, bool playSound)
+    {
+        if (viewCard == null || viewCard.Card == null || !Controller.Instance.Player1.IsMyTurn) return;
+
+        View.Instance.Player1.ViewResources?.ShowShortfall(viewCard.Card.GetCosts(), viewCard.ViewOfferingCost, playSound);
     }
 
     static void ShowRitualShortfall(Ritual ritual)
@@ -358,11 +369,9 @@ public class SelectionHandler
 
             if (!foundTarget && !View.Instance.Player1.HandHandler.ViewCards.Contains(HeldCard))
             {
-                // Dropped on the board but you can't pay for it: say what's missing as it goes back to your hand.
-                bool overBoard = View.Instance.Player1.BattleRow.IsMouseOverThis() || View.Instance.Player2.BattleRow.IsMouseOverThis();
-                if (overBoard && HeldCard.Card != null && Controller.Instance.Player1.IsMyTurn)
-                    View.Instance.Player1.ViewResources?.ShowShortfall(HeldCard.Card.GetCosts());
                 View.Instance.Player1.HandHandler.MoveCardToHand(HeldCard);
+                // Let go anywhere (a lane, a portrait, back over the hand): say what's missing.
+                ShowCardShortfall(HeldCard, playSound: true);
             }
         }
 

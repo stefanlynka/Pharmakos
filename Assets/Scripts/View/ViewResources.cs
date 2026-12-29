@@ -200,9 +200,9 @@ public class ViewResources : MonoBehaviour
 
     /// <summary>
     /// The player tried something they can't pay for: every offering they're short of shakes and flushes. False (and no
-    /// feedback) when they have enough, so something else was in the way.
+    /// feedback) when they have enough, so something else was in the way. Pass the card's cost to flush those numbers too.
     /// </summary>
-    public bool ShowShortfall(IEnumerable<KeyValuePair<OfferingType, int>> costs)
+    public bool ShowShortfall(IEnumerable<KeyValuePair<OfferingType, int>> costs, ViewOfferingCost cardCost = null, bool playSound = true)
     {
         bool isShort = false;
         foreach (KeyValuePair<OfferingType, int> cost in costs)
@@ -214,9 +214,11 @@ public class ViewResources : MonoBehaviour
             OfferingLabel label = GetOfferingLabel(cost.Key);
             if (label != null)
                 label.PlayShortfall();
+            if (cardCost != null)
+                cardCost.PlayShortfall(cost.Key);
         }
 
-        if (isShort && View.Instance != null && View.Instance.AudioHandler != null)
+        if (isShort && playSound && View.Instance != null && View.Instance.AudioHandler != null)
             View.Instance.AudioHandler.PlayCannotAfford();
         return isShort;
     }

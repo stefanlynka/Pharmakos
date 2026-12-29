@@ -29,5 +29,20 @@ public class ViewOfferingCost : MonoBehaviour
             }
         }
     }
-    
+
+    /// <summary>Flushes the cost in this offering, if it's shown.</summary>
+    public void PlayShortfall(OfferingType type)
+    {
+        if (GoldCost != null && type == OfferingType.Gold)
+        {
+            GoldCost.PlayShortfall();
+            return;
+        }
+
+        foreach (ViewCostItem item in CostItems)
+        {
+            if (item.gameObject.activeSelf && item.OfferingType == type)
+                item.PlayShortfall();
+        }
+    }
 }
