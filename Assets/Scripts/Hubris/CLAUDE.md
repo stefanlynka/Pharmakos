@@ -99,7 +99,7 @@ These are the only places outside this folder that know about it:
 - **The rules run ahead of the animations.** By the time the strike animation plays, `GodFight` is already true and the
   god's turn may be underway in the model. The HUD follows the animations, not the rules: `ireShown`, `godShown` and
   `descending` are set by `OnHecatomb`, `OnGodDescends` and `OnGodArrived`. Do the same for any new arrival visual.
-- **Settings are read on the main thread only.** `HubrisRules` caches `LineStep`, `GodHealth` and `GodHealthStep` at
+- **Settings are read on the main thread only.** `HubrisRules` caches `Lines`, `GodHealth` and `GodHealthStep` at
   run start and on load, because simulation (AI planning, DuelSim) runs on worker threads and must not load assets.
 - **Changing the settings asset in play mode changes the asset.** It's a ScriptableObject: a value set from code in
   play mode stays after play mode ends. Set it back.
@@ -110,7 +110,8 @@ These are the only places outside this folder that know about it:
 - **`TogetherAnimation` plays its children directly, not through the queue.** The queue moves on after `handOver`
   seconds even while they finish. Don't put animations that must block in it.
 - **Who comes** is `HubrisRules.ComingFor`: the pair of offerings the crossing ritual's printed cost leaves out, minus
-  beaten gods. `HubrisSettings.WhoComes` can force one god; in the test chamber the God row wins.
+  beaten gods, and never a god whose ritual counted toward the line that turn (a beaten god comes back first).
+  `HubrisSettings.WhoComes` can force one god; in the test chamber the God row wins.
 - **A MonoBehaviour that goes in a prefab needs a file of its own name.** In a shared file it compiles and `AddComponent`
   works, but the saved prefab has no component (the board marks first shipped empty that way).
 - **A god other than Zeus gets a `Look` on the `GodStage` prefab** (light, clouds, cloud outline, fight mood, far sound); its
@@ -169,13 +170,13 @@ These are the only places outside this folder that know about it:
   against the archetype decks are in `Claude/Design/Sim/07_zeus_*`.
 - **The kill path:** make the second cast `MajorRitual.Play(Player2)`. The test enemy has 1 health.
 - **A lower line in runs:** set `ProgressionHandler.HUBRIS_OVERRIDE` (offerings spent in one turn, -1 = off). It
-  replaces `HubrisSettings.StartingLine` at run start and on Continue; the line still rises by `LineStep` after each
+  replaces the first of `HubrisSettings.Lines` at run start and on Continue; the line still rises by the same gaps after each
   Hecatomb. The test chamber row keeps its own line. The Steam pre-flight fails while it's set.
-- **A run:** `Controller.Instance.StartGame()` gives line 15; enter a node with
+- **A run:** `Controller.Instance.StartGame()` gives line 10; enter a node with
   `BeginEncounterFromOverworldNode(node)` (find a `Combat` node at `R == 1`). The counter is hidden until you have a
   ritual.
 - **The soak bot** logs as mode `soak`. To make it cross, set `HUBRIS_OVERRIDE` to about 8 (or lower
-  `HubrisSettings.StartingLine` and set it back to 15 afterwards).
+  the first of `HubrisSettings.Lines` and set it back to 10 afterwards).
 - **Film an arrival frame by frame** with `Time.captureFramerate = 30` and an `EditorApplication.update` hook that captures
   every Nth frame: game time then steps evenly however slowly the editor renders. Set it back to 0 after.
 - **Time animations from `View.Instance.AnimationHandler.AnimationActionQueue` transitions.** A loop of

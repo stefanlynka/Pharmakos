@@ -75,8 +75,10 @@ These are the rules every later decision answers to.
 - Rituals of **sated** gods don't count (see below).
 
 ### The line (Proposed numbers; Open until playtested)
-- Must sit above any single ritual's cost (Old Ones costs 12), so only a chain crosses it.
-- **15, then 25, then 35** (Stefan, 24 Dec; it was 50 while there was no play data). Real play data should set both numbers: every editor/dev-build
+- Should sit above any single ritual's cost, so only a chain crosses it. At 10 one ritual breaks this: Old Ones costs 12,
+  so a single cast makes the first Hecatomb.
+- **10, then 15, 20 and 30** (Stefan, 29 Dec; it was 15, 25, 35 from 24 Dec, and 50 while there was no play data). A fifth
+  would be 40: past the list the line keeps rising by the last gap. Real play data should set both numbers: every editor/dev-build
   turn is logged (see Prototype), and `Tools/Hubris/hubris_report.py` summarises the log.
 - Watch for stacked escalation: a rising line, sated gods and stronger gods all make the next Hecatomb harder. Sated
   gods may already be enough, so the line may only need to rise slowly.
@@ -170,6 +172,9 @@ Crop or Scroll, Zeus for a mix. A god beaten this run stays away until all three
 [Design/GodFights.md](Design/GodFights.md) G1. (It replaced a table of nine rivals, one per fed god.)
 **Pitch, built 25 Dec 2026:** with Poseidon and Aphrodite the same rule splits four ways, so a ritual costing only Crop
 brings Poseidon and one costing only Bone brings Aphrodite: [Design/StoryAndActs.md](Design/StoryAndActs.md) section 5.
+**Never a god you used (Stefan, 29 Dec 2026):** a god whose ritual counted toward the line that turn doesn't come; the next
+one does. So a Hecatomb made with Zeus's rituals brings Ares, not Zeus. If every other god is beaten, a beaten one comes
+back. The tutorial's scripted Hecatomb is the exception: always Zeus, on Zeus's rituals.
 
 ## The counter (Proposed)
 
@@ -249,7 +254,7 @@ Step 1 of the build order. It is **on in every run in the editor and dev builds*
 see how big turns get) and **off in release builds**. All its numbers are in
 `Assets/Resources/Content/Hubris/HubrisSettings.asset`:
 - `InRuns` (on), `InReleaseBuilds` (off: release builds never run it until this is ticked);
-- `StartingLine` (15), `LineStep` (+10 per Hecatomb);
+- `Lines` (10, 15, 20, 30: the line for each Hecatomb of a run);
 - `GodHealth` (30), `GodHealthStep` (+10 per earlier Hecatomb);
 - the two stings' volumes.
 
@@ -264,7 +269,7 @@ see how big turns get) and **off in release builds**. All its numbers are in
 - **The counter:** a black-glaze dish at the top left, above the player's altars, with no text on it. An ox skull (the
   sacrifice) sits in a ring cut into one segment per offering of the line, in groups of five from 11 up. Each segment
   fills in the colour of the offering that paid it, and the skull brightens with them. Hovering the dish says what it
-  is: "Spend 15 offerings on rituals in one turn" (plus the count so far and the sated gods, once there are any). In a
+  is: "Spend 10 offerings on rituals in one turn" (plus the count so far; it doesn't list the sated gods). In a
   god fight the god's sigil takes the skull's place; in fights with no Hecatomb (bosses, Archiereus) it
   dims and still counts what you spend. In the tutorial's scripted fights it stays hidden until the altars fill.
 - **Preview:** hovering or selecting an altar ghost-fills the segments it would light. If it would cross, they and the
@@ -303,7 +308,7 @@ see how big turns get) and **off in release builds**. All its numbers are in
   glints inside flicker real light on the card. The bolts fall from the clouds, which re-form on your next turn.
 - **Ares's and Apollo's fights** (24 Dec): [Design/GodFights.md](Design/GodFights.md). A painted haze lies on every Sick
   follower, and a golden apple hangs over the follower Eris will provoke.
-- **Sated gods and escalation:** the fed god is sated for the run. The line rises by `LineStep`.
+- **Sated gods and escalation:** the fed god is sated for the run. The line follows `Lines`.
 - **Saved:** a run save keeps the Hecatomb count, the sated gods and the run's best turn (three additive
   `RunSaveData` fields; older saves load with none).
 - **Winning the god fight:** "{God} relents" over the board, then the god's reward replaces the enemy's card reward:

@@ -254,7 +254,6 @@ MonoBehaviour:
   crossingColor: {r: 1, g: 0.9, b: 0.62, a: 1}
   idleStatus: Spend {0} offerings on rituals in one turn
   progressStatus: '{0} so far'
-  satedStatus: 'Already sated: {0}'
   ireStatus: '{0} comes when your turn ends'
   godFightStatus: '{0} has come down'
   inactiveStatus: No Hecatomb in this fight

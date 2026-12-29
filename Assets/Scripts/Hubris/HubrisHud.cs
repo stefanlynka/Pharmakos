@@ -53,7 +53,6 @@ public class HubrisHud : MonoBehaviour
     [Tooltip("Added below once some are spent. {0} so far")]
     [SerializeField] string progressStatus = "{0} so far";
     [Tooltip("Added below when a god has been fed this run. {0} their names")]
-    [SerializeField] string satedStatus = "Already sated: {0}";
     [SerializeField] string ireStatus = "{0} comes when your turn ends";
     [SerializeField] string godFightStatus = "{0} has come down";
     [SerializeField] string inactiveStatus = "No Hecatomb in this fight";
@@ -388,13 +387,6 @@ public class HubrisHud : MonoBehaviour
         string text = string.Format(idleStatus, HubrisRules.Line);
         if (HubrisRules.Count > 0)
             text += "\n" + string.Format(progressStatus, HubrisRules.Count);
-        if (HubrisRules.SatedGods.Count > 0)
-        {
-            var names = new List<string>();
-            foreach (string god in HubrisRules.SatedGods)
-                names.Add(HubrisRules.DisplayName(god));
-            text += "\n" + string.Format(satedStatus, string.Join(", ", names));
-        }
         return text;
     }
 

@@ -16,10 +16,8 @@ public class HubrisSettings : ScriptableObject
     public bool InReleaseBuilds = false;
 
     [Header("The line")]
-    [Tooltip("Offerings spent on rituals in one turn that make a Hecatomb, before any Hecatomb this run.")]
-    [Min(1)] public int StartingLine = 15;
-    [Tooltip("How much the line rises after each Hecatomb this run.")]
-    [Min(0)] public int LineStep = 10;
+    [Tooltip("Offerings spent on rituals in one turn that make a Hecatomb: the run's first, second, third... After the last, the line keeps rising by the last gap (10, 15, 20, 30, then 40).")]
+    public int[] Lines = { 10, 15, 20, 30 };
 
     [Header("The gods")]
     [Tooltip("A god's health when it comes down, before any other god this run.")]

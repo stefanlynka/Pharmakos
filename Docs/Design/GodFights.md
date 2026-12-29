@@ -43,6 +43,8 @@ nine gods.
   (Hestia, Hermes, the Muse, Apollo) and three bring Zeus. See [StartingDevotions.md](StartingDevotions.md).
 - **A god you've already beaten this run doesn't come back** until you've beaten all three. If he would, the next one in
   the order Zeus, Ares, Apollo comes instead.
+- **A god whose ritual counted toward the line that turn never comes** (Stefan, 29 Dec 2026): the next in the order does, so
+  Zeus's own rituals bring Ares.
 - The strength tier follows the Hecatomb, not the god: Ares at your 2nd Hecatomb uses his 2nd tier.
 - Health (30/40/50) and Gold (5/6/7) stay the same as Zeus's.
 

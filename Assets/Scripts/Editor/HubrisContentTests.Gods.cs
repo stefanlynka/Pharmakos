@@ -11,7 +11,7 @@ public static partial class HubrisContentTests
 
     static void TheNeglectedGodComes(Bench b)
     {
-        string Who(string beaten, params OfferingType[] fed) => HubrisRules.ComingFor(fed, beaten == "" ? new string[0] : beaten.Split(' '));
+        string Who(string beaten, params OfferingType[] fed) => HubrisRules.ComingFor(fed, beaten == "" ? new string[0] : beaten.Split(' '), new string[0]);
         b.Eq(Who("", OfferingType.Blood), "Apollo", "Blood");
         b.Eq(Who("", OfferingType.Blood, OfferingType.Bone), "Apollo", "Blood and Bone");
         b.Eq(Who("", OfferingType.Scroll), "Ares", "Scroll");
@@ -26,6 +26,18 @@ public static partial class HubrisContentTests
         b.Eq(Who("Apollo", OfferingType.Blood), "Poseidon", "Apollo beaten");
         b.Eq(Who("Apollo Poseidon Aphrodite", OfferingType.Blood), "Zeus", "the last three beaten");
         b.Eq(Who("Zeus Ares Apollo Poseidon Aphrodite", OfferingType.Blood), "Apollo", "all beaten");
+    }
+
+    static void TheGodYouFeedNeverComes(Bench b)
+    {
+        OfferingType[] all = { OfferingType.Blood, OfferingType.Bone, OfferingType.Crop, OfferingType.Scroll };
+        string Who(string beaten, string used, params OfferingType[] fed) =>
+            HubrisRules.ComingFor(fed, beaten == "" ? new string[0] : beaten.Split(' '), used.Split(' '));
+        b.Eq(Who("", "Zeus", all), "Ares", "Zeus's ritual");
+        b.Eq(Who("", "Zeus Ares", all), "Apollo", "Zeus's and Ares's rituals");
+        b.Eq(Who("", "Ares Hermes", OfferingType.Scroll), "Apollo", "Ares's ritual, then Hermes's");
+        b.Eq(Who("", "Hera", all), "Zeus", "a ritual of a god who never comes");
+        b.Eq(Who("Ares Apollo Poseidon Aphrodite", "Zeus", all), "Ares", "only Zeus unbeaten, but fed: a beaten god again");
     }
 
     static void EveryGodIsComplete(Bench b)

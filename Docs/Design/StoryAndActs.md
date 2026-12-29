@@ -343,7 +343,7 @@ What each one is in the story (pitch, agreed in outline):
   means at most two Hecatombs all run; the third and fourth need new gods.
 - **So temples have to make changing possible** (pitch): they offer two random rituals and ignore who is fed, so an offer can
   be a god who no longer counts. Pitch: fed gods' rituals stop being offered.
-- **The line needs a look:** it rises by 10 each time (15, 25, 35), so a fourth would be 45. Each god also has three
+- **The line** is 10, 15, 20, 30 (Stefan, 29 Dec 2026), one for each of the four. Each god has three
   strengths, so a fourth would be the third with more Health.
 - With five gods and at most four Hecatombs, a run never runs out of gods.
 

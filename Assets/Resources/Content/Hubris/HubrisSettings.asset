@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   InRuns: 1
   InReleaseBuilds: 0
-  StartingLine: 15
-  LineStep: 10
+  Lines: 0a0000000f000000140000001e000000
   GodHealth: 30
   GodHealthStep: 10
   HecatombVolume: 0.5

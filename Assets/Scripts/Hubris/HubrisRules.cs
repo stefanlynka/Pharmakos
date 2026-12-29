@@ -17,10 +17,10 @@ public static class HubrisRules
     // ------------------------------------------------------------------------------- switches & numbers ---
     /// <summary>Hubris is on for this run (HubrisSettings, or switched by hand in dev builds).</summary>
     public static bool Enabled { get; private set; }
-    /// <summary>The line before any Hecatomb this run (HubrisSettings.StartingLine; the test chamber row's own).</summary>
-    public static int StartingLine { get; private set; } = 15;
-    /// <summary>How much the line rises after each Hecatomb (HubrisSettings.LineStep).</summary>
-    public static int LineStep { get; private set; } = 10;
+    /// <summary>The line before any Hecatomb this run (the first of HubrisSettings.Lines; the test chamber row's own).</summary>
+    public static int StartingLine { get; private set; } = 10;
+    /// <summary>The line for each Hecatomb of a run (HubrisSettings.Lines). Another starting line shifts them all.</summary>
+    static int[] lines = { 10, 15, 20, 30 };
     /// <summary>A god's health, and what each earlier god adds (HubrisSettings; read here so simulation never loads it).</summary>
     public static int GodHealth { get; private set; } = 30;
     public static int GodHealthStep { get; private set; } = 10;
@@ -40,13 +40,25 @@ public static class HubrisRules
     public static int Crossings { get; private set; }
     static readonly List<string> satedGods = new List<string>();
     public static IReadOnlyList<string> SatedGods => satedGods;
-    public static int Line => TutorialHecatomb.Armed ? TutorialHecatomb.Line : StartingLine + LineStep * Crossings;
+    public static int Line => TutorialHecatomb.Armed ? TutorialHecatomb.Line : LineAfter(Crossings);
+
+    /// <summary>The line once this many gods have come down. Past the end of the list it keeps rising by the last gap.</summary>
+    static int LineAfter(int crossings)
+    {
+        int last = lines.Length - 1;
+        int line = lines[Mathf.Min(crossings, last)];
+        if (crossings > last && last > 0)
+            line += (lines[last] - lines[last - 1]) * (crossings - last);
+        return line + StartingLine - lines[0];
+    }
 
     // --------------------------------------------------------------------------------------- this turn ---
     /// <summary>Offerings spent on rituals this turn that count toward the line (sated gods' don't).</summary>
     public static int Count { get; private set; }
     /// <summary>The type of each offering in <see cref="Count"/>, in the order spent (the counter colours its marks).</summary>
     public static readonly List<OfferingType> CountedOfferings = new List<OfferingType>();
+    /// <summary>The gods whose rituals paid into <see cref="Count"/>: none of them answers this turn's Hecatomb.</summary>
+    static readonly List<string> countedGods = new List<string>();
     /// <summary>Every offering spent on rituals this turn, sated or not, counted or not (the turn log, the best turns).</summary>
     public static int SpentThisTurn { get; private set; }
     /// <summary>The type of each offering in <see cref="SpentThisTurn"/>.</summary>
@@ -89,12 +101,12 @@ public static class HubrisRules
         if (testChamber)
         {
             Enabled = chamberLine > 0;
-            StartingLine = chamberLine > 0 ? chamberLine : RunLine(settings);
+            StartingLine = chamberLine > 0 ? chamberLine : RunLine();
         }
         else
         {
             Enabled = settings.OnInThisBuild;
-            StartingLine = RunLine(settings);
+            StartingLine = RunLine();
         }
         ResetRun();
         if (Enabled)
@@ -107,7 +119,7 @@ public static class HubrisRules
     {
         HubrisSettings settings = ReadSettings();
         Enabled = settings.OnInThisBuild;
-        StartingLine = RunLine(settings);
+        StartingLine = RunLine();
         ResetRun();
         if (save != null)
         {
@@ -134,13 +146,14 @@ public static class HubrisRules
     }
 
     /// <summary>A run's starting line: ProgressionHandler.HUBRIS_OVERRIDE when it's set (testing), else the settings'.</summary>
-    static int RunLine(HubrisSettings settings) =>
-        ProgressionHandler.HUBRIS_OVERRIDE > 0 ? ProgressionHandler.HUBRIS_OVERRIDE : settings.StartingLine;
+    static int RunLine() =>
+        ProgressionHandler.HUBRIS_OVERRIDE > 0 ? ProgressionHandler.HUBRIS_OVERRIDE : lines[0];
 
     static HubrisSettings ReadSettings()
     {
         HubrisSettings settings = HubrisSettings.Get();
-        LineStep = settings.LineStep;
+        if (settings.Lines != null && settings.Lines.Length > 0)
+            lines = (int[])settings.Lines.Clone();
         GodHealth = settings.GodHealth;
         GodHealthStep = settings.GodHealthStep;
         TutorialGodHealth = settings.TutorialGodHealth;
@@ -210,6 +223,7 @@ public static class HubrisRules
     {
         Count = 0;
         CountedOfferings.Clear();
+        countedGods.Clear();
         SpentThisTurn = 0;
         SpentOfferings.Clear();
         RitualsUsed.Clear();
@@ -323,6 +337,8 @@ public static class HubrisRules
         int before = Count;
         Count += cost;
         AddOfferingTypes(ritual, owner, CountedOfferings);
+        if (!countedGods.Contains(ritual.God))
+            countedGods.Add(ritual.God);
         bool crossed = before < Line && Count >= Line;
         if (crossed)
             Cross(ritual);
@@ -360,7 +376,7 @@ public static class HubrisRules
             if (cost.Key != OfferingType.Gold && cost.Value > 0)
                 FedOfferings.Add(cost.Key);
         Rival = TutorialHecatomb.Armed ? TutorialHecatomb.God
-            : InChamber && ChamberGod != null ? ChamberGod : ComingFor(FedOfferings, GodRewards.BeatenGods);
+            : InChamber && ChamberGod != null ? ChamberGod : ComingFor(FedOfferings, GodRewards.BeatenGods, countedGods);
         IrePending = true;
         // The tutorial's Hecatomb is a lesson: it doesn't sate the only rituals the player has.
         if (!TutorialHecatomb.Armed && !satedGods.Contains(FedGod))
@@ -473,13 +489,15 @@ public static class HubrisRules
     /// Who comes for a Hecatomb: the god whose two offerings you neglected (Docs/Design/GodFights.md G1). Blood, or Blood
     /// and Bone, brings Apollo (Crop, Scroll); Scroll, or Crop and Scroll, brings Ares (Blood, Bone); Crop, or Blood and
     /// Crop, brings Poseidon (Bone, Scroll); Bone, or Bone and Scroll, brings Aphrodite (Blood, Crop); any other mix brings
-    /// Zeus. A god already beaten this run gives way to the next in HubrisGods.Order until all are beaten.
+    /// Zeus. A god already beaten this run gives way to the next in HubrisGods.Order until all are beaten. A god whose
+    /// rituals helped reach the line (<paramref name="used"/>) always gives way, to a beaten one if need be: you don't
+    /// anger the god you're feeding.
     /// HubrisSettings.WhoComes can name one god for every Hecatomb instead.
     ///
     /// Without Poseidon and Aphrodite (the demo; ActSettings.NewGodsOn) it's split as it was before them: only Blood and
     /// Bone brings Apollo, only Crop and Scroll brings Ares, a mix of both kinds Zeus.
     /// </summary>
-    public static string ComingFor(ICollection<OfferingType> fedOfferings, IReadOnlyList<string> beaten)
+    public static string ComingFor(ICollection<OfferingType> fedOfferings, IReadOnlyList<string> beaten, IReadOnlyList<string> used)
     {
         if (alwaysComes != null)
             return alwaysComes;
@@ -495,13 +513,18 @@ public static class HubrisRules
 
         string[] order = HubrisGods.Order;
         int at = Array.IndexOf(order, god);
+        string beatenGod = null;
         for (int i = 0; i < order.Length; i++)
         {
             string next = order[(at + i) % order.Length];
-            if (!Contains(beaten, next) && (newGodsCome || !HubrisGods.IsNew(next)))
+            if (Contains(used, next) || (!newGodsCome && HubrisGods.IsNew(next)))
+                continue;
+            if (!Contains(beaten, next))
                 return next;
+            if (beatenGod == null)
+                beatenGod = next;
         }
-        return god;
+        return beatenGod ?? god;
     }
 
     static bool Contains(IReadOnlyList<string> list, string value)
