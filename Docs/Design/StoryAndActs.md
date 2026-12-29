@@ -303,8 +303,8 @@ boss's boon mid-run, and a plain menu to choose one. How it works: `Assets/Scrip
 - **Opening and closing words** (built 27 Dec 2026, first drafts for Stefan to edit): each Descent opens with a few lines the first
   time it's chosen (`Prefabs/DescentMenu`, *Openings*), and ends with a few more (`Prefabs/Success Screen`, *Words*). They follow
   the table below. The demo has neither; *Opening In Demo* on the same prefab adds the first one.
-- **Not built:** the stair under the altar, what's held back until the Second, the limit on Hecatombs, the bundles, and teaching
-  the river at the start of the Third (its plaque in the menu and the compendium mention it).
+- **Not built:** the boons in niches on the stair, what's held back until the Second, the limit on Hecatombs, the bundles, and teaching
+  the river at the start of the Third (its landing on the stair and the compendium mention it).
 - **The demo is the First Descent** (Decided, Stefan, 26 Dec 2026; **built**): *Demo* in `ActSettings`, for any build. The other
   two are on the menu as "In the Full Game, Coming soon", and winning ends on the demo's own words with a wishlist button.
   A demo win still counts as finishing the First, so the full game on the same computer starts with the Second open. A run
@@ -328,7 +328,7 @@ What each one is in the story (pitch, agreed in outline):
 
 - **The dead waking is the setting, not a discovery** (Stefan): it's said in the first lines, and it's why Orpheus gets up
   after every lost run. The mystery is why she didn't (the *He learns* column for the First is a pitch).
-- **Choosing a Descent** (Decided; the plain menu stands in for it): in the menu temple, the altar scrapes aside and shows a stair going down, with a landing
+- **Choosing a Descent** (Built 2026-12-29, except the niches): in the menu temple, the altar scrapes aside and shows a stair going down, with a landing
   for each Descent. Locked landings are dark. Boons sit in niches on the way.
 - **Held back until the Second** (Decided in principle). Pitch: the five new act 1 fights, the ten new events, Poseidon and
   Aphrodite.
