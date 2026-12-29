@@ -242568,10 +242568,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayHistoryScreen
       objectReference: {fileID: 0}
-    - target: {fileID: 9004630175810599343, guid: 797d01dbf8990dd46b0a867d511ab2c1, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -66
-      objectReference: {fileID: 0}
     - target: {fileID: 9156553340152500087, guid: 797d01dbf8990dd46b0a867d511ab2c1, type: 3}
       propertyPath: m_Pivot.x
       value: 1
