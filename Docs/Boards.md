@@ -28,7 +28,7 @@ Underworld.
 | Caves | Caves (the Gorgon) | damp worn limestone (generated tile), slime in the margins; no puddles | the same floor, calmer |
 | Hunt | Hunt (Artemis) | moss and leaf litter, roots from the edges, ferns, an antler, spent arrows | muddy game trail, deer slots |
 | Troy | Troy | wind-rippled sand (generated tiles), faint chariot ruts, old blood, fallen blocks at the wall's foot; **3D back edge:** the walls of Troy | the same sand, packed calmer |
-| Trials | Trials (Amazons) | compacted arena sand (generated tile) | the same sand, smoothed |
+| Trials | Trials (the labours) | trodden arena framed by a Doric frieze laid in the ground: twelve carved metopes, one per labour of Heracles, in order anticlockwise from the bottom left, on worn blue paint | the same earth, smoothed |
 | Cliffs | Seaside Cliffs (Sirens) | a shelf of sea-worn rock (generated tile); a jagged cliff edge with coves dropping to the sea, rocks and stacks in the surf, fading to black | the same rock, calmer |
 | Temple | Delphi | aged marble slabs, an inlaid Greek key round the arena, tripod scorches, laurel | pale marble runners |
 | Archiereus | Archiereus | black marble veined red, blood channel and gutters, carved dedication, candles | dark basalt slabs |
@@ -106,7 +106,7 @@ View.ShowBoard instantiates it at the world origin under GameField and swaps it 
 | Troy | battered base of huge irregular limestone ashlar (stepped beds, Troy VI's sawtooth offsets) carved into the mesh, rising out of frame (its top must never show); fallen blocks in the sand; lit at the foot, fading upward |
 | Temple (Delphi) | three-stepped stylobate, Doric colonnade rising out of frame, shadowed cella wall |
 | Archiereus | two black marble steps, red-veined black marble wall with pilasters, candle clusters on the ledge |
-| Trials | the arena's podium wall of pale ashlar (genkit.AshlarWall) with a dark gateway |
+| Trials | the wall the beasts are kept behind: pale ashlar (genkit.AshlarWall) with barred gates |
 | Throne | obsidian dais edged in gold, gold-banded obsidian pillars, braziers |
 | Labyrinth | dark ashlar maze walls (genkit.AshlarWall) stepping back and forth, black passages leading off |
 | Fates | the warp-weighted loom standing: posts, cloth with a red meander, warp threads to clay weights (a few red, a few cut) |
@@ -140,6 +140,10 @@ How it's made:
   shadows and the edge fade to black. Back edges: real geometry lit by the scene, with the layout procedural (Troy:
   `_wall_layout` courses and joints, one height map carved into the mesh through `relief` and also used for the normal
   map) and the generated tile as the surface, sampled at a different spot per block.
+- **Carved figures (Trials).** `gen_labours.py` makes flat black-figure silhouettes on the local ComfyUI; the recipe's
+  `carve` turns the black into rounded relief and the white lines into cuts, so the scene lights real carving and
+  nothing is baked in. Keep figures in the board's own stone and value: the earlier scrub tile's golden clumps read
+  as honeycomb round the arena.
 - **genkit.py** holds the shared pieces for this style: `tile`/`two_scale`/`norm_lum` (floors from a generated tile at
   a target brightness), `tile_lanes`, `edge_fade` (corners to black), `falloff` (back-edge light: only the foot glows,
   darker upward and to the sides), `RockFace` (a natural rock wall carved from a rock tile, with optional recesses such
@@ -161,7 +165,7 @@ How it's made:
 
 The board spec lives in `Docs/StyleGuide.md` ("Board spec"). Two tools enforce it:
 - **Grades:** `GRADES` in `boardkit.py` darkens, desaturates or re-tints a whole board (ground, lanes and back edge) in
-  one place, and `SMOOTH_CAP` keeps every board matte. Graded today: Troy, Trials, Temple, Cyclops, Labyrinth.
+  one place, and `SMOOTH_CAP` keeps every board matte. Graded today: Troy, Temple, Cyclops, Labyrinth.
 - **Check:** capture the boards in game (1920x1080, one `<Board>.png` per board), then
   `python Tools/Boards/check.py <folder>` reports the gap's brightness, spread and saturation, the margin's
   brightness and the top strip's fade to black, and flags anything over the spec's limits. The regions assume the test chamber's layout; an enemy altar

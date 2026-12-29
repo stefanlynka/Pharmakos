@@ -1,96 +1,184 @@
-"""The Amazons' proving ground in the Greek scrub (phrygana): dry golden grass and low green shrubs of thyme, mastic
-and sage over pale soil (a generated tile) in the margins, the arena trodden to bare compacted sand. Back edge (3D):
-a hillside of low dry-stone terraces climbing out of frame, scrub on every step, each step a little darker so the
-frame fades to black at the top. Lanes: the trodden sand, smoothed. (The kerb ring, straw targets, arrows and
-javelins were dropped: from above they read as clutter; the podium wall read plain.)"""
-from boardkit import *  # noqa
-from genkit import patch_mix, tile, two_scale, norm_lum, tile_height, edge_fade, tile_lanes, falloff
+"""The Trials: the labours of Heracles, met from the other side. A trodden arena framed by a great Doric frieze laid in
+the ground: carved limestone metopes between triglyphs, one for each labour, as on the temple of Zeus at Olympia. The
+beasts stand in worn relief on what is left of the blue the Greeks painted behind them; dust has drifted over the slabs.
+They run anticlockwise from the bottom left, in the order he met them; the two panels nobody sees (behind the enemy's
+deck and gold) and the two on the left, under the player's altars, are worn blank. Back edge: the wall the beasts are
+kept behind, with barred gates.
+
+The figures are black-figure silhouettes (gen_labours.py), carved here: the black swells into relief, the white lines
+are cuts in it."""
+from launchkit import *  # noqa
 
 NAME = 'Trials'
 FOOT_Y = 34.8
-TERRACES = 7
-RISE = 1.0          # height of each dry-stone retaining wall
-TREAD = 2.4         # depth of each step
+INNER = (-32.8, 32.8, -2.6, 23.9)     # the frieze's inner and outer edges (x0, x1, y0, y1)
+OUTER = (-41.2, 41.2, -11.0, 32.3)
+MOULD = 0.6                           # the plain band along both edges
+MW, MH, TW = 6.6, 7.2, 2.6            # metope width and height, triglyph width
+STONE = 'Judges_StoneTile'
+STONE_TINT = C(1.0, 0.97, 0.92)
+LOW, HIGH = -6.8, 28.1                # centre lines of the bottom and top runs
+SIDE = 37.0
+PANELS = [('Lion', -28.6, LOW), ('Hydra', -19.4, LOW), ('Hind', -10.2, LOW), ('Boar', 10.2, LOW), ('Stables', 19.4, LOW),
+          ('Birds', 28.6, LOW), ('Bull', SIDE, 6.05), ('Mares', SIDE, 15.25), ('Belt', 28.6, HIGH), ('Cattle', -10.2, HIGH),
+          ('Apples', -19.4, HIGH), ('Cerberus', -28.6, HIGH),
+          (None, 10.2, HIGH), (None, 19.4, HIGH), (None, -SIDE, 6.05), (None, -SIDE, 15.25)]
+TRIGLYPHS = [(x, y, False) for y in (LOW, HIGH) for x in (-24.0, -14.8, -5.6, 5.6, 14.8, 24.0)] \
+    + [(s * SIDE, y, True) for s in (-1, 1) for y in (1.45, 10.65, 19.85)]
+
+
+def carve(name):
+    """A labour's silhouette as (relief 0..1, figure 0..1), trimmed to the figure, white cuts sunk into it."""
+    from PIL import Image
+    from scipy import ndimage as nd
+    im = Image.open(os.path.join(GEN_DIR, 'Labour_%s.png' % name)).convert('L')
+    ink = np.asarray(im, F32) < 128
+    e = int(ink.shape[0] * 0.03)                                     # drafts sometimes come with a ruled frame
+    ink = ink[e:-e, e:-e]
+    lab, k = nd.label(ink)
+    for i, sl in enumerate(nd.find_objects(lab)):
+        if min(sl[0].stop - sl[0].start, sl[1].stop - sl[1].start) < 6 or (lab[sl] == i + 1).sum() < 60:
+            ink[sl][lab[sl] == i + 1] = False
+    rows, cols = np.where(ink.any(1))[0], np.where(ink.any(0))[0]
+    ink = np.pad(ink[rows[0]:rows[-1] + 1, cols[0]:cols[-1] + 1], 12)
+    solid = nd.binary_closing(ink, iterations=4)
+    cut = nd.binary_dilation(solid & ~ink, iterations=1)
+    d = np.minimum(nd.distance_transform_edt(solid) / 34.0, 1.0)
+    swell = np.sqrt(1 - (1 - d) ** 2)
+    swell = nd.gaussian_filter(swell, 2.0) * (1 - 0.55 * nd.gaussian_filter(cut.astype(F32), 1.4))
+    return (swell * solid).astype(F32), nd.gaussian_filter(solid.astype(F32), 1.2), nd.gaussian_filter(cut.astype(F32), 1.2)
+
+
+GEN_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'gen')
+
+
+def lay(g, img, cx, cy, w, h, out):
+    """Draws an image (row 0 = top) into `out` centred on (cx, cy), as large as fits in w x h."""
+    from PIL import Image
+    ih, iw = img.shape
+    s = min(w / iw, h / ih) * g.ppu
+    pw, ph = max(1, int(iw * s)), max(1, int(ih * s))
+    px, py = g.px(cx, cy)
+    x0, y0 = int(px - pw / 2), int(py - ph / 2)
+    small = np.asarray(Image.fromarray(img).resize((pw, ph), Image.LANCZOS), F32)
+    out[y0:y0 + ph, x0:x0 + pw] = np.clip(small, 0, 1)
+
+
+def rect_in(X, Y, cx, cy, w, h):
+    """Distance inside a w x h rectangle (positive inside)."""
+    return np.minimum(w / 2 - np.abs(X - cx), h / 2 - np.abs(Y - cy)).astype(F32)
 
 
 def paint(preview=False):
-    g, lane = new_canvases()
-    n = Noise(83)
-    X, Y = g.X, g.Y
-    ad = arena_dist(X, Y)
+    b = Board(NAME, 83)
+    g, n, X, Y = b.g, b.n, b.X, b.Y
+    b.floor('Trials_SandTile', size=11.0, mean=0.115, tint=C(0.96, 1.0, 1.0), calm=0.6, relief=0.06, rolls=0.2)
+    sand = b.alb.copy()
 
-    scrub = tile('Trials_ScrubTile.png')
-    sand = tile('Trials_SandTile.png')
-    salb = norm_lum(two_scale(n, scrub, X, Y, 5.5) * C(0.9, 1.0, 0.82), 0.18)            # sage-olive, off the accent
-    aalb = norm_lum(two_scale(n, sand, X, Y, 9.0, offset=13) * C(0.97, 0.97, 0.93), 0.16)
-    trod = 0.2 + 0.65 * smoothstep(8.0, -2.0, ad)
-    alb, bare = patch_mix(n, salb, aalb, X, Y, trod, scale=5.0, softness=0.12, offset=14)
-    big = n.fbm(X, Y, 16, 4, offset=1)
-    alb = alb * (0.85 + 0.3 * big)[..., None]
-    hgt = (big * 0.25 + tile_height(alb, g, 0.12) + (1 - bare) * 0.08).astype(F32)
+    out_d, in_d = sd_box(X, Y, OUTER), sd_box(X, Y, INNER)
+    band = np.minimum(-out_d, in_d)                                   # > 0 on the frieze: distance in from its edges
+    frieze = smoothstep(-0.03, 0.05, band)
+    stone = b.surface(STONE, 9.0, 0.145, STONE_TINT)
+    h = np.full(X.shape, 0.3, F32)
+    joint = np.zeros(X.shape, F32)
+    tone = np.ones(X.shape, F32)
+    blue = np.zeros(X.shape, F32)
+    relief, fig, cuts = (np.zeros(X.shape, F32) for _ in range(3))
 
-    # the foot of the terraces: contact shadow
-    alb = alb * (1 - smoothstep(FOOT_Y - 1.4, FOOT_Y, Y)[..., None] * 0.45)
+    # mouldings: a plain fillet along both edges with a groove under it
+    groove = np.exp(-((band - MOULD) / 0.09) ** 2)
+    h += smoothstep(0.0, 0.18, band) * 0.12 - smoothstep(MOULD - 0.05, MOULD + 0.1, band) * 0.12 - groove * 0.1
 
-    alb = edge_fade(X, Y, alb)
-    cav = cavity(hgt, g, 0.5, 2.0)
-    alb = alb * (1 - cav[..., None] * 0.3)
-    smooth = np.full(X.shape, 0.1, F32)
+    for i, (name, cx, cy) in enumerate(PANELS):
+        r = rect_in(X, Y, cx, cy, MW, MH)
+        inside = smoothstep(0.1, 0.28, r)                              # the sunk field inside a narrow border
+        h -= inside * 0.2
+        joint = np.maximum(joint, np.exp(-(r / 0.05) ** 2))
+        tone = np.where(r > 0, 0.92 + 0.16 * ((i * 0.618) % 1), tone)
+        blue = np.maximum(blue, inside * (0.35 if name is None else 1.0))
+        if name:
+            for a, dst in zip(carve(name), (relief, fig, cuts)):
+                lay(g, a, cx, cy, MW - 1.0, MH - 1.0, dst)
+    for cx, cy, turned in TRIGLYPHS:
+        r = rect_in(X, Y, cx, cy, MH if turned else TW, TW if turned else MH)
+        a = (Y - cy) if turned else (X - cx)
+        on = smoothstep(0.0, 0.08, r)
+        vee = np.maximum(0, 1 - np.abs(np.abs(a) - TW * 0.17) / 0.24) + np.maximum(0, 1 - np.abs(np.abs(a) - TW * 0.5) / 0.2)
+        h += on * (0.12 - np.clip(vee, 0, 1) * 0.26)
+        joint = np.maximum(joint, np.exp(-(r / 0.05) ** 2))
+        tone = tone * (1 - on * np.clip(vee, 0, 1) * 0.35)
+    for sx in (-1, 1):                                                  # corner blocks: a round shield boss
+        for cy in (LOW, HIGH):
+            r = rect_in(X, Y, sx * SIDE, cy, MH, MH)
+            q = np.hypot(X - sx * SIDE, Y - cy)
+            joint = np.maximum(joint, np.exp(-(r / 0.05) ** 2))
+            h += np.exp(-((q - 2.9) / 0.2) ** 2) * 0.14 + 0.3 * np.sqrt(np.clip(1 - (q / 2.4) ** 2, 0, 1)) - (q < 2.7) * 0.08
 
-    lalb, lhgt, lsmooth = tile_lanes(n, lane, sand * C(0.97, 0.97, 0.93), size=9.0, mean=0.18, calm=0.45)
+    # wear: chipped edges, a few cracks right through, faces rubbed low
+    rub = n.fbm(X, Y, 3.2, 4, offset=61)
+    crack = 1 - smoothstep(0.0, 0.035, np.abs(n.fbm(X, Y, 9, 4, offset=62) - 0.5))
+    crack = crack * smoothstep(0.52, 0.62, n.fbm(X, Y, 13, 2, offset=63))
+    chip = smoothstep(0.6, 0.74, n.fbm(X, Y, 0.9, 4, offset=64)) * (1 - smoothstep(0.1, 0.7, np.minimum(band, 9)))
+    worn = 0.6 + 0.4 * smoothstep(0.7, 0.45, rub)
+    h += relief * 0.55 * worn - joint * 0.12 - crack * 0.12 - chip * 0.25
 
-    finish(os.path.join(OUT, NAME), NAME, g, alb, hgt, smooth, None, lane, lalb, lhgt, lsmooth, preview=preview)
+    pig = blue * (1 - fig) * (0.45 + 0.55 * smoothstep(0.68, 0.4, n.fbm(X, Y, 1.5, 5, offset=65)))
+    col = stone * tone[..., None]
+    col = lerp(col, C(0.036, 0.088, 0.142) * (0.7 + 0.6 * n.fbm(X, Y, 0.7, 4, offset=66))[..., None], pig * 0.85)
+    col = lerp(col, stone * 1.4, fig * (0.6 + 0.4 * relief))
+    col = col * (1 - np.clip(cuts * 0.55 + joint * 0.55 + crack * 0.45 + groove * 0.4 + chip * 0.25, 0, 0.8))[..., None]
+    # a little shape painted in (the scene's light is nearly overhead): lit from the upper left, dark in the corners
+    nr = normals(blurf(h, 0.03, g), g, 1.0)
+    form = np.clip(1 + (nr @ C(-0.45, 0.6, 0.0)) * 0.55, 0.5, 1.4) * (1 - cavity(h, g, 0.35, 2.4) * 0.5)
+    col = col * form[..., None]
+    # the light pool sits on the player's half: the far run and the right-hand side get a lift to read as far in
+    far = smoothstep(10.0, 27.0, Y) * 0.55 + smoothstep(31.0, 38.0, X) * smoothstep(-4.0, 3.0, Y) * 0.25
+    col = col * (1 + far)[..., None]
+
+    # dust drifted over the slabs, deepest along their edges
+    drift = n.fbm(X, Y, 6.5, 5, offset=67) + (1 - smoothstep(0.0, 2.2, band)) * 0.12 - relief * 0.12
+    dust = smoothstep(0.6, 0.72, drift)
+    cover = frieze * (1 - dust * 0.88)
+    sh = blurf(frieze, 0.4, g)
+    b.alb = sand * (1 - np.clip(sh * 1.3 - frieze, 0, 1) * 0.55)[..., None]
+    b.alb = lerp(b.alb, col, cover)
+    b.hgt = (b.hgt + h * cover).astype(F32)
+    # beyond the frieze the ground is rougher and darker
+    b.shade(smoothstep(0.2, 6.0, out_d) * 0.35)
+    b.foot(FOOT_Y)
+    b.lanes('Trials_SandTile', size=11.0, mean=0.145, tint=C(0.96, 1.0, 1.0), calm=0.6)
+    b.save(preview, cav=0.2)
     back_edge()
 
 
+GATES = ((-52.0, 6.0), (-34.0, 6.0), (-13.5, 5.0), (9.0, 5.0), (33.0, 6.0), (52.0, 6.0))
+
+
 def back_edge():
-    """Dry-stone terraces: each a run of boxes whose front is a rough stone retaining wall and whose top is scrub. The
-    runs break every few units with a small jog in depth and height, so the terrace lines aren't ruled straight.
-    Each terrace's top is its own material, darker the higher it is (top faces can't carry a height falloff)."""
-    from backedge import BackEdge, Material, save_material
-    folder = os.path.join(OUT, NAME)
-    for old in ('Tiers', 'Wall'):
-        for suffix in ('_Albedo.jpg', '_Normal.jpg', '_Mask.png', '_Emission.jpg'):
-            f = os.path.join(folder, 'BE_' + old + suffix)
-            if os.path.exists(f):
-                os.remove(f)
-    rng = np.random.default_rng(871)
-    n = Noise(871)
-    be = BackEdge(NAME)
-    stone = be.material(Material('DryStone', tex_h=TERRACES * RISE + 1.0, self_light=0.0))
-    tops = [be.material(Material('Scrub%d' % k, tex_h=1.0, self_light=0.0)) for k in range(TERRACES)]
-    for k in range(TERRACES):
-        x = -75.0
-        while x < 75.0:
-            w = float(rng.uniform(5.0, 11.0))
-            jog_y = float(rng.uniform(-0.35, 0.35))
-            jog_h = float(rng.uniform(-0.15, 0.15))
-            y0 = FOOT_Y + k * TREAD + jog_y
-            h1 = (k + 1) * RISE + jog_h
-            be.box(stone, x, min(x + w, 75.0), y0, FOOT_Y + (k + 1) * TREAD + 3.0, 0.0, h1, batter=0.12,
-                   top_mat=tops[k])
-            x += w
-    be.save(folder)
+    """The wall the beasts are kept behind: big pale blocks, and barred gates with only darkness (and once, eyes) inside."""
+    from backedge import save_material
+    import glob
+    e = Edge(NAME, 871)
+    for old in glob.glob(os.path.join(e.folder, 'BE_*')):              # the terraces' textures and materials
+        if not any(k in os.path.basename(old) for k in ('BE_Wall', 'BE_Bars')):
+            os.remove(old)
+    wall = e.mat('Wall', 14.0)
+    w = AshlarWall(wall, e.n, e.rng, tile(STONE + '.png') * STONE_TINT, 14.0, course=(1.1, 1.6), width=(2.4, 4.6), slant=0.1, beds=0.08,
+                   openings=GATES)
+    w.alb = norm_lum(w.alb, 0.2)
+    w.mesh(e.be, FOOT_Y, step=0.25, h_step=0.2)
+    alb, hgt, em, sm = w.paint(top=4.6, glow=0.6, floor=0.08, side=(14.0, 62.0))
+    save_material(e.folder, wall, alb, hgt, sm, emission=em)
+    bars = e.mat('Bars', 14.0)
+    for x, wd in GATES:
+        k = int(wd / 0.95)
+        for i in range(k):
+            e.be.lathe(bars, x - wd / 2 + wd * (i + 0.5) / k, FOOT_Y + 0.25, [(0.0, 0.17), (14.0, 0.17)], segments=8, cap=False)
+        for hh in (0.55, 2.3):
+            e.be.box(bars, x - wd / 2, x + wd / 2, FOOT_Y + 0.02, FOOT_Y + 0.2, hh, hh + 0.3)
+    e.skin(bars, (C(0.10, 0.085, 0.06), C(0.2, 0.17, 0.11)), 0.17, fall=4.6, glow=0.6, floor=0.06)
+    e.save()
 
-    # retaining walls: rough limestone (Cyclops' rock tile), dusty at the foot, lit only low down
-    rock = tile('Cyclops_RockTile.png')
-    scrub = tile('Trials_ScrubTile.png')
-    c = stone.elev_canvas()
-    salb = norm_lum(lerp(sample_tiled(rock, c.X, c.Y, 2.2, 0.2), sample_tiled(rock, c.X + 7.0, c.Y, 1.8, 1.7), 0.5), 0.2)
-    course = np.abs(((c.Y % RISE) / RISE) - 0.5) * 2
-    salb = salb * (1 - smoothstep(0.85, 1.0, course) * 0.4)[..., None]       # the shadowed lip under each tread
-    em_k, am = falloff(n, c.X, c.Y, top=5.0, glow=0.9, floor=0.15)
-    tp = stone.top_canvas()
-    stal = norm_lum(sample_tiled(scrub, tp.X, tp.Y, 4.0), 0.14)
-    save_material(folder, stone, salb * am[..., None], tile_height(salb, c, 0.15), np.full(c.X.shape, 0.12, F32),
-                  emission=salb * em_k[..., None], talb=stal)
 
-    # treads: scrub, darker step by step and toward the sides
-    for k, m in enumerate(tops):
-        tp = m.top_canvas()
-        talb = norm_lum(two_scale(n, scrub, tp.X, tp.Y + k * 13.0, 3.0, offset=40 + k) * C(0.9, 1.0, 0.82), 0.18)
-        fade = (1.1 * 0.62 ** k) * (1 - smoothstep(10.0, 60.0, np.abs(tp.X)) * 0.8)
-        talb = talb * fade[..., None]
-        ec = m.elev_canvas()
-        save_material(folder, m, np.zeros((ec.h, ec.w, 3), F32), np.zeros((ec.h, ec.w), F32),
-                      np.full((ec.h, ec.w), 0.1, F32), talb=talb.astype(F32), thgt=tile_height(talb, tp, 0.1))
+if __name__ == '__main__':
+    paint(True)
