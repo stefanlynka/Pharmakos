@@ -9,8 +9,6 @@ Shader "Pharmakos/CombatBannerStroke"
         _Glaze ("Body", Color) = (0.078, 0.067, 0.063, 1)
         _Clay ("Between the bristles", Color) = (0.61, 0.29, 0.165, 1)
         _Heart ("Driest bristles, and the wet front", Color) = (0.85, 0.45, 0.25, 1)
-        _Furrow ("Body in the bristles' furrows", Color) = (0.078, 0.067, 0.063, 1)
-        _Grain ("How much the furrows show", Range(0, 1)) = 0
         _Sheen ("Wet sheen", Range(0, 0.3)) = 0.05
         _Rag ("How far bristles run ahead of each other", Range(0, 0.5)) = 0.16
         _Front ("Width of the wet front", Range(0.005, 0.2)) = 0.05
@@ -39,8 +37,8 @@ Shader "Pharmakos/CombatBannerStroke"
             struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; fixed4 color : COLOR; };
 
             sampler2D _MainTex;
-            fixed4 _Glaze, _Clay, _Heart, _Furrow;
-            float _Grain, _Sheen, _Rag, _Front, _Char, _Flip, _Reveal, _Erase;
+            fixed4 _Glaze, _Clay, _Heart;
+            float _Sheen, _Rag, _Front, _Char, _Flip, _Reveal, _Erase;
 
             v2f vert(appdata v)
             {
@@ -65,8 +63,7 @@ Shader "Pharmakos/CombatBannerStroke"
                 float shown = smoothstep(0, 0.012, reveal - t) * smoothstep(0, 0.02, t - erase);
 
                 // Squared: the blend is in linear light, where a faint streak would read as a bright one
-                float3 body = lerp(_Glaze.rgb, _Furrow.rgb, _Grain * (1 - saturate(data.g * 2 - 0.5)));
-                float3 rgb = lerp(body, _Clay.rgb, data.r * data.r);
+                float3 rgb = lerp(_Glaze.rgb, _Clay.rgb, data.r * data.r);
                 rgb = lerp(rgb, _Heart.rgb, saturate(data.r * 2 - 1.35));
                 rgb += data.b * _Sheen * _Clay.rgb;
 
