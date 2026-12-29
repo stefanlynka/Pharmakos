@@ -1,0 +1,81 @@
+{
+ "group": "Rat and Chariot redrafts",
+ "about": "Stefan, 29 Dec: the Rat looks huge because it's so close up, it should be a little small in the frame; the Chariot must be about the chariot, not the horses (see the 2024 original). Board: --root Claude/Art/rat-chariot. Final picks were hand-steered from these drafts: Rat 1002, cropped in 1.28x and repainted at 0.5 (seed 3001); Chariot 2007, shrunk to 0.74, repainted at 0.68 with the horse galloping (seed 3002), then cropped in 1.2x and repainted at 0.35 (seed 4001). Sidecars are in Claude/Art/rat-chariot.",
+ "defaults": {
+  "kind": "card",
+  "install": "Cards",
+  "aspect": "2/3",
+  "impasto": 0.5,
+  "guidance": 1.8,
+  "guard": false
+ },
+ "items": [
+  {
+   "name": "Rat",
+   "title": "Rat",
+   "text": "On Damage: Reduce target's Attack by 1",
+   "current": "Assets/Resources/Images/Cards/Rat.jpg",
+   "subject": "a small black rat",
+   "variants": [
+    {
+     "subject": "a small black rat perched on top of a human skull that is bigger than the rat, its long thin tail hanging down over the skull, seen from a distance with a lot of empty dark cave around it, a few bones on the ground, one patch of burnt orange light on the rock wall, dark background, dark scene, rough thick loose brushstrokes",
+     "tags": "small rat, human skull, dark cave"
+    },
+    {
+     "subject": "a wide view of a dark stone cellar with a small scrawny black rat standing on the rim of a tall cracked clay amphora, the amphora is much bigger than the rat, the rat's long tail hangs down the side, spilled grain on the floor, dim warm light from one side, dark background, dark scene, rough thick loose brushstrokes",
+     "tags": "small rat, large amphora, dark cellar"
+    },
+    {
+     "subject": "a small black rat creeping along a ledge of broken marble steps in a huge dark ruined temple, the bases of enormous columns tower over it, the rat is small in the picture, its long tail trailing behind, one shaft of dim orange light, dark background, dark scene, rough thick loose brushstrokes",
+     "tags": "small rat, huge columns, dark temple"
+    }
+   ]
+  },
+  {
+   "name": "Chariot",
+   "title": "Chariot",
+   "text": "Adjacent Followers have Sprint",
+   "current": "Assets/Resources/Images/Cards/Chariot.png",
+   "subject": "an ancient greek chariot",
+   "variants": [
+    {
+     "init": "Claude/Art/rat-chariot/_init/chariot_original.png",
+     "denoise": 0.8,
+     "subject": "a large ornate two-wheeled ancient greek chariot with a carved wooden body painted yellow and bronze and a big spoked wheel, side view, filling the picture, pulled by one smaller dark horse at the right edge, yellow dust and yellow light in a dark teal stormy sky, rocky ground, rough thick loose brushstrokes",
+     "tags": "ornate chariot, big spoked wheel, yellow light"
+    },
+    {
+     "subject": "a large ornate ancient greek war chariot in the middle of the picture, seen close from the side, a tall curved bronze front with yellow painted patterns, one huge spoked wheel with a yellow rim spinning and throwing up dust, its long pole harnessed to dark horses that are half hidden in dust at the far right edge, dark teal stormy sky with streaks of yellow light, rough thick loose brushstrokes",
+     "tags": "ornate war chariot, huge spoked wheel, dust, yellow light"
+    },
+    {
+     "subject": "an empty ornate ancient greek chariot seen from behind in three-quarter view, large and close to the viewer, bronze body with yellow painted patterns and two big spoked wheels with yellow rims, racing away, small dark horses far ahead of it in clouds of yellow dust, dark teal stormy sky, rough thick loose brushstrokes",
+     "tags": "empty chariot from behind, big wheels, yellow dust"
+    }
+   ],
+   "rounds": [
+    {
+     "note": "auto: 'ornate' drew Thai and Indian carriages; name the Greek parts, keep the original's composition (chariot big on the left, one small horse)",
+     "variants": [
+      {
+       "init": "Claude/Art/rat-chariot/_init/chariot_1010.png",
+       "denoise": 0.78,
+       "subject": "an empty ancient greek chariot, side view, a triangular greek temple pediment roof on thin wooden columns, a low wooden body painted yellow with a greek key pattern, one big spoked wheel, one smaller dark brown horse in harness ahead of it at the right edge, yellow light breaking through a dark teal stormy sky, yellow dust behind the wheels, rocky ground, rough thick loose brushstrokes",
+       "tags": "greek chariot, temple pediment, big spoked wheel, yellow light"
+      },
+      {
+       "init": "Claude/Art/rat-chariot/_init/chariot_1010.png",
+       "denoise": 0.88,
+       "subject": "an empty open ancient greek war chariot without a roof, side view, a tall curved bronze front rail, a low open body painted yellow with a greek key pattern, one big spoked wheel in the middle of the picture, one smaller dark brown horse in harness ahead of it at the right edge, yellow light breaking through a dark teal stormy sky, yellow dust behind the wheels, rocky ground, rough thick loose brushstrokes",
+       "tags": "open greek war chariot, curved bronze rail, big spoked wheel, yellow light"
+      },
+      {
+       "subject": "an empty open ancient greek war chariot without a roof, side view, large in the middle of the picture, a tall curved bronze front rail, a low open body painted yellow with a greek key pattern, one big spoked wheel, one smaller dark brown horse in harness ahead of it at the right edge, yellow light breaking through a dark teal stormy sky, yellow dust behind the wheels, rocky ground, rough thick loose brushstrokes",
+       "tags": "open greek war chariot, curved bronze rail, big spoked wheel, yellow light"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

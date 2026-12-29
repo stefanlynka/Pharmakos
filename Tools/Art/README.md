@@ -112,6 +112,11 @@ python3 Tools/Art/board.py finish --install                         # repaint pi
 - **A card with text shows only a strip of its painting**: 14% to 55% from the top, the full width bar 5% each side. Put the
   subject there. If a good draft has it lower, give the item `"lift": 0.25` in its spec (and in the board's `_items.json`):
   `finish` slides the painting up by that share and stretches what's under it, which the text covers.
+  That's the enlarged card on hover. On the board and in hand the card shows nearly the whole painting, so don't shrink the
+  subject to fit the strip: put its telling part (a face, the chariot's body) there and let the rest fill the card.
+- **Scale and focus** (`specs/december/ratchariot.json`): Flux draws any animal huge unless something of known size is beside
+  it (the Rat stands on an amphora). For a vehicle, name its parts and give it one small horse; "ornate" draws Thai and
+  Indian carriages, so name Greek parts instead (a pediment roof, thin columns).
 - **Boss boon icons** aren't painted: `boon_icons.py` crops the boss's portrait into the trinket ring.
 
 ## Editing: Flux Kontext (`edit`)
