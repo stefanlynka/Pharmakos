@@ -82,6 +82,11 @@ These are the only places outside this folder that know about it:
   board's back edge, and moves the enemy's deck, offerings, hand and buffs aside. `HubrisRules.ResetFight` calls
   `GodStage.ResetFight`, which restores everything. Anything new it touches must be restored in `Restore()`. It runs after
   `TorchFlickerLight` (execution order), which rewrites its light every frame.
+- **The god's portrait has its own frame** (`Holder/Picture Frame` on the GodStage prefab), apart from the temple. The board's
+  portraits lean toward the camera, so the frame leans with them: an upright one is cut through by the picture. `GodStage.HoldPicture`
+  keeps the frame on the portrait every frame and at its size, so both grow when the god is aimed at. `Picture Size` fixes how
+  large a god is painted (mortal portraits come in several sizes); `Picture Scale` / `Picture Offset` stand it between the
+  columns. Tools > Hubris > Rebuild Picture Frame remakes only the frame.
 - **The pediment only fits because the back edge is hidden:** that wall overhangs the board from y 34 up. The screen's top
   is about 10 units above the holder's centre.
 

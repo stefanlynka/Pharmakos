@@ -281,7 +281,7 @@ public class GodArrivalAnimation : AnimationAction
             return;
         viewPlayer.SetHealth(health);
         viewPlayer.SetHeartStrings(0, Player.MaxHeartStrings);
-        HubrisHud.DressPortrait(viewPlayer.ViewPlayerPortrait, god);
+        HubrisHud.DressPortrait(viewPlayer.ViewPlayerPortrait, god, GodStage.PictureSize);
     }
 
     void Reveal()

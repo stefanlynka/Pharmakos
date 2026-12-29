@@ -135,14 +135,17 @@ public class HubrisHud : MonoBehaviour
         Instance.godShown = true;
     }
 
-    /// <summary>The god's face on the enemy portrait (HubrisGods.Portrait), the size of the enemy's own portrait.</summary>
-    public static void DressPortrait(ViewPlayerPortrait portrait, string god)
+    /// <summary>The god's face on the enemy portrait (HubrisGods.Portrait), size units across (0 = as the enemy's own portrait).</summary>
+    public static void DressPortrait(ViewPlayerPortrait portrait, string god, float size = 0f)
     {
         SpriteRenderer renderer = portrait != null ? portrait.PortraitRenderer : null;
         if (renderer == null)
             return;
-        Sprite reference = renderer.sprite != null ? renderer.sprite : Resources.Load<Sprite>("Images/Portraits/Archiereus");
-        float size = reference != null ? Mathf.Min(reference.bounds.size.x, reference.bounds.size.y) : 1f;
+        if (size <= 0f)
+        {
+            Sprite reference = renderer.sprite != null ? renderer.sprite : Resources.Load<Sprite>("Images/Portraits/Archiereus");
+            size = reference != null ? Mathf.Min(reference.bounds.size.x, reference.bounds.size.y) : 1f;
+        }
         Sprite face = HubrisGods.Portrait(god, size);
         if (face != null)
             renderer.sprite = face;

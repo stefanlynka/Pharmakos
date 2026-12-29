@@ -80,6 +80,18 @@ public class GodStage : MonoBehaviour
 
     [Header("Pieces")]
     [SerializeField] Transform holder;
+    [Tooltip("The god's portrait frame. It leans as the portrait does, and follows its place and size (so it grows with it when the god is aimed at)")]
+    [SerializeField] Transform pictureFrame;
+    [Tooltip("The god's portrait beside the mortal one it replaces: smaller, so frame and all stand between the columns")]
+    [SerializeField, Range(0.5f, 1.2f)] float pictureScale = 0.87f;
+    [Tooltip("Where the god's portrait stands, from the mortal one's place (-Z is toward the camera)")]
+    [SerializeField] Vector3 pictureOffset = new Vector3(0f, 0.2f, -0.4f);
+    [Tooltip("How far it comes forward when aimed at, clear of the columns and the beam")]
+    [SerializeField] float pictureLift = 0.25f;
+    [Tooltip("The god's portrait, across: it fills its frame's opening and tucks in behind the gold. (Mortal portraits come in several sizes)")]
+    [SerializeField] float pictureSize = 6.8f;
+    /// <summary>For HubrisHud.DressPortrait; 0 (the old portrait's size) without a stage.</summary>
+    public static float PictureSize => Instance != null ? Instance.pictureSize : 0f;
     [Tooltip("The god's sigil in the pediment")]
     [SerializeField] SpriteRenderer sigil;
     [SerializeField] float sigilSize = 1.55f;
@@ -116,6 +128,8 @@ public class GodStage : MonoBehaviour
     Quaternion[] shardStartRotation;
     ViewPlayerPortrait portrait;
     Vector3 portraitHome;
+    Vector3 portraitScale;
+    bool seated; // the portrait stands in the god's holder
     readonly List<Renderer> hidden = new List<Renderer>();
     bool healthHidden;
     Material stormMaterial;
@@ -266,6 +280,7 @@ public class GodStage : MonoBehaviour
 
         ApplyLights();
         ApplyStorm();
+        HoldPicture();
 
         if (!Mathf.Approximately(aside, asideTarget))
         {
@@ -275,6 +290,20 @@ public class GodStage : MonoBehaviour
                 if (m.Transform != null)
                     m.Transform.position = m.Home + Vector3.right * (m.Side * moveAside * p);
         }
+    }
+
+    /// <summary>The god's portrait stays in its holder, and its frame stays on it. Aiming at the god scales the
+    /// portrait's container (SelectionHandler): the frame grows with it, and both come forward out of the temple.</summary>
+    void HoldPicture()
+    {
+        if (!seated || portrait == null) return;
+        Transform container = portrait.PortraitContainer;
+        float size = container.localScale.x / portraitScale.x;
+        float grown = Mathf.Max(0f, size / pictureScale - 1f);
+        container.position = portraitHome + pictureOffset + (holder.localPosition - holderHome)
+            + Vector3.back * (pictureLift * grown * 10f); // a legal target grows by a tenth
+        pictureFrame.position = portrait.PortraitRenderer.transform.position;
+        pictureFrame.localScale = Vector3.one * size;
     }
 
     void Flash(float power)
@@ -442,21 +471,21 @@ public class GodStage : MonoBehaviour
         sigil.sprite = mark == null ? null : Sprite.Create(mark, new Rect(0, 0, mark.width, mark.height), new Vector2(0.5f, 0.5f), mark.width / sigilSize);
 
         Camera cam = Camera.main;
-        Transform container = portrait.PortraitContainer;
         Vector3 home = holder.parent.TransformPoint(holderHome);
         Vector3 start = (cam != null ? Vector3.Lerp(home, cam.transform.position, fallFrom) : home) + Vector3.up * fallRise;
+        holder.position = start;
         holder.gameObject.SetActive(true);
+        portraitScale = portrait.PortraitContainer.localScale;
+        portrait.PortraitContainer.localScale = portraitScale * pictureScale;
+        seated = true;
         godLight.enabled = true;
         for (float t = 0f; t < 1f; t += Time.deltaTime / fallSeconds)
         {
-            Vector3 offset = (start - home) * (1f - t * t * t);
-            holder.position = home + offset;
-            container.position = portraitHome + offset;
+            holder.position = home + (start - home) * (1f - t * t * t); // HoldPicture brings the portrait along
             now.GodLight = t * 0.6f;
             yield return null;
         }
         holder.position = home;
-        container.position = portraitHome;
 
         target = FightMood;
         now.Light = FightMood.Light;
@@ -593,9 +622,11 @@ public class GodStage : MonoBehaviour
         if (portrait != null)
         {
             portrait.PortraitContainer.position = portraitHome;
+            if (seated) portrait.PortraitContainer.localScale = portraitScale;
             if (healthHidden) portrait.SetHealthVisible(true);
         }
         healthHidden = false;
+        seated = false;
         portrait = null;
         foreach (Moved m in moved)
             if (m.Transform != null) m.Transform.position = m.Home;

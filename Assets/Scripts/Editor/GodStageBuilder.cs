@@ -194,8 +194,6 @@ public static class GodStageBuilder
         Part("Key Band", holder, band.Save("GodKeyBand"), key);
 
         // The pediment: a black field for the sigil under two raking cornices
-        const float half = 10.9f, baseY = 7.05f, peak = 9.35f;
-        float slope = Mathf.Atan2(peak - baseY, half) * Mathf.Rad2Deg, length = new Vector2(half, peak - baseY).magnitude + 0.5f;
         var field = new Shape();
         field.Face(null, new Vector3(-half + 0.5f, baseY, -1.5f), new Vector3(0f, peak - 0.1f, -1.5f), new Vector3(half - 0.5f, baseY, -1.5f));
         Part("Pediment Field", holder, field.Save("GodPedimentField"), black);
@@ -204,31 +202,8 @@ public static class GodStageBuilder
         cornice.Block(new Vector3(half * 0.5f, (baseY + peak) * 0.5f, -0.2f), new Vector3(length, 0.62f, 3.4f), 0.1f, -slope);
         cornice.Block(new Vector3(0f, baseY, -0.15f), new Vector3(half * 2f + 0.6f, 0.36f, 3.3f), 0.08f);
         Part("Cornices", holder, cornice.Save("GodCornices"), marble);
-        var trim = new Shape();
-        trim.Block(new Vector3(-half * 0.5f, (baseY + peak) * 0.5f - 0.42f, -1.55f), new Vector3(length - 1.6f, 0.13f, 0.4f), 0.03f, slope, 0.015f);
-        trim.Block(new Vector3(half * 0.5f, (baseY + peak) * 0.5f - 0.42f, -1.55f), new Vector3(length - 1.6f, 0.13f, 0.4f), 0.03f, -slope, 0.015f);
-        // Palmettes at the eaves
-        foreach (float x in new[] { -half, half })
-            for (int leaf = -2; leaf <= 2; leaf++)
-            {
-                Vector3 dir = Quaternion.Euler(0f, 0f, leaf * 27f) * Vector3.up;
-                trim.Block(new Vector3(x, baseY + 0.55f, -1.1f) + dir * 0.62f, new Vector3(0.3f, 1.15f - Mathf.Abs(leaf) * 0.16f, 0.36f), 0.13f, leaf * 27f, 0.02f);
-            }
-        // The portrait's own frame: gold on black, square where the mortals' is clay
-        foreach (float s in new[] { -1f, 1f })
-        {
-            trim.Block(new Vector3(s * 4.75f, 0f, -0.75f), new Vector3(0.24f, 9.75f, 0.6f), 0.06f, 0f, 0.02f);
-            // the lower rail sits behind the leaning portrait's health seal
-            trim.Block(new Vector3(0f, s * 4.75f, s < 0f ? 0.65f : -0.75f), new Vector3(9.75f, 0.24f, 0.6f), 0.06f, 0f, 0.02f);
-        }
-        Part("Gold Trim", holder, trim.Save("GodTrim"), gold);
-        var frame = new Shape();
-        foreach (float s in new[] { -1f, 1f })
-        {
-            frame.Block(new Vector3(s * 5.25f, 0f, -0.3f), new Vector3(0.95f, 11.2f, 1.9f), 0.14f);
-            frame.Block(new Vector3(0f, s * 5.2f, s < 0f ? 1.35f : -0.3f), new Vector3(9.7f, 0.85f, 1.9f), 0.14f);
-        }
-        Part("Portrait Frame", holder, frame.Save("GodFrame"), black);
+        Part("Gold Trim", holder, PedimentTrim(), gold);
+        Transform pictureFrame = BuildPictureFrame(holder, black, gold);
 
         var sigil = new GameObject("Sigil").AddComponent<SpriteRenderer>();
         sigil.transform.SetParent(holder, false);
@@ -265,6 +240,7 @@ public static class GodStageBuilder
 
         var so = new SerializedObject(stage);
         so.FindProperty("holder").objectReferenceValue = holder;
+        so.FindProperty("pictureFrame").objectReferenceValue = pictureFrame;
         so.FindProperty("sigil").objectReferenceValue = sigil;
         so.FindProperty("godLight").objectReferenceValue = light;
         Fill(so.FindProperty("storm"), storm);
@@ -277,6 +253,73 @@ public static class GodStageBuilder
         Object.DestroyImmediate(root);
         AssetDatabase.SaveAssets();
         Debug.Log("GodStage built");
+    }
+
+    // The pediment's half width, foot and peak
+    const float half = 10.9f, baseY = 7.05f, peak = 9.35f;
+    static readonly float slope = Mathf.Atan2(peak - baseY, half) * Mathf.Rad2Deg, length = new Vector2(half, peak - baseY).magnitude + 0.5f;
+
+    /// <summary>The gold under the cornices and the palmettes at the eaves.</summary>
+    static Mesh PedimentTrim()
+    {
+        var trim = new Shape();
+        trim.Block(new Vector3(-half * 0.5f, (baseY + peak) * 0.5f - 0.42f, -1.55f), new Vector3(length - 1.6f, 0.13f, 0.4f), 0.03f, slope, 0.015f);
+        trim.Block(new Vector3(half * 0.5f, (baseY + peak) * 0.5f - 0.42f, -1.55f), new Vector3(length - 1.6f, 0.13f, 0.4f), 0.03f, -slope, 0.015f);
+        // Palmettes at the eaves
+        foreach (float x in new[] { -half, half })
+            for (int leaf = -2; leaf <= 2; leaf++)
+            {
+                Vector3 dir = Quaternion.Euler(0f, 0f, leaf * 27f) * Vector3.up;
+                trim.Block(new Vector3(x, baseY + 0.55f, -1.1f) + dir * 0.62f, new Vector3(0.3f, 1.15f - Mathf.Abs(leaf) * 0.16f, 0.36f), 0.13f, leaf * 27f, 0.02f);
+            }
+        return trim.Save("GodTrim");
+    }
+
+    /// <summary>The portrait's own frame: gold on black, square where the mortals' is clay. Its origin is the portrait's
+    /// centre and it leans as the portrait does, so no part of the picture comes through it. GodStage keeps it on the
+    /// portrait, which is about 10 across at this size (GodStage's Picture Size).</summary>
+    static Transform BuildPictureFrame(Transform holder, Material black, Material gold)
+    {
+        var root = new GameObject("Picture Frame").transform;
+        root.SetParent(holder, false);
+        root.localRotation = Quaternion.Euler(-PortraitLean, 0f, 0f);
+        var trim = new Shape();
+        var frame = new Shape();
+        foreach (float s in new[] { -1f, 1f })
+        {
+            // The lower rail is shallow: the health seal sits on it
+            float front = s < 0f ? 0.2f : 0.5f;
+            trim.Block(new Vector3(s * 4.75f, 0f, -0.1f), new Vector3(0.24f, 9.75f, 0.8f), 0.06f, 0f, 0.02f);
+            trim.Block(new Vector3(0f, s * 4.75f, (0.3f - front) * 0.5f), new Vector3(9.75f, 0.24f, 0.3f + front), 0.06f, 0f, 0.02f);
+            frame.Block(new Vector3(s * 5.3f, 0f, -0.15f), new Vector3(1.05f, 11.7f, 1.1f), 0.14f);
+            frame.Block(new Vector3(0f, s * 5.33f, (0.25f - front) * 0.5f), new Vector3(9.7f, 1.05f, 0.55f + front), 0.14f);
+        }
+        Part("Portrait Trim", root, trim.Save("GodPictureTrim"), gold);
+        Part("Portrait Frame", root, frame.Save("GodFrame"), black);
+        foreach (Transform t in root.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = 6;
+        return root;
+    }
+
+    // The portrait leans 19 degrees, less what its parents' uneven scale takes off
+    const float PortraitLean = 13.2f;
+
+    /// <summary>Remakes only the portrait's frame on the prefab; everything else there (the gods' sets, the looks) stays.</summary>
+    [MenuItem("Tools/Hubris/Rebuild Picture Frame")]
+    public static void RebuildPictureFrame()
+    {
+        GameObject root = PrefabUtility.LoadPrefabContents(PrefabPath);
+        Transform holder = root.transform.Find("Holder");
+        foreach (string old in new[] { "Picture Frame", "Portrait Frame" })
+            if (holder.Find(old) != null) Object.DestroyImmediate(holder.Find(old).gameObject);
+        PedimentTrim(); // held the portrait's gold too, before the frame came apart from the temple
+        Transform frame = BuildPictureFrame(holder, AssetDatabase.LoadAssetAtPath<Material>(Folder + "/GodBlack.mat"),
+            AssetDatabase.LoadAssetAtPath<Material>(Folder + "/GodGold.mat"));
+        var so = new SerializedObject(root.GetComponent<GodStage>());
+        so.FindProperty("pictureFrame").objectReferenceValue = frame;
+        so.ApplyModifiedPropertiesWithoutUndo();
+        PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
+        PrefabUtility.UnloadPrefabContents(root);
+        AssetDatabase.SaveAssets();
     }
 
     internal static void Fill<T>(SerializedProperty array, T[] items) where T : Object
@@ -495,7 +538,6 @@ public static class GodStageBuilder
         so.FindProperty("previewAlpha").floatValue = 0.6f;
         so.FindProperty("idleStatus").stringValue = "Spend {0} offerings on rituals in one turn";
         so.FindProperty("progressStatus").stringValue = "{0} so far";
-        so.FindProperty("satedStatus").stringValue = "Already sated: {0}";
         so.FindProperty("ireStatus").stringValue = "{0} comes when your turn ends";
         so.FindProperty("godFightStatus").stringValue = "{0} has come down";
         so.FindProperty("inactiveStatus").stringValue = "No Hecatomb in this fight";
