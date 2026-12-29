@@ -195,7 +195,7 @@ public class StyxHandler : MonoBehaviour
 
         Phase = StyxPhase.Choosing;
         if (StyxScreenHandler != null)
-            StyxScreenHandler.ShowChoosing();
+            StyxScreenHandler.ShowChoosing(ritualViews.Count > 0);
     }
 
     static IEnumerator WaitUntilFloodTime(float start, float time)

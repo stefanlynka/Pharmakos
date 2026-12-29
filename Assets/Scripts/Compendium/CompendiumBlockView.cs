@@ -37,6 +37,9 @@ public class CompendiumBlockView : MonoBehaviour
             Caption.gameObject.SetActive(!string.IsNullOrEmpty(block.Caption));
         }
         SetPicture(block.Image, block.ImageHeight > 0f ? block.ImageHeight : DefaultImageHeight);
+
+        Image frame = PictureLayout != null ? PictureLayout.GetComponent<Image>() : null;
+        if (frame != null && frame != Picture) frame.enabled = !block.NoFrame;
     }
 
     public void SetKeyword(string name, string description)

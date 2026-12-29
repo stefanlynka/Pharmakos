@@ -26,12 +26,14 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 1
       When: 0
       Text: Reading an enemy's page
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
       Text: <b>Starts With</b> lists the trinkets the enemy has from the first turn. <link=enemy-twist>Twist of Fate</link>
@@ -40,6 +42,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
       Text: 'Enemies grow stronger the deeper you meet them: anything marked <i>deeper
@@ -48,6 +51,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-twist
     Title: Twist of Fate
     RequiresEncounter: 
@@ -66,12 +70,14 @@ MonoBehaviour:
       Image: {fileID: 21300000, guid: 75fe652775510fa4fb32ce21e1470dc1, type: 3}
       Caption: 
       ImageHeight: 320
+      NoFrame: 0
     - Type: 1
       When: 0
       Text: Time is on their side
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
       Text: 'Every Twist of Fate makes the enemy stronger, and its gifts pile up.
@@ -81,12 +87,14 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 1
       When: 0
       Text: Deeper, faster
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
       Text: 'Early in the descent the Gods are slow to act, and a Twist of Fate comes
@@ -96,6 +104,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-cyclops
     Title: The Cyclops' Pasture
     RequiresEncounter: Cyclops
@@ -110,6 +119,7 @@ MonoBehaviour:
         behind him and his men clinging to the bellies of sheep. Expect huge bodies,
         thrown stones, and a herd that is never short of Sheep.
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-bacchanalia
     Title: Bacchanalia
     RequiresEncounter: Bacchanalia
@@ -123,6 +133,7 @@ MonoBehaviour:
         wild beasts, drunk on wine and frenzy. The celebrants heal one another, goad
         each other into attacking, and make sacrifices for more.'
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-labyrinth
     Title: The Labyrinth
     RequiresEncounter: Labyrinth
@@ -136,6 +147,7 @@ MonoBehaviour:
         no one who enters finds the way out unchanged. Its corridors stand in your
         way, its rats swarm, and something large waits at its heart.
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-troy
     Title: Troy
     RequiresEncounter: Troy
@@ -149,6 +161,7 @@ MonoBehaviour:
         allies hold the city behind its great wall, with archers on the ramparts
         and chariots behind the gate.
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-hunt
     Title: The Hunt
     RequiresEncounter: Hunt
@@ -162,6 +175,7 @@ MonoBehaviour:
         Hippolyta and their companions, with horses, spears and prey released for
         the chase. Here, you are the quarry.'
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-seasidecliffs
     Title: The Seaside Cliffs
     RequiresEncounter: SeasideCliffs
@@ -175,6 +189,7 @@ MonoBehaviour:
         from the rocks and the sea itself pulls sailors under. Few ships come through
         whole.
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-caves
     Title: The Caves
     RequiresEncounter: Caves
@@ -188,6 +203,7 @@ MonoBehaviour:
         and Echidna: the Chimera, the Sphinx, the Gorgon and their kin. Wake them
         all, and their parents may answer.'
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-trials
     Title: The Trials
     RequiresEncounter: Trials
@@ -201,6 +217,7 @@ MonoBehaviour:
         the Hydra, the Stymphalian Birds, the man-eating mares and the Amazons. Every
         beast he faced is waiting for you.'
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-delphi
     Title: Delphi
     RequiresEncounter: Delphi
@@ -214,6 +231,7 @@ MonoBehaviour:
         know how this fight ends. Prophecy, sunlight and swift messengers make Delphi
         hard to surprise.
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-argonauts
     Title: The Argonauts
     RequiresEncounter: Argonauts
@@ -229,6 +247,7 @@ MonoBehaviour:
         the North Wind keep striking as long as something falls. Survive their first
         few turns and there isn''t much left of them.'
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-calydon
     Title: Calydon
     RequiresEncounter: Calydon
@@ -243,6 +262,7 @@ MonoBehaviour:
         a time, so a wide row is exactly what it wants. Meleager hunts beside it,
         burning down like the log his life was tied to.
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-colchis
     Title: Colchis
     RequiresEncounter: Colchis
@@ -256,6 +276,7 @@ MonoBehaviour:
         furrows. Bronze bulls plough beside them and a dragon that never sleeps guards
         the fleece. The longer the field is left to grow, the worse the harvest."
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-gorgons
     Title: The Gorgons
     RequiresEncounter: Gorgons
@@ -270,6 +291,7 @@ MonoBehaviour:
         same to anything weaker that dares attack her. Statues can''t defend themselves
         for long: the sea washes them away.'
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-aeaea
     Title: Aeaea
     RequiresEncounter: Aeaea
@@ -283,6 +305,7 @@ MonoBehaviour:
         are walking on four legs. She turns your strongest follower into a pig. Bring
         more than one you can rely on.
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-asphodel
     Title: The Asphodel Fields
     RequiresEncounter: Asphodel
@@ -296,6 +319,7 @@ MonoBehaviour:
         enough for Tartarus. They have no names any more, and there is no end to
         them. Pull up the meadows they rise from, or be crowded out.'
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-tartarus
     Title: Tartarus
     RequiresEncounter: Tartarus
@@ -310,6 +334,7 @@ MonoBehaviour:
         you put in front of him, and Ixion's burning wheel hurts everyone near it.
         None of them is dangerous yet. All of them will be.
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-furies
     Title: The Furies
     RequiresEncounter: Furies
@@ -323,6 +348,7 @@ MonoBehaviour:
         dead. They charge you for every follower you play and for every one of theirs
         you kill, so make each one count.
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-houseofsleep
     Title: The House of Sleep
     RequiresEncounter: HouseOfSleep
@@ -337,6 +363,7 @@ MonoBehaviour:
         walks in wearing its shape, and Phobetor takes a card from your hand as you
         wake.
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-elysium
     Title: Elysium
     RequiresEncounter: Elysium
@@ -350,6 +377,7 @@ MonoBehaviour:
         and with nothing left to fear. Achilles and Hector share a table now. They
         still remember how to fight.
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-lethe
     Title: The River Lethe
     RequiresEncounter: Lethe
@@ -364,6 +392,7 @@ MonoBehaviour:
         here leave your followers too dazed to hit hard. Play what matters before
         it slips away.
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-phlegethon
     Title: The River of Fire
     RequiresEncounter: Phlegethon
@@ -378,6 +407,7 @@ MonoBehaviour:
         cinder shades it spits out burn you once more as they fall. Small followers
         don't last here.
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-crossroads
     Title: The Crossroads
     RequiresEncounter: Crossroads
@@ -391,6 +421,7 @@ MonoBehaviour:
         look back. Her hounds arrive two at a time, and her torchbearers burn brighter
         with every spell she casts. Put the torches out first.
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-garden
     Title: The Garden of Persephone
     RequiresEncounter: Garden
@@ -405,6 +436,7 @@ MonoBehaviour:
         them, and the owl that once told on her still watches everyone who comes
         in. Break through early: the wall only gets thicker.'
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-hundredhanders
     Title: The Hundred-Handers
     RequiresEncounter: HundredHanders
@@ -419,6 +451,7 @@ MonoBehaviour:
         to be. Briareus stands in front and hits everyone near him, and Cottus hits
         twice as often as he should.
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-archiereus
     Title: Archiereus
     RequiresEncounter: Archiereus
@@ -431,12 +464,14 @@ MonoBehaviour:
       Caption: The high priest of the temples. Refuse the Gods their Tribute and
         he comes to collect it himself, armed with the faith of the devout.
       ImageHeight: 0
+      NoFrame: 0
     - Type: 1
       When: 0
       Text: The fight
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
       Text: 'You meet Archiereus only by refusing a temple''s Tribute. He has 5 Gold
@@ -446,12 +481,14 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 7
       When: 0
       Text: Archiereus:lists
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-fates
     Title: The Fates
     RequiresEncounter: Fates
@@ -465,12 +502,14 @@ MonoBehaviour:
         cuts it. They have watched your whole run, and they know exactly what you
         are, because they are about to become you.
       ImageHeight: 0
+      NoFrame: 0
     - Type: 1
       When: 0
       Text: A reflection of you
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
       Text: 'The Fates fight with <b>a copy of everything you carry</b> when the
@@ -479,6 +518,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
       Text: Every turn they are handed a <b>Twist of Fate</b>, and each one grants
@@ -487,21 +527,24 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
-      Text: They have 50 health. Whatever your deck does best, expect it done back
+      Text: They have 40 health. Whatever your deck does best, expect it done back
         to you, so think about how your own strategy could be beaten before you choose
         this road. Beating the Fates for the first time earns the <link=styx-unlocks>Strings
         of Fate</link>.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 7
       When: 0
       Text: Fates:lists
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-thegate
     Title: The Gate
     RequiresEncounter: TheGate
@@ -515,12 +558,14 @@ MonoBehaviour:
         something back for a very long time. Now it is creaking open, and the horde
         behind it has had all of eternity to grow.
       ImageHeight: 0
+      NoFrame: 0
     - Type: 1
       When: 0
       Text: An ever-growing horde
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
       Text: 'The Gate starts with a random line of monsters on its battle row and
@@ -530,6 +575,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
       Text: 'Every turn its <b>Twist of Fate</b> grants <b>Creaking Open</b>: one
@@ -539,19 +585,22 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
-      Text: It has 50 health. Beating the Gate for the first time earns <link=styx-unlocks>Gates
+      Text: It has 40 health. Beating the Gate for the first time earns <link=styx-unlocks>Gates
         Beyond</link>.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 7
       When: 0
       Text: TheGate:lists
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-serpent
     Title: The Serpent
     RequiresEncounter: Serpent
@@ -566,6 +615,7 @@ MonoBehaviour:
         of your followers has the most Health steps in the way. If you have nobody,
         it finds you.
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-argus
     Title: Argus Panoptes
     RequiresEncounter: Argus
@@ -579,6 +629,7 @@ MonoBehaviour:
         everything and wants none of it. Every third card you play opens another
         eye, so choose what you let him see.
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-judges
     Title: The Judges
     RequiresEncounter: Judges
@@ -593,6 +644,7 @@ MonoBehaviour:
         they do, your rightmost one is found wanting. Stay level, or put someone
         you can lose at the end of the row.
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-thanatos
     Title: Thanatos
     RequiresEncounter: Thanatos
@@ -607,6 +659,7 @@ MonoBehaviour:
         wakes again at the end of the turn, barely standing. Everything here has
         to be killed twice.'
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-eidolon
     Title: The Eidolon
     RequiresEncounter: Eidolon
@@ -621,6 +674,7 @@ MonoBehaviour:
         of your follower with the most Attack. Think twice about what you put in
         front of it.'
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-throne
     Title: The Throne
     RequiresEncounter: Throne
@@ -635,12 +689,14 @@ MonoBehaviour:
         Cerberus, the shades of the dead, who give themselves up gladly so that the
         next to fall strikes harder.'
       ImageHeight: 0
+      NoFrame: 0
     - Type: 1
       When: 0
       Text: A willing sacrifice
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
       Text: 'The Throne begins with Cerberus between two Keres, and almost everything
@@ -649,6 +705,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
       Text: And its dead don't stay down. Every turn its <b>Twist of Fate</b> grants
@@ -659,21 +716,24 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
       Text: And it remembers you. <b>The Lost Return</b> summons, each turn, a follower
-        you gave in <link=styx-tribute>Tribute</link> this run. The Throne has 60
+        you gave in <link=styx-tribute>Tribute</link> this run. The Throne has 50
         health. What you carry across the <link=styx>River Styx</link> is all you
         have against it; beat it and the run is won.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 7
       When: 0
       Text: Throne:lists
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
   - Id: enemy-unseen
     Title: The Unseen
     RequiresEncounter: Unseen
@@ -689,3 +749,4 @@ MonoBehaviour:
         turn it raises the last of yours to die. If none has died, another of your
         tributes answers instead.
       ImageHeight: 0
+      NoFrame: 0

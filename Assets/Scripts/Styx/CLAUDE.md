@@ -18,3 +18,4 @@
   rewards included: the river takes everything you carry, so there it would trade things already lost.
   `Controller.GetHammerState` decides; the Status screen's hammer text says why (inspector fields). That boss's floor is
   `Acts.LastBossBeforeStyxFloor` (22, or 11 on the map without an act two), and the Status button is hidden on the map there.
+- **Gifts of the Styx and the trinket unlock** (`3DAreas/StyxTrinketArea`, `StyxTrinketUnlockArea`) stand on the reward altar with a wave band, with `StyxLanding` (river light, mist, mooring post) for the place. The old `Altar`, `CarpetHolder (1)`, `BackgroundFloor` and torches are inactive, not deleted. `TrinketUnlockHandler.Show` fills the name and description on the `Details` plaque.

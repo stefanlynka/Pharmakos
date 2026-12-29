@@ -134,6 +134,9 @@ public class Controller : MonoBehaviour
 
     private OverworldMapNode _lastOverworldNodeEntered;
 
+    /// <summary>The hex of the encounter the run is in, or was in last (the map's CurrentNode only moves once one is done).</summary>
+    public OverworldMapNode EncounterNode => _lastOverworldNodeEntered;
+
     private void Awake()
     {
         if (Instance == null)
@@ -161,6 +164,14 @@ public class Controller : MonoBehaviour
     {
         //FirstTimeSetup();
         GoToStartScreen();
+
+        AfterRestart next = afterRestart;
+        afterRestart = AfterRestart.Menu;
+        // Stay black until the run's own first screen: the menu isn't worth a glimpse.
+        if (next != AfterRestart.Menu && ScreenHandler.Instance.TryGetScreen(ScreenName.Blank, out Screen cover))
+            cover.Enter(true);
+        if (next == AfterRestart.NewRun) GoToStarterBundleScreen();
+        else if (next == AfterRestart.Tutorial) LoadTutorialNew();
     }
 
     private void Update()
@@ -931,6 +942,18 @@ public class Controller : MonoBehaviour
         View.ClearPools();
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
+
+    // Set by the defeat and victory screens' second button; the reloaded scene picks it up in Start.
+    enum AfterRestart { Menu, NewRun, Tutorial }
+    static AfterRestart afterRestart;
+
+    /// <summary>Straight into another run (the tutorial again, if that was the run), without stopping at the menu.</summary>
+    public void PlayAgain()
+    {
+        afterRestart = IsTutorialRun ? AfterRestart.Tutorial : AfterRestart.NewRun;
+        RestartGame();
+    }
+
     // Options opens from the pause menu or the start menu; Back returns to whichever it came from.
     bool optionsOpenedFromStart;
 
@@ -947,6 +970,16 @@ public class Controller : MonoBehaviour
     {
         optionsOpenedFromStart = ScreenHandler.Instance.CurrentScreen != null
             && ScreenHandler.Instance.CurrentScreen.Name == ScreenName.Start;
+        // The screen's backdrop: from the pause menu, the still taken as the game paused; from the main menu, one taken now.
+        if (optionsOpenedFromStart)
+            StartCoroutine(CaptureThenShowOptions());
+        else
+            ScreenHandler.Instance.ShowScreen(ScreenName.Options, true);
+    }
+
+    IEnumerator CaptureThenShowOptions()
+    {
+        yield return BugReport.CaptureAtEndOfFrame();
         ScreenHandler.Instance.ShowScreen(ScreenName.Options, true);
     }
 
@@ -1114,6 +1147,8 @@ public class Controller : MonoBehaviour
         BugReport.Step("Run lost");
         DeleteRunSave();
         CurrentScreen = ScreenName.GameOver;
+        HideStatusButton();
+        ScreenHandler.Instance.HideScreen(ScreenName.PlayHistoryButton, true);
 
         ScreenHandler.Instance.ShowScreen(ScreenName.GameOver);
     }
@@ -1314,6 +1349,10 @@ public class Controller : MonoBehaviour
         if (Player1.Health <= 0)
         {
             HubrisRules.OnFightEnded(won: false);
+            LayHandToRest();
+            // The defeat screen keeps the board as it was at the killing blow.
+            if (ScreenHandler.Instance.TryGetScreen(ScreenName.GameOver, out Screen gameOver))
+                (gameOver as GameOverScreen)?.HoldBoard();
             ClearLevel();
             GameRunning = false;
             FadeOutCombatMusic();
@@ -1329,6 +1368,13 @@ public class Controller : MonoBehaviour
         }
 
         return false;
+    }
+
+    // The board stops updating when a fight ends: without this a hovered card stays raised over what follows.
+    static void LayHandToRest()
+    {
+        View.Instance.SelectionHandler.CurrentHover = null;
+        View.Instance.Player1.HandHandler.UpdateHand();
     }
 
     // The live opponent has been killed. Card views stay until the defeat fade is black.
@@ -1360,6 +1406,9 @@ public class Controller : MonoBehaviour
             View.Instance.AudioHandler.FadeToMenuMusicAfterCombat();
     }
 
+    /// <summary>The enemy has been beaten and the board is on its way out: nothing on it reacts to the mouse.</summary>
+    public bool FightWonEnding => opponentDefeatFadeStarted && CurrentScreen == ScreenName.Game;
+
     // Starts the fade as soon as the killing blow's flames do. The board stays up until the overlay is black.
     public void BeginOpponentDefeatFade()
     {
@@ -1383,6 +1432,7 @@ public class Controller : MonoBehaviour
         View.Instance.TurnIsEnding = false;
         View.Instance.WaitingForTurnBanner = false;
         View.Instance.DoingEndOfTurnActions = false;
+        LayHandToRest();
 
         // A god beaten (Hubris): "{God} relents" over the board, then the fade to its reward (GodRewards).
         if (GodRewards.Pending != null)
@@ -1526,6 +1576,7 @@ public class Controller : MonoBehaviour
             SetMainCombatCameraActive(false);
             DeleteRunSave();
             CurrentScreen = ScreenName.Success;
+            HideStatusButton();
             ScreenHandler.Instance.HideScreen(ScreenName.PlayHistoryButton, true);
             ScreenHandler.Instance.ShowScreen(ScreenName.Success);
             if (View.Instance != null && View.Instance.AudioHandler != null)

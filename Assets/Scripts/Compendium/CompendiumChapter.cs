@@ -120,4 +120,7 @@ public class CompendiumBlock
 
     [Tooltip("Image blocks: the picture's height in reference pixels (1080p). 0 = the default for the block type.")]
     public float ImageHeight;
+
+    [Tooltip("Shows the picture without its terracotta frame: for icons with see-through corners.")]
+    public bool NoFrame;
 }

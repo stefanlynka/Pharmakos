@@ -26,6 +26,7 @@ MonoBehaviour:
       Caption: Your lyre marks where you stand. Glowing hexes are the ones you can
         reach.
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
       Text: 'The overworld is a map of hexes, each one an encounter. From where you
@@ -35,6 +36,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
       Text: Your <b>lyre</b> marks where you are. Its strings are your <link=heartstrings>heartstrings</link>.
@@ -42,12 +44,14 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 1
       When: 0
       Text: What's on the map
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 5
       When: 0
       Text: '<link=node-combat><b>Combat</b></link>: fight an enemy, then choose
@@ -55,12 +59,14 @@ MonoBehaviour:
       Image: {fileID: 21300000, guid: 8f871dac4e0b8b04ab300cce8aa1cd37, type: 3}
       Caption: 
       ImageHeight: 0
+      NoFrame: 1
     - Type: 5
       When: 0
       Text: '<link=node-event><b>Event</b></link>: a story with a choice to make.'
       Image: {fileID: 21300000, guid: 6514a827206c27f458993efdbc164c27, type: 3}
       Caption: 
       ImageHeight: 0
+      NoFrame: 1
     - Type: 5
       When: 0
       Text: '<link=node-temple><b>Temple</b></link>: give cards in Tribute, then
@@ -68,6 +74,7 @@ MonoBehaviour:
       Image: {fileID: 21300000, guid: 89a6720518aa3444bb7d4bbbafb61ec5, type: 3}
       Caption: 
       ImageHeight: 0
+      NoFrame: 1
     - Type: 5
       When: 0
       Text: '<link=node-market><b>Market</b></link>: buy cards and trinkets with
@@ -75,6 +82,7 @@ MonoBehaviour:
       Image: {fileID: 21300000, guid: c8f37737c11ebef4b86b656d1b27b8f9, type: 3}
       Caption: 
       ImageHeight: 0
+      NoFrame: 1
     - Type: 5
       When: 1
       Text: '<link=node-boss><b>Boss</b></link>: the Fates, the Gate, and the Throne
@@ -82,12 +90,14 @@ MonoBehaviour:
       Image: {fileID: 21300000, guid: 288618c04a973854f844989b78330565, type: 3}
       Caption: 
       ImageHeight: 0
+      NoFrame: 1
     - Type: 5
       When: 2
       Text: '<link=node-boss><b>Boss</b></link>: the end of a stretch of road.'
       Image: {fileID: 21300000, guid: 288618c04a973854f844989b78330565, type: 3}
       Caption: 
       ImageHeight: 0
+      NoFrame: 1
     - Type: 5
       When: 1
       Text: '<link=node-styx><b>River Styx</b></link>: every path crosses it before
@@ -95,6 +105,7 @@ MonoBehaviour:
       Image: {fileID: 21300000, guid: 55939470a54b6f742a6b18eaa9e2f390, type: 3}
       Caption: 
       ImageHeight: 0
+      NoFrame: 1
     - Type: 5
       When: 4
       Text: '<link=node-styx><b>River Styx</b></link>: in the Third Descent, every
@@ -102,12 +113,14 @@ MonoBehaviour:
       Image: {fileID: 21300000, guid: 55939470a54b6f742a6b18eaa9e2f390, type: 3}
       Caption: 
       ImageHeight: 0
+      NoFrame: 1
     - Type: 1
       When: 0
       Text: Planning a route
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 1
       Text: Markets appear in two bands across the map, and temples are scattered
@@ -117,6 +130,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 3
       Text: 'Markets are rare and temples are scattered across the map, so look for
@@ -126,6 +140,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 4
       Text: 'Markets are rare and temples are scattered across the map, so look for
@@ -136,6 +151,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
   - Id: node-combat
     Title: Combat
     RequiresEncounter: 
@@ -150,6 +166,7 @@ MonoBehaviour:
       Image: {fileID: 21300000, guid: 8f871dac4e0b8b04ab300cce8aa1cd37, type: 3}
       Caption: 
       ImageHeight: 150
+      NoFrame: 1
     - Type: 0
       When: 0
       Text: 'Enemies grow stronger the deeper you go, and so do you: your health
@@ -157,33 +174,37 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 1
       When: 0
       Text: Rewards
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 2
       When: 0
       Text: 
       Image: {fileID: 21300000, guid: fb80c4050c4b3ec4186c8e2fca8c40b8, type: 3}
-      Caption: Take one card from each row, or none.
+      Caption: Take up to two cards, or none.
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
-      Text: Win and you're offered <b>two rows of three cards</b> from that enemy's
-        collection. You may take <b>one card from each row</b>, or skip either row.
-        A smaller deck draws its best cards more often, so you don't have to take
-        a card.
+      Text: Win and you're offered <b>six cards</b> from that enemy's collection.
+        You may add <b>up to two</b> of them to your deck, or none. A smaller deck
+        draws its best cards more often, so you don't have to take a card.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
       Text: How to fight is covered in the <link=combat>Combat</link> chapter.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
   - Id: node-temple
     Title: Temple
     RequiresEncounter: 
@@ -197,6 +218,7 @@ MonoBehaviour:
       Image: {fileID: 21300000, guid: 89a6720518aa3444bb7d4bbbafb61ec5, type: 3}
       Caption: 
       ImageHeight: 150
+      NoFrame: 1
     - Type: 4
       When: 2
       Text: At a temple the Gods demand <b>Tribute</b>. Three times, you're shown
@@ -205,6 +227,7 @@ MonoBehaviour:
       Image: {fileID: 21300000, guid: 89a6720518aa3444bb7d4bbbafb61ec5, type: 3}
       Caption: 
       ImageHeight: 150
+      NoFrame: 1
     - Type: 0
       When: 0
       Text: Once you've paid all three Tributes, the Gods answer with <link=rituals-gaining>new
@@ -212,18 +235,21 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 2
       When: 0
       Text: 
       Image: {fileID: 21300000, guid: bc40e4d6d4f309f49820537181954607, type: 3}
       Caption: The Gods demand Tribute.
       ImageHeight: 0
+      NoFrame: 0
     - Type: 1
       When: 0
       Text: Refusing the Gods
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
       Text: You may refuse. The temple's high priest, <b>Archiereus</b>, will fight
@@ -233,6 +259,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 1
       Text: Temples are a good way to thin your deck of weak cards, and a careful
@@ -240,12 +267,14 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 3
       Text: Temples are a good way to thin your deck of weak cards.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 4
       Text: Temples are a good way to thin your deck of weak cards and, in the Third
@@ -254,6 +283,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
   - Id: node-market
     Title: Market
     RequiresEncounter: 
@@ -266,6 +296,7 @@ MonoBehaviour:
       Image: {fileID: 21300000, guid: c8f37737c11ebef4b86b656d1b27b8f9, type: 3}
       Caption: 
       ImageHeight: 150
+      NoFrame: 1
     - Type: 0
       When: 0
       Text: A card costs <b>one heartstring</b> and a trinket costs <b>two</b>. Hover
@@ -274,12 +305,14 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 2
       When: 0
       Text: 
       Image: {fileID: 21300000, guid: 428a0f8d36eacae43a38d12ceb8b4e37, type: 3}
       Caption: Prices are paid in heartstrings.
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
       Text: Every heartstring you spend is one less fall you can survive in combat,
@@ -287,6 +320,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
   - Id: node-event
     Title: Event
     RequiresEncounter: 
@@ -300,6 +334,7 @@ MonoBehaviour:
       Image: {fileID: 21300000, guid: 6514a827206c27f458993efdbc164c27, type: 3}
       Caption: 
       ImageHeight: 150
+      NoFrame: 1
     - Type: 0
       When: 0
       Text: Choices can give you cards, trinkets, rituals or heartstrings, change
@@ -308,18 +343,21 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 2
       When: 0
       Text: 
       Image: {fileID: 21300000, guid: a52392a8a7723a84f83ca950c994b52f, type: 3}
       Caption: An event and its choices.
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
       Text: You meet each event at most once per run.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
   - Id: node-boss
     Title: Bosses
     RequiresEncounter: 
@@ -332,6 +370,7 @@ MonoBehaviour:
       Image: {fileID: 21300000, guid: 288618c04a973854f844989b78330565, type: 3}
       Caption: 
       ImageHeight: 150
+      NoFrame: 1
     - Type: 4
       When: 3
       Text: The road ends at two bosses, side by side. Choose one and beat it to
@@ -339,6 +378,7 @@ MonoBehaviour:
       Image: {fileID: 21300000, guid: 288618c04a973854f844989b78330565, type: 3}
       Caption: 
       ImageHeight: 150
+      NoFrame: 1
     - Type: 4
       When: 4
       Text: 'A boss waits at the end of each stretch of road, and every one bends
@@ -347,6 +387,7 @@ MonoBehaviour:
       Image: {fileID: 21300000, guid: 288618c04a973854f844989b78330565, type: 3}
       Caption: 
       ImageHeight: 150
+      NoFrame: 1
     - Type: 0
       When: 0
       Text: <b>The Fates</b> know your thread. They fight with a copy of your own
@@ -355,6 +396,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
       Text: <b>The Gate</b> holds back what lies beneath. It fights with a horde
@@ -362,6 +404,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 1
       Text: Beating either one for the first time earns a lasting <link=styx-unlocks>gift</link>
@@ -369,6 +412,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 3
       Text: Beating either one for the first time earns a lasting <link=styx-unlocks>gift</link>
@@ -376,6 +420,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 4
       Text: Beating a boss for the first time earns its <link=styx-unlocks>boon</link>
@@ -385,12 +430,14 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 1
       When: 5
       Text: The Throne
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 1
       Text: The last hex of the map. Beat the Throne to win the run. You face it
@@ -398,6 +445,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 4
       Text: The last hex of the Third Descent. You face it with whatever you brought
@@ -405,6 +453,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
   - Id: node-styx
     Title: River Styx
     RequiresEncounter: 
@@ -417,6 +466,7 @@ MonoBehaviour:
       Image: {fileID: 21300000, guid: 55939470a54b6f742a6b18eaa9e2f390, type: 3}
       Caption: 
       ImageHeight: 150
+      NoFrame: 1
     - Type: 4
       When: 4
       Text: In the Third Descent, every path passes through the River Styx after
@@ -424,6 +474,7 @@ MonoBehaviour:
       Image: {fileID: 21300000, guid: 55939470a54b6f742a6b18eaa9e2f390, type: 3}
       Caption: 
       ImageHeight: 150
+      NoFrame: 1
     - Type: 0
       When: 1
       Text: At the river you <b>leave behind everything you carry</b> (your deck,
@@ -431,6 +482,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 4
       Text: At the river you <b>leave behind</b> your deck, your rituals and the
@@ -440,6 +492,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
       Text: It's the most important crossing of the run. Read <link=styx>The River
@@ -447,3 +500,4 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0

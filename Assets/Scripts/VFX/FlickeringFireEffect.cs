@@ -162,14 +162,9 @@ public sealed class FlickeringFireEffect : MonoBehaviour
         flames.transform.localPosition = Vector3.zero;
         sparks.transform.localPosition = Vector3.zero;
 
-        // The painted flames replace the billboards (kept, so turning Painted off brings them back)
-        if (painted)
-        {
-            // Or they'd start again every time their screen is switched off and on.
-            ParticleSystem.MainModule main = flames.main;
-            main.playOnAwake = false;
-            flames.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-        }
+        // The painted flames replace the billboards (kept, so turning Painted off brings them back). Switched off, not
+        // just stopped: a stopped system plays on awake again whenever its area is switched back on.
+        flames.gameObject.SetActive(!painted);
     }
 
     // ---- Painted fire ----

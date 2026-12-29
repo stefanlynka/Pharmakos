@@ -32,7 +32,6 @@ public class ButtonFeedback : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     Selectable selectable;
     TMP_Text[] labels;
     Color[] labelBaseColors;
-    Color[] labelAuthoredColors;
     Vector3 baseScale;
     bool hovered;
     bool pressed;
@@ -42,12 +41,10 @@ public class ButtonFeedback : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 
     void Awake()
     {
-        if (labels != null) return; // ShowTab got here first
         selectable = GetComponent<Selectable>();
         baseScale = transform.localScale;
         labels = GetComponentsInChildren<TMP_Text>(true);
         CaptureLabelColors();
-        labelAuthoredColors = labelBaseColors;
     }
 
     void OnEnable()
@@ -130,20 +127,17 @@ public class ButtonFeedback : MonoBehaviour, IPointerEnterHandler, IPointerExitH
             labelBaseColors[i] = labels[i] != null ? labels[i].color : Color.white;
     }
 
-    /// <summary>
-    /// Shows a button used as a tab: its clay in <paramref name="fill"/>, and its label in the authored colour while it's
-    /// the open tab or <paramref name="unselectedLabel"/> while it isn't (dark letters vanish on the darker clay).
-    /// </summary>
-    public static void ShowTab(Button tab, bool selected, Color fill, Color unselectedLabel)
+    /// <summary>Colours a tab: the clay's tint and the label's resting colour (hover still warms the label).</summary>
+    public static void PaintTab(Button button, Color clay, Color label)
     {
-        if (tab == null) return;
-        if (tab.targetGraphic != null) tab.targetGraphic.color = fill;
-        ButtonFeedback feedback = tab.GetComponent<ButtonFeedback>();
-        if (feedback == null) return;
-        if (feedback.labels == null) feedback.Awake(); // its screen hasn't been on yet
-        feedback.labelBaseColors = selected
-            ? feedback.labelAuthoredColors
-            : System.Array.ConvertAll(feedback.labelAuthoredColors, _ => unselectedLabel);
+        if (button == null) return;
+        if (button.targetGraphic != null) button.targetGraphic.color = clay;
+
+        foreach (TMP_Text text in button.GetComponentsInChildren<TMP_Text>(true))
+            text.color = label;
+        ButtonFeedback feedback = button.GetComponent<ButtonFeedback>();
+        if (feedback == null || feedback.labels == null) return; // not awake yet: it reads the colours when it is
+        feedback.CaptureLabelColors();
         feedback.Apply();
     }
 

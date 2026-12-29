@@ -61,4 +61,15 @@ public class GameFonts : ScriptableObject
 
         return InDisplayFont(match.Groups[1].Value) + text.Substring(match.Length);
     }
+
+    /// <summary>A trinket popup's text: its name as a Cinzel title (like the keyword reminders) above what it does.</summary>
+    public static string TrinketText(string name, string description)
+    {
+        // Hubris rewards open with a bold title of their own.
+        if (string.IsNullOrEmpty(name) || (description != null && LeadingBoldTitle.IsMatch(description)))
+            return description;
+
+        string title = InDisplayFont(name);
+        return string.IsNullOrEmpty(description) ? title : title + "\n" + description;
+    }
 }

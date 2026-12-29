@@ -62,7 +62,7 @@ public class ViewCard : ViewTarget
     public RectTransform NameTextTransform;
 
     protected bool inDescriptiveMode = false;
-    bool isCostShown = true;
+    protected bool isCostShown = true;
     bool isHighlightActive;
     bool hasAppliedHighlightSettings;
 

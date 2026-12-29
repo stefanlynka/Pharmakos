@@ -31,7 +31,7 @@ public abstract class HubrisTrinket<T> : Trinket<T>, IHubrisTrinket where T : Hu
         // Favours stack with themselves; a blessing or anathema is had once.
         RepeatTrinket = kind == DraftTrinketKind.Favour;
         AvailableAsStartingTrinket = false;
-        Description = "<b>" + name + "</b>" + (source != null ? " <i>(" + source + ")</i>" : "") + "\n" + text;
+        Description = HubrisHeading.For(name, source) + "\n" + text;
     }
 
     public override void ApplyEffect(Player owner, bool revealWithAnimation)

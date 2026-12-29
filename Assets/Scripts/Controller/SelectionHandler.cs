@@ -263,6 +263,16 @@ public class SelectionHandler
         return;
     }
 
+    static void ShowRitualShortfall(Ritual ritual)
+    {
+        if (ritual.Owner == null || !ritual.Owner.IsHuman || !View.Instance.IsInteractible) return;
+
+        List<KeyValuePair<OfferingType, int>> costs = new List<KeyValuePair<OfferingType, int>>();
+        foreach (OfferingType type in ritual.Costs.Keys)
+            costs.Add(new KeyValuePair<OfferingType, int>(type, ritual.GetCost(type)));
+        View.Instance.Player1.ViewResources?.ShowShortfall(costs);
+    }
+
     private void ViewRitualClicked(ViewTarget target)
     {
         if (HeldCard != null) return;
@@ -271,7 +281,12 @@ public class SelectionHandler
         if (viewRitual == null || viewRitual.Ritual == null) return;
 
         if (SelectedRitual != null) return;
-        if (!viewRitual.HasDisplayedOfferings() || !viewRitual.Ritual.CanPlay()) return;
+        if (!viewRitual.HasDisplayedOfferings())
+        {
+            ShowRitualShortfall(viewRitual.Ritual);
+            return;
+        }
+        if (!viewRitual.Ritual.CanPlay()) return;
 
         SelectedRitual = viewRitual;
         PotentialRitualTargets = SelectedRitual.Ritual.GetTargets();
@@ -342,7 +357,13 @@ public class SelectionHandler
             }
 
             if (!foundTarget && !View.Instance.Player1.HandHandler.ViewCards.Contains(HeldCard))
+            {
+                // Dropped on the board but you can't pay for it: say what's missing as it goes back to your hand.
+                bool overBoard = View.Instance.Player1.BattleRow.IsMouseOverThis() || View.Instance.Player2.BattleRow.IsMouseOverThis();
+                if (overBoard && HeldCard.Card != null && Controller.Instance.Player1.IsMyTurn)
+                    View.Instance.Player1.ViewResources?.ShowShortfall(HeldCard.Card.GetCosts());
                 View.Instance.Player1.HandHandler.MoveCardToHand(HeldCard);
+            }
         }
 
         HeldCard.SetHighlight(false);

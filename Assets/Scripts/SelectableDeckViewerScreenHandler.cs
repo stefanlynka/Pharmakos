@@ -1,15 +1,22 @@
 using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
 /// Deck picker on <see cref="ScreenName.SelectableDeckViewerScreen"/>.
-/// One card can be selected. Continue copies nothing until the caller decides what the selection means.
+/// One card can be selected. Continue copies nothing until the caller decides what the selection means. Its label says
+/// whether pressing it now takes the selected card or goes on without one, so the offer can't be thrown away by accident.
 /// </summary>
 public class SelectableDeckViewerScreenHandler : MonoBehaviour
 {
     public Button ContinueButton;
+    public TMP_Text ContinueLabel;
+    [Tooltip("The button's words while no card is selected: pressing it gives the copy up.")]
+    public string SkipText = "Skip";
+    [Tooltip("The button's words once a card is selected.")]
+    public string TakeText = "Copy Card";
 
     ContentScrollView _viewer;
     Action<Card> _onContinue;
@@ -21,6 +28,22 @@ public class SelectableDeckViewerScreenHandler : MonoBehaviour
 
         if (ContinueButton != null)
             ContinueButton.onClick.AddListener(Continue);
+        if (ContinueLabel == null && ContinueButton != null)
+            ContinueLabel = ContinueButton.GetComponentInChildren<TMP_Text>(true);
+    }
+
+    void Update()
+    {
+        if (_onContinue != null)
+            RefreshLabel();
+    }
+
+    void RefreshLabel()
+    {
+        if (ContinueLabel == null) return;
+        string text = _viewer != null && _viewer.SelectedCard != null ? TakeText : SkipText;
+        if (ContinueLabel.text != text)
+            ContinueLabel.text = text;
     }
 
     void OnDestroy()
@@ -50,6 +73,7 @@ public class SelectableDeckViewerScreenHandler : MonoBehaviour
             ContinueButton.interactable = true;
 
         _viewer.ShowSelectableCards(cards, scrollScreen.ContentView);
+        RefreshLabel();
     }
 
     public void Hide()

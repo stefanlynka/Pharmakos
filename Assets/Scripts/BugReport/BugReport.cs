@@ -35,6 +35,9 @@ public static class BugReport
     static readonly Queue<string> recentSteps = new Queue<string>();
     static int errorCount;
     static Texture2D pauseScreenshot;
+
+    /// <summary>The game as it looked when it was last paused (also the backdrop of the Pause and Options menus).</summary>
+    public static Texture2D PauseScreenshot => pauseScreenshot;
     static float lastSentAt = -1000f;
 
     public static bool IsSending { get; private set; }

@@ -112,17 +112,7 @@ public class StyxTrinketOption : ViewTarget
         if (Trinket == null)
             return string.Empty;
 
-        string name = Trinket.Name ?? string.Empty;
-        string description = Trinket.Description ?? string.Empty;
-        if (string.IsNullOrEmpty(name))
-            return description;
-
-        // The name is underlined so it reads as a title above the effect.
-        string title = "<u>" + name + "</u>";
-        if (string.IsNullOrEmpty(description))
-            return title;
-
-        return title + "\n" + description;
+        return GameFonts.TrinketText(Trinket.Name, Trinket.Description ?? string.Empty);
     }
 
     void ShowHoverSummary()

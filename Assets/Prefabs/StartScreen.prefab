@@ -578,6 +578,7 @@ MonoBehaviour:
   Title: {fileID: 4514842909011156692}
   Body: {fileID: 1694317403337864203}
   ConfirmLabel: {fileID: 7157810958570601750}
+  CancelLabel: {fileID: 218336869864064629}
   Group: {fileID: 3100073947995437731}
   FadeDuration: 0.15
 --- !u!1 &4074367459039107199
@@ -1455,8 +1456,8 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 8002753202916886047}
         m_TargetAssemblyTypeName: ConfirmDialog, Assembly-CSharp
-        m_MethodName: Close
-        m_Mode: 1
+        m_MethodName: Decline
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: 

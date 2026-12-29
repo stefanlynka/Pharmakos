@@ -35,7 +35,7 @@ public class ViewResources : MonoBehaviour
     {
         this.player = player;
 
-        GoldLabel.SetSummaryText("Used to play cards. You have " + player.GoldPerTurn + " gold to spend each turn");
+        GoldLabel.SetSummaryText("Used to play cards. Gain " + player.GoldPerTurn + " each turn and save up to " + Player.MaxBankedGold);
         BloodLabel.SetSummaryText("When a Player's life changes on your turn, gain that much Blood");
         BonesLabel.SetSummaryText("When a Follower dies on your turn, gain one Bone");
         CropsLabel.SetSummaryText("When a Follower is summoned on your turn, gain one Crop");
@@ -196,6 +196,29 @@ public class ViewResources : MonoBehaviour
         }
 
         return true;
+    }
+
+    /// <summary>
+    /// The player tried something they can't pay for: every offering they're short of shakes and flushes. False (and no
+    /// feedback) when they have enough, so something else was in the way.
+    /// </summary>
+    public bool ShowShortfall(IEnumerable<KeyValuePair<OfferingType, int>> costs)
+    {
+        bool isShort = false;
+        foreach (KeyValuePair<OfferingType, int> cost in costs)
+        {
+            if (GetDisplayedAmount(cost.Key) >= cost.Value)
+                continue;
+
+            isShort = true;
+            OfferingLabel label = GetOfferingLabel(cost.Key);
+            if (label != null)
+                label.PlayShortfall();
+        }
+
+        if (isShort && View.Instance != null && View.Instance.AudioHandler != null)
+            View.Instance.AudioHandler.PlayCannotAfford();
+        return isShort;
     }
 
     void SyncRitualReadyState()

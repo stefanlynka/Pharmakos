@@ -25,6 +25,7 @@ MonoBehaviour:
       Image: {fileID: 21300000, guid: 500a36033275c1c4cbd4210521299eaa, type: 3}
       Caption: The Styx tab of the Status screen shows what waits for you.
       ImageHeight: 420
+      NoFrame: 0
     - Type: 0
       When: 1
       Text: 'Everything you give in <b>Tribute</b> during a run drifts down the River
@@ -34,6 +35,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 4
       Text: 'In the Third Descent, everything you give in <b>Tribute</b> drifts down
@@ -47,12 +49,14 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 1
       When: 0
       Text: The Styx deck
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
       Text: A deck of twenty cards waits at the river. It begins as ten <b>Shades</b>
@@ -62,12 +66,14 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 1
       When: 0
       Text: Crossing
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 1
       Text: 'Every path passes the river after the bosses. When you cross, you must
@@ -77,6 +83,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 4
       Text: 'Every path passes the river after the second boss. When you cross, you
@@ -91,12 +98,14 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
       Text: What you bring across is what you'll face the <b>Throne</b> with.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
   - Id: styx-tribute
     Title: Tribute
     RequiresEncounter: 
@@ -111,12 +120,14 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 1
       When: 0
       Text: What counts
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 5
       When: 0
       Text: <b>Temples:</b> each <link=node-temple>temple</link> takes three cards
@@ -124,6 +135,7 @@ MonoBehaviour:
       Image: {fileID: 21300000, guid: 89a6720518aa3444bb7d4bbbafb61ec5, type: 3}
       Caption: 
       ImageHeight: 0
+      NoFrame: 1
     - Type: 5
       When: 0
       Text: <b>Replaced rituals:</b> when you <link=rituals-gaining>take a new ritual</link>,
@@ -131,6 +143,7 @@ MonoBehaviour:
       Image: {fileID: 21300000, guid: 065c7f65bb594bb40945640d792694e1, type: 3}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 5
       When: 0
       Text: <b>Some events:</b> Medusa turns every follower that costs 0 or 1 to
@@ -139,6 +152,7 @@ MonoBehaviour:
       Image: {fileID: 21300000, guid: 6514a827206c27f458993efdbc164c27, type: 3}
       Caption: 
       ImageHeight: 0
+      NoFrame: 1
     - Type: 5
       When: 1
       Text: <b>Strings of Fate:</b> the first card you discard in each combat is
@@ -146,6 +160,7 @@ MonoBehaviour:
       Image: {fileID: 21300000, guid: c6d336019aea62741a87d5d049f4d6fc, type: 3}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 5
       When: 4
       Text: <b>Strings of Fate:</b> the first card you discard in each combat is
@@ -153,6 +168,7 @@ MonoBehaviour:
       Image: {fileID: 21300000, guid: c6d336019aea62741a87d5d049f4d6fc, type: 3}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 5
       When: 1
       Text: <b>Gates Beyond:</b> on the <b>Status</b> screen you can Tribute a ritual
@@ -160,6 +176,7 @@ MonoBehaviour:
       Image: {fileID: 21300000, guid: 0434aed4243dfa04cbc27b3a99c1d598, type: 3}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 5
       When: 4
       Text: <b>Gates Beyond:</b> on the <b>Status</b> screen you can Tribute a ritual
@@ -167,12 +184,14 @@ MonoBehaviour:
       Image: {fileID: 21300000, guid: 0434aed4243dfa04cbc27b3a99c1d598, type: 3}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 1
       When: 0
       Text: What doesn't
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
       Text: Cards you discard, followers that die in combat, and followers you <link=triggers>sacrifice</link>
@@ -181,6 +200,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
   - Id: styx-planning
     Title: Planning the Crossing
     RequiresEncounter: 
@@ -193,6 +213,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
       Text: 'Every Tribute does two things: it thins the deck you''re using now and
@@ -202,6 +223,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
       Text: 'Rituals work the same way. A ritual you replace isn''t wasted: it''s
@@ -209,6 +231,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
   - Id: styx-unlocks
     Title: Gifts of the Styx
     RequiresEncounter: 
@@ -220,6 +243,7 @@ MonoBehaviour:
       Image: {fileID: 21300000, guid: f11ee4dd65d8cf94fa541bb0ca472404, type: 3}
       Caption: The Shears and the Hammer.
       ImageHeight: 340
+      NoFrame: 0
     - Type: 0
       When: 0
       Text: Beating each boss for the first time earns a gift that lasts across every
@@ -228,6 +252,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
       Text: '<b>Strings of Fate</b> (the Shears), earned by beating the Fates: the
@@ -236,6 +261,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
       Text: '<b>Gates Beyond</b> (the Hammer), earned by beating the Gate: open the
@@ -244,9 +270,11 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
       Text: They're also strong ways to send what you'd like to keep down the river.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0

@@ -27,6 +27,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 5
       When: 0
       Text: '<b>Blood</b>: when a player''s life changes on your turn, yours or the
@@ -34,6 +35,7 @@ MonoBehaviour:
       Image: {fileID: 21300000, guid: ece3c1f1002605a49a46f99d30dc6ca6, type: 3}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 5
       When: 0
       Text: '<b>Bone</b>: when a follower dies on your turn, yours or the enemy''s,
@@ -41,6 +43,7 @@ MonoBehaviour:
       Image: {fileID: 21300000, guid: 06bcb989754e8ae47920e9a643361c77, type: 3}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 5
       When: 0
       Text: '<b>Crop</b>: when a follower is summoned on your turn, on either side,
@@ -48,12 +51,14 @@ MonoBehaviour:
       Image: {fileID: 21300000, guid: 3614ecf737125d24a8345f1de1a46e8a, type: 3}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 5
       When: 0
       Text: '<b>Scroll</b>: when you play a spell, you gain one Scroll.'
       Image: {fileID: 21300000, guid: e9282d29cf3be3244a8729268aad6f03, type: 3}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
       Text: '<b>Gold</b> isn''t an offering: it''s what you spend on cards, 4 each
@@ -64,6 +69,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
   - Id: offerings-use
     Title: Using Offerings
     RequiresEncounter: 
@@ -76,6 +82,7 @@ MonoBehaviour:
       Caption: Your offerings (Blood, Bone, Crop, Scroll) beside your Gold and your
         deck.
       ImageHeight: 230
+      NoFrame: 0
     - Type: 0
       When: 0
       Text: 'Offerings pay for <b>rituals</b>: each ritual''s cost is carved on its
@@ -83,15 +90,17 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
-      Text: 'Offerings <b>vanish at the end of your turn</b>, just as unspent Gold
-        does. A costly ritual takes a turn built for it: a follower that dies when
+      Text: 'Unlike Gold, offerings <b>vanish at the end of your turn</b>.
+        A costly ritual takes a turn built for it: a follower that dies when
         it enters makes Crop and Bone, an attack on the enemy makes Blood, a cheap
         spell makes Scroll.'
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
       Text: It doesn't matter whose follower dies or whose life changes, only that
@@ -99,6 +108,7 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0
     - Type: 0
       When: 0
       Text: Some <link=trinkets>trinkets</link> make your rituals cost less, or give
@@ -106,3 +116,4 @@ MonoBehaviour:
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0
+      NoFrame: 0

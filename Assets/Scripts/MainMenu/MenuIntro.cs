@@ -284,9 +284,9 @@ public class MenuIntro : MonoBehaviour
 
     // ---------------------------------------------------------------- lightning ---
 
-    void Flash(float since)
+    void Flash(float since, float strength = 1f)
     {
-        float k = since >= 0f && since <= LightningDuration ? Mathf.Max(0f, LightningCurve.Evaluate(since / LightningDuration)) : 0f;
+        float k = since >= 0f && since <= LightningDuration ? strength * Mathf.Max(0f, LightningCurve.Evaluate(since / LightningDuration)) : 0f;
         for (int i = 0; i < lightPeaks.Length; i++)
         {
             Light l = LightningLights[i];
@@ -339,12 +339,23 @@ public class MenuIntro : MonoBehaviour
         if (ThroneLight != null) ThroneLight.intensity = throneRest * (1f + (ThroneFlashBoost - 1f) * k);
     }
 
-    void PlayThunder()
+    void PlayThunder(float volume = 1f)
     {
         if (Thunder == null) return;
         if (View.Instance != null && View.Instance.AudioHandler != null)
-            View.Instance.AudioHandler.PlayPitched(Thunder, ThunderVolume, ThunderPitch);
+            View.Instance.AudioHandler.PlayPitched(Thunder, ThunderVolume * volume, ThunderPitch);
     }
+
+    /// <summary>
+    /// The flight's lightning on its own (the victory screen's shot of the throne). <paramref name="since"/> is seconds
+    /// since it struck, <paramref name="strength"/> scales it; past the end, or below 0, everything is dark again.
+    /// </summary>
+    public void PoseLightning(float since, float strength)
+    {
+        if (!playing && block != null) Flash(since, strength);
+    }
+
+    public void PlayThunderAt(float volume) => PlayThunder(volume);
 
     void OnDisable()
     {

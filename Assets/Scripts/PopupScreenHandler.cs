@@ -39,6 +39,8 @@ public class PopupScreenHandler : MonoBehaviour
 
     [Tooltip("In combat, a hovered follower's card popup is pinned to the top right corner of the screen (over the status and map buttons), with its keyword reminders to its left and the card it names below it. Off: the popup sits beside the follower.")]
     public bool CombatFollowerPopupsInCorner = true;
+    [Tooltip("Gap (canvas units) between that corner popup and the screen's edges. Small enough that the card hides the Status and Map buttons whole.")]
+    public float CornerMargin = 8f;
 
     TextPopup _activePopup;
     Transform _hoverAnchor;
@@ -863,7 +865,8 @@ public class PopupScreenHandler : MonoBehaviour
 
         // The reminders reach over the right end of the rows; they must not hide the follower being hovered.
         Rect hovered = GetAnchorRectInContainer(anchor, ResolveWorldCamera(null));
-        float faceBottom = PlaceCornerUnit(main, screenBounds.xMax, screenBounds.yMax, screenBounds.yMax, hovered, screenBounds.xMin, out float remindersBottom);
+        Vector2 corner = ScreenPointToContainerLocal(new Vector2(UnityEngine.Screen.width, UnityEngine.Screen.height)) - Vector2.one * CornerMargin;
+        float faceBottom = PlaceCornerUnit(main, corner.x, corner.y, screenBounds.yMax, hovered, screenBounds.xMin, out float remindersBottom);
 
         if (referenceSlot.HasValue)
         {
@@ -872,7 +875,7 @@ public class PopupScreenHandler : MonoBehaviour
             {
                 float top = faceBottom - KeywordReminderPopupGap;
                 float reminderTop = Mathf.Min(top, remindersBottom - KeywordReminderGap);
-                PlaceCornerUnit(reference, screenBounds.xMax, top, reminderTop, hovered, screenBounds.xMin, out _);
+                PlaceCornerUnit(reference, corner.x, top, reminderTop, hovered, screenBounds.xMin, out _);
             }
         }
 

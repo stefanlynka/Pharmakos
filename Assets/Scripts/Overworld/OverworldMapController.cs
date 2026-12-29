@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -71,6 +72,18 @@ public class OverworldMapController : MonoBehaviour
     [Tooltip("The brazier behind the Throne on act two's map. In the First and Second Descents it stands as far behind their last boss instead (moved in play mode only).")]
     public Transform EndTorch;
 
+    [Tooltip("How high up the screen the current hex sits when the map opens (0 = bottom, 0.5 = middle), so the road ahead fills the rest.")]
+    [Range(0.1f, 0.5f)]
+    public float CurrentNodeScreenHeight = 0.27f;
+
+    [Tooltip("Near the end of the road the view stops moving on once the last row is this high up the screen.")]
+    [Range(0.5f, 1f)]
+    public float LastRowScreenHeight = 0.86f;
+
+    [Range(0f, 1f)]
+    [Tooltip("How far the map can be panned: the first and last rows never pass this height on the screen (0 bottom, 1 top), so some of the road always shows. Camera Min/Max Z still apply.")]
+    public float PanLimitScreenHeight = 0.5f;
+
     [Tooltip("Height of the player icon above the node.")]
     public float PlayerIconHeight = 0.5f;
 
@@ -90,6 +103,12 @@ public class OverworldMapController : MonoBehaviour
     private float _cameraScrollTargetY;
     private float _cameraScrollSmoothVelocity;
     private bool _cameraScrollInitialized;
+    // The button that opened the map is often at the bottom of the screen, inside the edge strip. Edge panning waits
+    // until the cursor has left the strip once, so the map doesn't slide away as it opens.
+    private bool _edgePanArmed;
+    // The rows furthest from and nearest to the end of the road, in the camera parent's space.
+    private Vector3 _firstRowLocal;
+    private Vector3 _lastRowLocal;
     private OverworldMapNode _currentNode;
     private HashSet<Vector2Int> _clearedNodes = new HashSet<Vector2Int>();
     private OverworldMapNode[] _allNodes;
@@ -101,6 +120,9 @@ public class OverworldMapController : MonoBehaviour
     private OverworldMapNode _viewOnlyFocusNode;
 
     public OverworldMapNode CurrentNode => _currentNode;
+
+    /// <summary>Hexes with something on them that this run has finished.</summary>
+    public int ClearedEncounterCount => _allNodes.Count(n => n != null && n.Cleared && !n.IsStart);
     public bool IsActive { get; private set; }
 
     /// <summary>True while the map is shown for viewing only (see <see cref="ShowMapViewOnly"/>).</summary>
@@ -547,8 +569,8 @@ public class OverworldMapController : MonoBehaviour
     }
 
     /// <summary>
-    /// Pans the overworld camera so the view center falls on <see cref="_currentNode"/>.
-    /// Keeps the current zoom height (local Y).
+    /// Pans the overworld camera so <see cref="_currentNode"/> sits at <see cref="CurrentNodeScreenHeight"/>, with the
+    /// rows ahead above it. Keeps the current zoom height (local Y).
     /// </summary>
     void CenterCameraOnCurrentNode()
     {
@@ -565,20 +587,36 @@ public class OverworldMapController : MonoBehaviour
         Vector3 nodeLocal = camParent.InverseTransformPoint(displayNode.transform.position);
         Vector3 local = camTransform.localPosition;
 
-        float pitchRad = camTransform.localEulerAngles.x * Mathf.Deg2Rad;
-        float sinPitch = Mathf.Sin(pitchRad);
-        if (Mathf.Abs(sinPitch) < 1e-4f)
-            return;
+        float focusZ = CameraZToSee(cam, nodeLocal, CurrentNodeScreenHeight);
 
-        float cosPitch = Mathf.Cos(pitchRad);
-        float t = (nodeLocal.y - local.y) / (-sinPitch);
-        float focusZ = nodeLocal.z - t * cosPitch;
+        Vector3 first = nodeLocal;
+        Vector3 last = nodeLocal;
+        foreach (OverworldMapNode node in _allNodes)
+        {
+            if (node == null || !node.gameObject.activeInHierarchy) continue;
+            Vector3 position = camParent.InverseTransformPoint(node.transform.position);
+            if (position.z > last.z) last = position;
+            if (position.z < first.z) first = position;
+        }
+        _firstRowLocal = first;
+        _lastRowLocal = last;
+        _edgePanArmed = false;
+        focusZ = Mathf.Min(focusZ, CameraZToSee(cam, last, LastRowScreenHeight));
 
         local.x = Mathf.Clamp(nodeLocal.x, CameraMinX, CameraMaxX);
         local.z = Mathf.Clamp(focusZ, CameraMinZ, FarthestCameraZ);
         camTransform.localPosition = local;
 
         _cameraPanVelocityLocal = Vector2.zero;
+    }
+
+    /// <summary>The camera's local Z that puts a point (in its parent's space) at a height on the screen, 0 to 1.</summary>
+    static float CameraZToSee(Camera cam, Vector3 point, float screenHeight)
+    {
+        Vector3 local = cam.transform.localPosition;
+        float halfView = Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad);
+        float pitch = cam.transform.localEulerAngles.x * Mathf.Deg2Rad + Mathf.Atan((0.5f - screenHeight) * 2f * halfView);
+        return point.z - (local.y - point.y) / Mathf.Tan(Mathf.Max(pitch, 0.1f));
     }
 
     public void RefreshHeartstrings()
@@ -727,15 +765,19 @@ public class OverworldMapController : MonoBehaviour
         local.y = Mathf.Clamp(local.y, CameraMinY, CameraMaxY);
 
         local.x = Mathf.Clamp(local.x, CameraMinX, CameraMaxX);
-        local.z = Mathf.Clamp(local.z, CameraMinZ, FarthestCameraZ);
+        // The limits below are measured from the camera where it stood at the start of this frame.
+        float minZ = Mathf.Max(CameraMinZ, CameraZToSee(cam, _firstRowLocal, PanLimitScreenHeight));
+        float maxZ = Mathf.Min(FarthestCameraZ, CameraZToSee(cam, _lastRowLocal, PanLimitScreenHeight));
+        if (maxZ < minZ) maxZ = minZ;
+        local.z = Mathf.Clamp(local.z, minZ, maxZ);
 
         if (local.x <= CameraMinX && _cameraPanVelocityLocal.x < 0f)
             _cameraPanVelocityLocal.x = 0f;
         if (local.x >= CameraMaxX && _cameraPanVelocityLocal.x > 0f)
             _cameraPanVelocityLocal.x = 0f;
-        if (local.z <= CameraMinZ && _cameraPanVelocityLocal.y < 0f)
+        if (local.z <= minZ && _cameraPanVelocityLocal.y < 0f)
             _cameraPanVelocityLocal.y = 0f;
-        if (local.z >= FarthestCameraZ && _cameraPanVelocityLocal.y > 0f)
+        if (local.z >= maxZ && _cameraPanVelocityLocal.y > 0f)
             _cameraPanVelocityLocal.y = 0f;
 
         t.localPosition = local;
@@ -773,7 +815,9 @@ public class OverworldMapController : MonoBehaviour
         else if (mouse.y >= screenHeight - margin)
             z = 1f;
 
-        return new Vector2(x, z);
+        if (x == 0f && z == 0f)
+            _edgePanArmed = true;
+        return _edgePanArmed ? new Vector2(x, z) : Vector2.zero;
     }
 
     static bool IsPointerOverButton()

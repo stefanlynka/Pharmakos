@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using static UnityEngine.GraphicsBuffer;
 
 public abstract class Trinket
 {
@@ -34,8 +33,32 @@ public abstract class Trinket
         if (descriptionData.Icon == null) // a ritual's effect as a trinket (AresMajorTrinket)
             descriptionData.Icon = Resources.Load<Sprite>($"Images/Icons/Rituals/{iconName}");
         descriptionData.BuffIconHolder = Owner;
+        descriptionData.Title = Name;
         descriptionData.Description = Description;
         return descriptionData;
+    }
+
+    /// <summary>The display name of the trinket an effect belongs to, or null if it isn't a trinket's.
+    /// Trinket effects are named &lt;X&gt;TrinketEffectDef after their &lt;X&gt;Trinket, which holds the name.</summary>
+    public static string NameOf(StaticPlayerEffect effect)
+    {
+        string typeName = effect.GetType().Name;
+        const string suffix = "EffectDef";
+        if (!(effect is TrinketPlayerEffect) || !typeName.EndsWith(suffix))
+            return null;
+
+        Type trinketType = effect.GetType().Assembly.GetType(typeName.Substring(0, typeName.Length - suffix.Length));
+        if (trinketType == null || !typeof(Trinket).IsAssignableFrom(trinketType) || trinketType.IsAbstract)
+            return null;
+
+        try
+        {
+            return (Activator.CreateInstance(trinketType) as Trinket)?.Name;
+        }
+        catch (Exception)
+        {
+            return null;
+        }
     }
 
     public Trinket MakeBaseCopy()

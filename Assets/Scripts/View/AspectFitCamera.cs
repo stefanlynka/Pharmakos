@@ -39,6 +39,12 @@ public class AspectFitCamera : MonoBehaviour
         authoredFieldOfView = cam.fieldOfView;
     }
 
+    void OnEnable()
+    {
+        // Before anything frames itself with this camera's view (the map picks its starting spot as it opens).
+        Fit();
+    }
+
     void OnDisable()
     {
         if (cam != null) cam.fieldOfView = authoredFieldOfView;
@@ -46,6 +52,11 @@ public class AspectFitCamera : MonoBehaviour
     }
 
     void LateUpdate()
+    {
+        Fit();
+    }
+
+    void Fit()
     {
         if (cam == null || cam.orthographic) return;
 

@@ -5,13 +5,18 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Shown the first time the player defeats each boss that unlocks something (BossBoons), and when act 1's boss
-/// gives its boon for the rest of the run. The boon stands on StyxTrinketUnlockArea; hovering it shows the effect.
+/// gives its boon for the rest of the run. The boon stands on StyxTrinketUnlockArea, with its name and effect on the
+/// plaque below it.
 /// </summary>
 public class TrinketUnlockHandler : MonoBehaviour
 {
     [Header("Scene References")]
     public Button ContinueButton;
     public StyxTrinketUnlockArea Area;
+    public TMP_Text NameText;
+    public TMP_Text DescriptionText;
+    [Tooltip("The plaque's line about later runs. Hidden while boss boons are on: the subtitle says it, and not every boon is kept.")]
+    public GameObject FutureRunsNote;
 
     [Tooltip("The title when boss boons are off and the run has no Styx (the demo).")]
     public string NoStyxTitle = "A Gift Has Been Unlocked";
@@ -60,10 +65,14 @@ public class TrinketUnlockHandler : MonoBehaviour
             TitleLabel.text = NoStyxTitle;
         if (SubtitlePlaque != null)
             SubtitlePlaque.SetActive(BossBoons.On);
+        if (FutureRunsNote != null)
+            FutureRunsNote.SetActive(!BossBoons.On);
         if (SubtitleLabel != null)
             SubtitleLabel.text = reveal == Reveal.Given ? GivenSubtitle
                 : reveal == Reveal.Unlocked ? UnlockedSubtitle : UnlockedAndGivenSubtitle;
         Area.Show(trinket);
+        if (NameText != null) NameText.text = trinket.Name;
+        if (DescriptionText != null) DescriptionText.text = trinket.Description;
 
         Camera selectionCamera = Area.AreaCamera;
         if (View.Instance != null && View.Instance.MenuSelectionHandler != null)

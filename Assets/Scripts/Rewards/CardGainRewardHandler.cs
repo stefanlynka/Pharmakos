@@ -18,6 +18,12 @@ public class CardGainRewardHandler : MonoBehaviour
     [Tooltip("The title when a boon changes how many cards may be taken. {0}: how many.")]
     public string BoonTitle = "ADD up to {0} cards to your deck";
 
+    [Header("Continue button")]
+    [Tooltip("The screen's Continue label. It reads SkipText while nothing is picked, so the reward can't be given up by accident.")]
+    public TMP_Text ContinueLabel;
+    public string SkipText = "Skip";
+    public string ContinueText = "Continue";
+
     Camera activeSelectionCamera;
     // What this offer allows: rewardCount, and one more with Three Judgments.
     int cardsToTake;
@@ -50,6 +56,13 @@ public class CardGainRewardHandler : MonoBehaviour
         }
 
         ActivateMenuSelection();
+        RefreshContinueLabel();
+    }
+
+    void RefreshContinueLabel()
+    {
+        if (ContinueLabel != null)
+            ContinueLabel.text = picks.Count > 0 ? ContinueText : SkipText;
     }
 
     void ShowTitle()
@@ -90,6 +103,7 @@ public class CardGainRewardHandler : MonoBehaviour
         if (picks.Remove(viewCard))
         {
             viewCard.SetHighlight(false);
+            RefreshContinueLabel();
             return;
         }
 
@@ -102,6 +116,7 @@ public class CardGainRewardHandler : MonoBehaviour
         }
         picks.Add(viewCard);
         viewCard.SetHighlight(true, HighlightState.Choice);
+        RefreshContinueLabel();
     }
 
     void ActivateMenuSelection()

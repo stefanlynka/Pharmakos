@@ -89,6 +89,10 @@ public class LibraryScreen : MonoBehaviour
     public string TrinketsSubtitle = "{0} of {1} trinkets discovered";
     public string NoMatches = "Nothing you've found matches these filters.";
     public string UndiscoveredText = "Undiscovered";
+    [Tooltip("How strongly an undiscovered ritual's or trinket's text shows, so what you have found stands out.")]
+    [Range(0f, 1f)] public float UndiscoveredTextAlpha = 0.4f;
+    [Tooltip("Brightness of an undiscovered trinket's blank base.")]
+    [Range(0f, 1f)] public float UndiscoveredTrinketBrightness = 0.3f;
     public string AllOption = "All";
     public string AnyOption = "Any";
     public List<string> TypeOptions = new List<string> { "Followers", "Spells" };
@@ -107,8 +111,9 @@ public class LibraryScreen : MonoBehaviour
     [Header("Tab Colors")]
     public Color TabColor = new Color(0.64f, 0.64f, 0.64f, 1f);
     public Color TabSelectedColor = Color.white;
-    [Tooltip("Label of a tab that isn't open: light, since dark letters vanish on its darker clay.")]
-    public Color TabLabelColor = new Color(0.91f, 0.863f, 0.761f, 1f);
+    [Tooltip("Label on a tab that isn't open: Bone, since Kiln Black can't be read on the darkened clay.")]
+    public Color TabLabelColor = new Color(0.91f, 0.863f, 0.761f, 0.7f);
+    public Color TabSelectedLabelColor = new Color(0.078f, 0.067f, 0.063f, 1f);
 
     bool open;
     Screen screen;
@@ -344,7 +349,7 @@ public class LibraryScreen : MonoBehaviour
                     List<Ritual> rituals = LibraryCatalog.Rituals.Where(RitualMatches).ToList();
                     ContentScrollView.ShowCards(new List<Card>(), cardRegion);
                     ContentScrollView.ShowLibraryRituals(rituals, SectionContent, RitualLayout, RitualPixelsPerUnit,
-                        r => !LibraryRecord.IsSeen(LibraryRecord.Kind.Ritual, r.GetType().Name), UndiscoveredText);
+                        r => !LibraryRecord.IsSeen(LibraryRecord.Kind.Ritual, r.GetType().Name), UndiscoveredText, UndiscoveredTextAlpha);
                     ContentScrollView.BindScrollbar(SectionScrollbar, true);
                     shown = rituals.Count;
                     break;
@@ -354,7 +359,8 @@ public class LibraryScreen : MonoBehaviour
                     List<Trinket> trinkets = LibraryCatalog.Trinkets.Where(TrinketMatches).ToList();
                     ContentScrollView.ShowCards(new List<Card>(), cardRegion);
                     ContentScrollView.ShowLibraryTrinkets(trinkets, SectionContent, TrinketLayout, TrinketPixelsPerUnit,
-                        t => !LibraryRecord.IsSeen(LibraryRecord.Kind.Trinket, t.GetType().Name), UndiscoveredText);
+                        t => !LibraryRecord.IsSeen(LibraryRecord.Kind.Trinket, t.GetType().Name), UndiscoveredText,
+                        UndiscoveredTextAlpha, UndiscoveredTrinketBrightness);
                     ContentScrollView.BindScrollbar(SectionScrollbar, true);
                     shown = trinkets.Count;
                     break;
@@ -377,8 +383,10 @@ public class LibraryScreen : MonoBehaviour
         }
     }
 
-    void SetTabColor(Button button, bool selected) =>
-        ButtonFeedback.ShowTab(button, selected, selected ? TabSelectedColor : TabColor, TabLabelColor);
+    void SetTabColor(Button button, bool selected)
+    {
+        ButtonFeedback.PaintTab(button, selected ? TabSelectedColor : TabColor, selected ? TabSelectedLabelColor : TabLabelColor);
+    }
 
     static bool Seen(Card card) => LibraryRecord.IsSeen(LibraryRecord.Kind.Card, card.GetType().Name);
 

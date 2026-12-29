@@ -35,6 +35,28 @@ public class HangingString : MonoBehaviour
     [Tooltip("Seconds for one full swing. Each thread gets its own phase and a slightly different period, so they never swing in step.")]
     public float SwayPeriod = 6f;
 
+    [Header("Refusal (clicking an item you can't afford)")]
+    [Tooltip("How far the item swings at first, in degrees, on top of the sway.")]
+    public float JoltDegrees = 2.2f;
+    [Tooltip("Seconds until the jolt has died away.")]
+    public float JoltDuration = 0.7f;
+    [Tooltip("Swings per second.")]
+    public float JoltRate = 4.5f;
+
+    float joltStart = float.NegativeInfinity;
+
+    /// <summary>Swings the thread and its item sharply for a moment: the loom won't let this one go.</summary>
+    public void Jolt() => joltStart = Time.time;
+
+    float JoltAngle()
+    {
+        float t = Time.time - joltStart;
+        if (JoltDuration <= 0f || t < 0f || t >= JoltDuration)
+            return 0f;
+        float fade = 1f - t / JoltDuration;
+        return JoltDegrees * fade * fade * Mathf.Sin(t * JoltRate * Mathf.PI * 2f);
+    }
+
     [Header("State (set by ShopHandler)")]
     public bool Lit;
     [Tooltip("Raises the whole thread (and the item, which follows HangOffset) along its up: the shop lowers its stock in on entry.")]
@@ -88,9 +110,10 @@ public class HangingString : MonoBehaviour
     /// <summary>The swing angle now, in degrees (0 in edit mode, so the scene view stays still).</summary>
     public float SwayAngle()
     {
-        if (!Application.isPlaying || SwayDegrees == 0f || Period <= 0f)
+        if (!Application.isPlaying)
             return 0f;
-        return SwayDegrees * Mathf.Sin(Time.time * Mathf.PI * 2f / Period + Phase);
+        float sway = SwayDegrees == 0f || Period <= 0f ? 0f : SwayDegrees * Mathf.Sin(Time.time * Mathf.PI * 2f / Period + Phase);
+        return sway + JoltAngle();
     }
 
     Vector3 Pivot => transform.position + transform.up * (Lift + Length);

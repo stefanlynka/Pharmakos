@@ -187,7 +187,9 @@ public class HubrisHud : MonoBehaviour
 
         float dt = Time.unscaledDeltaTime;
         if (counterGroup != null)
-            counterGroup.alpha = Mathf.MoveTowards(counterGroup.alpha, show ? 1f : 0f, dt * 4f);
+            // Never over the fight's title card: it comes up with the board.
+            counterGroup.alpha = Mathf.Min(Mathf.MoveTowards(counterGroup.alpha, show ? 1f : 0f, dt * 4f),
+                1f - HoverGate.BoardDarkness);
 
         flare = Mathf.MoveTowards(flare, 0f, dt * 0.8f);
         punch = Mathf.MoveTowards(punch, 0f, dt * 2.5f);

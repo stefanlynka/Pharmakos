@@ -47,8 +47,9 @@ public class DeckPileScreenHandler : MonoBehaviour
     [Header("Tab Colors")]
     public Color TabColor = new Color(0.64f, 0.64f, 0.64f, 1f);
     public Color TabSelectedColor = Color.white;
-    [Tooltip("Label of a tab that isn't open: light, since dark letters vanish on its darker clay.")]
-    public Color TabLabelColor = new Color(0.91f, 0.863f, 0.761f, 1f);
+    [Tooltip("Label on a tab that isn't open: Bone, since Kiln Black can't be read on the darkened clay.")]
+    public Color TabLabelColor = new Color(0.91f, 0.863f, 0.761f, 0.7f);
+    public Color TabSelectedLabelColor = new Color(0.078f, 0.067f, 0.063f, 1f);
 
     Player shownPlayer;
     bool fullDeckTab;
@@ -161,11 +162,16 @@ public class DeckPileScreenHandler : MonoBehaviour
                 : cards.Count == 1 ? DrawPileSingularSubtitle
                 : string.Format(DrawPileSubtitle, cards.Count);
 
-            ButtonFeedback.ShowTab(DrawPileTab, !fullDeckTab, fullDeckTab ? TabColor : TabSelectedColor, TabLabelColor);
-            ButtonFeedback.ShowTab(FullDeckTab, fullDeckTab, fullDeckTab ? TabSelectedColor : TabColor, TabLabelColor);
+            PaintTab(DrawPileTab, !fullDeckTab);
+            PaintTab(FullDeckTab, fullDeckTab);
         }
 
         ContentScrollView.ShowCards(Sorted(cards), DeckContent != null ? DeckContent.rectTransform : null);
+    }
+
+    void PaintTab(Button button, bool selected)
+    {
+        ButtonFeedback.PaintTab(button, selected ? TabSelectedColor : TabColor, selected ? TabSelectedLabelColor : TabLabelColor);
     }
 
     // Cost, then followers before spells, then name: the draw pile's real order stays hidden.

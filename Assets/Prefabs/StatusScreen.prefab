@@ -809,7 +809,7 @@ MonoBehaviour:
   StyxTitle: What Waits at the Styx
   StyxSubtitle: What you give up drifts here. Cross the Styx to trade all you carry
     for it.
-  StyxBackdropTint: {r: 0.3, g: 0.36, b: 0.4, a: 1}
+  StyxBackdropTint: {r: 0.62, g: 0.8, b: 0.95, a: 1}
   HeartstringHeldColor: {r: 0.851, g: 0.706, b: 0.353, a: 1}
   HeartstringMissingColor: {r: 0.32, g: 0.28, b: 0.24, a: 0.6}
   TrinketSectionHeight: 470
@@ -818,6 +818,8 @@ MonoBehaviour:
   StyxHelpPage: styx
   TabColor: {r: 0.64, g: 0.64, b: 0.64, a: 1}
   TabSelectedColor: {r: 1, g: 1, b: 1, a: 1}
+  TabLabelColor: {r: 0.91, g: 0.863, b: 0.761, a: 0.7}
+  TabSelectedLabelColor: {r: 0.078, g: 0.067, b: 0.063, a: 1}
 --- !u!1 &4176852113028412971
 GameObject:
   m_ObjectHideFlags: 0
@@ -2007,19 +2009,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1089266841097526706, guid: 2ddf7cb8eae48264a82a76146abc7d66, type: 3}
       propertyPath: m_margin.w
-      value: 7
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1089266841097526706, guid: 2ddf7cb8eae48264a82a76146abc7d66, type: 3}
       propertyPath: m_margin.x
-      value: 15.515873
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 1089266841097526706, guid: 2ddf7cb8eae48264a82a76146abc7d66, type: 3}
       propertyPath: m_margin.y
-      value: 7
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1089266841097526706, guid: 2ddf7cb8eae48264a82a76146abc7d66, type: 3}
       propertyPath: m_margin.z
-      value: 15.515873
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 1089266841097526706, guid: 2ddf7cb8eae48264a82a76146abc7d66, type: 3}
       propertyPath: m_fontColor.b
@@ -2035,7 +2037,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1089266841097526706, guid: 2ddf7cb8eae48264a82a76146abc7d66, type: 3}
       propertyPath: m_fontSizeMax
-      value: 22
+      value: 26
       objectReference: {fileID: 0}
     - target: {fileID: 1089266841097526706, guid: 2ddf7cb8eae48264a82a76146abc7d66, type: 3}
       propertyPath: m_fontSizeMin
@@ -2240,19 +2242,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1089266841097526706, guid: 2ddf7cb8eae48264a82a76146abc7d66, type: 3}
       propertyPath: m_margin.w
-      value: 7
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1089266841097526706, guid: 2ddf7cb8eae48264a82a76146abc7d66, type: 3}
       propertyPath: m_margin.x
-      value: 15.515873
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 1089266841097526706, guid: 2ddf7cb8eae48264a82a76146abc7d66, type: 3}
       propertyPath: m_margin.y
-      value: 7
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1089266841097526706, guid: 2ddf7cb8eae48264a82a76146abc7d66, type: 3}
       propertyPath: m_margin.z
-      value: 15.515873
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 1089266841097526706, guid: 2ddf7cb8eae48264a82a76146abc7d66, type: 3}
       propertyPath: m_fontColor.b
@@ -2268,7 +2270,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1089266841097526706, guid: 2ddf7cb8eae48264a82a76146abc7d66, type: 3}
       propertyPath: m_fontSizeMax
-      value: 22
+      value: 26
       objectReference: {fileID: 0}
     - target: {fileID: 1089266841097526706, guid: 2ddf7cb8eae48264a82a76146abc7d66, type: 3}
       propertyPath: m_fontSizeMin

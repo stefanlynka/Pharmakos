@@ -74,6 +74,7 @@ public static class AspectFitSetup
         cam.clearFlags = CameraClearFlags.SolidColor;
         cam.backgroundColor = Color.black;
         EditorUtility.SetDirty(cam);
+        PrefabUtility.RecordPrefabInstancePropertyModifications(cam);
         EditorSceneManager.MarkSceneDirty(cam.gameObject.scene);
     }
 

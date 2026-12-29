@@ -101,7 +101,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2910630349038639852
 Transform:
   m_ObjectHideFlags: 0
@@ -15512,7 +15512,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2493309130879034917
 Transform:
   m_ObjectHideFlags: 0
@@ -25987,6 +25987,9 @@ MonoBehaviour:
   rewardCount: 2
   CardsOffered: 6
   MaxCopiesOffered: 2
+  ContinueLabel: {fileID: 0}
+  SkipText: Skip
+  ContinueText: Continue
   TitleLabel: {fileID: 0}
   BoonTitle: ADD up to {0} cards to your deck
 --- !u!1 &9010737476934168387
@@ -26006,7 +26009,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &6620025446630459277
 Transform:
   m_ObjectHideFlags: 0
