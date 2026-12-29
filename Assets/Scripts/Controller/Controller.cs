@@ -381,6 +381,12 @@ public class Controller : MonoBehaviour
             return;
         }
 
+        if (DescentStair.Current != null)
+        {
+            DescentStair.Current.Back();
+            return;
+        }
+
         if (CompendiumScreen.IsOpen)
         {
             CompendiumScreen.Instance.Close();

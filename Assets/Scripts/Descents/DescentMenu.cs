@@ -3,7 +3,8 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Choosing a Descent: opens over the altar while the New Run card waits in the groove (MainMenuAltar). One plaque per
+/// The words a Descent opens with (<see cref="ShowOpening"/>), over the dark stair where it was chosen (DescentStair).
+/// Before the stair it was the choice too, and still is on a menu with no stair (<see cref="Show"/>): one plaque per
 /// Descent, with an open side, a locked side and, for the demo, a side that says it's in the full game; every text is in the
 /// prefab (Prefabs/DescentMenu). Escape or Back closes it
 /// and the card goes back to the hand. Author it inactive with its CanvasGroup alpha at 0, like ConfirmDialog.
@@ -92,6 +93,20 @@ public class DescentMenu : MonoBehaviour
         SetVisible(true);
     }
 
+    /// <summary>
+    /// Only the words, for a Descent already chosen on the stair. False, and nothing shown, if it has none or they've been
+    /// read on this computer.
+    /// </summary>
+    public bool ShowOpening(Descent descent, Action onRead)
+    {
+        string words = OpeningFor(descent);
+        if (words == null) return false;
+        onChosen = _ => onRead?.Invoke();
+        StartOpening(descent, words);
+        SetVisible(true);
+        return true;
+    }
+
     public void Choose(Descent descent)
     {
         if (Current != this || opening != Descent.None || !Descents.IsOpen(descent)) return;
@@ -101,6 +116,11 @@ public class DescentMenu : MonoBehaviour
             Commit(descent);
             return;
         }
+        StartOpening(descent, words);
+    }
+
+    void StartOpening(Descent descent, string words)
+    {
         PlayerPrefs.SetInt(SeenKey(descent), 1);
         PlayerPrefs.Save();
         OpeningText.text = words;

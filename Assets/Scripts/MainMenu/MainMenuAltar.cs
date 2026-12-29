@@ -8,7 +8,8 @@ using UnityEngine.Rendering;
 /// The main menu: an altar top seen from the priest's side, HECATOMB carved into it and a card-shaped groove in the
 /// middle. The options are <see cref="MenuCard"/>s held in a hand along the bottom. Pressing or dragging a card lights
 /// the groove; dropping it there (or just clicking it) lays it in the groove, where it burns and its action runs.
-/// Abandon Run asks first, with the card waiting in the groove; so does New Run while there's a Descent to choose.
+/// Abandon Run asks first, with the card waiting in the groove. New Run burns, and then the altar slides back off the stair
+/// where the Descent is chosen (<see cref="DescentStair"/>).
 ///
 /// The altar is a 3D area of its own (3DAreas/MainMenuArea), rendered by <see cref="AltarCamera"/>, an overlay camera in
 /// the Main Camera's stack (before the UI camera) that this component switches on while the Start screen is up (and
@@ -25,7 +26,9 @@ public class MainMenuAltar : MonoBehaviour
     public Transform Hand;
     [Tooltip("Asks before Abandon Run burns.")]
     public ConfirmDialog Dialog;
-    [Tooltip("Choosing a Descent, before New Run burns. Skipped while Descents are off (ActSettings).")]
+    [Tooltip("Choosing a Descent, once New Run has burned: the stair under this altar. Skipped while Descents are off (ActSettings).")]
+    public DescentStair DescentStair;
+    [Tooltip("The words a Descent opens with, after it's chosen on the stair. Without a stair, its plaques choose the Descent too.")]
     public DescentMenu DescentMenu;
 
     [Header("Abandon prompt")]
@@ -90,6 +93,8 @@ public class MainMenuAltar : MonoBehaviour
     public float CrumbleDuration = 0.35f;
     [Tooltip("Pause after the card is gone before its action runs.")]
     public float ActionDelay = 0.1f;
+    [Tooltip("New Run: the other cards sink out of the frame for this long before the altar slides off the stair.")]
+    public float LowerHandDuration = 0.35f;
 
     const int SortingBase = 100;
 
@@ -221,6 +226,8 @@ public class MainMenuAltar : MonoBehaviour
     void Update()
     {
         bool shown = IsShown();
+        // The menu has gone, with the stair still open behind it: everything goes back before it shows again.
+        if (!shown && DescentStair != null) DescentStair.ResetNow();
         if (AltarCamera != null && AltarCamera.enabled != shown) AltarCamera.enabled = shown;
 
         // Keyed on the Start screen itself, not on the altar being shown: the altar stays shown behind Options, so
@@ -234,6 +241,7 @@ public class MainMenuAltar : MonoBehaviour
             busy = false;
             held = null;
             dragging = false;
+            if (DescentStair != null) DescentStair.ResetNow();
             if (Groove != null) Groove.SetBurning(false);
             foreach (Slot slot in slots)
                 if (slot.State == CardState.Committed) slot.State = CardState.Hidden;
@@ -530,7 +538,8 @@ public class MainMenuAltar : MonoBehaviour
         }
 
         Descent descent = Descent.None;
-        if (action == MenuCardAction.NewRun && DescentMenu != null && Descents.On)
+        bool chooses = action == MenuCardAction.NewRun && Descents.On;
+        if (chooses && DescentStair == null && DescentMenu != null)
         {
             DescentMenu.Show(chosen => descent = chosen);
             while (descent == Descent.None && DescentMenu.Current == DescentMenu)
@@ -566,6 +575,22 @@ public class MainMenuAltar : MonoBehaviour
         card.gameObject.SetActive(false);
         Groove.SetBurning(false);
         yield return Wait(ActionDelay);
+
+        if (chooses && DescentStair != null)
+        {
+            yield return LowerHand();
+            yield return DescentStair.Choose(chosen => descent = chosen);
+            if (descent == Descent.None)
+            {
+                // Back up from the stair: the whole hand is dealt again.
+                slot.State = CardState.Hidden;
+                busy = false;
+                Refresh();
+                yield break;
+            }
+            bool reading = DescentMenu != null && DescentMenu.ShowOpening(descent, () => reading = false);
+            while (reading) yield return null;
+        }
 
         Run(action, descent);
     }
@@ -664,6 +689,16 @@ public class MainMenuAltar : MonoBehaviour
             busy = false;
             Refresh();
         }
+    }
+
+    /// <summary>The rest of the hand sinks out of the frame, to be dealt again when the altar is back.</summary>
+    IEnumerator LowerHand()
+    {
+        foreach (Slot slot in slots)
+            if (slot.State == CardState.InHand) slot.DealAt = float.MaxValue;
+        yield return Wait(LowerHandDuration);
+        foreach (Slot slot in slots)
+            if (slot.State == CardState.InHand) Hide(slot);
     }
 
     IEnumerator Move(Transform t, Vector3 position, Quaternion rotation, Vector3 scale, float duration, System.Func<float, float> ease)

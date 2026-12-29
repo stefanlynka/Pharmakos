@@ -177,7 +177,7 @@ public class MenuIntro : MonoBehaviour
     /// <summary>Plays the flight again from the plaza, taking the hand back first (dev hotkey Ctrl+Shift+I).</summary>
     public void Replay()
     {
-        if (playing || StartScreen == null || !StartScreen.IsActive || Camera == null || Keys.Count == 0) return;
+        if (playing || DescentStair.Current != null || StartScreen == null || !StartScreen.IsActive || Camera == null || Keys.Count == 0) return;
         IsHolding = true;
         MainMenuAltar altar = FindObjectOfType<MainMenuAltar>();
         if (altar != null) altar.HoldHand();
