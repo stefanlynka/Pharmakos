@@ -199,9 +199,11 @@ MonoBehaviour:
       ImageHeight: 0
     - Type: 0
       When: 0
-      Text: The one you neglected. It depends on the offerings that ritual was paid
-        with, and each God brings followers and a rule of their own. Your board,
-        your hand and your health stay as they were.
+      Text: One you neglected. So great a gift to one God makes the others jealous,
+        and no mortal should hold that much power. Who comes depends on the offerings
+        that ritual was paid with, but it's never a God whose rituals filled the
+        ring. Each brings followers and a rule of their own. Your board, your hand
+        and your health stay as they were.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0

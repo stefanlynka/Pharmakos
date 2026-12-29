@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// The guaranteed first Hecatomb: the tutorial's second fight ends with one, and a short fight against a gentle Zeus
+/// The guaranteed first Hecatomb: the tutorial's second fight ends with one, and a short fight against a gentle Ares
 /// (Docs/Hubris.md, "Guarantee the first Hecatomb"). Only while Hubris is on (HubrisSettings), so release builds keep
 /// the old tutorial until it's switched on there.
 ///
@@ -16,8 +16,11 @@ using UnityEngine;
 /// </summary>
 public static class TutorialHecatomb
 {
-    /// <summary>The god of the lesson, whatever HubrisSettings.WhoComes says: the player has only Zeus's rituals.</summary>
-    public const string God = "Zeus";
+    /// <summary>
+    /// The god of the lesson, whatever HubrisSettings.WhoComes says. The player has only Zeus's rituals, so everything went
+    /// to Zeus and Ares is the jealous one (the same god HubrisRules.ComingFor would send).
+    /// </summary>
+    public const string God = "Ares";
 
     /// <summary>This fight is the tutorial's Hecatomb fight, from its start to its end (the god fight included).</summary>
     public static bool Armed { get; private set; }
@@ -77,20 +80,10 @@ public static class TutorialHecatomb
         if (HubrisRules.GodFight)
         {
             Cue(human, TutorialTrigger.GodTurnStarted);
-            // The storm only gathers over a follower.
-            if (human.BattleRow.Followers.Count > 0)
-                Cue(human, TutorialTrigger.StormGathers);
             return;
         }
         if (WaitingForHecatomb && (Opened || enemyAtBrink || human.TurnNumber >= giftTurn))
             Give(human);
-    }
-
-    /// <summary>TutorialCombatScript, as the player plays a follower: against Zeus, the storm gathers over the strongest.</summary>
-    public static void OnHumanFollowerPlayed(Player human)
-    {
-        if (Armed && HubrisRules.GodFight)
-            Cue(human, TutorialTrigger.StormGathers);
     }
 
     /// <summary>Fills the altars, once a turn: enough for the player's ritual to reach the line on its own.</summary>

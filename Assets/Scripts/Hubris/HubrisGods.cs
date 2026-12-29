@@ -14,7 +14,7 @@ public static class HubrisGods
     public static int Health(int crossingsBefore) => crossingsBefore == TutorialTier ? HubrisRules.TutorialGodHealth
         : HubrisRules.GodHealth + HubrisRules.GodHealthStep * crossingsBefore;
 
-    /// <summary>Passed as crossingsBefore: the gentle Zeus of the tutorial's first Hecatomb (TutorialHecatomb).</summary>
+    /// <summary>Passed as crossingsBefore: the gentle Ares of the tutorial's first Hecatomb (TutorialHecatomb).</summary>
     public const int TutorialTier = -1;
 
     /// <summary>A god plays no Twist of Fate on the turn it arrives.</summary>
@@ -37,14 +37,15 @@ public static class HubrisGods
     }
 
     /// <summary>
-    /// The tutorial's Zeus: a small row, little Gold, no rituals and no Twist of Fate, but his own rule, so the first god
-    /// a player meets already fights unlike anyone else. Meant to fall in two or three turns.
+    /// The tutorial's Ares: a small row, little Gold, no rituals and no Twist of Fate, but his own rule, so the first god
+    /// a player meets already fights unlike anyone else. One killer and one weak body: Bloodlust makes the order you
+    /// kill them in matter. Meant to fall in two or three turns.
     /// </summary>
-    static readonly GodDef zeusTutorial = new GodDef
+    static readonly GodDef aresTutorial = new GodDef
     {
-        Deck = new[] { "Peltast*4", "EagleOfZeus*2", "Ganymede", "Thureophoros", "ThrowStone*2" },
-        Entering = new[] { "EagleOfZeus", "Thureophoros" },
-        OpeningHand = new[] { "Peltast" },
+        Deck = new[] { "Peltast*4", "Hoplite*3", "Ekdromos*2", "Amazon" },
+        Entering = new[] { "Peltast", "Amazon" },
+        OpeningHand = new[] { "Hoplite" },
         GoldPerTurn = 1,
         NoMajor = true,
         NoMinor = true,
@@ -312,8 +313,8 @@ public static class HubrisGods
         }
     }
 
-    /// <summary>The Tallest Tree's damage: 5, +1 for every god already come down this run (3 in the tutorial).</summary>
-    public static int TallestTreeDamage(int crossingsBefore) => crossingsBefore == TutorialTier ? 3 : 5 + crossingsBefore;
+    /// <summary>The Tallest Tree's damage: 5, +1 for every god already come down this run.</summary>
+    public static int TallestTreeDamage(int crossingsBefore) => 5 + crossingsBefore;
 
     static PlayerDetails Build(string god, int crossingsBefore)
     {
@@ -388,7 +389,7 @@ public static class HubrisGods
     static GodDef Def(string god, int crossingsBefore)
     {
         if (crossingsBefore == TutorialTier)
-            return zeusTutorial;
+            return aresTutorial;
         if (!gods.TryGetValue(god, out GodDef[] tiers))
             tiers = zeusTiers;
         return tiers[Mathf.Clamp(crossingsBefore, 0, tiers.Length - 1)];

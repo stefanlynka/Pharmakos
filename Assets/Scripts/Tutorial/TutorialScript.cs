@@ -20,7 +20,6 @@ public enum TutorialTrigger
     // The first Hecatomb (TutorialHecatomb)
     AltarsFilled,
     GodTurnStarted,
-    StormGathers,
     GodRewardShown,
 }
 
@@ -512,7 +511,7 @@ public static class TutorialScript
             Trigger = TutorialTrigger.AltarsFilled,
             Encounter = EncounterType.TutorialCombat2,
             Duration = -1f,
-            Text = "Every Offering you spend on rituals in a single turn fills this ring.\nFill it and you make a Hecatomb: a show of power so great that the Gods take notice.\nUse your rituals until it's full!",
+            Text = "Every Offering you spend on rituals in a single turn fills this ring.\nFill it and you make a Hecatomb: so great a gift to one God that the others grow jealous.\nUse your rituals until it's full!",
             BlockInput = true,
             TextAnchor = new Vector2(0.5f, 0.6f),
             Focus = TutorialFocus.HecatombCounter,
@@ -525,7 +524,7 @@ public static class TutorialScript
             Encounter = EncounterType.TutorialCombat2,
             Delay = 0.6f,
             Duration = -1f,
-            Text = "Mortals aren't meant to grow this powerful. Zeus has taken your enemy's place to put a stop to you.\nDefeat him!",
+            Text = "All that for Zeus, and nothing for Ares. He is jealous of your gift, and no mortal should hold such power.\nHe has taken your enemy's place to humble you. Defeat him!",
             BlockInput = true,
             TextAnchor = new Vector2(0.5f, 0.45f),
             Focus = TutorialFocus.EnemyPlayer,
@@ -534,16 +533,15 @@ public static class TutorialScript
         },
         new TutorialBeat
         {
-            Trigger = TutorialTrigger.StormGathers,
+            Trigger = TutorialTrigger.GodTurnStarted,
             Encounter = EncounterType.TutorialCombat2,
-            Delay = 1.4f,
             Duration = -1f,
-            Text = "Each God fights by a rule of their own. A storm gathers over your Follower with the most Attack: Zeus will strike it when his turn starts.",
+            Text = "Each God fights by a rule of their own. This is Bloodlust: when one of Ares's Followers dies, his others gain +1 Attack.\nChoose who falls first!",
             BlockInput = true,
-            TextAnchor = new Vector2(0.5f, 0.2f),
-            Focus = TutorialFocus.PlayerFollowers,
+            TextAnchor = new Vector2(0.5f, 0.45f),
+            Focus = TutorialFocus.EnemyBuffs,
             PointAtHole = true,
-            Hole = new Rect(0.28f, 0.28f, 0.44f, 0.2f),
+            Hole = new Rect(0.3f, 0.78f, 0.12f, 0.16f),
         },
         new TutorialBeat
         {
@@ -551,7 +549,7 @@ public static class TutorialScript
             Encounter = EncounterType.TutorialCombat2,
             Duration = -1f,
             ShowCover = false,
-            Text = "You beat a God! Zeus grants you a blessing that lasts the rest of your run.\nMake another Hecatomb and a God will come again. They won't go so easy on you.",
+            Text = "You beat a God! Zeus, pleased with your gift, grants you a blessing for the rest of your run.\nMake another Hecatomb and another jealous God will come. They won't go so easy on you.",
             BlockInput = true,
             TextAnchor = new Vector2(0.5f, 0.745f),
         },

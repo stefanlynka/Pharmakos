@@ -111,7 +111,6 @@ public static class TutorialCombatScript
     {
         if (follower == null || follower.Owner == null || !follower.Owner.IsHuman)
             return;
-        TutorialHecatomb.OnHumanFollowerPlayed(follower.Owner);
         if (ActiveEncounter != EncounterType.TutorialCombat1)
             return;
 

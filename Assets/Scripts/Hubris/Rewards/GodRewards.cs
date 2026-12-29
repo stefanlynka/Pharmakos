@@ -146,7 +146,7 @@ public static class GodRewards
     {
         if (string.IsNullOrEmpty(god))
             return;
-        // The tutorial's Zeus gives a blessing and nothing else: no favour, no anathema, and he isn't counted as beaten.
+        // The tutorial's Ares leaves a blessing and nothing else: no favour, no anathema, and he isn't counted as beaten.
         bool lesson = TutorialHecatomb.Armed;
         if (!lesson && !beatenGods.Contains(god))
             beatenGods.Add(god);

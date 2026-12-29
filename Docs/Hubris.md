@@ -39,6 +39,15 @@ content. It is built on the part of Hecatomb that is already the most fun, seque
 shot, it is a decision (cross the line now or not), and it is ours: a hecatomb was a sacrifice so large it drew a god's
 attention, so the game's title becomes its biggest moment.
 
+## Why the gods come (Decided, Stefan, 29 Dec 2026)
+
+Using that many rituals in one turn is offering too much to one god. The others come for two reasons:
+1. **Jealousy:** one god receives so great a sacrifice and they get nothing.
+2. **Indignation at hubris:** a mortal shouldn't hold so much power.
+
+So the god who comes is never the one you fed, and the fed god is the one who blesses you afterwards. Copy about a
+Hecatomb should carry both reasons (the tutorial's prompts and the Library's *Which God comes* do).
+
 ## Pillars
 
 These are the rules every later decision answers to.
@@ -174,7 +183,7 @@ Crop or Scroll, Zeus for a mix. A god beaten this run stays away until all three
 brings Poseidon and one costing only Bone brings Aphrodite: [Design/StoryAndActs.md](Design/StoryAndActs.md) section 5.
 **Never a god you used (Stefan, 29 Dec 2026):** a god whose ritual counted toward the line that turn doesn't come; the next
 one does. So a Hecatomb made with Zeus's rituals brings Ares, not Zeus. If every other god is beaten, a beaten one comes
-back. The tutorial's scripted Hecatomb is the exception: always Zeus, on Zeus's rituals.
+back. The tutorial's scripted Hecatomb follows it too: Zeus's rituals, so Ares comes.
 
 ## The counter (Proposed)
 
@@ -217,7 +226,7 @@ Proposed adjustments:
 - **Guarantee the first Hecatomb.** The marketing promises gods coming down. If most new players don't cross the line for
   several runs, they'll feel misled inside the refund window. **Built (24 Dec 2026):** in the tutorial's second fight the
   altars fill on turn 4, or as soon as the enemy would die (it clings to life at 1 health), with enough to reach a line
-  of 8. A gentle Zeus comes: 12 health, two followers, 1 Gold a turn, no rituals, a 3-damage storm. Beating him gives a
+  of 8. A gentle Ares comes: 12 health, a Peltast and an Amazon, 1 Gold a turn, no Twist of Fate, and Bloodlust. Beating him gives a
   pick of one blessing. It's a lesson, so it doesn't raise the run's line or count him as beaten.
   Code: `Assets/Scripts/Tutorial/TutorialHecatomb.cs`.
 - **Test it on new players.** Watch three to five people who've never played go through the first run without help.

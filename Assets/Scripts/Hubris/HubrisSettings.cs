@@ -32,7 +32,7 @@ public class HubrisSettings : ScriptableObject
     [Min(1)] public int TutorialLine = 8;
     [Tooltip("The player's turn on which their altars are filled (sooner if the enemy would die first).")]
     [Min(1)] public int TutorialGiftTurn = 4;
-    [Tooltip("The tutorial Zeus's health: a short fight.")]
+    [Tooltip("The tutorial Ares's health: a short fight.")]
     [Min(1)] public int TutorialGodHealth = 12;
 
     [Header("Card pools")]
