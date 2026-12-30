@@ -32,6 +32,11 @@ public class HeartstringWaveVfx : VfxEffect
     public float LightRange = 60f;
     public float LightHeight = 14f;
 
+    // A low rush that swells as the front crosses, in the key of the heartstring strum played with it. Rendered to
+    // SweepDuration by Tools/Audio/build_heartstring_wave.py; empty for silence
+    public string SoundPath = "Audio/SFX/HeartstringWave";
+    public float SoundVolume = 1f;
+
     public string SortingLayerName = "CardLayer";
     public int SortingOrder = 9000;
 
@@ -84,6 +89,8 @@ public class HeartstringWaveVfx : VfxEffect
 
     public override void Play(VfxContext context, Action onComplete)
     {
+        PlaySound();
+
         Sprite[] sprites = Resources.LoadAll<Sprite>(StrokeSet);
         Camera cam = Camera.main;
         if (sprites.Length > 0 && cam != null && context.Field != null)
@@ -98,6 +105,17 @@ public class HeartstringWaveVfx : VfxEffect
         }
 
         CompleteAfterHold(onComplete);
+    }
+
+    void PlaySound()
+    {
+        if (string.IsNullOrEmpty(SoundPath) || View.Instance == null || View.Instance.AudioHandler == null)
+            return;
+
+        AudioClip clip = Resources.Load<AudioClip>(SoundPath);
+        if (clip == null)
+            Debug.LogWarning("HeartstringWaveVfx: missing sound Resources/" + SoundPath);
+        View.Instance.AudioHandler.PlayOneShot(clip, SoundVolume);
     }
 
     // The middle of the portrait, not of the ViewPlayer that holds it
