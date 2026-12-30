@@ -239,7 +239,6 @@ def cmd_finish(args):
         if os.path.exists(final) and os.path.exists(stamp) and open(stamp).read().strip() == p["pick"]:
             done = True
         else:
-            url = url or ha.preflight(args)
             d = json.load(open(os.path.splitext(src)[0] + ".json"))
             if d.get("finished"):  # already full quality (a hand fix, like a painted-in eye): install as it is
                 shutil.copyfile(src, final)
@@ -247,6 +246,7 @@ def cmd_finish(args):
                 done = True
                 job = None
             else:
+                url = url or ha.preflight(args)  # only a repaint needs ComfyUI
                 job = {k: d[k] for k in ("kind", "t5", "clip_l", "guidance", "impasto", "size", "subject", "tags",
                                          "static", "guard", "unet") if k in d}
             if job is not None:
