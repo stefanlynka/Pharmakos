@@ -202,7 +202,7 @@ if a.horses:
         PONY = None
         for e in (-1, 1):
             bit, hand = pony([a.hx + 1.73, y + e * .075, 1.50], y), np.array([.60, e * .10, 1.46])
-            strap([bit + (hand - bit) * t - [0, 0, .08 * np.sin(np.pi * t)] for t in np.linspace(0, 1, 20)], .009, DARK * 1.4)
+            strap([bit + (hand - bit) * t - [0, 0, .08 * np.sin(np.pi * t)] for t in np.linspace(0, 1, 20)], .017, DARK * 1.4)
     if a.horses == 1:  # two shafts, from the car's floor along the horse's sides to the collar
         for e in (-1, 1):
             tube([[.30, e * .34, .56], [.75, e * .37, .62], *pony([[a.hx + .3, e * .34, .92], [a.hx + .92, e * .29, 1.06], [a.hx + 1.22, e * .25, 1.16]], 0)], [.036, .036, .033, .03, .024], WOOD * 1.35)
