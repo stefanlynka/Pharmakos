@@ -117,6 +117,9 @@ python3 Tools/Art/board.py finish --install                         # repaint pi
 - **Scale and focus** (`specs/december/ratchariot.json`): Flux draws any animal huge unless something of known size is beside
   it (the Rat stands on an amphora). For a vehicle, name its parts and give it one small horse; "ornate" draws Thai and
   Indian carriages, so name Greek parts instead (a pediment roof, thin columns).
+- **Things Flux can't build: model them, then repaint.** `chariot_guide.py` draws a correct Greek chariot from any angle (needs
+  numpy: run it with `~/comfyui/comfyui_env/bin/python`). Stand it on a painted landscape (`--back`; a plain backdrop repaints
+  flat), then `gen --init` at denoise 0.36-0.43. At 0.48 and up it drifts back into a coach.
 - **Boss boon icons** aren't painted: `boon_icons.py` crops the boss's portrait into the trinket ring.
 
 ## Editing: Flux Kontext (`edit`)
