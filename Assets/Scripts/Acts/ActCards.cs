@@ -110,7 +110,7 @@ public class Harpy : ActFollower
     public override void SetupInnateEffects()
     {
         base.SetupInnateEffects();
-        On(EffectTrigger.OnDrawBlood, (self, _) => Queue(self, new ChangeResourceAction(self.Owner, OfferingType.Gold, 1)));
+        On(EffectTrigger.OnDrawBlood, (self, _) => Queue(self, new CreateOfferingAction(self.Owner, OfferingType.Gold, 1, self.ID, self.Owner.ITargetID)));
     }
 }
 

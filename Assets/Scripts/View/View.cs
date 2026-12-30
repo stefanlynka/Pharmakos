@@ -510,6 +510,17 @@ public class View : MonoBehaviour
         return viewFollower != null;
     }
 
+    /// <summary>Where a trinket's or buff's icon is on its owner's side; false if it isn't showing.</summary>
+    public bool TryGetBuffPosition(StaticPlayerEffect effect, out Vector3 position)
+    {
+        position = default;
+        if (effect == null)
+            return false;
+        ViewPlayer owner = Player1 != null && effect.Owner == Player1.Player ? Player1
+            : Player2 != null && effect.Owner == Player2.Player ? Player2 : null;
+        return owner != null && owner.TryGetBuffPosition(effect, out position);
+    }
+
     public ViewPlayer GetViewPlayer(Player player)
     {
         return Player1.Player == player ? Player1 : Player2;

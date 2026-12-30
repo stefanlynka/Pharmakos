@@ -163,15 +163,12 @@ public abstract class HubrisRewardEffect : TrinketPlayerEffect
         State.ActionHandler.AddAction(action, true, frontOfQueue);
     }
 
-    /// <summary>Makes an offering for the owner, flying from their portrait (Crop, Bone, Blood, Scroll), or adds Gold.</summary>
+    /// <summary>Makes offerings or Gold for the owner; they fly from this effect's icon to their holder (CreateOfferingAnimation).</summary>
     protected void Gain(OfferingType type, int amount)
     {
         if (amount <= 0)
             return;
-        if (type == OfferingType.Gold)
-            Queue(new ChangeResourceAction(Owner, OfferingType.Gold, amount));
-        else
-            Queue(new CreateOfferingAction(Owner, type, amount, Owner.ITargetID, Owner.ITargetID));
+        Queue(new CreateOfferingAction(Owner, type, amount, Owner.ITargetID, Owner.ITargetID));
     }
 
     /// <summary>Adds a new card to the owner's hand.</summary>

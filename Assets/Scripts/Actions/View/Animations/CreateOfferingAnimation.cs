@@ -21,6 +21,8 @@ public class CreateOfferingAnimation : AnimationAction
     private Vector3 controlPoint;
 
     private float duration = 0.65f;
+    const float IconGrowBy = 0.12f;       // of the way to the holder: a token from an icon grows out of it by then
+    const float IconFlightScale = 1.25f;  // and takes a little longer, so it reads as the icon's
     private bool goldGainShown;
     private Vector3 middleOfScreen = new Vector3(0, 0, 30);
 
@@ -94,6 +96,12 @@ public class CreateOfferingAnimation : AnimationAction
             startPos = viewSource.transform.position;
         }
 
+        // A trinket or buff that makes the offering hands it over itself: it leaves from its icon.
+        Vector3 iconPosition = default;
+        bool fromIcon = viewSource is ViewPlayer && View.Instance.TryGetBuffPosition(GameAction?.SourceEffect, out iconPosition);
+        if (fromIcon)
+            startPos = iconPosition;
+
         ViewTarget destinationTarget = View.Instance.GetViewTargetByID(destinationID);
         if (destinationTarget is ViewPlayer viewPlayer)
         {
@@ -119,6 +127,7 @@ public class CreateOfferingAnimation : AnimationAction
 		{
 			GameObject obj = View.Instance.MakeNewOffering(offeringType);
 			obj.transform.position = startPos;
+			Vector3 fullSize = obj.transform.localScale;
 
 			Vector3 toEnd = endPos - startPos;
 			float distance = toEnd.magnitude;
@@ -150,7 +159,8 @@ public class CreateOfferingAnimation : AnimationAction
 				float omt = 1f - tEased;
 				Vector3 pos = omt * omt * startPos + 2f * omt * tEased * ctrl + tEased * tEased * endPos;
 				obj.transform.position = pos;
-			}, 0f, 1f, duration, EaseType.EaseInQuad));
+				if (fromIcon) obj.transform.localScale = fullSize * Mathf.Clamp01(0.3f + tEased / IconGrowBy);
+			}, 0f, 1f, fromIcon ? duration * IconFlightScale : duration, EaseType.EaseInQuad));
 			seq.Add(new SequenceAction(() =>
 			{
 				View.Instance.RemoveOffering(obj);

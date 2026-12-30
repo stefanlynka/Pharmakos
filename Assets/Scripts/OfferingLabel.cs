@@ -32,7 +32,7 @@ public class OfferingLabel : MonoBehaviour
     public float ShortfallRate = 9f;
 
     readonly List<FloatingGainText> gainTexts = new List<FloatingGainText>();
-    string summaryDescription = string.Empty;
+    System.Func<string> summaryDescription;
     float baseSpotlightIntensity;
     Vector3 baseScale;
     Coroutine collectPulseRoutine;
@@ -50,7 +50,13 @@ public class OfferingLabel : MonoBehaviour
 
     public void SetSummaryText(string text)
     {
-        summaryDescription = text ?? string.Empty;
+        SetSummaryText(() => text);
+    }
+
+    /// <summary>For text that can change: it's asked for each time the summary opens.</summary>
+    public void SetSummaryText(System.Func<string> text)
+    {
+        summaryDescription = text;
     }
 
     void Awake()
@@ -226,10 +232,11 @@ public class OfferingLabel : MonoBehaviour
         if (!hoverEnabled)
             return;
 
-        if (string.IsNullOrEmpty(summaryDescription))
+        string summary = summaryDescription?.Invoke();
+        if (string.IsNullOrEmpty(summary))
             return;
 
-        PopupScreenHandler.Instance?.ShowTextPopup(summaryDescription, transform, SummaryPosition);
+        PopupScreenHandler.Instance?.ShowTextPopup(summary, transform, SummaryPosition);
     }
 
     void HideHoverSummary()

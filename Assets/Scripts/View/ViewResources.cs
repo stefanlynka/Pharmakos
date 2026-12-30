@@ -35,7 +35,8 @@ public class ViewResources : MonoBehaviour
     {
         this.player = player;
 
-        GoldLabel.SetSummaryText("Used to play cards. Gain " + player.GoldPerTurn + " at the start of your turn and save what you don't spend, up to " + Player.MaxGold);
+        // Read as it's hovered: a trinket can change it mid-fight
+        GoldLabel.SetSummaryText(() => "+" + player.GoldPerTurn + " each turn");
         BloodLabel.SetSummaryText("When a Player's life changes on your turn, gain that much Blood");
         BonesLabel.SetSummaryText("When a Follower dies on your turn, gain one Bone");
         CropsLabel.SetSummaryText("When a Follower is summoned on your turn, gain one Crop");
@@ -63,7 +64,8 @@ public class ViewResources : MonoBehaviour
         foreach (OfferingType type in AllOfferingTypes)
         {
             displayedAmounts[type] = GetActualAmount(type);
-            GetOfferingLabel(type)?.SetHoverEnabled(player.IsHuman);
+            // The enemy's Gold can be read too: how much they get each turn matters to the player
+            GetOfferingLabel(type)?.SetHoverEnabled(player.IsHuman || type == OfferingType.Gold);
         }
 
         RefreshResources();

@@ -128,6 +128,20 @@ public class ViewPlayer : ViewTarget
         }
     }
 
+    /// <summary>Where this effect's icon is, if it's showing here.</summary>
+    public bool TryGetBuffPosition(StaticPlayerEffect effect, out Vector3 position)
+    {
+        foreach (ViewBuff buff in Buffs)
+        {
+            if (buff == null || buff.PlayerEffect == null || !buff.ParentObject.activeSelf || !buff.IsBuffCompatible(effect))
+                continue;
+            position = buff.Icon != null ? buff.Icon.transform.position : buff.transform.position;
+            return true;
+        }
+        position = default;
+        return false;
+    }
+
     public void ClearBuffs()
     {
         foreach (ViewBuff buff in Buffs)
@@ -157,8 +171,12 @@ public class ViewPlayer : ViewTarget
         }
     }
 
+    /// <summary>Hits shown so far. With quick hits a number can still be up when the next one lands: only the last takes it down.</summary>
+    public int DamageShown { get; private set; }
+
     public void ShowDamage(int damage)
     {
+        DamageShown++;
         ViewPlayerPortrait.ShowDamage(damage);
     }
     public void HideDamage()
@@ -171,12 +189,8 @@ public class ViewPlayer : ViewTarget
     // The portrait art is tilted, so the flurry is parented to that sprite and lifted along its facing.
     public void PlayDeathFlames(Action onComplete)
     {
-    /// <summary>Hits shown so far. With quick hits a number can still be up when the next one lands: only the last takes it down.</summary>
-    public int DamageShown { get; private set; }
-
         BrushStrokeFlurryVfx fire = VfxLibrary.FireBrushStrokes();
         fire.QueueHold = fire.Duration + fire.StrokeLifetime;
-        DamageShown++;
 
         SpriteRenderer portrait = ViewPlayerPortrait != null ? ViewPlayerPortrait.PortraitRenderer : null;
         if (portrait != null)
