@@ -1001,6 +1001,7 @@ one fight. What counts as scaling: [StartingDevotions.md](StartingDevotions.md).
 | Cyclops | Erinyes | They avenge guests who are harmed, and he eats his |
 | Cyclops | Asclepius | Apollo killed the Cyclopes to avenge him. A Price of Reprisal on his neighbour sets him off |
 | Trials | Charon, Thanatos\* | Heracles crossed Charon's river for his last labour, and wrestled Death for Alcestis |
+| Troy | Calchas | The Greeks' seer there, among heroes who kill |
 | Calydon | Adonis\* | A boar killed him |
 | Colchis | Cadmus\* | The teeth sown there are the rest of his dragon's |
 | Aeaea | Penelope\* | In the lost end of the Odyssey, Circe makes her immortal there |
@@ -1012,11 +1013,12 @@ one fight. What counts as scaling: [StartingDevotions.md](StartingDevotions.md).
 | River of Fire | Charon | The ferryman of the underworld's rivers, paid as Cinder Shades burn out beside him |
 | Hundred-Handers | Atropos\* | Their rewards are mostly spells, which set her off |
 
-\* Hubris runs only. With Hubris off, ten fights still offer none: Bacchanalia, Troy, Seaside Cliffs, Delphi, Calydon, Colchis,
+\* Hubris runs only. With Hubris off, nine fights still offer none: Bacchanalia, Seaside Cliffs, Delphi, Calydon, Colchis,
 Aeaea, Tartarus, House of Sleep and Hundred-Handers. Bosses give no cards, so the Throne is no longer anyone's home.
 
 Erinyes is rare, so the two fights where she was alone got a common one too (Stefan): a scaling card is now in about 71% of the
-Cyclops's rewards and 64% of the River of Fire's (28% and 23% with her alone). Troy is the lowest, at 30%: a big pool and only Moros.
+Cyclops's rewards and 64% of the River of Fire's (28% and 23% with her alone). Troy had 30%, with
+a big pool and only Moros, so it got Calchas (50%). Elysium is now the lowest, at 45%.
 
 Before she was made rare: simulated card rewards and shops (6,000 to 20,000 runs, devotions left out), scaling cards seen: act 1 of the full game 3.3 to
 4.6, act 2 2.6 to 4.5, the demo 4.0 to 5.1. Fights whose offer holds none: about 60 to 70% before, about 40% now.

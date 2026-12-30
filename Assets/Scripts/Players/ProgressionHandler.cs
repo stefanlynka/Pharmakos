@@ -756,6 +756,7 @@ public partial class ProgressionHandler
                 new Paris(),
                 new Sarpedon(),
                 new Cassandra(),
+                new Calchas(),
 
                 new TrojanHorse(),
                 new Patroclus(),
