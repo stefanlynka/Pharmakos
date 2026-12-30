@@ -856,8 +856,10 @@ Everything a run with Hubris needs. **Bold** is new in this pass; the rest are e
 6. The AI values multipliers, timing doublers, Acolytes and the Pithos as kill targets.
 7. Run-save fields for any new run state (additive, no version bump).
 8. **Rarity** (new, 18 Dec; Acolytes rarer still since 29 Dec, see below): card rewards and the shop weight cards, so some turn up less often. Rare: every Acolyte
-   and the four "happen one more time" cards (Eosphorus, Hesperus, Persephone, Eileithyia). Today every card in a pool
-   is equally likely.
+   the four "happen one more time" cards (Eosphorus, Hesperus, Persephone, Eileithyia), and Erinyes (Stefan, 29 Dec).
+   There are only these two tiers, common and rare. A rare card is a third as likely (`IRareCard`, `HubrisSettings.RareCardWeight`)
+   in card rewards, the Archiereus's, the shop and the starting devotions. Players aren't shown it, and it only applies while
+   Hubris is on.
 
 **Content**
 
@@ -1011,5 +1013,8 @@ one fight. What counts as scaling: [StartingDevotions.md](StartingDevotions.md).
 \* Hubris runs only. With Hubris off, ten fights still offer none: Bacchanalia, Troy, Seaside Cliffs, Delphi, Calydon, Colchis,
 Aeaea, Tartarus, House of Sleep and Hundred-Handers. Bosses give no cards, so the Throne is no longer anyone's home.
 
-Simulated card rewards and shops (6,000 to 20,000 runs, devotions left out), scaling cards seen: act 1 of the full game 3.3 to
+Erinyes is rare, so the two fights where she's the only scaling card offer one less often: about 28% of the Cyclops's rewards
+and 23% of the River of Fire's.
+
+Before she was made rare: simulated card rewards and shops (6,000 to 20,000 runs, devotions left out), scaling cards seen: act 1 of the full game 3.3 to
 4.6, act 2 2.6 to 4.5, the demo 4.0 to 5.1. Fights whose offer holds none: about 60 to 70% before, about 40% now.

@@ -179,7 +179,7 @@ public static class StartingDevotions
         return pool;
     }
 
-    /// <summary>One card from each group, Acolytes rarely (HubrisSettings.RareCardWeight). Never the same card twice.</summary>
+    /// <summary>One card from each group, rare ones (Acolytes, Erinyes) less often (HubrisSettings.RareCardWeight). Never the same card twice.</summary>
     public static List<Card> DrawCards(StartingDevotion devotion, CustomRandom rng)
     {
         var cards = new List<Card>();

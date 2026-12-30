@@ -99,7 +99,7 @@ public static class CardRewardOffers
     static bool Take(List<Card> from, List<Card> offer, CustomRandom rng)
     {
         if (from.Count == 0) return false;
-        int index = rng.Next(0, from.Count);
+        int index = HubrisPools.PickIndex(from, rng); // rare cards less often here too
         offer.Add(from[index].MakeBaseCopy());
         from.RemoveAt(index);
         return true;

@@ -210,7 +210,7 @@ These are the only places outside this folder that know about it:
   `Doomed.Summon(owner, sourceEffect)` puts one at the end of the row (it fails quietly when the row is full).
 - **`HubrisPools`** changes what a run offers, only while `HubrisRules.Enabled` (release builds draw exactly as before,
   RNG calls included): cuts, homes for built cards, the general pool (built Acolytes), extra trinkets, temple rituals, and rarity
-  (`IRareCard`, weighted by `HubrisSettings.RareCardWeight`). Add a card there when it's built; never add a draft.
+  (`IRareCard`: the Acolytes, the four "one more time" cards, Erinyes; weighted by `HubrisSettings.RareCardWeight` in every draw through `PickIndex`). Add a card there when it's built; never add a draft.
   `CanOffer` decides whether a built card counts as "Yours" in the Library.
 - **`CustomRandom.NextDouble` is broken** (a 31-bit value over `long.MaxValue`, so always about 0). Use `Next` with
   whole-number weights, as `HubrisPools.PickIndex` does.

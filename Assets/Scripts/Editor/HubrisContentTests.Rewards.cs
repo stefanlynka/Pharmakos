@@ -26,6 +26,36 @@ public static partial class HubrisContentTests
         }
     }
 
+    /// <summary>Erinyes is rare (IRareCard): about a third as often as a common card, in a fight's reward, the Archiereus's and a devotion.</summary>
+    static void ErinyesIsRare(Bench b)
+    {
+        const int draws = 6000;
+        var rng = new CustomRandom(909);
+        var progression = new ProgressionHandler { CurrentEnemy = ProgressionHandler.DeckName.Cyclops };
+        List<Card> cyclops = progression.GetPossibleCardRewards();
+        List<Card> shop = progression.GetShopCardPool();
+        StartingDevotion zeus = System.Array.Find(StartingDevotions.All, devotion => devotion.Ritual() is ZeusMinor);
+        var sources = new Dictionary<string, (System.Func<List<Card>> draw, System.Type common)>
+        {
+            ["Cyclops"] = (() => CardRewardOffers.Fight(cyclops, 1, 1, rng), typeof(Endymion)),
+            ["Archiereus"] = (() => CardRewardOffers.Archiereus(new List<Card>(shop), 6, rng), typeof(Sphinx)),
+            ["Zeus's devotion"] = (() => StartingDevotions.DrawCards(zeus, rng), typeof(Sphinx)),
+        };
+        float want = HubrisPools.Active ? HubrisSettings.Get().RareCardWeight : 1f;
+        foreach (var source in sources)
+        {
+            int rare = 0, common = 0;
+            for (int i = 0; i < draws; i++)
+                foreach (Card card in source.Value.draw())
+                {
+                    if (card is Erinyes) rare++;
+                    else if (card.GetType() == source.Value.common) common++;
+                }
+            float ratio = rare / (float)System.Math.Max(1, common);
+            b.Check(rare > 0 && System.Math.Abs(ratio - want) < 0.12f, source.Key + ": Erinyes " + ratio + " times as often as a common card, want " + want);
+        }
+    }
+
     /// <summary>Every fight of this build can offer a scaling card, and every scaling card is offered by a fight. Half of them come with Hubris.</summary>
     static void EveryFightCanOfferAScalingCard(Bench b)
     {

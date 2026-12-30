@@ -30,6 +30,8 @@ holds one. The list is `CardRewardOffers.ScalingCards`:
 | Neighbours killing or dealing damage | Calchas, Empusa |
 | Discarding | Penelope\*, Sibyl of Cumae\* |
 
+Erinyes is rare (Stefan, 29 Dec): a devotion that can hold her does about 1 time in 7.
+
 Tisiphone counts too, but she's an act 2 card, so no devotion has her. Not scaling: cards that only grow (Sarpedon,
 Diomedes), and those that trigger once a turn or on their own attack (Strix, Golden Hind, Agamemnon).
 

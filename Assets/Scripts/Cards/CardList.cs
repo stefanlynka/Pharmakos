@@ -2642,7 +2642,7 @@ public class Keres : Follower
     }
 }
 // When another Follower dies: Deal 2 damage to the opponent
-public class Erinyes : Follower
+public class Erinyes : Follower, IRareCard
 {
     public Erinyes() : base()
     {
