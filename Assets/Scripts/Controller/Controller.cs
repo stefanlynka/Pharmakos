@@ -1461,7 +1461,9 @@ public class Controller : MonoBehaviour
             return false;
         if (enemy == ProgressionHandler.DeckName.TheGate && !StyxUnlocks.GatesBeyondUnlocked)
             return false;
-        if (enemy == ProgressionHandler.DeckName.Throne || enemy == ProgressionHandler.DeckName.Archiereus)
+        if (enemy == ProgressionHandler.DeckName.Throne)
+            return false;
+        if (enemy == ProgressionHandler.DeckName.Archiereus && IsTutorialRun)
             return false;
         return !ProgressionHandler.IsCurrentEnemyBoss();
     }
@@ -1602,8 +1604,12 @@ public class Controller : MonoBehaviour
 
         if (offerCardPackReward && ProgressionHandler.CurrentEnemy == ProgressionHandler.DeckName.Archiereus)
         {
+            // Cards (its own mix, CardRewardOffers), then the trinket, then rituals. The tutorial's script has no cards here.
             AddHeartstrings(1);
-            GoToTrinketScreen();
+            if (IsTutorialRun)
+                GoToTrinketScreen();
+            else
+                GoToCardGainRewardScreen();
             return;
         }
 
@@ -1614,6 +1620,22 @@ public class Controller : MonoBehaviour
         }
         else
             StartNextLevel(useScreenTransition);
+    }
+
+    /// <summary>The card reward is taken or skipped: on to the map, or to the Archiereus's trinket.</summary>
+    public void ContinueFromCardReward()
+    {
+        if (ProgressionHandler.CurrentEnemy != ProgressionHandler.DeckName.Archiereus)
+        {
+            StartNextLevel();
+            return;
+        }
+
+        View.Instance.AnimationHandler.AddAnimationActionToQueue(new ScreenTransitionAnimation(null, () =>
+        {
+            ScreenHandler.Instance.HideScreen(ScreenName.CardGainRewards, true);
+            GoToTrinketScreen();
+        }));
     }
 
     public void AddCardsToPlayerDeck(List<Card> cards)
@@ -2224,7 +2246,7 @@ public class Controller : MonoBehaviour
         TutorialDirector.Raise(TutorialTrigger.GodRewardShown, TutorialCombatScript.ActiveEncounter);
     }
 
-    // The god took the place of an enemy whose own reward is still owed: cards, or the Archiereus's heartstring, trinket and
+    // The god took the place of an enemy whose own reward is still owed: cards, or the Archiereus's heartstring, cards, trinket and
     // rituals. A boss has none after its boon, and StartNextLevel's own transition takes the screen down
     // (TearDownOverworldEncounter in runs, ShowNextLevel in the test chamber): wrapping that in a second one left the next
     // fight's board dark.

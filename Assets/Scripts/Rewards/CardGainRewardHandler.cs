@@ -72,26 +72,14 @@ public class CardGainRewardHandler : MonoBehaviour
         TitleLabel.text = cardsToTake == rewardCount ? authoredTitle : string.Format(BoonTitle, cardsToTake);
     }
 
-    // CardsOffered cards from the enemy's reward pool, no card more than MaxCopiesOffered times. Each pick comes from a
-    // fresh base copy, so copies are separate cards.
+    // The enemy's own pool, or the Archiereus's own mix.
     List<Card> RollOffer()
     {
-        List<Card> offer = new List<Card>();
-        List<Card> pool = Controller.Instance.ProgressionHandler.GetPossibleCardRewards();
-        if (pool.Count == 0)
-            return offer;
-
-        Dictionary<System.Type, int> copies = new Dictionary<System.Type, int>();
-        while (offer.Count < CardsOffered)
-        {
-            List<Card> open = pool.FindAll(card => !copies.TryGetValue(card.GetType(), out int n) || n < MaxCopiesOffered);
-            if (open.Count == 0)
-                break;
-            Card picked = open[HubrisPools.PickIndex(open, Controller.Instance.MetaRNG)];
-            copies[picked.GetType()] = copies.TryGetValue(picked.GetType(), out int had) ? had + 1 : 1;
-            offer.Add(picked.MakeBaseCopy());
-        }
-        return offer;
+        ProgressionHandler progression = Controller.Instance.ProgressionHandler;
+        CustomRandom rng = Controller.Instance.MetaRNG;
+        return progression.CurrentEnemy == ProgressionHandler.DeckName.Archiereus
+            ? CardRewardOffers.Archiereus(progression.GetShopCardPool(), CardsOffered, rng)
+            : CardRewardOffers.Fight(progression.GetPossibleCardRewards(), CardsOffered, MaxCopiesOffered, rng);
     }
 
     public void CardClicked(ViewTarget viewTarget)
@@ -165,7 +153,7 @@ public class CardGainRewardHandler : MonoBehaviour
 
         //View.Instance.Clear();
 
-        Controller.Instance.StartNextLevel();
+        Controller.Instance.ContinueFromCardReward();
         //gameObject.SetActive(false);
 
         Sequence moveSequence = new Sequence();

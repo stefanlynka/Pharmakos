@@ -29,7 +29,7 @@ public static class LibraryCatalog
 
     /// <summary>
     /// Whether a run can put this card in the player's deck: the starting deck, the starting devotion bundles, a won
-    /// fight's card reward (every non-boss enemy's rewards; the Archiereus fight leads to trinkets instead) or the
+    /// fight's card reward (every non-boss enemy's rewards; the Archiereus offers cards from the others' and the shop's) or the
     /// shop's pool. Event cards and tokens don't count. Of the Hubris content, only the draft cards
     /// (<see cref="IDraftContent"/>, the design pass's planned player cards) count, minus the tokens and companions
     /// listed in <see cref="LibrarySettings.TokenCards"/>; built Hubris cards are the gods'. The Library's "Yours" side.

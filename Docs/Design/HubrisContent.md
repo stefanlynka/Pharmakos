@@ -899,8 +899,9 @@ Calls made while building (Stefan was away; each is easy to change):
   Bacchanalia (Demeter's prince; Crop), Thanatos at the Throne (Bone). Atropos and Polyandrion are where §17.8 put them.
 - **The general pool** is every fight's card rewards plus the shop: the five built Acolytes join each fight's choices,
   weighted down as rare. Rarity uses one weight, `HubrisSettings.RareCardWeight` (1/3), in the inspector. With all
-  eighteen Acolytes built that made about 4 in 10 cards offered an Acolyte, so together they are now at most
-  `HubrisSettings.AcolyteChance` (5%) of the cards drawn: about one offer of six in four holds one.
+  eighteen Acolytes built that made about 4 in 10 cards offered an Acolyte, so together they are held down:
+  one card reward in three holds one (`HubrisSettings.AcolyteRewardChance`), and at most 5% of the shop's cards are
+  Acolytes (`AcolyteChance`). The Archiereus's reward always holds one or two (`CardRewardOffers`).
 - **A multiplier counts the follower that brings it in**: Triptolemus entering makes 2 Crop. It's in the row when
   its own Crop is made, and the text ("Followers that enter a row") covers it.
 - Pan Minor and Pan Major joined the temples on 24 Dec (§17.13).

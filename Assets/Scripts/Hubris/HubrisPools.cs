@@ -11,8 +11,8 @@ public interface IRareCard { }
 /// - Homes: built Hubris cards join one fight's rewards (and so the shop).
 /// - General: built Acolytes join every fight's rewards and the shop.
 /// - Rituals: built Hubris rituals join the temples' offers.
-/// - Rarity: IRareCard cards weigh HubrisSettings.RareCardWeight against 1 for the rest, and all the Acolytes together
-///   are at most HubrisSettings.AcolyteChance of the draws.
+/// - Rarity: IRareCard cards weigh HubrisSettings.RareCardWeight against 1 for the rest. All the Acolytes together are
+///   HubrisSettings.AcolyteChance of the shop's draws, and in HubrisSettings.AcolyteRewardChance of the card rewards.
 /// Add a card here once it's built (a draft has no effect and must never reach a run).
 /// </summary>
 public static class HubrisPools
@@ -115,9 +115,9 @@ public static class HubrisPools
 
     /// <summary>
     /// An index into the pool for the next card offered. With Hubris off it's the old uniform draw (one rng.Next);
-    /// with it on, rare cards are weighted down.
+    /// with it on, rare cards are weighted down. No acolyteChance given: the shop's.
     /// </summary>
-    public static int PickIndex(List<Card> pool, CustomRandom rng)
+    public static int PickIndex(List<Card> pool, CustomRandom rng, float? acolyteChance = null)
     {
         if (!Active) return rng.Next(0, pool.Count);
 
@@ -133,7 +133,8 @@ public static class HubrisPools
         int acolyteWeight = rareWeight;
         if (acolytes > 0 && others > 0)
         {
-            float share = settings.AcolyteChance / (1f - settings.AcolyteChance);
+            float chance = acolyteChance ?? settings.AcolyteChance;
+            float share = chance / (1f - chance);
             acolyteWeight = Math.Min(rareWeight, (int)Math.Round(others * share / acolytes));
         }
 
@@ -146,6 +147,14 @@ public static class HubrisPools
         }
         return pool.Count - 1;
     }
+
+    /// <summary>
+    /// How often each card of a reward must be an Acolyte, for HubrisSettings.AcolyteRewardChance of the rewards to hold
+    /// at least one.
+    /// </summary>
+    public static float AcolyteChancePerCard(int cardsOffered) => !Active || cardsOffered <= 0
+        ? 0f
+        : 1f - (float)Math.Pow(1f - HubrisSettings.Get().AcolyteRewardChance, 1.0 / cardsOffered);
 
     const int CommonWeight = 30000;
 
