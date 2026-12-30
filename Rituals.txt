@@ -29,7 +29,7 @@ Ares Major
 
 Athena Major
   Blitz cost: Blood 3, Scroll 3
-  Effect: When one of your Followers draws blood, get a free spell with cost equal to the damage dealt
+  Effect: When one of your Followers draws blood, gain a free spell with cost equal to the damage dealt
 
 Demeter Major
   Blitz cost: Bone 4, Crop 4
@@ -53,7 +53,7 @@ Hades Major
 
 Hephaestus Major
   Blitz cost: Bone 3, Scroll 3
-  Effect: When one of your Followers dies, get a copy of every spell cast on it, by either side. The copies cost 1 less.
+  Effect: When one of your Followers dies, gain a copy of every spell cast on it, by either side. The copies cost 1 less.
 
 Hermes Major
   Blitz cost: Scroll 4
@@ -147,5 +147,5 @@ Pan Major
   Effect: When a Follower dies while attacking, gain a Panic
 
 Prometheus Minor
-  Cost: Blood 1, Scroll 1
+  Cost: Blood 2
   Effect: Deal 1 damage to all your Followers. Gain a First Flame

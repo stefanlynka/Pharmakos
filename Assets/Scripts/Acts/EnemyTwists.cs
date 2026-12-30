@@ -174,7 +174,7 @@ public class StoneGazeEffectDef : GodEffect
 
 public class TheRiverKeepsTrinket : EnemyTwistTrinket<TheRiverKeepsEffectDef>
 {
-    public TheRiverKeepsTrinket() : base("The River Keeps", "At the start of your turn, get a copy of a random card from your opponent's deck. It costs 1 less", "TheRiverKeeps", "WatersOfLethe") { }
+    public TheRiverKeepsTrinket() : base("The River Keeps", "At the start of your turn, gain a copy of a random card from your opponent's deck. It costs 1 less", "TheRiverKeeps", "WatersOfLethe") { }
 }
 
 public class TheRiverKeepsEffectDef : GodEffect

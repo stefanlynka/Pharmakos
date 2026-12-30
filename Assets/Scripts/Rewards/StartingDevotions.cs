@@ -26,8 +26,8 @@ public sealed class StartingDevotion
 /// The starting devotions (Docs/Design/StartingDevotions.md): one for every god's Minor ritual that is cheap enough to use
 /// from the first fight (not the Old Ones', not Demeter's) and does something on its own (not Hera's). A run is offered
 /// three, each with three cards from its pool and a trinket. Hubris rituals and cards are only offered in runs with Hubris
-/// on; every other god has at least two cards of the base game in each group, so it stays whole without them. Artemis and Prometheus are written but held back
-/// (<see cref="StartingDevotion.HeldBack"/>) until Stefan says they're safe to start with.
+/// on; every other god has at least two cards of the base game in each group, so it stays whole without them. Prometheus is
+/// written but held back (<see cref="StartingDevotion.HeldBack"/>) until Stefan says it's safe to start with.
 /// </summary>
 public static class StartingDevotions
 {
@@ -109,9 +109,6 @@ public static class StartingDevotions
         // The rituals below come with Hubris.
         new StartingDevotion
         {
-            // Held back while it cost 1 Blood, 1 Bone and 1 Crop, which the sacrifice and the Hound gave straight back. At
-            // 2 Blood and 2 Crop (29 Dec 2026) each use loses offerings, so it may be ready: Stefan's call.
-            HeldBack = true,
             Ritual = () => new ArtemisMinor(), Line = "Trade Followers for Hounds",
             Synergy = new Func<Card>[] { () => new Atalanta(), () => new Endymion(), () => new Adonis(), () => new AcolyteOfArtemis() },
             Cheap = new Func<Card>[] { () => new PriceOfWealth(), () => new Boar(), () => new ReleasePrey() },
@@ -148,8 +145,8 @@ public static class StartingDevotions
         new StartingDevotion
         {
             // Prometheus is a Titan and has no Acolyte: he stole the fire from Hephaestus' forge.
-            // Held back: it pays for itself without end. The First Flame's 3 damage gives back 3 Blood and casting it the
-            // Scroll, so one Blood and one Scroll win any fight on the first turn.
+            // Held back: it pays for itself without end. It costs 2 Blood, and the First Flame's 3 damage to the opponent
+            // gives back 3, even at full life, so 2 Blood win any fight on the first turn.
             HeldBack = true,
             Ritual = () => new PrometheusMinor(), Line = "Pay with your life for fire",
             Synergy = new Func<Card>[] { () => new Cadmus(), () => new Korybant(), () => new Atropos(), () => new AcolyteOfHephaestus() },

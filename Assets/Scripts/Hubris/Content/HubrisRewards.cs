@@ -118,7 +118,7 @@ public class TheOwlsEyesBlessing : HubrisTrinket<TheOwlsEyesEffectDef>
 public class TheOliveBranchBlessing : HubrisTrinket<TheOliveBranchEffectDef>
 {
     public TheOliveBranchBlessing() : base(DraftTrinketKind.Blessing, "B08", "Athena", "The Olive Branch",
-        "The first spell you cast each turn: gain a copy of it that costs 0 Gold", DraftIcons.Athena) { }
+        "The first spell you cast each turn: gain a free copy of it", DraftIcons.Athena) { }
 }
 
 public class PallassCounselBlessing : HubrisTrinket<PallassCounselEffectDef>

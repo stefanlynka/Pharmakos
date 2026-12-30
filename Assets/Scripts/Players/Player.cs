@@ -81,8 +81,8 @@ public class Player : ITarget
 
     public int CardsPerTurn = 5;
     public int GoldPerTurn = 3;
-    /// <summary>Gold banking: a player's unspent Gold carries over to their next turn, up to this much (on top of GoldPerTurn). Both sides bank; a new fight starts from GoldPerTurn.</summary>
-    public const int MaxBankedGold = 10;
+    /// <summary>The most Gold either side can have. Unspent Gold carries over to the next turn, and anything gained past this is lost; a new fight starts from GoldPerTurn.</summary>
+    public const int MaxGold = 10;
 
     public bool DoneWithPlayingCards = false; // For AI only 
 
@@ -178,7 +178,7 @@ public class Player : ITarget
         BattleRow.Init(this);
 
         Offerings = new Dictionary<OfferingType, int>(InitialOfferings);
-        Offerings[OfferingType.Gold] = GoldPerTurn;
+        Offerings[OfferingType.Gold] = Mathf.Min(GoldPerTurn, MaxGold);
 
         FollowerCostReductions = new Dictionary<OfferingType, int>
         {
@@ -500,14 +500,15 @@ public class Player : ITarget
             (follower as Pithos)?.StoreUnspent();
         int kept = HeraMinorEffectDef.KeptBy(this);
 
-        // Gold banking: unspent Gold carries over to next turn, up to MaxBankedGold (both sides).
-        int bankedGold = Mathf.Clamp(Offerings[OfferingType.Gold], 0, MaxBankedGold);
+        // Unspent Gold carries over and the next turn's joins it, up to MaxGold (both sides).
+        int savedGold = Mathf.Clamp(Offerings[OfferingType.Gold], 0, MaxGold);
+        int goldIncome = Mathf.Min(GoldPerTurn, MaxGold - savedGold);
 
         if (Controller.BlitzMode)
         {
             // In BlitzMode: Don't discard cards, draw 6 cards, get 4 gold, reset non-gold offerings
             DrawHand();
-            Offerings[OfferingType.Gold] = GoldPerTurn + bankedGold;
+            Offerings[OfferingType.Gold] = savedGold + goldIncome;
             Offerings[OfferingType.Blood] = Mathf.Min(Offerings[OfferingType.Blood], kept);
             Offerings[OfferingType.Bone] = Mathf.Min(Offerings[OfferingType.Bone], kept);
             Offerings[OfferingType.Crop] = Mathf.Min(Offerings[OfferingType.Crop], kept);
@@ -518,10 +519,10 @@ public class Player : ITarget
             // Normal mode: Discard hand, draw normal amount, get normal gold
             DiscardHand();
             DrawHand();
-            Offerings[OfferingType.Gold] = GoldPerTurn + bankedGold;
+            Offerings[OfferingType.Gold] = savedGold + goldIncome;
         }
         // Resource labels sync when the next turn banner appears (ShowBannerAnimation).
-        OnGoldIncome?.Invoke(GoldPerTurn);
+        OnGoldIncome?.Invoke(goldIncome);
         RemoveThisTurnEffects();
 
         DoEndOfTurnPlayerActions(extraTimes);
@@ -968,9 +969,14 @@ public class Player : ITarget
     /// <summary>Enemies only have Gold: the four offerings are the player's alone.</summary>
     public bool Collects(OfferingType offeringType) => IsHuman || offeringType == OfferingType.Gold;
 
+    /// <summary>How much of a gain fits: Gold stops at MaxGold, the four offerings have no limit.</summary>
+    public int RoomFor(OfferingType offeringType, int amount) =>
+        offeringType == OfferingType.Gold && amount > 0 ? Mathf.Clamp(MaxGold - Offerings[OfferingType.Gold], 0, amount) : amount;
+
     public void ChangeOffering(OfferingType offeringType, int amount)
     {
         if (!Collects(offeringType)) return;
+        amount = RoomFor(offeringType, amount);
 
         Offerings[offeringType] += amount;
 

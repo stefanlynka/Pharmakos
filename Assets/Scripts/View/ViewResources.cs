@@ -38,7 +38,7 @@ public class ViewResources : MonoBehaviour
     {
         this.player = player;
 
-        GoldLabel.SetSummaryText("Used to play cards. Gain " + player.GoldPerTurn + " each turn and save up to " + Player.MaxBankedGold);
+        GoldLabel.SetSummaryText("Used to play cards. Gain " + player.GoldPerTurn + " each turn and save what you don't spend, up to " + Player.MaxGold);
         BloodLabel.SetSummaryText("When a Player's life changes on your turn, gain that much Blood");
         BonesLabel.SetSummaryText("When a Follower dies on your turn, gain one Bone");
         CropsLabel.SetSummaryText("When a Follower is summoned on your turn, gain one Crop");
@@ -289,7 +289,7 @@ public class ViewResources : MonoBehaviour
 
         int shown = GetDisplayedAmount(type);
         if (type == OfferingType.Gold)
-            label.OfferingAmount.text = shown + "/" + Player.MaxBankedGold;
+            label.OfferingAmount.text = shown + "/" + Player.MaxGold;
         else
             label.OfferingAmount.text = shown.ToString();
     }

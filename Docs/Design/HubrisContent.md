@@ -368,7 +368,7 @@ old one where the myth fits, as Hermes and the Muse already share Scroll.
 | R6 | **Muse Major: Calliope's Epic** | Sc4 | Deal damage to your opponent equal to the number of spells you've cast this turn | A spell-count finisher, with Muse Minor now in the temple pool (W7) |
 | R7 | ~~Demeter Minor rework~~ | | **Cut:** Stefan likes Demeter's rituals (Minor is a win condition, Major is fuel) | |
 | R8 | ~~Demeter Major rework: The Granary~~ | | **Cut** (as R7); Gold banking is now a base rule (W12) and Hera's Vow banks offerings | |
-| R9 | **Prometheus Minor: Stolen Fire** *(new god)* | Bl1 Sc1 | Deal 1 damage to all your Followers. Gain a First Flame *(29 Dec, Stefan; was "Lose 2 life")* *(0 Gold: deal 3 damage, restore 3 life)* | Blood, Scroll and reach. **Rival: Zeus.** Feeding Prometheus brings Zeus down, the oldest story of hubris there is |
+| R9 | **Prometheus Minor: Stolen Fire** *(new god)* | Bl2 *(29 Dec, Stefan; was Bl1 Sc1)* | Deal 1 damage to all your Followers. Gain a First Flame *(29 Dec, Stefan; was "Lose 2 life")* *(0 Gold: deal 3 damage, restore 3 life)* | Blood, Scroll and reach. **Rival: Zeus.** Feeding Prometheus brings Zeus down, the oldest story of hubris there is |
 | R10 | **Hecate Minor: Hecate's Supper** *(new god)* | Bo1 Sc1 | Discard your hand, then draw 4 cards *(29 Dec, Stefan; was "that many")* | The discard engine. Suppers for Hecate were food left at crossroads: an offering thrown away |
 | R11 | **Hecate Major: Dark of the Moon** *(new god)* | Bo3 Sc3 | Lasting: when you discard a card, summon a Doomed (5 times a turn) *(24 Dec, Stefan; was 1 Bone)* | Discard as fuel: Crop, Bone and a death |
 | R12 | **Artemis Minor: The Hind at Aulis** *(reworked in §17; was Loose the Hounds)* | Bl2 Cr2 *(29 Dec, Stefan; was Bl1 Bo1 Cr1)* | Sacrifice a follower, then summon a 1/1 Hound (Beast, Sprint) in its place | A repeatable sacrifice: Bone, death and sacrifice payoffs, and a body back |
@@ -555,7 +555,7 @@ All passive (Stefan, 17 Dec: no trinkets you activate, for now).
 | W9 | Final Rites, Macabre Festivities, Prophetic Draught | only from the Demeter event | Shop and reward pools: they're the converters that let any engine feed any altar | **Built:** Macabre Festivities in the Bacchanalia's rewards, Final Rites in Troy's (Hector's funeral), Prophetic Draught in Delphi's; all three reach the shop |
 | W10 | Hermes Major | Sc5, cast 0.1 times a fight | Sc4 | **Built** |
 | W11 | Blessing (spell) | name clashes with the god reward | Rename to **Paean** (§3) | **Built:** the class stays `Blessing` (saves); Melpomene's text says Paean |
-| W12 | **Gold banking** | Gold resets every turn | **A base rule:** unspent Gold carries over to your next turn, **up to 10** (Stefan, 17 Dec) | **Built:** up to 10 banked on top of each turn's Gold (`Player.MaxBankedGold`), both sides (Stefan, 17 Dec); each fight starts fresh; the Compendium's Combat chapter says so |
+| W12 | **Gold banking** | Gold resets every turn | **A base rule:** unspent Gold carries over to your next turn, **up to 10** (Stefan, 17 Dec) | **Built:** 10 is the most Gold either side can have (`Player.MaxGold`): anything gained past it is lost, whatever it came from (Stefan, 29 Dec; before, 10 could be saved on top of each turn's Gold); each fight starts fresh; the Compendium's Combat chapter says so |
 
 ### W5: the expensive cards as one-card engines
 
@@ -677,8 +677,8 @@ Answered (17 Dec):
 6. **Acolyte of Hades:** hits both sides.
 7. **Eros (B13):** left as it is.
 8. **Does the enemy bank Gold too?** Yes, both sides bank.
-9. **The Gold dial reads "15/5"** once Gold is banked (current / per turn), which players may read as a bug. Left
-   as it is for now. If it confuses playtesters: show only the current Gold, with the per-turn amount in its tooltip.
+9. ~~**The Gold dial reads "15/5"** once Gold is banked.~~ Settled 29 Dec: it reads out of 10, the most Gold you can have,
+   and the per-turn amount is in its tooltip.
 
 Answered (18 Dec):
 

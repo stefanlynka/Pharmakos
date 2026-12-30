@@ -33,30 +33,30 @@ Before, each god had five or six cards of no fixed mix, so one offer could be th
 | **The Muse** | Cast spells, draw more | Melpomene, Calchas, Thamyris\*, Acolyte of the Muse\* | Price of Inspiration, Siren, Scry | Achilles, Cassandra, Reflection |
 | **Poseidon** | Drown the weak | Drown, Corridor, Trojan Horse, Acolyte of Poseidon\* | Price of Reprisal, Mare of Diomedes, Throw Stone | Charybdis, Gorgon, Vengeance |
 | **Dionysus** | Give up one Follower for a feast | Maenad, Endymion, Korybant\*, Acolyte of Dionysus\* | Price of Renewal, Satyr, Aged Wine | Pan, Medea, Empusa |
-| **Artemis** (held back) | Trade Followers for Hounds | Atalanta, Endymion, Adonis\*, Acolyte of Artemis\* | Price of Wealth, Boar, Release Prey | Golden Hind, Agamemnon, Hippolyta |
+| **Artemis** | Trade Followers for Hounds | Atalanta, Endymion, Adonis\*, Acolyte of Artemis\* | Price of Wealth, Boar, Release Prey | Golden Hind, Agamemnon, Hippolyta |
 | **Athena** | Send in one hero nobody can hurt | Harpe of Perseus, Pyrrhus, Calchas, Acolyte of Athena\* | Price of Knowledge, Chariot, Shield of Ajax | Diomedes, Achilles, Gorgon |
 | **Hecate** | Throw your hand away for a new one | Penelope\*, Sibyl of Cumae\*, Sibylline Leaves\*, Acolyte of Hecate\* | Price of Inspiration, Strix\*, Blood Oath\* | Medea, Empusa, Scylla |
 | **Hephaestus** | Arm your Followers for free | Asclepius, Atropos\*, Patroclus, Acolyte of Hephaestus\* | Price of Profit, Corridor, Harpe of Perseus | Achilles, Icarus, Lightning |
 | **Pan** | Attack more than once | Echo\*, Maenad, Pyrrhus, Acolyte of Pan\* | Price of Legacy, Satyr, Panic | Pan, Golden Hind, Sarpedon |
 | **Prometheus** (held back) | Pay with your life for fire | Cadmus\*, Korybant\*, Atropos\*, Acolyte of Hephaestus\* | Price of Renewal, Strix\*, Machaira\* | Icarus, Medea, Lightning |
 
-## Two are held back: their rituals never stop
+## Prometheus is held back: his ritual never stops
 
-Artemis and Prometheus are written, but not offered (`HeldBack` in the code). Each ritual pays for itself, so it can be
-used without end, and as a starting devotion it wins every fight of the run on the first turn or two:
+Prometheus is written, but not offered (`HeldBack` in the code). His ritual pays for itself, so it can be used without
+end, and as a starting devotion it would win every fight of the run on the first turn or two. At 2 Blood (Stefan, 29 Dec;
+was 1 Blood, 1 Scroll) it still does: the First Flame's 3 damage to the opponent makes 3 Blood even at full life, so each
+use ends 1 Blood up. Played out on a rule bench: 2 Blood became 10 in eight uses, for 24 damage.
 
-- **Prometheus Minor** (1 Blood, 1 Scroll): the First Flame's 3 damage gives 3 Blood and casting it gives the Scroll back.
-  Since 29 Dec it deals 1 damage to all your Followers instead of costing 2 life, which costs an empty row nothing.
-- **Artemis Minor** cost 1 Blood, 1 Bone and 1 Crop when this was measured: the sacrifice gave the Bone back, the Hound
-  arriving the Crop, and its attack the Blood. The simulated player used it 15 times in one turn. **At 2 Blood and 2 Crop
-  (Stefan, 29 Dec) each use loses offerings,** so it may be ready to offer. Not simulated again yet.
+**This is true wherever it turns up**, so temples and events can already hand a player Prometheus in a Hubris run.
+**Pitch:** it costs 2 Scroll. The First Flame gives back only one, so each use loses one. Then delete the `HeldBack` line.
 
-**This is true wherever they turn up**, so temples and events can already hand a player Prometheus in a Hubris run.
-**Pitch,** one number: Prometheus costs 2 Scroll, so each lap loses one. Then delete the `HeldBack` lines.
+**Artemis was held back too,** while her ritual cost 1 Blood, 1 Bone and 1 Crop: the sacrifice gave the Bone back, the
+Hound arriving the Crop, and its attack the Blood. At 2 Blood and 2 Crop each use loses offerings, so she is offered
+(Stefan, 29 Dec). Not simulated again yet.
 
 ## What the simulator says
 
-Measured before the 29 Dec ritual changes (Artemis, Hecate, the Muse, Prometheus). Batch *07_devotions_f4*: every devotion with three different draws (no trinket) against the nine act 1 enemies at floor 4,
+Measured before the 29 Dec ritual changes (Artemis, Hecate, the Muse, Prometheus, the limit of 10 Gold). Batch *07_devotions_f4*: every devotion with three different draws (no trinket) against the nine act 1 enemies at floor 4,
 27 fights each, so a gap under about 20 points means little. The simulated player undervalues drawing and saving.
 
 | Win rate | Devotions |

@@ -1143,7 +1143,7 @@ public class Calchas : Follower
         SetBaseStats(1, 6);
         inherentValue = 1;
 
-        Text = "When an adjacent Follower kills: Gain a Scry";
+        Text = "When an adjacent Follower kills: Gain a free Scry";
         Icon = IconType.Sickle;
         AffectsAdjacent = true;
 
@@ -2491,7 +2491,7 @@ public class Chimera : Follower
     }
 }
 
-// When an adjacent Follower enters: Get a Confusion spell
+// When an adjacent Follower enters: Gain a Confusion
 public class Sphinx : Follower
 {
     public Sphinx() : base()
@@ -2510,7 +2510,7 @@ public class Sphinx : Follower
         SetBaseStats(2, 5);
         inherentValue = 1;
 
-        Text = "When an adjacent Follower enters: Get a Confusion spell";
+        Text = "When an adjacent Follower enters: Gain a Confusion";
         Icon = IconType.Horn;
         AffectsAdjacent = true;
 

@@ -278,7 +278,7 @@ public static class HubrisGods
 
         foreach (OfferingType type in new List<OfferingType>(enemy.Offerings.Keys))
             enemy.Offerings[type] = 0;
-        enemy.Offerings[OfferingType.Gold] = enemy.GoldPerTurn;
+        enemy.Offerings[OfferingType.Gold] = Mathf.Min(enemy.GoldPerTurn, Player.MaxGold);
         foreach (OfferingType type in new List<OfferingType>(enemy.FollowerCostReductions.Keys))
             enemy.FollowerCostReductions[type] = 0;
         foreach (OfferingType type in new List<OfferingType>(enemy.RitualCostReductions.Keys))

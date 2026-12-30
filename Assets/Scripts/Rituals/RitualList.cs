@@ -488,13 +488,13 @@ public class AresMajorEffectDef : StaticPlayerEffect
     }
 }
 
-// When one of your Followers draws blood, get a free spell with cost equal to the damage dealt
+// When one of your Followers draws blood, gain a free spell with cost equal to the damage dealt
 public class AthenaMajor : Ritual
 {
     public AthenaMajor()
     {
         Name = "Athena\nMajor";
-        Description = "When one of your Followers draws blood, get a free spell with cost equal to the damage dealt";
+        Description = "When one of your Followers draws blood, gain a free spell with cost equal to the damage dealt";
 
         if (Controller.BlitzMode)
         {
@@ -592,7 +592,7 @@ public class AthenaMajorEffectDef : StaticPlayerEffect
     }
     protected override string GetDescription()
     {
-        return "When one of your Followers draws blood, you get a free spell with cost equal to the damage dealt";
+        return "When one of your Followers draws blood, gain a free spell with cost equal to the damage dealt";
     }
 }
 
@@ -996,14 +996,14 @@ public class HadesMajorEffectDef : StaticPlayerEffect
     }
 }
 
-// When one of target Player's Followers dies, get a copy of every spell that Player cast on on it. The copies cost 1 less.
+// When one of target Player's Followers dies, gain a copy of every spell that Player cast on on it. The copies cost 1 less.
 public class HephaestusMajor : Ritual
 {
     public HephaestusMajor()
     {
         Name = "Hephaestus\nMajor";
-        Description = "When one of your Followers dies, get a copy of every spell cast on it. The copies cost 1 less.";
-        //Description = "When one of target Player's Followers dies, get a copy of every spell that Player cast on on it. The copies cost 1 less.";
+        Description = "When one of your Followers dies, gain a copy of every spell cast on it. The copies cost 1 less.";
+        //Description = "When one of target Player's Followers dies, gain a copy of every spell that Player cast on on it. The copies cost 1 less.";
         
         if (Controller.BlitzMode)
         {
@@ -1101,7 +1101,7 @@ public class HephaestusMajorEffectDef : StaticPlayerEffect
     }
     protected override string GetDescription()
     {
-        return "When one of your Followers dies, get a copy of every spell cast on it. The copies cost 1 less.";
+        return "When one of your Followers dies, gain a copy of every spell cast on it. The copies cost 1 less.";
     }
 }
 

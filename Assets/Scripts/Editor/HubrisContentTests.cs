@@ -156,9 +156,9 @@ public static partial class HubrisContentTests
         b.Eq(b.Gold, 5, "Fleece gold");
         b.Eq(b.H.Health, 25, "Ambrosia life");
         b.NextTurn();
-        int gold = b.Gold;
+        b.H.Offerings[OfferingType.Gold] = 0;
         b.Use<PanMinor>();
-        b.Eq(b.Gold, gold + 1, "Fleece starts over next turn");
+        b.Eq(b.Gold, 1, "Fleece starts over next turn");
     }
 
     static void PeltastTrumpetAndLyre(Bench b)

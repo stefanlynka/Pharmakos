@@ -206,6 +206,30 @@ public static partial class HubrisContentTests
         b.Eq(b.H.Hand.Count, 2, "2 cards");
     }
 
+    static void GoldStopsAtTen(Bench b)
+    {
+        foreach (Player player in new[] { b.H, b.A })
+        {
+            player.GoldPerTurn = 4;
+            player.Offerings[OfferingType.Gold] = 8;
+        }
+        int income = -1;
+        b.H.OnGoldIncome += amount => income = amount;
+        b.NextTurn();
+        b.Eq(b.Gold + "/" + b.A.Offerings[OfferingType.Gold], "10/10", "a turn's Gold, both sides");
+        b.Eq(income, 2, "the counter's +X is what was gained");
+        b.H.Offerings[OfferingType.Gold] = 9;
+        b.S.ActionHandler.AddAction(new CreateOfferingAction(b.H, OfferingType.Gold, 3, b.H.ITargetID, b.H.ITargetID));
+        b.Eq(b.Gold, 10, "a card's Gold");
+        b.S.ActionHandler.AddAction(new ChangeResourceAction(b.H, OfferingType.Gold, 1));
+        b.Eq(b.Gold, 10, "at the limit");
+        b.S.ActionHandler.AddAction(new ChangeResourceAction(b.H, OfferingType.Crop, 14));
+        b.Eq(b.Crop, 14, "offerings have no limit");
+        b.H.GoldPerTurn = 13;
+        b.NextTurn();
+        b.Eq(b.Gold, 10, "more than 10 a turn");
+    }
+
     // ------------------------------------------------------------------------------------- one more time ---
 
     static void EosphorusStartOfTurn(Bench b)
@@ -323,6 +347,7 @@ public static partial class HubrisContentTests
         b.NextTurn();
         AgedWine wine = b.H.Hand.OfType<AgedWine>().First();
         b.Check(wine.GetText().StartsWith("Gain 3"), "text: " + wine.GetText());
+        b.H.Offerings[OfferingType.Gold] = 0;
         int gold = b.Gold;
         b.Cast(wine);
         b.Eq(b.Gold - gold, 3, "Gold");

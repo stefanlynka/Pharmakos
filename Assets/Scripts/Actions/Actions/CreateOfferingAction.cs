@@ -12,7 +12,7 @@ public class CreateOfferingAction : GameAction
     public int SourceID;
     public int DestinationID;
     public bool Animate;
-    int made; // Amount after doubling (Dionysus Major), for the tokens
+    int made; // Amount after doubling (Dionysus Major) and the Gold limit, for the tokens
 
     public CreateOfferingAction(Player owner, OfferingType offering, int amount, int sourceID, int destinationID, bool animate = true)
     {
@@ -41,7 +41,7 @@ public class CreateOfferingAction : GameAction
     {
         if (Owner != null)
         {
-            made = Owner.Collects(Offering) ? Owner.MultipliedOffering(Offering, Amount) : 0;
+            made = Owner.Collects(Offering) ? Owner.RoomFor(Offering, Owner.MultipliedOffering(Offering, Amount)) : 0;
             Owner.ChangeOffering(Offering, made);
         }
 

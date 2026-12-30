@@ -295,7 +295,7 @@ public class SibyllineLeaves : BuiltSpell
 
 public class Echo : BuiltSpell
 {
-    const string Rule = "Gain a copy of the last spell you cast this turn (not an Echo). It costs 0 Gold";
+    const string Rule = "Gain a free copy of the last spell you cast this turn (not an Echo)";
 
     public Echo() : base("Echo", 0, Rule, "Reflection") { }
 
