@@ -544,6 +544,7 @@ public class Controller : MonoBehaviour
         ProgressionHandler.LoadEnemy(Player2);
         BossPhases.OnFightStart(ProgressionHandler.CurrentEnemy);
         RuleMarks.Ensure();
+        ProtectedMarks.Ensure();
         ProgressionHandler.RecordLastFoughtEnemy();
         if (!IsTestChamber)
             EncounterRecord.Note(ProgressionHandler.CurrentEnemy);

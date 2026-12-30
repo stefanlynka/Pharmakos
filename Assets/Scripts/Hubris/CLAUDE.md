@@ -222,7 +222,8 @@ These are the only places outside this folder that know about it:
 - **Ripening** (`IRipens`), Pithos storing and Hera Minor's keep all run before the offerings are zeroed.
 - **`Card.StateKey`:** give a card one if it carries hidden state (Ripeness, what the Pithos holds), so the AI's
   `StateSignature` tells two boards apart.
-- **`StaticEffect.Protected`** (Athena Minor) stops damage and `Die()`, but not a sacrifice.
+- **`StaticEffect.Protected`** (Athena Minor) stops damage and `Die()`, but not a sacrifice. `ProtectedMarks` puts an owl
+  (`Resources/Hubris/ProtectedMark`) on the corner of every Protected card, read from the model once the player's turn has settled.
 - **Rule checks:** in play mode, `Controller.Instance.StartTestChamber(); return HubrisContentTests.Run();` (72 checks, in
   `Assets/Scripts/Editor/HubrisContentTests*.cs`). Add one with each new piece. Test chamber setups: "One more time",
   "Ripening and hoarding", "Companions", "Anathemas", "Life as a cost", "Discarding". Load a setup a few seconds after
