@@ -132,7 +132,7 @@ public partial class ProgressionHandler
 
         // Everything you play and every death costs you.
         PlayerDetails furies = AddEncounter(DeckName.Furies, 2, "The Furies", DeckName.Throne,
-            new Alecto(), new Megaera(), new Tisiphone(), new Vengeance(), new PriceOfReprisal(), new RiverStyx());
+            new Alecto(), new Megaera(), new Tisiphone(), new Vengeance(), new PriceOfReprisal(), new RiverStyx(), new Erinyes());
         SetPool(furies, early, new WingsOfIcarusTrinket(), null, null, Row(new Megaera(), new Siren(), new Shade()),
             MakeDeck(C<Alecto>(1), C<Megaera>(3), C<Tisiphone>(2), C<Erinyes>(1), C<Keres>(2), C<Siren>(4), C<Shade>(4), C<Vengeance>(1)));
         SetPool(furies, late, new WingsOfIcarusTrinket(), new AresMinor(), null, Row(new Siren(), new Megaera(), new Tisiphone(), new Siren()),
@@ -148,7 +148,7 @@ public partial class ProgressionHandler
 
         // The heroes of Troy, at rest and at full strength.
         PlayerDetails elysium = AddEncounter(DeckName.Elysium, 2, "Elysium", DeckName.Troy,
-            new Achilles(), new Patroclus(), new Hector(), new Sarpedon(), new Diomedes(), new Menelaus(), new Agamemnon(), new Pyrrhus(), new ShieldOfAjax(), new HarpeOfPerseus());
+            new Achilles(), new Patroclus(), new Hector(), new Sarpedon(), new Diomedes(), new Menelaus(), new Agamemnon(), new Pyrrhus(), new Calchas(), new ShieldOfAjax(), new HarpeOfPerseus());
         SetPool(elysium, early, new AresMajorTrinket(), new AthenaMajor(), null, Row(new Hoplite(), new Patroclus(), new Diomedes()),
             MakeDeck(C<Achilles>(1), C<Patroclus>(3), C<Hector>(1), C<Sarpedon>(2), C<Diomedes>(2), C<Menelaus>(2), C<Agamemnon>(1), C<Pyrrhus>(2), C<Hoplite>(3), C<ShieldOfAjax>(2)));
         SetPool(elysium, late, new AresMajorTrinket(), new AthenaMajor(), null, Row(new Hoplite(), new Achilles(), new Patroclus(), new Hector()),
@@ -164,7 +164,7 @@ public partial class ProgressionHandler
 
         // Everything burns a little, every turn. Small Followers don't last.
         PlayerDetails phlegethon = AddEncounter(DeckName.Phlegethon, 2, "The River of Fire", DeckName.Cyclops,
-            new RiverOfFire(), new CinderShade(), new BronzeBull(), new Chimera(), new Icarus(), new Lightning(), new PriceOfReprisal());
+            new RiverOfFire(), new CinderShade(), new BronzeBull(), new Chimera(), new Icarus(), new Erinyes(), new Lightning(), new PriceOfReprisal());
         SetPool(phlegethon, early, new TheRiverBurnsTrinket(), new PrometheusMinor(), null, Row(new CinderShade(), new Meleager(), new CinderShade()),
             MakeDeck(C<RiverOfFire>(1), C<CinderShade>(5), C<BronzeBull>(1), C<Icarus>(2), C<Meleager>(2), C<Shade>(5), C<ThrowStone>(2)));
         SetPool(phlegethon, late, new WingsOfIcarusTrinket(), new PrometheusMinor(), new TheRiverBurnsTrinket(), Row(new CinderShade(), new RiverOfFire(), new Meleager(), new CinderShade()),

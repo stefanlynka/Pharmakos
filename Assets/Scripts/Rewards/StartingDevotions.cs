@@ -6,7 +6,9 @@ using System.Collections.Generic;
 /// same shape, so any two devotions are a fair choice, and a run draws one card from each of the three groups:
 /// - Synergy: three cards that work with this ritual, and the god's Acolyte (rare).
 /// - Cheap: a Price Of card, a Follower and a spell, each 0 or 1 Gold.
-/// - Big: three cards of 2 Gold or more, to build towards.
+/// - Scaling: three cards whose trigger can go off several times a turn and leads to offerings (CardRewardOffers.IsScaling),
+///   chosen to fit what the ritual costs or does. So every devotion starts the run with a combo to build on.
+/// Nothing costs more than 4 Gold.
 /// </summary>
 public sealed class StartingDevotion
 {
@@ -14,12 +16,12 @@ public sealed class StartingDevotion
     public string Line;
     public Func<Card>[] Synergy;
     public Func<Card>[] Cheap;
-    public Func<Card>[] Big;
+    public Func<Card>[] Scaling;
 
     /// <summary>Written, but not offered: the ritual isn't safe to hold from the first fight. The entry says why.</summary>
     public bool HeldBack;
 
-    public Func<Card>[][] Groups => new[] { Synergy, Cheap, Big };
+    public Func<Card>[][] Groups => new[] { Synergy, Cheap, Scaling };
 }
 
 /// <summary>
@@ -40,107 +42,108 @@ public static class StartingDevotions
             Ritual = () => new ZeusMinor(), Line = "Copy your best Followers",
             Synergy = new Func<Card>[] { () => new Atalanta(), () => new Patroclus(), () => new Endymion(), () => new AcolyteOfZeus() },
             Cheap = new Func<Card>[] { () => new PriceOfReprisal(), () => new Toxotes(), () => new Smite() },
-            Big = new Func<Card>[] { () => new Sarpedon(), () => new GoldenHind(), () => new Lightning() },
+            Scaling = new Func<Card>[] { () => new Sphinx(), () => new Erinyes(), () => new Moros() },
         },
         new StartingDevotion
         {
             Ritual = () => new HadesMinor(), Line = "Bring back your dead",
-            Synergy = new Func<Card>[] { () => new Charon(), () => new Corridor(), () => new Erinyes(), () => new AcolyteOfHades() },
+            Synergy = new Func<Card>[] { () => new Corridor(), () => new RiverStyx(), () => new Vengeance(), () => new AcolyteOfHades() },
             Cheap = new Func<Card>[] { () => new PriceOfWealth(), () => new TrojanHorse(), () => new Polyandrion() },
-            Big = new Func<Card>[] { () => new Vengeance(), () => new Charybdis(), () => new RiverStyx() },
+            Scaling = new Func<Card>[] { () => new Erinyes(), () => new Charon(), () => new Thanatos() },
         },
         new StartingDevotion
         {
             Ritual = () => new AphroditeMinor(), Line = "Lure your enemies away",
-            Synergy = new Func<Card>[] { () => new Asclepius(), () => new Lamia(), () => new Endymion(), () => new AcolyteOfAphrodite() },
+            Synergy = new Func<Card>[] { () => new Lamia(), () => new Endymion(), () => new Paris(), () => new AcolyteOfAphrodite() },
             Cheap = new Func<Card>[] { () => new PriceOfRenewal(), () => new Satyr(), () => new Restoration() },
-            Big = new Func<Card>[] { () => new Menelaus(), () => new Paris(), () => new Empusa() },
+            Scaling = new Func<Card>[] { () => new Asclepius(), () => new Empusa(), () => new Cadmus() },
         },
         new StartingDevotion
         {
             Ritual = () => new HermesMinor(), Line = "Steal your opponent's cards",
-            Synergy = new Func<Card>[] { () => new Melpomene(), () => new Sphinx(), () => new Thamyris(), () => new AcolyteOfHermes() },
+            Synergy = new Func<Card>[] { () => new Reflection(), () => new PropheticDraught(), () => new Pyrrhus(), () => new AcolyteOfHermes() },
             Cheap = new Func<Card>[] { () => new PriceOfKnowledge(), () => new MareOfDiomedes(), () => new Talaria() },
-            Big = new Func<Card>[] { () => new Achilles(), () => new Pyrrhus(), () => new Reflection() },
+            Scaling = new Func<Card>[] { () => new Melpomene(), () => new Sphinx(), () => new Thamyris() },
         },
         new StartingDevotion
         {
             Ritual = () => new HestiaMinor(), Line = "Make many small Followers strong",
-            Synergy = new Func<Card>[] { () => new DragonTeeth(), () => new OracleOfDelphi(), () => new Triptolemus(), () => new AcolyteOfHestia() },
+            Synergy = new Func<Card>[] { () => new DragonTeeth(), () => new OracleOfDelphi(), () => new Agamemnon(), () => new AcolyteOfHestia() },
             Cheap = new Func<Card>[] { () => new PriceOfLegacy(), () => new TrojanHorse(), () => new LastingGift() },
-            Big = new Func<Card>[] { () => new Agamemnon(), () => new Menelaus(), () => new Hippolyta() },
+            Scaling = new Func<Card>[] { () => new Sphinx(), () => new Melpomene(), () => new Triptolemus() },
         },
         new StartingDevotion
         {
             Ritual = () => new ApolloMinor(), Line = "Save up for one great turn",
-            Synergy = new Func<Card>[] { () => new Cassandra(), () => new OracleOfDelphi(), () => new Calchas(), () => new AcolyteOfApollo() },
+            Synergy = new Func<Card>[] { () => new Cassandra(), () => new OracleOfDelphi(), () => new Paris(), () => new AcolyteOfApollo() },
             Cheap = new Func<Card>[] { () => new PriceOfProfit(), () => new Toxotes(), () => new Scry() },
-            Big = new Func<Card>[] { () => new Helios(), () => new Sarpedon(), () => new Paris() },
+            Scaling = new Func<Card>[] { () => new Calchas(), () => new Asclepius(), () => new Thamyris() },
         },
         new StartingDevotion
         {
             Ritual = () => new AresMinor(), Line = "Attack the moment you arrive",
-            Synergy = new Func<Card>[] { () => new DragonTeeth(), () => new Patroclus(), () => new Cadmus(), () => new AcolyteOfAres() },
+            Synergy = new Func<Card>[] { () => new DragonTeeth(), () => new Patroclus(), () => new Agamemnon(), () => new AcolyteOfAres() },
             Cheap = new Func<Card>[] { () => new PriceOfReprisal(), () => new TrojanHorse(), () => new HarpeOfPerseus() },
-            Big = new Func<Card>[] { () => new Diomedes(), () => new Agamemnon(), () => new Pyrrhus() },
+            Scaling = new Func<Card>[] { () => new Calchas(), () => new Erinyes(), () => new Cadmus() },
         },
         new StartingDevotion
         {
             Ritual = () => new MuseMinor(), Line = "Cast spells, draw more",
-            Synergy = new Func<Card>[] { () => new Melpomene(), () => new Calchas(), () => new Thamyris(), () => new AcolyteOfTheMuse() },
+            Synergy = new Func<Card>[] { () => new Cassandra(), () => new Reflection(), () => new Atalanta(), () => new AcolyteOfTheMuse() },
             Cheap = new Func<Card>[] { () => new PriceOfInspiration(), () => new Siren(), () => new Scry() },
-            Big = new Func<Card>[] { () => new Achilles(), () => new Cassandra(), () => new Reflection() },
+            Scaling = new Func<Card>[] { () => new Melpomene(), () => new Calchas(), () => new Thamyris() },
         },
         new StartingDevotion
         {
             Ritual = () => new PoseidonMinor(), Line = "Drown the weak",
             Synergy = new Func<Card>[] { () => new Drown(), () => new Corridor(), () => new TrojanHorse(), () => new AcolyteOfPoseidon() },
             Cheap = new Func<Card>[] { () => new PriceOfReprisal(), () => new MareOfDiomedes(), () => new ThrowStone() },
-            Big = new Func<Card>[] { () => new Charybdis(), () => new Gorgon(), () => new Vengeance() },
+            Scaling = new Func<Card>[] { () => new Erinyes(), () => new Melpomene(), () => new Adonis() },
         },
         new StartingDevotion
         {
             Ritual = () => new DionysusMinor(), Line = "Give up one Follower for a feast",
             Synergy = new Func<Card>[] { () => new Maenad(), () => new Endymion(), () => new Korybant(), () => new AcolyteOfDionysus() },
             Cheap = new Func<Card>[] { () => new PriceOfRenewal(), () => new Satyr(), () => new AgedWine() },
-            Big = new Func<Card>[] { () => new Pan(), () => new Medea(), () => new Empusa() },
+            Scaling = new Func<Card>[] { () => new Melpomene(), () => new Empusa(), () => new Adonis() },
         },
 
         // The rituals below come with Hubris.
         new StartingDevotion
         {
             Ritual = () => new ArtemisMinor(), Line = "Trade Followers for Hounds",
-            Synergy = new Func<Card>[] { () => new Atalanta(), () => new Endymion(), () => new Adonis(), () => new AcolyteOfArtemis() },
+            Synergy = new Func<Card>[] { () => new Atalanta(), () => new Endymion(), () => new GoldenHind(), () => new AcolyteOfArtemis() },
             Cheap = new Func<Card>[] { () => new PriceOfWealth(), () => new Boar(), () => new ReleasePrey() },
-            Big = new Func<Card>[] { () => new GoldenHind(), () => new Agamemnon(), () => new Hippolyta() },
+            Scaling = new Func<Card>[] { () => new Erinyes(), () => new Adonis(), () => new Triptolemus() },
         },
         new StartingDevotion
         {
             Ritual = () => new AthenaMinor(), Line = "Send in one hero nobody can hurt",
-            Synergy = new Func<Card>[] { () => new HarpeOfPerseus(), () => new Pyrrhus(), () => new Calchas(), () => new AcolyteOfAthena() },
+            Synergy = new Func<Card>[] { () => new HarpeOfPerseus(), () => new Pyrrhus(), () => new Diomedes(), () => new AcolyteOfAthena() },
             Cheap = new Func<Card>[] { () => new PriceOfKnowledge(), () => new Chariot(), () => new ShieldOfAjax() },
-            Big = new Func<Card>[] { () => new Diomedes(), () => new Achilles(), () => new Gorgon() },
+            Scaling = new Func<Card>[] { () => new Calchas(), () => new Asclepius(), () => new Empusa() },
         },
         new StartingDevotion
         {
             Ritual = () => new HecateMinor(), Line = "Throw your hand away for a new one",
-            Synergy = new Func<Card>[] { () => new Penelope(), () => new SibylOfCumae(), () => new SibyllineLeaves(), () => new AcolyteOfHecate() },
+            Synergy = new Func<Card>[] { () => new SibyllineLeaves(), () => new PropheticDraught(), () => new Medea(), () => new AcolyteOfHecate() },
             Cheap = new Func<Card>[] { () => new PriceOfInspiration(), () => new Strix(), () => new BloodOath() },
-            Big = new Func<Card>[] { () => new Medea(), () => new Empusa(), () => new Scylla() },
+            Scaling = new Func<Card>[] { () => new Penelope(), () => new SibylOfCumae(), () => new Empusa() },
         },
         new StartingDevotion
         {
             Ritual = () => new HephaestusMinor(), Line = "Arm your Followers for free",
-            Synergy = new Func<Card>[] { () => new Asclepius(), () => new Atropos(), () => new Patroclus(), () => new AcolyteOfHephaestus() },
+            Synergy = new Func<Card>[] { () => new Patroclus(), () => new Achilles(), () => new Icarus(), () => new AcolyteOfHephaestus() },
             Cheap = new Func<Card>[] { () => new PriceOfProfit(), () => new Corridor(), () => new HarpeOfPerseus() },
-            Big = new Func<Card>[] { () => new Achilles(), () => new Icarus(), () => new Lightning() },
+            Scaling = new Func<Card>[] { () => new Asclepius(), () => new Atropos(), () => new Thamyris() },
         },
         new StartingDevotion
         {
+            // Not Moros: each Panic's hit would summon a Doomed, and that pays for the next Panic (up to 5 a turn).
             Ritual = () => new PanMinor(), Line = "Attack more than once",
             Synergy = new Func<Card>[] { () => new Echo(), () => new Maenad(), () => new Pyrrhus(), () => new AcolyteOfPan() },
             Cheap = new Func<Card>[] { () => new PriceOfLegacy(), () => new Satyr(), () => new Panic() },
-            Big = new Func<Card>[] { () => new Pan(), () => new GoldenHind(), () => new Sarpedon() },
+            Scaling = new Func<Card>[] { () => new Calchas(), () => new Empusa(), () => new Triptolemus() },
         },
         new StartingDevotion
         {
@@ -149,9 +152,9 @@ public static class StartingDevotions
             // hits Followers (29 Dec 2026), it no longer does, so it may be ready: Stefan's call.
             HeldBack = true,
             Ritual = () => new PrometheusMinor(), Line = "Pay with your life for fire",
-            Synergy = new Func<Card>[] { () => new Cadmus(), () => new Korybant(), () => new Atropos(), () => new AcolyteOfHephaestus() },
+            Synergy = new Func<Card>[] { () => new Korybant(), () => new Icarus(), () => new Lightning(), () => new AcolyteOfHephaestus() },
             Cheap = new Func<Card>[] { () => new PriceOfRenewal(), () => new Strix(), () => new Machaira() },
-            Big = new Func<Card>[] { () => new Icarus(), () => new Medea(), () => new Lightning() },
+            Scaling = new Func<Card>[] { () => new Erinyes(), () => new Cadmus(), () => new Atropos() },
         },
     };
 

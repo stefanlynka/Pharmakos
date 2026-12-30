@@ -8,7 +8,7 @@ public interface IRareCard { }
 /// How the Hubris prototype changes what a run can offer (Docs/Design/HubrisContent.md §17.8, §17.9). Only while
 /// <see cref="HubrisRules.Enabled"/>: release builds (Hubris off) keep today's pools and draws exactly, RNG calls included.
 /// - Cuts: cards that make nothing extra and trigger nothing leave the player's rewards and the shop (enemies keep them).
-/// - Homes: built Hubris cards join one fight's rewards (and so the shop).
+/// - Homes: built Hubris cards join a fight's rewards or two (and so the shop). Bosses give no cards, so none lives there.
 /// - General: built Acolytes join every fight's rewards and the shop.
 /// - Rituals: built Hubris rituals join the temples' offers.
 /// - Rarity: IRareCard cards weigh HubrisSettings.RareCardWeight against 1 for the rest. All the Acolytes together are
@@ -32,10 +32,16 @@ public static class HubrisPools
         [ProgressionHandler.DeckName.Hunt] = new Func<Card>[] { () => new Hygieia(), () => new Echo(), () => new Persephone() },
         [ProgressionHandler.DeckName.SeasideCliffs] = new Func<Card>[] { () => new Nekyia(), () => new Penelope(), () => new Hesperus() },
         [ProgressionHandler.DeckName.Caves] = new Func<Card>[] { () => new Strix(), () => new Eileithyia(), () => new Pomegranate() },
-        [ProgressionHandler.DeckName.Trials] = new Func<Card>[] { () => new Ichor(), () => new BloodOath(), () => new Eosphorus(), () => new SealedProphecy() },
+        [ProgressionHandler.DeckName.Trials] = new Func<Card>[] { () => new Ichor(), () => new BloodOath(), () => new Eosphorus(), () => new SealedProphecy(), () => new Thanatos() },
         [ProgressionHandler.DeckName.Troy] = new Func<Card>[] { () => new Polyandrion(), () => new Moros(), () => new PyreOfPatroclus() },
         [ProgressionHandler.DeckName.Bacchanalia] = new Func<Card>[] { () => new Triptolemus(), () => new Korybant(), () => new Adonis() },
-        [ProgressionHandler.DeckName.Throne] = new Func<Card>[] { () => new Thanatos() },
+        // The fights of the content push: a scaling card for each that has none of the base game's (CardRewardOffers.ScalingCards).
+        [ProgressionHandler.DeckName.Calydon] = new Func<Card>[] { () => new Adonis() },
+        [ProgressionHandler.DeckName.Colchis] = new Func<Card>[] { () => new Cadmus() },
+        [ProgressionHandler.DeckName.Aeaea] = new Func<Card>[] { () => new Penelope() },
+        [ProgressionHandler.DeckName.Tartarus] = new Func<Card>[] { () => new Thanatos() },
+        [ProgressionHandler.DeckName.HouseOfSleep] = new Func<Card>[] { () => new Moros() },
+        [ProgressionHandler.DeckName.HundredHanders] = new Func<Card>[] { () => new Atropos() },
     };
 
     static readonly Func<Card>[] General =

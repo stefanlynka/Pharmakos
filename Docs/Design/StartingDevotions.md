@@ -13,7 +13,29 @@ Every god has ten cards in three groups, and a run draws **one from each**, so a
 |---|---|---|
 | **Synergy** | Three that work with this ritual, and the god's Acolyte (rare: about 1 draw in 10) | Shows how the god plays |
 | **Cheap** (0 or 1 Gold) | A Price Of card, a Follower, a spell | Something to do on the first turns |
-| **Big** (2 Gold or more) | Three finishers | Something to build towards |
+| **Scaling** | Three of the scaling cards below | An engine to build a Hecatomb on |
+
+Nothing in a devotion costs more than 4 Gold (Stefan, 29 Dec).
+
+**Scaling** replaced a group of three finishers, Big, on 29 Dec (Stefan). A scaling card has a trigger that other cards can
+set off several times in one turn, and that leads to offerings. They are how a deck gets to a Hecatomb, so every devotion
+holds one. The list is `CardRewardOffers.ScalingCards`:
+
+| Set off by | Cards |
+|---|---|
+| Followers dying | Erinyes, Melpomene, Charon, Adonis\*, Thanatos\* |
+| Followers entering | Sphinx, Triptolemus\* |
+| Casting spells | Asclepius, Atropos\*, Thamyris\* |
+| Life changing | Cadmus\*, Moros\* |
+| Neighbours killing or dealing damage | Calchas, Empusa |
+| Discarding | Penelope\*, Sibyl of Cumae\* |
+
+Tisiphone counts too, but she's an act 2 card, so no devotion has her. Not scaling: cards that only grow (Sarpedon,
+Diomedes), and those that trigger once a turn or on their own attack (Strix, Golden Hind, Agamemnon).
+
+Each god's three were picked to pay for its ritual or to be set off by it, then for the myth (agent). The Synergy cards that
+moved to Scaling were replaced, mostly with the god's old finishers. **Pan doesn't get Moros:** each Panic's hit would summon
+a Doomed, and that pays for the next Panic, up to five times a turn from the first fight.
 
 Before, each god had five or six cards of no fixed mix, so one offer could be three cheap cards and the next three dear ones.
 
@@ -21,24 +43,24 @@ Before, each god had five or six cards of no fixed mix, so one offer could be th
 
 \* only in runs with Hubris on. Without Hubris the first ten gods are offered, and each group still has at least two cards.
 
-| God | How it plays (shown on the screen) | Synergy | Cheap | Big |
+| God | How it plays (shown on the screen) | Synergy | Cheap | Scaling |
 |---|---|---|---|---|
-| **Zeus** | Copy your best Followers | Atalanta, Patroclus, Endymion, Acolyte of Zeus\* | Price of Reprisal, Toxotes, Smite | Sarpedon, Golden Hind, Lightning |
-| **Hades** | Bring back your dead | Charon, Corridor, Erinyes, Acolyte of Hades\* | Price of Wealth, Trojan Horse, Polyandrion\* | Vengeance, Charybdis, River Styx |
-| **Aphrodite** | Lure your enemies away | Asclepius, Lamia, Endymion, Acolyte of Aphrodite\* | Price of Renewal, Satyr, Restoration | Menelaus, Paris, Empusa |
-| **Hermes** | Steal your opponent's cards | Melpomene, Sphinx, Thamyris\*, Acolyte of Hermes\* | Price of Knowledge, Mare of Diomedes, Talaria | Achilles, Pyrrhus, Reflection |
-| **Hestia** | Make many small Followers strong | Dragon Teeth, Oracle of Delphi, Triptolemus\*, Acolyte of Hestia\* | Price of Legacy, Trojan Horse, Lasting Gift | Agamemnon, Menelaus, Hippolyta |
-| **Apollo** | Save up for one great turn | Cassandra, Oracle of Delphi, Calchas, Acolyte of Apollo\* | Price of Profit, Toxotes, Scry | Helios, Sarpedon, Paris |
-| **Ares** | Attack the moment you arrive | Dragon Teeth, Patroclus, Cadmus\*, Acolyte of Ares\* | Price of Reprisal, Trojan Horse, Harpe of Perseus | Diomedes, Agamemnon, Pyrrhus |
-| **The Muse** | Cast spells, draw more | Melpomene, Calchas, Thamyris\*, Acolyte of the Muse\* | Price of Inspiration, Siren, Scry | Achilles, Cassandra, Reflection |
-| **Poseidon** | Drown the weak | Drown, Corridor, Trojan Horse, Acolyte of Poseidon\* | Price of Reprisal, Mare of Diomedes, Throw Stone | Charybdis, Gorgon, Vengeance |
-| **Dionysus** | Give up one Follower for a feast | Maenad, Endymion, Korybant\*, Acolyte of Dionysus\* | Price of Renewal, Satyr, Aged Wine | Pan, Medea, Empusa |
-| **Artemis** | Trade Followers for Hounds | Atalanta, Endymion, Adonis\*, Acolyte of Artemis\* | Price of Wealth, Boar, Release Prey | Golden Hind, Agamemnon, Hippolyta |
-| **Athena** | Send in one hero nobody can hurt | Harpe of Perseus, Pyrrhus, Calchas, Acolyte of Athena\* | Price of Knowledge, Chariot, Shield of Ajax | Diomedes, Achilles, Gorgon |
-| **Hecate** | Throw your hand away for a new one | Penelope\*, Sibyl of Cumae\*, Sibylline Leaves\*, Acolyte of Hecate\* | Price of Inspiration, Strix\*, Blood Oath\* | Medea, Empusa, Scylla |
-| **Hephaestus** | Arm your Followers for free | Asclepius, Atropos\*, Patroclus, Acolyte of Hephaestus\* | Price of Profit, Corridor, Harpe of Perseus | Achilles, Icarus, Lightning |
-| **Pan** | Attack more than once | Echo\*, Maenad, Pyrrhus, Acolyte of Pan\* | Price of Legacy, Satyr, Panic | Pan, Golden Hind, Sarpedon |
-| **Prometheus** (held back) | Pay with your life for fire | Cadmus\*, Korybant\*, Atropos\*, Acolyte of Hephaestus\* | Price of Renewal, Strix\*, Machaira\* | Icarus, Medea, Lightning |
+| **Zeus** | Copy your best Followers | Atalanta, Patroclus, Endymion, Acolyte of Zeus\* | Price of Reprisal, Toxotes, Smite | Sphinx, Erinyes, Moros\* |
+| **Hades** | Bring back your dead | Corridor, River Styx, Vengeance, Acolyte of Hades\* | Price of Wealth, Trojan Horse, Polyandrion\* | Erinyes, Charon, Thanatos\* |
+| **Aphrodite** | Lure your enemies away | Lamia, Endymion, Paris, Acolyte of Aphrodite\* | Price of Renewal, Satyr, Restoration | Asclepius, Empusa, Cadmus\* |
+| **Hermes** | Steal your opponent's cards | Reflection, Prophetic Draught, Pyrrhus, Acolyte of Hermes\* | Price of Knowledge, Wild Mares, Talaria | Melpomene, Sphinx, Thamyris\* |
+| **Hestia** | Make many small Followers strong | Dragon Teeth, Oracle of Delphi, Agamemnon, Acolyte of Hestia\* | Price of Legacy, Trojan Horse, Lasting Gift | Sphinx, Melpomene, Triptolemus\* |
+| **Apollo** | Save up for one great turn | Cassandra, Oracle of Delphi, Paris, Acolyte of Apollo\* | Price of Profit, Toxotes, Scry | Calchas, Asclepius, Thamyris\* |
+| **Ares** | Attack the moment you arrive | Dragon Teeth, Patroclus, Agamemnon, Acolyte of Ares\* | Price of Reprisal, Trojan Horse, Harpe of Perseus | Calchas, Erinyes, Cadmus\* |
+| **The Muse** | Cast spells, draw more | Cassandra, Reflection, Atalanta, Acolyte of the Muse\* | Price of Inspiration, Siren, Scry | Melpomene, Calchas, Thamyris\* |
+| **Poseidon** | Drown the weak | Drown, Corridor, Trojan Horse, Acolyte of Poseidon\* | Price of Reprisal, Wild Mares, Throw Stone | Erinyes, Melpomene, Adonis\* |
+| **Dionysus** | Give up one Follower for a feast | Maenad, Endymion, Korybant\*, Acolyte of Dionysus\* | Price of Renewal, Satyr, Aged Wine\* | Melpomene, Empusa, Adonis\* |
+| **Artemis** | Trade Followers for Hounds | Atalanta, Endymion, Golden Hind, Acolyte of Artemis\* | Price of Wealth, Boar, Release Prey | Erinyes, Adonis\*, Triptolemus\* |
+| **Athena** | Send in one hero nobody can hurt | Harpe of Perseus, Pyrrhus, Diomedes, Acolyte of Athena\* | Price of Knowledge, Chariot, Shield of Ajax | Calchas, Asclepius, Empusa |
+| **Hecate** | Throw your hand away for a new one | Sibylline Leaves\*, Prophetic Draught, Medea, Acolyte of Hecate\* | Price of Inspiration, Strix\*, Blood Oath\* | Penelope\*, Sibyl of Cumae\*, Empusa |
+| **Hephaestus** | Arm your Followers for free | Patroclus, Achilles, Icarus, Acolyte of Hephaestus\* | Price of Profit, Corridor, Harpe of Perseus | Asclepius, Atropos\*, Thamyris\* |
+| **Pan** | Attack more than once | Echo\*, Maenad, Pyrrhus, Acolyte of Pan\* | Price of Legacy, Satyr, Panic | Calchas, Empusa, Triptolemus\* |
+| **Prometheus** (held back) | Pay with your life for fire | Korybant\*, Icarus, Lightning, Acolyte of Hephaestus\* | Price of Renewal, Strix\*, Machaira\* | Erinyes, Cadmus\*, Atropos\* |
 
 ## Prometheus is held back, but may be ready
 
@@ -53,7 +75,8 @@ Hound arriving the Crop, and its attack the Blood. At 2 Blood and 2 Crop each us
 
 ## What the simulator says
 
-Measured before the 29 Dec ritual changes (Artemis, Hecate, the Muse, Prometheus, the limit of 10 Gold). Batch *07_devotions_f4*: every devotion with three different draws (no trinket) against the nine act 1 enemies at floor 4,
+Measured before the 29 Dec ritual changes (Artemis, Hecate, the Muse, Prometheus, the limit of 10 Gold) and before the
+Scaling group. Batch *07_devotions_f4*: every devotion with three different draws (no trinket) against the nine act 1 enemies at floor 4,
 27 fights each, so a gap under about 20 points means little. The simulated player undervalues drawing and saving.
 
 | Win rate | Devotions |

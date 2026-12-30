@@ -26,6 +26,30 @@ public static partial class HubrisContentTests
         }
     }
 
+    /// <summary>Every fight of this build can offer a scaling card, and every scaling card is offered by a fight. Half of them come with Hubris.</summary>
+    static void EveryFightCanOfferAScalingCard(Bench b)
+    {
+        if (!HubrisPools.Active) return;
+        var progression = new ProgressionHandler();
+        var offered = new HashSet<System.Type>();
+        int fights = 0;
+        foreach (ProgressionHandler.DeckName enemy in new List<ProgressionHandler.DeckName>(progression.DetailsByDeckName.Keys))
+        {
+            if (!progression.DetailsByDeckName[enemy].IsFightableEnemy) continue;
+            fights++;
+            progression.CurrentEnemy = enemy;
+            List<Card> scaling = progression.GetPossibleCardRewards().FindAll(CardRewardOffers.IsScaling);
+            b.Check(scaling.Count > 0, enemy + " offers no scaling card");
+            foreach (Card card in scaling) offered.Add(card.GetType());
+        }
+        b.Check(fights >= 9, "only " + fights + " fights");
+        foreach (System.Type type in CardRewardOffers.ScalingCards)
+        {
+            if (typeof(IActContent).IsAssignableFrom(type) && !ActSettings.Get().EncountersOn) continue;
+            b.Check(offered.Contains(type), "no fight offers " + type.Name);
+        }
+    }
+
     static void ActBossesGiveWhatTheirDescentSays(Bench b)
     {
         Descent before = Descents.ThisRun;

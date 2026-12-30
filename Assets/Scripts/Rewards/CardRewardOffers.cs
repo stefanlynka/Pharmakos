@@ -17,13 +17,18 @@ public static class CardRewardOffers
         () => new PriceOfReprisal(), () => new PriceOfRenewal(), () => new PriceOfLegacy(),
     };
 
-    // Followers whose stats, or their neighbours', keep growing as the fight goes on. Only those this run can offer
-    // are used (the shop's pool: Hubris cuts, act two and beaten gods included).
-    static readonly HashSet<Type> ScalingCards = new HashSet<Type>
+    /// <summary>
+    /// The scaling cards (Stefan, 29 Dec 2026): a trigger that other cards can set off several times in one turn, and that
+    /// leads to offerings (makes them, or a Follower, a free spell, a life change, Gold or a card that does). They're how a
+    /// deck gets to a Hecatomb, so every starting devotion holds one and every fight's rewards can offer one. Not cards that
+    /// only grow, nor those that trigger once a turn or once per attack of their own (Golden Hind, Agamemnon).
+    /// </summary>
+    public static readonly HashSet<Type> ScalingCards = new HashSet<Type>
     {
-        typeof(Maenad), typeof(Sarpedon), typeof(Diomedes), typeof(Hydra), typeof(Nereid),
-        typeof(Strix), typeof(Korybant), typeof(Nike),
-        typeof(Lampad), typeof(Tantalus), typeof(Sisyphus), typeof(PomegranateTree),
+        typeof(Erinyes), typeof(Melpomene), typeof(Charon), typeof(Sphinx), typeof(Asclepius), typeof(Calchas), typeof(Empusa),
+        typeof(Adonis), typeof(Thanatos), typeof(Triptolemus), typeof(Atropos), typeof(Thamyris),
+        typeof(Cadmus), typeof(Moros), typeof(Penelope), typeof(SibylOfCumae),
+        typeof(Tisiphone),
     };
 
     public static bool IsPriceOf(Card card) => Array.Exists(PriceOfCards, make => make().GetType() == card.GetType());

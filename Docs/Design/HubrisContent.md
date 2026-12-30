@@ -896,7 +896,7 @@ Calls made while building (Stefan was away; each is easy to change):
   on (editor and dev-build runs). Release builds offer exactly what they did. To ship them, tick
   `HubrisSettings.InReleaseBuilds`.
 - **Homes for the multipliers** (the page gave none): Thamyris at Delphi (the Muses' bard; Scroll), Triptolemus at the
-  Bacchanalia (Demeter's prince; Crop), Thanatos at the Throne (Bone). Atropos and Polyandrion are where §17.8 put them.
+  Bacchanalia (Demeter's prince; Crop), Thanatos at the Throne (Bone; since 29 Dec at the Trials and in Tartarus, as bosses give no cards). Atropos and Polyandrion are where §17.8 put them.
 - **The general pool** is every fight's card rewards plus the shop: the five built Acolytes join each fight's choices,
   weighted down as rare. Rarity uses one weight, `HubrisSettings.RareCardWeight` (1/3), in the inspector. With all
   eighteen Acolytes built that made about 4 in 10 cards offered an Acolyte, so together they are held down:
@@ -988,3 +988,28 @@ them, and the balance is untested.**
   middles. **Spoils of War** also pays on the enemy's turn.
 - **The Golden Touch** replaces the card for that fight only.
 - **Watch:** Fennel Stalk with Aphrodite's Girdle chains until your life is full. Keys of Hades has no cost limit.
+
+### 17.14 Scaling cards in every fight (29 Dec)
+
+Stefan's rule: every fight in both acts can offer at least one scaling card, and each scaling card is offered by at least
+one fight. What counts as scaling: [StartingDevotions.md](StartingDevotions.md). The homes are the agent's picks. **New** ones:
+
+| Fight | Card | Why there |
+|---|---|---|
+| Cyclops | Erinyes | They avenge guests who are harmed, and he eats his |
+| Trials | Charon, Thanatos\* | Heracles crossed Charon's river for his last labour, and wrestled Death for Alcestis |
+| Calydon | Adonis\* | A boar killed him |
+| Colchis | Cadmus\* | The teeth sown there are the rest of his dragon's |
+| Aeaea | Penelope\* | In the lost end of the Odyssey, Circe makes her immortal there |
+| Tartarus | Thanatos\* | Sisyphus is there for chaining him |
+| Furies | Erinyes | She is one, and she's in their deck |
+| House of Sleep | Moros\* | Doom is Sleep's brother |
+| Elysium | Calchas | The seer of the heroes who rest there |
+| River of Fire | Erinyes | It carries those who killed their kin |
+| Hundred-Handers | Atropos\* | Their rewards are mostly spells, which set her off |
+
+\* Hubris runs only. With Hubris off, ten fights still offer none: Bacchanalia, Troy, Seaside Cliffs, Delphi, Calydon, Colchis,
+Aeaea, Tartarus, House of Sleep and Hundred-Handers. Bosses give no cards, so the Throne is no longer anyone's home.
+
+Simulated card rewards and shops (6,000 to 20,000 runs, devotions left out), scaling cards seen: act 1 of the full game 3.3 to
+4.6, act 2 2.6 to 4.5, the demo 4.0 to 5.1. Fights whose offer holds none: about 60 to 70% before, about 40% now.

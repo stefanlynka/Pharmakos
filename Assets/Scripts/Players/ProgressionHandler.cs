@@ -445,6 +445,7 @@ public partial class ProgressionHandler
                 new PriceOfReprisal(),
                 new ThrowStone(),
                 new Endymion(),
+                new Erinyes(),
             }
         };
         DetailsByDeckName[DeckName.Bacchanalia] = new PlayerDetails
@@ -1154,6 +1155,7 @@ public partial class ProgressionHandler
                 new Chariot(),
                 new MareOfDiomedes(),
                 new Hippolyta(),
+                new Charon(),
                 new StygianPact(),
             }
         };
