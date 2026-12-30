@@ -164,7 +164,7 @@ public partial class ProgressionHandler
 
         // Everything burns a little, every turn. Small Followers don't last.
         PlayerDetails phlegethon = AddEncounter(DeckName.Phlegethon, 2, "The River of Fire", DeckName.Cyclops,
-            new RiverOfFire(), new CinderShade(), new BronzeBull(), new Chimera(), new Icarus(), new Erinyes(), new Lightning(), new PriceOfReprisal());
+            new RiverOfFire(), new CinderShade(), new BronzeBull(), new Chimera(), new Icarus(), new Erinyes(), new Charon(), new Lightning(), new PriceOfReprisal());
         SetPool(phlegethon, early, new TheRiverBurnsTrinket(), new PrometheusMinor(), null, Row(new CinderShade(), new Meleager(), new CinderShade()),
             MakeDeck(C<RiverOfFire>(1), C<CinderShade>(5), C<BronzeBull>(1), C<Icarus>(2), C<Meleager>(2), C<Shade>(5), C<ThrowStone>(2)));
         SetPool(phlegethon, late, new WingsOfIcarusTrinket(), new PrometheusMinor(), new TheRiverBurnsTrinket(), Row(new CinderShade(), new RiverOfFire(), new Meleager(), new CinderShade()),

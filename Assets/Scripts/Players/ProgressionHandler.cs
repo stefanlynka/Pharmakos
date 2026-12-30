@@ -446,6 +446,7 @@ public partial class ProgressionHandler
                 new ThrowStone(),
                 new Endymion(),
                 new Erinyes(),
+                new Asclepius(),
             }
         };
         DetailsByDeckName[DeckName.Bacchanalia] = new PlayerDetails

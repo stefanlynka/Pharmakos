@@ -56,7 +56,7 @@ public static partial class HubrisContentTests
         }
     }
 
-    /// <summary>Every fight of this build can offer a scaling card, and every scaling card is offered by a fight. Half of them come with Hubris.</summary>
+    /// <summary>Every fight of this build can offer a common (not rare) scaling card, and every scaling card is offered by a fight. Half of them come with Hubris.</summary>
     static void EveryFightCanOfferAScalingCard(Bench b)
     {
         if (!HubrisPools.Active) return;
@@ -69,7 +69,7 @@ public static partial class HubrisContentTests
             fights++;
             progression.CurrentEnemy = enemy;
             List<Card> scaling = progression.GetPossibleCardRewards().FindAll(CardRewardOffers.IsScaling);
-            b.Check(scaling.Count > 0, enemy + " offers no scaling card");
+            b.Check(scaling.Exists(card => !(card is IRareCard)), enemy + " offers no common scaling card");
             foreach (Card card in scaling) offered.Add(card.GetType());
         }
         b.Check(fights >= 9, "only " + fights + " fights");
