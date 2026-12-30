@@ -192,6 +192,10 @@ without beating its boss (*All Boons In Editor*). How it works: `Assets/Scripts/
 rest of the run, on top of the one you brought, whether or not you had unlocked it. The choice of trinket he floated with it
 isn't built: only worth adding if the boon alone feels thin.
 
+**Built 29 Dec 2026** (Stefan): in the Third Descent the act 2 boss gives its boon for the rest of the run too, and then a pick
+of one of three trinkets. The Styx is always the next stop, so the picked trinket crosses it like any other gift. The boon
+comes first, so with What You Leave Behind the two you don't take wait at the Styx, and you end up with all three.
+
 **What makes a good boon.** The two we have change how you shape the run, and they work by giving something up. So a boon
 changes a decision more than it adds power, turns the boss's rule or story to your side, and is safe to carry from the first
 stop. **Anything it takes from you, you choose** (Stefan: being robbed at random, at a bad time, is only frustrating).
@@ -255,7 +259,8 @@ should be useful in all three.
 The river swaps every trinket you carry for the ones you gave away, and the hammer is the only thing that gives a trinket
 away. Blessings, favours and anathemas are trinkets too, so without the rule below they're lost with the rest.
 
-- **Gifts cross** (Decided, Stefan, 26 Dec 2026; **built** with the boons): boons, blessings, favours, and anathemas with them. The river
+- **Gifts cross** (Decided, Stefan, 26 Dec 2026; **built** with the boons): boons, blessings, favours, and anathemas with them,
+  and the trinket picked from the act 2 boss. The river
   takes only what you found or bought.
 - **The hammer is closed during fights, and from the last boss before the Styx until you cross** (Decided, Stefan, 26 Dec
   2026; **built**). The trinket, the Status screen and the compendium all say so. Otherwise everything you were about to lose

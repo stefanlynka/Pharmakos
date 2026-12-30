@@ -124,7 +124,8 @@ public static class BossBoons
     }
 
     /// <summary>Whether the river leaves this with the player (Controller.ApplyStyxExchange, StyxHandler).</summary>
-    public static bool CrossesStyx(Trinket trinket) => trinket is IBoonContent || (On && IsGift(trinket));
+    public static bool CrossesStyx(Trinket trinket) =>
+        trinket is IBoonContent || trinket.GivenByBoss || (On && IsGift(trinket));
 
     /// <summary>The Road Not Taken's two boons: any two others that do something in this run, unlocked or not.</summary>
     public static List<Trinket> DrawForTheRoad(CustomRandom rng)
@@ -144,15 +145,21 @@ public static class BossBoons
     }
 
     /// <summary>
-    /// The boon a beaten boss gives for the rest of the run: act 1's, in a Descent that goes on past it. Null if it gives
-    /// none, or the player already carries it.
+    /// The boon a beaten boss gives for the rest of the run: an act boss's, in a Descent that goes on past it (act 1's in the
+    /// Second and Third, act 2's in the Third). Null if it gives none, or the player already carries it.
     /// </summary>
     public static Trinket GivenBy(ProgressionHandler.DeckName boss)
     {
-        if (!On || ActBosses.ActOf(boss) != 1 || (Descents.ThisRun != Descent.Second && Descents.ThisRun != Descent.Third)) return null;
+        int act = ActBosses.ActOf(boss);
+        if (!On || act == 0 || (int)Descents.ThisRun <= act) return null; // the Descent's number is the act it ends with, or the Throne's
         Boon boon = Array.Find(all, b => b.Boss == boss);
         return boon != null && boon.Usable && !boon.IsCarried ? boon.Make() : null;
     }
+
+    /// <summary>Act 2's boss also gives a pick of trinkets, after its boon, when the run goes on past it (the Third Descent). The Styx
+    /// is the very next stop, so the one picked crosses with the player (Trinket.GivenByBoss).</summary>
+    public static bool GivesTrinketPick(ProgressionHandler.DeckName boss) =>
+        ActBosses.ActOf(boss) == 2 && Descents.ThisRun == Descent.Third;
 
     /// <summary>
     /// The bosses a new map leaves out: those whose boons the run starts with. The Road Not Taken always does this;
@@ -191,7 +198,7 @@ public static class BossBoons
     }
 
     /// <summary>
-    /// Trinkets offered and not taken (starting devotions, the shop, the Archiereus): with What You Leave Behind they wait
+    /// Trinkets offered and not taken (starting devotions, the shop, the Archiereus, act 2's boss): with What You Leave Behind they wait
     /// at the Styx. A trinket you can only have one of waits once. Gods' gifts don't count.
     /// </summary>
     public static void LeaveBehind(IEnumerable<Trinket> trinkets)

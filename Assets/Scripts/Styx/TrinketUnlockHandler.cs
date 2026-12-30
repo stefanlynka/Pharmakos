@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Shown the first time the player defeats each boss that unlocks something (BossBoons), and when act 1's boss
+/// Shown the first time the player defeats each boss that unlocks something (BossBoons), and when an act's boss
 /// gives its boon for the rest of the run. The boon stands on StyxTrinketUnlockArea, with its name and effect on the
 /// plaque below it.
 /// </summary>

@@ -21,7 +21,7 @@ ends the run and unlocks the next for good. Design: `Docs/Design/StoryAndActs.md
   its Styx row.
 - **No Styx:** `StyxRunState.Record*` do nothing, the Status screen has no tabs, `Acts.LastBossBeforeStyxFloor` is never
   reached (so the hammer stays open), and What You Leave Behind isn't offered.
-- **Act 1's boss** gives its boon in the Second and Third (`BossBoons.GivenBy`), only after a fight that was just won:
+- **An act's boss** gives its boon when the run goes on past it: act 1's in the Second and Third, act 2's in the Third (`BossBoons.GivenBy`). Act 2's also gives a pick of three trinkets after it (`GivesTrinketPick`). Only after a fight that was just won:
   `CurrentEnemy` stays the last one fought through temples and shops.
 - **Winning:** `Controller.ApplyPostEncounterProgression` settles it first (`NoteWin`, save deleted), then shows the boon, then
   Success (`SuccessScreen.Words`; `None` keeps the scene's own text).

@@ -1546,7 +1546,7 @@ public class Controller : MonoBehaviour
 
     /// <summary>
     /// The first time each boss falls, its boon is unlocked for good (BossBoons) and shown on the
-    /// reveal screen before the usual post-encounter rewards. Act 1's boss also gives its boon for the
+    /// reveal screen before the usual post-encounter rewards. An act's boss also gives its boon for the
     /// rest of the run when the Descent goes on past it, unlocked before or not.
     /// </summary>
     private bool TryShowStyxTrinketUnlock(bool offerCardPackReward)
@@ -1598,6 +1598,11 @@ public class Controller : MonoBehaviour
 
         if (ProgressionHandler.IsCurrentEnemyBoss())
         {
+            if (offerCardPackReward && BossBoons.GivesTrinketPick(ProgressionHandler.CurrentEnemy))
+            {
+                GoToTrinketScreen();
+                return;
+            }
             StartNextLevel(useScreenTransition);
             return;
         }
@@ -2271,6 +2276,13 @@ public class Controller : MonoBehaviour
 
     public void ContinueFromTrinketReward()
     {
+        // A boss's trinket is its last reward: on to the map, whose own transition takes the screen down.
+        if (ProgressionHandler.IsCurrentEnemyBoss())
+        {
+            StartNextLevel();
+            return;
+        }
+
         ScreenTransitionAnimation transitionAnimation = new ScreenTransitionAnimation(null, () =>
         {
             if (TrinketRewardHandler != null)

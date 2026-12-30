@@ -5,6 +5,9 @@ using UnityEngine;
 
 public abstract class Trinket
 {
+    /// <summary>Picked as a boss's reward, so the Styx leaves it with the player (BossBoons.CrossesStyx). Saved; a copy starts without it.</summary>
+    public bool GivenByBoss;
+
     public string Name;
     public string Description;
     public Player Owner;

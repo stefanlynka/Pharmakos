@@ -215,8 +215,14 @@ public class TrinketRewardHandler : MonoBehaviour
         continuing = true;
 
         List<Trinket> selected = GetSelectedTrinkets();
+        // Act 2's boss (stages are a god's reward, whose trinkets are gifts by kind).
+        bool fromBoss = stages == null && Controller.Instance.ProgressionHandler.IsCurrentEnemyBoss();
         foreach (Trinket trinket in selected)
-            Controller.Instance.AddTrinket(trinket.MakeBaseCopy());
+        {
+            Trinket taken = trinket.MakeBaseCopy();
+            taken.GivenByBoss = fromBoss;
+            Controller.Instance.AddTrinket(taken);
+        }
 
         if (stages != null)
         {

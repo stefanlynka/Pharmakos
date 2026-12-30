@@ -20,7 +20,7 @@ old Styx trinkets, taken or left one by one, and the river swaps every trinket.
   `TrinketRewardHandler` and the starting devotions (held until the run starts, since that empties the Styx).
 - **The Road Not Taken:** a second step on the altar screen; `ActBosses` leaves the drawn boons' bosses out.
 
-- **Act 1's boss** also gives its boon mid-run in the Second and Third Descents (`BossBoons.GivenBy`; see
+- **An act's boss** also gives its boon mid-run: act 1's in the Second and Third Descents, act 2's in the Third, then a trinket pick that crosses the Styx (`BossBoons.GivenBy`, `GivesTrinketPick`, `Trinket.GivenByBoss`; see
   `Assets/Scripts/Descents`). `TrinketUnlockHandler.Reveal` picks the title and the plaque under it: unlocked, given, or both.
 
 ## Things to know

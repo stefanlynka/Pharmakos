@@ -136,6 +136,7 @@ public static class RunSave
         save.majorRitual = RitualName(details.MajorRituals, 0);
         save.minorRitual = RitualName(details.MinorRituals, 0);
         save.trinkets = TypeNames(details.Trinkets != null && details.Trinkets.ContainsKey(0) ? details.Trinkets[0] : null);
+        save.bossGivenTrinkets = TypeNames(details.Trinkets != null && details.Trinkets.ContainsKey(0) ? details.Trinkets[0].FindAll(trinket => trinket != null && trinket.GivenByBoss) : null);
 
         StyxRunState styx = controller.StyxRunState;
         if (styx != null)
@@ -181,6 +182,14 @@ public static class RunSave
         if (details.Trinkets == null)
             details.Trinkets = new Dictionary<int, List<Trinket>>();
         details.Trinkets[0] = TrinketsFromNames(save.trinkets);
+        if (save.bossGivenTrinkets != null)
+        {
+            foreach (string typeName in save.bossGivenTrinkets)
+            {
+                Trinket given = details.Trinkets[0].FindLast(trinket => !trinket.GivenByBoss && trinket.GetType().Name == typeName);
+                if (given != null) given.GivenByBoss = true;
+            }
+        }
         controller.RefreshLoadedRunFlags();
     }
 

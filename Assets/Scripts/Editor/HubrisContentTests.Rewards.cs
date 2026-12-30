@@ -26,6 +26,26 @@ public static partial class HubrisContentTests
         }
     }
 
+    static void ActBossesGiveWhatTheirDescentSays(Bench b)
+    {
+        Descent before = Descents.ThisRun;
+        try
+        {
+            foreach (Descent descent in new[] { Descent.None, Descent.First, Descent.Second, Descent.Third })
+            {
+                Descents.Resume(descent);
+                bool actOne = descent == Descent.Second || descent == Descent.Third, actTwo = descent == Descent.Third;
+                b.Eq(BossBoons.GivenBy(ProgressionHandler.DeckName.Serpent) != null, BossBoons.On && actOne, descent + ": the Serpent's boon");
+                b.Eq(BossBoons.GivenBy(ProgressionHandler.DeckName.Judges) != null, BossBoons.On && actTwo, descent + ": the Judges' boon");
+                b.Eq(BossBoons.GivenBy(ProgressionHandler.DeckName.Thanatos) != null, BossBoons.On && actTwo, descent + ": Thanatos's boon");
+                b.Eq(BossBoons.GivenBy(ProgressionHandler.DeckName.Throne) != null, false, descent + ": the Throne's boon");
+                b.Eq(BossBoons.GivesTrinketPick(ProgressionHandler.DeckName.Serpent), false, descent + ": the Serpent's trinkets");
+                b.Eq(BossBoons.GivesTrinketPick(ProgressionHandler.DeckName.Judges), actTwo, descent + ": the Judges' trinkets");
+            }
+        }
+        finally { Descents.Resume(before); }
+    }
+
     static void TheArchiereusRewardHoldsItsMix(Bench b)
     {
         var rng = new CustomRandom(777);

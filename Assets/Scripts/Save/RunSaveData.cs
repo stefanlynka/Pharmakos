@@ -60,4 +60,6 @@ public class RunSaveData
     public int hubrisBestTurn;
     // Added after v1; absent in older saves (empty -> no god beaten, so no god's cards in the shop).
     public List<string> hubrisBeatenGods = new List<string>();
+    // Added after v1; absent in older saves (empty -> no trinket was picked as a boss's reward). Some of `trinkets`.
+    public List<string> bossGivenTrinkets = new List<string>();
 }
