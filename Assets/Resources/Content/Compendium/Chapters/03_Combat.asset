@@ -69,8 +69,8 @@ MonoBehaviour:
     - Type: 0
       When: 0
       Text: Cards cost <b>Gold</b>, shown on the large dial in the corner. You gain
-        <b>4 Gold</b> each turn and keep what you don't spend, but you can never have
-        more than <b>10</b>.
+        <b>4 Gold</b> at the start of each turn and keep what you don't spend, but you
+        can never have more than <b>10</b>.
       Image: {fileID: 0}
       Caption: 
       ImageHeight: 0

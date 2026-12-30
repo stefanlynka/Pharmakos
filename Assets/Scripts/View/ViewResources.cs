@@ -22,9 +22,6 @@ public class ViewResources : MonoBehaviour
     private readonly Dictionary<OfferingType, int> displayedAmounts = new Dictionary<OfferingType, int>();
     private readonly Dictionary<OfferingType, int> reservedCollectCounts = new Dictionary<OfferingType, int>();
 
-    // Next turn's Gold is in the player's total from the end of their last turn; the counter leaves it out until their turn starts.
-    private int heldGoldIncome;
-
     private static readonly OfferingType[] AllOfferingTypes =
     {
         OfferingType.Gold,
@@ -38,7 +35,7 @@ public class ViewResources : MonoBehaviour
     {
         this.player = player;
 
-        GoldLabel.SetSummaryText("Used to play cards. Gain " + player.GoldPerTurn + " each turn and save what you don't spend, up to " + Player.MaxGold);
+        GoldLabel.SetSummaryText("Used to play cards. Gain " + player.GoldPerTurn + " at the start of your turn and save what you don't spend, up to " + Player.MaxGold);
         BloodLabel.SetSummaryText("When a Player's life changes on your turn, gain that much Blood");
         BonesLabel.SetSummaryText("When a Follower dies on your turn, gain one Bone");
         CropsLabel.SetSummaryText("When a Follower is summoned on your turn, gain one Crop");
@@ -58,9 +55,6 @@ public class ViewResources : MonoBehaviour
 
         player.OnOfferingsChange -= RefreshResources;
         player.OnOfferingsChange += RefreshResources;
-        player.OnGoldIncome -= HoldGoldIncome;
-        player.OnGoldIncome += HoldGoldIncome;
-        heldGoldIncome = 0;
 
         CollectEpoch++;
         pendingCollectReveals.Clear();
@@ -145,32 +139,22 @@ public class ViewResources : MonoBehaviour
         SyncRitualReadyState();
     }
 
-    private void HoldGoldIncome(int amount)
-    {
-        heldGoldIncome = amount;
-    }
-
     /// <summary>
-    /// The player's turn is starting: their held-back Gold joins the counter, with a "+X" floating off it.
+    /// Held Gold arrives all at once: it joins the counter, with a "+X" floating off it.
     /// </summary>
-    public void RevealGoldIncome()
+    public void RevealGold(int amount)
     {
-        int income = heldGoldIncome;
-        ForgetGoldIncome();
-        if (income > 0)
-            GoldLabel.PlayGain(income);
+        pendingCollectReveals[OfferingType.Gold] = Mathf.Max(0, GetPending(OfferingType.Gold) - amount);
+        displayedAmounts[OfferingType.Gold] = Mathf.Max(0, GetActualAmount(OfferingType.Gold) - GetPending(OfferingType.Gold));
+        ApplyDisplayedAmount(OfferingType.Gold);
+        ShowGoldGain(amount);
     }
 
-    /// <summary>Stops holding Gold back, without a "+X": the player's Gold was set afresh (a god or a boss's second form arrived).</summary>
-    public void ForgetGoldIncome()
+    /// <summary>A "+X" floats up off the Gold counter. Every Gold gain shows one, as its Gold reaches the counter.</summary>
+    public void ShowGoldGain(int amount)
     {
-        if (heldGoldIncome == 0)
-            return;
-
-        heldGoldIncome = 0;
-        if (GetPending(OfferingType.Gold) == 0)
-            displayedAmounts[OfferingType.Gold] = GetActualAmount(OfferingType.Gold);
-        ApplyDisplayedAmount(OfferingType.Gold);
+        if (GoldLabel != null)
+            GoldLabel.PlayGain(amount);
     }
 
     public void QueuePendingCollect(OfferingType type, int amount)
@@ -299,8 +283,7 @@ public class ViewResources : MonoBehaviour
         if (player == null || player.Offerings == null || !player.Offerings.ContainsKey(type))
             return 0;
 
-        int amount = player.Offerings[type];
-        return type == OfferingType.Gold ? Mathf.Max(0, amount - heldGoldIncome) : amount;
+        return player.Offerings[type];
     }
 
     private int GetPending(OfferingType type)

@@ -90,11 +90,12 @@
 - The mesh is the Gold tile of `ResourceHolderTerracotta.fbx`: its right half, clipped at the tile's centre (mesh x 0.523) and
   mirrored, so the cut has no open edge. It's centred on its own origin. A new holder model needs a new cut.
 
-## Gold income (the floating "+X")
+## Gold gains (the floating "+X")
 
-- The model adds next turn's Gold as a player's turn *ends* (`Player.DoEndOfTurnActions`), but the counter shows it when their next turn *starts*: `Player.OnGoldIncome` → `ViewResources.HoldGoldIncome` keeps it out of the number, and that player's turn banner (`ShowBannerAnimation`) calls `RevealGoldIncome`, which adds it and plays the "+X".
-- The "+X" is `GainText` in `OfferingLabelGold.prefab` (`FloatingGainText`: place, size, colour, rise and timing are authored there).
-- Anything that sets a player's Gold afresh mid-fight must call `ViewResources.ForgetGoldIncome` (`View.UpdateResources` does, for gods and second forms), or the counter reads low until their next turn.
+- Fights start at 0 Gold. A turn's Gold is gained as the turn starts: `Player.StartTurn` queues `GainTurnGoldAction` before anything else the start of the turn does, the first turn included.
+- Every Gold gain shows a "+X" as it reaches the counter. Gold that comes at once (a turn's, `ChangeResourceAction`) plays a `GainGoldAnimation`: the counter leaves it out (`QueuePendingCollect`) until then. Coins (`CreateOfferingAction`) show one "+X" for the lot as the first one counts. A turn's Gold plays with the turn banner (`ShowBannerAnimation`), or after the opening hands on the first turn.
+- So give Gold through one of those actions, never `Player.ChangeOffering` directly, or it arrives without a "+X".
+- The "+X" is `GainText` in `OfferingLabelGold.prefab` (`FloatingGainText`: place, size, colour, rise and timing are authored there). A gain within `MergeWindow` of the last adds to its number; a later one gets a copy of the text, so neither cuts the other off.
 
 ## Popups over the status screen
 

@@ -206,6 +206,20 @@ public static partial class HubrisContentTests
         b.Eq(b.H.Hand.Count, 2, "2 cards");
     }
 
+    static void GoldComesAsTheTurnStarts(Bench b)
+    {
+        b.H.GoldPerTurn = 4;
+        b.A.GoldPerTurn = 3;
+        b.H.Offerings[OfferingType.Gold] = 1;
+        b.EndTurn();
+        b.Eq(b.Gold + "/" + b.A.Offerings[OfferingType.Gold], "1/3", "enemy's turn: only theirs came");
+        b.Copy();
+        b.EndTurn();
+        b.Eq(b.Gold + "/" + b.A.Offerings[OfferingType.Gold], "5/3", "our turn: saved 1, gained 4");
+        b.H.Init(0);
+        b.Eq(b.Gold, 0, "a fight starts at 0");
+    }
+
     static void GoldStopsAtTen(Bench b)
     {
         foreach (Player player in new[] { b.H, b.A })
@@ -213,11 +227,8 @@ public static partial class HubrisContentTests
             player.GoldPerTurn = 4;
             player.Offerings[OfferingType.Gold] = 8;
         }
-        int income = -1;
-        b.H.OnGoldIncome += amount => income = amount;
         b.NextTurn();
         b.Eq(b.Gold + "/" + b.A.Offerings[OfferingType.Gold], "10/10", "a turn's Gold, both sides");
-        b.Eq(income, 2, "the counter's +X is what was gained");
         b.H.Offerings[OfferingType.Gold] = 9;
         b.S.ActionHandler.AddAction(new CreateOfferingAction(b.H, OfferingType.Gold, 3, b.H.ITargetID, b.H.ITargetID));
         b.Eq(b.Gold, 10, "a card's Gold");
@@ -282,7 +293,7 @@ public static partial class HubrisContentTests
         b.EndTurn();
         int gold = b.Gold;
         b.EndTurn();
-        b.Eq(b.Gold - gold, 2, "Gold twice");
+        b.Eq(b.Gold - gold, b.H.GoldPerTurn + 2, "Gold twice, on top of the turn's");
         b.Eq(b.H.Hand.Count, 8, "6 and 2 drawn");
         b.Eq(b.H.Health, 13, "every-turn effects once");
         b.NextTurn();

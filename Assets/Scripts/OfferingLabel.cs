@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
@@ -9,7 +10,7 @@ public class OfferingLabel : MonoBehaviour
     public SpriteRenderer Icon;
     [SerializeField]
     public Light Spotlight;
-    [Tooltip("The \"+X\" that floats up when a turn's income arrives. Only the Gold counter has one.")]
+    [Tooltip("The \"+X\" that floats up when some is gained. Only the Gold counter has one.")]
     public FloatingGainText GainText;
 
     [Tooltip("Which side of this offering the hover summary popup appears on.")]
@@ -30,6 +31,7 @@ public class OfferingLabel : MonoBehaviour
     [Tooltip("Shakes per second.")]
     public float ShortfallRate = 9f;
 
+    readonly List<FloatingGainText> gainTexts = new List<FloatingGainText>();
     string summaryDescription = string.Empty;
     float baseSpotlightIntensity;
     Vector3 baseScale;
@@ -104,11 +106,33 @@ public class OfferingLabel : MonoBehaviour
         collectPulseRoutine = null;
     }
 
-    /// <summary>A "+X" floats up off the counter.</summary>
+    /// <summary>
+    /// A "+X" floats up off the counter. A gain right behind another adds to its number; a later one gets its own text
+    /// (a copy of GainText), so neither cuts the other off.
+    /// </summary>
     public void PlayGain(int amount)
     {
-        if (GainText != null && isActiveAndEnabled)
-            GainText.Play(amount);
+        if (GainText == null || amount <= 0 || !isActiveAndEnabled)
+            return;
+
+        if (gainTexts.Count == 0)
+            gainTexts.Add(GainText);
+
+        FloatingGainText free = null;
+        foreach (FloatingGainText text in gainTexts)
+        {
+            if (text.TryAdd(amount))
+                return;
+            if (free == null && !text.IsPlaying)
+                free = text;
+        }
+
+        if (free == null)
+        {
+            free = GainText.MakeCopy();
+            gainTexts.Add(free);
+        }
+        free.Play(amount);
     }
 
     /// <summary>Shakes the counter and flushes its amount: this is what you're short of.</summary>

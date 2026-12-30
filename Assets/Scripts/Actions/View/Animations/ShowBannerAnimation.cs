@@ -30,7 +30,7 @@ public class ShowBannerAnimation : AnimationAction
         });
     }
 
-    private void SyncResourceLabels()
+    private static void SyncResourceLabels()
     {
         if (View.Instance == null || Controller.Instance == null)
             return;
@@ -39,7 +39,7 @@ public class ShowBannerAnimation : AnimationAction
         SyncPlayerResources(Controller.Instance.Player2);
     }
 
-    private void SyncPlayerResources(Player player)
+    private static void SyncPlayerResources(Player player)
     {
         if (player == null || View.Instance == null)
             return;
@@ -48,19 +48,23 @@ public class ShowBannerAnimation : AnimationAction
         if (viewPlayer?.ViewResources == null)
             return;
 
-        // Whoever's turn is starting sees their Gold for the turn arrive now.
-        if (player.IsHuman == playerBanner)
-            viewPlayer.ViewResources.RevealGoldIncome();
-
         viewPlayer.ViewResources.SyncToPlayerState();
 
-        // Start-of-turn gains are already in the player's totals but their sprites play after
-        // the banner, so keep them hidden until they land.
+        // Start-of-turn gains are already in the player's totals but play after the banner, so keep
+        // them hidden until they land. The turn's own Gold is the exception: it arrives with the banner.
+        GainGoldAnimation turnGold = null;
         foreach (AnimationAction queued in View.Instance.AnimationHandler.AnimationActionQueue)
         {
             if (queued is CreateOfferingAnimation offering && View.Instance.GetViewPlayer(offering.Owner) == viewPlayer)
                 viewPlayer.ViewResources.QueuePendingCollect(offering.OfferingType, offering.Amount);
+            else if (queued is GainGoldAnimation gold && View.Instance.GetViewPlayer(gold.Owner) == viewPlayer)
+            {
+                gold.Hold();
+                if (gold.ForTurn)
+                    turnGold = gold;
+            }
         }
+        turnGold?.Show();
     }
 
     protected override void Log()

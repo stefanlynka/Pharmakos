@@ -297,7 +297,7 @@ public static class CueTestSetups
             foreach (OfferingType type in new[] { OfferingType.Gold, OfferingType.Blood, OfferingType.Bone, OfferingType.Crop, OfferingType.Scroll })
                 player.Offerings[type] = setup.OfferingAmount >= 0 ? setup.OfferingAmount : Offerings;
             if (setup.OfferingAmount >= 0)
-                player.Offerings[OfferingType.Gold] = player.GoldPerTurn;
+                player.Offerings[OfferingType.Gold] = player == human ? player.GoldPerTurn : 0; // the enemy's comes with its turn
 
             ViewPlayer view = View.Instance.GetViewPlayer(player);
             if (view == null)

@@ -271,8 +271,9 @@ public class GoldenFleeceTuftTrinketEffectDef : TrinketPlayerEffect
     {
         if (ritual.Owner == TargetPlayer && cap.TryUse(TargetPlayer.GameState))
         {
-            TargetPlayer.ChangeOffering(OfferingType.Gold, 1);
-            MarkTriggered();
+            ChangeResourceAction goldAction = new ChangeResourceAction(TargetPlayer, OfferingType.Gold, 1);
+            goldAction.SourceEffect = this;
+            TargetPlayer.GameState.ActionHandler.AddAction(goldAction);
         }
     }
 

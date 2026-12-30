@@ -80,8 +80,9 @@ public class Player : ITarget
     public bool IsHuman = false;
 
     public int CardsPerTurn = 5;
+    /// <summary>Gained as this player's turn starts (GainTurnGoldAction), their first one included.</summary>
     public int GoldPerTurn = 3;
-    /// <summary>The most Gold either side can have. Unspent Gold carries over to the next turn, and anything gained past this is lost; a new fight starts from GoldPerTurn.</summary>
+    /// <summary>The most Gold either side can have. Unspent Gold carries over to the next turn, and anything gained past this is lost; a new fight starts from 0.</summary>
     public const int MaxGold = 10;
 
     public bool DoneWithPlayingCards = false; // For AI only 
@@ -114,8 +115,6 @@ public class Player : ITarget
     public GameState GameState {  get; private set; }
     public Action<int> OnHealthChange;
     public Action OnOfferingsChange;
-    /// <summary>The next turn's Gold was just added, as this player's turn ended (the counter shows it when that turn starts).</summary>
-    public Action<int> OnGoldIncome;
     public Action OnHeartStringsChange;
 
     public bool IsMyTurn
@@ -178,7 +177,7 @@ public class Player : ITarget
         BattleRow.Init(this);
 
         Offerings = new Dictionary<OfferingType, int>(InitialOfferings);
-        Offerings[OfferingType.Gold] = Mathf.Min(GoldPerTurn, MaxGold);
+        Offerings[OfferingType.Gold] = 0; // the first turn brings the first Gold
 
         FollowerCostReductions = new Dictionary<OfferingType, int>
         {
@@ -432,7 +431,6 @@ public class Player : ITarget
 
         OnHealthChange = null;
         OnOfferingsChange = null;
-        OnGoldIncome = null;
     }
 
     public virtual void RunUpdate()
@@ -447,6 +445,9 @@ public class Player : ITarget
         Player otherPlayer = GameState.GetOtherPlayer(PlayerID);
         if (otherPlayer != null)
             otherPlayer.SummoningSicknessCleared = false;
+
+        // The turn's Gold comes first, before anything the start of the turn sets off.
+        GameState.ActionHandler.AddAction(new GainTurnGoldAction(this));
 
         // Each follower's turn effects get a cue scope: if one does something, its card flashes with its sound.
         // Over copies of the rows: an effect can summon (Strix's life loss beside Cadmus) or kill as it resolves.
@@ -500,15 +501,11 @@ public class Player : ITarget
             (follower as Pithos)?.StoreUnspent();
         int kept = HeraMinorEffectDef.KeptBy(this);
 
-        // Unspent Gold carries over and the next turn's joins it, up to MaxGold (both sides).
-        int savedGold = Mathf.Clamp(Offerings[OfferingType.Gold], 0, MaxGold);
-        int goldIncome = Mathf.Min(GoldPerTurn, MaxGold - savedGold);
-
+        // Unspent Gold carries over (both sides); the next turn's comes when it starts.
         if (Controller.BlitzMode)
         {
-            // In BlitzMode: Don't discard cards, draw 6 cards, get 4 gold, reset non-gold offerings
+            // In BlitzMode: Don't discard cards, draw 6 cards, reset non-gold offerings
             DrawHand();
-            Offerings[OfferingType.Gold] = savedGold + goldIncome;
             Offerings[OfferingType.Blood] = Mathf.Min(Offerings[OfferingType.Blood], kept);
             Offerings[OfferingType.Bone] = Mathf.Min(Offerings[OfferingType.Bone], kept);
             Offerings[OfferingType.Crop] = Mathf.Min(Offerings[OfferingType.Crop], kept);
@@ -516,13 +513,11 @@ public class Player : ITarget
         }
         else
         {
-            // Normal mode: Discard hand, draw normal amount, get normal gold
+            // Normal mode: Discard hand, draw normal amount
             DiscardHand();
             DrawHand();
-            Offerings[OfferingType.Gold] = savedGold + goldIncome;
         }
         // Resource labels sync when the next turn banner appears (ShowBannerAnimation).
-        OnGoldIncome?.Invoke(goldIncome);
         RemoveThisTurnEffects();
 
         DoEndOfTurnPlayerActions(extraTimes);

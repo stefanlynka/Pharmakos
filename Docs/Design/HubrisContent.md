@@ -555,7 +555,7 @@ All passive (Stefan, 17 Dec: no trinkets you activate, for now).
 | W9 | Final Rites, Macabre Festivities, Prophetic Draught | only from the Demeter event | Shop and reward pools: they're the converters that let any engine feed any altar | **Built:** Macabre Festivities in the Bacchanalia's rewards, Final Rites in Troy's (Hector's funeral), Prophetic Draught in Delphi's; all three reach the shop |
 | W10 | Hermes Major | Sc5, cast 0.1 times a fight | Sc4 | **Built** |
 | W11 | Blessing (spell) | name clashes with the god reward | Rename to **Paean** (§3) | **Built:** the class stays `Blessing` (saves); Melpomene's text says Paean |
-| W12 | **Gold banking** | Gold resets every turn | **A base rule:** unspent Gold carries over to your next turn, **up to 10** (Stefan, 17 Dec) | **Built:** 10 is the most Gold either side can have (`Player.MaxGold`): anything gained past it is lost, whatever it came from (Stefan, 29 Dec; before, 10 could be saved on top of each turn's Gold); each fight starts fresh; the Compendium's Combat chapter says so |
+| W12 | **Gold banking** | Gold resets every turn | **A base rule:** unspent Gold carries over to your next turn, **up to 10** (Stefan, 17 Dec) | **Built:** 10 is the most Gold either side can have (`Player.MaxGold`): anything gained past it is lost, whatever it came from (Stefan, 29 Dec; before, 10 could be saved on top of each turn's Gold); each fight starts at 0, and a turn's Gold comes as the turn starts, the first included (Stefan, 29 Dec); the Compendium's Combat chapter says so |
 
 ### W5: the expensive cards as one-card engines
 

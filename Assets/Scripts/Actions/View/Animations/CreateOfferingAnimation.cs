@@ -21,6 +21,7 @@ public class CreateOfferingAnimation : AnimationAction
     private Vector3 controlPoint;
 
     private float duration = 0.65f;
+    private bool goldGainShown;
     private Vector3 middleOfScreen = new Vector3(0, 0, 30);
 
     public Player Owner => owner;
@@ -202,6 +203,12 @@ public class CreateOfferingAnimation : AnimationAction
         {
             if (resources != null)
                 resources.RevealCollectedOffering(offeringType, epoch);
+            // One "+X" for the whole gain, as its first token counts.
+            if (resources != null && offeringType == OfferingType.Gold && !goldGainShown)
+            {
+                goldGainShown = true;
+                resources.ShowGoldGain(amount);
+            }
         });
     }
 
