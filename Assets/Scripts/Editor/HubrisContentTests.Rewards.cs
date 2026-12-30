@@ -26,20 +26,18 @@ public static partial class HubrisContentTests
         }
     }
 
-    /// <summary>Erinyes is rare (IRareCard): about a third as often as a common card, in a fight's reward, the Archiereus's and a devotion.</summary>
+    /// <summary>Erinyes is rare (IRareCard): about a third as often as a common card, in a fight's reward and the Archiereus's.</summary>
     static void ErinyesIsRare(Bench b)
     {
         const int draws = 6000;
         var rng = new CustomRandom(909);
-        var progression = new ProgressionHandler { CurrentEnemy = ProgressionHandler.DeckName.Cyclops };
-        List<Card> cyclops = progression.GetPossibleCardRewards();
+        var progression = new ProgressionHandler { CurrentEnemy = ProgressionHandler.DeckName.Furies };
+        List<Card> furies = progression.GetPossibleCardRewards();
         List<Card> shop = progression.GetShopCardPool();
-        StartingDevotion zeus = System.Array.Find(StartingDevotions.All, devotion => devotion.Ritual() is ZeusMinor);
         var sources = new Dictionary<string, (System.Func<List<Card>> draw, System.Type common)>
         {
-            ["Cyclops"] = (() => CardRewardOffers.Fight(cyclops, 1, 1, rng), typeof(Endymion)),
+            ["The Furies"] = (() => CardRewardOffers.Fight(furies, 1, 1, rng), typeof(Megaera)),
             ["Archiereus"] = (() => CardRewardOffers.Archiereus(new List<Card>(shop), 6, rng), typeof(Sphinx)),
-            ["Zeus's devotion"] = (() => StartingDevotions.DrawCards(zeus, rng), typeof(Sphinx)),
         };
         float want = HubrisPools.Active ? HubrisSettings.Get().RareCardWeight : 1f;
         foreach (var source in sources)
@@ -54,6 +52,47 @@ public static partial class HubrisContentTests
             float ratio = rare / (float)System.Math.Max(1, common);
             b.Check(rare > 0 && System.Math.Abs(ratio - want) < 0.12f, source.Key + ": Erinyes " + ratio + " times as often as a common card, want " + want);
         }
+    }
+
+    /// <summary>Not in a devotion, nor in act 1's card rewards, shops or Archiereus.</summary>
+    static void ErinyesWaitsForActTwo(Bench b)
+    {
+        b.Check(!StartingDevotions.AllCards().Exists(card => card is Erinyes), "a devotion holds Erinyes");
+        var progression = new ProgressionHandler();
+        foreach (int floor in new[] { 1, Acts.ActOneBossFloor, Acts.FirstActTwoFloor })
+        {
+            bool actTwo = floor >= Acts.FirstActTwoFloor;
+            progression.CurrentLevel = progression.CurrentFightNumber = floor;
+            b.Eq(progression.GetShopCardPoolHere().Exists(card => card is Erinyes), actTwo, "in the shop on floor " + floor);
+            bool offered = false;
+            foreach (ProgressionHandler.DeckName enemy in new List<ProgressionHandler.DeckName>(progression.DetailsByDeckName.Keys))
+            {
+                if (!progression.DetailsByDeckName[enemy].IsFightableEnemy) continue;
+                progression.CurrentEnemy = enemy;
+                offered |= progression.GetPossibleCardRewards().Exists(card => card is Erinyes);
+            }
+            b.Eq(offered, actTwo && ActSettings.Get().EncountersOn, "in a fight's rewards on floor " + floor);
+        }
+    }
+
+    /// <summary>Every fight's rewards hold a Price Of card (Stefan, 29 Dec 2026).</summary>
+    static void EveryFightCanOfferAPriceOfCard(Bench b)
+    {
+        var progression = new ProgressionHandler();
+        foreach (ProgressionHandler.DeckName enemy in new List<ProgressionHandler.DeckName>(progression.DetailsByDeckName.Keys))
+        {
+            if (!progression.DetailsByDeckName[enemy].IsFightableEnemy) continue;
+            progression.CurrentEnemy = enemy;
+            b.Check(progression.GetPossibleCardRewards().Exists(CardRewardOffers.IsPriceOf), enemy + " offers no Price Of card");
+        }
+    }
+
+    static void PandorasHopeIsNeverSold(Bench b)
+    {
+        var progression = new ProgressionHandler();
+        progression.Reset();
+        List<Trinket> stock = progression.GetRandomShopTrinkets(1000);
+        b.Check(stock.Count > 10 && !stock.Exists(trinket => trinket is PandorasHopeTrinket), "the shop's trinkets");
     }
 
     /// <summary>Every fight of this build can offer a common (not rare) scaling card, and every scaling card is offered by a fight. Half of them come with Hubris.</summary>

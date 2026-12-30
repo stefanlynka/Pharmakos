@@ -203,9 +203,10 @@ These are the only places outside this folder that know about it:
 - **Discard triggers:** `GameState.CardDiscarded` for effects, `EffectTrigger.OnOwnerDiscards` for followers. A trigger
   that takes the card itself (Keys of Hades) removes it from the graveyard and runs its action at once;
   `DiscardCardAction` then skips the fly-to-discard animation.
-- **"5x each turn":** a `PerTurnCap` struct field (on the card or the effect) keyed on `GameState.TurnIndex`, which
+- **"5x per turn":** a `PerTurnCap` struct field (on the card or the effect) keyed on `GameState.TurnIndex`, which
   `Player.DoEndOfTurnActions` increments and the GameState copy constructors copy. Being a struct field, it rides
-  along with `MemberwiseClone` into the AI's copies.
+  along with `MemberwiseClone` into the AI's copies. Text: write `PerTurnCap.Text` in the description; in a fight a card
+  in play (`GetText() => Cap.TextOf(this)`) and a trinket or buff's hover (`TurnCap => cap`) read "(5x per turn. 4 left)".
 - **Doomed** dies through an On Enter `KillFollowerAction`, so "when a follower enters" effects see it before it dies.
   `Doomed.Summon(owner, sourceEffect)` puts one at the end of the row (it fails quietly when the row is full).
 - **`HubrisPools`** changes what a run offers, only while `HubrisRules.Enabled` (release builds draw exactly as before,

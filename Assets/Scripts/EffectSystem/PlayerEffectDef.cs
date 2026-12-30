@@ -70,6 +70,15 @@ public abstract class StaticPlayerEffect : PlayerEffect
         return "No Desc Found";
     }
 
+    /// <summary>The effect's "5x per turn" counter, if it has one.</summary>
+    protected virtual PerTurnCap? TurnCap => null;
+
+    /// <summary>The given description with the uses left this turn, for an icon shown in a fight.</summary>
+    public string WithUsesLeft(string description) =>
+        TurnCap.HasValue && TargetPlayer?.GameState != null && !string.IsNullOrEmpty(description)
+            ? TurnCap.Value.CountedIn(description, TargetPlayer.GameState)
+            : description;
+
     public StaticPlayerEffect MakeBaseCopy()
     {
         // Get the type of the calling class

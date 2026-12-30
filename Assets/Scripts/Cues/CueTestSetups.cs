@@ -120,7 +120,7 @@ public static class CueTestSetups
         new Setup
         {
             Name = "Life as a cost",
-            Hint = "The Hubris life-cost cards. Every time you lose life on your turn, Korybant gains 1 Attack and Cadmus summons an Ekdromos (5x each turn). End turn: Strix takes 1 life and grows, Hygieia heals her neighbours, Blood Debt repays 6.",
+            Hint = "The Hubris life-cost cards. Every time you lose life on your turn, Korybant gains 1 Attack and Cadmus summons an Ekdromos (5x per turn). End turn: Strix takes 1 life and grows, Hygieia heals her neighbours, Blood Debt repays 6.",
             HumanRow = T(typeof(Korybant), typeof(Cadmus)),
             HumanHand = T(typeof(BloodOath), typeof(Machaira), typeof(Ichor), typeof(BloodDebt), typeof(Nekyia),
                 typeof(AcolyteOfHera), typeof(Strix), typeof(Hygieia)),

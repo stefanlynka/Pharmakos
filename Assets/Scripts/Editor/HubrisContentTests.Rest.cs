@@ -447,6 +447,22 @@ public static partial class HubrisContentTests
         b.Eq(b.S.FollowerDeathsThisTurn, 0, "not on their turn");
     }
 
+    /// <summary>Five deaths a turn, on either side's turn, and the text counts them down.</summary>
+    static void ErinyesHasALimit(Bench b)
+    {
+        Erinyes erinyes = b.Put<Erinyes>(b.H);
+        b.Eq(new Erinyes().GetText().EndsWith("(5x per turn)"), true, "text off the board");
+        for (int i = 0; i < 2; i++) b.Kill(b.Put<Peltast>(b.A));
+        b.Eq(b.A.Health, 46, "two deaths");
+        b.Check(erinyes.GetText().Contains("(5x per turn. 3 left)"), "text after two: " + erinyes.GetText());
+        for (int i = 0; i < 6; i++) b.Kill(b.Put<Peltast>(b.H));
+        b.Eq(b.A.Health, 40, "capped at five");
+        b.Check(erinyes.GetText().Contains("(5x per turn. 0 left)"), "text when spent: " + erinyes.GetText());
+        b.EndTurn();
+        b.Kill(b.Put<Peltast>(b.H));
+        b.Eq(b.A.Health, 38, "starts over on the next turn");
+    }
+
     static void AcolytesEnterAndDie(Bench b)
     {
         AcolyteGives<AcolyteOfAres, HarpeOfPerseus>(b);

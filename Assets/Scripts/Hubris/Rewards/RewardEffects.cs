@@ -62,6 +62,7 @@ public class AetosDiosEffectDef : HubrisRewardEffect
 {
     int eagleID = -1;
     PerTurnCap cap;
+    protected override PerTurnCap? TurnCap => cap;
 
     public AetosDiosEffectDef(Player owner) : base(owner) { }
     protected override void Subscribe() => State.RitualUsed += OnRitual;
@@ -204,6 +205,7 @@ public class TheGoldenAppleEffectDef : HubrisRewardEffect
 public class CaduceusEffectDef : HubrisRewardEffect
 {
     PerTurnCap cap;
+    protected override PerTurnCap? TurnCap => cap;
 
     public CaduceusEffectDef(Player owner) : base(owner) { }
     protected override void Subscribe() => State.CardDiscarded += OnDiscard;
@@ -237,6 +239,7 @@ public class TheStolenCattleEffectDef : HubrisRewardEffect
 public class HeraldOfTheGodsEffectDef : HubrisRewardEffect
 {
     PerTurnCap cap;
+    protected override PerTurnCap? TurnCap => cap;
 
     public HeraldOfTheGodsEffectDef(Player owner) : base(owner) { }
     protected override void Subscribe() => State.RitualUsed += OnRitual;
@@ -257,6 +260,7 @@ public class HeraldOfTheGodsEffectDef : HubrisRewardEffect
 public class TorchbearerEffectDef : HubrisRewardEffect
 {
     PerTurnCap cap;
+    protected override PerTurnCap? TurnCap => cap;
 
     public TorchbearerEffectDef(Player owner) : base(owner) { }
     protected override void Subscribe() => State.CardDiscarded += OnDiscard;
@@ -319,6 +323,7 @@ public class CharonsObolEffectDef : HubrisRewardEffect
 public class AsphodelEffectDef : HubrisRewardEffect
 {
     PerTurnCap cap;
+    protected override PerTurnCap? TurnCap => cap;
 
     public AsphodelEffectDef(Player owner) : base(owner) { }
     protected override void Subscribe() => State.FollowerDies += OnDeath;
@@ -369,6 +374,7 @@ public class TheHearthEffectDef : HubrisRewardEffect
 public class FirstPortionEffectDef : HubrisRewardEffect
 {
     PerTurnCap cap;
+    protected override PerTurnCap? TurnCap => cap;
 
     public FirstPortionEffectDef(Player owner) : base(owner) { }
     protected override void Subscribe() => State.FollowerPlayed += OnPlayed;
@@ -385,6 +391,7 @@ public class FirstPortionEffectDef : HubrisRewardEffect
 public class HearthWarmthEffectDef : HubrisRewardEffect
 {
     PerTurnCap cap;
+    protected override PerTurnCap? TurnCap => cap;
 
     public HearthWarmthEffectDef(Player owner) : base(owner) { }
     protected override void Subscribe() => State.RitualCast += OnRitualCast;
@@ -681,6 +688,7 @@ public class TheEndlessKraterEffectDef : HubrisRewardEffect
 public class ThyrsusEffectDef : HubrisRewardEffect
 {
     PerTurnCap cap;
+    protected override PerTurnCap? TurnCap => cap;
 
     public ThyrsusEffectDef(Player owner) : base(owner) { }
     protected override void Subscribe() => State.FollowerSacrificed += OnSacrifice;

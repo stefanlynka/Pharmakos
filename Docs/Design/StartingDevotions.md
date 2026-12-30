@@ -23,16 +23,14 @@ holds one. The list is `CardRewardOffers.ScalingCards`:
 
 | Set off by | Cards |
 |---|---|
-| Followers dying | Erinyes, Melpomene, Charon, Adonis\*, Thanatos\* |
+| Followers dying | Melpomene, Charon, Adonis\*, Thanatos\* |
 | Followers entering | Sphinx, Triptolemus\* |
 | Casting spells | Asclepius, Atropos\*, Thamyris\* |
 | Life changing | Cadmus\*, Moros\* |
 | Neighbours killing or dealing damage | Calchas, Empusa |
 | Discarding | Penelope\*, Sibyl of Cumae\* |
 
-Erinyes is rare (Stefan, 29 Dec): a devotion that can hold her does about 1 time in 7.
-
-Tisiphone counts too, but she's an act 2 card, so no devotion has her. Not scaling: cards that only grow (Sarpedon,
+Erinyes and Tisiphone count too, but they're act 2 cards (Erinyes since 29 Dec, Stefan), so no devotion has them. Not scaling: cards that only grow (Sarpedon,
 Diomedes), and those that trigger once a turn or on their own attack (Strix, Golden Hind, Agamemnon).
 
 Each god's three were picked to pay for its ritual or to be set off by it, then for the myth (agent). The Synergy cards that
@@ -47,22 +45,22 @@ Before, each god had five or six cards of no fixed mix, so one offer could be th
 
 | God | How it plays (shown on the screen) | Synergy | Cheap | Scaling |
 |---|---|---|---|---|
-| **Zeus** | Copy your best Followers | Atalanta, Patroclus, Endymion, Acolyte of Zeus\* | Price of Reprisal, Toxotes, Smite | Sphinx, Erinyes, Moros\* |
-| **Hades** | Bring back your dead | Corridor, River Styx, Vengeance, Acolyte of Hades\* | Price of Wealth, Trojan Horse, Polyandrion\* | Erinyes, Charon, Thanatos\* |
+| **Zeus** | Copy your best Followers | Atalanta, Patroclus, Endymion, Acolyte of Zeus\* | Price of Reprisal, Toxotes, Smite | Sphinx, Asclepius, Moros\* |
+| **Hades** | Bring back your dead | Corridor, River Styx, Vengeance, Acolyte of Hades\* | Price of Wealth, Trojan Horse, Polyandrion\* | Melpomene, Charon, Thanatos\* |
 | **Aphrodite** | Lure your enemies away | Lamia, Endymion, Paris, Acolyte of Aphrodite\* | Price of Renewal, Satyr, Restoration | Asclepius, Empusa, Cadmus\* |
 | **Hermes** | Steal your opponent's cards | Reflection, Prophetic Draught, Pyrrhus, Acolyte of Hermes\* | Price of Knowledge, Wild Mares, Talaria | Melpomene, Sphinx, Thamyris\* |
 | **Hestia** | Make many small Followers strong | Dragon Teeth, Oracle of Delphi, Agamemnon, Acolyte of Hestia\* | Price of Legacy, Trojan Horse, Lasting Gift | Sphinx, Melpomene, Triptolemus\* |
 | **Apollo** | Save up for one great turn | Cassandra, Oracle of Delphi, Paris, Acolyte of Apollo\* | Price of Profit, Toxotes, Scry | Calchas, Asclepius, Thamyris\* |
-| **Ares** | Attack the moment you arrive | Dragon Teeth, Patroclus, Agamemnon, Acolyte of Ares\* | Price of Reprisal, Trojan Horse, Harpe of Perseus | Calchas, Erinyes, Cadmus\* |
+| **Ares** | Attack the moment you arrive | Dragon Teeth, Patroclus, Agamemnon, Acolyte of Ares\* | Price of Reprisal, Trojan Horse, Harpe of Perseus | Calchas, Empusa, Cadmus\* |
 | **The Muse** | Cast spells, draw more | Cassandra, Reflection, Atalanta, Acolyte of the Muse\* | Price of Inspiration, Siren, Scry | Melpomene, Calchas, Thamyris\* |
-| **Poseidon** | Drown the weak | Drown, Corridor, Trojan Horse, Acolyte of Poseidon\* | Price of Reprisal, Wild Mares, Throw Stone | Erinyes, Melpomene, Adonis\* |
+| **Poseidon** | Drown the weak | Drown, Corridor, Trojan Horse, Acolyte of Poseidon\* | Price of Reprisal, Wild Mares, Throw Stone | Charon, Melpomene, Adonis\* |
 | **Dionysus** | Give up one Follower for a feast | Maenad, Endymion, Korybant\*, Acolyte of Dionysus\* | Price of Renewal, Satyr, Aged Wine\* | Melpomene, Empusa, Adonis\* |
-| **Artemis** | Trade Followers for Hounds | Atalanta, Endymion, Golden Hind, Acolyte of Artemis\* | Price of Wealth, Boar, Release Prey | Erinyes, Adonis\*, Triptolemus\* |
+| **Artemis** | Trade Followers for Hounds | Atalanta, Endymion, Golden Hind, Acolyte of Artemis\* | Price of Wealth, Boar, Release Prey | Charon, Adonis\*, Triptolemus\* |
 | **Athena** | Send in one hero nobody can hurt | Harpe of Perseus, Pyrrhus, Diomedes, Acolyte of Athena\* | Price of Knowledge, Chariot, Shield of Ajax | Calchas, Asclepius, Empusa |
 | **Hecate** | Throw your hand away for a new one | Sibylline Leaves\*, Prophetic Draught, Medea, Acolyte of Hecate\* | Price of Inspiration, Strix\*, Blood Oath\* | Penelope\*, Sibyl of Cumae\*, Empusa |
 | **Hephaestus** | Arm your Followers for free | Patroclus, Achilles, Icarus, Acolyte of Hephaestus\* | Price of Profit, Corridor, Harpe of Perseus | Asclepius, Atropos\*, Thamyris\* |
 | **Pan** | Attack more than once | Echo\*, Maenad, Pyrrhus, Acolyte of Pan\* | Price of Legacy, Satyr, Panic | Calchas, Empusa, Triptolemus\* |
-| **Prometheus** (held back) | Pay with your life for fire | Korybant\*, Icarus, Lightning, Acolyte of Hephaestus\* | Price of Renewal, Strix\*, Machaira\* | Erinyes, Cadmus\*, Atropos\* |
+| **Prometheus** (held back) | Pay with your life for fire | Korybant\*, Icarus, Lightning, Acolyte of Hephaestus\* | Price of Renewal, Strix\*, Machaira\* | Empusa, Cadmus\*, Atropos\* |
 
 ## Prometheus is held back, but may be ready
 

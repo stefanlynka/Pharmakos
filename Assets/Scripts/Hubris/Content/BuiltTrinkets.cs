@@ -30,6 +30,7 @@ public abstract class BuiltTrinket<T> : Trinket<T>, IHubrisContent where T : Sta
 public abstract class DiscardTrinketEffect : HubrisRewardEffect
 {
     PerTurnCap cap;
+    protected override PerTurnCap? TurnCap => cap;
 
     protected DiscardTrinketEffect(Player owner) : base(owner) { }
     protected override void Subscribe() => State.CardDiscarded += OnCardDiscarded;
@@ -47,7 +48,7 @@ public abstract class DiscardTrinketEffect : HubrisRewardEffect
 // K1. The river that washes memory away.
 public class WatersOfLetheTrinket : BuiltTrinket<WatersOfLetheTrinketEffectDef>
 {
-    public const string Text = "When you discard a card, gain 1 Scroll (5x each turn)";
+    public const string Text = "When you discard a card, gain 1 Scroll (5x per turn)";
 
     public WatersOfLetheTrinket() : base("Waters of Lethe", Text, DraftIcons.Lethe) { RepeatTrinket = false; }
 }
@@ -62,7 +63,7 @@ public class WatersOfLetheTrinketEffectDef : DiscardTrinketEffect
 // K2.
 public class HecatesTorchTrinket : BuiltTrinket<HecatesTorchTrinketEffectDef>
 {
-    public const string Text = "When you discard a card, deal 1 damage to a random enemy (5x each turn)";
+    public const string Text = "When you discard a card, deal 1 damage to a random enemy (5x per turn)";
 
     public HecatesTorchTrinket() : base("Hecate's Torch", Text, DraftIcons.Torch) { RepeatTrinket = false; }
 }
@@ -77,7 +78,7 @@ public class HecatesTorchTrinketEffectDef : DiscardTrinketEffect
 // K3. Food left at the crossroads.
 public class CrossroadsOfferingTrinket : BuiltTrinket<CrossroadsOfferingTrinketEffectDef>
 {
-    public const string Text = "For each card you discard this turn, gain 1 Gold next turn (up to 5)";
+    public const string Text = "For each card you discard this turn, gain 1 Gold next turn (5x per turn)";
 
     public CrossroadsOfferingTrinket() : base("Crossroads Offering", Text, DraftIcons.Crossroads) { RepeatTrinket = false; }
 }
@@ -102,7 +103,7 @@ public class CrossroadsOfferingTrinketEffectDef : DiscardTrinketEffect
 // with a cheap ritual and a Crop refund it would otherwise loop forever.
 public class LekythosTrinket : BuiltTrinket<LekythosTrinketEffectDef>
 {
-    public const string Text = "When you use a ritual, summon a Doomed (5x each turn)";
+    public const string Text = "When you use a ritual, summon a Doomed (5x per turn)";
 
     public LekythosTrinket() : base("Lekythos", Text, DraftIcons.Lekythos) { }
 }
@@ -110,6 +111,7 @@ public class LekythosTrinket : BuiltTrinket<LekythosTrinketEffectDef>
 public class LekythosTrinketEffectDef : TrinketPlayerEffect
 {
     PerTurnCap cap;
+    protected override PerTurnCap? TurnCap => cap;
 
     public LekythosTrinketEffectDef(Player owner)
     {
@@ -202,6 +204,7 @@ public class AmaltheasHornTrinketEffectDef : HubrisRewardEffect
 public class KnisaTrinketEffectDef : HubrisRewardEffect
 {
     PerTurnCap cap;
+    protected override PerTurnCap? TurnCap => cap;
 
     public KnisaTrinketEffectDef(Player owner) : base(owner) { }
     protected override void Subscribe() => State.RitualUsed += OnRitual;

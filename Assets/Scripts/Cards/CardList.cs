@@ -2641,9 +2641,14 @@ public class Keres : Follower
         effectDef.EffectInstances.Add(newEffectInstance);
     }
 }
-// When another Follower dies: Deal 2 damage to the opponent
+// When another Follower dies: Deal 2 damage to the opponent (5x per turn)
 public class Erinyes : Follower, IRareCard
 {
+    /// <summary>Its "5x per turn"; on the card so state copies keep it.</summary>
+    public PerTurnCap Cap;
+    public override string GetText() => Cap.TextOf(this);
+    public override int StateKey => Owner != null ? Cap.UsedThisTurn(Owner.GameState) : 0;
+
     public Erinyes() : base()
     {
         Costs = new Dictionary<OfferingType, int>()
@@ -2660,7 +2665,7 @@ public class Erinyes : Follower, IRareCard
         SetBaseStats(1, 2);
         inherentValue = 4;
 
-        Text = "When another Follower dies: Deal 2 damage to the opponent";
+        Text = "When another Follower dies: Deal 2 damage to the opponent " + PerTurnCap.Text;
         Icon = IconType.Skull;
 
         SetupInnateEffects();
@@ -2676,10 +2681,22 @@ public class Erinyes : Follower, IRareCard
     }
     private void CustomEffectAction(FollowerEffect effectDef, Follower instanceTarget, int offset)
     {
-        ChangePlayerHealthInstance changePlayerHealthInstance = new ChangePlayerHealthInstance(effectDef, instanceTarget, offset, 0, EffectTrigger.OnAnyFollowerDeath);
+        ErinyesInstance changePlayerHealthInstance = new ErinyesInstance(effectDef, instanceTarget, offset, 0, EffectTrigger.OnAnyFollowerDeath);
         changePlayerHealthInstance.Init(-2, false);
         changePlayerHealthInstance.IgnoreOwnDeath = true;
         effectDef.EffectInstances.Add(changePlayerHealthInstance);
+    }
+}
+
+public class ErinyesInstance : ChangePlayerHealthInstance
+{
+    public ErinyesInstance(FollowerEffect def, Follower affectedFollower, int offsetFromOwner = 0, int effectNum = 0,
+        EffectTrigger effectTrigger = EffectTrigger.None) : base(def, affectedFollower, offsetFromOwner, effectNum, effectTrigger) { }
+
+    public override void Trigger(ITarget target = null, int triggerAmount = 0)
+    {
+        if (!(AffectedFollower is Erinyes erinyes) || !erinyes.Cap.TryUse(erinyes.Owner.GameState)) return;
+        base.Trigger(target, triggerAmount);
     }
 }
 

@@ -445,7 +445,6 @@ public partial class ProgressionHandler
                 new PriceOfReprisal(),
                 new ThrowStone(),
                 new Endymion(),
-                new Erinyes(),
                 new Asclepius(),
             }
         };
@@ -767,6 +766,7 @@ public partial class ProgressionHandler
                 new Diomedes(),
                 new ShieldOfAjax(),
                 new FinalRites(),
+                new PriceOfLegacy(),
             }
         };
         DetailsByDeckName[DeckName.Hunt] = new PlayerDetails
@@ -1057,7 +1057,7 @@ public partial class ProgressionHandler
                 new Gorgon(),
                 new Lightning(),
                 new Panic(),
-                //new PriceOfRenewal(),
+                new PriceOfRenewal(),
                 new Typhon(),
                 new Echidna(),
                 new HarpeOfPerseus(),
@@ -1159,6 +1159,7 @@ public partial class ProgressionHandler
                 new Hippolyta(),
                 new Charon(),
                 new StygianPact(),
+                new PriceOfProfit(),
             }
         };
         DetailsByDeckName[DeckName.Delphi] = new PlayerDetails
@@ -1748,6 +1749,7 @@ public partial class ProgressionHandler
         }
 
         HubrisPools.AdjustRewards(rewards, CurrentEnemy);
+        if (CurrentFightNumber > 0) RemoveActTwoCards(rewards, CurrentFightNumber);
         return rewards;
     }
 
@@ -1960,6 +1962,23 @@ public partial class ProgressionHandler
         CurrentLevel++;
     }
 
+    /// <summary>Cards a run can't be offered in act 1, whichever fight's rewards they're in (Stefan, 29 Dec 2026).</summary>
+    static readonly HashSet<Type> ActTwoCardTypes = new HashSet<Type> { typeof(Erinyes) };
+
+    static void RemoveActTwoCards(List<Card> pool, int floor)
+    {
+        if (floor < Acts.FirstActTwoFloor) pool.RemoveAll(card => ActTwoCardTypes.Contains(card.GetType()));
+    }
+
+    /// <summary>What the shop (and the Archiereus) can offer on the run's current floor.</summary>
+    public List<Card> GetShopCardPoolHere()
+    {
+        List<Card> pool = GetShopCardPool();
+        RemoveActTwoCards(pool, CurrentLevel);
+        return pool;
+    }
+
+    /// <summary>Every card a shop can ever offer: all the fights' rewards.</summary>
     public List<Card> GetShopCardPool()
     {
         var pool = new List<Card>();
@@ -1987,7 +2006,8 @@ public partial class ProgressionHandler
     public List<Trinket> GetRandomShopTrinkets(int count)
     {
         var result = new List<Trinket>();
-        var pool = new List<Trinket>(availableTrinkets);
+        // Pandora's Hope is only ever a reward (Stefan, 29 Dec 2026)
+        var pool = availableTrinkets.FindAll(trinket => !(trinket is PandorasHopeTrinket));
         int pickCount = Mathf.Min(count, pool.Count);
 
         for (int i = 0; i < pickCount; i++)

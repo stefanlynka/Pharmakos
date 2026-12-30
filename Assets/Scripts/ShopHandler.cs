@@ -183,7 +183,7 @@ public class ShopHandler : MonoBehaviour
         _shopCards.Clear();
         _shopTrinkets.Clear();
 
-        List<Card> cardPool = Controller.Instance.ProgressionHandler.GetShopCardPool();
+        List<Card> cardPool = Controller.Instance.ProgressionHandler.GetShopCardPoolHere();
         int cardCount = Mathf.Min(CardSlotCount, cardPool.Count);
         for (int i = 0; i < cardCount; i++)
         {

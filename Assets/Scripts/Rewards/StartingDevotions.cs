@@ -42,14 +42,14 @@ public static class StartingDevotions
             Ritual = () => new ZeusMinor(), Line = "Copy your best Followers",
             Synergy = new Func<Card>[] { () => new Atalanta(), () => new Patroclus(), () => new Endymion(), () => new AcolyteOfZeus() },
             Cheap = new Func<Card>[] { () => new PriceOfReprisal(), () => new Toxotes(), () => new Smite() },
-            Scaling = new Func<Card>[] { () => new Sphinx(), () => new Erinyes(), () => new Moros() },
+            Scaling = new Func<Card>[] { () => new Sphinx(), () => new Asclepius(), () => new Moros() },
         },
         new StartingDevotion
         {
             Ritual = () => new HadesMinor(), Line = "Bring back your dead",
             Synergy = new Func<Card>[] { () => new Corridor(), () => new RiverStyx(), () => new Vengeance(), () => new AcolyteOfHades() },
             Cheap = new Func<Card>[] { () => new PriceOfWealth(), () => new TrojanHorse(), () => new Polyandrion() },
-            Scaling = new Func<Card>[] { () => new Erinyes(), () => new Charon(), () => new Thanatos() },
+            Scaling = new Func<Card>[] { () => new Melpomene(), () => new Charon(), () => new Thanatos() },
         },
         new StartingDevotion
         {
@@ -84,7 +84,7 @@ public static class StartingDevotions
             Ritual = () => new AresMinor(), Line = "Attack the moment you arrive",
             Synergy = new Func<Card>[] { () => new DragonTeeth(), () => new Patroclus(), () => new Agamemnon(), () => new AcolyteOfAres() },
             Cheap = new Func<Card>[] { () => new PriceOfReprisal(), () => new TrojanHorse(), () => new HarpeOfPerseus() },
-            Scaling = new Func<Card>[] { () => new Calchas(), () => new Erinyes(), () => new Cadmus() },
+            Scaling = new Func<Card>[] { () => new Calchas(), () => new Empusa(), () => new Cadmus() },
         },
         new StartingDevotion
         {
@@ -98,7 +98,7 @@ public static class StartingDevotions
             Ritual = () => new PoseidonMinor(), Line = "Drown the weak",
             Synergy = new Func<Card>[] { () => new Drown(), () => new Corridor(), () => new TrojanHorse(), () => new AcolyteOfPoseidon() },
             Cheap = new Func<Card>[] { () => new PriceOfReprisal(), () => new MareOfDiomedes(), () => new ThrowStone() },
-            Scaling = new Func<Card>[] { () => new Erinyes(), () => new Melpomene(), () => new Adonis() },
+            Scaling = new Func<Card>[] { () => new Charon(), () => new Melpomene(), () => new Adonis() },
         },
         new StartingDevotion
         {
@@ -114,7 +114,7 @@ public static class StartingDevotions
             Ritual = () => new ArtemisMinor(), Line = "Trade Followers for Hounds",
             Synergy = new Func<Card>[] { () => new Atalanta(), () => new Endymion(), () => new GoldenHind(), () => new AcolyteOfArtemis() },
             Cheap = new Func<Card>[] { () => new PriceOfWealth(), () => new Boar(), () => new ReleasePrey() },
-            Scaling = new Func<Card>[] { () => new Erinyes(), () => new Adonis(), () => new Triptolemus() },
+            Scaling = new Func<Card>[] { () => new Charon(), () => new Adonis(), () => new Triptolemus() },
         },
         new StartingDevotion
         {
@@ -154,7 +154,7 @@ public static class StartingDevotions
             Ritual = () => new PrometheusMinor(), Line = "Pay with your life for fire",
             Synergy = new Func<Card>[] { () => new Korybant(), () => new Icarus(), () => new Lightning(), () => new AcolyteOfHephaestus() },
             Cheap = new Func<Card>[] { () => new PriceOfRenewal(), () => new Strix(), () => new Machaira() },
-            Scaling = new Func<Card>[] { () => new Erinyes(), () => new Cadmus(), () => new Atropos() },
+            Scaling = new Func<Card>[] { () => new Empusa(), () => new Cadmus(), () => new Atropos() },
         },
     };
 
@@ -179,7 +179,7 @@ public static class StartingDevotions
         return pool;
     }
 
-    /// <summary>One card from each group, rare ones (Acolytes, Erinyes) less often (HubrisSettings.RareCardWeight). Never the same card twice.</summary>
+    /// <summary>One card from each group, rare ones (Acolytes) less often (HubrisSettings.RareCardWeight). Never the same card twice.</summary>
     public static List<Card> DrawCards(StartingDevotion devotion, CustomRandom rng)
     {
         var cards = new List<Card>();

@@ -150,7 +150,7 @@ public class ViewPlayer : ViewTarget
             else
             {
                 PlayerEffectDescriptionData descriptionData = playerEffect.GetDescriptionData();
-                buff.SetBuffData(playerEffect, descriptionData);
+                buff.SetBuffData(playerEffect, descriptionData, inFight: true);
                 buff.SetVisible(true);
                 return;
             }

@@ -51,7 +51,7 @@ public class Triptolemus : BuiltFollower, IOneMoreOffering
     public OfferingType OneMoreOf => OfferingType.Crop;
 
     public Triptolemus() : base("Triptolemus", 2, FollowerType.Mortal, 1, 3,
-        "Followers that enter a row on your turn make one more Crop", "Chariot", IconType.Star)
+        "Followers that enter on your turn make one more Crop", "Chariot", IconType.Star)
     {
         inherentValue = MultiplierValue;
     }
@@ -415,9 +415,10 @@ public class SibylOfCumae : BuiltFollower
 {
     /// <summary>Its "5x each turn"; on the card so state copies keep it.</summary>
     public PerTurnCap Cap;
+    public override string GetText() => Cap.TextOf(this);
 
     public SibylOfCumae() : base("Sibyl of Cumae", 2, FollowerType.Mortal, 1, 4,
-        "When you discard a card, draw a card (5x each turn)", "OracleOfDelphi", IconType.Star)
+        "When you discard a card, draw a card (5x per turn)", "OracleOfDelphi", IconType.Star)
     {
         inherentValue = 2;
     }
@@ -454,9 +455,10 @@ public class Penelope : BuiltFollower
 {
     /// <summary>Its "5x each turn"; on the card so state copies keep it.</summary>
     public PerTurnCap Cap;
+    public override string GetText() => Cap.TextOf(this);
 
     public Penelope() : base("Penelope", 2, FollowerType.Mortal, 1, 4,
-        "When you discard a card, summon a 1/1 Peltast (5x each turn)", "Reverie", IconType.Star, null,
+        "When you discard a card, summon a 1/1 Peltast (5x per turn)", "Reverie", IconType.Star, null,
         () => new Peltast())
     {
         inherentValue = 2;
@@ -828,9 +830,10 @@ public class Adonis : BuiltFollower
 {
     /// <summary>Its "5x each turn"; on the card so state copies keep it.</summary>
     public PerTurnCap Cap;
+    public override string GetText() => Cap.TextOf(this);
 
     public Adonis() : base("Adonis", 2, FollowerType.Mortal, 1, 3,
-        "When another of your Followers dies on your turn, summon a 1/1 Peltast (5x each turn)", "Podalirius",
+        "When another of your Followers dies on your turn, summon a 1/1 Peltast (5x per turn)", "Podalirius",
         IconType.Skull, null, () => new Peltast())
     {
         inherentValue = 2;
@@ -870,9 +873,10 @@ public class Atropos : BuiltFollower
 {
     /// <summary>Its "5x each turn"; on the card so state copies keep it.</summary>
     public PerTurnCap Cap;
+    public override string GetText() => Cap.TextOf(this);
 
     public Atropos() : base("Atropos", 2, FollowerType.Divine, 1, 4,
-        "When you cast a spell, summon a Doomed (5x each turn)", "Melpomene", IconType.Scroll, null,
+        "When you cast a spell, summon a Doomed (5x per turn)", "Melpomene", IconType.Scroll, null,
         () => new Doomed()) { }
 
     public override void SetupInnateEffects()
@@ -903,9 +907,10 @@ public class Cadmus : BuiltFollower
 {
     /// <summary>Its "5x each turn"; on the card so state copies keep it.</summary>
     public PerTurnCap Cap;
+    public override string GetText() => Cap.TextOf(this);
 
     public Cadmus() : base("Cadmus", 2, FollowerType.Mortal, 1, 4,
-        "When you lose life on your turn, summon an Ekdromos (5x each turn)", "Menelaus", IconType.Star, null,
+        "When you lose life on your turn, summon an Ekdromos (5x per turn)", "Menelaus", IconType.Star, null,
         () => new Ekdromos())
     {
         inherentValue = 2;
@@ -942,9 +947,10 @@ public class Moros : BuiltFollower
 {
     /// <summary>Its "5x each turn"; on the card so state copies keep it.</summary>
     public PerTurnCap Cap;
+    public override string GetText() => Cap.TextOf(this);
 
     public Moros() : base("Moros", 2, FollowerType.Divine, 1, 4,
-        "When your opponent loses life on your turn, summon a Doomed (5x each turn)", "Charon", IconType.Skull, null,
+        "When your opponent loses life on your turn, summon a Doomed (5x per turn)", "Charon", IconType.Skull, null,
         () => new Doomed())
     {
         inherentValue = 2;

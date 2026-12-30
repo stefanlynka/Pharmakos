@@ -78,7 +78,7 @@ public class CardGainRewardHandler : MonoBehaviour
         ProgressionHandler progression = Controller.Instance.ProgressionHandler;
         CustomRandom rng = Controller.Instance.MetaRNG;
         return progression.CurrentEnemy == ProgressionHandler.DeckName.Archiereus
-            ? CardRewardOffers.Archiereus(progression.GetShopCardPool(), CardsOffered, rng)
+            ? CardRewardOffers.Archiereus(progression.GetShopCardPoolHere(), CardsOffered, rng)
             : CardRewardOffers.Fight(progression.GetPossibleCardRewards(), CardsOffered, MaxCopiesOffered, rng);
     }
 

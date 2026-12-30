@@ -52,7 +52,7 @@ public partial class ProgressionHandler
 
         // A race: fast bodies, three quarters of the usual health.
         PlayerDetails argonauts = AddEncounter(DeckName.Argonauts, 1, "The Argonauts", DeckName.SeasideCliffs,
-            new Harpy(), new Boreads(), new Atalanta(), new Medea(), new Asclepius(), new Pegasus(), new Talaria());
+            new Harpy(), new Boreads(), new Atalanta(), new Medea(), new Asclepius(), new Pegasus(), new Talaria(), new PriceOfWealth());
         argonauts.HealthScale = 0.75f;
         SetPool(argonauts, 1, new WingsOfIcarusTrinket(), null, null, Row(new Harpy(), new Hoplite()),
             MakeDeck(C<Harpy>(4), C<Ekdromos>(4), C<Hoplite>(3), C<Toxotes>(2), C<Boreads>(2)));
@@ -65,7 +65,7 @@ public partial class ProgressionHandler
 
         // A sweeper: one boar hits three of your Followers at a time.
         PlayerDetails calydon = AddEncounter(DeckName.Calydon, 1, "Calydon", DeckName.Hunt,
-            new CalydonianBoar(), new Meleager(), new Boar(), new Atalanta(), new Hippolyta(), new GoldenHind(), new Chariot(), new Lightning());
+            new CalydonianBoar(), new Meleager(), new Boar(), new Atalanta(), new Hippolyta(), new GoldenHind(), new Chariot(), new Lightning(), new PriceOfReprisal());
         SetPool(calydon, 1, new AresMajorTrinket(), null, null, Row(new Boar(), new Boar()),
             MakeDeck(C<Boar>(5), C<Meleager>(3), C<Hoplite>(3), C<Amazon>(2), C<Chariot>(1)));
         SetPool(calydon, 2, new AresMajorTrinket(), new HestiaMinor(), null, Row(new Boar(), new Meleager(), new Boar()),
@@ -77,7 +77,7 @@ public partial class ProgressionHandler
 
         // Builds to one big ritual turn: sown teeth fill the row, then Hestia makes the bull enormous.
         PlayerDetails colchis = AddEncounter(DeckName.Colchis, 1, "Colchis", DeckName.Trials,
-            new BronzeBull(), new SleeplessDragon(), new DragonTeeth(), new Medea(), new Endymion(), new Agamemnon(), new Restoration());
+            new BronzeBull(), new SleeplessDragon(), new DragonTeeth(), new Medea(), new Endymion(), new Agamemnon(), new Restoration(), new PriceOfLegacy());
         SetPool(colchis, 1, new SownTeethTrinket(), null, null, Row(new Peltast(), new Hoplite()),
             MakeDeck(C<DragonTeeth>(4), C<BronzeBull>(3), C<Hoplite>(4), C<Endymion>(2), C<Contraption>(2)));
         SetPool(colchis, 2, new SownTeethTrinket(), new HestiaMinor(), null, Row(new BronzeBull(), new Peltast()),
@@ -89,7 +89,7 @@ public partial class ProgressionHandler
 
         // Stone: your best attacker is looked at first. Poseidon then washes the statues away.
         PlayerDetails gorgons = AddEncounter(DeckName.Gorgons, 1, "The Gorgons", DeckName.Caves,
-            new Stheno(), new Euryale(), new Gorgon(), new Lamia(), new Rat(), new Empusa(), new HarpeOfPerseus(), new ShieldOfAjax());
+            new Stheno(), new Euryale(), new Gorgon(), new Lamia(), new Rat(), new Empusa(), new HarpeOfPerseus(), new ShieldOfAjax(), new PriceOfLegacy());
         SetPool(gorgons, 1, new StoneGazeTrinket(), null, null, Row(new Lamia(), new Rat()),
             MakeDeck(C<Rat>(4), C<Lamia>(4), C<Euryale>(2), C<Stheno>(1), C<Phantasma>(2), C<ThrowStone>(1)));
         SetPool(gorgons, 2, new StoneGazeTrinket(), new PoseidonMinor(), null, Row(new Lamia(), new Stheno(), new Rat()),
@@ -101,7 +101,7 @@ public partial class ProgressionHandler
 
         // Circe turns your strongest into a pig. What's your second strongest?
         PlayerDetails aeaea = AddEncounter(DeckName.Aeaea, 1, "Aeaea", DeckName.Bacchanalia,
-            new Circe(), new Boar(), new Satyr(), new Medea(), new NemeanLion(), new Panic(), new Reverie(), new PropheticDraught());
+            new Circe(), new Boar(), new Satyr(), new Medea(), new NemeanLion(), new Panic(), new Reverie(), new PropheticDraught(), new PriceOfKnowledge());
         SetPool(aeaea, 1, new CircesWineTrinket(), null, null, Row(new Swine(), new Swine()),
             MakeDeck(C<Circe>(2), C<Swine>(3), C<Boar>(3), C<Satyr>(3), C<Lamia>(2), C<CreateFilth>(1)));
         SetPool(aeaea, 2, new CircesWineTrinket(), new AphroditeMinor(), null, Row(new Swine(), new Boar(), new Satyr(), new Swine()),
@@ -116,7 +116,7 @@ public partial class ProgressionHandler
 
         // A crowd that keeps coming.
         PlayerDetails asphodel = AddEncounter(DeckName.Asphodel, 2, "The Asphodel Fields", DeckName.Throne,
-            new PaleMeadow(), new Charon(), new Phantasma(), new MacabreFestivities(), new FinalRites(), new Vengeance());
+            new PaleMeadow(), new Charon(), new Phantasma(), new MacabreFestivities(), new FinalRites(), new Vengeance(), new PriceOfProfit());
         SetPool(asphodel, early, new TheCountlessDeadTrinket(), new HadesMinor(), null, Row(new PaleMeadow(), new NamelessDead(), new Keres()),
             MakeDeck(C<PaleMeadow>(3), C<Shade>(4), C<Phantasma>(3), C<Ataphoi>(3), C<Keres>(3), C<Charon>(2)));
         SetPool(asphodel, late, new TheCountlessDeadTrinket(), new HadesMinor(), new RodOfAsclepiusTrinket(), Row(new Keres(), new PaleMeadow(), new PaleMeadow(), new Keres()),
@@ -140,7 +140,7 @@ public partial class ProgressionHandler
 
         // Your best Follower sleeps, and theirs is a copy of it.
         PlayerDetails sleep = AddEncounter(DeckName.HouseOfSleep, 2, "The House of Sleep", DeckName.Delphi,
-            new Hypnos(), new Morpheus(), new Phobetor(), new Endymion(), new Reflection(), new Reverie(), new Scry(), new PropheticDraught());
+            new Hypnos(), new Morpheus(), new Phobetor(), new Endymion(), new Reflection(), new Reverie(), new Scry(), new PropheticDraught(), new PriceOfInspiration());
         SetPool(sleep, early, new PansFluteTrinket(), new ZeusMinor(), null, Row(new Phantasma(), new Phobetor(), new Phantasma()),
             MakeDeck(C<Hypnos>(2), C<Morpheus>(2), C<Phobetor>(2), C<Phantasma>(4), C<Endymion>(2), C<Shade>(4), C<Haunt>(3)));
         SetPool(sleep, late, new PansFluteTrinket(), new ZeusMinor(), null, Row(new Phantasma(), new Hypnos(), new Phobetor(), new Phantasma()),
@@ -148,7 +148,7 @@ public partial class ProgressionHandler
 
         // The heroes of Troy, at rest and at full strength.
         PlayerDetails elysium = AddEncounter(DeckName.Elysium, 2, "Elysium", DeckName.Troy,
-            new Achilles(), new Patroclus(), new Hector(), new Sarpedon(), new Diomedes(), new Menelaus(), new Agamemnon(), new Pyrrhus(), new Calchas(), new ShieldOfAjax(), new HarpeOfPerseus());
+            new Achilles(), new Patroclus(), new Hector(), new Sarpedon(), new Diomedes(), new Menelaus(), new Agamemnon(), new Pyrrhus(), new Calchas(), new ShieldOfAjax(), new HarpeOfPerseus(), new PriceOfLegacy());
         SetPool(elysium, early, new AresMajorTrinket(), new AthenaMajor(), null, Row(new Hoplite(), new Patroclus(), new Diomedes()),
             MakeDeck(C<Achilles>(1), C<Patroclus>(3), C<Hector>(1), C<Sarpedon>(2), C<Diomedes>(2), C<Menelaus>(2), C<Agamemnon>(1), C<Pyrrhus>(2), C<Hoplite>(3), C<ShieldOfAjax>(2)));
         SetPool(elysium, late, new AresMajorTrinket(), new AthenaMajor(), null, Row(new Hoplite(), new Achilles(), new Patroclus(), new Hector()),
@@ -156,7 +156,7 @@ public partial class ProgressionHandler
 
         // Your hand and your Followers' strength wash away, and the river keeps copies of your cards (Hermes).
         PlayerDetails lethe = AddEncounter(DeckName.Lethe, 2, "The River Lethe", DeckName.SeasideCliffs,
-            new NaiadOfLethe(), new TheForgetful(), new Melpomene(), new Cassandra(), new Scry(), new Drown(), new PropheticDraught());
+            new NaiadOfLethe(), new TheForgetful(), new Melpomene(), new Cassandra(), new Scry(), new Drown(), new PropheticDraught(), new PriceOfRenewal());
         SetPool(lethe, early, new TheRiverKeepsTrinket(), new HermesMinor(), null, Row(new TheForgetful(), new Siren(), new TheForgetful()),
             MakeDeck(C<NaiadOfLethe>(3), C<TheForgetful>(3), C<Shade>(3), C<Phantasma>(3), C<Siren>(3), C<Rat>(2), C<Haunt>(3)));
         SetPool(lethe, late, new TheRiverKeepsTrinket(), new HermesMinor(), new HermesSandalsTrinket(), Row(new TheForgetful(), new NaiadOfLethe(), new TheForgetful(), new Phantasma()),
@@ -172,7 +172,7 @@ public partial class ProgressionHandler
 
         // Night, hounds and torches: spells feed the archers behind the pack.
         PlayerDetails crossroads = AddEncounter(DeckName.Crossroads, 2, "The Crossroads", DeckName.Hunt,
-            new Lampad(), new HoundOfHecate(), new Empusa(), new Medea(), new Atalanta(), new Smite(), new Panic(), new Titanomachy());
+            new Lampad(), new HoundOfHecate(), new Empusa(), new Medea(), new Atalanta(), new Smite(), new Panic(), new Titanomachy(), new PriceOfKnowledge());
         SetPool(crossroads, early, new PandorasBoxTrinket(), new PanMinor(), null, Row(new Lampad(), new Lamia(), new HoundOfHecate()),
             MakeDeck(C<Lampad>(3), C<HoundOfHecate>(3), C<Lamia>(3), C<Empusa>(2), C<Shade>(2), C<Haunt>(4), C<Smite>(1), C<Panic>(1)));
         SetPool(crossroads, late, new PandorasBoxTrinket(), new PanMinor(), null, Row(new Lampad(), new HoundOfHecate(), new Empusa(), new Lampad()),
@@ -180,7 +180,7 @@ public partial class ProgressionHandler
 
         // She left it when she left with him, and it hasn't stopped growing. Break the wall before it's too thick.
         PlayerDetails garden = AddEncounter(DeckName.Garden, 2, "The Garden of Persephone", DeckName.Bacchanalia,
-            new PomegranateTree(), new Ascalaphus(), new GoldenHind(), new Asclepius(), new Boar(), new Reverie(), new Restoration(), new LastingGift());
+            new PomegranateTree(), new Ascalaphus(), new GoldenHind(), new Asclepius(), new Boar(), new Reverie(), new Restoration(), new LastingGift(), new PriceOfRenewal());
         SetPool(garden, early, new RodOfAsclepiusTrinket(), new HestiaMinor(), null, Row(new Boar(), new PomegranateTree(), new Boar()),
             MakeDeck(C<PomegranateTree>(3), C<Ascalaphus>(3), C<Boar>(4), C<Satyr>(3), C<Medea>(2), C<NemeanLion>(1), C<Reverie>(2)));
         SetPool(garden, late, new RodOfAsclepiusTrinket(), new HestiaMinor(), null, Row(new Ascalaphus(), new PomegranateTree(), new NemeanLion(), new PomegranateTree()),
@@ -188,7 +188,7 @@ public partial class ProgressionHandler
 
         // Few of them, and enormous.
         PlayerDetails hundredHanders = AddEncounter(DeckName.HundredHanders, 2, "The Hundred-Handers", DeckName.Throne,
-            new Briareus(), new Cottus(), new ThrowStone(), new CreateFilth(), new ShieldOfAjax(), new HarpeOfPerseus(), new StygianPact());
+            new Briareus(), new Cottus(), new ThrowStone(), new CreateFilth(), new ShieldOfAjax(), new HarpeOfPerseus(), new StygianPact(), new PriceOfWealth());
         SetPool(hundredHanders, early, new CyclopsEyeTrinket(), new AresMinor(), null, Row(new Cyclops(), new Cyclops(), new Cyclops()),
             MakeDeck(C<Cottus>(3), C<Briareus>(2), C<Cyclops>(5), C<Hippeis>(3), C<CreateFilth>(2), C<ThrowStone>(3)));
         SetPool(hundredHanders, late, new CyclopsEyeTrinket(), new AresMinor(), null, Row(new Cyclops(), new Cottus(), new Cyclops()),

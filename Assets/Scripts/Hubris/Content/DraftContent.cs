@@ -151,6 +151,9 @@ public struct PerTurnCap
 {
     public const int Times = 5;
 
+    /// <summary>How every card and trinket with this cap words it, at the end of its text.</summary>
+    public const string Text = "(5x per turn)";
+
     int turn;
     int used;
 
@@ -169,6 +172,19 @@ public struct PerTurnCap
 
     /// <summary>Uses spent this turn (the AI's state signature needs it).</summary>
     public int UsedThisTurn(GameState gameState) => turn == gameState.TurnIndex ? used : 0;
+
+    /// <summary>The text with the uses left this turn: "(5x per turn. 4 left)", kept on one line.</summary>
+    public string CountedIn(string text, GameState gameState) =>
+        text.Replace(Text, "<nobr>(" + Times + "x per turn. " + (Times - UsedThisTurn(gameState)) + " left)</nobr>");
+
+    /// <summary>A follower's own text, counted while it's in a row (in hand and in rewards it has all its uses).</summary>
+    public string TextOf(Follower follower)
+    {
+        Player owner = follower.Owner;
+        return owner?.GameState != null && owner.BattleRow != null && owner.BattleRow.Followers.Contains(follower)
+            ? CountedIn(follower.Text, owner.GameState)
+            : follower.Text;
+    }
 }
 
 /// <summary>A spell with its cost and text, and no effect.</summary>

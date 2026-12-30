@@ -199,7 +199,7 @@ public static class EventOutcomePreview
                 return names.Count == 0 ? "Gain a trinket" : "Gain " + JoinCounted(names);
             }
             case EventOutcomeType.GainRituals:
-                return "Choose a new ritual";
+                return "Gain new Rituals";
             case EventOutcomeType.GainHeartstring:
             {
                 int count = info.Count > 0 && int.TryParse(info[0], out int parsed) ? parsed : 1;

@@ -26,14 +26,17 @@ public class ViewBuff : MonoBehaviour
     private bool isHighlighted = false;
     private int amount = 0;
     private bool summaryForced = false;
+    private bool countsUses = false;
     private string summaryDescription = string.Empty;
     private string trinketName;
     private Card hoverCard;
     private PopupSlot hoverPopupSlot = PopupSlot.One;
 
-    public void SetBuffData(StaticPlayerEffect playerEffect, PlayerEffectDescriptionData descriptionData)
+    /// <param name="inFight">It belongs to a player in the fight, so a limited effect says how many uses are left this turn.</param>
+    public void SetBuffData(StaticPlayerEffect playerEffect, PlayerEffectDescriptionData descriptionData, bool inFight = false)
     {
         PlayerEffect = playerEffect;
+        countsUses = inFight && playerEffect != null;
         LibraryRecord.NoteEffect(playerEffect);
         Icon.sprite = descriptionData.Icon;
         summaryDescription = descriptionData.Description;
@@ -99,6 +102,7 @@ public class ViewBuff : MonoBehaviour
 
     void ShowHoverSummary()
     {
+        string summaryDescription = countsUses ? PlayerEffect.WithUsesLeft(this.summaryDescription) : this.summaryDescription;
         if (hoverCard != null)
         {
             PopupScreenHandler.Instance?.ShowCardPopup(hoverCard, transform, SummaryPosition, hoverPopupSlot, reminderText: summaryDescription);

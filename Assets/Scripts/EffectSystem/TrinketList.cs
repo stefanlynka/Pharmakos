@@ -182,12 +182,13 @@ public class PeltastTrumpetTrinket : Trinket<PeltastTrumpetTrinketEffectDef>
     public PeltastTrumpetTrinket()
     {
         Name = "Peltast Trumpet";
-        Description = "When you use a ritual: summon a 1/1 Peltast (5x each turn)";
+        Description = "When you use a ritual: summon a 1/1 Peltast (5x per turn)";
     }
 }
 public class PeltastTrumpetTrinketEffectDef : TrinketPlayerEffect
 {
     PerTurnCap cap;
+    protected override PerTurnCap? TurnCap => cap;
 
     public override int StateKey => cap.UsedThisTurn(Owner.GameState);
 
@@ -229,7 +230,7 @@ public class PeltastTrumpetTrinketEffectDef : TrinketPlayerEffect
 
     protected override string GetDescription()
     {
-        return "When you use a ritual: summon a 1/1 Peltast (5x each turn)";
+        return "When you use a ritual: summon a 1/1 Peltast (5x per turn)";
     }
 }
 
@@ -241,13 +242,14 @@ public class GoldenFleeceTuftTrinket : Trinket<GoldenFleeceTuftTrinketEffectDef>
     public GoldenFleeceTuftTrinket()
     {
         Name = "Golden Fleece Tuft";
-        Description = "When you use a ritual: gain 1 gold (5x each turn)";
+        Description = "When you use a ritual: gain 1 gold (5x per turn)";
         AvailableAsStartingTrinket = false;
     }
 }
 public class GoldenFleeceTuftTrinketEffectDef : TrinketPlayerEffect
 {
     PerTurnCap cap;
+    protected override PerTurnCap? TurnCap => cap;
 
     public override int StateKey => cap.UsedThisTurn(Owner.GameState);
 
@@ -287,7 +289,7 @@ public class GoldenFleeceTuftTrinketEffectDef : TrinketPlayerEffect
 
     protected override string GetDescription()
     {
-        return "When you use a ritual: gain 1 gold (5x each turn)";
+        return "When you use a ritual: gain 1 gold (5x per turn)";
     }
 }
 
@@ -299,12 +301,13 @@ public class LyreOfApolloTrinket : Trinket<LyreOfApolloTrinketEffectDef>
     public LyreOfApolloTrinket()
     {
         Name = "Lyre of Apollo";
-        Description = "When you use a ritual: draw 2 cards (5x each turn)";
+        Description = "When you use a ritual: draw 2 cards (5x per turn)";
     }
 }
 public class LyreOfApolloTrinketEffectDef : TrinketPlayerEffect
 {
     PerTurnCap cap;
+    protected override PerTurnCap? TurnCap => cap;
 
     public override int StateKey => cap.UsedThisTurn(Owner.GameState);
 
@@ -344,7 +347,7 @@ public class LyreOfApolloTrinketEffectDef : TrinketPlayerEffect
 
     protected override string GetDescription()
     {
-        return "When you use a ritual: draw 2 cards (5x each turn)";
+        return "When you use a ritual: draw 2 cards (5x per turn)";
     }
 }
 
@@ -356,12 +359,13 @@ public class VialOfAmbrosiaTrinket : Trinket<VialOfAmbrosiaTrinketEffectDef>
     public VialOfAmbrosiaTrinket()
     {
         Name = "Vial of Ambrosia";
-        Description = "When you use a ritual: gain 3 life (5x each turn)";
+        Description = "When you use a ritual: gain 3 life (5x per turn)";
     }
 }
 public class VialOfAmbrosiaTrinketEffectDef : TrinketPlayerEffect
 {
     PerTurnCap cap;
+    protected override PerTurnCap? TurnCap => cap;
 
     public override int StateKey => cap.UsedThisTurn(Owner.GameState);
 
@@ -401,7 +405,7 @@ public class VialOfAmbrosiaTrinketEffectDef : TrinketPlayerEffect
 
     protected override string GetDescription()
     {
-        return "When you use a ritual: gain 3 life (5x each turn)";
+        return "When you use a ritual: gain 3 life (5x per turn)";
     }
 }
 
