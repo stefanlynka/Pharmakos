@@ -40,15 +40,12 @@ Before, each god had five or six cards of no fixed mix, so one offer could be th
 | **Pan** | Attack more than once | Echo\*, Maenad, Pyrrhus, Acolyte of Pan\* | Price of Legacy, Satyr, Panic | Pan, Golden Hind, Sarpedon |
 | **Prometheus** (held back) | Pay with your life for fire | Cadmus\*, Korybant\*, Atropos\*, Acolyte of Hephaestus\* | Price of Renewal, Strix\*, Machaira\* | Icarus, Medea, Lightning |
 
-## Prometheus is held back: his ritual never stops
+## Prometheus is held back, but may be ready
 
-Prometheus is written, but not offered (`HeldBack` in the code). His ritual pays for itself, so it can be used without
-end, and as a starting devotion it would win every fight of the run on the first turn or two. At 2 Blood (Stefan, 29 Dec;
-was 1 Blood, 1 Scroll) it still does: the First Flame's 3 damage to the opponent makes 3 Blood even at full life, so each
-use ends 1 Blood up. Played out on a rule bench: 2 Blood became 10 in eight uses, for 24 damage.
-
-**This is true wherever it turns up**, so temples and events can already hand a player Prometheus in a Hubris run.
-**Pitch:** it costs 2 Scroll. The First Flame gives back only one, so each use loses one. Then delete the `HeldBack` line.
+Prometheus is written, but not offered (`HeldBack` in the code). His ritual used to pay for itself, so it could be used
+without end: the First Flame's 3 damage to the opponent made 3 Blood, even at full life. **Since 29 Dec (Stefan) it costs
+2 Blood, 2 Bone and 2 Scroll, and the First Flame only hits Followers,** so each use loses at least 1 Bone and 1 Scroll.
+At 6 offerings he'd be the dearest devotion after Dionysus (7). To offer him, delete the `HeldBack` line. Not simulated yet.
 
 **Artemis was held back too,** while her ritual cost 1 Blood, 1 Bone and 1 Crop: the sacrifice gave the Bone back, the
 Hound arriving the Crop, and its attack the Blood. At 2 Blood and 2 Crop each use loses offerings, so she is offered

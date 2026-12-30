@@ -3131,7 +3131,7 @@ public class Haunt : Spell
     }
 }
 
-// Deal 3 damage and Restore 3 Life
+// Deal 3 damage to a Follower and Restore 3 Life
 public class FirstFlame : Spell
 {
     private int damageDealt = 3;
@@ -3149,7 +3149,7 @@ public class FirstFlame : Spell
             { OfferingType.Scroll, 0},
         };
 
-        Text = "Deal 3 damage and Restore 3 Life";
+        Text = "Deal 3 damage to a Follower and Restore 3 Life";
         HasTargets = true;
     }
 
@@ -3157,8 +3157,8 @@ public class FirstFlame : Spell
     {
         List<ITarget> targets = new List<ITarget>();
 
+        // Not players: hitting the opponent makes 3 Blood, which paid for Prometheus Minor without end.
         targets.AddRange(ITarget.GetAllFollowers(Owner));
-        targets.AddRange(ITarget.GetAllPlayers(Owner));
 
         return targets;
     }

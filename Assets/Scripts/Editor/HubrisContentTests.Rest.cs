@@ -100,6 +100,28 @@ public static partial class HubrisContentTests
         b.Eq(b.H.Health, life, "costs no life");
         b.Eq(b.Row(b.H) + "/" + hoplite.CurrentHealth, "1/" + (health - 1), "1 damage to each of mine");
         b.Eq(foe.CurrentHealth, foeHealth, "none to theirs");
+        FirstFlame flame = b.H.Hand.OfType<FirstFlame>().First();
+        b.Eq(flame.GetTargets().Count + "/" + flame.GetTargets().Count(t => t is Follower), "2/2", "the card's targets: Followers only");
+        b.Kill(hoplite);
+        b.Kill(foe);
+        b.Check(!flame.CanPlay(), "no Followers, no First Flame");
+    }
+
+    static void PrometheusMinorPaysOutMoreThanItGetsBack(Bench b)
+    {
+        // The best case for a loop: hurt, so the heal makes 3 Blood, and a Follower to kill each time.
+        b.H.Health = 20;
+        foreach (OfferingType type in new[] { OfferingType.Blood, OfferingType.Bone, OfferingType.Scroll }) b.H.Offerings[type] = 4;
+        PrometheusMinor ritual = b.Altar<PrometheusMinor>();
+        int uses = 0;
+        while (uses < 20 && ritual.CanPlay())
+        {
+            b.H.PayRitualCosts(ritual);
+            b.Use<PrometheusMinor>();
+            b.Cast(b.H.Hand.OfType<FirstFlame>().First(), b.Put<Hoplite>(b.A));
+            uses++;
+        }
+        b.Eq(uses, 3, "uses from 4 of each");
     }
 
     static void ArtemisPair(Bench b)
@@ -640,7 +662,7 @@ public static partial class HubrisContentTests
     static void FalseThunder(Bench b)
     {
         b.Give<SalmoneusAnathema>();
-        b.Cast<FirstFlame>(b.A);
+        b.Cast<FirstFlame>(b.Put<Hoplite>(b.A));
         b.Eq(b.H.Health, 52, "+3, -1");
         b.Copy();
         b.Cast<Contraption>(b.Put<Peltast>(b.H));
@@ -713,7 +735,7 @@ public static partial class HubrisContentTests
                 fresh.Put<Hoplite>(fresh.H);
                 fresh.Put<Hoplite>(fresh.A);
                 fresh.Copy();
-                fresh.Cast<FirstFlame>(fresh.A);
+                fresh.Cast<Smite>(fresh.A);
                 fresh.NextTurn();
                 fresh.NextTurn();
             }

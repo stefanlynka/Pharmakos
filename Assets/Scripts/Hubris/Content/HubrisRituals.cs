@@ -180,10 +180,10 @@ public class MuseMajor : BuiltRitual
     }
 }
 
-// R9, Stolen Fire. First Flame: 0 Gold, deal 3 damage, restore 3 life.
+// R9, Stolen Fire. First Flame: 0 Gold, deal 3 damage to a Follower, restore 3 life.
 public class PrometheusMinor : BuiltRitual
 {
-    public PrometheusMinor() : base("Prometheus\nMinor", "Deal 1 damage to all your Followers. Gain a First Flame", blood: 2) { }
+    public PrometheusMinor() : base("Prometheus\nMinor", "Deal 1 damage to all your Followers. Gain a First Flame", blood: 2, bone: 2, scroll: 2) { }
 
     public override void ExecuteEffect(ITarget target)
     {

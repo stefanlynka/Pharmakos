@@ -147,5 +147,5 @@ Pan Major
   Effect: When a Follower dies while attacking, gain a Panic
 
 Prometheus Minor
-  Cost: Blood 2
+  Cost: Blood 2, Bone 2, Scroll 2
   Effect: Deal 1 damage to all your Followers. Gain a First Flame

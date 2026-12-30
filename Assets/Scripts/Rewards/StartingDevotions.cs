@@ -145,8 +145,8 @@ public static class StartingDevotions
         new StartingDevotion
         {
             // Prometheus is a Titan and has no Acolyte: he stole the fire from Hephaestus' forge.
-            // Held back: it pays for itself without end. It costs 2 Blood, and the First Flame's 3 damage to the opponent
-            // gives back 3, even at full life, so 2 Blood win any fight on the first turn.
+            // Held back while it paid for itself without end. At 2 Blood, 2 Bone and 2 Scroll, with a First Flame that only
+            // hits Followers (29 Dec 2026), it no longer does, so it may be ready: Stefan's call.
             HeldBack = true,
             Ritual = () => new PrometheusMinor(), Line = "Pay with your life for fire",
             Synergy = new Func<Card>[] { () => new Cadmus(), () => new Korybant(), () => new Atropos(), () => new AcolyteOfHephaestus() },
