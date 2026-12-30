@@ -822,7 +822,8 @@ public class AttackArrowPreview
                 : follower.transform.position;
             if (follower.CardCollider != null)
             {
-                bounds = follower.CardCollider.bounds;
+                bounds = follower.CardCollider.bounds; // can trail a card that has just moved (its size is what matters)
+                bounds.center = middle;
                 hasBounds = true;
             }
             return true;

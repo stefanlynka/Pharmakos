@@ -289,6 +289,8 @@ public static class TriggerFlash
         if (box == null || cam == null)
             return;
         Vector3 right = cam.transform.right, up = cam.transform.up;
+        // A row that has just closed up has moved its cards, but not yet their colliders
+        Physics.SyncTransforms();
         Vector3 centre = box.bounds.center;
         float halfWidth = box.bounds.extents.x * (1f + FrameOutset);
         float halfHeight = box.bounds.extents.y + box.bounds.extents.x * FrameOutset;

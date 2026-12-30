@@ -17,7 +17,18 @@ public static class StrokeProjectiles
     public static readonly ArcProjectileStyle Fire = Make("Images/Particles/Fire", "ImpactFire");
     public static readonly ArcProjectileStyle Blood = Make("Images/Particles/Blood", "ImpactBlood");
     public static readonly ArcProjectileStyle Ink = Make("Images/Particles/Ink", "ImpactInk");
+    /// <summary>Erinyes: deaths come in bunches, so hers flies twice as fast and doesn't hold the queue for its number.</summary>
+    public static readonly ArcProjectileStyle InkQuick = Quick(Make("Images/Particles/Ink", "ImpactInk"));
     public static readonly ArcProjectileStyle Gold = Make("Images/Particles/Gold", "ImpactGold");
+
+    static ArcProjectileStyle Quick(ArcProjectileStyle style)
+    {
+        style.Speed = 52f;
+        style.MinDuration = 0.16f;
+        style.MaxDuration = 0.35f;
+        style.ReleaseOnImpact = true;
+        return style;
+    }
 
     static ArcProjectileStyle Make(string folder, string impactCue)
     {

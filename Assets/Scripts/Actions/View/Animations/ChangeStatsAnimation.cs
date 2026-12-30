@@ -14,6 +14,7 @@ public class ChangeStatsAnimation : AnimationAction
     private ViewFollower viewFollower;
     private float damageDuration = 0.6f;
 
+    private int playerDamageShown;
     private bool playerDied = false;
     private bool playDeathFlames = false;
 
@@ -66,6 +67,7 @@ public class ChangeStatsAnimation : AnimationAction
                 //ScreenShakeHandler.Shake(0.2f, 0.3f);
 
                 viewPlayer.ShowDamage(-healthChange);
+                playerDamageShown = viewPlayer.DamageShown;
                 isDamage = true;
                 if (player.IsHuman)
                     PostFXPulse.Damage(-healthChange);
@@ -122,7 +124,8 @@ public class ChangeStatsAnimation : AnimationAction
 
     private void Complete()
     {
-        viewPlayer?.HideDamage();
+        if (viewPlayer != null && viewPlayer.DamageShown == playerDamageShown)
+            viewPlayer.HideDamage();
         viewFollower?.HideDamage();
         CallCallback();
 

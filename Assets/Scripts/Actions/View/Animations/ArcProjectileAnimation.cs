@@ -22,6 +22,8 @@ public class ArcProjectileStyle
     public string StrokeFolder;
     /// <summary>Cue sound (CuePlayer id) played when it reaches the target.</summary>
     public string ImpactCue;
+    /// <summary>The queue moves on as it lands, while the damage number is still up, so a chain of them stays quick.</summary>
+    public bool ReleaseOnImpact;
 
     public static readonly ArcProjectileStyle Arrow = new ArcProjectileStyle
     {
@@ -339,7 +341,7 @@ public class ArcProjectileAnimation : AnimationAction
 
     void TryFinish()
     {
-        if (flightDone && pendingDamageAnimations <= 0)
+        if (flightDone && (pendingDamageAnimations <= 0 || (style != null && style.ReleaseOnImpact)))
             CallCallback();
     }
 

@@ -350,7 +350,7 @@ public class FollowerDeathAnimation : AnimationAction
         }
 
         RestoreTransforms();
-        View.Instance.RemoveViewCard(ViewFollower);
+        View.Instance.RemoveViewCard(ViewFollower, crumbled: true);
     }
 
     protected override void Log()

@@ -439,9 +439,15 @@ public class View : MonoBehaviour
         RemoveViewCard(viewCard);
     }
 
-    public void RemoveViewCard(ViewCard viewCard)
+    /// <summary>
+    /// Takes a card off the board. A lethal hit holds the board as it is, except for a follower that has already
+    /// crumbled (<paramref name="crumbled"/>), whose card would otherwise come back; once the board is on its way out
+    /// (FightWonEnding) nothing leaves it.
+    /// </summary>
+    public void RemoveViewCard(ViewCard viewCard, bool crumbled = false)
     {
-        if (Controller.Instance != null && Controller.Instance.HoldCombatCardRemoval)
+        Controller controller = Controller.Instance;
+        if (controller != null && controller.HoldCombatCardRemoval && !(crumbled && !controller.FightWonEnding))
             return;
 
         if (viewCard == null)

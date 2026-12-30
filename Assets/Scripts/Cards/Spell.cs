@@ -18,7 +18,9 @@ public class Spell : Card, ITarget
         GrantedTrinket = null;
         base.Play(target);
 
-        //GameState.CurrentPlayer.ChangeOffering(OfferingType.Scroll, 1);
+        // The spell is shown first, then what it sets off (Nereid's buff, On Targeted abilities). It changes nothing in the rules.
+        GameAction newAction = new PlaySpellAction(Owner, this, target);
+        Owner.GameState.ActionHandler.AddAction(newAction);
 
         if (target is Follower followerTarget)
         {
@@ -29,9 +31,6 @@ public class Spell : Card, ITarget
 
         // Trigger all "OnSpellPlayed" triggers
         GameState.FireSpellPlayed(this);
-
-        GameAction newAction = new PlaySpellAction(Owner, this, target);
-        Owner.GameState.ActionHandler.AddAction(newAction);
 
         GameAction offeringAction = new CreateOfferingAction(Owner, OfferingType.Scroll, 1 + OneMore.Extra(Owner, OfferingType.Scroll) + OneMore.ExtraScroll(this, target), Owner.ITargetID, GameState.CurrentPlayer.ITargetID);
         GameState.ActionHandler.AddAction(offeringAction);
@@ -52,8 +51,8 @@ public class Spell : Card, ITarget
     }
 
     /// <summary>
-    /// Plays the spell inside a play history window: its On Targeted / spell-cast reactions resolve before its entry
-    /// exists and are held until it does, and the damage its own Play override deals afterwards is shown on it.
+    /// Plays the spell inside a play history window: its On Targeted / spell-cast reactions are held until its entry
+    /// exists, and the damage its own Play override deals afterwards is shown on it.
     /// </summary>
     public void PlayRecorded(ITarget target)
     {

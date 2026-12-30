@@ -100,7 +100,7 @@ public static class CueLibrary
         // Damage at a distance
         { nameof(Siren), new CueDef(Splash) { Projectile = StrokeProjectiles.Water } },
         { nameof(Chimera), new CueDef(Flame) { Projectile = StrokeProjectiles.Fire } },
-        { nameof(Erinyes), new CueDef(Fury) { Projectile = StrokeProjectiles.Ink } },
+        { nameof(Erinyes), new CueDef(Fury) { Projectile = StrokeProjectiles.InkQuick, BeatScale = 0.6f } },
         { nameof(GoldenHind), new CueDef(Strike) },
         { nameof(Scylla), new CueDef(Snap) },
         // Destroy

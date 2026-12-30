@@ -171,8 +171,12 @@ public class ViewPlayer : ViewTarget
     // The portrait art is tilted, so the flurry is parented to that sprite and lifted along its facing.
     public void PlayDeathFlames(Action onComplete)
     {
+    /// <summary>Hits shown so far. With quick hits a number can still be up when the next one lands: only the last takes it down.</summary>
+    public int DamageShown { get; private set; }
+
         BrushStrokeFlurryVfx fire = VfxLibrary.FireBrushStrokes();
         fire.QueueHold = fire.Duration + fire.StrokeLifetime;
+        DamageShown++;
 
         SpriteRenderer portrait = ViewPlayerPortrait != null ? ViewPlayerPortrait.PortraitRenderer : null;
         if (portrait != null)

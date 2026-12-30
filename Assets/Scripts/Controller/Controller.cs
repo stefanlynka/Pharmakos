@@ -1425,6 +1425,8 @@ public class Controller : MonoBehaviour
 
         opponentDefeatFadeStarted = true;
         HubrisRules.OnFightEnded(won: true);
+        // Triggers still waiting to play would go off over the enemy's death.
+        View.Instance.AnimationHandler.DropQueued();
         HoldCombatCardRemoval = true;
         GameRunning = false;
         FadeOutCombatMusic();

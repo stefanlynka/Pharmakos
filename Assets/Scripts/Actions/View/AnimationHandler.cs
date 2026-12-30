@@ -115,6 +115,13 @@ public class AnimationHandler
         OnAnimationFinish?.Invoke();
     }
 
+    /// <summary>The fight is over: nothing still waiting is shown. What's already playing finishes by itself.</summary>
+    public void DropQueued()
+    {
+        AnimationActionQueue.Clear();
+        holdingAnimation = null;
+    }
+
     private void DoAnimationCleanup()
     {
         OnAllAnimationsFinished?.Invoke();
