@@ -116,6 +116,7 @@ python3 Tools/Art/board.py finish --install                         # repaint pi
 - **Greek, not medieval:** "king" and "crown" bring spiked crowns, collars and halos. Name a himation, an olive wreath, a plain
   gold band, a wooden staff, doric columns. Fruit and eyes turn photographic: ask for rough dabs, or shadow over the eyes.
 - **Many arms:** Flux paints two, whatever the prompt says. `arms_guide.py` draws a giant with a fan of arms to repaint from.
+- **Hidden eyes:** asking for shadow or a hood isn't enough for a close-up. Repaint (0.68) from a guide that already has something across the eyes; Poseidon's came from a crop of his Minor ritual. Keep the guide crisp: a blurred one gives blurred drafts.
 - What fights the model: "nobody in the chariot" paints a driver, and winged sandals come out as birds. Describe the object
   as a still life and leave people out of the prompt altogether, even to deny them.
 - **A card with text shows only a strip of its painting**: 14% to 55% from the top, the full width bar 5% each side. Put the

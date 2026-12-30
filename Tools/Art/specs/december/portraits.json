@@ -435,6 +435,40 @@
        "tags": "poseidon, wet beard, dark wave"
       }
      ]
+    },
+    {
+     "note": "Eyes properly covered, taken from his Minor ritual: driftwood, a wave, or cloth",
+     "subject": "the ancient greek sea god poseidon from the chest up facing the viewer, white hair, long white and grey beard, one bare shoulder, a dark navy blue himation draped over the other, a thick band of tangled black driftwood branches runs level across the whole picture in front of his eyes and hides them completely, dark blue surf behind him, dull dry matte paint, broad rough brushstrokes, soft lost edges, muted dark colours, dark background, dark scene",
+     "tags": "poseidon, white beard, eyes hidden, driftwood branches, dark sea",
+     "count": 16,
+     "guard": false,
+     "eyes": false,
+     "guidance": 1.8,
+     "impasto": 0.5,
+     "variants": [
+      {
+       "subject": "the ancient greek sea god poseidon from the chest up facing the viewer, white hair, long white and grey beard, one bare shoulder, a dark navy blue himation draped over the other, a thick band of tangled black driftwood branches runs level across the whole picture in front of his eyes and hides them completely, dark blue surf behind him, dull dry matte paint, broad rough brushstrokes, soft lost edges, muted dark colours, dark background, dark scene",
+       "tags": "poseidon, white beard, eyes hidden, driftwood branches, dark sea",
+       "init": "Claude/Art/portraits/_guides/pos_branches.png",
+       "denoise": 0.68
+      },
+      {
+       "subject": "the ancient greek sea god poseidon from the chest up facing the viewer, white hair, long white and grey beard, one bare shoulder, a dark navy blue himation draped over the other, a breaking wave of white foam and dark blue water runs level across the whole picture in front of his eyes and hides them completely, only his forehead above it and his nose and beard below it, dull dry matte paint, broad rough brushstrokes, soft lost edges, muted dark colours, dark background, dark scene",
+       "tags": "poseidon, white beard, eyes hidden behind a wave",
+       "init": "Claude/Art/portraits/_guides/pos_wave.png",
+       "denoise": 0.82
+      },
+      {
+       "subject": "the ancient greek sea god poseidon from the chest up facing the viewer, white hair, long white and grey beard, one bare shoulder, a dark navy blue himation draped over the other, a heavy wreath of black driftwood branches pulled low over his face, the branches cover his eyes completely, dark blue surf behind him, dull dry matte paint, broad rough brushstrokes, soft lost edges, muted dark colours, dark background, dark scene",
+       "tags": "poseidon, white beard, eyes hidden, driftwood branches, dark sea",
+       "init": "Claude/Art/portraits/_guides/pos_branches.png",
+       "denoise": 0.82
+      },
+      {
+       "subject": "the ancient greek sea god poseidon from the chest up facing the viewer, white hair, long white and grey beard, one bare shoulder, a dark navy blue himation draped over the other, a wide strip of dark navy cloth tied flat over his eyes as a blindfold, a plain wreath of driftwood on his hair, dark blue surf behind him, dull dry matte paint, broad rough brushstrokes, soft lost edges, muted dark colours, dark background, dark scene",
+       "tags": "poseidon, white beard, blindfold, dark sea"
+      }
+     ]
     }
    ]
   },
