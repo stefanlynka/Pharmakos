@@ -1,0 +1,342 @@
+{
+ "group": "Enemy portraits",
+ "about": "Stefan, 29 Dec (Backlog.txt): check every new enemy portrait, and redraft the Argonauts, whose sail was angled wrong. Round 1 is the picture in the game and the drafts it was picked from (copied from the boards acts, acts2 and godportraits), so draft round 2 and up only. Board: --root Claude/Art/portraits.",
+ "defaults": {
+  "kind": "god",
+  "install": "Portraits",
+  "aspect": "1/1",
+  "impasto": 0.3,
+  "guidance": 2.5
+ },
+ "items": [
+  {
+   "name": "Argonauts",
+   "title": "The Argonauts",
+   "subject": "an ancient greek ship with one square sail cutting through a storm wave toward the viewer, rowers and armed heroes crowded at the bow, a carved wooden woman's head on the prow",
+   "tags": "greek ship, storm wave, heroes",
+   "eyes": false,
+   "guard": false,
+   "current": "Assets/Resources/Images/Portraits/Argonauts.png",
+   "text": "Round 2 is new: the sail is square to the mast and full of a wind from behind. The health ring covers the bottom middle.",
+   "rounds": [
+    {
+     "note": "Stefan, 29 Dec: the sail is angled wrong",
+     "subject": "an ancient greek galley under sail",
+     "tags": "greek galley",
+     "count": 20,
+     "guard": false,
+     "eyes": false,
+     "variants": [
+      {
+       "subject": "seen from straight ahead, an ancient greek galley sailing directly at the viewer, its one wide square cream sail hangs level across the mast and swells out full toward the viewer, a painted eye on each side of the bronze ram bow, rows of long oars spread out on both sides like wings, stormy blue sky, the whole ship in the upper two thirds of the picture, dark blue waves filling the bottom, rough thick loose brushstrokes",
+       "tags": "greek galley head-on, full square sail, oars"
+      },
+      {
+       "subject": "a side view of an ancient greek galley sailing to the right, the wind blows from behind the ship, so its one big square cream sail swells forward toward the prow like a full belly, a low open wooden hull with a long row of oars, a curved stern post on the left, a painted eye on the bow, small bronze helmeted heroes along the deck, big white clouds, the whole ship in the upper two thirds of the picture, dark blue waves filling the bottom, rough thick loose brushstrokes",
+       "tags": "greek galley side view, square sail full of wind, oars"
+      },
+      {
+       "subject": "an ancient greek galley with its sail rolled up on a level yard, driven by a long row of oars through a high storm wave, bronze helmeted heroes pulling hard, a painted eye on the bow, foam and spray, dark blue storm sky with one break of golden light, the whole ship in the upper two thirds of the picture, dark blue waves filling the bottom, rough thick loose brushstrokes",
+       "tags": "greek galley, furled sail, rowers, storm"
+      },
+      {
+       "subject": "the argo between two huge dark cliffs that are closing on it, a small greek galley with a level square cream sail swelling full toward the viewer, oars out on both sides, white foam, a strip of golden sky between the rocks, the whole ship in the upper two thirds of the picture, dark blue waves filling the bottom, rough thick loose brushstrokes",
+       "tags": "greek galley between clashing cliffs, square sail"
+      },
+      {
+       "subject": "a crowd of greek heroes standing at the bow of their wooden ship seen from the water just in front, jason in front in a red cloak with one arm pointing forward, bronze helmets, spears and round shields, a painted eye on the hull below them, a big square cream sail spread level and full behind them, blue sky with white clouds, the heroes in the upper two thirds of the picture, rough thick loose brushstrokes",
+       "tags": "greek heroes at the bow, red cloak, square sail"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Calydon",
+   "title": "Calydon",
+   "subject": "a monstrous black boar's head filling the picture, long curved white tusks, small red eyes, bristles like spears, a ruined orchard behind it",
+   "tags": "giant boar head, tusks",
+   "eyes": false,
+   "guard": false,
+   "current": "Assets/Resources/Images/Portraits/Calydon.png",
+   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note."
+  },
+  {
+   "name": "Colchis",
+   "title": "Colchis",
+   "subject": "a golden ram's fleece hanging glowing on a dark oak tree, a huge green serpent coiled around the trunk below it, night",
+   "tags": "golden fleece, serpent, oak",
+   "eyes": false,
+   "guard": false,
+   "current": "Assets/Resources/Images/Portraits/Colchis.png",
+   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note."
+  },
+  {
+   "name": "Gorgons",
+   "title": "The Gorgons",
+   "subject": "two gorgon sisters side by side facing the viewer, living green snakes for hair, long dark robes, flat white eyes, grey stone statues of soldiers in the dark around them",
+   "tags": "two gorgons, snakes for hair",
+   "eyes": false,
+   "current": "Assets/Resources/Images/Portraits/Gorgons.png",
+   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note."
+  },
+  {
+   "name": "Aeaea",
+   "title": "Aeaea",
+   "subject": "a sorceress in a deep violet robe holding out a silver cup toward the viewer, pigs and a lion lying at her feet, a dark forest behind her",
+   "tags": "sorceress, silver cup, pigs",
+   "eyes": false,
+   "current": "Assets/Resources/Images/Portraits/Aeaea.png",
+   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note."
+  },
+  {
+   "name": "Asphodel",
+   "title": "The Asphodel Fields",
+   "subject": "an endless field of pale white flowers at night, crowds of thin grey ghosts standing in it, all of them facing away from the viewer, mist",
+   "tags": "white flowers, crowd of ghosts",
+   "eyes": false,
+   "guard": false,
+   "current": "Assets/Resources/Images/Portraits/Asphodel.png",
+   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note."
+  },
+  {
+   "name": "Tartarus",
+   "title": "Tartarus",
+   "subject": "a deep black pit seen from its edge, a burning spoked wheel turning far below, a tiny man pushing a boulder up the slope, red light and smoke",
+   "tags": "black pit, burning wheel, boulder",
+   "eyes": false,
+   "guard": false,
+   "current": "Assets/Resources/Images/Portraits/Tartarus.png",
+   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note."
+  },
+  {
+   "name": "Furies",
+   "title": "The Furies",
+   "subject": "three black winged women in long dark robes standing together facing the viewer, snakes in their hair, one holding a burning torch, their faces half in shadow",
+   "tags": "three furies, black wings, torch",
+   "eyes": false,
+   "current": "Assets/Resources/Images/Portraits/Furies.png",
+   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note."
+  },
+  {
+   "name": "HouseOfSleep",
+   "title": "The House of Sleep",
+   "subject": "the mouth of a dark cave with a quiet black river running out of it, red poppies growing thick on both banks, a pale sleeping face carved in the rock above",
+   "tags": "cave, black river, red poppies",
+   "eyes": false,
+   "guard": false,
+   "current": "Assets/Resources/Images/Portraits/HouseOfSleep.png",
+   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note."
+  },
+  {
+   "name": "Elysium",
+   "title": "Elysium",
+   "subject": "ghostly greek heroes in bronze armour and crested helmets standing in a golden wheat field under a pale gold sky, calm and still",
+   "tags": "greek heroes, golden field",
+   "eyes": false,
+   "guard": false,
+   "current": "Assets/Resources/Images/Portraits/Elysium.png",
+   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note."
+  },
+  {
+   "name": "Serpent",
+   "title": "The Serpent",
+   "subject": "a tight close-up of an enormous dark green serpent's head facing the viewer out of long grass, slit yellow eyes, open mouth with two long fangs, white wedding flowers crushed under it",
+   "tags": "giant serpent, fangs, grass, white flowers",
+   "eyes": false,
+   "guard": false,
+   "current": "Assets/Resources/Images/Portraits/Serpent.png",
+   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note."
+  },
+  {
+   "name": "Argus",
+   "title": "Argus Panoptes",
+   "subject": "a giant man with dozens of open human eyes all over his face, neck and shoulders, every eye staring at the viewer, a rough brown cloak, peacock feathers behind him",
+   "tags": "giant covered in eyes, peacock feathers",
+   "eyes": false,
+   "current": "Assets/Resources/Images/Portraits/Argus.png",
+   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note."
+  },
+  {
+   "name": "Judges",
+   "title": "The Judges",
+   "subject": "three ancient bearded kings in white, black and dark green robes sitting side by side on high stone seats looking down at the viewer, golden scales hanging in front of them",
+   "tags": "three judges, stone seats, golden scales",
+   "eyes": false,
+   "current": "Assets/Resources/Images/Portraits/Judges.png",
+   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note."
+  },
+  {
+   "name": "Thanatos",
+   "title": "Thanatos",
+   "subject": "the ancient greek god of death, a pale young man in a black robe with huge black feathered wings folded around him, a sword hanging from his hand, a black cloth tied over his eyes",
+   "tags": "god of death, black wings, blindfold",
+   "eyes": false,
+   "current": "Assets/Resources/Images/Portraits/Thanatos.png",
+   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note."
+  },
+  {
+   "name": "Eidolon",
+   "title": "The Eidolon",
+   "subject": "a young bride in a white greek robe and a long white veil covering her whole face, one hand reaching out to the viewer, her edges dissolving into black smoke",
+   "tags": "veiled bride, black smoke",
+   "eyes": false,
+   "current": "Assets/Resources/Images/Portraits/Eidolon.png",
+   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note."
+  },
+  {
+   "name": "Unseen",
+   "title": "The Unseen",
+   "subject": "a huge dark king shape made of black smoke rising from a throne of bones and skulls, an iron crown, no face at all under the crown, only darkness, dozens of small pale ghosts standing around him, dark red floor",
+   "tags": "faceless king of smoke, iron crown, bone throne",
+   "eyes": false,
+   "guard": false,
+   "current": "Assets/Resources/Images/Portraits/Unseen.png",
+   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note."
+  },
+  {
+   "name": "Lethe",
+   "title": "The River Lethe",
+   "subject": "a still black river at night seen from its bank, pale hands and faces just under the surface looking up, white poppies floating on the water, mist",
+   "tags": "black river, faces under water, white poppies",
+   "eyes": false,
+   "guard": false,
+   "current": "Assets/Resources/Images/Portraits/Lethe.png",
+   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note."
+  },
+  {
+   "name": "Phlegethon",
+   "title": "The River of Fire",
+   "subject": "a river of fire pouring over a black cliff toward the viewer, burning human figures wading in it with their arms raised, red smoke",
+   "tags": "river of fire, burning figures",
+   "eyes": false,
+   "guard": false,
+   "current": "Assets/Resources/Images/Portraits/Phlegethon.png",
+   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note."
+  },
+  {
+   "name": "Crossroads",
+   "title": "The Crossroads",
+   "subject": "three hooded women in long black robes standing back to back where three roads meet at night, each holding a burning torch, black dogs sitting around them, a crescent moon",
+   "tags": "three hooded women, torches, black dogs",
+   "eyes": false,
+   "current": "Assets/Resources/Images/Portraits/Crossroads.png",
+   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note."
+  },
+  {
+   "name": "Garden",
+   "title": "The Garden of Persephone",
+   "subject": "an empty stone throne wrapped in dead flowers in the middle of a dark garden, black trees heavy with red pomegranates all around it, one split fruit lying on the seat",
+   "tags": "empty throne, dead flowers, pomegranates",
+   "eyes": false,
+   "guard": false,
+   "current": "Assets/Resources/Images/Portraits/Garden.png",
+   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note."
+  },
+  {
+   "name": "HundredHanders",
+   "title": "The Hundred-Handers",
+   "subject": "three giants with dozens of arms each standing shoulder to shoulder in front of a colossal bronze gate, holding boulders over their heads, red light from the crack in the gate",
+   "tags": "many-armed giants, bronze gate, boulders",
+   "eyes": false,
+   "guard": false,
+   "current": "Assets/Resources/Images/Portraits/HundredHanders.png",
+   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note."
+  },
+  {
+   "name": "Poseidon",
+   "title": "Poseidon",
+   "subject": "a tight close-up of the face of the ancient greek god poseidon staring down at the viewer, his face fills the picture, a long wet sea green beard, a crown of coral and shells, a dark blue robe closed at his neck, his eyes are hidden behind a band of white sea foam running level across them, a towering dark wave behind him, dark background",
+   "tags": "Poseidon, sea foam covering eyes, wave",
+   "eyes": false,
+   "impasto": 0.3,
+   "guidance": 3.0,
+   "current": "Assets/Resources/Images/Portraits/Poseidon.png",
+   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note."
+  },
+  {
+   "name": "Aphrodite",
+   "title": "Aphrodite",
+   "subject": "a tight close-up of the face of the ancient greek goddess aphrodite, her face fills the picture, long red gold hair, a wreath of red roses, a rose red robe closed at her neck and covering her shoulders, her eyes are covered by a soft band of pink silk, white doves in the dark behind her, dark background",
+   "tags": "Aphrodite, silk covering eyes, roses",
+   "eyes": false,
+   "impasto": 0.3,
+   "guidance": 3.0,
+   "current": "Assets/Resources/Images/Portraits/Aphrodite.png",
+   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note."
+  },
+  {
+   "impasto": 0.3,
+   "guidance": 3.0,
+   "name": "Zeus",
+   "title": "Zeus portrait",
+   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note.",
+   "current": "Assets/Resources/Images/Portraits/Zeus.png",
+   "subject": "a close-up head and shoulders portrait of the ancient greek god zeus, seen from slightly below, he looms over the viewer and looks down at them, his face is large and in the upper half of the picture, long wavy blonde hair, a full blonde beard, a green laurel crown, a heavy white robe with gold trim covering his shoulders and chest, regal and cold, black storm clouds behind him lit from inside by cold blue lightning, dark background",
+   "tags": "Zeus, storm, lightning, static covering eyes, dark background",
+   "variants": [
+    {
+     "subject": "a close-up head and shoulders portrait of the ancient greek god zeus, seen from slightly below, he looms over the viewer and looks down at them, his face is large and in the upper half of the picture, long wavy blonde hair, a full blonde beard, a green laurel crown, a heavy white robe with gold trim covering his shoulders and chest, regal and cold, black storm clouds behind him lit from inside by cold blue lightning, dark background",
+     "eyes": true,
+     "static": "white"
+    },
+    {
+     "subject": "a close-up head and shoulders portrait of the ancient greek god zeus, seen from slightly below, he looms over the viewer and looks down at them, his face is large and in the upper half of the picture, long wavy blonde hair, a full blonde beard, a green laurel crown, a heavy white robe with gold trim covering his shoulders and chest, regal and cold, a crackling bolt of white lightning runs level across his eyes and hides them completely, black storm clouds behind him lit from inside by cold blue lightning, dark background",
+     "eyes": false
+    },
+    {
+     "subject": "a close-up head and shoulders portrait of the ancient greek god zeus, seen from slightly below, he looms over the viewer and looks down at them, his face is large and in the upper half of the picture, long wavy blonde hair, a full blonde beard, a green laurel crown, a heavy white robe with gold trim covering his shoulders and chest, regal and cold, his heavy brow throws a solid black shadow over his eyes so they cannot be seen, one side of his face lit by a cold blue flash, black storm clouds behind him lit from inside by cold blue lightning, dark background",
+     "eyes": false
+    }
+   ]
+  },
+  {
+   "impasto": 0.3,
+   "guidance": 3.0,
+   "name": "Ares",
+   "title": "Ares portrait",
+   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note.",
+   "current": "Assets/Resources/Images/Portraits/Ares.png",
+   "subject": "a tight close-up of the face of a young greek god of war staring down at the viewer, his face fills the picture, the top of his head touches the top edge, cropped at the collar, his eyes are covered by a thick level band of black smoke full of glowing orange sparks, short curly black hair, no beard, a faint smirk, black and dark bronze ancient greek armour with a high collar, a dark crimson cloak at his neck, black smoke and drifting sparks behind him, lit from below by low ember orange firelight, dark background",
+   "tags": "Ares, war, embers, smoke, eyes hidden, dark background",
+   "variants": [
+    {
+     "subject": "a tight close-up of the face of a young greek god of war staring down at the viewer, his face fills the picture, the top of his head touches the top edge, cropped at the collar, his eyes are covered by a thick level band of black smoke full of glowing orange sparks, short curly black hair, no beard, a faint smirk, black and dark bronze ancient greek armour with a high collar, a dark crimson cloak at his neck, black smoke and drifting sparks behind him, lit from below by low ember orange firelight, dark background",
+     "eyes": false
+    },
+    {
+     "subject": "a tight close-up of the face of a young greek god of war staring down at the viewer, his face fills the picture, the top of his head touches the top edge, cropped at the collar, he wears a dark bronze corinthian helmet with a black crest that hides his face, the eye slits are empty and black, black and dark bronze ancient greek armour with a high collar, a dark crimson cloak at his neck, black smoke and drifting sparks behind him, lit from below by low ember orange firelight, dark background",
+     "eyes": false
+    },
+    {
+     "subject": "a tight close-up of the face of a young greek god of war staring down at the viewer, his face fills the picture, the top of his head touches the top edge, cropped at the collar, his eyes are covered by a level streak of black and orange static, short curly black hair, no beard, a faint smirk, black and dark bronze ancient greek armour with a high collar, a dark crimson cloak at his neck, black smoke and drifting sparks behind him, lit from below by low ember orange firelight, dark background",
+     "eyes": false
+    }
+   ]
+  },
+  {
+   "impasto": 0.3,
+   "guidance": 3.0,
+   "name": "Apollo",
+   "title": "Apollo portrait",
+   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note.",
+   "current": "Assets/Resources/Images/Portraits/Apollo.png",
+   "subject": "a tight close-up of the face of the greek god apollo staring down at the viewer, his face fills the picture, the top of his head touches the top edge, cropped at the collar, his eyes are covered by a blue cloth blindfold, wavy brown hair, a short beard, a green laurel crown, a white and blue robe closed at his neck, calm and expressionless, a huge pale gold sun directly behind his head like a halo, a dark ochre sky, hard noon light",
+   "tags": "Apollo, sun, laurel, eyes hidden, ochre background",
+   "variants": [
+    {
+     "subject": "a tight close-up of the face of the greek god apollo staring down at the viewer, his face fills the picture, the top of his head touches the top edge, cropped at the collar, his eyes are covered by a blue cloth blindfold, wavy brown hair, a short beard, a green laurel crown, a white and blue robe closed at his neck, calm and expressionless, a huge pale gold sun directly behind his head like a halo, a dark ochre sky, hard noon light",
+     "eyes": false
+    },
+    {
+     "subject": "a tight close-up of the face of the greek god apollo staring down at the viewer, his face fills the picture, the top of his head touches the top edge, cropped at the collar, his eyes are covered by a level blaze of white gold sunlight, wavy brown hair, a short beard, a green laurel crown, a white and blue robe closed at his neck, calm and expressionless, a huge pale gold sun directly behind his head like a halo, a dark ochre sky, hard noon light",
+     "eyes": false
+    },
+    {
+     "subject": "a tight close-up of the face of the greek god apollo staring down at the viewer, his face fills the picture, the top of his head touches the top edge, cropped at the collar, his eyes are covered by a level streak of black and gold static, wavy brown hair, a short beard, a green laurel crown, a white and blue robe closed at his neck, calm and expressionless, a huge pale gold sun directly behind his head like a halo, a dark ochre sky, hard noon light",
+     "eyes": false
+    }
+   ]
+  }
+ ]
+}

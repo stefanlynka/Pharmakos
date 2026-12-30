@@ -107,6 +107,9 @@ python3 Tools/Art/board.py finish --install                         # repaint pi
 
 - `specs/december` (root `Claude/Art/december`): plain basic followers, yellow Sprint cards, spells without people, and the
   icons of the enemies' Twist of Fate gifts. The rules they follow are in `Docs/StyleGuide.md`, "Art cohesion".
+- `specs/december/portraits.json` and `moros.json` (root `Claude/Art/portraits`): every new enemy portrait for review, the
+  one in the game first, plus new Argonauts and Moros drafts. Portraits: keep the subject in the upper two thirds (the
+  health ring covers the bottom middle), and say where the wind blows from, or a sail hangs any way it likes.
 - What fights the model: "nobody in the chariot" paints a driver, and winged sandals come out as birds. Describe the object
   as a still life and leave people out of the prompt altogether, even to deny them.
 - **A card with text shows only a strip of its painting**: 14% to 55% from the top, the full width bar 5% each side. Put the

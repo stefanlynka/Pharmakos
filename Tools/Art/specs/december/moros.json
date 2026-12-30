@@ -1,0 +1,48 @@
+{
+ "group": "Moros",
+ "about": "Stefan, 29 Dec (Backlog.txt): red as the highlight, since he deals in Blood, and nothing hooded (too many hooded figures already). Six different ideas, eyes hidden as for every god. Board: --root Claude/Art/portraits, the same page as the portraits.",
+ "defaults": {
+  "kind": "card",
+  "install": "Cards",
+  "aspect": "2/3",
+  "impasto": 0.5,
+  "guidance": 1.8,
+  "guard": false
+ },
+ "items": [
+  {
+   "name": "Moros",
+   "title": "Moros",
+   "text": "Divine · 2 Gold · 1/4\nWhen your opponent loses life on your turn, summon a Doomed (5x per turn)",
+   "current": "Assets/Resources/Images/Cards/Moros.png",
+   "subject": "the greek god of doom",
+   "count": 24,
+   "variants": [
+    {
+     "subject": "the greek god of doom, a gaunt giant with ash black skin and a shaved bare head, a wide band of wet blood red paint across his eyes, blood red cloth over one bare shoulder, seen from the chest up staring straight ahead, rough thick loose brushstrokes, dark background, dark scene",
+     "tags": "doom god, black skin, red band across the eyes"
+    },
+    {
+     "subject": "a colossal black stone face with closed eyes, cracked down the middle, bright red blood running out of the crack, a tiny lone man standing far below it, rough thick loose brushstrokes, dark background, dark scene",
+     "tags": "colossal black stone face, red crack, tiny man"
+    },
+    {
+     "subject": "a tall thin black figure of a man with long arms standing against a huge blood red sun, only his outline showing, bare head, strands of red thread hanging from every finger, rough thick loose brushstrokes, dark background, dark scene",
+     "tags": "black silhouette, blood red sun, red threads"
+    },
+    {
+     "subject": "an old greek king with a long white beard and a black iron crown sitting on a black throne, his eyes covered by a blood red cloth, holding up a tilted clay bowl that pours blood, rough thick loose brushstrokes, dark background, dark scene",
+     "tags": "blindfolded king, black crown, red cloth, bowl of blood"
+    },
+    {
+     "subject": "a bronze greek theatre mask with an open wailing mouth and empty black eye holes worn by a broad bare chested man, blood red tears running down the mask, a blood red cloak, rough thick loose brushstrokes, dark background, dark scene",
+     "tags": "bronze tragedy mask, red tears, red cloak"
+    },
+    {
+     "subject": "a huge black hand reaching down out of a blood red sky, its long fingers closing over a small greek soldier who looks up, rough thick loose brushstrokes, dark background, dark scene",
+     "tags": "giant black hand, blood red sky, small soldier"
+    }
+   ]
+  }
+ ]
+}
