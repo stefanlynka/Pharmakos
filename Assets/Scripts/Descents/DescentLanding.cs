@@ -25,10 +25,10 @@ public class DescentLanding : MonoBehaviour
     public Collider ClickArea;
 
     [Header("How bright (0 = out, 1 = full)")]
-    [Range(0f, 1f)] public float WaitingLevel = 0.6f;
-    [Tooltip("The words' own light on a landing with no fire.")]
-    [Range(0f, 1f)] public float LockedWords = 0.35f;
-    [Range(0f, 1f)] public float LockedHover = 0.55f;
+    [Range(0f, 1f)] public float WaitingLevel = 0.2f;
+    [Tooltip("The words' own light on a landing with no fire. Keep it under WaitingLevel, or a locked landing outshines an open one.")]
+    [Range(0f, 1f)] public float LockedWords = 0.12f;
+    [Range(0f, 1f)] public float LockedHover = 0.4f;
     [Tooltip("What's left of the other landings' fires once one is chosen.")]
     [Range(0f, 1f)] public float PassedOverLevel = 0f;
     public float RiseTime = 0.35f;

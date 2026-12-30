@@ -13687,8 +13687,8 @@ MonoBehaviour:
   StatueLight: {fileID: 1625241100592960601}
   OfferLight: {fileID: 1201192029700767343}
   Glow: {fileID: 7249877534330922295}
-  WaitingLevel: 0.62
-  PassedOverLevel: 0.12
+  WaitingLevel: 0.5
+  PassedOverLevel: 0.05
   HoverLevel: 0.28
   RiseTime: 0.35
   FallTime: 0.8
@@ -13696,7 +13696,7 @@ MonoBehaviour:
   FireIntensity: 540
   StatueIntensity: 190
   OfferIntensity: 1180
-  OfferFloor: 0.3
+  OfferFloor: 0.2
   GlowColor: {r: 0.5, g: 0.2, b: 0.08, a: 1}
   Flicker: 0.16
   LetterDim: {r: 0.5, g: 0.45, b: 0.37, a: 1}

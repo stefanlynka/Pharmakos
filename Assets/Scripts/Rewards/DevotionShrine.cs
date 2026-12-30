@@ -29,8 +29,8 @@ public class DevotionShrine : MonoBehaviour
     public Renderer Glow;
 
     [Header("How bright each mood is (0 = out, 1 = full)")]
-    [Range(0f, 1f)] public float WaitingLevel = 0.62f;
-    [Range(0f, 1f)] public float PassedOverLevel = 0.12f;
+    [Range(0f, 1f)] public float WaitingLevel = 0.5f;
+    [Range(0f, 1f)] public float PassedOverLevel = 0.05f;
     [Tooltip("Added while the pointer is over a shrine that isn't chosen.")]
     [Range(0f, 1f)] public float HoverLevel = 0.28f;
     [Tooltip("Seconds for the fire to catch, and to die down.")]
@@ -44,7 +44,7 @@ public class DevotionShrine : MonoBehaviour
     public float StatueIntensity = 160f;
     public float OfferIntensity = 900f;
     [Tooltip("What's left of the offer light when the fire is out, so the cards of a god you passed over can still be read.")]
-    [Range(0f, 1f)] public float OfferFloor = 0.3f;
+    [Range(0f, 1f)] public float OfferFloor = 0.2f;
     public Color GlowColor = new Color(0.5f, 0.2f, 0.08f, 1f);
     [Range(0f, 1f)] public float Flicker = 0.16f;
     [Tooltip("The step's lettering, unlit and lit.")]

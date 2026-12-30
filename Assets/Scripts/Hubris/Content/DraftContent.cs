@@ -144,7 +144,7 @@ public abstract class BuiltSpell : Spell, IHubrisContent, IPlaceholderArt, IRefe
 }
 
 /// <summary>
-/// "5 times a turn": a counter that starts over each turn (<see cref="GameState.TurnIndex"/>). A plain struct, so an
+/// "5x each turn": a counter that starts over each turn (<see cref="GameState.TurnIndex"/>). A plain struct, so an
 /// effect's MemberwiseClone copy carries it into the AI's state copies.
 /// </summary>
 public struct PerTurnCap

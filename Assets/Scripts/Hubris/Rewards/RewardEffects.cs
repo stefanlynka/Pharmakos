@@ -57,7 +57,7 @@ public class KeraunosEffectDef : HubrisRewardEffect
     }
 }
 
-/// <summary>B2 Aetos Dios: each fight starts with an Eagle of Zeus in your row; whenever you use a ritual, it gains +1 Attack (5 times a turn).</summary>
+/// <summary>B2 Aetos Dios: each fight starts with an Eagle of Zeus in your row; whenever you use a ritual, it gains +1 Attack (5x each turn).</summary>
 public class AetosDiosEffectDef : HubrisRewardEffect
 {
     int eagleID = -1;
@@ -200,7 +200,7 @@ public class TheGoldenAppleEffectDef : HubrisRewardEffect
 
 // ===================================================================================== Blessings: Hermes ===
 
-/// <summary>B18 Caduceus: when you discard a card, gain a Herald (5 times a turn).</summary>
+/// <summary>B18 Caduceus: when you discard a card, gain a Herald (5x each turn).</summary>
 public class CaduceusEffectDef : HubrisRewardEffect
 {
     PerTurnCap cap;
@@ -233,7 +233,7 @@ public class TheStolenCattleEffectDef : HubrisRewardEffect
     }
 }
 
-/// <summary>B20 Herald of the Gods: when you use a Hermes ritual, gain a Herald (5 times a turn).</summary>
+/// <summary>B20 Herald of the Gods: when you use a Hermes ritual, gain a Herald (5x each turn).</summary>
 public class HeraldOfTheGodsEffectDef : HubrisRewardEffect
 {
     PerTurnCap cap;
@@ -253,7 +253,7 @@ public class HeraldOfTheGodsEffectDef : HubrisRewardEffect
 
 // ===================================================================================== Blessings: Hecate ===
 
-/// <summary>B45 Torchbearer: when you discard a card, draw a card (5 times a turn).</summary>
+/// <summary>B45 Torchbearer: when you discard a card, draw a card (5x each turn).</summary>
 public class TorchbearerEffectDef : HubrisRewardEffect
 {
     PerTurnCap cap;
@@ -315,7 +315,7 @@ public class CharonsObolEffectDef : HubrisRewardEffect
     }
 }
 
-/// <summary>B25 Asphodel Meadows: when an enemy follower dies, summon a Doomed (5 times a turn).</summary>
+/// <summary>B25 Asphodel Meadows: when an enemy follower dies, summon a Doomed (5x each turn).</summary>
 public class AsphodelEffectDef : HubrisRewardEffect
 {
     PerTurnCap cap;
@@ -364,7 +364,7 @@ public class TheHearthEffectDef : HubrisRewardEffect
 
 /// <summary>
 /// B36 Shared Meal (it was First Portion; the class keeps that name for saves): when you play a follower from your hand,
-/// summon an Ekdromos (5 times a turn). Summoned followers aren't played, so it can't feed itself.
+/// summon an Ekdromos (5x each turn). Summoned followers aren't played, so it can't feed itself.
 /// </summary>
 public class FirstPortionEffectDef : HubrisRewardEffect
 {
@@ -381,7 +381,7 @@ public class FirstPortionEffectDef : HubrisRewardEffect
     }
 }
 
-/// <summary>B37 Hearth-Warmth: when you use a ritual on a friendly follower, give its neighbours +1/+1 (5 times a turn).</summary>
+/// <summary>B37 Hearth-Warmth: when you use a ritual on a friendly follower, give its neighbours +1/+1 (5x each turn).</summary>
 public class HearthWarmthEffectDef : HubrisRewardEffect
 {
     PerTurnCap cap;
@@ -677,7 +677,7 @@ public class TheEndlessKraterEffectDef : HubrisRewardEffect
     }
 }
 
-/// <summary>B34 Thyrsus: when you sacrifice a follower, summon a Satyr (5 times a turn).</summary>
+/// <summary>B34 Thyrsus: when you sacrifice a follower, summon a Satyr (5x each turn).</summary>
 public class ThyrsusEffectDef : HubrisRewardEffect
 {
     PerTurnCap cap;

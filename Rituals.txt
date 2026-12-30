@@ -120,7 +120,7 @@ Hecate Minor
 
 Hecate Major
   Cost: Bone 3, Scroll 3
-  Effect: When you discard a card, summon a Doomed (5 times a turn)
+  Effect: When you discard a card, summon a Doomed (5x each turn)
 
 Hephaestus Minor
   Cost: Bone 2, Scroll 1

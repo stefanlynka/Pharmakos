@@ -12065,9 +12065,9 @@ MonoBehaviour:
   - {fileID: 1225802956}
   - {fileID: 1025973110}
   ClickArea: {fileID: 392211754}
-  WaitingLevel: 0.6
-  LockedWords: 0.35
-  LockedHover: 0.55
+  WaitingLevel: 0.2
+  LockedWords: 0.12
+  LockedHover: 0.4
   PassedOverLevel: 0
   RiseTime: 0.35
   FallTime: 0.6
@@ -34363,9 +34363,9 @@ MonoBehaviour:
   - {fileID: 1736000995}
   - {fileID: 1172045430}
   ClickArea: {fileID: 1241166319}
-  WaitingLevel: 0.6
-  LockedWords: 0.35
-  LockedHover: 0.55
+  WaitingLevel: 0.2
+  LockedWords: 0.12
+  LockedHover: 0.4
   PassedOverLevel: 0
   RiseTime: 0.35
   FallTime: 0.6
@@ -73612,9 +73612,9 @@ MonoBehaviour:
   - {fileID: 611787395}
   - {fileID: 1682401793}
   ClickArea: {fileID: 586588780}
-  WaitingLevel: 0.6
-  LockedWords: 0.35
-  LockedHover: 0.55
+  WaitingLevel: 0.2
+  LockedWords: 0.12
+  LockedHover: 0.4
   PassedOverLevel: 0
   RiseTime: 0.35
   FallTime: 0.6
@@ -244224,7 +244224,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 927827104620684403, guid: 1a623ff197367b149a92e80267a775fc, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -290.66666
+      value: -409.33334
       objectReference: {fileID: 0}
     - target: {fileID: 1232322336102008656, guid: 1a623ff197367b149a92e80267a775fc, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -244268,7 +244268,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4041078559460205057, guid: 1a623ff197367b149a92e80267a775fc, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -409.33334
+      value: -172
       objectReference: {fileID: 0}
     - target: {fileID: 4231983074110188558, guid: 1a623ff197367b149a92e80267a775fc, type: 3}
       propertyPath: m_AnchorMax.y
@@ -244428,7 +244428,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9092345053565487726, guid: 1a623ff197367b149a92e80267a775fc, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -172
+      value: -290.66666
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
