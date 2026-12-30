@@ -38,7 +38,7 @@ public abstract class BuiltAcolyte : BuiltFollower, IRareCard
 
 public class AcolyteOfZeus : BuiltAcolyte
 {
-    public AcolyteOfZeus() : base("Acolyte of Zeus", "Add a free Smite to your hand", "Calchas", () => new Smite()) { }
+    public AcolyteOfZeus() : base("Acolyte of Zeus", "Gain a free Smite", "Calchas", () => new Smite()) { }
 
     protected override TriggeredFollowerEffectInstance MakeTrigger(FollowerEffect def, Follower follower, int offset, EffectTrigger trigger)
     {
@@ -87,7 +87,7 @@ public class AcolyteOfAphrodite : BuiltAcolyte
 
 public class AcolyteOfAres : BuiltAcolyte
 {
-    public AcolyteOfAres() : base("Acolyte of Ares", "Add a free Harpe of Perseus to your hand", "Ekdromos", () => new HarpeOfPerseus()) { }
+    public AcolyteOfAres() : base("Acolyte of Ares", "Gain a free Harpe of Perseus", "Ekdromos", () => new HarpeOfPerseus()) { }
 
     protected override TriggeredFollowerEffectInstance MakeTrigger(FollowerEffect def, Follower follower, int offset, EffectTrigger trigger)
         => FreeCard(new HarpeOfPerseus(), def, follower, offset, trigger);
@@ -118,7 +118,7 @@ public class NextTurnCardAndGoldInstance : TriggeredFollowerEffectInstance
 
 public class AcolyteOfAthena : BuiltAcolyte
 {
-    public AcolyteOfAthena() : base("Acolyte of Athena", "Add a free Shield of Ajax to your hand", "Diomedes", () => new ShieldOfAjax()) { }
+    public AcolyteOfAthena() : base("Acolyte of Athena", "Gain a free Shield of Ajax", "Diomedes", () => new ShieldOfAjax()) { }
 
     protected override TriggeredFollowerEffectInstance MakeTrigger(FollowerEffect def, Follower follower, int offset, EffectTrigger trigger)
         => FreeCard(new ShieldOfAjax(), def, follower, offset, trigger);
@@ -180,7 +180,7 @@ public class CullTheWeakInstance : TriggeredFollowerEffectInstance
 
 public class AcolyteOfHephaestus : BuiltAcolyte
 {
-    public AcolyteOfHephaestus() : base("Acolyte of Hephaestus", "Add a free Contraption to your hand", "Menelaus", () => new Contraption()) { }
+    public AcolyteOfHephaestus() : base("Acolyte of Hephaestus", "Gain a free Contraption", "Menelaus", () => new Contraption()) { }
 
     protected override TriggeredFollowerEffectInstance MakeTrigger(FollowerEffect def, Follower follower, int offset, EffectTrigger trigger)
         => FreeCard(new Contraption(), def, follower, offset, trigger);
@@ -188,7 +188,7 @@ public class AcolyteOfHephaestus : BuiltAcolyte
 
 public class AcolyteOfHermes : BuiltAcolyte
 {
-    public AcolyteOfHermes() : base("Acolyte of Hermes", "Add a Herald to your hand", "Odysseus", () => new Herald()) { }
+    public AcolyteOfHermes() : base("Acolyte of Hermes", "Gain a Herald", "Odysseus", () => new Herald()) { }
 
     protected override TriggeredFollowerEffectInstance MakeTrigger(FollowerEffect def, Follower follower, int offset, EffectTrigger trigger)
     {
@@ -213,7 +213,7 @@ public class AcolyteOfHestia : BuiltAcolyte
 // Paean is the Blessing spell's new name; the class stays Blessing.
 public class AcolyteOfTheMuse : BuiltAcolyte
 {
-    public AcolyteOfTheMuse() : base("Acolyte of the Muse", "Add a free Paean to your hand", "Melpomene", () => new Blessing()) { }
+    public AcolyteOfTheMuse() : base("Acolyte of the Muse", "Gain a free Paean", "Melpomene", () => new Blessing()) { }
 
     protected override TriggeredFollowerEffectInstance MakeTrigger(FollowerEffect def, Follower follower, int offset, EffectTrigger trigger)
         => FreeCard(new Blessing(), def, follower, offset, trigger);
@@ -221,7 +221,7 @@ public class AcolyteOfTheMuse : BuiltAcolyte
 
 public class AcolyteOfPoseidon : BuiltAcolyte
 {
-    public AcolyteOfPoseidon() : base("Acolyte of Poseidon", "Add a free Drown to your hand", "Nereid", () => new Drown()) { }
+    public AcolyteOfPoseidon() : base("Acolyte of Poseidon", "Gain a free Drown", "Nereid", () => new Drown()) { }
 
     protected override TriggeredFollowerEffectInstance MakeTrigger(FollowerEffect def, Follower follower, int offset, EffectTrigger trigger)
         => FreeCard(new Drown(), def, follower, offset, trigger);
@@ -266,7 +266,7 @@ public class AcolyteOfHecate : BuiltAcolyte
 // Third pass (§17, A18): Pan becomes a ritual god.
 public class AcolyteOfPan : BuiltAcolyte
 {
-    public AcolyteOfPan() : base("Acolyte of Pan", "Add a Panic to your hand", "Maenad", () => new Panic()) { }
+    public AcolyteOfPan() : base("Acolyte of Pan", "Gain a Panic", "Maenad", () => new Panic()) { }
 
     protected override TriggeredFollowerEffectInstance MakeTrigger(FollowerEffect def, Follower follower, int offset, EffectTrigger trigger)
         => FreeCard(new Panic(), def, follower, offset, trigger);

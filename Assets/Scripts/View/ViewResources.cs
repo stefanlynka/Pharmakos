@@ -255,7 +255,7 @@ public class ViewResources : MonoBehaviour
 
         int shown = GetDisplayedAmount(type);
         if (type == OfferingType.Gold)
-            label.OfferingAmount.text = shown + "/" + (player != null ? player.GoldPerTurn : 0);
+            label.OfferingAmount.text = shown + "/" + Player.MaxBankedGold;
         else
             label.OfferingAmount.text = shown.ToString();
     }

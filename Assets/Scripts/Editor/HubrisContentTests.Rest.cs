@@ -91,8 +91,15 @@ public static partial class HubrisContentTests
 
     static void PrometheusMinorAndFirstFlame(Bench b)
     {
+        b.Put<Peltast>(b.H);
+        Follower hoplite = b.Put<Hoplite>(b.H);
+        Follower foe = b.Put<Hoplite>(b.A);
+        int health = hoplite.CurrentHealth, foeHealth = foe.CurrentHealth, life = b.H.Health;
         b.Use<PrometheusMinor>();
-        b.Eq(b.H.Health + "/" + b.InHand<FirstFlame>(), "48/1", "life and card");
+        b.Eq(b.InHand<FirstFlame>(), 1, "card");
+        b.Eq(b.H.Health, life, "costs no life");
+        b.Eq(b.Row(b.H) + "/" + hoplite.CurrentHealth, "1/" + (health - 1), "1 damage to each of mine");
+        b.Eq(foe.CurrentHealth, foeHealth, "none to theirs");
     }
 
     static void ArtemisPair(Bench b)
@@ -106,12 +113,43 @@ public static partial class HubrisContentTests
         b.Use<ArtemisMajor>();
         b.Copy();
         Follower foe = b.Put<Peltast>(b.A);
-        Mine(b, 1).ChangeStats(2, 5);
-        b.Hurt(foe, 5, Mine(b, 1));
-        b.Eq(b.Count<Hound>(b.H), 2, "a Beast's kill summons");
+        b.Hurt(foe, foe.CurrentHealth + 1, Mine(b, 0));
+        b.Eq(b.Row(b.A) + "/" + b.Count<Hound>(b.H), "0/1", "too much damage");
         foe = b.Put<Peltast>(b.A);
-        b.Hurt(foe, 5, Mine(b, 0));
-        b.Eq(b.Count<Hound>(b.H), 2, "a Mortal's doesn't");
+        b.Hurt(foe, foe.CurrentHealth, Mine(b, 0));
+        b.Eq(string.Join(",", b.H.BattleRow.Followers.Select(f => f.GetType().Name)), "Peltast,Hound,Hound,Peltast", "exact, beside the killer");
+        foe = b.Put<Hoplite>(b.A);
+        b.Hurt(foe, 1, b.H);
+        b.Eq(b.Count<Hound>(b.H), 2, "not a kill yet");
+        b.Hurt(foe, foe.CurrentHealth, b.H);
+        b.Eq(b.Count<Hound>(b.H), 3, "a spell's or ritual's damage counts");
+        foe = b.Put<Peltast>(b.A);
+        b.Hurt(foe, foe.CurrentHealth, b.A);
+        b.Eq(b.Count<Hound>(b.H), 3, "their own damage doesn't");
+        b.Hurt(Mine(b, 0), Mine(b, 0).CurrentHealth, b.A);
+        b.Eq(b.Count<Hound>(b.H), 3, "nor does losing mine");
+        foe = b.Put<Peltast>(b.A);
+        b.Kill(foe);
+        b.Eq(b.Count<Hound>(b.H), 3, "nor destroying one");
+    }
+
+    static void ArtemisMajorInCombat(Bench b)
+    {
+        b.Use<ArtemisMajor>();
+        b.Copy();
+        Follower mine = b.Put<Hoplite>(b.H), foe = b.Put<Hoplite>(b.A);
+        mine.SetStats(2, 5);
+        foe.SetStats(2, 2);
+        b.Attack(mine, foe);
+        b.Eq(b.Row(b.A) + "/" + b.Count<Hound>(b.H), "0/1", "my attack");
+        foe = b.Put<Hoplite>(b.A);
+        foe.SetStats(2, 2);
+        b.Attack(foe, mine);
+        b.Eq(b.Row(b.A) + "/" + b.Count<Hound>(b.H), "0/2", "striking back");
+        foe = b.Put<Hoplite>(b.A);
+        foe.SetStats(5, 2);
+        b.Attack(mine, foe);
+        b.Eq(b.Row(b.A) + "/" + b.Row(b.H) + "/" + b.Count<Hound>(b.H), "0/3/3", "a trade");
     }
 
     static void ArtemisMinorInAFullRow(Bench b)
@@ -126,8 +164,46 @@ public static partial class HubrisContentTests
         b.Use<PanMajor>();
         b.Copy();
         b.H.Hand.Clear();
+        Follower mine = b.Put<Hoplite>(b.H), foe = b.Put<Hoplite>(b.A);
+        mine.SetStats(1, 9);
+        foe.SetStats(1, 9);
+        b.Attack(mine, foe);
+        b.Eq(b.InHand<Panic>(), 0, "nobody died");
+        b.Sacrifice(mine);
+        b.Eq(b.InHand<Panic>(), 0, "a death after its attack");
+        mine = b.Put<Hoplite>(b.H);
+        mine.SetStats(9, 1);
+        b.Attack(mine, foe);
+        b.Eq(b.Row(b.H) + "/" + b.Row(b.A) + "/" + b.InHand<Panic>(), "0/0/1", "only the attacker's death, not the defender's");
+        mine = b.Put<Hoplite>(b.H);
+        mine.SetStats(9, 9);
+        foe = b.Put<Hoplite>(b.A);
+        foe.SetStats(1, 1);
+        b.Attack(foe, mine);
+        b.Eq(b.Row(b.A) + "/" + b.InHand<Panic>(), "0/2", "an enemy dying in its attack");
+        b.H.Hand.Clear();
         b.NextTurn();
-        b.Eq(b.InHand<Panic>(), 2, "two Panics");
+        b.Eq(b.InHand<Panic>(), 0, "no Panics at start of turn");
+    }
+
+    static void PanMajorWithOnAttackEffects(Bench b)
+    {
+        b.Use<PanMajor>();
+        b.H.Hand.Clear();
+        Follower agamemnon = b.Put<Agamemnon>(b.H);
+        b.Put<Peltast>(b.H);
+        Follower foe = b.Put<Hoplite>(b.A);
+        agamemnon.SetStats(1, 1);
+        foe.SetStats(1, 20);
+        b.Attack(agamemnon, foe);
+        b.Check(!agamemnon.Alive, "Agamemnon died");
+        b.Eq(b.InHand<Panic>(), 1, "with an On Attack effect in the way");
+    }
+
+    static void MuseMinorDrawsTwo(Bench b)
+    {
+        b.Use<MuseMinor>();
+        b.Eq(b.H.Hand.Count, 2, "2 cards");
     }
 
     // ------------------------------------------------------------------------------------- one more time ---

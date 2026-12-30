@@ -156,7 +156,7 @@ public class Nike : Follower, IPlaceholderArt, IHubrisContent
     }
 }
 
-// Low Vision. End of your turn: add a Thunderbolt to your hand
+// Low Vision. End of your turn: Gain a Thunderbolt
 public class Brontes : Follower, IPlaceholderArt, IHubrisContent
 {
     public string PlaceholderArt => "Cyclops";
@@ -174,7 +174,7 @@ public class Brontes : Follower, IPlaceholderArt, IHubrisContent
 
         Type = FollowerType.Monster;
         SetBaseStats(3, 5);
-        Text = "Low Vision\nEnd of your turn: add a Thunderbolt to your hand";
+        Text = "Low Vision\nEnd of your turn: Gain a Thunderbolt";
         Icon = IconType.Sundial;
         inherentValue = 6;
 

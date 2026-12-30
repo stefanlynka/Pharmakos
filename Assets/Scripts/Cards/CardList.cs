@@ -1124,7 +1124,7 @@ public class Charon : Follower
     }
 }
 
-// When an adjacent Follower kills: Add Scry card to your hand
+// When an adjacent Follower kills: Gain a Scry
 public class Calchas : Follower
 {
     public Calchas() : base()
@@ -1143,7 +1143,7 @@ public class Calchas : Follower
         SetBaseStats(1, 6);
         inherentValue = 1;
 
-        Text = "When an adjacent Follower kills: Add the spell Scry to your hand";
+        Text = "When an adjacent Follower kills: Gain a Scry";
         Icon = IconType.Sickle;
         AffectsAdjacent = true;
 
@@ -1641,7 +1641,7 @@ public class Icarus : Follower
     }
 }
 
-// On Kill: Add free Smite to hand
+// On Kill: Gain a free Smite
 public class Atalanta : Follower
 {
     public Atalanta() : base()
@@ -1660,7 +1660,7 @@ public class Atalanta : Follower
         SetBaseStats(2, 3);
         inherentValue = 2;
 
-        Text = "Archer\nOn Kill: Add free Smite to hand";
+        Text = "Archer\nOn Kill: Gain a free Smite";
         Icon = IconType.Sickle;
 
         SetupInnateEffects();
@@ -1729,7 +1729,7 @@ public class Asclepius : Follower
     }
 }
 
-// When an adjacent Follower dies: Add the spell Paean to your hand
+// When an adjacent Follower dies: Gain a free Paean
 public class Melpomene : Follower
 {
     public Melpomene() : base()
@@ -1748,7 +1748,7 @@ public class Melpomene : Follower
         SetBaseStats(2, 4);
         inherentValue = 2;
 
-        Text = "When an adjacent Follower dies:\nAdd a free Paean spell to your hand";
+        Text = "When an adjacent Follower dies:\nGain a free Paean";
         Icon = IconType.Skull;
         AffectsAdjacent = true;
 
@@ -3529,7 +3529,7 @@ public class EyesInTheDark : Spell
     }
 }
 
-// Spend all your Blood: Add that many Heralds to your hand
+// Spend all your Blood: Gain that many Heralds
 public class PropheticDraught : Spell
 {
     public PropheticDraught()
@@ -3544,7 +3544,7 @@ public class PropheticDraught : Spell
         };
 
         OverrideName = "Prophetic Draught";
-        Text = "Spend all your Blood: Add that many Heralds to your hand";
+        Text = "Spend all your Blood: Gain that many Heralds";
         HasTargets = true;
     }
 

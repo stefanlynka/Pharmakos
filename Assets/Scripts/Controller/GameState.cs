@@ -62,6 +62,10 @@ public class GameState
     // A follower dealt another the damage that brought it to 0 health (before its On Kill effects).
     public void FireFollowerKilled(Follower killer, Follower killed) { FollowerKilled?.Invoke(killer, killed); }
     public Action<Follower, Follower> FollowerKilled;
+    // Damage brought a follower to 0 health or less. Source as given to ChangeHealth (a follower, or the player whose spell,
+    // ritual or trinket it was); excess is the damage beyond what was needed (0: exactly enough).
+    public void FireFollowerDealtLethal(ITarget source, Follower killed, int excess) { FollowerDealtLethal?.Invoke(source, killed, excess); }
+    public Action<ITarget, Follower, int> FollowerDealtLethal;
     // A spell's own damage got through to a follower or a player (once per hit).
     public void FireSpellDealtDamage(Spell spell, ITarget target) { SpellDealtDamage?.Invoke(spell, target); }
     public Action<Spell, ITarget> SpellDealtDamage;
@@ -250,6 +254,7 @@ public class GameState
         FollowerEloped = null;
         TurnEnding = null;
         FollowerKilled = null;
+        FollowerDealtLethal = null;
         SpellDealtDamage = null;
         // Reset other fields as needed
         FollowerDeathsThisTurn = 0;

@@ -200,7 +200,7 @@ public class TheGoldenAppleEffectDef : HubrisRewardEffect
 
 // ===================================================================================== Blessings: Hermes ===
 
-/// <summary>B18 Caduceus: when you discard a card, add a Herald to your hand (5 times a turn).</summary>
+/// <summary>B18 Caduceus: when you discard a card, gain a Herald (5 times a turn).</summary>
 public class CaduceusEffectDef : HubrisRewardEffect
 {
     PerTurnCap cap;
@@ -216,7 +216,7 @@ public class CaduceusEffectDef : HubrisRewardEffect
     }
 }
 
-/// <summary>B19 The Stolen Cattle: at the start of each fight, add a copy of a random card from your opponent's deck to your hand.</summary>
+/// <summary>B19 The Stolen Cattle: at the start of each fight, gain a copy of a random card from your opponent's deck.</summary>
 public class TheStolenCattleEffectDef : HubrisRewardEffect
 {
     public TheStolenCattleEffectDef(Player owner) : base(owner) { }
@@ -233,7 +233,7 @@ public class TheStolenCattleEffectDef : HubrisRewardEffect
     }
 }
 
-/// <summary>B20 Herald of the Gods: when you use a Hermes ritual, add a Herald to your hand (5 times a turn).</summary>
+/// <summary>B20 Herald of the Gods: when you use a Hermes ritual, gain a Herald (5 times a turn).</summary>
 public class HeraldOfTheGodsEffectDef : HubrisRewardEffect
 {
     PerTurnCap cap;

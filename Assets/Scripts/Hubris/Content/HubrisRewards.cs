@@ -118,7 +118,7 @@ public class TheOwlsEyesBlessing : HubrisTrinket<TheOwlsEyesEffectDef>
 public class TheOliveBranchBlessing : HubrisTrinket<TheOliveBranchEffectDef>
 {
     public TheOliveBranchBlessing() : base(DraftTrinketKind.Blessing, "B08", "Athena", "The Olive Branch",
-        "The first spell you cast each turn: add a copy of it to your hand that costs 0 Gold", DraftIcons.Athena) { }
+        "The first spell you cast each turn: gain a copy of it that costs 0 Gold", DraftIcons.Athena) { }
 }
 
 public class PallassCounselBlessing : HubrisTrinket<PallassCounselEffectDef>
@@ -179,19 +179,19 @@ public class ThePythiasTripodBlessing : HubrisTrinket<ThePythiasTripodEffectDef>
 public class CaduceusBlessing : HubrisTrinket<CaduceusEffectDef>
 {
     public CaduceusBlessing() : base(DraftTrinketKind.Blessing, "B18", "Hermes", "Caduceus",
-        "When you discard a card, add a Herald to your hand (5 times a turn)", DraftIcons.Hermes) { }
+        "When you discard a card, gain a Herald (5 times a turn)", DraftIcons.Hermes) { }
 }
 
 public class TheStolenCattleBlessing : HubrisTrinket<TheStolenCattleEffectDef>
 {
     public TheStolenCattleBlessing() : base(DraftTrinketKind.Blessing, "B19", "Hermes", "The Stolen Cattle",
-        "At the start of each fight, add a copy of a random card from your opponent's deck to your hand", DraftIcons.Hermes) { }
+        "At the start of each fight, gain a copy of a random card from your opponent's deck", DraftIcons.Hermes) { }
 }
 
 public class HeraldOfTheGodsBlessing : HubrisTrinket<HeraldOfTheGodsEffectDef>
 {
     public HeraldOfTheGodsBlessing() : base(DraftTrinketKind.Blessing, "B20", "Hermes", "Herald of the Gods",
-        "When you use a Hermes ritual, add a Herald to your hand (5 times a turn)", DraftIcons.Hermes) { }
+        "When you use a Hermes ritual, gain a Herald (5 times a turn)", DraftIcons.Hermes) { }
 }
 
 public class EleusinianMysteriesBlessing : HubrisTrinket<EleusinianMysteriesEffectDef>

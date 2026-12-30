@@ -990,13 +990,13 @@ public class TunicOfNessusTrinketEffectDef : TrinketPlayerEffect
     }
 }
 
-// Medea's Potion: When you sacrifice a follower, add a copy of it to your hand
+// Medea's Potion: When you sacrifice a follower, gain a copy of it
 public class MedeasPotionTrinket : Trinket<MedeasPotionTrinketEffectDef>
 {
     public MedeasPotionTrinket()
     {
         Name = "Medea's Potion";
-        Description = "When you sacrifice a follower, add a copy of it to your hand";
+        Description = "When you sacrifice a follower, gain a copy of it";
     }
 }
 public class MedeasPotionTrinketEffectDef : TrinketPlayerEffect
@@ -1040,7 +1040,7 @@ public class MedeasPotionTrinketEffectDef : TrinketPlayerEffect
 
     protected override string GetDescription()
     {
-        return "When you sacrifice a follower, add a copy of it to your hand";
+        return "When you sacrifice a follower, gain a copy of it";
     }
 }
 
@@ -1505,13 +1505,13 @@ public class TheEndlessWallTrinketEffectDef : TrinketPlayerEffect
     }
 }
 
-// Call of the Sea: When a Siren kills a follower, add a free Drown to hand
+// Call of the Sea: When a Siren kills a follower, gain a free Drown
 public class CallOfTheSeaTrinket : Trinket<CallOfTheSeaTrinketEffectDef>
 {
     public CallOfTheSeaTrinket()
     {
         Name = "Call of the Sea";
-        Description = "When a Siren kills a follower, add a free Drown to hand";
+        Description = "When a Siren kills a follower, gain a free Drown";
     }
 }
 public class CallOfTheSeaTrinketEffectDef : TrinketPlayerEffect
@@ -1577,7 +1577,7 @@ public class CallOfTheSeaTrinketEffectDef : TrinketPlayerEffect
 
     protected override string GetDescription()
     {
-        return "When a Siren kills a follower, add a free Drown to hand";
+        return "When a Siren kills a follower, gain a free Drown";
     }
 }
 

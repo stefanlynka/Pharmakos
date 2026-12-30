@@ -37,7 +37,6 @@ Before, each god had five or six cards of no fixed mix, so one offer could be th
 | **Athena** | Send in one hero nobody can hurt | Harpe of Perseus, Pyrrhus, Calchas, Acolyte of Athena\* | Price of Knowledge, Chariot, Shield of Ajax | Diomedes, Achilles, Gorgon |
 | **Hecate** | Throw your hand away for a new one | Penelope\*, Sibyl of Cumae\*, Sibylline Leaves\*, Acolyte of Hecate\* | Price of Inspiration, Strix\*, Blood Oath\* | Medea, Empusa, Scylla |
 | **Hephaestus** | Arm your Followers for free | Asclepius, Atropos\*, Patroclus, Acolyte of Hephaestus\* | Price of Profit, Corridor, Harpe of Perseus | Achilles, Icarus, Lightning |
-| **Hera** | Keep your offerings for next turn | Pithos\*, Triptolemus\*, Thamyris\*, Acolyte of Hera\* | Price of Renewal, Lamia, Lasting Gift | Menelaus, Hippolyta, Vengeance |
 | **Pan** | Attack more than once | Echo\*, Maenad, Pyrrhus, Acolyte of Pan\* | Price of Legacy, Satyr, Panic | Pan, Golden Hind, Sarpedon |
 | **Prometheus** (held back) | Pay with your life for fire | Cadmus\*, Korybant\*, Atropos\*, Acolyte of Hephaestus\* | Price of Renewal, Strix\*, Machaira\* | Icarus, Medea, Lightning |
 
@@ -46,18 +45,18 @@ Before, each god had five or six cards of no fixed mix, so one offer could be th
 Artemis and Prometheus are written, but not offered (`HeldBack` in the code). Each ritual pays for itself, so it can be
 used without end, and as a starting devotion it wins every fight of the run on the first turn or two:
 
-- **Prometheus Minor** (1 Blood, 1 Scroll): losing 2 life gives 2 Blood, the First Flame's 3 damage gives 3 more, and
-  casting it gives the Scroll back.
-- **Artemis Minor** (1 Blood, 1 Bone, 1 Crop): the sacrifice gives the Bone back, the Hound arriving gives the Crop, and
-  its attack gives the Blood. The simulated player used it 15 times in one turn.
+- **Prometheus Minor** (1 Blood, 1 Scroll): the First Flame's 3 damage gives 3 Blood and casting it gives the Scroll back.
+  Since 29 Dec it deals 1 damage to all your Followers instead of costing 2 life, which costs an empty row nothing.
+- **Artemis Minor** cost 1 Blood, 1 Bone and 1 Crop when this was measured: the sacrifice gave the Bone back, the Hound
+  arriving the Crop, and its attack the Blood. The simulated player used it 15 times in one turn. **At 2 Blood and 2 Crop
+  (Stefan, 29 Dec) each use loses offerings,** so it may be ready to offer. Not simulated again yet.
 
-**This is true wherever they turn up**, so temples and events can already hand a player either one in a Hubris run.
-**Pitch,** one number each: Prometheus costs 2 Scroll; Artemis costs 2 Bone. Each lap then loses an offering, so both stay
-strong but end. Then delete the two `HeldBack` lines.
+**This is true wherever they turn up**, so temples and events can already hand a player Prometheus in a Hubris run.
+**Pitch,** one number: Prometheus costs 2 Scroll, so each lap loses one. Then delete the `HeldBack` lines.
 
 ## What the simulator says
 
-Batch *07_devotions_f4*: every devotion with three different draws (no trinket) against the nine act 1 enemies at floor 4,
+Measured before the 29 Dec ritual changes (Artemis, Hecate, the Muse, Prometheus). Batch *07_devotions_f4*: every devotion with three different draws (no trinket) against the nine act 1 enemies at floor 4,
 27 fights each, so a gap under about 20 points means little. The simulated player undervalues drawing and saving.
 
 | Win rate | Devotions |
@@ -73,6 +72,7 @@ offerings he is the dearest devotion, close to the "cheap" line, and was used ab
 ## Choices made
 
 - **Dionysus and Ares are in.** Stefan named only the Old Ones and Demeter as too much. Ares's Sprint lasts, but it costs 4.
+- **Hera is out** (Stefan, 29 Dec): her ritual does nothing on its own. She's still in temples in Hubris runs.
 - **Prometheus has no Acolyte** (he's a Titan), so his pool has Hephaestus', whose forge he stole the fire from.
 - **No act 2 enemy cards in the pools**, so the demo and the full game offer the same devotions.
 - **The Archiereus** still draws on the old five rituals, so that fight didn't change.

@@ -279,7 +279,7 @@ public class BloodDebt : BuiltSpell
 
 public class SibyllineLeaves : BuiltSpell
 {
-    public SibyllineLeaves() : base("Sibylline Leaves", 1, "Add 3 Heralds to your hand", "Scry", () => new Herald()) { }
+    public SibyllineLeaves() : base("Sibylline Leaves", 1, "Gain 3 Heralds", "Scry", () => new Herald()) { }
 
     public override void Play(ITarget target)
     {
@@ -295,7 +295,7 @@ public class SibyllineLeaves : BuiltSpell
 
 public class Echo : BuiltSpell
 {
-    const string Rule = "Add a copy of the last spell you cast this turn (not an Echo) to your hand. It costs 0 Gold";
+    const string Rule = "Gain a copy of the last spell you cast this turn (not an Echo). It costs 0 Gold";
 
     public Echo() : base("Echo", 0, Rule, "Reflection") { }
 

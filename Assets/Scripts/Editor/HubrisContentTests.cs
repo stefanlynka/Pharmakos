@@ -285,10 +285,13 @@ public static partial class HubrisContentTests
         for (int i = 0; i < 6; i++) b.Hand<Sheep>(b.H);
         b.Copy();
         b.Use<HecateMinor>();
-        b.Eq(b.InHand<Myrmidon>(), 6, "a new hand");
+        b.Eq(b.InHand<Myrmidon>(), 4, "draws 4");
         b.Eq(b.InHand<Sheep>(), 0, "old hand gone");
         b.Eq(b.Bone + "/" + b.Crop, "5/5", "five Doomed: Bone/Crop");
         b.Eq(b.Row(b.H), 0, "Doomed leave no body");
+        b.H.Hand.Clear();
+        b.Use<HecateMinor>();
+        b.Eq(b.H.Hand.Count, 4, "draws with an empty hand");
     }
 
     static void HecateBlessings(Bench b)

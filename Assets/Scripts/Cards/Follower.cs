@@ -465,7 +465,9 @@ public class Follower : Card, ITarget
             value = Mathf.Min(0, value + StaticEffects[StaticEffect.Shield].Count);
         }
         if (value < 0 && HasStaticEffect(StaticEffect.Protected)) value = 0;
+        int healthBefore = CurrentHealth;
         CurrentHealth += value;
+        if (healthBefore > 0 && CurrentHealth <= 0) GameState?.FireFollowerDealtLethal(source, this, -CurrentHealth);
 
         Follower sourceFollower = source as Follower;
         if (sourceFollower != null)

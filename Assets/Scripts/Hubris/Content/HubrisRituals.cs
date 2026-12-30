@@ -127,7 +127,7 @@ public class HephaestusMinor : BuiltRitual
         () => new HarpeOfPerseus(), () => new ShieldOfAjax(), () => new Talaria(), () => new Contraption(),
     };
 
-    public HephaestusMinor() : base("Hephaestus\nMinor", "Add a random free tool spell to your hand",
+    public HephaestusMinor() : base("Hephaestus\nMinor", "Gain a random free tool spell",
         bone: 2, scroll: 1) { }
 
     public override void ExecuteEffect(ITarget target) =>
@@ -149,7 +149,7 @@ public class DionysusMajor : BuiltRitual
 {
     public const string Text = "For the rest of this turn, every offering you make is doubled";
 
-    public DionysusMajor() : base("Dionysus\nMajor", Text, blood: 5, crop: 5) { }
+    public DionysusMajor() : base("Dionysus\nMajor", Text, blood: 4, crop: 4) { }
 
     public override void ExecuteEffect(ITarget target)
     {
@@ -183,11 +183,12 @@ public class MuseMajor : BuiltRitual
 // R9, Stolen Fire. First Flame: 0 Gold, deal 3 damage, restore 3 life.
 public class PrometheusMinor : BuiltRitual
 {
-    public PrometheusMinor() : base("Prometheus\nMinor", "Lose 2 life. Add a First Flame to your hand", blood: 1, scroll: 1) { }
+    public PrometheusMinor() : base("Prometheus\nMinor", "Deal 1 damage to all your Followers. Gain a First Flame", blood: 1, scroll: 1) { }
 
     public override void ExecuteEffect(ITarget target)
     {
-        LifeCost.Pay(Owner, 2);
+        foreach (Follower follower in new List<Follower>(Owner.BattleRow.Followers))
+            Queue(new DealDamageAction(Owner, follower, 1));
         AddFreeToHand(new FirstFlame());
     }
 
@@ -198,10 +199,12 @@ public class PrometheusMinor : BuiltRitual
 // Built.
 public class HecateMinor : Ritual, IHubrisContent
 {
+    const int Drawn = 4;
+
     public HecateMinor()
     {
         Name = "Hecate\nMinor";
-        Description = "Discard your hand, then draw that many cards";
+        Description = "Discard your hand, then draw 4 cards";
         Costs = new Dictionary<OfferingType, int>()
         {
             { OfferingType.Blood, 0 },
@@ -215,11 +218,9 @@ public class HecateMinor : Ritual, IHubrisContent
 
     public override void ExecuteEffect(ITarget target)
     {
-        // The hand as it is now: cards drawn by discard triggers on the way (Sibyl of Cumae) stay.
-        int count = Owner.Hand.Count;
-        if (count == 0) return;
-        Owner.DiscardHand();
-        Owner.GameState.ActionHandler.AddAction(new DrawCardAction(Owner, Owner, count));
+        // An empty hand still draws. Cards drawn by discard triggers on the way (Sibyl of Cumae) stay.
+        if (Owner.Hand.Count > 0) Owner.DiscardHand();
+        Owner.GameState.ActionHandler.AddAction(new DrawCardAction(Owner, Owner, Drawn));
     }
 }
 
@@ -293,7 +294,7 @@ public class HecateMajorEffectDef : StaticPlayerEffect
 public class ArtemisMinor : BuiltRitual
 {
     public ArtemisMinor() : base("Artemis\nMinor", "Sacrifice a Follower, then summon a 1/1 Hound with Sprint in its place",
-        blood: 1, bone: 1, crop: 1) { }
+        blood: 2, crop: 2) { }
 
     public override List<ITarget> GetTargets() => ITarget.GetOwnFollowers(Owner);
 
@@ -349,10 +350,10 @@ public class HoundInItsPlaceAction : GameAction
     }
 }
 
-// R13, Mistress of Beasts (Potnia Theron): a chain inside one turn, each Hound's kill making the next.
+// R13, Mistress of Beasts (Potnia Theron): the clean kill. A chain inside one turn, each Hound's bite making the next.
 public class ArtemisMajor : BuiltRitual
 {
-    public const string Text = "When one of your Beasts kills an enemy, summon a 1/1 Hound with Sprint";
+    public const string Text = "When you kill an enemy with exactly enough damage, summon a 1/1 Hound with Sprint";
 
     public ArtemisMajor() : base("Artemis\nMajor", Text, blood: 2, bone: 2, crop: 3) { }
 
@@ -364,15 +365,18 @@ public class ArtemisMajor : BuiltRitual
 public class ArtemisMajorEffectDef : HubrisRewardEffect
 {
     public ArtemisMajorEffectDef(Player owner) : base(owner) => SetInfo(ArtemisMajor.Text, DraftIcons.Artemis);
-    protected override void Subscribe() => State.FollowerKilled += OnKilled;
-    protected override void Unsubscribe() => State.FollowerKilled -= OnKilled;
+    protected override void Subscribe() => State.FollowerDealtLethal += OnLethal;
+    protected override void Unsubscribe() => State.FollowerDealtLethal -= OnLethal;
 
-    void OnKilled(Follower killer, Follower killed)
+    // Any damage of yours counts: a follower's (attacking or struck at), a spell's, a ritual's, a trinket's.
+    void OnLethal(ITarget source, Follower killed, int excess)
     {
-        if (killer.Owner != Owner || killed.Owner == Owner || killer.Type != Follower.FollowerType.Beast) return;
+        if (excess != 0 || killed.Owner == Owner) return;
+        Follower killer = source as Follower;
+        if ((killer != null ? killer.Owner : source as Player) != Owner) return;
         Hound hound = new Hound();
         hound.Init(Owner);
-        int place = Owner.BattleRow.GetIndexOfFollower(killer) + 1;
+        int place = killer != null ? Owner.BattleRow.GetIndexOfFollower(killer) + 1 : 0;
         Queue(new SummonFollowerAction(hound, place > 0 ? place : -1));
     }
 }
@@ -384,7 +388,7 @@ public class PanMinor : Ritual, IHubrisContent
     public PanMinor()
     {
         Name = "Pan\nMinor";
-        Description = "Add a Panic to your hand";
+        Description = "Gain a Panic";
         Costs = new Dictionary<OfferingType, int>()
         {
             { OfferingType.Blood, 1 },
@@ -407,7 +411,7 @@ public class PanMinor : Ritual, IHubrisContent
 // Panic Fear (panikon deima): the attack deck's engine.
 public class PanMajor : BuiltRitual
 {
-    public const string Text = "At the start of your turn, add two Panics to your hand";
+    public const string Text = "When a Follower dies while attacking, gain a Panic";
 
     public PanMajor() : base("Pan\nMajor", Text, blood: 3, crop: 3) { }
 
@@ -416,15 +420,82 @@ public class PanMajor : BuiltRitual
     public override void CollectReferencedCards(List<Card> cards) => cards.Add(new Panic());
 }
 
+/// <summary>
+/// Closes Pan Major's window on one attack. It's queued as the attack is declared, then goes to the back of the queue until
+/// the blow, its damage, the damage check and the death have each had their pass, so a death later in the turn isn't
+/// taken for one in the attack.
+/// </summary>
+public class AttackOverAction : GameAction
+{
+    const int Passes = 5;
+
+    readonly PanMajorEffectDef effect;
+    readonly int attackerID;
+    int passes;
+
+    public AttackOverAction(PanMajorEffectDef effect, int attackerID)
+    {
+        this.effect = effect;
+        this.attackerID = attackerID;
+    }
+
+    public override bool CanRepeat => false;
+
+    // Only ever queued and run inside one evaluation, never on a player's delayed actions, so it's never copied.
+    public override GameAction DeepCopy(Player newOwner) => null;
+
+    public override void Execute(bool simulated = false, bool successful = true)
+    {
+        if (++passes < Passes)
+        {
+            effect.Owner.GameState.ActionHandler.AddAction(this);
+            return;
+        }
+        // Bookkeeping only: no base.Execute, so nothing reaches the animation queue or the history.
+        effect.AttackOver(attackerID);
+    }
+
+    public override List<AnimationAction> GetAnimationActions() => new List<AnimationAction>();
+}
+
 public class PanMajorEffectDef : HubrisRewardEffect
 {
     public PanMajorEffectDef(Player owner) : base(owner) => SetInfo(PanMajor.Text, DraftIcons.Dionysus);
-    protected override bool HasStartOfTurn => true;
+    // IDs of the followers whose attack is being resolved: more than one if an attack sets off another.
+    List<int> attacking = new List<int>();
 
-    public override void StartOfTurn(bool simulated)
+    protected override void Subscribe()
     {
-        AddToHand(new Panic());
-        AddToHand(new Panic());
+        State.FollowerAttacked += OnAttack;
+        State.FollowerDies += OnDies;
+    }
+
+    protected override void Unsubscribe()
+    {
+        State.FollowerAttacked -= OnAttack;
+        State.FollowerDies -= OnDies;
+    }
+
+    // Either side's attacks: "a Follower", as Hades says it.
+    void OnAttack(Follower attacker)
+    {
+        attacking.Add(attacker.ID);
+        // Not Queue(): with this as its source effect, the ritual's icon would flare on every attack.
+        State.ActionHandler.AddAction(new AttackOverAction(this, attacker.ID));
+    }
+
+    void OnDies(Follower follower)
+    {
+        if (attacking.Contains(follower.ID)) AddToHand(new Panic());
+    }
+
+    public void AttackOver(int attackerID) => attacking.Remove(attackerID);
+
+    public override PlayerEffect DeepCopy(Player newOwner)
+    {
+        PanMajorEffectDef copy = (PanMajorEffectDef)base.DeepCopy(newOwner);
+        copy.attacking = new List<int>(attacking);
+        return copy;
     }
 
     public override PlayerEffectDescriptionData GetDescriptionData()

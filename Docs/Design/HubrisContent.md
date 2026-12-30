@@ -364,15 +364,15 @@ old one where the myth fits, as Hermes and the Muse already share Scroll.
 | R2 | **Hera Minor: Hera's Vow** | Bl1 Cr1 Sc1 | Up to 5 of each offering don't disappear at the end of this turn *(18 Dec: capped, or recasting it every turn banked without limit and a Hecatomb came from stalling)* | **Bank a Hecatomb** (Stefan's design). Two turns of offerings spent in one. Hera keeps vows. *(Replaces the health-battery version, now C29.)* |
 | R3 | **Athena Minor: Pallas's Shield** | Bl1 Sc2 | A follower can't be damaged or destroyed until your next turn | Protect what you're building (Pithos, a multiplier, Zeus's target) |
 | R4 | **Hephaestus Minor: Forge a Tool** | Bo2 Sc1 | Add a random tool to your hand (Harpe of Perseus, Shield of Ajax, Talaria or Contraption). It costs 0 Gold | A battery in your hand: free spells to hold for the big turn |
-| R5 | **Dionysus Major: The Bacchanal** | Bl5 Cr5 | For the rest of this turn, every offering you make is doubled (Gold isn't an offering; doesn't stack) | **The go button.** You set up, you decide this is the turn, you press it |
+| R5 | **Dionysus Major: The Bacchanal** | Bl4 Cr4 *(29 Dec, Stefan; was 5 and 5)* | For the rest of this turn, every offering you make is doubled (Gold isn't an offering; doesn't stack) | **The go button.** You set up, you decide this is the turn, you press it |
 | R6 | **Muse Major: Calliope's Epic** | Sc4 | Deal damage to your opponent equal to the number of spells you've cast this turn | A spell-count finisher, with Muse Minor now in the temple pool (W7) |
 | R7 | ~~Demeter Minor rework~~ | | **Cut:** Stefan likes Demeter's rituals (Minor is a win condition, Major is fuel) | |
 | R8 | ~~Demeter Major rework: The Granary~~ | | **Cut** (as R7); Gold banking is now a base rule (W12) and Hera's Vow banks offerings | |
-| R9 | **Prometheus Minor: Stolen Fire** *(new god)* | Bl1 Sc1 | Lose 2 life. Add a First Flame to your hand *(0 Gold: deal 3 damage, restore 3 life)* | Blood, Scroll and reach. **Rival: Zeus.** Feeding Prometheus brings Zeus down, the oldest story of hubris there is |
-| R10 | **Hecate Minor: Hecate's Supper** *(new god)* | Bo1 Sc1 | Discard your hand, then draw that many cards | The discard engine. Suppers for Hecate were food left at crossroads: an offering thrown away |
+| R9 | **Prometheus Minor: Stolen Fire** *(new god)* | Bl1 Sc1 | Deal 1 damage to all your Followers. Gain a First Flame *(29 Dec, Stefan; was "Lose 2 life")* *(0 Gold: deal 3 damage, restore 3 life)* | Blood, Scroll and reach. **Rival: Zeus.** Feeding Prometheus brings Zeus down, the oldest story of hubris there is |
+| R10 | **Hecate Minor: Hecate's Supper** *(new god)* | Bo1 Sc1 | Discard your hand, then draw 4 cards *(29 Dec, Stefan; was "that many")* | The discard engine. Suppers for Hecate were food left at crossroads: an offering thrown away |
 | R11 | **Hecate Major: Dark of the Moon** *(new god)* | Bo3 Sc3 | Lasting: when you discard a card, summon a Doomed (5 times a turn) *(24 Dec, Stefan; was 1 Bone)* | Discard as fuel: Crop, Bone and a death |
-| R12 | **Artemis Minor: The Hind at Aulis** *(reworked in §17; was Loose the Hounds)* | Bl1 Bo1 Cr1 | Sacrifice a follower, then summon a 1/1 Hound (Beast, Sprint) in its place | A repeatable sacrifice: Bone, death and sacrifice payoffs, and a body back |
-| R13 | **Artemis Major: Mistress of Beasts** *(Potnia Theron)* | Bl2 Bo2 Cr3 | Lasting: when one of your Beasts kills an enemy follower, summon a 1/1 Hound (Beast, Sprint) | **A chain inside one turn:** each Hound can attack at once, and its kill makes the next Hound. Crop, Bone and face-hit Blood together. The brake is the enemy row and yours |
+| R12 | **Artemis Minor: The Hind at Aulis** *(reworked in §17; was Loose the Hounds)* | Bl2 Cr2 *(29 Dec, Stefan; was Bl1 Bo1 Cr1)* | Sacrifice a follower, then summon a 1/1 Hound (Beast, Sprint) in its place | A repeatable sacrifice: Bone, death and sacrifice payoffs, and a body back |
+| R13 | **Artemis Major: Mistress of Beasts** *(Potnia Theron)* | Bl2 Bo2 Cr3 | Lasting: when you kill an enemy with exactly enough damage, summon a 1/1 Hound (Beast, Sprint) *(29 Dec, Stefan; was any kill by one of your Beasts)* | **A chain inside one turn:** each Hound can attack at once, and its kill makes the next Hound. Crop, Bone and face-hit Blood together. The brake is the enemy row and yours |
 
 Artemis's rival is Aphrodite (Hippolytus honoured one and scorned the other), for when rivals return. Her Acolyte is A16.
 
@@ -784,8 +784,8 @@ Pan feeds the attack deck and the spell deck at once.
 
 | ID | Ritual | Cost | Text | Job |
 |---|---|---|---|---|
-| R14 | **Pan Minor: The Syrinx** | Bl1 Cr1 | Add a Panic to your hand | Cheap and repeatable: a ritual trigger and a spell together |
-| R15 | **Pan Major: Panic Fear** *(panikon deima)* | Bl3 Cr3 | Lasting: at the start of your turn, add two Panics to your hand | The attack deck's engine. Eosphorus makes it four |
+| R14 | **Pan Minor: The Syrinx** | Bl1 Cr1 | Gain a Panic | Cheap and repeatable: a ritual trigger and a spell together |
+| R15 | **Pan Major: Panic Fear** *(panikon deima)* | Bl3 Cr3 | Lasting: when a Follower dies while attacking, gain a Panic *(29 Dec, Stefan; was two Panics at the start of your turn)* | The attack deck's engine |
 
 - **Rival: Apollo.** Pan challenged him at music and lost; Midas disagreed with the verdict and got ass's ears.
 - **Blessings:** B47 **Panic in the Ranks** (Standing rite: your Pan ritual starts every fight already cast) and B48
@@ -978,7 +978,7 @@ them, and the balance is untested.**
 - **Rivals:** Pan's is Apollo, Artemis's is Hera, Prometheus's is Zeus.
 - **The cap of 5** also covers the "when you use a ritual" trinkets (release build too) and the blessings that answer
   rituals. The Eagle of Zeus card has no cap.
-- **Hephaestus Major** returns spells cast by either side.
+- **Hephaestus Major** returns spells cast by either side (its text no longer says so, 29 Dec).
 - **Asphodel Meadows** answers enemy deaths on either turn.
 - **Hera Minor and Dionysus Major** don't stack with themselves. "One more time" effects do.
 - **Persephone** doesn't repeat her own death.

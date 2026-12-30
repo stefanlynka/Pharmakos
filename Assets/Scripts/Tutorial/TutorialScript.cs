@@ -119,7 +119,7 @@ public static class TutorialScript
             Trigger = TutorialTrigger.HandDrawn,
             Encounter = EncounterType.TutorialCombat1,
             Duration = -1,
-            Text = "This is your gold, which you spend to play cards.\nYou gain more each turn, and can save what's left.",
+            Text = "This is your gold, which you spend to play cards.\nYou gain more each turn, and can save up to 10.",
             BlockInput = true,
             TextAnchor = new Vector2(0.38f, 0.5f),
             Focus = TutorialFocus.Gold,

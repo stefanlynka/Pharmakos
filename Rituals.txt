@@ -65,7 +65,7 @@ Hermes Minor
 
 Muse Minor
   Blitz cost: Scroll 2
-  Effect: Draw a card
+  Effect: Draw 2 cards
 
 Hestia Minor
   Blitz cost: Crop 2
@@ -99,24 +99,24 @@ Hubris runs only
 ----------------
 
 Artemis Minor
-  Cost: Blood 1, Bone 1, Crop 1
+  Cost: Blood 2, Crop 2
   Effect: Sacrifice a Follower, then summon a 1/1 Hound with Sprint in its place
 
 Artemis Major
   Cost: Blood 2, Bone 2, Crop 3
-  Effect: When one of your Beasts kills an enemy, summon a 1/1 Hound with Sprint
+  Effect: When you kill an enemy with exactly enough damage, summon a 1/1 Hound with Sprint
 
 Athena Minor
   Cost: Blood 1, Scroll 2
   Effect: A Follower can't be damaged or destroyed until your next turn
 
 Dionysus Major
-  Cost: Blood 5, Crop 5
+  Cost: Blood 4, Crop 4
   Effect: For the rest of this turn, every offering you make is doubled
 
 Hecate Minor
   Cost: Bone 1, Scroll 1
-  Effect: Discard your hand, then draw that many cards
+  Effect: Discard your hand, then draw 4 cards
 
 Hecate Major
   Cost: Bone 3, Scroll 3
@@ -124,7 +124,7 @@ Hecate Major
 
 Hephaestus Minor
   Cost: Bone 2, Scroll 1
-  Effect: Add a random free tool spell to your hand
+  Effect: Gain a random free tool spell
 
 Hera Minor
   Cost: Blood 1, Crop 1, Scroll 1
@@ -140,12 +140,12 @@ Muse Major
 
 Pan Minor
   Cost: Blood 1, Crop 1
-  Effect: Add a Panic to your hand
+  Effect: Gain a Panic
 
 Pan Major
   Cost: Blood 3, Crop 3
-  Effect: At the start of your turn, add two Panics to your hand
+  Effect: When a Follower dies while attacking, gain a Panic
 
 Prometheus Minor
   Cost: Blood 1, Scroll 1
-  Effect: Lose 2 life. Add a First Flame to your hand
+  Effect: Deal 1 damage to all your Followers. Gain a First Flame
