@@ -70,6 +70,12 @@
   (`FloodSurge` / `FloodUnder` / `FloodDrain`, `Resources/Audio/SFX/Styx`, rendered by `Tools/Audio/build_flood_sounds.py`;
   inspector fields on `StyxHandler`). Coverage was checked by diffing frames against the pre-flood frame
   (`Claude/VFXReview/Flood/coverage.py`).
+- **Heartstring wave** (`HeartstringWaveVfx`, from `LoseHeartStringAnimation` via `VfxLibrary.HeartstringWave`): a radial
+  wave from the portrait to the farthest screen corner. Strokes are laid out in rings up front, each with the time the
+  ragged front reaches it (`Layers`: wash, crest, spray, flecks), in a plane parallel to the board lifted 9 units so cards
+  and altars don't cut it. Two materials carry the values: `BrushStrokeGoldWave` (the light crest) and
+  `BrushStrokeGoldWash` (deep gold body). With the plain Gold set and tint everywhere it read as straw. It holds the
+  queue 1.1 s, so the turn banner waits for it; it destroys itself if the field is switched off mid-wave.
 - **Painted hearts** (Aphrodite's elopement, `FollowerElopeAnimation`): a 2x2 sheet `Assets/VFX/Particles/PaintHearts.png` (`Tools/VFX/build_paint_hearts.py`: two round lobes into a point, bristle streaks along each lobe's stroke, white so particle colour tints them) on `Resources/VFX/Materials/ParticleHearts` (a copy of `ParticleDefault`). Particles that use a sheet set up the texture-sheet module themselves (2x2, random start frame); keep start rotation small, an upside-down heart reads as something else. Deep rose fading to wine: pastel pink read as clip art on the dark board.
 - **Arc shots land on moving targets:** `ArcProjectileAnimation` bends the path onto the target's live centre (`AttackArrowPreview.TryGetTargetCenter`) more as it nears it, so stones, arrows and painted projectiles still hit a card that is settling or re-spacing.
 - **Ambient strokes** (`AmbientStrokes`, scene component): a place's slow, never-ending paint (the Styx landing's river

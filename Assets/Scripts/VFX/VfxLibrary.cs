@@ -121,6 +121,28 @@ public static class VfxLibrary
         return PortraitColorFlash(GoldWash, duration);
     }
 
+    // A heartstring breaks: a wave of painted gold rolls out from the player's portrait over the whole field, with embers
+    // thrown off the break. Holds the queue until the wave has crossed.
+    public static ParallelVfx HeartstringWave()
+    {
+        return new ParallelVfx(new HeartstringWaveVfx(), new ParticleBurstVfx
+        {
+            Count = 46,
+            SpeedMin = 14f,
+            SpeedMax = 40f,
+            LifetimeMin = 0.5f,
+            LifetimeMax = 1.3f,
+            SizeMin = 0.35f,
+            SizeMax = 0.9f,
+            // Pale Votive Gold cooling through terracotta, like every ember
+            StartColor = new Color(1f, 0.88f, 0.58f),
+            EndColor = new Color(0.78f, 0.36f, 0.16f, 0f),
+            Drag = 2.5f,
+            LiftTowardCamera = 10f,
+            SortingOrder = 22000,   // over the wave
+        });
+    }
+
     // Warm red wash when a player gains health (life, the Blood offering's colour).
     public static PortraitColorFlashVfx PortraitHealFlash(float duration = 0.8f)
     {

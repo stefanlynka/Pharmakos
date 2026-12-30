@@ -27,7 +27,9 @@ public class LoseHeartStringAnimation : AnimationAction
         ScreenShakeHandler.Shake(0.5f, 0.25f);
         PlayStrum();
 
-        VfxLibrary.PortraitHeartstringFlash(duration).Play(new VfxContext(null, viewPlayer), Complete);
+        VfxContext context = new VfxContext(null, viewPlayer);
+        VfxLibrary.PortraitHeartstringFlash(duration).Play(context, null);
+        VfxLibrary.HeartstringWave().Play(context, Complete);
     }
 
     void PlayStrum()
