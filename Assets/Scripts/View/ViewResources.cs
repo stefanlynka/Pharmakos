@@ -22,6 +22,9 @@ public class ViewResources : MonoBehaviour
     private readonly Dictionary<OfferingType, int> displayedAmounts = new Dictionary<OfferingType, int>();
     private readonly Dictionary<OfferingType, int> reservedCollectCounts = new Dictionary<OfferingType, int>();
 
+    // Next turn's Gold is in the player's total from the end of their last turn; the counter leaves it out until their turn starts.
+    private int heldGoldIncome;
+
     private static readonly OfferingType[] AllOfferingTypes =
     {
         OfferingType.Gold,
@@ -55,6 +58,9 @@ public class ViewResources : MonoBehaviour
 
         player.OnOfferingsChange -= RefreshResources;
         player.OnOfferingsChange += RefreshResources;
+        player.OnGoldIncome -= HoldGoldIncome;
+        player.OnGoldIncome += HoldGoldIncome;
+        heldGoldIncome = 0;
 
         CollectEpoch++;
         pendingCollectReveals.Clear();
@@ -137,6 +143,34 @@ public class ViewResources : MonoBehaviour
 
         ApplyAllDisplayedAmounts();
         SyncRitualReadyState();
+    }
+
+    private void HoldGoldIncome(int amount)
+    {
+        heldGoldIncome = amount;
+    }
+
+    /// <summary>
+    /// The player's turn is starting: their held-back Gold joins the counter, with a "+X" floating off it.
+    /// </summary>
+    public void RevealGoldIncome()
+    {
+        int income = heldGoldIncome;
+        ForgetGoldIncome();
+        if (income > 0)
+            GoldLabel.PlayGain(income);
+    }
+
+    /// <summary>Stops holding Gold back, without a "+X": the player's Gold was set afresh (a god or a boss's second form arrived).</summary>
+    public void ForgetGoldIncome()
+    {
+        if (heldGoldIncome == 0)
+            return;
+
+        heldGoldIncome = 0;
+        if (GetPending(OfferingType.Gold) == 0)
+            displayedAmounts[OfferingType.Gold] = GetActualAmount(OfferingType.Gold);
+        ApplyDisplayedAmount(OfferingType.Gold);
     }
 
     public void QueuePendingCollect(OfferingType type, int amount)
@@ -265,7 +299,8 @@ public class ViewResources : MonoBehaviour
         if (player == null || player.Offerings == null || !player.Offerings.ContainsKey(type))
             return 0;
 
-        return player.Offerings[type];
+        int amount = player.Offerings[type];
+        return type == OfferingType.Gold ? Mathf.Max(0, amount - heldGoldIncome) : amount;
     }
 
     private int GetPending(OfferingType type)

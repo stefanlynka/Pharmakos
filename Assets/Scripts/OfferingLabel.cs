@@ -9,6 +9,8 @@ public class OfferingLabel : MonoBehaviour
     public SpriteRenderer Icon;
     [SerializeField]
     public Light Spotlight;
+    [Tooltip("The \"+X\" that floats up when a turn's income arrives. Only the Gold counter has one.")]
+    public FloatingGainText GainText;
 
     [Tooltip("Which side of this offering the hover summary popup appears on.")]
     public PopupPosition SummaryPosition = PopupPosition.Above;
@@ -100,6 +102,13 @@ public class OfferingLabel : MonoBehaviour
 
         SetCollectPulse(0f);
         collectPulseRoutine = null;
+    }
+
+    /// <summary>A "+X" floats up off the counter.</summary>
+    public void PlayGain(int amount)
+    {
+        if (GainText != null && isActiveAndEnabled)
+            GainText.Play(amount);
     }
 
     /// <summary>Shakes the counter and flushes its amount: this is what you're short of.</summary>

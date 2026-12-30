@@ -30,7 +30,7 @@ public class ShowBannerAnimation : AnimationAction
         });
     }
 
-    private static void SyncResourceLabels()
+    private void SyncResourceLabels()
     {
         if (View.Instance == null || Controller.Instance == null)
             return;
@@ -39,7 +39,7 @@ public class ShowBannerAnimation : AnimationAction
         SyncPlayerResources(Controller.Instance.Player2);
     }
 
-    private static void SyncPlayerResources(Player player)
+    private void SyncPlayerResources(Player player)
     {
         if (player == null || View.Instance == null)
             return;
@@ -47,6 +47,10 @@ public class ShowBannerAnimation : AnimationAction
         ViewPlayer viewPlayer = View.Instance.GetViewPlayer(player);
         if (viewPlayer?.ViewResources == null)
             return;
+
+        // Whoever's turn is starting sees their Gold for the turn arrive now.
+        if (player.IsHuman == playerBanner)
+            viewPlayer.ViewResources.RevealGoldIncome();
 
         viewPlayer.ViewResources.SyncToPlayerState();
 

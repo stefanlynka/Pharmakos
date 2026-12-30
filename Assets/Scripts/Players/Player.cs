@@ -114,6 +114,8 @@ public class Player : ITarget
     public GameState GameState {  get; private set; }
     public Action<int> OnHealthChange;
     public Action OnOfferingsChange;
+    /// <summary>The next turn's Gold was just added, as this player's turn ended (the counter shows it when that turn starts).</summary>
+    public Action<int> OnGoldIncome;
     public Action OnHeartStringsChange;
 
     public bool IsMyTurn
@@ -430,6 +432,7 @@ public class Player : ITarget
 
         OnHealthChange = null;
         OnOfferingsChange = null;
+        OnGoldIncome = null;
     }
 
     public virtual void RunUpdate()
@@ -518,6 +521,7 @@ public class Player : ITarget
             Offerings[OfferingType.Gold] = GoldPerTurn + bankedGold;
         }
         // Resource labels sync when the next turn banner appears (ShowBannerAnimation).
+        OnGoldIncome?.Invoke(GoldPerTurn);
         RemoveThisTurnEffects();
 
         DoEndOfTurnPlayerActions(extraTimes);

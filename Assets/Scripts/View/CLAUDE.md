@@ -90,6 +90,12 @@
 - The mesh is the Gold tile of `ResourceHolderTerracotta.fbx`: its right half, clipped at the tile's centre (mesh x 0.523) and
   mirrored, so the cut has no open edge. It's centred on its own origin. A new holder model needs a new cut.
 
+## Gold income (the floating "+X")
+
+- The model adds next turn's Gold as a player's turn *ends* (`Player.DoEndOfTurnActions`), but the counter shows it when their next turn *starts*: `Player.OnGoldIncome` → `ViewResources.HoldGoldIncome` keeps it out of the number, and that player's turn banner (`ShowBannerAnimation`) calls `RevealGoldIncome`, which adds it and plays the "+X".
+- The "+X" is `GainText` in `OfferingLabelGold.prefab` (`FloatingGainText`: place, size, colour, rise and timing are authored there).
+- Anything that sets a player's Gold afresh mid-fight must call `ViewResources.ForgetGoldIncome` (`View.UpdateResources` does, for gods and second forms), or the counter reads low until their next turn.
+
 ## Popups over the status screen
 
 - Things in a deck viewer are drawn to a RawImage, so their popups hang from a `ScreenRectAnchor`. Those need no camera: over the map the main camera is off, and asking for one used to drop the popup at the screen's centre.

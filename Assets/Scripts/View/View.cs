@@ -687,9 +687,11 @@ public class View : MonoBehaviour
         return null;
     }
 
+    /// <summary>A new opponent has taken this player's place (a god, a boss's second form): show its offerings as they are.</summary>
     public void UpdateResources(Player player)
     {
         ViewPlayer viewPlayer = player == Player1.Player ? Player1 : Player2;
+        viewPlayer.ViewResources.ForgetGoldIncome();
         viewPlayer.ViewResources.RefreshResources();
     }
 
