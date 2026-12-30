@@ -120,6 +120,8 @@ python3 Tools/Art/board.py finish --install                         # repaint pi
 - **Things Flux can't build: model them, then repaint.** `chariot_guide.py` draws a correct Greek chariot from any angle (needs
   numpy: run it with `~/comfyui/comfyui_env/bin/python`). Stand it on a painted landscape (`--back`; a plain backdrop repaints
   flat), then `gen --init` at denoise 0.36-0.43. At 0.48 and up it drifts back into a coach.
+  `--horses 1` or `2` hitches horses to it in the same space, so both head the same way (painted horses pasted in never
+  lined up). `--mask` tells them apart: horses want denoise ~0.52 to look alive, the chariot falls apart above ~0.36.
 - **Boss boon icons** aren't painted: `boon_icons.py` crops the boss's portrait into the trinket ring.
 
 ## Editing: Flux Kontext (`edit`)
