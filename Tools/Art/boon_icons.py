@@ -13,7 +13,7 @@ BOONS = {
     "StringsOfFate": ("Fates", .50, .36, .62),
     "GatesBeyond": ("TheGate", .50, .44, .72),
     "WhatTheSerpentSaw": ("Serpent", .49, .45, .82),
-    "TheWatchman": ("Argus", .49, .40, .72),
+    "TheWatchman": ("Argus", .49, .28, .56),
     "ThreeJudgments": ("Judges", .50, .46, .94),
     "TwoFaces": ("Eidolon", .53, .33, .62),
     "WhatYouLeaveBehind": ("Thanatos", .49, .36, .72),

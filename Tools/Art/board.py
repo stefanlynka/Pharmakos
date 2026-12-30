@@ -250,8 +250,9 @@ def cmd_finish(args):
                 job = {k: d[k] for k in ("kind", "t5", "clip_l", "guidance", "impasto", "size", "subject", "tags",
                                          "static", "guard", "unet") if k in d}
             if job is not None:
-                job.update(init_kind=src, denoise=args.denoise, cache=None,
-                           steps=max(4, round(st["model"]["steps"] * args.denoise)))
+                denoise = 0.2 if args.matte else args.denoise
+                job.update(init_kind=src, denoise=denoise, cache=None,
+                           steps=max(4, round(st["model"]["steps"] * denoise)))
                 made = ha.generate(url, st, job, "final", [d["seed"]], "%s/%s" % (RUN, it["name"]), 1, args.dry_run)
                 if args.dry_run:
                     continue
@@ -259,6 +260,11 @@ def cmd_finish(args):
                 if not args.no_colour_match:
                     painted = os.path.splitext(made[0])[0] + "_matched.png"
                     colour_match(made[0], src, painted)
+                if args.matte:
+                    from matte import matte
+                    soft = os.path.splitext(made[0])[0] + "_matte.png"
+                    matte(src, painted, soft)
+                    painted = soft
                 if icon:
                     frame_icon(painted, final, url)
                 else:
@@ -312,6 +318,7 @@ def main():
     p = sub.add_parser("finish")
     p.add_argument("--install", action="store_true", help="copy finished picks into Assets/Resources/Images")
     p.add_argument("--denoise", type=float, default=0.55)
+    p.add_argument("--matte", action="store_true", help="keep the draft's soft paint, with a little of a light repaint (matte.py)")
     p.add_argument("--only", nargs="*", help="item names to finish (default: every locked pick)")
     p.add_argument("--no-colour-match", action="store_true", help="keep the repaint's own colours (default: match them to the draft)")
     p.add_argument("--dry-run", action="store_true")

@@ -78,7 +78,35 @@
    "tags": "two gorgons, snakes for hair",
    "eyes": false,
    "current": "Assets/Resources/Images/Portraits/Gorgons.png",
-   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note."
+   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note.",
+   "rounds": [
+    {
+     "note": "In the style of 5, less shiny",
+     "subject": "two pale gorgon sisters standing side by side facing the viewer, a tangle of dark green snakes rising from their heads instead of hair, blank white eyes, plain black greek robes pinned at the shoulders and closed at the neck, murky green dark behind them with crumbling grey stone statues of greek warriors, dull dry matte paint, broad rough brushstrokes, soft lost edges, muted dark colours, dark background, dark scene",
+     "tags": "two gorgon sisters, snake hair",
+     "count": 12,
+     "guard": false,
+     "eyes": false,
+     "guidance": 1.8,
+     "impasto": 0.5,
+     "variants": [
+      {
+       "subject": "two pale gorgon sisters standing side by side facing the viewer, a tangle of dark green snakes rising from their heads instead of hair, blank white eyes, plain black greek robes pinned at the shoulders and closed at the neck, murky green dark behind them with crumbling grey stone statues of greek warriors, dull dry matte paint, broad rough brushstrokes, soft lost edges, muted dark colours, dark background, dark scene",
+       "tags": "two gorgon sisters, snake hair"
+      },
+      {
+       "subject": "the same two pale gorgon sisters facing the viewer, dark green snakes coiling up from their heads, blank white eyes, plain black greek robes closed at the neck, crumbling grey stone statues in the murk behind them, dull dry matte paint, broad rough brushstrokes, soft lost edges, muted dark colours, dark background, dark scene",
+       "tags": "two gorgon sisters, snake hair",
+       "init": "Claude/Art/portraits/Gorgons/r1/Gorgons_draft_1004.png",
+       "denoise": 0.78
+      },
+      {
+       "subject": "two gorgon sisters seen close from the shoulders up, cheek to cheek, grey green skin, thick dark green snakes for hair filling the top of the picture, blank white eyes, black greek robes closed at the neck, dull dry matte paint, broad rough brushstrokes, soft lost edges, muted dark colours, dark background, dark scene",
+       "tags": "two gorgon sisters, snake hair"
+      }
+     ]
+    }
+   ]
   },
   {
    "name": "Aeaea",
@@ -164,7 +192,33 @@
    "tags": "three judges, stone seats, golden scales",
    "eyes": false,
    "current": "Assets/Resources/Images/Portraits/Judges.png",
-   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note."
+   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note.",
+   "rounds": [
+    {
+     "note": "More Greek",
+     "subject": "three old bearded greek kings sitting side by side on plain stone block seats, each wrapped in a heavy draped greek himation, one white, one black, one dark green, simple olive wreaths on their grey hair, sandals, tall plain wooden staffs in their hands, fat doric columns in the dark behind them, dull dry matte paint, broad rough brushstrokes, soft lost edges, muted dark colours, dark background, dark scene",
+     "tags": "three greek kings, judges of the dead",
+     "count": 12,
+     "guard": false,
+     "eyes": false,
+     "guidance": 1.8,
+     "impasto": 0.5,
+     "variants": [
+      {
+       "subject": "three old bearded greek kings sitting side by side on plain stone block seats, each wrapped in a heavy draped greek himation, one white, one black, one dark green, simple olive wreaths on their grey hair, sandals, tall plain wooden staffs in their hands, fat doric columns in the dark behind them, dull dry matte paint, broad rough brushstrokes, soft lost edges, muted dark colours, dark background, dark scene",
+       "tags": "three greek kings, judges of the dead"
+      },
+      {
+       "subject": "three old bearded judges of the greek underworld side by side like figures carved on a greek temple, draped himations of white, black and dark green, a thin plain gold band around each head, the middle one holds up a small bronze hand balance with two pans, plain stone bench, dark doric columns, dull dry matte paint, broad rough brushstrokes, soft lost edges, muted dark colours, dark background, dark scene",
+       "tags": "three greek kings, judges of the dead"
+      },
+      {
+       "subject": "three stern old greek men with long grey beards seen close from the waist up, shoulder to shoulder, draped greek cloaks of white, black and dark green pinned at one shoulder, olive wreaths, long wooden staffs, darkness and one doric column behind them, dull dry matte paint, broad rough brushstrokes, soft lost edges, muted dark colours, dark background, dark scene",
+       "tags": "three greek kings, judges of the dead"
+      }
+     ]
+    }
+   ]
   },
   {
    "name": "Thanatos",
@@ -192,7 +246,33 @@
    "eyes": false,
    "guard": false,
    "current": "Assets/Resources/Images/Portraits/Unseen.png",
-   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note."
+   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note.",
+   "rounds": [
+    {
+     "note": "More like smoke, not a person",
+     "subject": "a towering column of thick black smoke pouring up out of an empty throne of bones, a plain iron crown floating in the smoke where a head would be, there is no body, only smoke, the smoke spreads wide at the top like shoulders, dull red floor, dull dry matte paint, broad rough brushstrokes, soft lost edges, muted dark colours, dark background, dark scene",
+     "tags": "black smoke, floating iron crown, empty throne",
+     "count": 12,
+     "guard": false,
+     "eyes": false,
+     "guidance": 1.8,
+     "impasto": 0.5,
+     "variants": [
+      {
+       "subject": "a towering column of thick black smoke pouring up out of an empty throne of bones, a plain iron crown floating in the smoke where a head would be, there is no body, only smoke, the smoke spreads wide at the top like shoulders, dull red floor, dull dry matte paint, broad rough brushstrokes, soft lost edges, muted dark colours, dark background, dark scene",
+       "tags": "black smoke, floating iron crown, empty throne"
+      },
+      {
+       "subject": "a huge cloud of black smoke that has almost taken the shape of a giant, its arms trail off into torn wisps, two pale hollows deep in the smoke, a plain iron crown hanging above it, tiny pale ghosts standing far below on a dull red floor, dull dry matte paint, broad rough brushstrokes, soft lost edges, muted dark colours, dark background, dark scene",
+       "tags": "black smoke, floating iron crown, empty throne"
+      },
+      {
+       "subject": "black smoke curling out of an empty iron helmet and crown that hang in the air above an empty black stone throne, the smoke rolls down over the seat and along the floor, faint pale faces lost in the smoke, dull red glow low down, dull dry matte paint, broad rough brushstrokes, soft lost edges, muted dark colours, dark background, dark scene",
+       "tags": "black smoke, floating iron crown, empty throne"
+      }
+     ]
+    }
+   ]
   },
   {
    "name": "Lethe",
@@ -231,7 +311,33 @@
    "eyes": false,
    "guard": false,
    "current": "Assets/Resources/Images/Portraits/Garden.png",
-   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note."
+   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note.",
+   "rounds": [
+    {
+     "note": "Less shiny and crisp, no realistic fruit",
+     "subject": "an empty plain greek stone seat in the middle of a dark garden, black bent trees around it, their pomegranates only rough dabs of dull dark red paint, dead leaves on the ground, blue grey dusk, everything loosely painted and half lost in shadow, dull dry matte paint, broad rough brushstrokes, soft lost edges, muted dark colours, dark background, dark scene",
+     "tags": "stone throne, pomegranate trees at dusk",
+     "count": 12,
+     "guard": false,
+     "eyes": false,
+     "guidance": 1.8,
+     "impasto": 0.5,
+     "variants": [
+      {
+       "subject": "an empty plain greek stone seat in the middle of a dark garden, black bent trees around it, their pomegranates only rough dabs of dull dark red paint, dead leaves on the ground, blue grey dusk, everything loosely painted and half lost in shadow, dull dry matte paint, broad rough brushstrokes, soft lost edges, muted dark colours, dark background, dark scene",
+       "tags": "stone throne, pomegranate trees at dusk"
+      },
+      {
+       "subject": "a dark orchard of the greek underworld seen from far away, two rows of black twisted trees with smudges of dull red fruit, a small empty stone throne at the end of the path between them, pale mist, blurred loose brushwork, dull dry matte paint, broad rough brushstrokes, soft lost edges, muted dark colours, dark background, dark scene",
+       "tags": "stone throne, pomegranate trees at dusk"
+      },
+      {
+       "subject": "one old black pomegranate tree bent over an empty greek stone seat, dull red smudges for fruit, white asphodel flowers in the grass, a pale grey light behind the tree, loose blurred brushwork, dull dry matte paint, broad rough brushstrokes, soft lost edges, muted dark colours, dark background, dark scene",
+       "tags": "stone throne, pomegranate trees at dusk"
+      }
+     ]
+    }
+   ]
   },
   {
    "name": "HundredHanders",
@@ -241,7 +347,45 @@
    "eyes": false,
    "guard": false,
    "current": "Assets/Resources/Images/Portraits/HundredHanders.png",
-   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note."
+   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note.",
+   "rounds": [
+    {
+     "note": "One giant with many arms, painted over a hand-made guide",
+     "subject": "one bearded bare chested greek giant with fourteen arms spread out around him like a fan, many arms and many open hands on both sides, a dull red cloth at his waist, red glow behind him, a dark bronze gate, dull dry matte paint, broad rough brushstrokes, soft lost edges, muted dark colours, dark background, dark scene",
+     "tags": "giant with many arms, hecatoncheir",
+     "count": 12,
+     "guard": false,
+     "eyes": false,
+     "guidance": 1.8,
+     "impasto": 0.5,
+     "variants": [
+      {
+       "subject": "one bearded bare chested greek giant with fourteen arms spread out around him like a fan, many arms and many open hands on both sides, a dull red cloth at his waist, red glow behind him, a dark bronze gate, dull dry matte paint, broad rough brushstrokes, soft lost edges, muted dark colours, dark background, dark scene",
+       "tags": "giant with many arms, hecatoncheir",
+       "init": "Claude/Art/portraits/_guides/arms_a.png",
+       "denoise": 0.72
+      },
+      {
+       "subject": "one bearded bare chested greek giant with twelve arms spread out around him like a fan, his upper hands lift grey boulders, his other hands are open, a dull red cloth at his waist, red glow behind him, a dark bronze gate, dull dry matte paint, broad rough brushstrokes, soft lost edges, muted dark colours, dark background, dark scene",
+       "tags": "giant with many arms, hecatoncheir",
+       "init": "Claude/Art/portraits/_guides/arms_b.png",
+       "denoise": 0.72
+      },
+      {
+       "subject": "one bearded bare chested greek giant with fourteen arms spread out around him like a fan, many arms and many open hands on both sides, a dull red cloth at his waist, red glow behind him, dull dry matte paint, broad rough brushstrokes, soft lost edges, muted dark colours, dark background, dark scene",
+       "tags": "giant with many arms, hecatoncheir",
+       "init": "Claude/Art/portraits/_guides/arms_a.png",
+       "denoise": 0.82
+      },
+      {
+       "subject": "one bearded bare chested greek giant with twelve arms spread out around him like a fan, his upper hands lift grey boulders, his other hands are open, a dull red cloth at his waist, red glow behind him, dull dry matte paint, broad rough brushstrokes, soft lost edges, muted dark colours, dark background, dark scene",
+       "tags": "giant with many arms, hecatoncheir",
+       "init": "Claude/Art/portraits/_guides/arms_b.png",
+       "denoise": 0.82
+      }
+     ]
+    }
+   ]
   },
   {
    "name": "Poseidon",
@@ -252,7 +396,33 @@
    "impasto": 0.3,
    "guidance": 3.0,
    "current": "Assets/Resources/Images/Portraits/Poseidon.png",
-   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note."
+   "text": "The first picture is the one in the game. Lock it to keep it, or lock another, or ask for a redraft with a note.",
+   "rounds": [
+    {
+     "note": "Less realistic and shiny; eyes hidden",
+     "subject": "the head of the ancient greek god poseidon rising out of a dark wave, long tangled sea green beard and hair hanging in thick rough strands, a simple crown of broken coral, his eyes lost in deep black shadow under his brow, a dark blue cloak, dull dry matte paint, broad rough brushstrokes, soft lost edges, muted dark colours, dark background, dark scene",
+     "tags": "poseidon, wet beard, dark wave",
+     "count": 12,
+     "guard": false,
+     "eyes": false,
+     "guidance": 1.8,
+     "impasto": 0.5,
+     "variants": [
+      {
+       "subject": "the head of the ancient greek god poseidon rising out of a dark wave, long tangled sea green beard and hair hanging in thick rough strands, a simple crown of broken coral, his eyes lost in deep black shadow under his brow, a dark blue cloak, dull dry matte paint, broad rough brushstrokes, soft lost edges, muted dark colours, dark background, dark scene",
+       "tags": "poseidon, wet beard, dark wave"
+      },
+      {
+       "subject": "the ancient greek god poseidon seen from the chest up, a heavy dark blue green cloak, long sea green beard, a plain gold band on his wet hair, a rough streak of white sea spray painted straight across his eyes, a black wave behind him, dull dry matte paint, broad rough brushstrokes, soft lost edges, muted dark colours, dark background, dark scene",
+       "tags": "poseidon, wet beard, dark wave"
+      },
+      {
+       "subject": "a tight close-up of the old sea god poseidon, his face half dissolved into dark green water and foam, a long grey green beard running into the waves, black shadow where his eyes should be, the points of a bronze trident beside him, dull dry matte paint, broad rough brushstrokes, soft lost edges, muted dark colours, dark background, dark scene",
+       "tags": "poseidon, wet beard, dark wave"
+      }
+     ]
+    }
+   ]
   },
   {
    "name": "Aphrodite",

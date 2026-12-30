@@ -110,6 +110,12 @@ python3 Tools/Art/board.py finish --install                         # repaint pi
 - `specs/december/portraits.json` and `moros.json` (root `Claude/Art/portraits`): every new enemy portrait for review, the
   one in the game first, plus new Argonauts and Moros drafts. Portraits: keep the subject in the upper two thirds (the
   health ring covers the bottom middle), and say where the wind blows from, or a sail hangs any way it likes.
+- **Finish with `--matte`** (`board.py finish --matte`, `matte.py`; run it with `~/comfyui/comfyui_env/bin/python`). Stefan kept
+  choosing the soft 6-step drafts over their finished versions, which he called shiny and crisp. Any repaint does that, even at
+  denoise 0.2, so the draft stays the picture and only a third of a light repaint's brushwork goes in, highlights held down.
+- **Greek, not medieval:** "king" and "crown" bring spiked crowns, collars and halos. Name a himation, an olive wreath, a plain
+  gold band, a wooden staff, doric columns. Fruit and eyes turn photographic: ask for rough dabs, or shadow over the eyes.
+- **Many arms:** Flux paints two, whatever the prompt says. `arms_guide.py` draws a giant with a fan of arms to repaint from.
 - What fights the model: "nobody in the chariot" paints a driver, and winged sandals come out as birds. Describe the object
   as a still life and leave people out of the prompt altogether, even to deny them.
 - **A card with text shows only a strip of its painting**: 14% to 55% from the top, the full width bar 5% each side. Put the
