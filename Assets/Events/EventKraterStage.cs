@@ -43,6 +43,16 @@ namespace Pharmakos.Events
         [Tooltip("Slow drift round the pot while nothing is hovered, degrees per second (0 = still).")]
         public float IdleDrift = 0f;
 
+        [Header("Sound")]
+        [Tooltip("The krater grinding softly on its stand, a seamless loop. Empty: Resources/Audio/SFX/Events/KraterTurn (Tools/Audio/build_stone_drag.py).")]
+        public AudioClip TurnClip;
+        [Tooltip("Its loudness at full speed. It follows how fast the krater is turning.")]
+        [Range(0f, 1f)] public float TurnVolume = 0.5f;
+        [Tooltip("Degrees per second at which it's at its loudest.")]
+        public float TurnFullSpeed = 110f;
+
+        AudioSource turnSource;
+
         public event Action<int> OptionHovered;
         public event Action<int> OptionChosen;
 
@@ -200,6 +210,39 @@ namespace Pharmakos.Events
             // Unwrapped on purpose: targets are laid out so the turn goes the way the tablets lie, not the short way.
             angle = Mathf.SmoothDamp(angle, targetAngle, ref angleVelocity, TurnTime, Mathf.Infinity, Time.unscaledDeltaTime);
             ApplyAngle();
+            UpdateTurnSound();
+        }
+
+        void UpdateTurnSound()
+        {
+            float speed = Mathf.Clamp01(Mathf.Abs(angleVelocity) / Mathf.Max(1f, TurnFullSpeed));
+            bool turning = speed > 0.02f;
+            if (turnSource == null)
+            {
+                if (!turning)
+                    return;
+                if (TurnClip == null)
+                    TurnClip = Resources.Load<AudioClip>("Audio/SFX/Events/KraterTurn");
+                turnSource = gameObject.AddComponent<AudioSource>();
+                turnSource.clip = TurnClip;
+                turnSource.loop = true;
+                turnSource.playOnAwake = false;
+                turnSource.spatialBlend = 0f;
+                turnSource.outputAudioMixerGroup = View.Instance != null && View.Instance.AudioHandler != null
+                    ? View.Instance.AudioHandler.BoardGroup : null;
+            }
+
+            turnSource.volume = TurnVolume * Mathf.SmoothStep(0f, 1f, speed);
+            turnSource.pitch = Mathf.Lerp(0.85f, 1f, speed);
+            if (turning && !turnSource.isPlaying)
+            {
+                // Each turn starts somewhere else in the loop, so no two sound the same
+                if (turnSource.clip != null)
+                    turnSource.time = UnityEngine.Random.Range(0f, turnSource.clip.length * 0.9f);
+                turnSource.Play();
+            }
+            else if (!turning && turnSource.isPlaying)
+                turnSource.Stop();
         }
 
         void ApplyAngle()

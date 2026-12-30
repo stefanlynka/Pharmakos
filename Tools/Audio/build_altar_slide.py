@@ -1,7 +1,7 @@
 """Renders the menu altar grinding back off the stair to the Descents (Assets/Scripts/Descents/DescentStair.cs): a heavy
 altar breaking loose, dragging over the floor for the length of the slide, and stopping with a low thump.
 
-The scrape is the ritual tablet's own (Assets/Resources/Audio/SFX/Rituals/StoneDrag.wav, a recorded brick scrape), cut
+The scrape is Tools/Audio/Samples/TabletScrape.wav (a recorded brick scrape, the ritual tablet's sound until 2026-12-29), cut
 into grains, pitched down and laid end to end with uneven gaps, over a slow stick-slip grind and a low rumble. Loudness
 follows the altar's speed (`speed`, the same curve as DescentStair.SlideCurve). It plays in the same dark stone hall as
 the altar thud (build_ritual_sounds.temple_ir / master).
@@ -22,7 +22,7 @@ import build_ritual_sounds as rs  # noqa: E402
 
 SR = rs.SR
 OUT = os.path.join(rs.ROOT, "Assets", "Resources", "Audio", "SFX", "Altar")
-SCRAPE = os.path.join(rs.ROOT, "Assets", "Resources", "Audio", "SFX", "Rituals", "StoneDrag.wav")
+SCRAPE = os.path.join(rs.ROOT, "Tools", "Audio", "Samples", "TabletScrape.wav")
 
 SECONDS = 2.4     # keep in step with DescentStair.SlideDuration
 SCRAPE_PART = (0.03, 0.34)  # the tablet's slide, before it settles

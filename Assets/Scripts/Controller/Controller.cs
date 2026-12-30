@@ -1425,9 +1425,9 @@ public class Controller : MonoBehaviour
             return;
 
         opponentDefeatFadeStarted = true;
-        HubrisRules.OnFightEnded(won: true);
         // Triggers still waiting to play would go off over the enemy's death.
         View.Instance.AnimationHandler.DropQueued();
+        HubrisRules.OnFightEnded(won: true);
         HoldCombatCardRemoval = true;
         GameRunning = false;
         FadeOutCombatMusic();
@@ -2117,6 +2117,11 @@ public class Controller : MonoBehaviour
     }
     public void HidePlayHistory() => HideContentScrollView();
 
+    // The gods' anger under the rumble: a tremble, not a jolt (it runs for the whole fade to black). A share of the
+    // screen's height, because the event's camera is far closer to its krater than the temple's is to the altar.
+    const float RefusalShake = 0.006f;
+    const float AltarDistance = 12f;
+
     public void BeginArchiereusEncounter(bool playRefusalRumble = false)
     {
         if (playRefusalRumble)
@@ -2129,8 +2134,12 @@ public class Controller : MonoBehaviour
         ProgressionHandler.SetupArchiereusEncounter(fightNumber);
 
         Camera shakeCamera = null;
+        float focusDistance = AltarDistance;
         if (CurrentScreen == ScreenName.Event && EventHandler != null)
+        {
             shakeCamera = EventHandler.ActiveCamera;
+            focusDistance = EventHandler.FocusDistance;
+        }
         if (shakeCamera == null && TempleHandler != null)
             shakeCamera = TempleHandler.TempleCamera;
         if (shakeCamera == null
@@ -2161,7 +2170,10 @@ public class Controller : MonoBehaviour
         }, null, () =>
         {
             if (shakeCamera != null)
-                ScreenShakeHandler.Shake(shakeCamera, 0.28f, Screen.ScreenChangeDuration);
+            {
+                float viewHeight = 2f * focusDistance * Mathf.Tan(shakeCamera.fieldOfView * 0.5f * Mathf.Deg2Rad);
+                ScreenShakeHandler.Shake(shakeCamera, RefusalShake * viewHeight, Screen.ScreenChangeDuration);
+            }
         });
         View.Instance.AnimationHandler.AddAnimationActionToQueue(transitionAnimation);
     }

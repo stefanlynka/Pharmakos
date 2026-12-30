@@ -47,6 +47,11 @@ public class EventHandler : MonoBehaviour
         ? KraterStage.StageCamera
         : EventCamera;
 
+    /// <summary>How far <see cref="ActiveCamera"/> is from what it looks at.</summary>
+    public float FocusDistance => _usingKrater && KraterStage != null && KraterStage.StageCamera != null && KraterStage.Krater != null
+        ? Vector3.Distance(KraterStage.StageCamera.transform.position, KraterStage.Krater.position)
+        : 12f;
+
     /// <summary><paramref name="waiting"/>: the event The Watchman already showed on this hex, if any (an asset name).</summary>
     public void BeginRandomEvent(System.Action onEventComplete, string waiting = null)
     {

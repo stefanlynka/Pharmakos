@@ -1,13 +1,11 @@
-"""Renders the ritual-drop sound: a stone tablet dragged a short way over stone and settling into place, played when a
-ritual is dropped on the ritual select screen (RitualRewardHandler). Brief and low: a heavy grinding scrape, with its
-highs rolled off so it reads as weight rather than grit, ending in a soft seating thump.
+"""Renders two small stone slides in the voice of the menu altar's (build_altar_slide.py): the same recorded scrape, cut
+into grains, pitched down and overlapped so it runs smoothly, with none of the altar's stick-slip or its heavy thump.
 
-The scrape is the brick scrape from Assets/Resources/Audio/Instruments/Miscellania Raw/Misc 1, pitched down an octave
-and low-passed, over a stick-slip grind of low noise. It plays in the same dark stone hall as the ritual invocations
-(build_ritual_sounds.temple_ir / master), with only a little of the hall so it stays close.
-    python Tools/Audio/build_stone_drag.py [--out <folder>] [--seed N]
-Output: Assets/Resources/Audio/SFX/Rituals/StoneDrag.wav (44.1 kHz, 16-bit stereo); volume is
-AudioHandler.StoneDragVolume.
+- StoneDrag.wav: a ritual's tablet sliding into a new place on the ritual select screen (RitualRewardHandler). One short
+  even slide that eases in and out, with a soft low seat at the end. Volume: AudioHandler.StoneDragVolume.
+- KraterTurn.wav: the event krater turning on its stand (EventKraterStage). A seamless loop, lighter and quieter; the
+  game sets its loudness from how fast the krater turns.
+    python Tools/Audio/build_stone_drag.py [--out <Audio/SFX folder>]
 Requires numpy.
 """
 import argparse
@@ -18,81 +16,83 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_death_sounds as ds  # noqa: E402
 import build_ritual_sounds as rs  # noqa: E402
-from build_death_sounds import bandpass, lowpass, sub  # noqa: E402
 
 SR = rs.SR
-OUT = os.path.join(rs.ROOT, "Assets", "Resources", "Audio", "SFX", "Rituals")
-SCRAPE = os.path.join(rs.ROOT, "Assets", "Resources", "Audio", "Instruments", "Miscellania Raw", "Misc 1",
-                      "brick_scrape2.wav")
+OUT = os.path.join(rs.ROOT, "Assets", "Resources", "Audio", "SFX")
+SCRAPE = os.path.join(rs.ROOT, "Tools", "Audio", "Samples", "TabletScrape.wav")
+SCRAPE_PART = (0.03, 0.34)  # the scrape itself, before the sample's own thump
 
-DRAG_SECONDS = 0.42   # the slide itself
-SEAT_AT = 0.36        # the thump of the tablet settling, just before the scrape dies away
-
-
-def pitch_down(x, ratio):
-    """Plays x at `ratio` speed (0.5 = an octave down, twice as long) by resampling."""
-    n = len(x)
-    src = np.arange(n)
-    dst = np.arange(0, n - 1, ratio)
-    return np.stack([np.interp(dst, src, x[:, c]) for c in range(x.shape[1])], axis=1)
+DRAG_SECONDS = 0.75
+TURN_SECONDS = 4.0
 
 
-def envelope(n, attack, release):
-    t = np.arange(n) / SR
-    rise = np.minimum(t / attack, 1)
-    fall = np.clip((n / SR - t) / release, 0, 1)
-    return (rise * fall ** 1.5)[:, None]
+def unit(x):
+    return x / np.abs(x).max()
 
 
-def grind(rng, seconds):
-    """Stick-slip friction: low noise chopped into uneven catches, about 30 per second, slowing as it stops."""
+def bed(rng, seconds, ratios, low, high):
+    """Grains of the scrape laid close together (about five deep), so no single one is heard: smooth, still stone."""
     n = int(seconds * SR)
-    t = np.arange(n) / SR
-    rate = 34 - 14 * (t / seconds)
-    phase = np.cumsum(rate) / SR + rng.uniform(0, 1)
-    catches = (0.5 + 0.5 * np.cos(2 * math.pi * phase)) ** 3
-    jitter = np.interp(t, np.linspace(0, seconds, 40), rng.uniform(0.55, 1.0, 40))
-    noise = bandpass(rng.standard_normal((n, 2)), 70, 420)
-    return noise * (catches * jitter)[:, None]
+    src = rs.read_wav(SCRAPE)[int(SCRAPE_PART[0] * SR):int(SCRAPE_PART[1] * SR)]
+    out = np.zeros((n + 2 * SR, 2))
+    at = 0.0
+    while at < seconds + 0.5:
+        grain = rs.resample(src, rng.uniform(*ratios))
+        length = int(rng.uniform(0.28, 0.4) * SR)
+        start = int(rng.uniform(0, max(1, len(grain) - length)))
+        grain = grain[start:start + length].copy()
+        if rng.random() < 0.5:
+            grain = grain[:, ::-1]
+        w = np.sin(np.linspace(0, math.pi, len(grain))) ** 2
+        # Level each grain: the recording's own bumps are what made the old slide judder
+        level = np.sqrt(np.mean(grain ** 2)) + 1e-9
+        i = int(at * SR)
+        out[i:i + len(grain)] += grain / level * w[:, None]
+        at += rng.uniform(0.05, 0.075)
+    return ds.bandpass(out, low, high)[int(0.4 * SR):int(0.4 * SR) + n]
+
+
+def even(x, seconds=0.09):
+    """Holds the loudness steady: divides out the slow swells left in the bed."""
+    k = int(seconds * SR)
+    env = np.sqrt(np.convolve(np.mean(x ** 2, axis=1), np.hanning(k) / np.hanning(k).sum(), mode="same"))
+    return x / np.maximum(env, env.mean() * 0.4)[:, None]
 
 
 def stone_drag(rng):
-    scrape = rs.read_wav(SCRAPE)
-    scrape = scrape[int(0.08 * SR):]                      # skip the sample's quiet lead-in
-    scrape = pitch_down(scrape, 0.5)[:int(DRAG_SECONDS * SR)]
-    scrape = lowpass(scrape, 1700)
-    scrape *= envelope(len(scrape), 0.04, 0.16)
+    n = int(DRAG_SECONDS * SR)
+    u = np.arange(n) / n
+    v = (np.sin(math.pi * u ** 0.75) ** 1.3)[:, None]        # eases in, and out longer
+    m = rs.Mix(1.7)
+    m.add(unit(even(bed(rng, DRAG_SECONDS, (0.45, 0.6), 110, 1500)) * v), 0.0, gain=1.0, align=False, norm=False)
+    m.add(unit(ds.bandpass(rng.standard_normal((n, 2)), 50, 170) * v), 0.0, gain=0.3, align=False, norm=False)
+    m.add(ds.sub(0.4, 78, 46, 0.09, attack=0.012), DRAG_SECONDS - 0.14, gain=0.4, align=False, norm=False)
+    return rs.master(m.buf, rs.temple_ir(1.4, seed=7, decay=0.7), wet=0.1)
 
-    body = grind(rng, DRAG_SECONDS)
-    body *= envelope(len(body), 0.03, 0.14)
 
-    scrape /= np.abs(scrape).max()
-    body /= np.abs(body).max()
-    knock = bandpass(rng.standard_normal((int(0.04 * SR), 2)), 150, 700)
-    knock *= np.exp(-np.arange(len(knock)) / SR / 0.01)[:, None]
-    knock /= np.abs(knock).max()
-
-    m = rs.Mix(1.4)
-    m.add(scrape, 0.0, gain=1.0, align=False, norm=False)
-    m.add(body, 0.0, gain=0.45, align=False, norm=False)
-    # The tablet settling: a short, dull low thump, with a muffled knock of stone on stone.
-    m.add(sub(0.35, 90, 48, 0.07, attack=0.004), SEAT_AT, gain=0.35, align=False, norm=False)
-    m.add(knock, SEAT_AT, gain=0.5, align=False, norm=False)
-    return rs.master(m.buf, rs.temple_ir(1.2, seed=7, decay=0.6), wet=0.08)
+def krater_turn(rng):
+    fade = int(0.5 * SR)
+    n = int(TURN_SECONDS * SR)
+    x = even(bed(rng, TURN_SECONDS + 0.5, (0.55, 0.75), 160, 1700), 0.15)
+    x = unit(x) + 0.35 * unit(ds.bandpass(rng.standard_normal((len(x), 2)), 70, 200))
+    # The tail folds over the head (equal power), so the loop has no seam
+    up = np.sin(np.linspace(0, math.pi / 2, fade))[:, None]
+    loop = x[:n].copy()
+    loop[:fade] = x[:fade] * up + x[n:n + fade] * up[::-1]
+    return loop * (10 ** (-24 / 20) / np.sqrt(np.mean(loop ** 2)))
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default=OUT)
-    parser.add_argument("--seed", type=int, default=5)
     args = parser.parse_args()
-
-    os.makedirs(args.out, exist_ok=True)
-    rng = np.random.default_rng(args.seed)
-    path = os.path.join(args.out, "StoneDrag.wav")
-    rs.write_wav(path, stone_drag(rng))
-    print(path)
+    for folder, name, make, seed in (("Rituals", "StoneDrag", stone_drag, 5), ("Events", "KraterTurn", krater_turn, 9)):
+        os.makedirs(os.path.join(args.out, folder), exist_ok=True)
+        path = os.path.join(args.out, folder, name + ".wav")
+        rs.write_wav(path, make(np.random.default_rng(seed)))
+        print(path)
 
 
 if __name__ == "__main__":

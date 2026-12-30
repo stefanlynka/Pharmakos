@@ -77,6 +77,8 @@ the first try came back framed, cracked, crowded or nude, or was refused by fal'
 - 0: three villagers huddle together whispering, one pointing up at a huge eagle flying among clouds.
 - 1 (know better): the traveller kneels before a small altar making an offering, head bowed, a thunderbolt emblem above the altar.
 - 2 (this cannot stand): the traveller stands defiant, one fist raised toward a huge eagle in the clouds, a lightning bolt striking down.
+- The eagle is Zeus, and a god's eyes are never seen: a black brush band is painted over them in all three panels
+  (2026-12-29), like the one on the event's painting. A new eagle needs the same.
 
 ## The ten launch events (local, FLUX.2 Klein)
 Actaeon, Semele, Gyges, Selene, the Graeae, Orion, Clytie, Laodamia, Alcestis and Aegeus were painted on this machine
